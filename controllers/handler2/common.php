@@ -645,157 +645,9 @@
 
 
 
-        function id_type($type=''){
-            //for ensure last update type is available
-            $data=array(
-                "system_designer" => "000",
-                "admin" =>"001",
-                "worker" =>"002",
-                "seller" =>"003",
-                "item" =>"004",
-                "chemist" =>"005",
-                "vendor" =>"006",
-                "raw_item" =>"007",
-                "batch" =>"008",
-                "document" =>"009",
-                "bank_cash" =>"010",
-                "branch" =>"011",
-                "customer" =>"012",
-                "transport" =>"013",
-                "special_item" =>"014",
-                "branch_item" =>"015",
-                "map_source" =>"016",
-                "customer_vendor_item" =>"017",
-                "recognition_slip" =>"018",
-                "show_room" =>"019",
-                "customer_controller" =>"019",
-                "courier" =>"020",
-                "drug" =>"021",
-            );
-            if ($type){
-                if (isset($data[$type])){
-                    return $data[$type];
-                }else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
 
-            /// option types maybe below
-            //.. member_id,any user_id,
-        }
-        function id_type_option($type=''){
-            //for ensure last update type is available
-            $data=array(
-                "invoice" => "1",
-                "bill" => "2",
-                "receipt" => "3",
-                "branch_item" => "4",
-                "bank_cash" => "5",
-                "service" => "6",
-                "sms" => "7",
-                "manufacture" => "8",
-                "customer_vendor_item" => "9",
-                "recognition" => "10",
-                "order" => "11",
-                "wallet" => "12",
-            );
-            if ($type){
-                if (isset($data[$type])){
-                    return $data[$type];
-                }else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
 
-            /// option types maybe below
-            //.. member_id,any user_id,
-        }
 
-        function member_id_prefix($type=""){
-            $data = array(
-                "admin" => 'A',
-                "system_designer" => "S",
-                "worker" => "W",
-                "seller" => "SS",
-                "chemist" => "C",
-                "vendor" => "V",
-                "customer" => "CR",
-                "raw_item" => "R",
-                "cash_sale" => "CS",
-                "sale_return" => "SR",
-//                "collection" => "CL",
-                "due_sale" => "DS",
-                "gdn" => "GD",
-                "cash_bill" => "CB",
-                "bill_return" => "BR",
-                "due_bill" => "DB",
-                "batch_enrolment" => "BE",
-                "stock_increment" => "SI",
-                "initial_balance" => "IB",
-                "cash_memo" => "CM",
-                "bill_memo" => "BM",
-                "return_cash_memo" => "RCM",
-                "return_bill_memo" => "RBM",
-                "branch" => "B",
-                "transport" => "T",
-                "sale_delete" => "SD",
-                "bill_delete" => "BD",
-                "special_item" => "IS",
-                "distribution_bill" => "DN",
-                "distributed_bill" => "DT",
-                "distributed_bill_memo" => "DTM",
-                "transfer_bill" => "TB",
-                "transferred_bill" => "TDB",
-                "transferred_bill_memo" => "TBM",
-                "collection" => "CN",
-                "payment" => "PT",
-                "tax_payment" => "TP",
-                "receipt_memo" => "RM",
-                "one_time_service" => "OS",
-                "recurring_service" => "RS",
-                "service_memo" => "SM",
-                "return_bill_delete" => "RBD",
-                "sms_recharge" => "SMSR",
-                "sms_memo" => "SMSM",
-                "materials_and_finished_goods" => "MAFG",
-                "send_sms" => "SS",
-                "customer_vendor_stock_increment" => "CVSI",
-                "recognition_slip" => "RNS",
-                "sale_recognition" => "SRN",
-                "delivery_challan" => "DC",
-                "stock_recognition" => "STRN",
-                "stock_out_recognition" => "STORN",
-                "damage_out" => "DO",
-                "show_room" => "SOR",
-                "delivery_change" => "DCC",
-                "undelivered_cancel" => "UNC",
-                "customer_controller" => "CC",
-                "customer_order" => "CO",
-                "wallet_recharge" => "WR",
-                "courier" => "CRR",
-                "prescription" => "PRN",
-
-            );
-
-            if ($type){
-                if (isset($data[$type])){
-                    $result = $data[$type];
-                    return $result;
-                }
-                else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
-        }
         function currency_symbol_name($symbol,$language="en"){
             $result = "";
             $symbol_list = array(
@@ -852,48 +704,9 @@
         function get_ip_id(){
             return 0;
         }
-        function id_info($id,$info_type){
-            $id_type = substr($id,0,3);
-            $serial = substr($id,3,10);
-            $user_row_id = substr($id,13,10);
-            $device_row_id = substr($id,23,10);
-            $option = substr($id,33,33);
-            $self = $id_type.$serial.$user_row_id.$device_row_id;
-            if ($info_type == "type"){
-                return $id_type;
-            }
-            elseif ($info_type == "serial"){
-                return $serial;
-            }
-            elseif ($info_type == "user_row_id"){
-                return $user_row_id;
-            }
-            elseif ($info_type == "device_row_id"){
-                return $device_row_id;
-            }
-            elseif ($info_type == "option"){
-                return $option;
-            }
-            elseif ($info_type == "self"){
-                return $self;
-            }
-            else{
-                throw new Exception("Id info not found");
-            }
-        }
-        function type_name($type){
-            $data=array_flip($this->id_type());
-            return $data[$type];
-        }
 
-        function id_type_name($user_id){
-            try{
-                $id_info=$this->id_info($user_id,"type");
-            }catch (Exception $exception){
-                return false;
-            }
-            return $type_name=$this->type_name($id_info);
-        }
+
+
         function token_generator($chars = 8,$table_name = "referrer_tokens",$column = "token") {
             $letters = 'abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
             $token = substr(str_shuffle($letters), 0, $chars);
@@ -941,43 +754,10 @@
             return $result;
         }
 
-        function user_cookies_data(){
-            $return_object = array(
-                "logged_user_id" => "",
-                "device" => "",
-                "logged_user_row_id" => "",
-                "logged_branch_id" => "public",
-            );
-            if (isset($_SESSION['logged_user_id'])){
-                $return_object['logged_user_id'] = $_SESSION['logged_user_id'];
-            }
-            if (isset($_SESSION['device'])){
-                $return_object['device'] = $_SESSION['device'];
-            }
-            if (isset($_SESSION['logged_user_row_id'])){
-                $return_object['logged_user_row_id'] = $_SESSION['logged_user_row_id'];
-            }
-            if (isset($_SESSION['logged_branch_id'])){
-                $return_object['logged_branch_id'] = $_SESSION['logged_branch_id'];
-            }
 
-            return $return_object;
-        }
 
-        function logged_user_type(){
-            $user_cookies = $this->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            if ($logged_user_id){
-                return $this->id_type_name($logged_user_id);
-            }
-            return '';
 
-        }
-        function logged_user_id(){
-            $user_cookies = $this->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            return $logged_user_id;
-        }
+
 
         function assign_device(){
 
@@ -1118,21 +898,7 @@
             $flat_rate = $this->amount($calc_rate);
             return $flat_rate;
         }
-        function logged_branch_id(){
-            $branch_id = "public";
-            if (isset($_SESSION['logged_branch_id'])){
-                $branch_id = $_SESSION['logged_branch_id'];
-            }
-            return $branch_id;
-        }
 
-        function logged_customer_id(){
-            $customer_id = "public";
-            if (isset($_SESSION['logged_customer_id'])){
-                $customer_id = $_SESSION['logged_customer_id'];
-            }
-            return $customer_id;
-        }
 
 
         function document_id_maker($type,$type_option="",$last_amount="",$branch_id=""){
@@ -4574,15 +4340,7 @@
 
             return $result;
         }
-        function generateRandomString($length = 10) {
-            $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            $charactersLength = strlen($characters);
-            $randomString = '';
-            for ($i = 0; $i < $length; $i++) {
-                $randomString .= $characters[rand(0, $charactersLength - 1)];
-            }
-            return $randomString;
-        }
+
         function barcode_generator($str,$type="TYPE_CODE_128"){
             if($type=="TYPE_CODE_128"){
                 $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
@@ -5381,51 +5139,8 @@
 
         }
 
-        function public_pages(){
-            $public_pages = array(
-                "add-controller/system_designer",
-                "login",
-                "categories",
-                "logout",
-                "landing-page",
-                "profile",
-                "registration",
-                "doctor-registration",
-                "customer-registration",
-                "customer",
-                "company",
-                "store",
-                "forgot-password",
-                "switch-site",
-                "products",
-                "item",
-                "home",
-                "index",
-                "",
-                "item-details",
-                "flash-sale",
-                "service",
-                "doctors",
-                "doctor",
-                "appointments",
-//                "invoice",
-//                "bill",
-//                "receipt",
-            );
-            return $public_pages;
-        }
-        function is_public_page($request_uri){
-            $result = false;
-            $request_page = $request_uri;
-            $request_page = trim($request_page,"/");
-            $explode_page = explode("/",$request_page);
-            $root_page = $explode_page[0];
-            $public_pages = $this->public_pages();
-            if (strlen($this->index_number_in_list($public_pages,$request_page)) or  strlen($this->index_number_in_list($public_pages,$root_page))){
-                $result = true;
-            }
-            return $result;
-        }
+
+
         function settings_merge($new_db_settings_result,$default_settings=array()){
             $software_info = $default_settings;
             if (!$default_settings){

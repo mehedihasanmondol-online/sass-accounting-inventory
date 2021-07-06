@@ -126,4 +126,56 @@ class Client
         }
         return $ip;
     }
+    function logged_user_id(){
+        $user_cookies = $this->user_cookies_data();
+        $logged_user_id = $user_cookies['logged_user_id'];
+        return $logged_user_id;
+    }
+    function logged_branch_id(){
+        $branch_id = "public";
+        if (isset($_SESSION['logged_branch_id'])){
+            $branch_id = $_SESSION['logged_branch_id'];
+        }
+        return $branch_id;
+    }
+
+    function logged_customer_id(){
+        $customer_id = "public";
+        if (isset($_SESSION['logged_customer_id'])){
+            $customer_id = $_SESSION['logged_customer_id'];
+        }
+        return $customer_id;
+    }
+    function user_cookies_data(){
+        $return_object = array(
+            "logged_user_id" => "",
+            "device" => "",
+            "logged_user_row_id" => "",
+            "logged_branch_id" => "public",
+        );
+        if (isset($_SESSION['logged_user_id'])){
+            $return_object['logged_user_id'] = $_SESSION['logged_user_id'];
+        }
+        if (isset($_SESSION['device'])){
+            $return_object['device'] = $_SESSION['device'];
+        }
+        if (isset($_SESSION['logged_user_row_id'])){
+            $return_object['logged_user_row_id'] = $_SESSION['logged_user_row_id'];
+        }
+        if (isset($_SESSION['logged_branch_id'])){
+            $return_object['logged_branch_id'] = $_SESSION['logged_branch_id'];
+        }
+
+        return $return_object;
+    }
+    function logged_user_type(){
+        $user_cookies = $this->user_cookies_data();
+        $logged_user_id = $user_cookies['logged_user_id'];
+        $id_generator = new IdGenerator();
+        if ($logged_user_id){
+            return $id_generator->id_type_name($logged_user_id);
+        }
+        return '';
+
+    }
 }
