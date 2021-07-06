@@ -1,0 +1,771 @@
+<div id="page_content_inner" ng-controller="about_page_settings">
+    <h4>About page settings</h4>
+    <div class="md-card">
+        <div class="md-card-content">
+            <ul class="uk-tab" data-uk-tab="{connect:'#about_page_content'}" id="tabs_1">
+                <li class="uk-active"><a href="#">Banner</a></li>
+                <li><a href="#">Text section 1</a></li>
+                <li><a href="#">Text section 2</a></li>
+                <li><a href="#">Socials</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Other link</a></li>
+                <li><a href="#">Footer other</a></li>
+                <li><a href="#">Menu</a></li>
+
+            </ul>
+            <ul id="about_page_content" class="uk-switcher uk-margin">
+                <!-- Banner  --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_faq_image" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Text</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_banner.text))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_banner.link))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <img data-ng-src="((software.about_page_banner.image))">
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                    <p></p>
+
+                                </li>
+                                <li>
+                                    <form class="about-page-banner-form uk-margin-top uk-margin-bottom" data-ng-submit="about_page_banner_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-4-10  parsley-row">
+                                                <div class="image">
+                                                    <input type="file" class="about-page-banner-image" name="image" accept="image/*" data-default-file="((software.about_page_banner.image))">
+                                                </div>
+                                                <div class="image-messages about-page-banner-message uk-text-center">
+                                                    <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Banner: Width <span class="width"></span> & </p>
+                                                    <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
+                                                </div>
+
+                                            </div>
+                                            <div class="uk-width-medium-4-10  parsley-row">
+                                                <div>
+                                                    <label>Text</label>
+                                                    <input type="text" class="md-input" name="text" value="((software.about_page_banner.text))">
+                                                </div>
+                                                <div class="uk-margin-top">
+                                                    <label>Link</label>
+                                                    <input type="text" class="md-input" name="link" value="((software.about_page_banner.link))">
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="faq_image_taber" data-uk-tab="{connect:'#tab_faq_image'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="about_page_banner_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Text section 1  --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="text_section_1" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Heading</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_text_section_1.heading))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Message</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_text_section_1.message))</span>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                    <p></p>
+
+                                </li>
+                                <li>
+                                    <form class="text_section_1 uk-margin-top uk-margin-bottom" data-ng-submit="text_section_1_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-4-10  parsley-row">
+                                                <div>
+                                                    <label>Heading</label>
+                                                    <input type="text" class="md-input" name="heading" value="((software.about_page_text_section_1.heading))">
+                                                </div>
+                                                <div class="uk-margin-top">
+                                                    <label>Message</label>
+                                                    <input type="text" class="md-input" name="message" value="((software.about_page_text_section_1.message))">
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="text_section_1_taber" data-uk-tab="{connect:'#text_section_1'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="text_section_1_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Text section 2  --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="text_section_2" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Heading</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_text_section_2.heading))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Message</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_text_section_2.message))</span>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                    <p></p>
+
+                                </li>
+                                <li>
+                                    <form class="text_section_2 uk-margin-top uk-margin-bottom" data-ng-submit="text_section_2_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-4-10  parsley-row">
+                                                <div>
+                                                    <label>Heading</label>
+                                                    <input type="text" class="md-input" name="heading" value="((software.about_page_text_section_2.heading))">
+                                                </div>
+                                                <div class="uk-margin-top">
+                                                    <label>Message</label>
+                                                    <input type="text" class="md-input" name="message" value="((software.about_page_text_section_2.message))">
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="text_section_2_taber" data-uk-tab="{connect:'#text_section_2'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="text_section_2_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Socials --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_socials" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Facebook</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.facebook))</span>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Whatsapp</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.whatsapp))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Youtube</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.youtube))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Play store</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_socials.play_store))</span>
+                                            </div>
+                                        </li>
+
+
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="socials-form uk-margin-top uk-margin-bottom" data-ng-submit="socials_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Facebook</label>
+                                                        <input class="md-input" type="text" name="facebook" value="((software.about_page_socials.facebook))">
+                                                    </div>
+
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Whatsapp</label>
+                                                        <input class="md-input" type="text" name="whatsapp" value="((software.about_page_socials.whatsapp))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Youtube</label>
+                                                        <input class="md-input" type="text" name="youtube" value="((software.about_page_socials.youtube))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Play store</label>
+                                                        <input class="md-input" type="text" name="play_store" value="((software.about_page_socials.play_store))">
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_socials'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="socials_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Contact --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_contact" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Address</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_contact.address))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Email</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_contact.email))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Phone</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_contact.phone))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Map link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_contact.map))</span>
+                                            </div>
+                                        </li>
+
+
+
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="about_page_contact uk-margin-top uk-margin-bottom" data-ng-submit="about_page_contact_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Address</label>
+                                                        <input class="md-input" type="text" name="address" value="((software.about_page_contact.address))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Email</label>
+                                                        <input class="md-input" type="text" name="email" value="((software.about_page_contact.email))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Phone</label>
+                                                        <input class="md-input" type="text" name="phone" value="((software.about_page_contact.phone))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Map</label>
+                                                        <input class="md-input" type="text" name="map" value="((software.about_page_contact.map))">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_contact'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="about_page_contact_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Other links --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_other_link" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list md-list-addon md-list-right" style="min-height: 300px">
+                                        <li class="other_link-item" ng-repeat="item in other_link"  data-image-id="((item.id))">
+                                            <div class="md-list-addon-element" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
+                                                <i class="md-icon material-icons">&#xE5D4;</i>
+                                                <div class="uk-dropdown uk-dropdown-small">
+                                                    <ul class="uk-nav">
+                                                        <li><a href="#" data-ng-click="other_link_edit($event)"><i class="material-icons uk-margin-small-right">&#xE150;</i> Edit</a></li>
+                                                        <li><a href="#" data-ng-click="other_link_delete($event)"><i class="material-icons uk-margin-small-right">&#xE872;</i> Remove</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">((item.name))</span>
+                                                <span class="uk-text-small uk-text-muted">((item.link))</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="other_link-add-form uk-margin-top uk-margin-bottom" data-ng-submit="new_other_link_submit()" id="form">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>name</label>
+                                                        <input class="md-input" type="text" name="name">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>link</label>
+                                                        <input class="md-input" type="text" name="link">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save_and_new">Save</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+                                <li>
+                                    <form class="other_link-edit-form uk-margin-top uk-margin-bottom" data-ng-submit="edit_other_link_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>name</label>
+                                                        <input class="md-input" type="text" name="name" value="((edit_content.name))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>link</label>
+                                                        <input class="md-input" type="text" name="link" value="((edit_content.link))>">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="button"  class="md-btn md-btn-info" data-ng-click="other_link_edit_cancel()">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="other_link_taber" data-uk-tab="{connect:'#tab_other_link'}">
+                                <li class="uk-active view"><a href="#">View</a></li>
+                                <li><a href="#">Add new</a></li>
+                                <li class="uk-disabled edit"><a href="#">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Copyright section --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_copyright_section" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Copyright text</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_copyright_section.copyright_text))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Message</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_copyright_section.message))</span>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Terms & condition link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_copyright_section.terms_and_condition_link))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Privacy policy link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_copyright_section.privacy_policy_link))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Helpline link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_copyright_section.helpline_link))</span>
+                                            </div>
+                                        </li>
+
+
+
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="about_page_copyright_section uk-margin-top uk-margin-bottom" data-ng-submit="about_page_copyright_section_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Copyright text</label>
+                                                        <input class="md-input" type="text" name="copyright_text" value="((software.about_page_copyright_section.copyright_text))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Footer message</label>
+                                                        <input class="md-input" type="text" name="message" value="((software.about_page_copyright_section.message))">
+                                                    </div>
+
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Terms & condition link</label>
+                                                        <input class="md-input" type="text" name="terms_and_condition_link" value="((software.about_page_copyright_section.terms_and_condition_link))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Privacy policy link</label>
+                                                        <input class="md-input" type="text" name="privacy_policy_link" value="((software.about_page_copyright_section.privacy_policy_link))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Helpline link</label>
+                                                        <input class="md-input" type="text" name="helpline_link" value="((software.about_page_copyright_section.helpline_link))">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_copyright_section'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="about_page_copyright_section_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Menu --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_menu" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list md-list-addon md-list-right" style="min-height: 300px">
+                                        <li class="menu-item" ng-repeat="item in menu"  data-image-id="((item.id))">
+                                            <div class="md-list-addon-element" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
+                                                <i class="md-icon material-icons">&#xE5D4;</i>
+                                                <div class="uk-dropdown uk-dropdown-small">
+                                                    <ul class="uk-nav">
+                                                        <li><a href="#" data-ng-click="menu_edit($event)"><i class="material-icons uk-margin-small-right">&#xE150;</i> Edit</a></li>
+                                                        <li><a href="#" data-ng-click="menu_delete($event)"><i class="material-icons uk-margin-small-right">&#xE872;</i> Remove</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">((item.name))</span>
+                                                <span class="uk-text-small uk-text-muted">((item.link))</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="menu-add-form uk-margin-top uk-margin-bottom" data-ng-submit="new_menu_submit()" id="form">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>name</label>
+                                                        <input class="md-input" type="text" name="name">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>link</label>
+                                                        <input class="md-input" type="text" name="link">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save_and_new">Save</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+                                <li>
+                                    <form class="menu-edit-form uk-margin-top uk-margin-bottom" data-ng-submit="edit_menu_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>name</label>
+                                                        <input class="md-input" type="text" name="name" value="((edit_content.name))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>link</label>
+                                                        <input class="md-input" type="text" name="link" value="((edit_content.link))>">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="button"  class="md-btn md-btn-info" data-ng-click="menu_edit_cancel()">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="menu_taber" data-uk-tab="{connect:'#tab_menu'}">
+                                <li class="uk-active view"><a href="#">View</a></li>
+                                <li><a href="#">Add new</a></li>
+                                <li class="uk-disabled edit"><a href="#">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div id="custom-ligthbox" class="uk-modal">
+    <div class="uk-modal-dialog uk-modal-dialog-lightbox uk-modal-dialog-large uk-slidenav-position">
+        <a href="" class="uk-modal-close uk-close uk-close-alt"></a>
+        <div id="lightbox-content"></div>
+    </div>
+</div>
+
+<script id="lightbox-template-content" type="text/x-handlebars-template">
+    <div class="uk-grid uk-grid-collapse">
+        <div class="uk-width-medium-2-3 uk-text-center">
+            <div class="uk-position-relative uk-display-inline-block">
+                <img src="{{ image }}" alt="" class="custom-lightbox-image">
+                <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-previous uk-hidden-touch"></a>
+                <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-next uk-hidden-touch"></a>
+            </div>
+        </div>
+        <div class="uk-width-medium-1-3">
+            <div class="uk-modal-aside">
+                <article class="uk-comment">
+                    <header class="uk-comment-header">
+                        <h4 class="uk-comment-title">{{ heading }}</h4>
+                        <div class="uk-comment-meta">{{time}}</div>
+                    </header>
+                    <div class="uk-comment-body">
+                        <p>{{ description }}</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</script>
+
+
+<div id="team-custom-ligthbox" class="uk-modal">
+    <div class="uk-modal-dialog uk-modal-dialog-lightbox uk-modal-dialog-large uk-slidenav-position">
+        <a href="" class="uk-modal-close uk-close uk-close-alt"></a>
+        <div id="team-lightbox-content"></div>
+    </div>
+</div>
+
+<script id="team-lightbox-template-content" type="text/x-handlebars-template">
+    <div class="uk-grid uk-grid-collapse">
+        <div class="uk-width-medium-2-3 uk-text-center">
+            <div class="uk-position-relative uk-display-inline-block">
+                <img src="{{ image }}" alt="" class="custom-lightbox-image">
+                <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-previous uk-hidden-touch"></a>
+                <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-next uk-hidden-touch"></a>
+            </div>
+        </div>
+        <div class="uk-width-medium-1-3">
+            <div class="uk-modal-aside">
+                <article class="uk-comment">
+                    <header class="uk-comment-header">
+                        <h4 class="uk-comment-title">{{ name }}</h4>
+                        <div class="uk-comment-meta">{{designation_name}}</div>
+                    </header>
+                    <div class="uk-comment-body">
+                        <ul class="md-list">
+                            <li>
+                                <div class="md-list-content">
+                                    <span class="md-list-heading">Email</span>
+                                    <span class="uk-text-small uk-text-muted uk-text-truncate">{{email}}</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="md-list-content">
+                                    <span class="md-list-heading">Mobile</span>
+                                    <span class="uk-text-small uk-text-muted">{{mobile}}</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="md-list-content">
+                                    <span class="md-list-heading">Descriptions</span>
+                                    <span class="uk-text-small uk-text-muted">{{description}}</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script type="price-plan-features" class="price-plan-features-template">
+    <h4>Plan features</h4>
+    {{#if this.length}}
+        {{#each this}}
+        <div class="uk-grid form_section" id="d_form_row">
+            <div class="uk-width-1-1">
+                <div class="uk-input-group">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-1">
+                            <label>Enter Feature</label>
+                            <input class="md-input" type="text" name="features[]" value="{{this}}" >
+                        </div>
+                    </div>
+                    <span class="uk-input-group-addon">
+                        <span class="uk-input-group-addon">
+                            {{#if @last}}
+                            <a href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>
+                            {{else}}
+                            <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                            {{/if}}
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    {{else}}
+    <div class="uk-grid form_section" id="d_form_row">
+        <div class="uk-width-1-1">
+            <div class="uk-input-group">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1">
+                        <label>Enter Feature</label>
+                        <input class="md-input" type="text" name="notes[]" value="" >
+                    </div>
+                </div>
+                <span class="uk-input-group-addon">
+                    <span class="uk-input-group-addon">
+                        <a href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>
+                    </span>
+                </span>
+            </div>
+        </div>
+    </div>
+    {{/if}}
+</script>
