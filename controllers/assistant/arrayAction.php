@@ -120,4 +120,14 @@ class ArrayAction
         }
         return $list;
     }
+    function merge_return_objects($object_data,$object_data_2){
+        $status = $object_data['status'];
+        $errors = array_merge($object_data['errors'],$object_data_2['errors']);
+        $messages = array_merge($object_data['messages'],$object_data_2['messages']);
+        $object_data = array_merge($object_data,$object_data_2);
+        $object_data['status'] = $status;
+        $object_data['errors'] = $errors;
+        $object_data['messages'] = $messages;
+        return $object_data;
+    }
 }

@@ -233,6 +233,14 @@ class Crud
             throw new Exception($error_info);
         }
     }
-
+    function sql_in_maker($list){
+        $list = array_unique($list);
+        $ids_for_join = array();
+        foreach ($list as $item){
+            $ids_for_join[] = "'".$item."'";
+        }
+        $join_ids = join(",",$ids_for_join);
+        return $join_ids;
+    }
 
 }

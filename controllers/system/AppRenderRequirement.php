@@ -1,0 +1,49 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/6/2021
+ * Time: 7:28 PM
+ */
+
+class AppRenderRequirement
+{
+    public $is_main_domain = 1;
+    public $main_domain = "royal-group-localhost.com";
+    public $site_protocol = "80";
+    public $sub_domain = null;
+    public $company_balance = 1;
+    public $accounts_map = 0;
+    public $accounts_category = 0;
+    public $sales_taxes_category_id = 0;
+    public $id_types = array();
+    public $id_type_option = array();
+    public $member_id_prefix = array();
+    public $referral_token = '';
+    public $permission_parts = array();
+    public $software_info = array();
+    public $user_settings = array();
+    public $document_types = array();
+    public $cron_types = array();
+    public $bank_cash_types = array();
+    public $payment_modes = array();
+    public $logged_user;
+    public $logged_user_id;
+    public $logged_customer_id;
+    public $activate_worker;
+    public $logged_branch_id;
+    public $branches = array();
+    public $last_activate_branch;
+    public $logged_branch;
+    public $status = 0;
+
+    function get(){
+        $return_object = array(
+            "status" => 1,
+            "errors" => array(),
+            "messages" => array()
+        );
+        $return_object['basic_info'] = get_object_vars($this);
+        return $return_object;
+    }
+}

@@ -2,8 +2,7 @@
     require_once(project_root."/controllers/installer/db-config.php");
     use Rah\Danpu\Dump;
     use Rah\Danpu\Import;
-    use DeviceDetector\DeviceDetector;
-    use DeviceDetector\Parser\Device\DeviceParserAbstract;
+
     class common extends db
     {
         protected $host_of_db;
@@ -759,127 +758,8 @@
 
 
 
-        function assign_device(){
-
-            $result = "";
-            if (isset($_SESSION['logged_user_id'])){
-                $user_id = $_SESSION['logged_user_id'];
-                $controller_info = $this->retriever("controllers","*","where user_id = :user_id",array(
-                    ":user_id" => $user_id
-                ));
-
-                if ($controller_info){
-                    $maximum_device_allow = $controller_info['maximum_device_allow'];
-
-                    $ip = $this->getRealIpAddr();
-                    DeviceParserAbstract::setVersionTruncation(DeviceParserAbstract::VERSION_TRUNCATION_NONE);
-
-                    $userAgent = $_SERVER['HTTP_USER_AGENT']; // change this to the useragent you want to parse
-
-                    $dd = new DeviceDetector($userAgent);
-
-                    $dd->parse();
-
-                    if (!$dd->isBot()) {
-                        $clientInfo = $dd->getClient();
-                        $osInfo = $dd->getOs();
-                        $device_type = $dd->getDeviceName();
-                        $device_name = $osInfo['name'];
-                        $version = $osInfo['version'];
-                        $platform = $osInfo['platform'];
-                        $brand = $dd->getBrandName();
-                        $model = $dd->getModel();
-                        $client_type = $clientInfo['type'];
-                        $client_name = $clientInfo['name'];
-
-                        $device_info = array(
-                            ":user_id" => $user_id,
-                            ":ip" => $ip ? $ip : "",
-                            ":name" => $device_name ? $device_name : "",
-                            ":brand_name" => $brand ? $brand : "",
-                            ":model_number" => $model ? $model : "",
-                            ":type" => $device_type ? $device_type : "",
-                            ":version" => $version ? $version : "",
-                            ":platform" => $platform ? $platform : "",
-                            ":client_type" => $client_type ? $client_type : "",
-                            ":client_name" => $client_name ? $client_name : "",
-                        );
-                        //check if exist
-                        $check_sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
-                        type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
-                        active != :delete";
-                        $check_sql_data = $device_info;
-                        $get_data = $this->retriever("devices","id",$check_sql,array_merge($check_sql_data,array(":delete" => 2)));
-
-                        if (!$get_data){
-                            if ($this->id_type_name($user_id) != "system_designer"){
-                                $before_assigned_devices = $this->retriever("devices","id","where user_id = :user_id and active != :delete",array(
-                                    ":user_id" => $user_id,
-                                    ":delete" => 2
-                                ),true);
-                                if (count($before_assigned_devices) >= $maximum_device_allow){
-                                    /// suspend user
-                                    try{
-                                        $update = $this->modifier("controllers","active = :active where user_id = :user_id",array(
-                                            ":user_id" => $user_id,
-                                            ":active" => 0
-                                        ));
-                                        if (!$update){
-                                            throw new Exception("Status change failed of logged user");
-                                        }
-                                    }catch (Exception $exception){
-
-                                    }
-                                    
-                                    throw new Exception("You are not allowed for this device!<br> Contact your IT Admin.");
-                                }
-                            }
 
 
-                            $columns = "user_id,ip,name,brand_name,model_number,type,version,platform,client_type,client_name,time,active";
-                            $values = ":user_id,:ip,:name,:brand_name,:model_number,:type,:version,:platform,:client_type,:client_name,:time,:active";
-
-                            $data = array_merge($device_info,array(
-                                ":time" => $this->custom_time(),
-                                ":active" => 1
-                            ));
-                            try{
-                                $creator= $this->creator("devices",$columns,$values,$data);
-                                if ($creator){
-                                    $result = $this->connection->lastInsertId();
-                                }
-                            }catch (Exception $exception){
-                            }
-                        }
-                        else{
-                            $result = $get_data['id'];
-                        }
-
-                    }
-                }
-
-
-            }
-            return $result;
-
-        }
-        function error_in_object($object_data){
-            $result = false;
-            if ($object_data['errors'] or $object_data['messages']){
-                $result = true;
-            }
-            return $result;
-        }
-        function merge_return_objects($object_data,$object_data_2){
-            $status = $object_data['status'];
-            $errors = array_merge($object_data['errors'],$object_data_2['errors']);
-            $messages = array_merge($object_data['messages'],$object_data_2['messages']);
-            $object_data = array_merge($object_data,$object_data_2);
-            $object_data['status'] = $status;
-            $object_data['errors'] = $errors;
-            $object_data['messages'] = $messages;
-            return $object_data;
-        }
 
 
         function get_flat_rate($item_info){
@@ -4817,15 +4697,7 @@
             }
             return $payment_amount;
         }
-        function sql_in_maker($list){
-            $list = array_unique($list);
-            $ids_for_join = array();
-            foreach ($list as $item){
-                $ids_for_join[] = "'".$item."'";
-            }
-            $join_ids = join(",",$ids_for_join);
-            return $join_ids;
-        }
+
 
         function number_provider_of_query_data($sql_data,$remove_id_column=false){
             $array_number_fields = array("active","authorization_status","id","online_sync","signature_switch",
