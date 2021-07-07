@@ -1,17 +1,6 @@
 <?php
     require_once(project_root."controllers/packages/vendor/autoload.php");
     class retrieve{
-        public $connection_status;
-        public $common;
-        public $initial_data;
-        function __construct($connection_object = null)
-        {
-            $common = new common($connection_object);
-            $initial = new initial_data($connection_object);
-            $this->common = $common;
-            $this->initial_data = $initial;
-            $this->connection_status = $common->connection_status;
-        }
 
         function basic_info(){
             $return_object = array(
@@ -659,6 +648,7 @@
 
         function main_menus(){
             $menus = array();
+
             if (isset($_SESSION['logged_user_id'])){
                 $logged_user_id = $_SESSION['logged_user_id'];
                 if ($logged_user_id){

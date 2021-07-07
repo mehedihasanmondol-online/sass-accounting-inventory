@@ -36,7 +36,7 @@ class Setting extends CommonAssistant
             ":source" => "",
         );
 
-        $columns = $this->crud->columns_by_model(new System\Setting\Model\SettingView());
+        $columns = $this->crud->columns_by_model(new System\Setting\Model\SettingView);
         $find = $this->crud->retriever("settings",$columns,$sql,$sql_data,true);
 
         $decoder = new TableDataDecoder();

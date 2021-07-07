@@ -11,7 +11,7 @@ class Client
     public $serverAssistant;
     function __construct()
     {
-        $this->serverAssistant = new server();
+        $this->serverAssistant = new Server();
     }
 
     function main_domain(){

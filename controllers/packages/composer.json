@@ -25,7 +25,16 @@
     },
     "autoload": {
         "classmap": [
-            "../handler/","other/"
+            "../handler/","other/",
+            "../app/",
+            "../assistant/",
+            "../authentication/",
+            "../middleware/",
+            "../record/",
+            "../share/",
+            "../system/",
+            "../../models/",
+            "../installer/"
         ]
     }
 }

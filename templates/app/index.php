@@ -1,22 +1,22 @@
 <?php
     $software_title = "";
     $software_favicon = "";
-    require_once(project_root."controllers/packages/vendor/autoload.php");
+    require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
     $request_page = $_SERVER['REQUEST_URI'];
     $request_page = trim($request_page,"/");
     $explode_page = explode("/",$request_page);
     $root_page = $explode_page[0];
-    $info = $retriever;
-    $protocol = $common->site_protocol();
-    $main_domain = $common->main_domain();
-    $app_sub_domain = $common->app_sub_domain();
-    $sub_domain = $common->sub_domain();
 
-    $software_info = $info->software_info();
+    $server_instance = new Server();
+    $page_instance = new Page();
+    $array_instance = new ArrayAction();
+    $protocol = $server_instance->site_protocol();
+    $main_domain = $client->main_domain();
+
+
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
-    $user_settings = $info->settings_by_controller();
-    $software_offline_switch = $user_settings['offline']['active'];
+    $software_offline_switch = 0;
     if ($_SERVER['SERVER_NAME'] != "localhost"){
         $https = $software_info['https'];
         if ($https){
@@ -32,9 +32,10 @@
 
     $server_name = $_SERVER['SERVER_NAME'];
     /// is unlogged user redirect login page
-    $logged_user_id = $common->logged_user_id();
+    $logged_user_id = $client->logged_user_id();
 
-    if (!$common->is_public_page($_SERVER['REQUEST_URI'])){
+
+    if (!$page_instance->is_public_page($_SERVER['REQUEST_URI'])){
         if (!$logged_user_id){
             $location = $protocol."://".$main_domain."/login";
             header("location:$location");
@@ -43,7 +44,7 @@
 
     }
 
-    $browser_name = $common->getBrowser()['name'];
+    $browser_name = $client->getBrowser()['name'];
     $compress = 1;
     $local_servers = array(
         "niramoy-localhost.com",
@@ -53,7 +54,7 @@
 
 
 //    if (strlen($common->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
-    if (strlen($common->index_number_in_list($local_servers,$server_name))){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name))){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -71,7 +72,7 @@
         <meta name="msapplication-tap-highlight" content="no"/>
         <meta name="theme-color" content="#2196f3"/>
         <title><?php echo $software_title ?></title>
-        <base href="<?php echo project_base;?>"/>
+        <base href="<?php echo PROJECT_BASE;?>"/>
         <link rel="icon" href="<?php echo $software_favicon ?>">
         <link rel="apple-touch-icon" href="static/app/assets/icons/niramoy/icon-192x192.png">
         <style>

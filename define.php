@@ -41,9 +41,8 @@
     $client = new Client();
     define("SUB_DOMAIN",null);
     define("MAIN_DOMAIN",$client->main_domain());
-
-    $retriever = new retrieve();
-    $software_info = $retriever->software_info();
+    $setting_instance = new Setting();
+    $software_info = $setting_instance->get();
     if ($software_info){
         if (isset($software_info['time_zone'])){
             $timezone = $software_info['time_zone'];
