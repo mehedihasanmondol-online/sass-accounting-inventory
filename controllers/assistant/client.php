@@ -35,6 +35,9 @@ class Client
         }
         return $server_name;
     }
+    function is_main_domain(){
+        return true;
+    }
     function getBrowser()
     {
         $u_agent = $_SERVER['HTTP_USER_AGENT'];

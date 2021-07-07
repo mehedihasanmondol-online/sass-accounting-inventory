@@ -1,0 +1,106 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/7/2021
+ * Time: 8:00 PM
+ */
+
+class Profile extends CommonAssistant
+{
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    function controller_info($user_id,$member_id = false){
+        $id_generate_instance = new IdGenerator();
+        $menu_instance = new Menu();
+        $sql = "left join tags as des on des.id=controllers.designation 
+            left join tags as blood on blood.id=controllers.blood_group 
+            left join tags as department on department.id=controllers.department 
+            left join referrer_tokens on referrer_tokens.user_id = controllers.user_id 
+              where controllers.id > :id 
+              ";
+        $data = array(
+            ":id" => 0,
+        );
+        if ($member_id){
+            $sql .= " and controllers.member_id = :member_id";
+            $data[':member_id'] = $user_id;
+        }
+        else{
+            $sql .= " and controllers.user_id = :user_id";
+            $data[':user_id'] = $user_id;
+        }
+
+        $columns = "controllers.*,
+            des.tag as designation,
+            des.id as designation_id,
+            blood.tag as blood_group,
+            blood.id as blood_group_id,
+            department.tag as department,referrer_tokens.token,
+            department.id as department_id";
+        $user_info = $this->crud->retriever("controllers",$columns,$sql,$data);
+        if ($user_info){
+            unset($user_info['password']);
+            $user_id = $user_info['user_id'];
+            $mobile_number = $user_info['mobile'];
+            if (strlen($mobile_number) == 10){
+                $user_info['mobile'] = "0".$mobile_number;
+            }
+            /// check the user type admin possibility. if its true , then get access menus and permission part rights
+
+            ///get access menus
+            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
+            $sql_data = array(
+                ":user_id" => $user_id,
+                ":type" => "access_menu",
+                ":type_option" => "admin",
+                ":active" => 1
+            );
+            $access_menus = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $user_info["access_menus"] = $access_menus;
+
+            $user_id_type_name = $id_generate_instance->id_type_name($user_id);
+            if ($user_id_type_name){
+                if ($user_id_type_name != "admin" and $user_id_type_name != "system_designer"){
+                    $estimate_menus = $menu_instance->estimated_access_menus($user_id_type_name);
+                    $access = array();
+                    foreach ($estimate_menus as $menu){
+                        $menu_id = $menu['id'];
+                        $access[] = array(
+                            "value" => $menu_id
+                        );
+                    }
+                    $user_info["access_menus"] = $access;
+                }
+            }
+
+            ///get permission part
+            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
+            $sql_data = array(
+                ":user_id" => $user_id,
+                ":type" => "permission_part",
+                ":type_option" => "admin",
+                ":active" => 1
+            );
+            $permission_parts = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $user_info["permission_parts"] = $permission_parts;
+
+            ///get permission branches
+            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
+            $sql_data = array(
+                ":user_id" => $user_id,
+                ":type" => "permission_branch",
+                ":type_option" => "admin",
+                ":active" => 1
+            );
+            $permission_branches = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $user_info["permission_branches"] = $permission_branches;
+
+            return $user_info;
+        }
+        return array();
+    }
+}

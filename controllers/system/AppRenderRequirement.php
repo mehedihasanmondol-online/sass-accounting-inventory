@@ -37,12 +37,32 @@ class AppRenderRequirement
     public $logged_branch;
     public $status = 0;
 
+    public function __construct()
+    {
+        $client_instance = new Client();
+        $id_generate_instance = new IdGenerator();
+        $setting_instance = new Setting();
+        $document_instance = new Document();
+        $bank_cash_instance = new BankCash();
+
+        $this->is_main_domain = $client_instance->is_main_domain();
+        $this->main_domain = $client_instance->main_domain();
+        $this->id_types = $id_generate_instance->id_type();
+        $this->id_type_option = $id_generate_instance->id_type_option();
+        $this->member_id_prefix = $id_generate_instance->member_id_prefix();
+        $this->software_info = $setting_instance->get();
+        $this->document_types = $document_instance->document_types();
+        $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
+
+    }
+
     function get(){
         $return_object = array(
             "status" => 1,
             "errors" => array(),
             "messages" => array()
         );
+
         $return_object['basic_info'] = get_object_vars($this);
         return $return_object;
     }

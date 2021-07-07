@@ -1,5 +1,4 @@
 <?php
-    require_once(project_root."controllers/packages/vendor/autoload.php");
     use MatthiasMullie\Minify;
     use Rah\Danpu\Dump;
     use Rah\Danpu\Export;

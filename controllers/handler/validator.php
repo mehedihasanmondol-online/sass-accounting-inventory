@@ -1,5 +1,5 @@
 <?php
-    require_once(project_root."controllers/packages/vendor/autoload.php");
+
     use Rakit\Validation\Validator;
     use Rakit\Validation\Rule;
     class data_validator{

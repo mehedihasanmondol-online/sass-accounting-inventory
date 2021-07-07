@@ -1,5 +1,4 @@
 <?php
-    require_once(project_root."controllers/packages/vendor/autoload.php");
     class modify{
         public $common;
         public $validator;

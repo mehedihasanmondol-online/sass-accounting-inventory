@@ -1,5 +1,4 @@
 <?php
-    require_once(project_root."/controllers/installer/db-config.php");
     use Rah\Danpu\Dump;
     use Rah\Danpu\Import;
 
@@ -17,68 +16,6 @@
 
         function __construct($connection_object=null)
         {
-//            global $db_host, $db_name, $db_password, $db_user_name;
-            $this->host_of_db = $this->db_host;
-            $this->name_of_db = $this->db_name;
-            $this->name_of_db_user = $this->db_user_name;
-            $this->password_of_user = $this->db_password;
-            if ($this->is_localhost()){
-                $local_db_info = new local_db();
-                $this->host_of_db = $local_db_info->db_host;
-                $this->name_of_db = $local_db_info->db_name;
-                $this->name_of_db_user = $local_db_info->db_user_name;
-                $this->password_of_user = $local_db_info->db_password;
-            }
-            elseif ($_SERVER['HTTP_HOST'] == "digitcare.xyz" and $this->is_online_host()){
-                $test_db_info = new online_test_db();
-                $this->host_of_db = $test_db_info->db_host;
-                $this->name_of_db = $test_db_info->db_name;
-                $this->name_of_db_user = $test_db_info->db_user_name;
-                $this->password_of_user = $test_db_info->db_password;
-            }
-            
-
-            $this->initial_data = new initial_data();
-            /// main domain connection
-            try {
-                $main_domain_pdo = new PDO("mysql:host=$this->host_of_db;dbname=$this->name_of_db", $this->name_of_db_user, $this->password_of_user);
-//                $pdo->exec("set names utf8");
-//                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                $this->main_domain_connection = $main_domain_pdo;
-                $this->connection = $this->main_domain_connection;
-            } catch (PDOException $e) {
-                $this->connection_status = 0;
-//                die("connection off");
-            }
-            $sub_domain = $this->sub_domain();
-            if ($sub_domain){
-                $sub_domain_info = $this->sub_domain_info($sub_domain);
-                if ($sub_domain_info){
-                    try {
-                        $sub_domain_host = $sub_domain_info['db_host'];
-                        $sub_domain_db_name = $sub_domain_info['db_name'];
-                        $sub_domain_db_user_name = $sub_domain_info['db_user_name'];
-                        $sub_domain_db_password = $sub_domain_info['db_password'];
-                        $sub_domain_pdo = new PDO("mysql:host=$sub_domain_host;dbname=$sub_domain_db_name", $sub_domain_db_user_name, $sub_domain_db_password);
-                        //                $pdo->exec("set names utf8");
-                        //                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                        $this->sub_domain_connection = $sub_domain_pdo;
-                        $this->connection = $this->sub_domain_connection;
-                    } catch (PDOException $e) {
-                        //                die("connection off");
-                    }
-                }
-                else{
-                    die("Sub domain info undefined");
-                }
-
-            }
-
-            if ($connection_object){
-                $this->connection = $connection_object;
-            }
-
-
         }
 
 
@@ -519,30 +456,7 @@
         }
 
 
-        function is_main_domain(){
-            $result = false;
-            $sub_domain = $this->sub_domain();
-            if (!$sub_domain){
-                if (isset($_SESSION['is_main_domain'])){
-                    if ($_SESSION['is_main_domain']){
-                        $result = true;
-                    }
-                }
-                else{
-                    if (!$this->is_domain_adjustment()){
-                        $result = true;
-                        $_SESSION['is_main_domain'] = true;
-                    }
-                    else{
-                        $_SESSION['is_main_domain'] = false;
-                    }
-                }
 
-            }
-
-
-            return $result;
-        }
 
 
 

@@ -20,6 +20,7 @@ class Setting extends CommonAssistant
     public $construction_mode;
     public $https = 0;
     public $host_manager = 'vesta';
+    public $multiple_branch = 1;
     function __construct()
     {
         parent::__construct();
