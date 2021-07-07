@@ -2461,9 +2461,9 @@
             $sql_retrieve_data = array();
             $common = $this->common;
             $software_info = array(
-                "title" => "Erp from page71.org",
+                    "title" => "Erp from page71.org",
                 "currency" => "$",
-                "time_zone" => "Asia/Dhaka",
+                "time_zonetime_zone" => "Asia/Dhaka",
                 "time_format" => "d m Y",
                 "logo" => "static/app/assets/img/default/no-image.png",
                 "login_banner" => "static/app/assets/img/default/no-image.png",

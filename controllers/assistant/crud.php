@@ -242,5 +242,13 @@ class Crud
         $join_ids = join(",",$ids_for_join);
         return $join_ids;
     }
+    function columns_by_model($model_class){
+        $vars = get_class_vars($model_class);
+        $columns = array();
+        foreach ($vars as $key => $value){
+            $columns[] = $value;
+        }
+        return join(", ",$columns);
+    }
 
 }

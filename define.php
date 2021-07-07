@@ -27,19 +27,20 @@
     }
 
     //define the project root for all file access correctly reference by project_root
-    define("project_root",__DIR__."/");
+    define("PROJECT_ROOT",__DIR__."/");
     // define base for angular js file system and homepage static files
     $root_info = get_base_url(NULL, NULL, TRUE);
     $base = $root_info['path'];
     if (!$base){
         $base = "/";
     }
-    define("project_base",$base);
+
+    define("PROJECT_BASE",$base);
     /// load autoload for timezone
-    require_once project_root."controllers/packages/vendor/autoload.php";
-    $common = new common();
-    define("sub_domain",$common->sub_domain());
-    define("main_domain",$common->main_domain());
+    require_once PROJECT_ROOT."controllers/packages/vendor/autoload.php";
+    $client = new Client();
+    define("SUB_DOMAIN",null);
+    define("MAIN_DOMAIN",$client->main_domain());
 
     $retriever = new retrieve();
     $software_info = $retriever->software_info();

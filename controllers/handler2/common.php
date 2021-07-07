@@ -5013,67 +5013,7 @@
 
 
 
-        function settings_merge($new_db_settings_result,$default_settings=array()){
-            $software_info = $default_settings;
-            if (!$default_settings){
-                $retriever = new retrieve($this->connection);
-                $default_settings = $retriever->software_info(true);
-            }
-            $number_params = array(
-                "https",
-                "recurring_service",
-                "service_notification",
-                "due_notification",
-                "multiple_branch",
-                "pos",
-                "about_page_default_price_plan",
-            );
-            $json_params = array(
-                "construction_mode",
-                "referral_bonus",
-                "sms",
-                "invoice_bill_options",
-                "required_documents",
-                "document_authorization",
-                "pos_print_width",
-                "about_page_rsc",
-                "about_page_seo",
-                "about_page_footer_links",
-                "about_page_socials",
-                "pos_print_notes",
-                "about_page_attention",
-                "pos_print_logo",
-                "offline",
-                "balance_sheet_template",
-                "cash_flow_template",
-                "store_account_template",
-                "about_page_banner",
-                "about_page_text_section_1",
-                "about_page_text_section_2",
-                "about_page_contact",
-                "about_page_copyright_section",
-            );
-            foreach ($default_settings as $key => $value){
-                $filter_keys = array(
-                    "type" => "software_".$key
-                );
-                $filter = $this->filter_in_array($new_db_settings_result,$filter_keys,false);
-                if($filter){
-                    if(strlen($this->index_number_in_list($number_params,$key))){
-                        $software_info[$key] = floatval($filter['value']);
-                    }
-                    elseif(strlen($this->index_number_in_list($json_params,$key))){
-                        $software_info[$key] = json_decode($filter['value'],true);
-                    }
-                    else{
-                        $software_info[$key] = $filter['value'];
-                    }
 
-                }
-
-            }
-            return $software_info;
-        }
 
         function customer_vendor_item_assign($item_ids,$customer_vendor_id){
             $return_object = array(
