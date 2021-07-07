@@ -5968,7 +5968,7 @@ Models.retrieve_data = function ($http, collection_name, query,call_back,option=
     let form_data = Models.form_data_maker("", extra_data);
     Models.$http($http,form_data,function (response,status) {
         call_back(response,status);
-    })
+    },)
 };
 
 Models.request_sender = function ($http,type,function_name,call_back,parameteres = [],other_feature={},$scope=null) {

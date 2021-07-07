@@ -1,11 +1,6 @@
 <?php
     require_once(project_root."controllers/packages/vendor/autoload.php");
     class passed{
-
-        protected $validator;
-        public $common;
-        public $retriever;
-        public $other;
         function __construct($connection_object = null)
         {
             $db = new common($connection_object);
@@ -14111,41 +14106,8 @@
         }
 
         function add_routed_history(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            $logged_user_id = $common->logged_user_id();
-            $page_name = "";
-            if (isset($_REQUEST['page'])){
-                $page_name = $_REQUEST['page'];
-            }
-
-            if ($logged_user_id && $page_name){
-                $columns = "user_id,page,time,active";
-                $values = ":user_id,:page,:time,:active";
-                try {
-                    $save = $common->creator("routed_history",$columns,$values,array(
-                        ":user_id" => $logged_user_id,
-                        ":page" => $page_name,
-                        ":time" => $common->custom_time(),
-                        ":active" => 1
-                    ));
-                    if ($save){
-                        $return_object['status'] = 1;
-                    }
-                    else{
-                        $return_object['errors'][] = "Routed history not saved";
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = $exception->getMessage();
-                }
-            }
-
-
-            return $return_object;
+            $request_instance = new Route();
+            return $request_instance->add_routed_history();
         }
 
 
