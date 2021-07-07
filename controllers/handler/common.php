@@ -2,8 +2,7 @@
     require_once(project_root."/controllers/installer/db-config.php");
     use Rah\Danpu\Dump;
     use Rah\Danpu\Import;
-    use DeviceDetector\DeviceDetector;
-    use DeviceDetector\Parser\Device\DeviceParserAbstract;
+
     class common extends db
     {
         protected $host_of_db;
@@ -81,20 +80,7 @@
 
 
         }
-        function vesta_info(){
-            return array(
-                "domain" => "psoft.win",
-                "user" => "admin",
-                "password" => "asha9130261",
-            );
-        }
-        function cpanel_info(){
-            return array(
-                "domain" => "salamnbrothers.com",
-                "user" => "salam2brother",
-                "password" => "J[m%zn?yyL!u",
-            );
-        }
+
 
         function db_info(){
             $info = array(
@@ -122,26 +108,7 @@
             }
             return $info;
         }
-        function aasort (&$array, $key) {
-            $sorter=array();
-            $ret=array();
-            reset($array);
-            foreach ($array as $ii => $va) {
-                $sorter[$ii]=$va[$key];
-            }
-            asort($sorter);
-            foreach ($sorter as $ii => $va) {
-                $ret[$ii]=$array[$ii];
-            }
-            $array=$ret;
-        }
-        function aasort_by_order ($array,$key,$order="asc") {
-            $this->aasort($array,$key);
-            if ($order == "desc"){
-                $array = array_reverse($array);
-            }
-            return $array;
-        }
+
 
 
         function import_customer_db($sub_domain,$db_host="",$db_user_name="",$db_password="",$db_engine="mysql"){
@@ -493,24 +460,6 @@
             return $result;
         }
 
-        function is_localhost(){
-            $result = false;
-            $server_address = $_SERVER['SERVER_ADDR'];
-            if ($server_address == "127.0.0.1" or $server_address == "::1" ){
-                $result = true;
-            }
-            else{
-                $explode_server_address = explode(".",$server_address);
-                if (count($explode_server_address) >= 2){
-                    if ($explode_server_address[0].".".$explode_server_address[1] == "192.168"){
-                        $result = true;
-                    }
-                }
-            }
-
-
-            return $result;
-        }
 
         function is_online_host(){
             $result = false;
@@ -595,37 +544,8 @@
             return $result;
         }
 
-        function main_domain(){
-            $server_name = $_SERVER['SERVER_NAME'];
-            /// remove (www.) if available of this name string
-            $server_name = preg_replace("/www\./","",$server_name,1);
-            /// devide name string
-            $explode = explode(".",$server_name);
-            /// is sub domain available ? if explode count = 3 then its true or false
-            if (count($explode) == 3){
-                $sub_domain = $explode[0];
-                // remove sub domain part
-                $server_name = preg_replace("/".$sub_domain."\./","",$server_name,1);
-            }
 
-            if($this->site_port() != 80 && $this->site_port() != 443){
-                $server_name .= ":".$this->site_port();
-            }
-            return $server_name;
-        }
 
-        function site_protocol(){
-            $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
-            return $protocol;
-        }
-        function site_port(){
-            $port = 80;
-            if (isset($_SERVER['SERVER_PORT'])){
-                $port = $_SERVER['SERVER_PORT'];
-            }
-
-            return $port;
-        }
 
 
         function sub_domain_session_add($sub_domain,$db_host,$db_name,$db_user_name,$db_password,$referral_token,$db_engine,$force=true){
@@ -661,97 +581,18 @@
             }
 
         }
-        function date_difference($start_date,$end_date,$format="Minute %i : Seconds %s"){
-            $start_date = new DateTime($start_date);
-            $end_date = new DateTime($end_date);
-            $day_difference = $end_date->diff($start_date)->format($format);
-            return $day_difference;
-        }
-        function age_calculator($birth_date){
-            $age = $this->date_difference($birth_date,date("Y-m-d"),"%y,%m,%d");
-            $age_data = array();
-            $age_parts = explode(",",$age);
-            if ($age_parts[0]){
-                $age_data[] = $age_parts[0]." Year ";
-            }
-            if ($age_parts[1]){
-                $age_data[] = $age_parts[1]." Month";
-            }
-            if ($age_parts[2]){
-                $age_data[] = $age_parts[2]." Day ";
-            }
-            return  join(" ",$age_data);
-        }
 
-        function next_recurring_date($start_date,$current_date,$days_of_period){
-            $day_difference = $this->date_difference($start_date,$current_date);
-            $range = ceil($day_difference / $days_of_period);
-            if (!$range){
-                $range = 1;
-            }
-            $start_date = $start_date." "."00:00:00";
-            $next_date = "0000-00-00";
-            for ($i = 1; $i <= $range; $i++){
-                $next_date = $this->next_time($days_of_period,0,0,"Y-m-d",$start_date);
-                $start_date = $next_date." "."00:00:00";
-            }
-            return $next_date;
-        }
 
-        function custom_time(){
-            return date("Y-m-d H:i:s");
-        }
-        function am_pm_time_format($time){
-            $result = 0;
-            $explode = explode(" ",$time);
-            if (count($explode) == 2){
-                $result = $time;
-            }
-            else{
-                $default_format = date("Y-m-d ".$time.":00");
-                $result = $this->text_date_time("h:i A",$default_format);
-            }
-            return  $result;
-        }
 
-        function first_date_of_date($date){
-            $d = new DateTime($date);
-            $d->modify('first day of this month');
-            return $d->format('Y-m-d');
-        }
-        function last_date_of_date($date){
-            $d = new DateTime($date);
-            $d->modify('last day of this month');
-            return $d->format('Y-m-d');
-        }
 
-        function number_from_text($str,$multiple=false){
-            $d = preg_match_all("/-?\d+\.?\:?\d*/",$str,$matches);
-            $data = $matches[0];
-            if (!$multiple){
-                if ($data){
-                    return $data[0];
-                }
-                else{
-                    return false;
-                }
-            }
-            return $data;
-        }
 
-        function string_from_text($str,$multiple=false){
-            $d = preg_match_all("/[^0-9]+(?<!:)(?<!\.)[^0-9]?/",$str,$matches);
-            $data = $matches[0];
-            if (!$multiple){
-                if ($data){
-                    return $data[0];
-                }
-                else{
-                    return false;
-                }
-            }
-            return $data;
-        }
+
+
+
+
+
+
+
         function flat_percent_amount_info($amount){
             $bangla_switch = $this->bangla_switch();
             if ($bangla_switch){
@@ -790,412 +631,7 @@
         }
 
 
-        function get_db_tables_schema($connection=null)
-        {
-            if (!$connection){
-                $connection = $this->connection;
-            }
-            $prepare = $connection->prepare("show tables");
-            $prepare->execute();
-            $tables = $prepare->fetchAll(PDO::FETCH_COLUMN);
-            $table_schema = array();
-            foreach ($tables as $table) {
-                $prepare = $connection->prepare("SHOW INDEXES FROM $table");
-                $prepare->execute();
-                $indexes = $prepare->fetchAll(PDO::FETCH_ASSOC);
 
-                //get table columns
-                $prepare = $connection->prepare("SHOW COLUMNS FROM $table");
-                $prepare->execute();
-                $columns = $prepare->fetchAll(PDO::FETCH_ASSOC);
-                $table_schema[] = array(
-                    "table_name" => $table,
-                    "columns" => $columns,
-                    "indexes" => $indexes
-                );
-            }
-            return $table_schema;
-        }
-        function tables_auto_increment_schema($db_name="",$connection=null)
-        {
-            if (!$connection){
-                $connection = $this->connection;
-            }
-            $prepare = $connection->prepare("SELECT AUTO_INCREMENT,TABLE_NAME 
-            FROM information_schema.TABLES
-            WHERE TABLE_SCHEMA = '$db_name'");
-            $prepare->execute();
-            $schema = $prepare->fetchAll(PDO::FETCH_ASSOC);
-
-            return $schema;
-        }
-        function column_names_by_table($connection,$table_name){
-            $prepare = $connection->prepare("SHOW COLUMNS FROM $table_name");
-            $prepare->execute();
-            $columns = $prepare->fetchAll(PDO::FETCH_ASSOC);
-            $column_names = array();
-
-            foreach ($columns as $info){
-                $column_name = $info['Field'];
-                $column_names[] = $column_name;
-
-            }
-            return $column_names;
-        }
-
-        function db_schema_update($materials){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            // latest db is new changes
-            // and old db is updatable
-            $requirement = array(
-                "latest_db" => array(
-                    "db_host" => "",
-                    "db_name" => "",
-                    "db_user_name" => "",
-                    "db_password" => "",
-
-                ),
-                "old_db" => array(
-                    "db_host" => "",
-                    "db_name" => "",
-                    "db_user_name" => "",
-                    "db_password" => "",
-                ),
-            );
-            $requirement = array_merge($requirement,$materials);
-            $latest_connection = $old_connection = null;
-            if ($materials){
-                // check material is valid
-                if (!isset($materials['latest_db'])){
-                    $return_object['errors'][] = "Latest database information not set";
-                }
-                else{
-                    foreach ($requirement['latest_db'] as $key => $value){
-                        if (!$value and $key != "db_password"){
-                            $return_object['errors'][] = "Latest database ($key) not set";
-                        }
-                    }
-                }
-                if (!isset($materials['old_db'])){
-                    $return_object['errors'][] = "Old database information not set";
-                }
-                else{
-                    foreach ($requirement['old_db'] as $key => $value){
-                        if (!$value and $key != "db_password"){
-                            $return_object['errors'][] = "Old database ($key) not set";
-                        }
-                    }
-                }
-                if (!$this->error_in_object($return_object)){
-                    $latest_db_schema = array();
-                    $old_db_schema = array();
-                    $old_db_auto_increment_data = array();
-                    // get latest database schema
-                    try {
-                        $latest_db_host = $requirement['latest_db']['db_host'];
-                        $latest_db_name = $requirement['latest_db']['db_name'];
-                        $latest_db_user_name = $requirement['latest_db']['db_user_name'];
-                        $latest_db_password = $requirement['latest_db']['db_password'];
-                        $latest_connection = new PDO("mysql:host=$latest_db_host;dbname=$latest_db_name", $latest_db_user_name, $latest_db_password);
-                        $latest_db_schema = $this->get_db_tables_schema($latest_connection);
-                    } catch (PDOException $e) {
-                        $return_object['errors'][] = $e->getMessage();
-                    }
-                    // get old database schema
-                    try {
-                        $old_db_host = $requirement['old_db']['db_host'];
-                        $old_db_name = $requirement['old_db']['db_name'];
-                        $old_db_user_name = $requirement['old_db']['db_user_name'];
-                        $old_db_password = $requirement['old_db']['db_password'];
-                        $old_connection = new PDO("mysql:host=$old_db_host;dbname=$old_db_name", $old_db_user_name, $old_db_password);
-                        $old_db_schema = $this->get_db_tables_schema($old_connection);
-//                        $old_db_auto_increment_data = $this->tables_auto_increment_schema($old_db_name,$old_connection);
-
-                    } catch (PDOException $e) {
-                        $return_object['errors'][] = $e->getMessage();
-                    }
-                    if (!$latest_db_schema){
-                        $return_object['errors'][] = "Latest database schema empty";
-                    }
-//                    if (!$old_db_schema){
-//                        $return_object['errors'][] = "Old database schema empty";
-//                    }
-    //                print_r($latest_db_schema);
-                    if ($this->error_in_object($return_object)){
-                        return $return_object;
-                    }
-                    $update_query = "";
-
-                    // compare together and make expected query
-                    foreach ($latest_db_schema as $latest_table_schema){
-                        $table_name = $latest_table_schema['table_name'];
-                        $filter_keys = array(
-                            "table_name" => $table_name
-                        );
-                        $old_table_schema = $this->filter_in_array($old_db_schema,$filter_keys,false);
-                        // if old table not found as current table name
-                        if (!$old_table_schema){
-
-                            $create_params = array();
-                            $auto_increment = "";
-                            foreach ($latest_table_schema['columns'] as $column){
-                                $column_name = $column['Field'];
-                                $column_type = $column['Type'];
-                                $type_explode = explode("(",rtrim($column_type,")"));
-                                $type_name = $type_explode[0];
-                                $type_length = "";
-                                if (isset($type_explode[1])){
-                                    $type_length = $type_explode[1];
-                                }
-
-                                $column_null = $column['Null'];
-                                $column_key = $column['Key'];
-                                $column_default = $column['Default'];
-                                $column_extra = $column['Extra'];
-                                $column_line_sql = "\t $column_name $type_name";
-                                if ($type_length){
-                                    $column_line_sql .= "($type_length) ";
-                                }
-
-                                $default_value = " DEFAULT ";
-                                if ($column_null == "NO"){
-                                    $default_value = " NOT ";
-                                }
-                                $column_line_sql .= $default_value." NULL";
-                                if ($column_default){
-                                    $column_line_sql .= " DEFAULT '$column_default'";
-                                }
-                                if ($column_extra == "auto_increment"){
-                                    $auto_increment .= "-- \n";
-                                    $auto_increment .= "-- Auto increment for table ($table_name) \n";
-                                    $auto_increment .= "-- \n";
-                                    $auto_increment .= " ALTER TABLE $table_name \n";
-                                    $auto_increment .= "\t MODIFY $column_line_sql AUTO_INCREMENT;\n";
-                                }
-                                $create_params[] = $column_line_sql;
-
-
-                            }
-                            $join_create_params = join(",\n",$create_params);
-                            if ($join_create_params){
-                                $update_query .= "-- \n";
-                                $update_query .= "-- Add new table ($table_name) schema \n";
-                                $update_query .= "-- \n";
-                                $update_query .= "CREATE TABLE $table_name (\n";
-                                $update_query .= $join_create_params;
-                                $update_query .= "\n)";
-                                $update_query .= ";\n";
-                            }
-
-                            // make index query
-                            $index_data_obj = array();
-                            foreach ($latest_table_schema['indexes'] as $index_data){
-                                $index_table_name = $index_data['Table'];
-                                $index_key = $index_data['Key_name'];
-                                $index_column = $index_data['Column_name'];
-                                $index_primary = "";
-                                if ($index_key == "PRIMARY"){
-                                    $index_primary = " PRIMARY";
-                                    $index_key = "";
-                                }
-                                else{
-                                    $index_key = " $index_key";
-                                }
-
-                                $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
-
-                                $index_data_obj[$index_table_name][] = $index_line;
-
-                            }
-                            foreach ($index_data_obj as $table_name => $lines){
-                                $update_query .= "-- \n";
-                                $update_query .= "-- Indexes for  ($table_name) \n";
-                                $update_query .= "-- \n ";
-                                $update_query .= "ALTER TABLE $table_name \n";
-                                $update_query .= join(",\n",$lines);
-                            }
-
-                            if ($index_data_obj){
-                                $update_query .= ";\n";
-                            }
-                            // add auto increment line if available
-                            if ($auto_increment){
-                                $update_query .= $auto_increment;
-                            }
-                            else{
-                                $auto_increment = "";
-                            }
-                        }
-                        // if any change into old and latest table schema
-                        elseif($latest_table_schema != $old_table_schema){
-
-                            $update_params = array();
-                            $auto_increment = "";
-                            foreach ($latest_table_schema['columns'] as $column){
-                                // get old column data by this column name
-                                $column_name = $column['Field'];
-                                $old_column_filter_keys = array(
-                                    "Field" => $column_name
-                                );
-                                $old_column = $this->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
-                                if ($old_column != $column){
-
-                                    $column_type = $column['Type'];
-                                    $type_explode = explode("(",rtrim($column_type,")"));
-                                    $type_name = $type_explode[0];
-                                    $type_length = "";
-                                    if (isset($type_explode[1])){
-                                        $type_length = $type_explode[1];
-                                    }
-
-                                    $column_null = $column['Null'];
-                                    $column_key = $column['Key'];
-                                    $column_default = $column['Default'];
-                                    $column_extra = $column['Extra'];
-                                    $column_line_sql = " $column_name $type_name";
-                                    if ($type_length){
-                                        $column_line_sql .= "($type_length) ";
-                                    }
-
-                                    $default_value = " DEFAULT ";
-                                    if ($column_null == "NO"){
-                                        $default_value = " NOT ";
-                                    }
-                                    $column_line_sql .= $default_value." NULL";
-                                    if ($column_default){
-                                        $column_line_sql .= " DEFAULT '$column_default'";
-                                    }
-                                    if ($column_extra == "auto_increment"){
-                                        $auto_increment .= "-- \n";
-                                        $auto_increment .= "-- Auto increment for table ($table_name) \n";
-                                        $auto_increment .= "-- \n";
-                                        $auto_increment .= " ALTER TABLE $table_name \n";
-                                        $auto_increment .= "\t MODIFY $column_line_sql AUTO_INCREMENT;\n";
-                                    }
-                                    // if latest  column not exist. then add this column at old table
-                                    if (!$old_column){
-                                        $update_params[] = "\t ADD ".$column_line_sql;
-                                    }
-                                    // if column exist into latest version but something changed. then update this column at old table
-                                    elseif($old_column != $column){
-                                        $update_params[] = "\t MODIFY ".$column_line_sql;
-                                    }
-                                }
-
-
-
-                            }
-                            $join_update_params = join(",\n",$update_params);
-                            if ($join_update_params){
-                                $update_query .= "-- \n";
-                                $update_query .= "-- Update table ($table_name) schema \n";
-                                $update_query .= "-- \n";
-                                $update_query .= "ALTER TABLE $table_name \n";
-                                $update_query .= $join_update_params;
-                                $update_query .= ";\n";
-                            }
-                            // add auto increment line if available
-                            if ($auto_increment){
-                                //check auto increment column in old table
-                                $increment_filter_keys = array(
-                                    "Extra" => "auto_increment"
-                                );
-                                $check_increment = $this->filter_in_array($old_table_schema['columns'],$increment_filter_keys,false);
-                                if (!$check_increment){
-                                    $update_query .= $auto_increment;
-                                }
-
-                            }
-                            else{
-                                $auto_increment = "";
-                            }
-
-                            // make index query
-                            $index_data_obj = array();
-                            foreach ($latest_table_schema['indexes'] as $index_data){
-
-                                $index_table_name = $index_data['Table'];
-                                $index_key = $index_data['Key_name'];
-                                $index_column = $index_data['Column_name'];
-
-                                // check this index key is exist in old database table
-                                $old_index_filter_keys = array(
-                                    "Column_name" => $index_column
-                                );
-                                $old_index_data = $this->filter_in_array($old_table_schema['indexes'],$old_index_filter_keys,false);
-                                /// remove cardinality eky from both object // and solution will be next time
-                                if ($old_index_data){
-                                    unset($old_index_data['Cardinality']);
-                                    unset($index_data['Cardinality']);
-                                }
-
-                                if ($old_index_data != $index_data){
-                                    $index_primary = "";
-                                    if ($index_key == "PRIMARY"){
-                                        $index_primary = "PRIMARY";
-                                        $index_key = "";
-                                    }
-
-                                    if (!$old_index_data){
-                                        $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
-                                        $index_data_obj[$index_table_name][] = $index_line;
-                                    }
-                                    elseif( $index_data != $old_index_data){
-                                        /// delete old index
-                                        if (isset($old_index_data['Key_name'])){
-                                            $old_index_key = $old_index_data['Key_name'];
-                                            $index_line = "\t DROP INDEX $old_index_key";
-                                            $index_data_obj[$index_table_name][] = $index_line;
-                                        }
-                                        // add new index
-                                        $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
-                                        $index_data_obj[$index_table_name][] = $index_line;
-
-                                    }
-                                }
-                            }
-                            foreach ($index_data_obj as $table_name => $lines){
-                                if ($lines){
-                                    $update_query .= "--\n";
-                                    $update_query .= "-- Indexes for  ($table_name) \n";
-                                    $update_query .= "--\n";
-                                    $update_query .= "ALTER TABLE $table_name \n";
-                                    $update_query .= join(",\n",$lines);
-                                }
-
-                            }
-                            if ($index_data_obj){
-                                $update_query .= ";\n";
-                            }
-                        }
-
-                    }
-                    if ($update_query){
-                        try{
-                            $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
-                            $update_status = $old_connection->exec("START TRANSACTION; ".$update_query." COMMIT;");
-                            
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = $exception->getMessage();
-                        }
-                    }
-
-
-                }
-
-            }
-            else{
-                $return_object['errors'][] = "Material empty";
-            }
-            if (!$this->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
 
         function request()
         {
@@ -1203,624 +639,14 @@
 
         }
 
-        function getBrowser()
-        {
-            $u_agent = $_SERVER['HTTP_USER_AGENT'];
-            $bname = 'Unknown';
-            $platform = 'Unknown';
-            $version = "";
-
-            //First get the platform?
-            if (preg_match('/linux/i', $u_agent)) {
-                $platform = 'linux';
-            } elseif (preg_match('/macintosh|mac os x/i', $u_agent)) {
-                $platform = 'mac';
-            } elseif (preg_match('/windows|win32/i', $u_agent)) {
-                $platform = 'windows';
-            }
-
-            // Next get the name of the useragent yes seperately and for good reason
-            if (preg_match('/MSIE/i', $u_agent) && !preg_match('/Opera/i', $u_agent)) {
-                $bname = 'Internet Explorer';
-                $ub = "MSIE";
-            } elseif (preg_match('/Firefox/i', $u_agent)) {
-                $bname = 'Mozilla Firefox';
-                $ub = "Firefox";
-            } elseif (preg_match('/Chrome/i', $u_agent)) {
-                $bname = 'Google Chrome';
-                $ub = "Chrome";
-            } elseif (preg_match('/Safari/i', $u_agent)) {
-                $bname = 'Apple Safari';
-                $ub = "Safari";
-            } elseif (preg_match('/Opera/i', $u_agent)) {
-                $bname = 'Opera';
-                $ub = "Opera";
-            } elseif (preg_match('/Netscape/i', $u_agent)) {
-                $bname = 'Netscape';
-                $ub = "Netscape";
-            }
-            else{
-                $ub = "Unknown";
-            }
-
-            // finally get the correct version number
-            $known = array('Version', $ub, 'other');
-            $pattern = '#(?<browser>' . join('|', $known) .
-                ')[/ ]+(?<version>[0-9.|a-zA-Z.]*)#';
-            if (!preg_match_all($pattern, $u_agent, $matches)) {
-                // we have no matching number just continue
-            }
-
-            // see how many we have
-            $i = count($matches['browser']);
-            if ($i != 1) {
-                //we will have two since we are not using 'other' argument yet
-                //see if version is before or after the name
-                if (strripos($u_agent, "Version") < strripos($u_agent, $ub)) {
-                    $version = $matches['version'][0];
-                } else {
-                    $version = $matches['version'][1];
-                }
-            } else {
-                $version = $matches['version'][0];
-            }
-
-            // check if we have a number
-            if ($version == null || $version == "") {
-                $version = "?";
-            }
-
-            return array(
-                'userAgent' => $u_agent,
-                'name' => $bname,
-                'version' => $version,
-                'platform' => $platform,
-                'pattern' => $pattern
-            );
-        }
-
-        function default_image($type,$all_data=false){
-            $data = array(
-                "profile" => "static/app/assets/img/default/profile.png",
-                "item" => "static/app/assets/img/default/item.png",
-                "drug" => "static/app/assets/img/default/drug.png",
-                "logo" => "static/app/assets/img/default/logo.png",
-                "banner" => "static/app/assets/img/default/banner.png",
-                "long_banner" => "static/app/assets/img/default/banner-long.jpg",
-                "challan" => "static/app/assets/img/default/challan.png",
-                "no_image" => "static/app/assets/img/default/no-image.png",
-                "question" => "static/app/assets/img/default/question.jpg",
-                "doctor_patient" => "static/app/assets/img/gallery/doctor-patient.jpg",
-            );
-            if ($all_data){
-                return $data;
-            }
-            elseif (isset($data[$type])){
-                return $data[$type];
-            }
-
-            return 0;
-        }
-        function folder_maker($directory){
-            $result = "";
-            $date_root = project_root.$directory;
-            if (!file_exists($date_root)){
-                $status = mkdir($date_root,0777,true);
-                if (!$status){
-                    return "";
-                }
-            }
-            return $directory."/";
-        }
-
-        function compress_image($source_url, $destination_url, $quality=50)
-        {
-            try{
-                $image = null;
-                if (file_exists($source_url)){
-                    $info = getimagesize($source_url);
-                    if ($info['mime'] == 'image/jpeg') $image = imagecreatefromjpeg($source_url);
-                    if ($image){
-                        $result = imagejpeg($image, $destination_url, $quality);
-                    }
-                }
 
 
-            }catch (Exception $exception){
-
-            }
-            return true;
-        }
-
-        function image_uploader($input_name,$prefix,$default=''){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            /// if expected file missing or empty
-            if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
-                $default_image = $this->default_image($default);
-                if ($default_image){
-                    $data = array(
-                        "file_path" => $default_image
-                    );
-                    $return_object['status'] = 1;
-                    $return_object['upload_data'] = $data;
-                }
-                return $return_object;
-            }
-
-            $directory = "media/images/".date("Y/m/d");
-            $date_root = project_root.$directory;
-            if (!file_exists($date_root)){
-                $status = mkdir($date_root,0777,true);
-                if (!$status){
-                    $return_object['errors'][] = "Folder not created";
-                    return $return_object;
-                }
-            }
-            $storage = new \Upload\Storage\FileSystem($date_root);
-            $file = new \Upload\File($input_name, $storage);
-
-            // Optionally you can rename the file on upload
-            $new_filename = uniqid();
-            $total_file_name = $prefix.$new_filename;
-            $total_file_name = preg_replace("/\s+/","_",$total_file_name);
-            $file->setName($total_file_name);
-
-            // Validate file upload
-            // MimeType List => http://www.iana.org/assignments/media-types/media-types.xhtml
-            $file->addValidations(array(
-                // Ensure file is of type "image/png"
-                new \Upload\Validation\Mimetype(array('image/png', 'image/gif','image/jpg','image/jpeg')),
-
-                //You can also add multi mimetype validation
-                //new \Upload\Validation\Mimetype(array('image/png', 'image/gif'))
-
-                // Ensure file is no larger than 5M (use "B", "K", M", or "G")
-                new \Upload\Validation\Size('100M')
-            ));
-
-            // Access data about the file that has been uploaded
-            $data = array(
-                'file_path'  => $directory."/".$file->getNameWithExtension(),
-            );
-            $this->compress_image(project_root.$data['file_path'],project_root.$data['file_path']);
-
-            // Try to upload file
-            try {
-                // Success!
-                $file->upload();
-            } catch (\Exception $e) {
-                // Fail!
-                $errors = $file->getErrors();
-                $return_object['errors'][] = $errors;
-            }
-            if (!$return_object['errors']){
-                $return_object['status'] = 1;
-                $return_object['upload_data'] = $data;
-            }
-            return $return_object;
-        }
-        function multiple_image_uploader($input_name,$prefix,$default=''){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $list_of_files = array();
-            /// if expected file missing or empty
-            if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
-                $default_image = $this->default_image($default);
-                if ($default_image){
-                    $data = array(
-                        "file_path" => $default_image
-                    );
-                    $list_of_files[] = $data;
-                }
-                return $return_object;
-            }
-            else{
-                $directory = "media/images/".date("Y/m/d");
-                $date_root = project_root.$directory;
-                if (!file_exists($date_root)){
-                    $status = mkdir($date_root,0777,true);
-                    if (!$status){
-                        $return_object['errors'][] = "Folder not created";
-                        return $return_object;
-                    }
-                }
-
-                foreach ($_FILES[$input_name]['name'] as $index => $name){
-                    $sl = $index + 1;
-                    $before_file = "";
-                    if (isset($_REQUEST['default_file'][$index])){
-                        $before_file = $_REQUEST['default_file'][$index];
-                    }
-                    if ($before_file and !$name){
-                        $list_of_files[] = array(
-                            "file_path" => $before_file,
-                            "index" => $index,
-                            "before_file" => true,
-                        );
-                    }
-                    else{
-                        $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
-                        // Optionally you can rename the file on upload
-                        $new_filename = uniqid();
-                        $name_split = explode(".",$name);
-                        if ($name_split){
-                            $extension = $name_split[count($name_split)-1];
-                            $name = ".".$extension;
-                        }
-
-                        $total_file_name = $prefix.$new_filename."_".$name;
-
-                        $total_file_name = preg_replace("/\s+/","_",$total_file_name);
-                        $file_path = $directory."/".$total_file_name;
-                        $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
-                        if ($file_move){
-                            $list_of_files[] = array(
-                                "file_path" => $file_path,
-                                "index" => $index,
-                            );
-                            $this->compress_image(project_root.$file_path,project_root.$file_path);
-                        }
-                        else{
-                            $return_object['errors'][] = $sl. " file upload failed";
-                        }
-                    }
 
 
-                }
 
-            }
 
-            $return_object['upload_data'] = $list_of_files;
-            if (!$this->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
 
-            return $return_object;
-        }
 
-        function retriever($table_name,$columns,$sql,$data=array(),$multiple_data=false,$connection_object=null){
-            $find_data = array();
-            $connection = $this->connection;
-            if ($connection_object){
-                $connection = $connection_object;
-            }
-
-            $query = $connection->prepare("select $columns from $table_name $sql");
-            $query->execute($data);
-
-            if ($multiple_data){
-                $result = $query->fetchAll(PDO::FETCH_ASSOC);
-                $find_data = $result;
-            }
-            else{
-                $result = $query->fetch(PDO::FETCH_ASSOC);
-                if (isset($result['active'])){
-                    $result['active'] = intval($result['active']);
-                }
-
-                $find_data = $result;
-            }
-            return $find_data;
-        }
-        function data_counter($table_name,$columns,$sql,$data=array(),$connection_object=null){
-            $connection = $this->connection;
-            if ($connection_object){
-                $connection = $connection_object;
-            }
-
-            $query = $connection->prepare("select $columns from $table_name $sql");
-            $query->execute($data);
-            $count = $query->rowCount();
-            return $count;
-        }
-
-        function modifier($table_name,$sql,$data=array(),$multiple=false,$connection_object=null){
-            $connection = $this->connection;
-            if ($connection_object){
-                $connection = $connection_object;
-            }
-            $query = $connection->prepare("update $table_name set $sql");
-            if ($multiple){
-                try{
-                    $total_data = count($data);
-                    $total_response = 0;
-                    $connection->beginTransaction();
-                    foreach ($data as $item){
-                        /// if table will be dynamic fom item
-                        if (isset($item['table_name'])){
-                            $table_name = $item['table_name'];
-                            unset($item['table_name']);
-                            $query = $connection->prepare("update $table_name set $sql");
-                        }
-
-                        $send = $query->execute($item);
-                        if (!$send){
-                            $error_info = "Error in $table_name when modify";
-                            throw new Exception($error_info);
-                        }
-                        else{
-                            $total_response++;
-                        }
-                    }
-                    $connection->commit();
-                    if ($total_data == $total_response){
-                        return true;
-                    }
-
-                }catch (Exception $exception){
-                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when modify");
-                }
-            }
-            $action = $query->execute($data);
-            if ($action){
-                return true;
-            }
-            else{
-                $error_info = "Error in $table_name when modify";
-                throw new Exception($error_info);
-            }
-        }
-        function deleter($table_name,$sql,$data=array(),$multiple=false,$connection_object=null){
-            $connection = $this->connection;
-            if ($connection_object){
-                $connection = $connection_object;
-            }
-            $query = $connection->prepare("delete from $table_name $sql");
-            if ($multiple){
-                try{
-                    $total_data = count($data);
-                    $total_response = 0;
-                    $connection->beginTransaction();
-                    foreach ($data as $item){
-                        $send = $query->execute($item);
-                        if (!$send){
-                            $error_info = "Error in $table_name when delete";
-                            throw new Exception($error_info);
-                        }
-                        else{
-                            $total_response++;
-                        }
-                    }
-                    $connection->commit();
-                    if ($total_data == $total_response){
-                        return true;
-                    }
-
-                }catch (Exception $exception){
-                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when delete");
-                }
-            }
-            $action = $query->execute($data);
-            if ($action){
-                return true;
-            }
-            else{
-                $error_info = "Error in $table_name when delete";
-                throw new Exception($error_info);
-            }
-        }
-
-        function creator($table_name,$columns,$values,$data=array(),$multiple = false,$connection_object=null,$get_inserted_ids = false){
-            $inserted_ids = array();
-            $connection = $this->connection;
-            if ($connection_object){
-                $connection = $connection_object;
-            }
-            $query = $connection->prepare("insert into $table_name ($columns) values ($values)");
-            if ($multiple){
-                try{
-                    $total_data = count($data);
-                    $total_response = 0;
-                    $connection->beginTransaction();
-                    foreach ($data as $item){
-                        $offline_id = null;
-                        if (isset($item['offline_id'])){
-                            $offline_id = $item['offline_id'];
-                            unset($item['offline_id']);
-                        }
-                        $send = $query->execute($item);
-                        if (!$send){
-                            $error_info = "Error in $table_name when create";
-                            throw new Exception($error_info);
-                        }
-                        else{
-                            if ($get_inserted_ids){
-                                if ($offline_id){
-                                    $inserted_ids[$connection->lastInsertId()] = array(
-                                        "online_id" => $connection->lastInsertId(),
-                                        "offline_id" => $offline_id,
-                                    );
-                                }
-                                else{
-                                    $inserted_ids[] = $connection->lastInsertId();
-                                }
-
-                            }
-                            $total_response++;
-                        }
-                    }
-                    $connection->commit();
-                    if ($get_inserted_ids){
-                        return $inserted_ids;
-                    }
-                    if ($total_data == $total_response){
-                        return true;
-                    }
-
-                }catch (Exception $exception){
-                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when create");
-                }
-            }
-
-            $action = $query->execute($data);
-            if ($action){
-                return true;
-            }
-            else{
-
-                $error_info = "Error in $table_name when create";
-                throw new Exception($error_info);
-            }
-        }
-
-        function id_type($type=''){
-            //for ensure last update type is available
-            $data=array(
-                "system_designer" => "000",
-                "admin" =>"001",
-                "worker" =>"002",
-                "seller" =>"003",
-                "item" =>"004",
-                "chemist" =>"005",
-                "vendor" =>"006",
-                "raw_item" =>"007",
-                "batch" =>"008",
-                "document" =>"009",
-                "bank_cash" =>"010",
-                "branch" =>"011",
-                "customer" =>"012",
-                "transport" =>"013",
-                "special_item" =>"014",
-                "branch_item" =>"015",
-                "map_source" =>"016",
-                "customer_vendor_item" =>"017",
-                "recognition_slip" =>"018",
-                "show_room" =>"019",
-                "customer_controller" =>"019",
-                "courier" =>"020",
-                "drug" =>"021",
-            );
-            if ($type){
-                if (isset($data[$type])){
-                    return $data[$type];
-                }else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
-
-            /// option types maybe below
-            //.. member_id,any user_id,
-        }
-        function id_type_option($type=''){
-            //for ensure last update type is available
-            $data=array(
-                "invoice" => "1",
-                "bill" => "2",
-                "receipt" => "3",
-                "branch_item" => "4",
-                "bank_cash" => "5",
-                "service" => "6",
-                "sms" => "7",
-                "manufacture" => "8",
-                "customer_vendor_item" => "9",
-                "recognition" => "10",
-                "order" => "11",
-                "wallet" => "12",
-            );
-            if ($type){
-                if (isset($data[$type])){
-                    return $data[$type];
-                }else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
-
-            /// option types maybe below
-            //.. member_id,any user_id,
-        }
-
-        function member_id_prefix($type=""){
-            $data = array(
-                "admin" => 'A',
-                "system_designer" => "S",
-                "worker" => "W",
-                "seller" => "SS",
-                "chemist" => "C",
-                "vendor" => "V",
-                "customer" => "CR",
-                "raw_item" => "R",
-                "cash_sale" => "CS",
-                "sale_return" => "SR",
-//                "collection" => "CL",
-                "due_sale" => "DS",
-                "gdn" => "GD",
-                "cash_bill" => "CB",
-                "bill_return" => "BR",
-                "due_bill" => "DB",
-                "batch_enrolment" => "BE",
-                "stock_increment" => "SI",
-                "initial_balance" => "IB",
-                "cash_memo" => "CM",
-                "bill_memo" => "BM",
-                "return_cash_memo" => "RCM",
-                "return_bill_memo" => "RBM",
-                "branch" => "B",
-                "transport" => "T",
-                "sale_delete" => "SD",
-                "bill_delete" => "BD",
-                "special_item" => "IS",
-                "distribution_bill" => "DN",
-                "distributed_bill" => "DT",
-                "distributed_bill_memo" => "DTM",
-                "transfer_bill" => "TB",
-                "transferred_bill" => "TDB",
-                "transferred_bill_memo" => "TBM",
-                "collection" => "CN",
-                "payment" => "PT",
-                "tax_payment" => "TP",
-                "receipt_memo" => "RM",
-                "one_time_service" => "OS",
-                "recurring_service" => "RS",
-                "service_memo" => "SM",
-                "return_bill_delete" => "RBD",
-                "sms_recharge" => "SMSR",
-                "sms_memo" => "SMSM",
-                "materials_and_finished_goods" => "MAFG",
-                "send_sms" => "SS",
-                "customer_vendor_stock_increment" => "CVSI",
-                "recognition_slip" => "RNS",
-                "sale_recognition" => "SRN",
-                "delivery_challan" => "DC",
-                "stock_recognition" => "STRN",
-                "stock_out_recognition" => "STORN",
-                "damage_out" => "DO",
-                "show_room" => "SOR",
-                "delivery_change" => "DCC",
-                "undelivered_cancel" => "UNC",
-                "customer_controller" => "CC",
-                "customer_order" => "CO",
-                "wallet_recharge" => "WR",
-                "courier" => "CRR",
-                "prescription" => "PRN",
-
-            );
-
-            if ($type){
-                if (isset($data[$type])){
-                    $result = $data[$type];
-                    return $result;
-                }
-                else{
-                    return false;
-                }
-            }
-            else{
-                return $data;
-            }
-        }
         function currency_symbol_name($symbol,$language="en"){
             $result = "";
             $symbol_list = array(
@@ -1873,165 +699,34 @@
             }
             return $amount;
         }
-        function getRealIpAddr()
-        {
-            if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-            {
-                $ip=$_SERVER['HTTP_CLIENT_IP'];
-            }
-            elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-            {
-                $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-            }
-            else
-            {
-                $ip=$_SERVER['REMOTE_ADDR'];
-            }
-            return $ip;
-        }
+
         function get_ip_id(){
             return 0;
         }
-        function id_info($id,$info_type){
-            $id_type = substr($id,0,3);
-            $serial = substr($id,3,10);
-            $user_row_id = substr($id,13,10);
-            $device_row_id = substr($id,23,10);
-            $option = substr($id,33,33);
-            $self = $id_type.$serial.$user_row_id.$device_row_id;
-            if ($info_type == "type"){
-                return $id_type;
-            }
-            elseif ($info_type == "serial"){
-                return $serial;
-            }
-            elseif ($info_type == "user_row_id"){
-                return $user_row_id;
-            }
-            elseif ($info_type == "device_row_id"){
-                return $device_row_id;
-            }
-            elseif ($info_type == "option"){
-                return $option;
-            }
-            elseif ($info_type == "self"){
-                return $self;
-            }
-            else{
-                throw new Exception("Id info not found");
-            }
-        }
-        function type_name($type){
-            $data=array_flip($this->id_type());
-            return $data[$type];
-        }
 
-        function id_type_name($user_id){
-            try{
-                $id_info=$this->id_info($user_id,"type");
-            }catch (Exception $exception){
-                return false;
-            }
-            return $type_name=$this->type_name($id_info);
-        }
-        function password_generator(){
-            return rand(10000000,99999999);
-        }
-        function mail_sender($from_info, $to_info, $subject, $message){
-            $result = 0;
-            try{
-                if (!isset($from_info)){
-                    throw new Exception("From info not set");
+
+
+        function token_generator($chars = 8,$table_name = "referrer_tokens",$column = "token") {
+            $letters = 'abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
+            $token = substr(str_shuffle($letters), 0, $chars);
+            for ($i = 1; $i >= 0;$i++){
+                $sql = "where $column = :token";
+                $sql_data = array(
+                    ":token" => $token
+                );
+                $check = $this->retriever($table_name,"*",$sql,$sql_data);
+                if (!$check){
+                    break;
                 }
                 else{
-                    if (!isset($from_info['email'])){
-                        throw new Exception("From email not set");
-                    }
-                    if (!isset($from_info['name'])){
-                        throw new Exception("From name not set");
-                    }
-                }
-                if (!isset($to_info)){
-                    throw new Exception("To info not set");
-                }
-                else{
-                    if (!isset($to_info['email'])){
-                        throw new Exception("To email not set");
-                    }
-//                    if (!isset($to_info['name'])){
-//                        throw new Exception("To name not set");
-//                    }
-                }
-                if (!$message){
-                    throw new Exception("Message not set");
-                }
-                try{
-                    $response_code = $this->third_party_mail_sender($from_info,$to_info,$subject,$message);
-                }catch (Exception $exception){
-                    throw new Exception("Mail send failed of third party for ".$exception->getMessage());
-                }
-                if ($response_code == 200 or $response_code == 202){
-                    $result = 1;
-                }
-                else{
-                    $to = $to_info['email'];
-                    $headers = "MIME-Version: 1.0" . "\r\n";
-                    $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-
-                    // More headers
-                    $from_email = $from_info['email'];
-                    $headers .= "From: <$from_email>" . "\r\n";
-
-                    $status = mail($to,$subject,$message,$headers);
-                    if ($status){
-                        $result = 1;
-                    }
-                }
-            }catch (Exception $exception){
-                throw new Exception("Mail not send for ".$exception->getMessage());
-            }
-            return $result;
-        }
-        function third_party_mail_sender($from_info, $to_info, $subject, $message){
-            $email = new \SendGrid\Mail\Mail();
-            $email->setFrom($from_info['email'], $from_info['name']);
-            $email->setSubject($subject);
-            $email->addTo($to_info['email'], $to_info['name']);
-            $email->addContent(
-                "text/html", $message
-            );
-            $sendgrid = new \SendGrid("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");
-            try {
-                $response = $sendgrid->send($email);
-                return $response->statusCode();
-            } catch (Exception $e) {
-                throw new Exception("Send grid mail send fail for ". $e->getMessage());
-            }
-        }
-        function sms_sender($sms,$numbers){
-            $result = array(
-                "insertedSmsIds" => 0000,
-                "isError" => false,
-                "message" => "Success",
-                "errorCode" => 0,
-            );
-            $user_id = "page71";
-            $password = "Page71123";
-            if ($this->is_online_host()){
-                $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
-                $server_response=file_get_contents($url);
-                $server_response=json_decode($server_response,true);
-                if ($server_response){
-                    $result = array_merge($result,$server_response);
+                    $token = substr(str_shuffle($letters), 0, $chars);
                 }
             }
-            return $result;
-
+            return $token;
         }
 
-        function get_int($string){
-            return preg_replace('/\D/', '', $string);
-        }
+
+
         function get_int_without_row_id($string){
             // $logged_cookies
             $logged_cookies = $this->user_cookies_data();
@@ -2042,26 +737,7 @@
             return preg_replace("/$replace_str/", '', $int,1);
         }
 
-        function file_deleter($file_name){
-            $result = true;
-            $default_images = $this->default_image("",true);
-            foreach ($default_images as $image){
-                $image_name = project_root.$image;
-                if($file_name == $image_name){
-                    return true;
-                }
-            }
-            if (file_exists($file_name)){
-                $status = unlink($file_name);
-                if (!$status){
-                    $result = false;
-                }
-            }
-            else{
-                $result = true;
-            }
-            return $result;
-        }
+
         function session_accounts_map_info(){
             $result = array(
                 "accounts_category" => 0,
@@ -2077,214 +753,14 @@
             return $result;
         }
 
-        function user_cookies_data(){
-            $return_object = array(
-                "logged_user_id" => "",
-                "device" => "",
-                "logged_user_row_id" => "",
-                "logged_branch_id" => "public",
-            );
-            if (isset($_SESSION['logged_user_id'])){
-                $return_object['logged_user_id'] = $_SESSION['logged_user_id'];
-            }
-            if (isset($_SESSION['device'])){
-                $return_object['device'] = $_SESSION['device'];
-            }
-            if (isset($_SESSION['logged_user_row_id'])){
-                $return_object['logged_user_row_id'] = $_SESSION['logged_user_row_id'];
-            }
-            if (isset($_SESSION['logged_branch_id'])){
-                $return_object['logged_branch_id'] = $_SESSION['logged_branch_id'];
-            }
-
-            return $return_object;
-        }
-
-        function logged_user_type(){
-            $user_cookies = $this->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            if ($logged_user_id){
-                return $this->id_type_name($logged_user_id);
-            }
-            return '';
-
-        }
-        function logged_user_id(){
-            $user_cookies = $this->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            return $logged_user_id;
-        }
-
-        function assign_device(){
-
-            $result = "";
-            if (isset($_SESSION['logged_user_id'])){
-                $user_id = $_SESSION['logged_user_id'];
-                $controller_info = $this->retriever("controllers","*","where user_id = :user_id",array(
-                    ":user_id" => $user_id
-                ));
-
-                if ($controller_info){
-                    $maximum_device_allow = $controller_info['maximum_device_allow'];
-
-                    $ip = $this->getRealIpAddr();
-                    DeviceParserAbstract::setVersionTruncation(DeviceParserAbstract::VERSION_TRUNCATION_NONE);
-
-                    $userAgent = $_SERVER['HTTP_USER_AGENT']; // change this to the useragent you want to parse
-
-                    $dd = new DeviceDetector($userAgent);
-
-                    $dd->parse();
-
-                    if (!$dd->isBot()) {
-                        $clientInfo = $dd->getClient();
-                        $osInfo = $dd->getOs();
-                        $device_type = $dd->getDeviceName();
-                        $device_name = $osInfo['name'];
-                        $version = $osInfo['version'];
-                        $platform = $osInfo['platform'];
-                        $brand = $dd->getBrandName();
-                        $model = $dd->getModel();
-                        $client_type = $clientInfo['type'];
-                        $client_name = $clientInfo['name'];
-
-                        $device_info = array(
-                            ":user_id" => $user_id,
-                            ":ip" => $ip ? $ip : "",
-                            ":name" => $device_name ? $device_name : "",
-                            ":brand_name" => $brand ? $brand : "",
-                            ":model_number" => $model ? $model : "",
-                            ":type" => $device_type ? $device_type : "",
-                            ":version" => $version ? $version : "",
-                            ":platform" => $platform ? $platform : "",
-                            ":client_type" => $client_type ? $client_type : "",
-                            ":client_name" => $client_name ? $client_name : "",
-                        );
-                        //check if exist
-                        $check_sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
-                        type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
-                        active != :delete";
-                        $check_sql_data = $device_info;
-                        $get_data = $this->retriever("devices","id",$check_sql,array_merge($check_sql_data,array(":delete" => 2)));
-
-                        if (!$get_data){
-                            if ($this->id_type_name($user_id) != "system_designer"){
-                                $before_assigned_devices = $this->retriever("devices","id","where user_id = :user_id and active != :delete",array(
-                                    ":user_id" => $user_id,
-                                    ":delete" => 2
-                                ),true);
-                                if (count($before_assigned_devices) >= $maximum_device_allow){
-                                    /// suspend user
-                                    try{
-                                        $update = $this->modifier("controllers","active = :active where user_id = :user_id",array(
-                                            ":user_id" => $user_id,
-                                            ":active" => 0
-                                        ));
-                                        if (!$update){
-                                            throw new Exception("Status change failed of logged user");
-                                        }
-                                    }catch (Exception $exception){
-
-                                    }
-                                    
-                                    throw new Exception("You are not allowed for this device!<br> Contact your IT Admin.");
-                                }
-                            }
 
 
-                            $columns = "user_id,ip,name,brand_name,model_number,type,version,platform,client_type,client_name,time,active";
-                            $values = ":user_id,:ip,:name,:brand_name,:model_number,:type,:version,:platform,:client_type,:client_name,:time,:active";
-
-                            $data = array_merge($device_info,array(
-                                ":time" => $this->custom_time(),
-                                ":active" => 1
-                            ));
-                            try{
-                                $creator= $this->creator("devices",$columns,$values,$data);
-                                if ($creator){
-                                    $result = $this->connection->lastInsertId();
-                                }
-                            }catch (Exception $exception){
-                            }
-                        }
-                        else{
-                            $result = $get_data['id'];
-                        }
-
-                    }
-                }
 
 
-            }
-            return $result;
-
-        }
-        function error_in_object($object_data){
-            $result = false;
-            if ($object_data['errors'] or $object_data['messages']){
-                $result = true;
-            }
-            return $result;
-        }
-        function merge_return_objects($object_data,$object_data_2){
-            $status = $object_data['status'];
-            $errors = array_merge($object_data['errors'],$object_data_2['errors']);
-            $messages = array_merge($object_data['messages'],$object_data_2['messages']);
-            $object_data = array_merge($object_data,$object_data_2);
-            $object_data['status'] = $status;
-            $object_data['errors'] = $errors;
-            $object_data['messages'] = $messages;
-            return $object_data;
-        }
-
-        function next_time($day=0,$hour=0,$minute=0,$format="Y-m-d H:i:s",$timestamp=null,$second=0){
-            if ($timestamp){
-                $explode = explode(" ",$timestamp);
-                $date = $explode[0];
-                $time = $explode[1];
-                $explode_date = explode("-",$date);
-                $year = $explode_date[0];
-                $month = $explode_date[1];
-                $day = $explode_date[2] + $day;
-                $explode_time = explode(":",$time);
-                $hour = $explode_time[0] + $hour;
-                $minute = $explode_time[1] + $minute;
-                $second = $explode_time[2] + $second;
-                $next_time = date($format,mktime($hour,$minute,$second,$month,$day,$year));
-                return $next_time;
-            }
 
 
-            $next_time=date($format,strtotime("+$day days  $hour hours $minute minutes $second seconds "));
-            return $next_time;
-        }
 
-        function due_date($issue_date,$due_day){
-            $iss_date=explode("-",$issue_date);
-            $d=$iss_date[2];
-            $m=$iss_date[1];
-            $y=$iss_date[0];
-            $time=mktime(0,0,0,$m,$d,$y);
-            $due_date=date("Y-m-d",strtotime("+$due_day days",$time));
-            return $due_date;
-        }
-        function amount($amount, $separator=""){
-            if (!$amount){
-                $amount = 0;
-            }
-            return number_format($amount,2,".",$separator);
-        }
-        function number($amount){
-            $number = floatval($amount);
-            return $number;
-        }
-        function is_divisional($divisional_amount, $division_by){
-            $result = false;
-            if ($this->number($division_by)){
-                $result = true;
-            }
-            return $result;
-        }
+
 
         function get_flat_rate($item_info){
             $trade_price = $this->number($item_info['trade_price']);
@@ -2302,21 +778,7 @@
             $flat_rate = $this->amount($calc_rate);
             return $flat_rate;
         }
-        function logged_branch_id(){
-            $branch_id = "public";
-            if (isset($_SESSION['logged_branch_id'])){
-                $branch_id = $_SESSION['logged_branch_id'];
-            }
-            return $branch_id;
-        }
 
-        function logged_customer_id(){
-            $customer_id = "public";
-            if (isset($_SESSION['logged_customer_id'])){
-                $customer_id = $_SESSION['logged_customer_id'];
-            }
-            return $customer_id;
-        }
 
 
         function document_id_maker($type,$type_option="",$last_amount="",$branch_id=""){
@@ -2556,19 +1018,9 @@
 
         }
 
-        function custom_filter($array, $column, $key){
-            return (array_search($key, array_column($array, $column)));
-        }
-        function index_number_in_array($array, $column, $key){
-            return $this->custom_filter($array,$column,$key);
-        }
-        function index_number_in_list($array, $key){
-            return $a = array_search($key, $array);
-        }
 
-        function negative_number($number){
-            return $number - ($number + $number);
-        }
+
+
         function document_source_option_name($document_type,$option_label){
             $label_name = "";
             $document_type_info = $this->initial_data->document_source($document_type);
@@ -2626,9 +1078,7 @@
             return $result;
         }
 
-        function filter_in_array($list,$filter_keys,$list_data=true,$negative=false,$original_index=false,$lower_string=false){
-            return $this->initial_data->filter_in_array($list,$filter_keys,$list_data,$negative,$original_index,$lower_string);
-        }
+
         function total_amount_for_report($sources){
             $total_amount = 0;
             foreach ($sources as $source){
@@ -3934,25 +2384,7 @@
         function bangla_switch(){
             return 0;
         }
-        function number_conversion ($number_str,$type){
-            $EnglishToBanglaNumber= array("1" =>"১","2" =>"২","3" =>"৩","4" =>"৪","5" =>"৫","6" =>"৬","7" =>"৭","8" =>"৮","9" =>"৯","0" =>"০","%"=>"%");
-            $BanglaToEnglishNumber=array_flip($EnglishToBanglaNumber);
-            $array = array();
-            if($type=="b2e"){
-                $array= $BanglaToEnglishNumber;
-            }
-            elseif($type=="e2b"){
-                $array= $EnglishToBanglaNumber;
-            }
-            elseif($type=="e2e"){
-                $array=array();
-            }
-            $data=$number_str;
-            foreach($array as $key=>$number){
-                $data=str_replace($key,$number,$data);
-            }
-            return $data;
-        }
+
         function invoice_bill_calculation($data){
             $result = false;
             if ($data){
@@ -4227,88 +2659,11 @@
         }
 
 
-        function round($amount){
-            $round = floor($amount);
-            $round_amount = $this->amount($amount - $round);
-            $round_info = array(
-                "amount" => $this->amount($round),
-                "round_amount" => $round_amount,
-            );
-            return $round_info;
-        }
 
-        function text_date_time($format="",$date_time=""){
-            if (!$date_time){
-                $date_time = date("Y-m-d H:i:s");
-            }
-            if (!$format){
-                $format = "M j Y g:i A";
-            }
-            return date($format, strtotime($date_time));
-        }
 
-        function convertNumberToWordEn($num = false)
-        {
-            $num = str_replace(array(',', ' '), '' , trim($num));
-            if(! $num) {
-                return false;
-            }
-            $num = (int) $num;
-            $words = array();
-            $list1 = array('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
-                'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
-            );
-            $list2 = array('', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred');
-            $list3 = array('', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion', 'septillion',
-                'octillion', 'nonillion', 'decillion', 'undecillion', 'duodecillion', 'tredecillion', 'quattuordecillion',
-                'quindecillion', 'sexdecillion', 'septendecillion', 'octodecillion', 'novemdecillion', 'vigintillion'
-            );
-            $num_length = strlen($num);
-            $levels = (int) (($num_length + 2) / 3);
-            $max_length = $levels * 3;
-            $num = substr('00' . $num, -$max_length);
-            $num_levels = str_split($num, 3);
-            for ($i = 0; $i < count($num_levels); $i++) {
-                $levels--;
-                $hundreds = (int) ($num_levels[$i] / 100);
-                $hundreds = ($hundreds ? ' ' . $list1[$hundreds] . ' hundred' . ' ' : '');
-                $tens = (int) ($num_levels[$i] % 100);
-                $singles = '';
-                if ( $tens < 20 ) {
-                    $tens = ($tens ? ' ' . $list1[$tens] . ' ' : '' );
-                } else {
-                    $tens = (int)($tens / 10);
-                    $tens = ' ' . $list2[$tens] . ' ';
-                    $singles = (int) ($num_levels[$i] % 10);
-                    $singles = ' ' . $list1[$singles] . ' ';
-                }
-                $words[] = $hundreds . $tens . $singles . ( ( $levels && ( int ) ( $num_levels[$i] ) ) ? ' ' . $list3[$levels] . ' ' : '' );
-            } //end for loop
-            $commas = count($words);
-            if ($commas > 1) {
-                $commas = $commas - 1;
-            }
-            return implode(' ', $words);
-        }
 
-        function convertNumberToWord($number){
-            $result = $number;
-            $bangla_switch = $this->bangla_switch();
-            $retrieve = new retrieve($this->connection);
-            $software_info = $retrieve->software_info();
-            $currency = $software_info['currency'];
-            if ($bangla_switch){
-                $bangla_word_converter = new BanglaNumberToWord();
-                $amount_as_words = $bangla_word_converter->numToWord($number);
-                $result = $amount_as_words." ".$this->currency_symbol_name($currency,"bn");
-            }
-            else{
-                $amount_as_words = $this->convertNumberToWordEn($number);
-                $result = trim($amount_as_words.$this->currency_symbol_name($currency,"en"));
-            }
-            return $result;
 
-        }
+
         function add_activities($action,$affected_id,$description=""){
             $result = false;
             $user_cookies = $this->user_cookies_data();
@@ -4463,11 +2818,7 @@
             }
             return $output;
         }
-        function readable_text($string){
-            $clean = preg_replace("/([-]+|[_]+)/"," ",$string);
-            $first_character_upper = ucfirst($clean);
-            return $first_character_upper;
-        }
+
         function excel_file_maker($data,$type=""){
             $result = array();
             $user_cookies = $this->user_cookies_data();
@@ -5869,15 +4220,7 @@
 
             return $result;
         }
-        function generateRandomString($length = 10) {
-            $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-            $charactersLength = strlen($characters);
-            $randomString = '';
-            for ($i = 0; $i < $length; $i++) {
-                $randomString .= $characters[rand(0, $charactersLength - 1)];
-            }
-            return $randomString;
-        }
+
         function barcode_generator($str,$type="TYPE_CODE_128"){
             if($type=="TYPE_CODE_128"){
                 $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
@@ -6354,15 +4697,7 @@
             }
             return $payment_amount;
         }
-        function sql_in_maker($list){
-            $list = array_unique($list);
-            $ids_for_join = array();
-            foreach ($list as $item){
-                $ids_for_join[] = "'".$item."'";
-            }
-            $join_ids = join(",",$ids_for_join);
-            return $join_ids;
-        }
+
 
         function number_provider_of_query_data($sql_data,$remove_id_column=false){
             $array_number_fields = array("active","authorization_status","id","online_sync","signature_switch",
@@ -6449,24 +4784,7 @@
 
         }
         
-        function token_generator($chars = 8,$table_name = "referrer_tokens",$column = "token") {
-            $letters = 'abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
-            $token = substr(str_shuffle($letters), 0, $chars);
-            for ($i = 1; $i >= 0;$i++){
-                $sql = "where $column = :token";
-                $sql_data = array(
-                    ":token" => $token
-                );
-                $check = $this->retriever($table_name,"*",$sql,$sql_data);
-                if (!$check){
-                    break;
-                }
-                else{
-                    $token = substr(str_shuffle($letters), 0, $chars);
-                }
-            }
-            return $token;
-        }
+
         function cron_list(){
             $list = array();
             // Get environment variables and protect resource for unauthorized use
@@ -6693,112 +5011,9 @@
 
         }
 
-        function public_pages(){
-            $public_pages = array(
-                "add-controller/system_designer",
-                "login",
-                "categories",
-                "logout",
-                "landing-page",
-                "profile",
-                "registration",
-                "doctor-registration",
-                "customer-registration",
-                "customer",
-                "company",
-                "store",
-                "forgot-password",
-                "switch-site",
-                "products",
-                "item",
-                "home",
-                "index",
-                "",
-                "item-details",
-                "flash-sale",
-                "service",
-                "doctors",
-                "doctor",
-                "appointments",
-//                "invoice",
-//                "bill",
-//                "receipt",
-            );
-            return $public_pages;
-        }
-        function is_public_page($request_uri){
-            $result = false;
-            $request_page = $request_uri;
-            $request_page = trim($request_page,"/");
-            $explode_page = explode("/",$request_page);
-            $root_page = $explode_page[0];
-            $public_pages = $this->public_pages();
-            if (strlen($this->index_number_in_list($public_pages,$request_page)) or  strlen($this->index_number_in_list($public_pages,$root_page))){
-                $result = true;
-            }
-            return $result;
-        }
-        function settings_merge($new_db_settings_result,$default_settings=array()){
-            $software_info = $default_settings;
-            if (!$default_settings){
-                $retriever = new retrieve($this->connection);
-                $default_settings = $retriever->software_info(true);
-            }
-            $number_params = array(
-                "https",
-                "recurring_service",
-                "service_notification",
-                "due_notification",
-                "multiple_branch",
-                "pos",
-                "about_page_default_price_plan",
-            );
-            $json_params = array(
-                "construction_mode",
-                "referral_bonus",
-                "sms",
-                "invoice_bill_options",
-                "required_documents",
-                "document_authorization",
-                "pos_print_width",
-                "about_page_rsc",
-                "about_page_seo",
-                "about_page_footer_links",
-                "about_page_socials",
-                "pos_print_notes",
-                "about_page_attention",
-                "pos_print_logo",
-                "offline",
-                "balance_sheet_template",
-                "cash_flow_template",
-                "store_account_template",
-                "about_page_banner",
-                "about_page_text_section_1",
-                "about_page_text_section_2",
-                "about_page_contact",
-                "about_page_copyright_section",
-            );
-            foreach ($default_settings as $key => $value){
-                $filter_keys = array(
-                    "type" => "software_".$key
-                );
-                $filter = $this->filter_in_array($new_db_settings_result,$filter_keys,false);
-                if($filter){
-                    if(strlen($this->index_number_in_list($number_params,$key))){
-                        $software_info[$key] = floatval($filter['value']);
-                    }
-                    elseif(strlen($this->index_number_in_list($json_params,$key))){
-                        $software_info[$key] = json_decode($filter['value'],true);
-                    }
-                    else{
-                        $software_info[$key] = $filter['value'];
-                    }
 
-                }
 
-            }
-            return $software_info;
-        }
+
 
         function customer_vendor_item_assign($item_ids,$customer_vendor_id){
             $return_object = array(
