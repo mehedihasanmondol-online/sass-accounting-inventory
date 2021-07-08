@@ -133,7 +133,9 @@ class Login extends CommonAssistant
                         //assign device ip address
                         try{
                             $device = new Device();
+
                             $device_id = $device->assign_device();
+
                             if ($device_id){
                                 $return_object['status'] = 1;
 

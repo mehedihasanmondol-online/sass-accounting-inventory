@@ -32,7 +32,6 @@ class Device extends CommonAssistant
                 $dd = new DeviceDetector($userAgent);
 
                 $dd->parse();
-
                 if (!$dd->isBot()) {
                     $clientInfo = $dd->getClient();
                     $osInfo = $dd->getOs();
@@ -46,16 +45,16 @@ class Device extends CommonAssistant
                     $client_name = $clientInfo['name'];
 
                     $device_info = array(
-                        ":user_id" => $user_id,
-                        ":ip" => $ip ? $ip : "",
-                        ":name" => $device_name ? $device_name : "",
-                        ":brand_name" => $brand ? $brand : "",
-                        ":model_number" => $model ? $model : "",
-                        ":type" => $device_type ? $device_type : "",
-                        ":version" => $version ? $version : "",
-                        ":platform" => $platform ? $platform : "",
-                        ":client_type" => $client_type ? $client_type : "",
-                        ":client_name" => $client_name ? $client_name : "",
+                        "user_id" => $user_id,
+                        "ip" => $ip ? $ip : "",
+                        "name" => $device_name ? $device_name : "",
+                        "brand_name" => $brand ? $brand : "",
+                        "model_number" => $model ? $model : "",
+                        "type" => $device_type ? $device_type : "",
+                        "version" => $version ? $version : "",
+                        "platform" => $platform ? $platform : "",
+                        "client_type" => $client_type ? $client_type : "",
+                        "client_name" => $client_name ? $client_name : "",
                     );
                     //check if exist
                     $check_sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
@@ -91,17 +90,13 @@ class Device extends CommonAssistant
                                 }
                             }
 
-
-                            $columns = "user_id,ip,name,brand_name,model_number,type,version,platform,client_type,client_name,time,active";
-                            $values = ":user_id,:ip,:name,:brand_name,:model_number,:type,:version,:platform,:client_type,:client_name,:time,:active";
-
                             $time = new Time();
                             $data = array_merge($device_info,array(
-                                ":time" => $time->current_time_stamp(),
-                                ":active" => 1
+                                "time" => $time->current_time_stamp(),
+                                "active" => 1
                             ));
                             try{
-                                $creator= $this->crud->creator("devices",$columns,$values,$data);
+                                $creator= $this->crud->creator("devices",$data);
                                 if ($creator){
                                     $result = $this->crud->connection->lastInsertId();
                                 }

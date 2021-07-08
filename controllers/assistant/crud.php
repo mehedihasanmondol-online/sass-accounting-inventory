@@ -69,6 +69,7 @@ class Crud
 
             }
         }
+
         $query = $this->connection->prepare("update $table_name set $sql");
         if ($multiple){
             try{
