@@ -1,23 +1,27 @@
 <?php
     use Rah\Danpu\Dump;
     use Rah\Danpu\Import;
-
+    use DeviceDetector\DeviceDetector;
+    use DeviceDetector\Parser\Device\DeviceParserAbstract;
     class common extends db
     {
-        protected $host_of_db;
-        protected $name_of_db;
-        protected $name_of_db_user;
-        protected $password_of_user;
-        public $connection;
-        public $main_domain_connection;
-        public $sub_domain_connection;
-        public $connection_status = 1;
-        public $initial_data;
 
-        function __construct($connection_object=null)
-        {
+
+
+        function vesta_info(){
+            return array(
+                "domain" => "psoft.win",
+                "user" => "admin",
+                "password" => "asha9130261",
+            );
         }
-
+        function cpanel_info(){
+            return array(
+                "domain" => "salamnbrothers.com",
+                "user" => "salam2brother",
+                "password" => "J[m%zn?yyL!u",
+            );
+        }
 
         function db_info(){
             $info = array(
@@ -45,7 +49,26 @@
             }
             return $info;
         }
-
+        function aasort (&$array, $key) {
+            $sorter=array();
+            $ret=array();
+            reset($array);
+            foreach ($array as $ii => $va) {
+                $sorter[$ii]=$va[$key];
+            }
+            asort($sorter);
+            foreach ($sorter as $ii => $va) {
+                $ret[$ii]=$array[$ii];
+            }
+            $array=$ret;
+        }
+        function aasort_by_order ($array,$key,$order="asc") {
+            $this->aasort($array,$key);
+            if ($order == "desc"){
+                $array = array_reverse($array);
+            }
+            return $array;
+        }
 
 
         function import_customer_db($sub_domain,$db_host="",$db_user_name="",$db_password="",$db_engine="mysql"){
@@ -397,6 +420,31 @@
             return $result;
         }
 
+        function is_localhost(){
+            $result = false;
+            $server_address = "127.0.0.1";
+            if (isset($_SERVER['SERVER_ADDR'])){
+                $server_address = $_SERVER['SERVER_ADDR'];
+            }
+            elseif (defined('SERVER_ADDR')){
+                $server_address = SERVER_ADDR;
+            }
+
+            if ($server_address == "127.0.0.1" or $server_address == "::1" ){
+                $result = true;
+            }
+            else{
+                $explode_server_address = explode(".",$server_address);
+                if (count($explode_server_address) >= 2){
+                    if ($explode_server_address[0].".".$explode_server_address[1] == "192.168"){
+                        $result = true;
+                    }
+                }
+            }
+
+
+            return $result;
+        }
 
         function is_online_host(){
             $result = false;
@@ -456,10 +504,65 @@
         }
 
 
+        function is_main_domain(){
+            $result = false;
+            $sub_domain = $this->sub_domain();
+            if (!$sub_domain){
+                if (isset($_SESSION['is_main_domain'])){
+                    if ($_SESSION['is_main_domain']){
+                        $result = true;
+                    }
+                }
+                else{
+                    if (!$this->is_domain_adjustment()){
+                        $result = true;
+                        $_SESSION['is_main_domain'] = true;
+                    }
+                    else{
+                        $_SESSION['is_main_domain'] = false;
+                    }
+                }
+
+            }
 
 
+            return $result;
+        }
 
+        function main_domain(){
+            $server_name = "localhost";
+            if (isset($_SERVER['SERVER_NAME'])){
+                $server_name = $_SERVER['SERVER_NAME'];
+            }
+            /// remove (www.) if available of this name string
+            $server_name = preg_replace("/www\./","",$server_name,1);
+            /// devide name string
+            $explode = explode(".",$server_name);
+            /// is sub domain available ? if explode count = 3 then its true or false
+            if (count($explode) == 3){
+                $sub_domain = $explode[0];
+                // remove sub domain part
+                $server_name = preg_replace("/".$sub_domain."\./","",$server_name,1);
+            }
 
+            if($this->site_port() != 80 && $this->site_port() != 443){
+                $server_name .= ":".$this->site_port();
+            }
+            return $server_name;
+        }
+
+        function site_protocol(){
+            $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
+            return $protocol;
+        }
+        function site_port(){
+            $port = 80;
+            if (isset($_SERVER['SERVER_PORT'])){
+                $port = $_SERVER['SERVER_PORT'];
+            }
+
+            return $port;
+        }
 
 
         function sub_domain_session_add($sub_domain,$db_host,$db_name,$db_user_name,$db_password,$referral_token,$db_engine,$force=true){
@@ -495,18 +598,68 @@
             }
 
         }
+        function date_difference($start_date,$end_date,$format="Minute %i : Seconds %s"){
+            $start_date = new DateTime($start_date);
+            $end_date = new DateTime($end_date);
+            $day_difference = $end_date->diff($start_date)->format($format);
+            return $day_difference;
+        }
+        function next_recurring_date($start_date,$current_date,$days_of_period){
+            $day_difference = $this->date_difference($start_date,$current_date);
+            $range = ceil($day_difference / $days_of_period);
+            if (!$range){
+                $range = 1;
+            }
+            $start_date = $start_date." "."00:00:00";
+            $next_date = "0000-00-00";
+            for ($i = 1; $i <= $range; $i++){
+                $next_date = $this->next_time($days_of_period,0,0,"Y-m-d",$start_date);
+                $start_date = $next_date." "."00:00:00";
+            }
+            return $next_date;
+        }
 
+        function custom_time(){
+            return date("Y-m-d H:i:s");
+        }
+        function first_date_of_date($date){
+            $d = new DateTime($date);
+            $d->modify('first day of this month');
+            return $d->format('Y-m-d');
+        }
+        function last_date_of_date($date){
+            $d = new DateTime($date);
+            $d->modify('last day of this month');
+            return $d->format('Y-m-d');
+        }
 
+        function number_from_text($str,$multiple=false){
+            $d = preg_match_all("/-?\d+\.?\:?\d*/",$str,$matches);
+            $data = $matches[0];
+            if (!$multiple){
+                if ($data){
+                    return $data[0];
+                }
+                else{
+                    return false;
+                }
+            }
+            return $data;
+        }
 
-
-
-
-
-
-
-
-
-
+        function string_from_text($str,$multiple=false){
+            $d = preg_match_all("/[^0-9]+(?<!:)(?<!\.)[^0-9]?/",$str,$matches);
+            $data = $matches[0];
+            if (!$multiple){
+                if ($data){
+                    return $data[0];
+                }
+                else{
+                    return false;
+                }
+            }
+            return $data;
+        }
         function flat_percent_amount_info($amount){
             $bangla_switch = $this->bangla_switch();
             if ($bangla_switch){
@@ -545,7 +698,412 @@
         }
 
 
+        function get_db_tables_schema($connection=null)
+        {
+            if (!$connection){
+                $connection = $this->connection;
+            }
+            $prepare = $connection->prepare("show tables");
+            $prepare->execute();
+            $tables = $prepare->fetchAll(PDO::FETCH_COLUMN);
+            $table_schema = array();
+            foreach ($tables as $table) {
+                $prepare = $connection->prepare("SHOW INDEXES FROM $table");
+                $prepare->execute();
+                $indexes = $prepare->fetchAll(PDO::FETCH_ASSOC);
 
+                //get table columns
+                $prepare = $connection->prepare("SHOW COLUMNS FROM $table");
+                $prepare->execute();
+                $columns = $prepare->fetchAll(PDO::FETCH_ASSOC);
+                $table_schema[] = array(
+                    "table_name" => $table,
+                    "columns" => $columns,
+                    "indexes" => $indexes
+                );
+            }
+            return $table_schema;
+        }
+        function tables_auto_increment_schema($db_name="",$connection=null)
+        {
+            if (!$connection){
+                $connection = $this->connection;
+            }
+            $prepare = $connection->prepare("SELECT AUTO_INCREMENT,TABLE_NAME 
+            FROM information_schema.TABLES
+            WHERE TABLE_SCHEMA = '$db_name'");
+            $prepare->execute();
+            $schema = $prepare->fetchAll(PDO::FETCH_ASSOC);
+
+            return $schema;
+        }
+        function column_names_by_table($connection,$table_name){
+            $prepare = $connection->prepare("SHOW COLUMNS FROM $table_name");
+            $prepare->execute();
+            $columns = $prepare->fetchAll(PDO::FETCH_ASSOC);
+            $column_names = array();
+
+            foreach ($columns as $info){
+                $column_name = $info['Field'];
+                $column_names[] = $column_name;
+
+            }
+            return $column_names;
+        }
+
+        function db_schema_update($materials){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            // latest db is new changes
+            // and old db is updatable
+            $requirement = array(
+                "latest_db" => array(
+                    "db_host" => "",
+                    "db_name" => "",
+                    "db_user_name" => "",
+                    "db_password" => "",
+
+                ),
+                "old_db" => array(
+                    "db_host" => "",
+                    "db_name" => "",
+                    "db_user_name" => "",
+                    "db_password" => "",
+                ),
+            );
+            $requirement = array_merge($requirement,$materials);
+            $latest_connection = $old_connection = null;
+            if ($materials){
+                // check material is valid
+                if (!isset($materials['latest_db'])){
+                    $return_object['errors'][] = "Latest database information not set";
+                }
+                else{
+                    foreach ($requirement['latest_db'] as $key => $value){
+                        if (!$value and $key != "db_password"){
+                            $return_object['errors'][] = "Latest database ($key) not set";
+                        }
+                    }
+                }
+                if (!isset($materials['old_db'])){
+                    $return_object['errors'][] = "Old database information not set";
+                }
+                else{
+                    foreach ($requirement['old_db'] as $key => $value){
+                        if (!$value and $key != "db_password"){
+                            $return_object['errors'][] = "Old database ($key) not set";
+                        }
+                    }
+                }
+                if (!$this->error_in_object($return_object)){
+                    $latest_db_schema = array();
+                    $old_db_schema = array();
+                    $old_db_auto_increment_data = array();
+                    // get latest database schema
+                    try {
+                        $latest_db_host = $requirement['latest_db']['db_host'];
+                        $latest_db_name = $requirement['latest_db']['db_name'];
+                        $latest_db_user_name = $requirement['latest_db']['db_user_name'];
+                        $latest_db_password = $requirement['latest_db']['db_password'];
+                        $latest_connection = new PDO("mysql:host=$latest_db_host;dbname=$latest_db_name", $latest_db_user_name, $latest_db_password);
+                        $latest_db_schema = $this->get_db_tables_schema($latest_connection);
+                    } catch (PDOException $e) {
+                        $return_object['errors'][] = $e->getMessage();
+                    }
+                    // get old database schema
+                    try {
+                        $old_db_host = $requirement['old_db']['db_host'];
+                        $old_db_name = $requirement['old_db']['db_name'];
+                        $old_db_user_name = $requirement['old_db']['db_user_name'];
+                        $old_db_password = $requirement['old_db']['db_password'];
+                        $old_connection = new PDO("mysql:host=$old_db_host;dbname=$old_db_name", $old_db_user_name, $old_db_password);
+                        $old_db_schema = $this->get_db_tables_schema($old_connection);
+//                        $old_db_auto_increment_data = $this->tables_auto_increment_schema($old_db_name,$old_connection);
+
+                    } catch (PDOException $e) {
+                        $return_object['errors'][] = $e->getMessage();
+                    }
+                    if (!$latest_db_schema){
+                        $return_object['errors'][] = "Latest database schema empty";
+                    }
+//                    if (!$old_db_schema){
+//                        $return_object['errors'][] = "Old database schema empty";
+//                    }
+    //                print_r($latest_db_schema);
+                    if ($this->error_in_object($return_object)){
+                        return $return_object;
+                    }
+                    $update_query = "";
+
+                    // compare together and make expected query
+                    foreach ($latest_db_schema as $latest_table_schema){
+                        $table_name = $latest_table_schema['table_name'];
+                        $filter_keys = array(
+                            "table_name" => $table_name
+                        );
+                        $old_table_schema = $this->filter_in_array($old_db_schema,$filter_keys,false);
+                        // if old table not found as current table name
+                        if (!$old_table_schema){
+
+                            $create_params = array();
+                            $auto_increment = "";
+                            foreach ($latest_table_schema['columns'] as $column){
+                                $column_name = $column['Field'];
+                                $column_type = $column['Type'];
+                                $type_explode = explode("(",rtrim($column_type,")"));
+                                $type_name = $type_explode[0];
+                                $type_length = "";
+                                if (isset($type_explode[1])){
+                                    $type_length = $type_explode[1];
+                                }
+
+                                $column_null = $column['Null'];
+                                $column_key = $column['Key'];
+                                $column_default = $column['Default'];
+                                $column_extra = $column['Extra'];
+                                $column_line_sql = "\t $column_name $type_name";
+                                if ($type_length){
+                                    $column_line_sql .= "($type_length) ";
+                                }
+
+                                $default_value = " DEFAULT ";
+                                if ($column_null == "NO"){
+                                    $default_value = " NOT ";
+                                }
+                                $column_line_sql .= $default_value." NULL";
+                                if ($column_default){
+                                    $column_line_sql .= " DEFAULT '$column_default'";
+                                }
+                                if ($column_extra == "auto_increment"){
+                                    $auto_increment .= "-- \n";
+                                    $auto_increment .= "-- Auto increment for table ($table_name) \n";
+                                    $auto_increment .= "-- \n";
+                                    $auto_increment .= " ALTER TABLE $table_name \n";
+                                    $auto_increment .= "\t MODIFY $column_line_sql AUTO_INCREMENT;\n";
+                                }
+                                $create_params[] = $column_line_sql;
+
+
+                            }
+                            $join_create_params = join(",\n",$create_params);
+                            if ($join_create_params){
+                                $update_query .= "-- \n";
+                                $update_query .= "-- Add new table ($table_name) schema \n";
+                                $update_query .= "-- \n";
+                                $update_query .= "CREATE TABLE $table_name (\n";
+                                $update_query .= $join_create_params;
+                                $update_query .= "\n)";
+                                $update_query .= ";\n";
+                            }
+
+                            // make index query
+                            $index_data_obj = array();
+                            foreach ($latest_table_schema['indexes'] as $index_data){
+                                $index_table_name = $index_data['Table'];
+                                $index_key = $index_data['Key_name'];
+                                $index_column = $index_data['Column_name'];
+                                $index_primary = "";
+                                if ($index_key == "PRIMARY"){
+                                    $index_primary = " PRIMARY";
+                                    $index_key = "";
+                                }
+                                else{
+                                    $index_key = " $index_key";
+                                }
+
+                                $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
+
+                                $index_data_obj[$index_table_name][] = $index_line;
+
+                            }
+                            foreach ($index_data_obj as $table_name => $lines){
+                                $update_query .= "-- \n";
+                                $update_query .= "-- Indexes for  ($table_name) \n";
+                                $update_query .= "-- \n ";
+                                $update_query .= "ALTER TABLE $table_name \n";
+                                $update_query .= join(",\n",$lines);
+                            }
+
+                            if ($index_data_obj){
+                                $update_query .= ";\n";
+                            }
+                            // add auto increment line if available
+                            if ($auto_increment){
+                                $update_query .= $auto_increment;
+                            }
+                            else{
+                                $auto_increment = "";
+                            }
+                        }
+                        // if any change into old and latest table schema
+                        elseif($latest_table_schema != $old_table_schema){
+
+                            $update_params = array();
+                            $auto_increment = "";
+                            foreach ($latest_table_schema['columns'] as $column){
+                                // get old column data by this column name
+                                $column_name = $column['Field'];
+                                $old_column_filter_keys = array(
+                                    "Field" => $column_name
+                                );
+                                $old_column = $this->filter_in_array($old_table_schema['columns'],$old_column_filter_keys,false);
+                                if ($old_column != $column){
+
+                                    $column_type = $column['Type'];
+                                    $type_explode = explode("(",rtrim($column_type,")"));
+                                    $type_name = $type_explode[0];
+                                    $type_length = "";
+                                    if (isset($type_explode[1])){
+                                        $type_length = $type_explode[1];
+                                    }
+
+                                    $column_null = $column['Null'];
+                                    $column_key = $column['Key'];
+                                    $column_default = $column['Default'];
+                                    $column_extra = $column['Extra'];
+                                    $column_line_sql = " $column_name $type_name";
+                                    if ($type_length){
+                                        $column_line_sql .= "($type_length) ";
+                                    }
+
+                                    $default_value = " DEFAULT ";
+                                    if ($column_null == "NO"){
+                                        $default_value = " NOT ";
+                                    }
+                                    $column_line_sql .= $default_value." NULL";
+                                    if ($column_default){
+                                        $column_line_sql .= " DEFAULT '$column_default'";
+                                    }
+                                    if ($column_extra == "auto_increment"){
+                                        $auto_increment .= "-- \n";
+                                        $auto_increment .= "-- Auto increment for table ($table_name) \n";
+                                        $auto_increment .= "-- \n";
+                                        $auto_increment .= " ALTER TABLE $table_name \n";
+                                        $auto_increment .= "\t MODIFY $column_line_sql AUTO_INCREMENT;\n";
+                                    }
+                                    // if latest  column not exist. then add this column at old table
+                                    if (!$old_column){
+                                        $update_params[] = "\t ADD ".$column_line_sql;
+                                    }
+                                    // if column exist into latest version but something changed. then update this column at old table
+                                    elseif($old_column != $column){
+                                        $update_params[] = "\t MODIFY ".$column_line_sql;
+                                    }
+                                }
+
+
+
+                            }
+                            $join_update_params = join(",\n",$update_params);
+                            if ($join_update_params){
+                                $update_query .= "-- \n";
+                                $update_query .= "-- Update table ($table_name) schema \n";
+                                $update_query .= "-- \n";
+                                $update_query .= "ALTER TABLE $table_name \n";
+                                $update_query .= $join_update_params;
+                                $update_query .= ";\n";
+                            }
+                            // add auto increment line if available
+                            if ($auto_increment){
+                                //check auto increment column in old table
+                                $increment_filter_keys = array(
+                                    "Extra" => "auto_increment"
+                                );
+                                $check_increment = $this->filter_in_array($old_table_schema['columns'],$increment_filter_keys,false);
+                                if (!$check_increment){
+                                    $update_query .= $auto_increment;
+                                }
+
+                            }
+                            else{
+                                $auto_increment = "";
+                            }
+
+                            // make index query
+                            $index_data_obj = array();
+                            foreach ($latest_table_schema['indexes'] as $index_data){
+
+                                $index_table_name = $index_data['Table'];
+                                $index_key = $index_data['Key_name'];
+                                $index_column = $index_data['Column_name'];
+
+                                // check this index key is exist in old database table
+                                $old_index_filter_keys = array(
+                                    "Column_name" => $index_column
+                                );
+                                $old_index_data = $this->filter_in_array($old_table_schema['indexes'],$old_index_filter_keys,false);
+                                /// remove cardinality eky from both object // and solution will be next time
+                                if ($old_index_data){
+                                    unset($old_index_data['Cardinality']);
+                                    unset($index_data['Cardinality']);
+                                }
+
+                                if ($old_index_data != $index_data){
+                                    $index_primary = "";
+                                    if ($index_key == "PRIMARY"){
+                                        $index_primary = "PRIMARY";
+                                        $index_key = "";
+                                    }
+
+                                    if (!$old_index_data){
+                                        $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
+                                        $index_data_obj[$index_table_name][] = $index_line;
+                                    }
+                                    elseif( $index_data != $old_index_data){
+                                        /// delete old index
+                                        if (isset($old_index_data['Key_name'])){
+                                            $old_index_key = $old_index_data['Key_name'];
+                                            $index_line = "\t DROP INDEX $old_index_key";
+                                            $index_data_obj[$index_table_name][] = $index_line;
+                                        }
+                                        // add new index
+                                        $index_line = "\t ADD $index_primary KEY $index_key ($index_column)";
+                                        $index_data_obj[$index_table_name][] = $index_line;
+
+                                    }
+                                }
+                            }
+                            foreach ($index_data_obj as $table_name => $lines){
+                                if ($lines){
+                                    $update_query .= "--\n";
+                                    $update_query .= "-- Indexes for  ($table_name) \n";
+                                    $update_query .= "--\n";
+                                    $update_query .= "ALTER TABLE $table_name \n";
+                                    $update_query .= join(",\n",$lines);
+                                }
+
+                            }
+                            if ($index_data_obj){
+                                $update_query .= ";\n";
+                            }
+                        }
+
+                    }
+                    if ($update_query){
+                        try{
+                            $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
+                            $update_status = $old_connection->exec("START TRANSACTION; ".$update_query." COMMIT;");
+                            
+                        }catch (Exception $exception){
+                            $return_object['errors'][] = $exception->getMessage();
+                        }
+                    }
+
+
+                }
+
+            }
+            else{
+                $return_object['errors'][] = "Material empty";
+            }
+            if (!$this->error_in_object($return_object)){
+                $return_object['status'] = 1;
+            }
+            return $return_object;
+        }
 
         function request()
         {
@@ -553,14 +1111,592 @@
 
         }
 
+        function getBrowser()
+        {
+            $u_agent = $_SERVER['HTTP_USER_AGENT'];
+            $bname = 'Unknown';
+            $platform = 'Unknown';
+            $version = "";
+
+            //First get the platform?
+            if (preg_match('/linux/i', $u_agent)) {
+                $platform = 'linux';
+            } elseif (preg_match('/macintosh|mac os x/i', $u_agent)) {
+                $platform = 'mac';
+            } elseif (preg_match('/windows|win32/i', $u_agent)) {
+                $platform = 'windows';
+            }
+
+            // Next get the name of the useragent yes seperately and for good reason
+            if (preg_match('/MSIE/i', $u_agent) && !preg_match('/Opera/i', $u_agent)) {
+                $bname = 'Internet Explorer';
+                $ub = "MSIE";
+            } elseif (preg_match('/Firefox/i', $u_agent)) {
+                $bname = 'Mozilla Firefox';
+                $ub = "Firefox";
+            } elseif (preg_match('/Chrome/i', $u_agent)) {
+                $bname = 'Google Chrome';
+                $ub = "Chrome";
+            } elseif (preg_match('/Safari/i', $u_agent)) {
+                $bname = 'Apple Safari';
+                $ub = "Safari";
+            } elseif (preg_match('/Opera/i', $u_agent)) {
+                $bname = 'Opera';
+                $ub = "Opera";
+            } elseif (preg_match('/Netscape/i', $u_agent)) {
+                $bname = 'Netscape';
+                $ub = "Netscape";
+            }
+            else{
+                $ub = "Unknown";
+            }
+
+            // finally get the correct version number
+            $known = array('Version', $ub, 'other');
+            $pattern = '#(?<browser>' . join('|', $known) .
+                ')[/ ]+(?<version>[0-9.|a-zA-Z.]*)#';
+            if (!preg_match_all($pattern, $u_agent, $matches)) {
+                // we have no matching number just continue
+            }
+
+            // see how many we have
+            $i = count($matches['browser']);
+            if ($i != 1) {
+                //we will have two since we are not using 'other' argument yet
+                //see if version is before or after the name
+                if (strripos($u_agent, "Version") < strripos($u_agent, $ub)) {
+                    $version = $matches['version'][0];
+                } else {
+                    $version = $matches['version'][1];
+                }
+            } else {
+                $version = $matches['version'][0];
+            }
+
+            // check if we have a number
+            if ($version == null || $version == "") {
+                $version = "?";
+            }
+
+            return array(
+                'userAgent' => $u_agent,
+                'name' => $bname,
+                'version' => $version,
+                'platform' => $platform,
+                'pattern' => $pattern
+            );
+        }
+
+        function default_image($type,$all_data=false){
+            $data = array(
+                "profile" => "static/app/assets/img/default/profile.png",
+                "item" => "static/app/assets/img/default/item.png",
+                "logo" => "static/app/assets/img/default/logo.png",
+                "banner" => "static/app/assets/img/default/banner.png",
+                "long_banner" => "static/app/assets/img/default/banner-long.jpg",
+                "challan" => "static/app/assets/img/default/challan.png",
+                "no_image" => "static/app/assets/img/default/no-image.png",
+                "question" => "static/app/assets/img/default/question.jpg",
+            );
+            if ($all_data){
+                return $data;
+            }
+            elseif (isset($data[$type])){
+                return $data[$type];
+            }
+
+            return 0;
+        }
+        function folder_maker($directory){
+            $result = "";
+            $date_root = project_root.$directory;
+            if (!file_exists($date_root)){
+                $status = mkdir($date_root,0777,true);
+                if (!$status){
+                    return "";
+                }
+            }
+            return $directory."/";
+        }
+
+        function compress_image($source_url, $destination_url, $quality=50)
+        {
+            try{
+                $image = null;
+                if (file_exists($source_url)){
+                    $info = getimagesize($source_url);
+                    if ($info['mime'] == 'image/jpeg') $image = imagecreatefromjpeg($source_url);
+                    if ($image){
+                        $result = imagejpeg($image, $destination_url, $quality);
+                    }
+                }
 
 
+            }catch (Exception $exception){
 
+            }
+            return true;
+        }
 
+        function image_uploader($input_name,$prefix,$default=''){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            /// if expected file missing or empty
+            if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
+                $default_image = $this->default_image($default);
+                if ($default_image){
+                    $data = array(
+                        "file_path" => $default_image
+                    );
+                    $return_object['status'] = 1;
+                    $return_object['upload_data'] = $data;
+                }
+                return $return_object;
+            }
 
+            $directory = "media/images/".date("Y/m/d");
+            $date_root = project_root.$directory;
+            if (!file_exists($date_root)){
+                $status = mkdir($date_root,0777,true);
+                if (!$status){
+                    $return_object['errors'][] = "Folder not created";
+                    return $return_object;
+                }
+            }
+            $storage = new \Upload\Storage\FileSystem($date_root);
+            $file = new \Upload\File($input_name, $storage);
 
+            // Optionally you can rename the file on upload
+            $new_filename = uniqid();
+            $total_file_name = $prefix.$new_filename;
+            $total_file_name = preg_replace("/\s+/","_",$total_file_name);
+            $file->setName($total_file_name);
 
+            // Validate file upload
+            // MimeType List => http://www.iana.org/assignments/media-types/media-types.xhtml
+            $file->addValidations(array(
+                // Ensure file is of type "image/png"
+                new \Upload\Validation\Mimetype(array('image/png', 'image/gif','image/jpg','image/jpeg')),
 
+                //You can also add multi mimetype validation
+                //new \Upload\Validation\Mimetype(array('image/png', 'image/gif'))
+
+                // Ensure file is no larger than 5M (use "B", "K", M", or "G")
+                new \Upload\Validation\Size('100M')
+            ));
+
+            // Access data about the file that has been uploaded
+            $data = array(
+                'file_path'  => $directory."/".$file->getNameWithExtension(),
+            );
+            $this->compress_image(project_root.$data['file_path'],project_root.$data['file_path']);
+
+            // Try to upload file
+            try {
+                // Success!
+                $file->upload();
+            } catch (\Exception $e) {
+                // Fail!
+                $errors = $file->getErrors();
+                $return_object['errors'][] = $errors;
+            }
+            if (!$return_object['errors']){
+                $return_object['status'] = 1;
+                $return_object['upload_data'] = $data;
+            }
+            return $return_object;
+        }
+        function multiple_image_uploader($input_name,$prefix,$default=''){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $list_of_files = array();
+            /// if expected file missing or empty
+            if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
+                $default_image = $this->default_image($default);
+                if ($default_image){
+                    $data = array(
+                        "file_path" => $default_image
+                    );
+                    $list_of_files[] = $data;
+                }
+                return $return_object;
+            }
+            else{
+                $directory = "media/images/".date("Y/m/d");
+                $date_root = project_root.$directory;
+                if (!file_exists($date_root)){
+                    $status = mkdir($date_root,0777,true);
+                    if (!$status){
+                        $return_object['errors'][] = "Folder not created";
+                        return $return_object;
+                    }
+                }
+
+                foreach ($_FILES[$input_name]['name'] as $index => $name){
+                    $sl = $index + 1;
+                    $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
+                    // Optionally you can rename the file on upload
+                    $new_filename = uniqid();
+                    $total_file_name = $prefix.$new_filename."_".$name;
+                    $total_file_name = preg_replace("/\s+/","_",$total_file_name);
+                    $file_path = $directory."/".$total_file_name;
+                    $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
+                    if ($file_move){
+                        $list_of_files[] = array(
+                            "file_path" => $file_path
+                        );
+                        $this->compress_image(project_root.$file_path,project_root.$file_path);
+                    }
+                    else{
+                        $return_object['errors'][] = $sl. " file upload failed";
+                    }
+
+                }
+
+            }
+
+            $return_object['upload_data'] = $list_of_files;
+            if (!$this->error_in_object($return_object)){
+                $return_object['status'] = 1;
+            }
+
+            return $return_object;
+        }
+
+        function retriever($table_name,$columns,$sql,$data=array(),$multiple_data=false,$connection_object=null){
+            $find_data = array();
+            $connection = $this->connection;
+            if ($connection_object){
+                $connection = $connection_object;
+            }
+
+            $query = $connection->prepare("select $columns from $table_name $sql");
+            $query->execute($data);
+
+            if ($multiple_data){
+                $result = $query->fetchAll(PDO::FETCH_ASSOC);
+                $find_data = $result;
+            }
+            else{
+                $result = $query->fetch(PDO::FETCH_ASSOC);
+                if (isset($result['active'])){
+                    $result['active'] = intval($result['active']);
+                }
+
+                $find_data = $result;
+            }
+            return $find_data;
+        }
+        function data_counter($table_name,$columns,$sql,$data=array(),$connection_object=null){
+            $connection = $this->connection;
+            if ($connection_object){
+                $connection = $connection_object;
+            }
+
+            $query = $connection->prepare("select $columns from $table_name $sql");
+            $query->execute($data);
+            $count = $query->rowCount();
+            return $count;
+        }
+
+        function modifier($table_name,$sql,$data=array(),$multiple=false,$connection_object=null){
+            $connection = $this->connection;
+            if ($connection_object){
+                $connection = $connection_object;
+            }
+            $query = $connection->prepare("update $table_name set $sql");
+            if ($multiple){
+                try{
+                    $total_data = count($data);
+                    $total_response = 0;
+                    $connection->beginTransaction();
+                    foreach ($data as $item){
+                        /// if table will be dynamic fom item
+                        if (isset($item['table_name'])){
+                            $table_name = $item['table_name'];
+                            unset($item['table_name']);
+                            $query = $connection->prepare("update $table_name set $sql");
+                        }
+
+                        $send = $query->execute($item);
+                        if (!$send){
+                            $error_info = "Error in $table_name when modify";
+                            throw new Exception($error_info);
+                        }
+                        else{
+                            $total_response++;
+                        }
+                    }
+                    $connection->commit();
+                    if ($total_data == $total_response){
+                        return true;
+                    }
+
+                }catch (Exception $exception){
+                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when modify");
+                }
+            }
+            $action = $query->execute($data);
+            if ($action){
+                return true;
+            }
+            else{
+                $error_info = "Error in $table_name when modify";
+                throw new Exception($error_info);
+            }
+        }
+        function deleter($table_name,$sql,$data=array(),$multiple=false,$connection_object=null){
+            $connection = $this->connection;
+            if ($connection_object){
+                $connection = $connection_object;
+            }
+            $query = $connection->prepare("delete from $table_name $sql");
+            if ($multiple){
+                try{
+                    $total_data = count($data);
+                    $total_response = 0;
+                    $connection->beginTransaction();
+                    foreach ($data as $item){
+                        $send = $query->execute($item);
+                        if (!$send){
+                            $error_info = "Error in $table_name when delete";
+                            throw new Exception($error_info);
+                        }
+                        else{
+                            $total_response++;
+                        }
+                    }
+                    $connection->commit();
+                    if ($total_data == $total_response){
+                        return true;
+                    }
+
+                }catch (Exception $exception){
+                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when delete");
+                }
+            }
+            $action = $query->execute($data);
+            if ($action){
+                return true;
+            }
+            else{
+                $error_info = "Error in $table_name when delete";
+                throw new Exception($error_info);
+            }
+        }
+
+        function creator($table_name,$columns,$values,$data=array(),$multiple = false,$connection_object=null,$get_inserted_ids = false){
+            $inserted_ids = array();
+            $connection = $this->connection;
+            if ($connection_object){
+                $connection = $connection_object;
+            }
+            $query = $connection->prepare("insert into $table_name ($columns) values ($values)");
+            if ($multiple){
+                try{
+                    $total_data = count($data);
+                    $total_response = 0;
+                    $connection->beginTransaction();
+                    foreach ($data as $item){
+                        $offline_id = null;
+                        if (isset($item['offline_id'])){
+                            $offline_id = $item['offline_id'];
+                            unset($item['offline_id']);
+                        }
+                        $send = $query->execute($item);
+                        if (!$send){
+                            $error_info = "Error in $table_name when create";
+                            throw new Exception($error_info);
+                        }
+                        else{
+                            if ($get_inserted_ids){
+                                if ($offline_id){
+                                    $inserted_ids[$connection->lastInsertId()] = array(
+                                        "online_id" => $connection->lastInsertId(),
+                                        "offline_id" => $offline_id,
+                                    );
+                                }
+                                else{
+                                    $inserted_ids[] = $connection->lastInsertId();
+                                }
+
+                            }
+                            $total_response++;
+                        }
+                    }
+                    $connection->commit();
+                    if ($get_inserted_ids){
+                        return $inserted_ids;
+                    }
+                    if ($total_data == $total_response){
+                        return true;
+                    }
+
+                }catch (Exception $exception){
+                    throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when create");
+                }
+            }
+
+            $action = $query->execute($data);
+            if ($action){
+                return true;
+            }
+            else{
+
+                $error_info = "Error in $table_name when create";
+                throw new Exception($error_info);
+            }
+        }
+
+        function id_type($type=''){
+            //for ensure last update type is available
+            $data=array(
+                "system_designer" => "000",
+                "admin" =>"001",
+                "worker" =>"002",
+                "promoter" =>"003",
+                "item" =>"004",
+                "chemist" =>"005",
+                "vendor" =>"006",
+                "raw_item" =>"007",
+                "batch" =>"008",
+                "document" =>"009",
+                "bank_cash" =>"010",
+                "branch" =>"011",
+                "customer" =>"012",
+                "transport" =>"013",
+                "special_item" =>"014",
+                "branch_item" =>"015",
+                "map_source" =>"016",
+                "customer_vendor_item" =>"017",
+                "recognition_slip" =>"018",
+                "show_room" =>"019",
+            );
+            if ($type){
+                if (isset($data[$type])){
+                    return $data[$type];
+                }else{
+                    return false;
+                }
+            }
+            else{
+                return $data;
+            }
+
+            /// option types maybe below
+            //.. member_id,any user_id,
+        }
+        function id_type_option($type=''){
+            //for ensure last update type is available
+            $data=array(
+                "invoice" => "1",
+                "bill" => "2",
+                "receipt" => "3",
+                "branch_item" => "4",
+                "bank_cash" => "5",
+                "service" => "6",
+                "sms" => "7",
+                "manufacture" => "8",
+                "customer_vendor_item" => "9",
+                "recognition" => "10",
+            );
+            if ($type){
+                if (isset($data[$type])){
+                    return $data[$type];
+                }else{
+                    return false;
+                }
+            }
+            else{
+                return $data;
+            }
+
+            /// option types maybe below
+            //.. member_id,any user_id,
+        }
+
+        function member_id_prefix($type=""){
+            $data = array(
+                "admin" => 'A',
+                "system_designer" => "S",
+                "worker" => "W",
+                "promoter" => "P",
+                "chemist" => "C",
+                "vendor" => "V",
+                "customer" => "CR",
+                "raw_item" => "R",
+                "cash_sale" => "CS",
+                "sale_return" => "SR",
+//                "collection" => "CL",
+                "due_sale" => "DS",
+                "gdn" => "GD",
+                "cash_bill" => "CB",
+                "bill_return" => "BR",
+                "due_bill" => "DB",
+                "batch_enrolment" => "BE",
+                "stock_increment" => "SI",
+                "initial_balance" => "IB",
+                "cash_memo" => "CM",
+                "bill_memo" => "BM",
+                "return_cash_memo" => "RCM",
+                "return_bill_memo" => "RBM",
+                "branch" => "B",
+                "transport" => "T",
+                "sale_delete" => "SD",
+                "bill_delete" => "BD",
+                "special_item" => "IS",
+                "distribution_bill" => "DN",
+                "distributed_bill" => "DT",
+                "distributed_bill_memo" => "DTM",
+                "transfer_bill" => "TB",
+                "transferred_bill" => "TDB",
+                "transferred_bill_memo" => "TBM",
+                "collection" => "CN",
+                "payment" => "PT",
+                "tax_payment" => "TP",
+                "receipt_memo" => "RM",
+                "one_time_service" => "OS",
+                "recurring_service" => "RS",
+                "service_memo" => "SM",
+                "return_bill_delete" => "RBD",
+                "sms_recharge" => "SMSR",
+                "sms_memo" => "SMSM",
+                "materials_and_finished_goods" => "MAFG",
+                "send_sms" => "SS",
+                "customer_vendor_stock_increment" => "CVSI",
+                "recognition_slip" => "RNS",
+                "sale_recognition" => "SRN",
+                "delivery_challan" => "DC",
+                "stock_recognition" => "STRN",
+                "stock_recognition_draft" => "STRND",
+                "stock_out_recognition" => "STORN",
+                "damage_out" => "DO",
+                "show_room" => "SOR",
+                "delivery_change" => "DCC",
+                "undelivered_cancel" => "UNC",
+                "cash_sale_draft" => "CSD",
+
+            );
+
+            if ($type){
+                if (isset($data[$type])){
+                    $result = $data[$type];
+                    return $result;
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                return $data;
+            }
+        }
         function currency_symbol_name($symbol,$language="en"){
             $result = "";
             $symbol_list = array(
@@ -613,34 +1749,165 @@
             }
             return $amount;
         }
-
+        function getRealIpAddr()
+        {
+            if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+            {
+                $ip=$_SERVER['HTTP_CLIENT_IP'];
+            }
+            elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+            {
+                $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+            }
+            else
+            {
+                $ip=$_SERVER['REMOTE_ADDR'];
+            }
+            return $ip;
+        }
         function get_ip_id(){
             return 0;
         }
-
-
-
-        function token_generator($chars = 8,$table_name = "referrer_tokens",$column = "token") {
-            $letters = 'abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
-            $token = substr(str_shuffle($letters), 0, $chars);
-            for ($i = 1; $i >= 0;$i++){
-                $sql = "where $column = :token";
-                $sql_data = array(
-                    ":token" => $token
-                );
-                $check = $this->retriever($table_name,"*",$sql,$sql_data);
-                if (!$check){
-                    break;
-                }
-                else{
-                    $token = substr(str_shuffle($letters), 0, $chars);
-                }
+        function id_info($id,$info_type){
+            $id_type = substr($id,0,3);
+            $serial = substr($id,3,10);
+            $user_row_id = substr($id,13,10);
+            $device_row_id = substr($id,23,10);
+            $option = substr($id,33,33);
+            $self = $id_type.$serial.$user_row_id.$device_row_id;
+            if ($info_type == "type"){
+                return $id_type;
             }
-            return $token;
+            elseif ($info_type == "serial"){
+                return $serial;
+            }
+            elseif ($info_type == "user_row_id"){
+                return $user_row_id;
+            }
+            elseif ($info_type == "device_row_id"){
+                return $device_row_id;
+            }
+            elseif ($info_type == "option"){
+                return $option;
+            }
+            elseif ($info_type == "self"){
+                return $self;
+            }
+            else{
+                throw new Exception("Id info not found");
+            }
+        }
+        function type_name($type){
+            $data=array_flip($this->id_type());
+            return $data[$type];
         }
 
+        function id_type_name($user_id){
+            try{
+                $id_info=$this->id_info($user_id,"type");
+            }catch (Exception $exception){
+                return false;
+            }
+            return $type_name=$this->type_name($id_info);
+        }
+        function password_generator(){
+            return rand(10000000,99999999);
+        }
+        function mail_sender($from_info, $to_info, $subject, $message){
+            $result = 0;
+            try{
+                if (!isset($from_info)){
+                    throw new Exception("From info not set");
+                }
+                else{
+                    if (!isset($from_info['email'])){
+                        throw new Exception("From email not set");
+                    }
+                    if (!isset($from_info['name'])){
+                        throw new Exception("From name not set");
+                    }
+                }
+                if (!isset($to_info)){
+                    throw new Exception("To info not set");
+                }
+                else{
+                    if (!isset($to_info['email'])){
+                        throw new Exception("To email not set");
+                    }
+//                    if (!isset($to_info['name'])){
+//                        throw new Exception("To name not set");
+//                    }
+                }
+                if (!$message){
+                    throw new Exception("Message not set");
+                }
+                try{
+                    $response_code = $this->third_party_mail_sender($from_info,$to_info,$subject,$message);
+                }catch (Exception $exception){
+                    throw new Exception("Mail send failed of third party for ".$exception->getMessage());
+                }
+                if ($response_code == 200 or $response_code == 202){
+                    $result = 1;
+                }
+                else{
+                    $to = $to_info['email'];
+                    $headers = "MIME-Version: 1.0" . "\r\n";
+                    $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
+                    // More headers
+                    $from_email = $from_info['email'];
+                    $headers .= "From: <$from_email>" . "\r\n";
 
+                    $status = mail($to,$subject,$message,$headers);
+                    if ($status){
+                        $result = 1;
+                    }
+                }
+            }catch (Exception $exception){
+                throw new Exception("Mail not send for ".$exception->getMessage());
+            }
+            return $result;
+        }
+        function third_party_mail_sender($from_info, $to_info, $subject, $message){
+            $email = new \SendGrid\Mail\Mail();
+            $email->setFrom($from_info['email'], $from_info['name']);
+            $email->setSubject($subject);
+            $email->addTo($to_info['email'], $to_info['name']);
+            $email->addContent(
+                "text/html", $message
+            );
+            $sendgrid = new \SendGrid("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");
+            try {
+                $response = $sendgrid->send($email);
+                return $response->statusCode();
+            } catch (Exception $e) {
+                throw new Exception("Send grid mail send fail for ". $e->getMessage());
+            }
+        }
+        function sms_sender($sms,$numbers){
+            $result = array(
+                "insertedSmsIds" => 0000,
+                "isError" => false,
+                "message" => "Success",
+                "errorCode" => 0,
+            );
+            $user_id = "page71";
+            $password = "Page71123";
+            if ($this->is_online_host()){
+                $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
+                $server_response=file_get_contents($url);
+                $server_response=json_decode($server_response,true);
+                if ($server_response){
+                    $result = array_merge($result,$server_response);
+                }
+            }
+            return $result;
+
+        }
+
+        function get_int($string){
+            return preg_replace('/\D/', '', $string);
+        }
         function get_int_without_row_id($string){
             // $logged_cookies
             $logged_cookies = $this->user_cookies_data();
@@ -651,7 +1918,26 @@
             return preg_replace("/$replace_str/", '', $int,1);
         }
 
-
+        function file_deleter($file_name){
+            $result = true;
+            $default_images = $this->default_image("",true);
+            foreach ($default_images as $image){
+                $image_name = project_root.$image;
+                if($file_name == $image_name){
+                    return true;
+                }
+            }
+            if (file_exists($file_name)){
+                $status = unlink($file_name);
+                if (!$status){
+                    $result = false;
+                }
+            }
+            else{
+                $result = true;
+            }
+            return $result;
+        }
         function session_accounts_map_info(){
             $result = array(
                 "accounts_category" => 0,
@@ -667,14 +1953,208 @@
             return $result;
         }
 
+        function user_cookies_data(){
+            $return_object = array(
+                "logged_user_id" => "",
+                "device" => "",
+                "logged_user_row_id" => "",
+                "logged_branch_id" => "",
+            );
+            if (isset($_SESSION['logged_user_id'])){
+                $return_object['logged_user_id'] = $_SESSION['logged_user_id'];
+            }
+            if (isset($_SESSION['device'])){
+                $return_object['device'] = $_SESSION['device'];
+            }
+            if (isset($_SESSION['logged_user_row_id'])){
+                $return_object['logged_user_row_id'] = $_SESSION['logged_user_row_id'];
+            }
+            if (isset($_SESSION['logged_branch_id'])){
+                $return_object['logged_branch_id'] = $_SESSION['logged_branch_id'];
+            }
+
+            return $return_object;
+        }
+        function logged_user_type(){
+            $user_cookies = $this->user_cookies_data();
+            $logged_user_id = $user_cookies['logged_user_id'];
+            return $this->id_type_name($logged_user_id);
+        }
+        function logged_user_id(){
+            $user_cookies = $this->user_cookies_data();
+            $logged_user_id = $user_cookies['logged_user_id'];
+            return $logged_user_id;
+        }
+
+        function assign_device(){
+
+            $result = "";
+            if (isset($_SESSION['logged_user_id'])){
+                $user_id = $_SESSION['logged_user_id'];
+                $controller_info = $this->retriever("controllers","*","where user_id = :user_id",array(
+                    ":user_id" => $user_id
+                ));
+
+                if ($controller_info){
+                    $maximum_device_allow = $controller_info['maximum_device_allow'];
+
+                    $ip = $this->getRealIpAddr();
+                    DeviceParserAbstract::setVersionTruncation(DeviceParserAbstract::VERSION_TRUNCATION_NONE);
+
+                    $userAgent = $_SERVER['HTTP_USER_AGENT']; // change this to the useragent you want to parse
+
+                    $dd = new DeviceDetector($userAgent);
+
+                    $dd->parse();
+
+                    if (!$dd->isBot()) {
+                        $clientInfo = $dd->getClient();
+                        $osInfo = $dd->getOs();
+                        $device_type = $dd->getDeviceName();
+                        $device_name = $osInfo['name'];
+                        $version = $osInfo['version'];
+                        $platform = $osInfo['platform'];
+                        $brand = $dd->getBrandName();
+                        $model = $dd->getModel();
+                        $client_type = $clientInfo['type'];
+                        $client_name = $clientInfo['name'];
+
+                        $device_info = array(
+                            ":user_id" => $user_id,
+                            ":ip" => $ip ? $ip : "",
+                            ":name" => $device_name ? $device_name : "",
+                            ":brand_name" => $brand ? $brand : "",
+                            ":model_number" => $model ? $model : "",
+                            ":type" => $device_type ? $device_type : "",
+                            ":version" => $version ? $version : "",
+                            ":platform" => $platform ? $platform : "",
+                            ":client_type" => $client_type ? $client_type : "",
+                            ":client_name" => $client_name ? $client_name : "",
+                        );
+                        //check if exist
+                        $check_sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
+                        type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
+                        active != :delete";
+                        $check_sql_data = $device_info;
+                        $get_data = $this->retriever("devices","id",$check_sql,array_merge($check_sql_data,array(":delete" => 2)));
+
+                        if (!$get_data){
+                            if ($this->id_type_name($user_id) != "system_designer"){
+                                $before_assigned_devices = $this->retriever("devices","id","where user_id = :user_id and active != :delete",array(
+                                    ":user_id" => $user_id,
+                                    ":delete" => 2
+                                ),true);
+                                if (count($before_assigned_devices) >= $maximum_device_allow){
+                                    /// suspend user
+                                    try{
+                                        $update = $this->modifier("controllers","active = :active where user_id = :user_id",array(
+                                            ":user_id" => $user_id,
+                                            ":active" => 0
+                                        ));
+                                        if (!$update){
+                                            throw new Exception("Status change failed of logged user");
+                                        }
+                                    }catch (Exception $exception){
+
+                                    }
+                                    
+                                    throw new Exception("You are not allowed for this device!<br> Contact your IT Admin.");
+                                }
+                            }
 
 
+                            $columns = "user_id,ip,name,brand_name,model_number,type,version,platform,client_type,client_name,time,active";
+                            $values = ":user_id,:ip,:name,:brand_name,:model_number,:type,:version,:platform,:client_type,:client_name,:time,:active";
+
+                            $data = array_merge($device_info,array(
+                                ":time" => $this->custom_time(),
+                                ":active" => 1
+                            ));
+                            try{
+                                $creator= $this->creator("devices",$columns,$values,$data);
+                                if ($creator){
+                                    $result = $this->connection->lastInsertId();
+                                }
+                            }catch (Exception $exception){
+                            }
+                        }
+                        else{
+                            $result = $get_data['id'];
+                        }
+
+                    }
+                }
 
 
+            }
+            return $result;
+
+        }
+        function error_in_object($object_data){
+            $result = false;
+            if ($object_data['errors'] or $object_data['messages']){
+                $result = true;
+            }
+            return $result;
+        }
+        function merge_return_objects($object_data,$object_data_2){
+            $status = $object_data['status'];
+            $errors = array_merge($object_data['errors'],$object_data_2['errors']);
+            $messages = array_merge($object_data['messages'],$object_data_2['messages']);
+            $object_data = array_merge($object_data,$object_data_2);
+            $object_data['status'] = $status;
+            $object_data['errors'] = $errors;
+            $object_data['messages'] = $messages;
+            return $object_data;
+        }
+
+        function next_time($day=0,$hour=0,$minute=0,$format="Y-m-d H:i:s",$timestamp=null){
+            if ($timestamp){
+                $explode = explode(" ",$timestamp);
+                $date = $explode[0];
+                $time = $explode[1];
+                $explode_date = explode("-",$date);
+                $year = $explode_date[0];
+                $month = $explode_date[1];
+                $day = $explode_date[2] + $day;
+                $explode_time = explode(":",$time);
+                $hour = $explode_time[0] + $hour;
+                $minute = $explode_time[1] + $minute;
+                $next_time = date($format,mktime($hour,$minute,0,$month,$day,$year));
+                return $next_time;
+            }
 
 
+            $next_time=date($format,strtotime("+$day days  $hour hours $minute minutes"));
+            return $next_time;
+        }
 
-
+        function due_date($issue_date,$due_day){
+            $iss_date=explode("-",$issue_date);
+            $d=$iss_date[2];
+            $m=$iss_date[1];
+            $y=$iss_date[0];
+            $time=mktime(0,0,0,$m,$d,$y);
+            $due_date=date("Y-m-d",strtotime("+$due_day days",$time));
+            return $due_date;
+        }
+        function amount($amount, $separator=""){
+            if (!$amount){
+                $amount = 0;
+            }
+            return number_format($amount,2,".",$separator);
+        }
+        function number($amount){
+            $number = floatval($amount);
+            return $number;
+        }
+        function is_divisional($divisional_amount, $division_by){
+            $result = false;
+            if ($this->number($division_by)){
+                $result = true;
+            }
+            return $result;
+        }
 
         function get_flat_rate($item_info){
             $trade_price = $this->number($item_info['trade_price']);
@@ -692,8 +2172,13 @@
             $flat_rate = $this->amount($calc_rate);
             return $flat_rate;
         }
-
-
+        function logged_branch_id(){
+            $branch_id = "";
+            if (isset($_SESSION['logged_branch_id'])){
+                $branch_id = $_SESSION['logged_branch_id'];
+            }
+            return $branch_id;
+        }
 
         function document_id_maker($type,$type_option="",$last_amount="",$branch_id=""){
             $result = false;
@@ -811,10 +2296,10 @@
             }
             $common = $this;
             $date_time = $common->custom_time();
-            if (isset($_REQUEST['issue_date'])){
-                $time = $common->text_date_time("H:i:s",$date_time);
-                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
-            }
+//            if (isset($_REQUEST['issue_date'])){
+//                $time = $common->text_date_time("H:i:s",$date_time);
+//                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
+//            }
 
             /// check the type is exist
             $document_info = $this->initial_data->document_types($type);
@@ -932,9 +2417,19 @@
 
         }
 
+        function custom_filter($array, $column, $key){
+            return (array_search($key, array_column($array, $column)));
+        }
+        function index_number_in_array($array, $column, $key){
+            return $this->custom_filter($array,$column,$key);
+        }
+        function index_number_in_list($array, $key){
+            return $a = array_search($key, $array);
+        }
 
-
-
+        function negative_number($number){
+            return $number - ($number + $number);
+        }
         function document_source_option_name($document_type,$option_label){
             $label_name = "";
             $document_type_info = $this->initial_data->document_source($document_type);
@@ -992,7 +2487,9 @@
             return $result;
         }
 
-
+        function filter_in_array($list,$filter_keys,$list_data=true,$negative=false,$original_index=false,$lower_string=false){
+            return $this->initial_data->filter_in_array($list,$filter_keys,$list_data,$negative,$original_index,$lower_string);
+        }
         function total_amount_for_report($sources){
             $total_amount = 0;
             foreach ($sources as $source){
@@ -1004,6 +2501,7 @@
         }
 
         function account_manager($document_model,$branch_id="",$from_main_domain=false){
+            $start_time = $this->custom_time();
             $result = false;
             $logged_branch_id = $this->logged_branch_id();
             if ($branch_id){
@@ -1062,6 +2560,7 @@
                         );
                         /// get map sources by document type in mapping
                         $map_sources = $common->retriever("mapping",$columns,$sql,$sql_data,true);
+
 
                         $possible_list = array();
                         $data_list = array();
@@ -1142,12 +2641,15 @@
                                 }
                             }
                         }
+
+                        $transaction_account_ids = array();
                         if ($possible_list){
                             /// make entries for accounts
                             // one possible list upto 3 entry
                             foreach ($possible_list as $item){
                                 $this_method = $item['method'];
                                 $transaction_method_of_map = $item['transaction_method'];
+                                $transaction_account_ids[] = $item['account_source'];
                                 $transaction_methods = explode(",",$transaction_method_of_map);
                                 foreach ($transaction_methods as $t_method){
                                     if ($t_method == "cash_equivalent"){
@@ -1203,12 +2705,14 @@
 
                             }
 
+
                             if ($data_list){
                                 /// sent all data in accounts
                                 $columns = "branch_id,document_id,source_id,amount,active,time,method,advance_source,account_source,document_source,note,subjective_amount";
                                 $values = ":branch_id,:document_id,:source_id,:amount,:active,:time,:method,:advance_source,:account_source,:document_source,:note,:subjective_amount";
                                 try{
                                     $send = $common->creator("accounts",$columns,$values,$data_list,true);
+
                                     if ($send){
                                         $result = true;
                                     }
@@ -1220,66 +2724,66 @@
                         else{
 //                            throw new Exception("Empty document source");
                         }
+
 //                        return true;
 
                         //// calculate ending  balance before this time of all accounts
                         $now = $date_time;
                         $source_ids = array_unique($source_ids);
                         $ending_balance_date = $common->text_date_time("Y-m-d",$now);
-                        $last_ending_balance_data = $common->ending_balances($source_ids,$logged_branch_id,array(),$ending_balance_date);
 
-                        $accounts_types_data = $retriever->accounts_types_data();
-                        if (isset($accounts_types_data['find_data'])){
-                            $accounts_ids = array();
-                            foreach ($accounts_types_data['find_data'] as $account){
-                                $accounts_ids[] = $account['id'];
+
+                        $last_ending_balance_data = $common->ending_balances(array(),$logged_branch_id,$transaction_account_ids,$ending_balance_date);
+
+
+                        $accounts_types_data = array(); /// this line not needed but variable still available for before parameter assign requirement
+
+                        try{
+
+                            $new_accounts_data = $retriever->report_data_by_account_param($transaction_account_ids,"","",true,false,$logged_branch_id,false,"",array(
+                                "by_time" => true,
+                                "document_id" => $document_id
+                            ));
+
+
+
+                            $transaction_account_ids = array_unique($transaction_account_ids);
+
+                            $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
+
+                            $start_time = $this->custom_time();
+
+                            //// make line new ending balance with some rule of accounts transactions
+                            $ending_balance_updater = $this->ending_balance_updater($expected_methods,$source_ids,$accounts_types_data,$transaction_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
+                            if ($ending_balance_updater){
+                                $result = true;
                             }
-                            try{
-                                $new_accounts_data = $retriever->report_data_by_account_param($accounts_ids,"","",true,false,$logged_branch_id,false,"",array(
-                                    "by_time" => true,
-                                    "document_id" => $document_id
-                                ));
-                                $possible_account_ids = array();
-                                foreach ($new_accounts_data as $account_entry){
-                                    $possible_account_ids[] = $account_entry['account_source'];
-                                }
-                                $possible_account_ids = array_unique($possible_account_ids);
 
-                                $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
 
-                                //// make line new ending balance with some rule of accounts transactions
-                                $ending_balance_updater = $this->ending_balance_updater($expected_methods,$source_ids,$accounts_types_data,$possible_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
-                                if ($ending_balance_updater){
-                                    $result = true;
-                                }
-                                /// update accounts calculate status
-                                $accounts_calculate_update_entries = array();
-                                foreach ($new_accounts_data as $info){
-                                    $accounts_calculate_update_entries[] = array(
-                                        ":id" => $info['id'],
-                                        ":ending_balance_calculate" => 1
-                                    );
-                                }
-                                if ($accounts_calculate_update_entries){
-                                    try{
-                                        $update_sql = "ending_balance_calculate = :ending_balance_calculate where id = :id";
-                                        $update_calculate_status = $common->modifier("accounts",$update_sql,$accounts_calculate_update_entries,true);
-                                        if (!$update_calculate_status){
-                                            throw new Exception("Ending balance calculate status not change");
-                                        }
-                                    }catch (Exception $exception){
-                                        throw new Exception($exception->getMessage());
+                            /// update accounts calculate status
+                            $accounts_calculate_update_entries = array();
+                            foreach ($new_accounts_data as $info){
+                                $accounts_calculate_update_entries[] = array(
+                                    ":id" => $info['id'],
+                                    ":ending_balance_calculate" => 1
+                                );
+                            }
+
+                            if ($accounts_calculate_update_entries){
+                                try{
+                                    $update_sql = "ending_balance_calculate = :ending_balance_calculate where id = :id";
+                                    $update_calculate_status = $common->modifier("accounts",$update_sql,$accounts_calculate_update_entries,true);
+                                    if (!$update_calculate_status){
+                                        throw new Exception("Ending balance calculate status not change");
                                     }
+                                }catch (Exception $exception){
+                                    throw new Exception($exception->getMessage());
                                 }
-                            }catch (Exception $exception){
-                                throw new Exception($exception->getMessage());
                             }
-
-
+                        }catch (Exception $exception){
+                            throw new Exception($exception->getMessage());
                         }
-                        else{
-                            throw new Exception("Accounts types not found");
-                        }
+
 
                     }
                     else{
@@ -1291,6 +2795,7 @@
             $common->connection = $original_connection;
             // this bellow line will be removed when proper solution in come in.
             $result = true;
+
             return $result;
         }
 
@@ -1304,57 +2809,43 @@
             ),true);
             $source_ids = array();
             $advance_source_ids = array();
+            $transaction_account_ids = array();
             foreach ($accounts_entries as $account_entry){
                 $source_ids[] = $account_entry['source_id'];
+                $transaction_account_ids[] = $account_entry['account_source'];
                 $advance_source_ids[] = $account_entry['advance_source'];
             }
             $now = $common->custom_time();
             $source_ids = array_unique($source_ids);
-            $last_ending_balance_data = $common->ending_balances($source_ids,$logged_branch_id);
-            $accounts_types_data = $retriever->accounts_types_data();
-            if (isset($accounts_types_data['find_data'])){
-                $accounts_ids = array();
-                foreach ($accounts_types_data['find_data'] as $account){
-                    $accounts_ids[] = $account['id'];
-                }
-                try{
-                    $new_accounts_data = $retriever->report_data_by_account_param($accounts_ids,"","",true,false,$logged_branch_id,false,"",array(
-                        "by_time" => true,
-                        "document_id" => $document_id,
-                        "ending_balance_calculate" => false,
-                    ));
-                    /// reverse all accounts transaction types
-                    foreach ($new_accounts_data as $index => $account_info){
-                        $transaction_type = $account_info['transaction_type'];
-                        $reverse_rule = array(
-                            "credit" => "debit",
-                            "debit"  => "credit"
-                        );
-                        $new_accounts_data[$index]['transaction_type'] = $reverse_rule[$transaction_type];
-                    }
-
-                    $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
-
-                    $possible_account_ids = array();
-                    foreach ($new_accounts_data as $account_entry){
-                        $possible_account_ids[] = $account_entry['account_source'];
-                    }
-
-                    $possible_account_ids = array_unique($possible_account_ids);
-                    //// make line new ending balance with some rule of accounts transactions
-                    $ending_balance_update = $this->ending_balance_updater($expected_methods,$source_ids,$accounts_types_data,$possible_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
-                    if ($ending_balance_update){
-                        $result = true;
-                    }
-
-
-                }catch (Exception $exception){
-                    throw new Exception($exception->getMessage());
+            $last_ending_balance_data = $common->ending_balances(array(),$logged_branch_id,$transaction_account_ids);
+            try{
+                $new_accounts_data = $retriever->report_data_by_account_param($transaction_account_ids,"","",true,false,$logged_branch_id,false,"",array(
+                    "by_time" => true,
+                    "document_id" => $document_id,
+                    "ending_balance_calculate" => false,
+                ));
+                /// reverse all accounts transaction types
+                foreach ($new_accounts_data as $index => $account_info){
+                    $transaction_type = $account_info['transaction_type'];
+                    $reverse_rule = array(
+                        "credit" => "debit",
+                        "debit"  => "credit"
+                    );
+                    $new_accounts_data[$index]['transaction_type'] = $reverse_rule[$transaction_type];
                 }
 
-            }
-            else{
-                throw new Exception("Accounts types not found");
+                $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
+
+                $transaction_account_ids = array_unique($transaction_account_ids);
+                //// make line new ending balance with some rule of accounts transactions
+                $ending_balance_update = $this->ending_balance_updater($expected_methods,$source_ids,array(),$transaction_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
+                if ($ending_balance_update){
+                    $result = true;
+                }
+
+
+            }catch (Exception $exception){
+                throw new Exception($exception->getMessage());
             }
             $result = true;
 
@@ -1364,115 +2855,148 @@
             $result = false;
             $common = $common_object;
             $new_ending_balance_entries = array();
+            $update_ending_balance_entries = array();
+            $query_methods = array();
+            $query_branches = array();
             foreach ($expected_methods as $method){
-                foreach ($source_ids as $source_id){
-                    foreach ($accounts_types_data['find_data'] as $account_info){
-                        $account_id = $account_info['id'];
-                        if (strlen($common->index_number_in_list($possible_account_ids,$account_id))){
-                            $ending_balance = 0;
-                            $total_debit = 0;
-                            $total_credit = 0;
-                            $document_source_wise_total = array();
-                            $last_ending = $common->filter_in_array($last_ending_balance_data,array(
-                                "source_id" => $source_id,
-                                "account_id" => $account_id,
-                                "method" => $method,
-                            ),false);
+                foreach ($possible_account_ids as $account_id){
+                    $ending_balance = 0;
+                    $total_debit = 0;
+                    $total_credit = 0;
+                    $document_source_wise_total = array();
 
-                            if ($last_ending){
-                                $ending_balance = $last_ending['amount'];
-                                $document_source_wise_total_array = $last_ending['document_source_wise_total'];
-                                $json_decode = json_decode($document_source_wise_total_array,true);
-                                if (gettype($json_decode) == "array"){
-                                    $document_source_wise_total = $json_decode;
+                    $last_ending = $common->filter_in_array($last_ending_balance_data,array(
+                        "account_id" => $account_id,
+                        "method" => $method,
+                        "branch_id" => $logged_branch_id,
+                    ),false);
+
+                    if ($last_ending){
+                        $ending_balance = $last_ending['amount'];
+                        $document_source_wise_total_array = $last_ending['document_source_wise_total'];
+                        $json_decode = json_decode($document_source_wise_total_array,true);
+                        if (gettype($json_decode) == "array"){
+                            $document_source_wise_total = $json_decode;
+                        }
+                        $total_credit = $last_ending['total_credit'];
+                        $total_debit = $last_ending['total_debit'];
+                    }
+                    $starting_balance = $ending_balance;
+                    $current_credit = 0;
+                    $current_debit = 0;
+                    $filter_array = array(
+                        "account_source" => $account_id,
+                        "method" => $method,
+                    );
+                    $filter_data = $common->filter_in_array($new_accounts_data,$filter_array);
+
+                    foreach ($filter_data as $index => $item){
+                        $amount = $item['amount'];
+                        $transaction_type = $item['transaction_type'];
+                        $grand_parent_name = $item['grand_parent_name'];
+                        $document_source = $item['document_source'];
+                        $subjective_amount = $item['subjective_amount'];
+                        $entry_method = $item['method'];
+                        $calculate = true;
+                        if ($calculate){
+                            if (strtolower($grand_parent_name) ==  "assets" or strtolower($grand_parent_name) ==  "expenses"){
+                                if ($transaction_type == "debit"){
+                                    $ending_balance += $amount;
+                                    $total_debit += $amount;
+                                    $current_debit += $amount;
                                 }
-                                $total_credit = $last_ending['total_credit'];
-                                $total_debit = $last_ending['total_debit'];
-                            }
-                            $starting_balance = $ending_balance;
-                            $current_credit = 0;
-                            $current_debit = 0;
-                            $filter_array = array(
-                                "account_source" => $account_id,
-                                "source_id" => $source_id,
-                                "method" => $method,
-                            );
-                            $filter_data = $common->filter_in_array($new_accounts_data,$filter_array);
-
-                            foreach ($filter_data as $index => $item){
-                                $amount = $item['amount'];
-                                $transaction_type = $item['transaction_type'];
-                                $grand_parent_name = $item['grand_parent_name'];
-                                $document_source = $item['document_source'];
-                                $subjective_amount = $item['subjective_amount'];
-                                $entry_method = $item['method'];
-                                $calculate = true;
-                                if ($calculate){
-                                    if (strtolower($grand_parent_name) ==  "assets" or strtolower($grand_parent_name) ==  "expenses"){
-                                        if ($transaction_type == "debit"){
-                                            $ending_balance += $amount;
-                                            $total_debit += $amount;
-                                            $current_debit += $amount;
-                                        }
-                                        else{
-                                            $ending_balance -= $amount;
-                                            $total_credit += $amount;
-                                            $current_credit += $amount;
-                                        }
-                                    }
-                                    else{
-                                        if ($transaction_type == "credit"){
-                                            $ending_balance += $amount;
-                                            $total_credit += $amount;
-                                            $current_credit += $amount;
-                                        }
-                                        else{
-                                            $ending_balance -= $amount;
-                                            $total_debit += $amount;
-                                            $current_debit += $amount;
-                                        }
-                                    }
-                                    if (isset($document_source_wise_total[$document_source])){
-                                        $document_source_wise_total[$document_source]['subjective_amount'] += $subjective_amount;
-                                        $document_source_wise_total[$document_source]['self_amount'] += $amount;
-                                    }
-                                    else{
-                                        $document_source_wise_total[$document_source]['subjective_amount'] = $subjective_amount;
-                                        $document_source_wise_total[$document_source]['self_amount'] = $amount;
-                                    }
-
+                                else{
+                                    $ending_balance -= $amount;
+                                    $total_credit += $amount;
+                                    $current_credit += $amount;
                                 }
-
                             }
-
-                            if ($current_credit or $current_debit){
-                                $new_ending_balance_entries[] = array(
-                                    ":branch_id" => $logged_branch_id,
-                                    ":amount" => $ending_balance,
-                                    ":source_id" => $source_id,
-                                    ":account_id" => $account_id,
-                                    ":method" => $method,
-                                    ":time" => $now,
-                                    ":total_debit" => $total_debit,
-                                    ":total_credit" => $total_credit,
-                                    ":document_source_wise_total" => json_encode($document_source_wise_total),
-                                );
+                            else{
+                                if ($transaction_type == "credit"){
+                                    $ending_balance += $amount;
+                                    $total_credit += $amount;
+                                    $current_credit += $amount;
+                                }
+                                else{
+                                    $ending_balance -= $amount;
+                                    $total_debit += $amount;
+                                    $current_debit += $amount;
+                                }
+                            }
+                            if (isset($document_source_wise_total[$document_source])){
+                                $document_source_wise_total[$document_source]['subjective_amount'] += $subjective_amount;
+                                $document_source_wise_total[$document_source]['self_amount'] += $amount;
+                            }
+                            else{
+                                $document_source_wise_total[$document_source]['subjective_amount'] = $subjective_amount;
+                                $document_source_wise_total[$document_source]['self_amount'] = $amount;
                             }
 
                         }
 
-
-
                     }
+
+                    if ($current_credit or $current_debit){
+                        $new_ending_balance_entries[] = array(
+                            ":branch_id" => $logged_branch_id,
+                            ":amount" => $ending_balance,
+                            ":account_id" => $account_id,
+                            ":method" => $method,
+                            ":time" => $now,
+                            ":total_debit" => $total_debit,
+                            ":total_credit" => $total_credit,
+                            ":document_source_wise_total" => json_encode($document_source_wise_total),
+                        );
+                        $query_branches[] = $logged_branch_id;
+                        $query_methods[] = $method;
+                    }
+
+
+
+                }
+            }
+            $entry_date = $this->text_date_time("Y-m-d",$now);
+            $join_account_ids = $this->sql_in_maker($possible_account_ids);
+            $join_methods = $this->sql_in_maker($query_methods);
+            $join_branch_ids = $this->sql_in_maker($query_branches);
+
+            $sql_query = "where account_id in($join_account_ids) and branch_id in($join_branch_ids) and method in($join_methods) and DATE(time)=:current_date";
+            $entry_existence = $this->retriever("accounts_ending_balances","account_id,branch_id,method,id",$sql_query,array(
+                ":current_date" => $entry_date
+            ),true);
+
+            foreach ($new_ending_balance_entries as $index => $new_entry){
+                $existence = $this->filter_in_array($entry_existence,array(
+                    "branch_id" => $new_entry[':branch_id'],
+                    "account_id" => $new_entry[':account_id'],
+                    "method" => $new_entry[':method'],
+                ),false);
+                if ($existence){
+                    $update_ending_balance_entries[] = array(
+                        ":time" => $now,
+                        ":total_debit" => $new_entry[':total_debit'],
+                        ":total_credit" => $new_entry[':total_credit'],
+                        ":document_source_wise_total" => $new_entry[':document_source_wise_total'],
+                        ":id" => $existence['id'],
+                        ":amount" => $new_entry[':amount'],
+                    );
+                    unset($new_ending_balance_entries[$index]);
                 }
             }
 
-            if ($new_ending_balance_entries){
+            $new_ending_balance_entries = array_values($new_ending_balance_entries);
+
+
+            if ($new_ending_balance_entries or $update_ending_balance_entries){
                 try{
-                    $ending_columns = "source_id,account_id,amount,time,branch_id,method,total_debit,total_credit,document_source_wise_total";
-                    $ending_values = ":source_id,:account_id,:amount,:time,:branch_id,:method,:total_debit,:total_credit,:document_source_wise_total";
+                    $ending_columns = "account_id,amount,time,branch_id,method,total_debit,total_credit,document_source_wise_total";
+                    $ending_values = ":account_id,:amount,:time,:branch_id,:method,:total_debit,:total_credit,:document_source_wise_total";
                     $send = $common->creator("accounts_ending_balances",$ending_columns,$ending_values,$new_ending_balance_entries,true);
-                    if (!$send){
+
+                    $update = $this->modifier("accounts_ending_balances","
+                    time=:time,total_debit=:total_debit,total_credit=:total_credit,document_source_wise_total=:document_source_wise_total,amount=:amount where id=:id
+                    ",$update_ending_balance_entries,true);
+                    if (!$send and !$update){
                         throw new Exception("Ending balance last update not send");
                     }
                     else{
@@ -1487,302 +3011,79 @@
                         $account_receivable_account_id = 0;
                         $account_payable_account_id = 0;
                         $sms_account_id = 0;
-                        foreach ($accounts_types_data['find_data'] as $account){
-                            $account_grand_parent_name = $account['grand_parent_name'];
-                            $account_name = $account['name'];
-                            if (strtolower($account_grand_parent_name) == 'liabilities' and strtolower($account_name) == 'accounts payable'){
-                                $account_payable_account_id = $account['id'];
-                            }
-                            if (strtolower($account_grand_parent_name) == 'liabilities' and strtolower($account_name) == 'sms'){
-                                $sms_account_id = $account['id'];
-                            }
-                            if (strtolower($account_grand_parent_name) == 'assets' and strtolower($account_name) == 'accounts receivable'){
-                                $account_receivable_account_id = $account['id'];
-                            }
-                        }
+
                         $user_account_ids = array_unique(array($account_payable_account_id,$account_receivable_account_id,$sms_account_id));
 
                         foreach (array_unique(array_merge($source_ids,$advance_source_ids)) as $source_id){
                             if ($source_id and strlen($source_id) == 66){
                                 $id_type_name = $this->id_type_name($source_id);
-                                if ($id_type_name == "customer"){
-                                    $customer_ids[] = $source_id;
-                                }
-                                elseif ($id_type_name == "vendor"){
-                                    $vendor_ids[] = $source_id;
-                                }
-                                elseif ($id_type_name == "bank_cash"){
-                                    $bank_ids[] = $source_id;
-                                }
-                                elseif ($id_type_name == "branch_item"){
+                                if ($id_type_name == "branch_item"){
                                     $branch_item_ids[] = $source_id;
                                 }
-                                elseif ($id_type_name == "customer_vendor_item"){
-                                    $customer_vendor_item_ids[] = $source_id;
-                                }
-
-
                             }
                         }
-                        $join_bank_branch_item_ids = $common->sql_in_maker(array_merge($bank_ids,$branch_item_ids,$customer_vendor_item_ids));
+
+                        $join_bank_branch_item_ids = $common->sql_in_maker($branch_item_ids);
 
                         $map_sources_by_advance_source = $common->retriever("map_sources","*","where dependency in($join_bank_branch_item_ids)",array(),true);
                         $bank_cash_account_ids = array();
                         $branch_item_account_ids = array();
-                        $reserve_branch_item_account_ids = array();
                         $customer_vendor_item_account_ids = array();
 
-                        foreach ($bank_ids as $bank_id){
-                            $filter = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $bank_id
-                            ),false);
-                            if ($filter){
-                                $bank_cash_account_ids[] = $filter['id'];
-                            }
-                        }
 
                         foreach ($branch_item_ids as $branch_item_id){
                             $filter = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $branch_item_id,
-                                "advance_type" => "branch_item"
+                                "dependency" => $branch_item_id
                             ),false);
                             if ($filter){
                                 $branch_item_account_ids[] = $filter['id'];
                             }
                         }
-                        foreach ($branch_item_ids as $branch_item_id){
-                            $filter = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $branch_item_id,
-                                "advance_type" => "reserve_branch_item"
-                            ),false);
-                            if ($filter){
-                                $reserve_branch_item_account_ids[] = $filter['id'];
-                            }
-                        }
-
-                        foreach ($customer_vendor_item_ids as $customer_vendor_item_id){
-                            $filter = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $customer_vendor_item_id
-                            ),false);
-                            if ($filter){
-                                $customer_vendor_item_account_ids[] = $filter['id'];
-                            }
-                        }
-                        $store_account_ids = array();
-                        $retriever = new retrieve();
-                        $store_account_template = $retriever->store_account_template();
-                        if (isset($store_account_template['store_account_template'])){
-                            $template = $store_account_template['store_account_template'];
-                            foreach ($template as $t_data){
-                                if ($t_data['parent'] == "store_account"){
-                                    $store_account_ids = $t_data['store_account_flow'];
-                                }
-                            }
-                        }
 
 
 
+                        $start_time = $this->custom_time();
                         $current_date = date("Y-m-d");
                         $customer_ids = array_unique($customer_ids);
                         $vendor_ids = array_unique($vendor_ids);
                         $bank_ids = array_unique($bank_ids);
                         $branch_item_ids = array_unique($branch_item_ids);
-                        $last_ending_balance_users = $this->ending_balances(array_merge($customer_ids,$vendor_ids),null,$user_account_ids,$current_date,"accural_paid_unpaid");
-                        $last_ending_balance_bank_cashes = $this->ending_balances(array(),null,$bank_cash_account_ids,$current_date,"cash_equivalent");
-                        $last_ending_balance_branch_items = $this->ending_balances(array(),null,$branch_item_account_ids,$current_date,"accural_paid_unpaid");
-                        $last_ending_balance_reserve_branch_items = $this->ending_balances(array(),null,$reserve_branch_item_account_ids,$current_date,"accural_paid_unpaid");
-                        $last_ending_balance_store_accounts = $this->ending_balances(array(),$logged_branch_id,$store_account_ids,$current_date,"accural_paid_unpaid");
+                        $last_ending_balance_branch_items = $this->ending_balances(array(),$logged_branch_id,$branch_item_account_ids,$current_date,"accural_paid_unpaid");
+
 
                         //// user balance update
                         $user_balance_update_entries = array();
                         $user_sms_balance_update_entries = array();
                         $bank_cash_update_entries = array();
                         $branch_item_update_entries = array();
-                        $reserve_branch_item_update_entries = array();
                         $customer_vendor_item_update_entries = array();
-                        $store_update_entries = array();
-                        foreach ($customer_ids as $user_id){
-                            $filter_last_data = $common->filter_in_array($last_ending_balance_users,array(
-                                "account_id" => $account_receivable_account_id,
-                                "source_id" => $user_id,
-                            ));
-                            $account_balance = $this->total_amount_for_report($filter_last_data);
-                            /// receivable balance negative meaning user balance positive
-                            /// and receivable balance positive meaning user balance negative
-                            if ($account_balance > 0){
-                                $account_balance = $this->negative_number($account_balance);
-                            }
-                            elseif($account_balance < 0){
-                                $account_balance = abs($account_balance);
-                            }
-                            $user_balance_update_entries[] = array(
-                                ":new_balance" => $account_balance,
-                                ":user_id" => $user_id
-                            );
-                        }
 
-                        //// sms balance
-                        foreach ($customer_ids as $user_id){
-                            $filter_last_data = $common->filter_in_array($last_ending_balance_users,array(
-                                "account_id" => $sms_account_id,
-                                "source_id" => $user_id,
-                            ));
-                            $account_balance = $this->total_amount_for_report($filter_last_data);
-
-                            $user_sms_balance_update_entries[] = array(
-                                ":new_balance" => $account_balance,
-                                ":user_id" => $user_id
-                            );
-                        }
-
-
-
-                        foreach ($vendor_ids as $user_id){
-                            $filter_last_data = $common->filter_in_array($last_ending_balance_users,array(
-                                "account_id" => $account_payable_account_id,
-                                "source_id" => $user_id,
-                            ));
-                            $account_balance = $this->total_amount_for_report($filter_last_data);
-                            /// receivable balance negative meaning user balance positive
-                            /// and receivable balance positive meaning user balance negative
-                            if ($account_balance > 0){
-                                $account_balance = $this->negative_number($account_balance);
-                            }
-                            elseif($account_balance < 0){
-                                $account_balance = abs($account_balance);
-                            }
-
-                            $user_balance_update_entries[] = array(
-                                ":new_balance" => $account_balance,
-                                ":user_id" => $user_id
-                            );
-                        }
-
-
-                        foreach ($bank_ids as $bank_id){
-                            $filter_account_info = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $bank_id
-                            ),false);
-                            if ($filter_account_info){
-                                $filter_last_data = $common->filter_in_array($last_ending_balance_bank_cashes,array(
-                                    "account_id" => $filter_account_info['id'],
-                                ));
-                                $account_balance = $this->total_amount_for_report($filter_last_data);
-                                $bank_cash_update_entries[] = array(
-                                    ":new_balance" => $account_balance,
-                                    ":bank_id" => $bank_id
-                                );
-                            }
-                        }
                         foreach ($branch_item_ids as $branch_item_id){
                             $filter_account_info = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $branch_item_id,
-                                "advance_type" => "branch_item"
+                                "dependency" => $branch_item_id
                             ),false);
                             if ($filter_account_info){
                                 $filter_last_data = $common->filter_in_array($last_ending_balance_branch_items,array(
                                     "account_id" => $filter_account_info['id'],
-                                ));
-                                $account_balance = $this->total_amount_for_report($filter_last_data);
+                                    "branch_id" => $logged_branch_id,
+                                    "method" => "accural_paid_unpaid"
+                                ),false);
+                                $account_balance = 0;
+                                if ($filter_last_data){
+                                    $account_balance = $filter_last_data['amount'];
+                                }
                                 $branch_item_update_entries[] = array(
                                     ":new_balance" => $account_balance,
                                     ":branch_item_id" => $branch_item_id
                                 );
                             }
                         }
-                        /// reserve stock
-                        foreach ($branch_item_ids as $branch_item_id){
-                            $filter_account_info = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $branch_item_id,
-                                "advance_type" => "reserve_branch_item"
-                            ),false);
-                            if ($filter_account_info){
-                                $filter_last_data = $common->filter_in_array($last_ending_balance_reserve_branch_items,array(
-                                    "account_id" => $filter_account_info['id'],
-                                ));
-                                $account_balance = $this->total_amount_for_report($filter_last_data);
-                                $reserve_branch_item_update_entries[] = array(
-                                    ":new_balance" => $account_balance,
-                                    ":branch_item_id" => $branch_item_id
-                                );
-                            }
-                        }
 
 
-                        foreach ($customer_vendor_item_ids as $customer_vendor_item_id){
-                            $filter_account_info = $common->filter_in_array($map_sources_by_advance_source,array(
-                                "dependency" => $customer_vendor_item_id
-                            ),false);
-                            if ($filter_account_info){
-                                $filter_last_data = $common->filter_in_array($last_ending_balance_branch_items,array(
-                                    "account_id" => $filter_account_info['id'],
-                                ));
-                                $account_balance = $this->total_amount_for_report($filter_last_data);
-                                $customer_vendor_item_update_entries[] = array(
-                                    ":new_balance" => $account_balance,
-                                    ":user_item_id" => $customer_vendor_item_id
-                                );
-                            }
-                        }
-
-                        //// store account balance
-                        if ($last_ending_balance_store_accounts){
-                            $account_balance = $this->total_amount_for_report($last_ending_balance_store_accounts);
-                            $store_update_entries[] = array(
-                                ":new_balance" => $account_balance,
-                                ":branch_id" => $logged_branch_id
-                            );
-                        }
-
-
-
-
-                        //// update all account information
-                        $user_balance_update = $common->modifier("customer_vendors","balance = :new_balance where user_id = :user_id",$user_balance_update_entries,true);
-                        if (!$user_balance_update){
-                            throw new Exception("Customer vendor balance update failed");
-                        }
-                        //// update all sms account information
-                        $user_sms_balance_update = $common->modifier("customer_vendors","sms_balance = :new_balance where user_id = :user_id",$user_sms_balance_update_entries,true);
-                        if (!$user_sms_balance_update){
-                            throw new Exception("User sms balance update failed");
-                        }
-
-                        $bank_cash_balance_update = $common->modifier("bank_cashes","balance = :new_balance where bank_id = :bank_id",$bank_cash_update_entries,true);
-                        if (!$bank_cash_balance_update){
-                            throw new Exception("Bank cash balance update failed");
-                        }
                         $branch_item_balance_update = $common->modifier("branch_items","stock = :new_balance where branch_item_id = :branch_item_id",$branch_item_update_entries,true);
                         if (!$branch_item_balance_update){
                             throw new Exception("Branch item stock update failed");
                         }
-                        $branch_item_balance_update = $common->modifier("branch_items","reserve_stock = :new_balance where branch_item_id = :branch_item_id",$reserve_branch_item_update_entries,true);
-                        if (!$branch_item_balance_update){
-                            throw new Exception("Branch item stock update failed");
-                        }
-
-
-                        $customer_vendor_item_balance_update = $common->modifier("customer_vendor_items","stock = :new_balance where user_item_id = :user_item_id",$customer_vendor_item_update_entries,true);
-                        if (!$customer_vendor_item_balance_update){
-                            throw new Exception("Branch item stock update failed");
-                        }
-                        $store_account_update = $common->modifier("branches","balance = :new_balance where branch_id = :branch_id",$store_update_entries,true);
-                        if (!$store_account_update){
-                            throw new Exception("Store account update failed");
-                        }
-
-                        //// calculation update of branch items with stock and reserve stock
-                        $join_branch_item_ids = $this->sql_in_maker($branch_item_ids);
-                        if($join_branch_item_ids){
-                            $stock_update = $common->modifier("branch_items","stock = stock - reserve_stock where branch_item_id in($join_branch_item_ids)",array());
-                            if (!$stock_update){
-                                throw new Exception("Stock account update failed");
-                            }
-                        }
-
-
-                        
-
 
                     }
                 }catch (Exception $exception){
@@ -1850,10 +3151,10 @@
             }
             $common = $this;
             $date_time = $common->custom_time();
-            if (isset($_REQUEST['issue_date'])){
-                $time = $common->text_date_time("H:i:s",$date_time);
-                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
-            }
+//            if (isset($_REQUEST['issue_date'])){
+//                $time = $common->text_date_time("H:i:s",$date_time);
+//                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
+//            }
 
             if ($document_model){
                 if (isset($document_model['document_id']) and isset($document_model['document_type']) and isset($document_model['source'])){
@@ -2049,10 +3350,10 @@
             }
             $common = $this;
             $date_time = $common->custom_time();
-            if (isset($_REQUEST['issue_date'])){
-                $time = $common->text_date_time("H:i:s",$date_time);
-                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
-            }
+//            if (isset($_REQUEST['issue_date'])){
+//                $time = $common->text_date_time("H:i:s",$date_time);
+//                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
+//            }
 
             if ($document_model){
                 if (isset($document_model['document_id']) and isset($document_model['document_type']) and isset($document_model['source'])){
@@ -2157,8 +3458,12 @@
                                 }
                             }
                         }
-                        if ($possible_list){
 
+                        $transaction_account_ids = array();
+                        if ($possible_list){
+                            foreach ($possible_list as $item){
+                                $transaction_account_ids[] = $item['account_source'];
+                            }
                         }
                         else{
 //                            throw new Exception("Empty document source");
@@ -2170,59 +3475,44 @@
                         $now = $date_time;
                         $source_ids = array_unique($source_ids);
                         $ending_balance_date = $common->text_date_time("Y-m-d",$now);
-                        $last_ending_balance_data = $common->ending_balances($source_ids,$logged_branch_id,array(),$ending_balance_date);
+                        $last_ending_balance_data = $common->ending_balances(array(),$logged_branch_id,$transaction_account_ids,$ending_balance_date);
 
-                        $accounts_types_data = $retriever->accounts_types_data();
-                        if (isset($accounts_types_data['find_data'])){
-                            $accounts_ids = array();
-                            foreach ($accounts_types_data['find_data'] as $account){
-                                $accounts_ids[] = $account['id'];
+                        try{
+                            $new_accounts_data = $retriever->report_data_by_account_param($transaction_account_ids,"","",true,false,$logged_branch_id,false,"",array(
+                                "by_time" => true,
+                                "document_id" => $document_id
+                            ));
+
+                            $transaction_account_ids = array_unique($transaction_account_ids);
+
+                            $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
+
+                            //// make line new ending balance with some rule of accounts transactions
+                            $ending_balance_updater = $this->ending_balance_updater($expected_methods,$source_ids,array(),$transaction_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
+                            if ($ending_balance_updater){
+                                $result = true;
                             }
-                            try{
-                                $new_accounts_data = $retriever->report_data_by_account_param($accounts_ids,"","",true,false,$logged_branch_id,false,"",array(
-                                    "by_time" => true,
-                                    "document_id" => $document_id
-                                ));
-                                $possible_account_ids = array();
-                                foreach ($new_accounts_data as $account_entry){
-                                    $possible_account_ids[] = $account_entry['account_source'];
-                                }
-                                $possible_account_ids = array_unique($possible_account_ids);
-
-                                $expected_methods = array("accural_paid_unpaid","cash_only","cash_equivalent");
-
-                                //// make line new ending balance with some rule of accounts transactions
-                                $ending_balance_updater = $this->ending_balance_updater($expected_methods,$source_ids,$accounts_types_data,$possible_account_ids,$last_ending_balance_data,$new_accounts_data,$logged_branch_id,$now,$advance_source_ids,$common);
-                                if ($ending_balance_updater){
-                                    $result = true;
-                                }
-                                /// update accounts calculate status
-                                $accounts_calculate_update_entries = array();
-                                foreach ($new_accounts_data as $info){
-                                    $accounts_calculate_update_entries[] = array(
-                                        ":id" => $info['id'],
-                                        ":ending_balance_calculate" => 1
-                                    );
-                                }
-                                if ($accounts_calculate_update_entries){
-                                    try{
-                                        $update_sql = "ending_balance_calculate = :ending_balance_calculate where id = :id";
-                                        $update_calculate_status = $common->modifier("accounts",$update_sql,$accounts_calculate_update_entries,true);
-                                        if (!$update_calculate_status){
-                                            throw new Exception("Ending balance calculate status not change");
-                                        }
-                                    }catch (Exception $exception){
-                                        throw new Exception($exception->getMessage());
+                            /// update accounts calculate status
+                            $accounts_calculate_update_entries = array();
+                            foreach ($new_accounts_data as $info){
+                                $accounts_calculate_update_entries[] = array(
+                                    ":id" => $info['id'],
+                                    ":ending_balance_calculate" => 1
+                                );
+                            }
+                            if ($accounts_calculate_update_entries){
+                                try{
+                                    $update_sql = "ending_balance_calculate = :ending_balance_calculate where id = :id";
+                                    $update_calculate_status = $common->modifier("accounts",$update_sql,$accounts_calculate_update_entries,true);
+                                    if (!$update_calculate_status){
+                                        throw new Exception("Ending balance calculate status not change");
                                     }
+                                }catch (Exception $exception){
+                                    throw new Exception($exception->getMessage());
                                 }
-                            }catch (Exception $exception){
-                                throw new Exception($exception->getMessage());
                             }
-
-
-                        }
-                        else{
-                            throw new Exception("Accounts types not found");
+                        }catch (Exception $exception){
+                            throw new Exception($exception->getMessage());
                         }
 
 
@@ -2278,7 +3568,7 @@
             }
 
             $ending_balance_sql .= "
-                GROUP BY eb_2.source_id,eb_2.account_id,eb_2.method,eb_2.branch_id
+                GROUP BY eb_2.account_id,eb_2.method,eb_2.branch_id
             ";
 
             $ending_balance_sql .= " ) ";
@@ -2298,7 +3588,25 @@
         function bangla_switch(){
             return 0;
         }
-
+        function number_conversion ($number_str,$type){
+            $EnglishToBanglaNumber= array("1" =>"১","2" =>"২","3" =>"৩","4" =>"৪","5" =>"৫","6" =>"৬","7" =>"৭","8" =>"৮","9" =>"৯","0" =>"০","%"=>"%");
+            $BanglaToEnglishNumber=array_flip($EnglishToBanglaNumber);
+            $array = array();
+            if($type=="b2e"){
+                $array= $BanglaToEnglishNumber;
+            }
+            elseif($type=="e2b"){
+                $array= $EnglishToBanglaNumber;
+            }
+            elseif($type=="e2e"){
+                $array=array();
+            }
+            $data=$number_str;
+            foreach($array as $key=>$number){
+                $data=str_replace($key,$number,$data);
+            }
+            return $data;
+        }
         function invoice_bill_calculation($data){
             $result = false;
             if ($data){
@@ -2312,14 +3620,11 @@
                 $discount = 0;
                 $net_payable_amount = 0;
                 $total_bonus_amount = 0;
-                $total_cash_back = 0;
                 $round_amount = 0;
                 $invoice_items = $data['items'];
                 $transport_items = $data['transport_items'];
                 $document_type = $data['document_type'];
                 $item_discounts = array();
-
-
                 foreach ($invoice_items as $item_info){
                     if ($document_type == "invoice"){
                         $total_purchase_price += $item_info['line_purchase_price'];
@@ -2336,8 +3641,7 @@
 
                     $labor_cost_amount = $item_info['labor_cost'];
                     $total_labor_cost += $labor_cost_amount;
-                    $total_cash_back += $item_info['cash_back'];
-
+                    
                     // commission
 
                     $commission_amount = $item_info['commission'];
@@ -2391,51 +3695,6 @@
                         $total_labor_cost = $_REQUEST['labor_cost'];
                     }
                 }
-                $courier_id = "0";
-                if (isset($_REQUEST['courier'])){
-                    $total_transport_cost = 0;
-                    //// now courier is required
-                    if (isset($_REQUEST['courier_id'])){
-                        $courier_id = $_REQUEST['courier_id'];
-                    }
-                    $retriever = new retrieve();
-                    $courier_info = $retriever->courier_info($courier_id);
-                    if (!$courier_info){
-                        throw new Exception("Courier info not found");
-                    }
-                    else{
-                        $area = $_REQUEST['area'];
-                        $rule_area = $this->filter_in_array($courier_info['areas'],array(
-                            "area" => $area
-                        ),false);
-                        if ($rule_area){
-                            $rule_id = $rule_area['rule'];
-                            $rule_info = $retriever->courier_pricing_rule_info($rule_id);
-                            if ($rule_info){
-                                $rules = $rule_info['rule_items'];
-                                foreach ($invoice_items as $item_info){
-                                    $quantity = $item_info['flat_quantity'];
-                                    $courier_unit = $item_info['weight_per_unit'] * $quantity;
-                                    $rule_found = false;
-
-                                    foreach($rules as $rule_item){
-                                        if ($courier_unit <= $rule_item['unit']){
-                                            $total_transport_cost += $rule_item['rate'];
-                                            $rule_found = true;
-                                            break;
-                                        }
-
-                                    }
-                                    if(!$rule_found){
-                                        $last_rule = $rules[count($rules) - 1];
-                                        $total_transport_cost += $last_rule['rate'];
-                                    }
-                                }
-                            }
-
-                        }
-                    }
-                }
 
 
                 // grand total
@@ -2469,7 +3728,6 @@
                     "item_discounts" => $item_discounts,
                     "total_purchase_price" => $total_purchase_price,
                     "total_bonus_amount" => $total_bonus_amount,
-                    "total_cash_back" => $total_cash_back,
                 );
             }else{
                 throw new Exception("Invoice data undefined for calculation");
@@ -2573,11 +3831,88 @@
         }
 
 
+        function round($amount){
+            $round = floor($amount);
+            $round_amount = $this->amount($amount - $round);
+            $round_info = array(
+                "amount" => $this->amount($round),
+                "round_amount" => $round_amount,
+            );
+            return $round_info;
+        }
 
+        function text_date_time($format="",$date_time=""){
+            if (!$date_time){
+                $date_time = date("Y-m-d H:i:s");
+            }
+            if (!$format){
+                $format = "M j Y g:i A";
+            }
+            return date($format, strtotime($date_time));
+        }
 
+        function convertNumberToWordEn($num = false)
+        {
+            $num = str_replace(array(',', ' '), '' , trim($num));
+            if(! $num) {
+                return false;
+            }
+            $num = (int) $num;
+            $words = array();
+            $list1 = array('', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+                'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
+            );
+            $list2 = array('', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred');
+            $list3 = array('', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion', 'septillion',
+                'octillion', 'nonillion', 'decillion', 'undecillion', 'duodecillion', 'tredecillion', 'quattuordecillion',
+                'quindecillion', 'sexdecillion', 'septendecillion', 'octodecillion', 'novemdecillion', 'vigintillion'
+            );
+            $num_length = strlen($num);
+            $levels = (int) (($num_length + 2) / 3);
+            $max_length = $levels * 3;
+            $num = substr('00' . $num, -$max_length);
+            $num_levels = str_split($num, 3);
+            for ($i = 0; $i < count($num_levels); $i++) {
+                $levels--;
+                $hundreds = (int) ($num_levels[$i] / 100);
+                $hundreds = ($hundreds ? ' ' . $list1[$hundreds] . ' hundred' . ' ' : '');
+                $tens = (int) ($num_levels[$i] % 100);
+                $singles = '';
+                if ( $tens < 20 ) {
+                    $tens = ($tens ? ' ' . $list1[$tens] . ' ' : '' );
+                } else {
+                    $tens = (int)($tens / 10);
+                    $tens = ' ' . $list2[$tens] . ' ';
+                    $singles = (int) ($num_levels[$i] % 10);
+                    $singles = ' ' . $list1[$singles] . ' ';
+                }
+                $words[] = $hundreds . $tens . $singles . ( ( $levels && ( int ) ( $num_levels[$i] ) ) ? ' ' . $list3[$levels] . ' ' : '' );
+            } //end for loop
+            $commas = count($words);
+            if ($commas > 1) {
+                $commas = $commas - 1;
+            }
+            return implode(' ', $words);
+        }
 
+        function convertNumberToWord($number){
+            $result = $number;
+            $bangla_switch = $this->bangla_switch();
+            $retrieve = new retrieve($this->connection);
+            $software_info = $retrieve->software_info();
+            $currency = $software_info['currency'];
+            if ($bangla_switch){
+                $bangla_word_converter = new BanglaNumberToWord();
+                $amount_as_words = $bangla_word_converter->numToWord($number);
+                $result = $amount_as_words." ".$this->currency_symbol_name($currency,"bn");
+            }
+            else{
+                $amount_as_words = $this->convertNumberToWordEn($number);
+                $result = trim($amount_as_words.$this->currency_symbol_name($currency,"en"));
+            }
+            return $result;
 
-
+        }
         function add_activities($action,$affected_id,$description=""){
             $result = false;
             $user_cookies = $this->user_cookies_data();
@@ -2732,7 +4067,11 @@
             }
             return $output;
         }
-
+        function readable_text($string){
+            $clean = preg_replace("/([-]+|[_]+)/"," ",$string);
+            $first_character_upper = ucfirst($clean);
+            return $first_character_upper;
+        }
         function excel_file_maker($data,$type=""){
             $result = array();
             $user_cookies = $this->user_cookies_data();
@@ -2849,7 +4188,7 @@
 
                     }
 
-                    $file_name = $type." ".$logged_user_row_id." ".$device_id."_excel_data_".date('d-m-Y_').".xlsx";
+                    $file_name = $type." ".$logged_user_row_id." ".$device_id."_excel_data_".date('d-m-Y H-i A').".xlsx";
                     $folder = "media/export/".date("d/m/Y");
                     $folder_maker = $this->folder_maker($folder);
                     if ($folder_maker){
@@ -3183,76 +4522,6 @@
                         if (!$change_status){
                             throw new Exception("Document delivery status change failed");
                         }
-                        else{
-                            if ($document_info['type_option'] == "cash_sale"){
-                                $invoice_info = $this->retriever("invoice_bills","order_id","where document_row_id = :document_row_id",array(
-                                    ":document_row_id" => $document_row_id
-                                ));
-
-                                if ($invoice_info){
-                                    $order_id = $invoice_info['order_id'];
-                                    $order_sql = "left join documents on documents.id = invoice_bills.document_row_id 
-                                    where invoice_bills.order_id = :order_id and documents.active != :delete";
-                                    $order_columns = "documents.delivery_status,invoice_bills.order_id,documents.id";
-                                    $order_data = $this->retriever("invoice_bills",$order_columns,$order_sql,array(
-                                        ":order_id" => $order_id,
-                                        ":delete" => 2,
-                                    ),true);
-                                    $status_verifier = array(
-                                        "undelivered" => 0,
-                                        "delivered" => 0,
-                                        "partial_delivered" => 0,
-                                        "canceled" => 0,
-                                    );
-                                    $order_status = "undelivered";
-
-                                    foreach ($order_data as $item){
-                                        if ($item['delivery_status'] == "undelivered"){
-                                            $status_verifier['undelivered'] += 1;
-                                        }
-                                        elseif($item['delivery_status'] == "delivered"){
-                                            $status_verifier['delivered'] += 1;
-                                        }
-                                        elseif($item['delivery_status'] == "partial_delivered"){
-                                            $status_verifier['partial_delivered'] += 1;
-                                        }
-                                        elseif($item['delivery_status'] == "canceled"){
-                                            $status_verifier['canceled'] += 1;
-                                        }
-
-                                    }
-                                    $total_order = count($order_data);
-                                    if ($total_order){
-                                        if ($total_order == $status_verifier['delivered']){
-                                            $order_status = "delivered";
-                                        }
-                                        elseif ($total_order == $status_verifier['undelivered']){
-                                            $order_status = "undelivered";
-                                        }
-                                        elseif ($total_order == $status_verifier['canceled']){
-                                            $order_status = "canceled";
-                                        }
-
-                                        else{
-                                            $order_status = "partial_delivered";
-                                        }
-                                        $status_change_sql_data = array(
-                                            ":status" => $order_status,
-                                            ":document_row_id" => $order_id
-                                        );
-                                        $change_status = $this->modifier("documents",$status_change_sql,$status_change_sql_data);
-                                        if (!$change_status){
-                                            throw new Exception("Order document delivery status change failed");
-                                        }
-
-                                    }
-                                }
-
-                            }
-
-
-
-                        }
                     }catch (Exception $exception){
                         throw new Exception($exception->getMessage());
                     }
@@ -3485,7 +4754,7 @@
                         throw new Exception("Root document info not found");
                     }
 
-                    $document_creator = $this->document_creator($document_type,$type_option,$get_root_document_info['branch_id']);
+                    $document_creator = $this->document_creator($document_type,$type_option);
                     if ($document_creator) {
                         $request_sql = "inner join map_sources on map_sources.dependency = payment_requests.bank_id 
                         left join map_sources to_bank_map_source on to_bank_map_source.dependency = payment_requests.to_bank_id 
@@ -3623,7 +4892,7 @@
 
                             //// record accounts data
                             try{
-                                $status = $this->account_manager($account_model,$get_root_document_info['branch_id']);
+                                $status = $this->account_manager($account_model);
                                 if (!$status){
                                     throw new Exception("Accounts not adjust");
                                 }
@@ -3852,7 +5121,7 @@
                                                         }
                                                         $account_model['source'][] = $account_model_source;
 
-                                                        $status = $this->account_manager($account_model,$get_root_document_info['branch_id']);
+                                                        $status = $this->account_manager($account_model);
                                                         if (!$status){
                                                             throw new Exception("Accounts not adjust for advance
                                                              collection/payment balance management");
@@ -3863,40 +5132,6 @@
 
                                                     $result = $payment_status;
                                                 }
-
-                                                if ($payment_mode == "cash_on_delivery") {
-                                                    /// too more accounts entry for cash on delivery
-                                                    if ($document_sub_type == "cash_sale"){
-                                                        $account_model = array(
-                                                            "document_type" => $document_type,
-                                                            "document_id" => $root_document_id,
-                                                            "source" => array(
-
-                                                            )
-                                                        );
-                                                        $account_model_source = array(
-                                                            "name" => "cash_on_delivery_collection",
-                                                            "amount" => $amount,
-                                                            "source_id" => $receiver_id,
-                                                            "method" => $transaction_method,
-                                                            "advance_source" => $request_bank_id,
-                                                            "account_id" => $account_id,
-                                                        );
-
-                                                        $account_model['source'][] = $account_model_source;
-
-                                                        $status = $this->account_manager($account_model,$get_root_document_info['branch_id']);
-                                                        if (!$status){
-                                                            throw new Exception("Accounts not adjust for advance
-                                                             collection/payment balance management");
-                                                        }
-
-
-                                                    }
-
-                                                    $result = $payment_status;
-                                                }
-
                                                 /// referral bonus record if document type service
                                                 $sub_domain = $this->sub_domain();
                                                 if($document_type == "service" and $this->is_main_domain()){
@@ -4134,7 +5369,15 @@
 
             return $result;
         }
-
+        function generateRandomString($length = 10) {
+            $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            $charactersLength = strlen($characters);
+            $randomString = '';
+            for ($i = 0; $i < $length; $i++) {
+                $randomString .= $characters[rand(0, $charactersLength - 1)];
+            }
+            return $randomString;
+        }
         function barcode_generator($str,$type="TYPE_CODE_128"){
             if($type=="TYPE_CODE_128"){
                 $generator = new \Picqer\Barcode\BarcodeGeneratorPNG();
@@ -4358,12 +5601,18 @@
                     if ($document_creator) {
                         $document_row_id = $document_creator["row_id"];
                         $document_id = $document_creator["document_id"];
+                        $issue_date = date("Y-m-d");
+                        if (isset($_REQUEST['issue_date'])){
+                            $issue_date = $_REQUEST['issue_date'];
+                        }
+
                         $challan_sql_data = array(
                             ":document_row_id" => $document_row_id,
                             ":document_row_id_of" => $document_row_id_of,
                             ":active" => 1,
                             ":time" => $time,
                             ":creator_id" => $logged_user_id,
+                            ":issue_date" => $issue_date,
                         );
 
                         $challan_item_entries = array();
@@ -4381,8 +5630,8 @@
                             $item_ids[] = $item['item_id'];
                         }
 
-                        $columns = "document_row_id,document_row_id_of,active,time,creator";
-                        $values = ":document_row_id,:document_row_id_of,:active,:time,:creator_id";
+                        $columns = "document_row_id,document_row_id_of,active,time,creator,issue_date";
+                        $values = ":document_row_id,:document_row_id_of,:active,:time,:creator_id,:issue_date";
                         $save = $common->creator("delivery_challans",$columns,$values,$challan_sql_data);
                         if ($save){
                             $columns = "document_row_id,item_id,unit_id,quantity,flat_quantity,time,active";
@@ -4601,17 +5850,24 @@
                 $payment_amount = 0;
                 if ($net_payable_amount <= $user_before_balance) {
                     $payment_amount = $net_payable_amount;
+                } elseif ($user_before_balance > 0) {
+                    $payment_amount = $user_before_balance;
                 }
-//                elseif ($user_before_balance > 0) {
-//                    $payment_amount = $user_before_balance;
-//                }
             }
             else{
                 throw new Exception("User info empty for available amount four auto payment");
             }
             return $payment_amount;
         }
-
+        function sql_in_maker($list){
+            $list = array_unique($list);
+            $ids_for_join = array();
+            foreach ($list as $item){
+                $ids_for_join[] = "'".$item."'";
+            }
+            $join_ids = join(",",$ids_for_join);
+            return $join_ids;
+        }
 
         function number_provider_of_query_data($sql_data,$remove_id_column=false){
             $array_number_fields = array("active","authorization_status","id","online_sync","signature_switch",
@@ -4698,7 +5954,24 @@
 
         }
         
-
+        function token_generator($chars = 8,$table_name = "referrer_tokens",$column = "token") {
+            $letters = 'abcefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
+            $token = substr(str_shuffle($letters), 0, $chars);
+            for ($i = 1; $i >= 0;$i++){
+                $sql = "where $column = :token";
+                $sql_data = array(
+                    ":token" => $token
+                );
+                $check = $this->retriever($table_name,"*",$sql,$sql_data);
+                if (!$check){
+                    break;
+                }
+                else{
+                    $token = substr(str_shuffle($letters), 0, $chars);
+                }
+            }
+            return $token;
+        }
         function cron_list(){
             $list = array();
             // Get environment variables and protect resource for unauthorized use
@@ -4925,9 +6198,91 @@
 
         }
 
+        function public_pages(){
+            $public_pages = array(
+                "add-controller/system_designer",
+                "login",
+                "logout",
+                "profile",
+                "registration",
+                "customer",
+                "company",
+                "forgot-password",
+                "switch-site",
+//                "invoice",
+//                "bill",
+//                "receipt",
+//                "service",
+            );
+            return $public_pages;
+        }
+        function is_public_page($request_uri){
+            $result = false;
+            $request_page = $request_uri;
+            $request_page = trim($request_page,"/");
+            $explode_page = explode("/",$request_page);
+            $root_page = $explode_page[0];
+            $public_pages = $this->public_pages();
+            if (strlen($this->index_number_in_list($public_pages,$request_page)) or  strlen($this->index_number_in_list($public_pages,$root_page))){
+                $result = true;
+            }
+            return $result;
+        }
+        function settings_merge($new_db_settings_result,$default_settings=array()){
+            $software_info = $default_settings;
+            if (!$default_settings){
+                $retriever = new retrieve($this->connection);
+                $default_settings = $retriever->software_info(true);
+            }
+            $number_params = array(
+                "https",
+                "recurring_service",
+                "service_notification",
+                "due_notification",
+                "multiple_branch",
+                "pos",
+                "about_page_default_price_plan",
+            );
+            $json_params = array(
+                "construction_mode",
+                "referral_bonus",
+                "sms",
+                "invoice_bill_options",
+                "required_documents",
+                "document_authorization",
+                "pos_print_width",
+                "about_page_rsc",
+                "about_page_seo",
+                "about_page_footer_links",
+                "about_page_socials",
+                "pos_print_notes",
+                "about_page_attention",
+                "pos_print_logo",
+                "offline",
+                "balance_sheet_template",
+                "cash_flow_template",
+            );
+            foreach ($default_settings as $key => $value){
+                $filter_keys = array(
+                    "type" => "software_".$key
+                );
+                $filter = $this->filter_in_array($new_db_settings_result,$filter_keys,false);
+                if($filter){
+                    if(strlen($this->index_number_in_list($number_params,$key))){
+                        $software_info[$key] = floatval($filter['value']);
+                    }
+                    elseif(strlen($this->index_number_in_list($json_params,$key))){
+                        $software_info[$key] = json_decode($filter['value'],true);
+                    }
+                    else{
+                        $software_info[$key] = $filter['value'];
+                    }
 
+                }
 
-
+            }
+            return $software_info;
+        }
 
         function customer_vendor_item_assign($item_ids,$customer_vendor_id){
             $return_object = array(
@@ -5372,10 +6727,10 @@
             $this->common = $common;
             $time = $common->custom_time();
             $current_time = $time;
-            if (isset($_REQUEST['issue_date'])){
-                $just_time = $common->text_date_time("H:i:s",$time);
-                $time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$just_time);
-            }
+//            if (isset($_REQUEST['issue_date'])){
+//                $just_time = $common->text_date_time("H:i:s",$time);
+//                $time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$just_time);
+//            }
             $user_cookies = $common->user_cookies_data();
             $logged_user_row_id = $user_cookies['logged_user_row_id'];
             $device = $user_cookies['device'];

@@ -42,10 +42,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'Ifsnop\\' => 7,
         ),
-        'G' => 
-        array (
-            'Gumlet\\' => 7,
-        ),
         'E' => 
         array (
             'Ellumilel\\' => 10,
@@ -106,10 +102,6 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/ifsnop/mysqldump-php/src/Ifsnop',
         ),
-        'Gumlet\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/gumlet/php-image-resize/lib',
-        ),
         'Ellumilel\\' => 
         array (
             0 => __DIR__ . '/..' . '/ellumilel/php-excel-writer/src',
@@ -146,13 +138,13 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
 
     public static $classMap = array (
         'Activity' => __DIR__ . '/../..' . '/../record/Activity.php',
-        'Add' => __DIR__ . '/../..' . '/../app/profile/add.php',
         'AppRenderRequirement' => __DIR__ . '/../..' . '/../system/AppRenderRequirement.php',
         'ArrayAction' => __DIR__ . '/../..' . '/../assistant/arrayAction.php',
         'BanglaNumberToWord' => __DIR__ . '/../..' . '/../handler/BanglaNumberToWord.php',
         'BankCash' => __DIR__ . '/../..' . '/../app/bank-cash/BankCash.php',
         'Base32' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/vendor/base32.php',
         'BaseSendGridClientInterface' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
+        'Branch' => __DIR__ . '/../..' . '/../app/branch/Branch.php',
         'Client' => __DIR__ . '/../..' . '/../assistant/client.php',
         'CommonAssistant' => __DIR__ . '/../..' . '/../share/commonAssistant.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
@@ -176,6 +168,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OTPHP\\OTP' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/lib/otp.php',
         'OTPHP\\TOTP' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/lib/totp.php',
         'Page' => __DIR__ . '/../..' . '/../authentication/Page.php',
+        'Profile' => __DIR__ . '/../..' . '/../app/profile/Profile.php',
         'Route' => __DIR__ . '/../..' . '/../record/Route.php',
         'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
         'Server' => __DIR__ . '/../..' . '/../assistant/server.php',

@@ -2,19 +2,20 @@
         <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
         <div  class="uk-form-stacked ">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-7-10">
+                <div class="uk-width-large-1-1">
                     <div class="md-card">
                         <input type="hidden"  name="user_id" value="">
                         <div class="user_heading company-profile" data-uk-sticky="{ top: 48, media: 960 }">
                             <div class="company-banner">
-                                <div class="banner image-by-size" data-image-type="over_long">
+                                <div class="banner">
                                     <img data-ng-src="((branch.banner))" alt="((user.name))">
                                 </div>
 
                             </div>
                             <div class="user_heading_avatar fileinput fileinput-new" data-provides="fileinput">
-                                <div class="fileinput-new thumbnail image-by-size" data-image-type="square">
+                                <div class="fileinput-new thumbnail">
                                     <img src="((branch.logo))" alt="user avatar"/>
+                                    <input type="hidden" name="before_image" value="">
                                 </div>
                                 <div class="fileinput-preview fileinput-exists thumbnail"></div>
                             </div>
@@ -31,6 +32,7 @@
                         </div>
                         <div class="user_content">
                             <div class="uk-grid" data-uk-grid-margin>
+
                                 <div class="uk-width-medium-10-10">
                                     <div class="uk-margin-top uk-margin-bottom">
                                         <h3 class="full_width_in_card heading_c">
@@ -38,7 +40,7 @@
                                         </h3>
                                         <div class="uk-grid" data-uk-grid-margin>
                                             <div class="uk-width-medium-1-2">
-                                                <label><b>Name</b></label>
+                                                <label><b>Delivery center name</b></label>
                                                 <br>
                                                 ((branch.name))
                                             </div>
@@ -49,19 +51,9 @@
                                                 ((branch.address))
                                             </div>
                                             <div class="uk-width-medium-1-2">
-                                                <label><b>Contact number</b></label>
+                                                <label><b>Incharge person</b></label>
                                                 <br>
-                                                ((branch.contact_number))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Email</b></label>
-                                                <br>
-                                                ((branch.email))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Consultation fee</b></label>
-                                                <br>
-                                                ((branch.consultation_fee))
+                                                ((branch.incharge_person_name))
                                             </div>
 
                                             <div class="uk-width-medium-1-2">
@@ -76,22 +68,6 @@
                                         </div>
 
                                     </div>
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                <div class="uk-width-medium-3-10">
-                    <div class="md-card">
-                        <div class="md-card-content">
-                            <h3 class="heading_c uk-margin-medium-bottom">Service time</h3>
-                            <div class="uk-grid uk-grid-divider" data-uk-grid-margin="" >
-                                <div class="uk-width-medium-1-1" ng-repeat="row in branch.service_times">
-                                    ((row.start_time)) to ((row.end_time))
-
-                                    <hr class="uk-grid-divider uk-margin-bottom-remove">
                                 </div>
 
                             </div>

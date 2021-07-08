@@ -17,12 +17,15 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-10">
-                            <p class="uk-margin-top">Date range</p>
-                        </div>
+
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize">
+                            <select class="date-shortcut-selectize" >
                                 <option value="">Select shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">
+                            <select class="date-type-selectize" name="date_type">
+                                <option value="">Date type</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-2-10">
@@ -75,7 +78,7 @@
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10">
-                            <div data-uk-tooltip="" title="Customer">
+                            <div >
                                 <select class="user-selector" name="customer_id">
                                     <option value="">Customer</option>
                                 </select>
@@ -182,11 +185,14 @@
                                 <th>Item name</th>
                                 <th>Brand</th>
                                 <th>Model</th>
+                                <th>QTY</th>
                                 <th>Document id</th>
+                                <th>Date</th>
                                 <th>Sales person</th>
                                 <th>Customer</th>
                                 <th class="">Location</th>
                                 <th class="">Address</th>
+                                <th class="uk-text-right">Rate</th>
                                 <th class="uk-text-right">Invoice amount</th>
                                 <th class="uk-text-right">Return amount</th>
                                 <th class="uk-text-right">Cancel amount</th>
@@ -199,12 +205,15 @@
                                 </td>
                                 <td>((row.brand_name))</td>
                                 <td>((row.model_number))</td>
+                                <td>((row.flat_quantity)) ((row.unit_name))</td>
                                 <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 
                                 <td>((row.sales_person_name))</td>
+                                <td>((row.date))</td>
                                 <td>((row.company_name))</td>
                                 <td>((row.location))</td>
                                 <td>((row.english_address))</td>
+                                <td class="uk-text-right">((row.rate)) ((currency))</td>
                                 <td class="uk-text-right">((row.line_total)) ((currency))</td>
                                 <td class="uk-text-right">((row.return_total)) ((currency))</td>
                                 <td class="uk-text-right">((row.cancel_total)) ((currency))</td>
@@ -214,6 +223,9 @@
                                 <td class="uk-text-bold">
                                     Total
                                 </td>
+                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
@@ -240,6 +252,9 @@
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold"></td>
 
                                 <td class="uk-text-right uk-text-bold" colspan="2"> ((total)) ((currency))</td>
                             </tr>
@@ -257,10 +272,13 @@
                                     <th>Item name</th>
                                     <th>Brand</th>
                                     <th>Model</th>
+                                    <th>QTY</th>
                                     <th>Document id</th>
+                                    <th>Date</th>
                                     <th>Customer</th>
 
                                     <th class="">Location</th>
+                                    <th class="uk-text-right">Rate</th>
                                     <th class="uk-text-right">Change amount</th>
                                 </tr>
                                 </thead>
@@ -270,16 +288,22 @@
                                     </td>
                                     <td>((row.brand_name))</td>
                                     <td>((row.model_number))</td>
+                                    <td>((row.flat_quantity)) ((row.unit_name))</td>
                                     <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 
+                                    <td>((row.date))</td>
                                     <td>((row.company_name))</td>
                                     <td>((row.location))</td>
+                                    <td class="uk-text-right">((row.rate)) ((currency))</td>
                                     <td class="uk-text-right">((row.line_total)) ((currency))</td>
                                 </tr>
                                 <tr class="footer-row">
                                     <td class="uk-text-bold">
                                         Total
                                     </td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -299,10 +323,13 @@
                                     <th>Item name</th>
                                     <th>Brand</th>
                                     <th>Model</th>
+                                    <th>QTY</th>
                                     <th>Document id</th>
+                                    <th>Date</th>
                                     <th>Customer</th>
 
                                     <th class="">Location</th>
+                                    <th class="uk-text-right">Rate</th>
                                     <th class="uk-text-right">Change amount</th>
                                 </tr>
                                 </thead>
@@ -312,16 +339,22 @@
                                     </td>
                                     <td>((row.brand_name))</td>
                                     <td>((row.model_number))</td>
+                                    <td>((row.flat_quantity)) ((row.unit_name))</td>
                                     <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 
                                     <td>((row.company_name))</td>
+                                    <td>((row.date))</td>
                                     <td>((row.location))</td>
+                                    <td class="uk-text-right">((row.rate)) ((currency))</td>
                                     <td class="uk-text-right">((row.line_total)) ((currency))</td>
                                 </tr>
                                 <tr class="footer-row">
                                     <td class="uk-text-bold">
                                         Total
                                     </td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -334,6 +367,9 @@
                                     <td class="uk-text-bold">
                                         Grand total
                                     </td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -358,8 +394,10 @@
         </div>
     </div>
 </div>
-
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 <script type="column-selector-template" class="columns-template">
     {{#each this}}
     <li style="margin-top: 5px">
@@ -375,12 +413,15 @@
         </td>
         <td>{{brand_name}}</td>
         <td>{{model_number}}</td>
+        <td>{{flat_quantity}} {{unit_name}}</td>
         <td><a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">{{document_member_id}}</a> </td>
 
+        <td>{{date}}</td>
         <td>{{sales_person_name}}</td>
         <td>{{company_name}}</td>
         <td>{{location}}</td>
         <td>{{english_address}}</td>
+        <td class="uk-text-right">{{rate}} {{currency}}</td>
         <td class="uk-text-right">{{line_total}} {{currency}}</td>
         <td class="uk-text-right">{{return_total}} {{currency}}</td>
         <td class="uk-text-right">{{cancel_total}} {{currency}}</td>

@@ -38,9 +38,7 @@
     define("PROJECT_BASE",$base);
     /// load autoload for timezone
     require_once PROJECT_ROOT."controllers/packages/vendor/autoload.php";
-    $client = new Client();
-    define("SUB_DOMAIN",null);
-    define("MAIN_DOMAIN",$client->main_domain());
+
     $setting_instance = new Setting();
     $software_info = $setting_instance->get();
     if ($software_info){

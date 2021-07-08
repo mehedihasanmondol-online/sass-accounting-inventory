@@ -421,9 +421,6 @@
             altair_forms.switches();
             altair_forms.dynamic_fields();
         },
-        masked_inputs: function () {
-            $maskedInput = $(".masked_input"), $maskedInput.length && $maskedInput.inputmask()
-        },
         textarea_autosize: function() {
             $textarea = $('textarea.md-input').not('.no_autosize');
             if($textarea.hasClass('autosized')) {
@@ -432,7 +429,6 @@
             autosize($textarea);
             $textarea.addClass('autosized');
         },
-
         select_elements: function(parent) {
 
             var $selectize = parent ? $(parent).find("[data-md-selectize-delayed]") : $("[data-md-selectize],.data-md-selectize");
@@ -638,22 +634,28 @@
                 priority: 256
             };
         },
-        dynamic_fields: function(parent,resize,fields_on_load,onAdd=function () {},onRemove=function () {},remove_dependency=false) {
+        dynamic_fields: function(parent,resize,fields_on_load) {
             function add_fields(wrapper,template,index) {
 
                 var source   = $("#"+template).html(),
                     tmpl = Handlebars.compile(source),
                     theCompiledHtml = tmpl({
                         index: index ? index : 0,
-                        counter:  index ? '__' + index : '__' + 0,
-                        sl:  index ? index+1 : 1,
+                        counter:  index ? '__' + index : '__' + 0
                     });
 
                 wrapper.append(theCompiledHtml);
-                onAdd(theCompiledHtml);
+
+                // initialize inputs
+                altair_md.inputs(wrapper);
+                // initialize checkboxes
+                altair_md.checkbox_radio(wrapper.find('[data-md-icheck]'));
+                // initialize switches
+                altair_forms.switches(wrapper);
+                // initialize selectize
+                altair_forms.select_elements(wrapper);
 
             }
-
             var $dynamic_fields = parent ? $(parent).find('[data-dynamic-fields]') : $('[data-dynamic-fields]');
             $dynamic_fields.each(function () {
                 var $this = $(this).attr('dynamic-fields-counter',0),
@@ -682,30 +684,13 @@
                     .on('click', '.btnSectionRemove', function(e) {
                         e.preventDefault();
                         var $this = $(this);
-                        if (remove_dependency){
-                            onRemove($this,function () {
-                                $this.closest('.form_section').next('.form_hr').remove().end().remove();
-                                if(resize) {
-                                    $window.resize();
-                                }
-                            });
+                        $this.closest('.form_section').next('.form_hr').remove().end().remove();
+                        if(resize) {
+                            $window.resize();
                         }
-                        else{
-                            $this.closest('.form_section').next('.form_hr').remove().end().remove();
-                            if(resize) {
-                                $window.resize();
-                            }
-                            onRemove($this);
-                        }
-
                     });
 
             });
-            return obj = {
-                add_fields:function (wrapper,template,index) {
-                    add_fields(wrapper,template,index);
-                }
-            };
         },
         dynamic_fields_2: function(on_add=function () {},on_remove=function () {}) {
             // clone section
@@ -746,7 +731,7 @@
 
     // 3.5 main sidebar (left)
     altair_main_sidebar = {
-        init: function(category_menu=false) {
+        init: function() {
 
         $body = $('body'),
         $html = $('html'),
@@ -794,13 +779,13 @@
                 } else if($body.hasClass('sidebar_slim')) {
 
                     // slim sidebar
-                    altair_main_sidebar.slim_sidebar(category_menu);
+                    altair_main_sidebar.slim_sidebar();
 
                     // custom scroller
                     altair_helpers.custom_scrollbar($sidebar_main);
 
                     // menu
-                    altair_main_sidebar.sidebar_menu(category_menu);
+                    altair_main_sidebar.sidebar_menu();
 
                     setTimeout(function() {
                         $window.resize();
@@ -837,7 +822,7 @@
                     }
 
                     // menu
-                    altair_main_sidebar.sidebar_menu(category_menu);
+                    altair_main_sidebar.sidebar_menu();
                     // swipe to open (touch devices)
                     altair_main_sidebar.swipe_open();
 
@@ -869,7 +854,7 @@
             },290);
 
         },
-        sidebar_menu: function(category_menu=false) {
+        sidebar_menu: function() {
             // check for submenu
             $sidebar_main.find('.menu_section > ul').find('li').each(function() {
                 var hasChildren = $(this).children('ul').length;
@@ -880,10 +865,8 @@
             });
             // toggle sections
             $('.submenu_trigger > a').on('click',function(e) {
+                e.preventDefault();
                 var $this = $(this);
-                if (!category_menu){
-                    e.preventDefault();
-                }
                 var slideToogle = $this.next('ul').is(':visible') ? 'slideUp' : 'slideDown';
                 // accordion mode
                 var accordion_mode = $sidebar_main.hasClass('accordion_mode');
@@ -920,7 +903,6 @@
                             }
                         }
                     });
-
             });
 
             // open section/add classes if children has class .act_item
@@ -1231,11 +1213,11 @@
 
     // main header
     altair_main_header = {
-        init: function(onhide = function () {}) {
-            altair_main_header.search_activate(onhide);
+        init: function() {
+            altair_main_header.search_activate();
             altair_main_header.search_autocomplete();
         },
-        search_activate: function(onhide=function () {}) {
+        search_activate: function() {
 
             $('#main_search_btn').on('click',function(e) {
                 e.preventDefault();
@@ -1251,7 +1233,6 @@
                         || ( e.which == 27 )
                     ) {
                         altair_main_header.search_hide();
-                        onhide();
                     }
                 }
             });
@@ -1259,8 +1240,6 @@
             $('.header_main_search_close').on('click', function(e) {
                 e.stopImmediatePropagation();
                 altair_main_header.search_hide();
-                onhide();
-
             });
 
             if($body.hasClass('main_search_persistent')) {
@@ -1528,14 +1507,13 @@
         card_overlay: function(options={}) {
 
             var $md_card = $('[data-uk-grid] .md-card');
-            var padding_size = 15;
             let default_options = {
                 rearrange:function () {
                     $md_card.each(function() {
                         let card = $(this).closest('.md-card');
                         let overlay_header_height = card.find(".md-card-overlay-content .md-card-overlay-header").outerHeight();
                         let overlay_content_height = card.find(".md-card-overlay-content .truncate-text").outerHeight();
-                        let total_overlay_height = overlay_content_height + overlay_header_height + padding_size;
+                        let total_overlay_height = overlay_content_height + overlay_header_height;
                         if($(this).closest('.md-card').hasClass('md-card-overlay-active')) {
                             $(this)
                                 .css({height:total_overlay_height});
@@ -1561,7 +1539,7 @@
                 let card = $(this).closest('.md-card');
                 let overlay_header_height = card.find(".md-card-overlay-content .md-card-overlay-header").outerHeight();
                 let overlay_content_height = card.find(".md-card-overlay-content .truncate-text").outerHeight();
-                let total_overlay_height = overlay_content_height + overlay_header_height + padding_size;
+                let total_overlay_height = overlay_content_height + overlay_header_height;
                 if(!$(this).closest('.md-card').hasClass('md-card-overlay-active')) {
                     $(this)
                         .html('&#xE5CD;')

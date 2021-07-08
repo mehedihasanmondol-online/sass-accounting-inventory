@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-0.7';
+let AppVersion = 'digitcare-0.81';
 let assets = [
     "templates/app/pages/offline.html",
     "static/app/assets/img/default/no-image.png",
@@ -58,7 +58,7 @@ self.addEventListener("fetch",function (event) {
             return cache.match(event.request).then(function (res) {
                 return res || fetch(event.request).then(response => {
 
-                    let cacheables_extensions = ["png","jpg","gif","jpeg","js","html","ico","mp3"];
+                    let cacheables_extensions = ["png","jpg","gif","jpeg","js","html","ico"];
                     let extension = extentionOfUrl(event.request.url);
                     let extension_allow = 0;
                     if (cacheables_extensions.indexOf(extension) !== -1){

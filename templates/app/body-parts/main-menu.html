@@ -8,18 +8,3 @@
     </li>
 
 </ul>
-
-<ul class="category-menu">
-    <li ng-repeat="menu in product_categories" class="">
-        <a href="products/((layout_type))/((menu.id))">
-            <span class="menu_icon" ng-bind-html="menu.icon"></span>
-            <span class="menu_title">((menu.name))</span>
-        </a>
-        <!-- directive: sub-product-categories -->
-    </li>
-
-</ul>
-
-<ul class="uk-navbar-nav user_actions user-main-menu" ng-if="layout_design == 'user'">
-    <li class="" ng-repeat="item in menu"><a href="((item.link))"><span>((item.name))</span></a></li>
-</ul>

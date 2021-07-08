@@ -2,7 +2,7 @@
     <h4>((page_title))</h4>
     <form class="add-branch" data-ng-submit="submit()" id="form">
         <div class="uk-grid print-area"  data-uk-grid-margin>
-            <div class="uk-width-medium-7-10">
+            <div class="uk-width-medium-10-10">
                 <!--<button ng-click="submit()" type="button">click</button>-->
                 <div class="md-card">
                     <div class="user_heading company-heading" data-uk-sticky="{ top: 48, media: 960 }">
@@ -35,21 +35,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-2 profile">
-                            <div class="image-messages uk-text-center">
-                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Profile: Width <span class="width"></span> & </p>
-                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-1-2 banner">
-                            <div class="image-messages uk-text-center">
-
-                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Banner: Width <span class="width"></span> & </p>
-                                <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
-                            </div>
-                        </div>
-                    </div>
                     <div class="user_content">
                         <ul id="user_edit_tabs" class="uk-tab" data-uk-tab="{connect:'#user_edit_tabs_content'}">
                             <li class="uk-active"></li>
@@ -62,35 +47,30 @@
                                     </h3>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
-                                            <label for="user_name">Name</label>
+                                            <label for="user_name">Center name</label>
                                             <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
                                         </div>
                                         <div class="uk-width-medium-1-2 ">
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address"/>
                                         </div>
+                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Incharge person">
+                                            <select class="incharge-person-selectize" name="incharge_person">
+                                                <option value="">Select incharge person</option>
+                                            </select>
+                                        </div>
                                         <div class="uk-width-medium-1-2 ">
-                                            <label for="contact_number">Contact number</label>
-                                            <input class="md-input" type="text" id="contact_number" name="contact_number"/>
+                                            <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                            <label for="user_edit_active" class="inline-label">Active</label>
                                         </div>
-
-                                        <div class="uk-width-medium-1-2 ">
-                                            <label for="email">Email</label>
-                                            <input class="md-input" type="text" id="email" name="email"/>
-                                        </div>
-                                        <div class="uk-width-medium-1-2" ng-if="logged_user_type == 'admin' || logged_user_type == 'system_designer'">
-                                            <label for="consultation_fee">Consultation fee</label>
-                                            <input class="md-input" type="text" id="consultation_fee" name="consultation_fee"/>
-                                        </div>
-
-
                                         <div class="uk-width-medium-1-2">
+                                            <input type="hidden" name="contact_number">
+                                            <input type="hidden"  name="email"/>
                                             <input type="hidden" name="web_address">
                                             <input type="hidden" name="country">
                                             <input type="hidden"  name="post_code"/>
                                             <input type="hidden" name="since">
                                             <input type="hidden" name="number_of_employee">
-                                            <input type="hidden" name="incharge_person" value="none">
                                         </div>
                                     </div>
 
@@ -106,50 +86,8 @@
                     </div>
                 </div>
             </div>
-            <div class="uk-width-medium-3-10">
-                <div class="md-card">
-                    <div class="md-card-content">
-                        <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
 
-                        <div class="uk-form-row ">
-                            <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                            <label for="user_edit_active" class="inline-label">Active</label>
-                        </div>
-                        <hr class="md-hr">
-                        <label class="uk-display-block uk-margin-bottom">Service time</label>
-                        <div id="dynamic_area" data-dynamic-fields="field_template_b">
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
         </div>
 
     </form>
 </div>
-
-<script id="field_template_b" type="text/x-handlebars-template">
-    <div class="uk-grid form_section">
-        <div class="uk-width-1-1">
-
-            <div class="uk-input-group">
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="parsley-row uk-width-medium-1-2">
-                        <label>Start time</label>
-                        <input class="md-input" data-uk-timepicker="{format:'12h'}" type="text" name="start_time[]" required>
-                    </div>
-                    <div class="parsley-row uk-width-medium-1-2">
-                        <label>End time</label>
-                        <input class="md-input" data-uk-timepicker="{format:'12h'}" type="text" name="end_time[]" required>
-                    </div>
-                </div>
-                <span class="uk-input-group-addon">
-                    <a href="#" class="btnSectionClone" ><i class="material-icons md-24">&#xE146;</i></a>
-
-                </span>
-            </div>
-            <hr class="md-hr">
-        </div>
-    </div>
-</script>

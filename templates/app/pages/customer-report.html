@@ -79,6 +79,7 @@
                                 <th>Company name</th>
                                 <th>Company name (Bangla)</th>
                                 <th>Address</th>
+                                <th>Address (English)</th>
                                 <th>Contact person</th>
                                 <th>Location</th>
                                 <th>Mobile</th>
@@ -93,6 +94,7 @@
                                 </td>
                                 <td>((row.bangla_company_name))</td>
                                 <td>((row.address))</td>
+                                <td>((row.english_address))</td>
                                 <td>((row.contact_person))</td>
                                 <td>((row.location))</td>
                                 <td>((row.mobile))</td>
@@ -119,7 +121,10 @@
         </div>
     </div>
 </div>
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 
 <script type="column-selector-template" class="columns-template">
     {{#each this}}
@@ -136,6 +141,7 @@
         </td>
         <td>{{bangla_company_name}}</td>
         <td>{{address}}</td>
+        <td>{{english_address}}</td>
         <td>{{contact_person}}</td>
         <td>{{location}}</td>
         <td>{{mobile}}</td>

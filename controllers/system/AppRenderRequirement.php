@@ -44,6 +44,8 @@ class AppRenderRequirement
         $setting_instance = new Setting();
         $document_instance = new Document();
         $bank_cash_instance = new BankCash();
+        $profile_instance = new Profile();
+        $branch_instance = new Branch();
 
         $this->is_main_domain = $client_instance->is_main_domain();
         $this->main_domain = $client_instance->main_domain();
@@ -53,7 +55,11 @@ class AppRenderRequirement
         $this->software_info = $setting_instance->get();
         $this->document_types = $document_instance->document_types();
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
-
+        $this->logged_user_id = $client_instance->logged_user_id();
+        $this->logged_user = $profile_instance->controller_info($this->logged_user_id);
+        $this->logged_branch_id = $client_instance->logged_branch_id();
+        $this->logged_branch = $branch_instance->get($this->logged_branch_id);
+        $this->branches = $branch_instance->branches()['find_data'];
     }
 
     function get(){

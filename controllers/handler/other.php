@@ -5,18 +5,7 @@
     use Ifsnop\Mysqldump as IMysqldump;
 
 class other{
-        public $common;
-        public $validator;
-        public $retriever;
-        public $connection;
-        function __construct($connection_object=null)
-        {
-            $con = new common($connection_object);
-            $this->validator = new data_validator($connection_object);
-            $this->retriever = new retrieve($connection_object);
-            $this->common = $con;
-            $this->connection = $con->connection;
-        }
+
 
 
         function install(){
@@ -84,6 +73,7 @@ class other{
             );
 
             $css_source_list = array(
+                project_root."static/app/assets/skins/jquery-fancytree/ui.fancytree.min.css",
                 project_root."static/app/bower_components/uikit/css/uikit.almost-flat.min.css",
                 project_root."static/app/assets/skins/dropify/css/dropify.css",
                 project_root."static/app/assets/css/main.css",
@@ -97,14 +87,30 @@ class other{
                 project_root."static/app/assets/js/angular-route.min.js",
                 project_root."static/app/assets/js/angular-sanitize.min.js",
                 project_root."static/app/assets/js/common.min.js",
+                project_root."static/app/assets/js/js_jquery.scrollTo-min.js",
                 project_root."static/app/assets/js/uikit_custom.js",
                 project_root."static/app/assets/js/altair_admin_common.js",
                 project_root."static/app/assets/js/custom/uikit_fileinput.min.js",
                 project_root."static/app/bower_components/dropify/dist/js/dropify.min.js",
                 project_root."static/app/bower_components/jquery-ui/jquery-ui.min.js",
-
+                project_root."static/app/bower_components/jquery.fancytree/dist/jquery.fancytree-all.min.js",
+                project_root."static/app/assets/js/pages/plugins_tree.js",
+                project_root."static/app/bower_components/datatables/media/js/jquery.dataTables.min.js",
+                project_root."static/app/bower_components/datatables-buttons/js/dataTables.buttons.js",
+                project_root."static/app/assets/js/custom/datatables/buttons.uikit.js",
+                project_root."static/app/bower_components/datatables-buttons/js/buttons.colVis.js",
+                project_root."static/app/bower_components/datatables-buttons/js/buttons.html5.js",
+                project_root."static/app/bower_components/datatables-buttons/js/buttons.print.js",
+                project_root."static/app/assets/js/custom/datatables/datatables.uikit.min.js",
+                project_root."static/app/assets/js/pages/plugins_datatables.js",
+                project_root."static/app/assets/js/pages/page_documents.js",
                 project_root."static/app/bower_components/handlebars/handlebars.min.js",
                 project_root."static/app/assets/js/custom/handlebars_helpers.min.js",
+                project_root."static/app/assets/js/plugins/Simple-Inline-Autocomplete-Autosuggest-Plugin-suggest-js/src/jquery.suggest.js",
+                project_root."static/app/assets/js/plugins/Lightweight-jQuery-Read-More-Link-Plugin-Readmore-js/readmore.js",
+                project_root."static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js",
+                project_root."static/app/assets/js/plugins/jquery-pos-master/jquery.pos.js",
+                project_root."static/app/assets/js/plugins/clipboard.js-master/dist/clipboard.min.js",
                 project_root."static/app/assets/js/functions.js",
                 project_root."static/app/assets/js/custom.js",
                 project_root."static/app/assets/js/app.js",
@@ -539,7 +545,14 @@ class other{
                     $db_user_name = $db_info['db_user_name'];
                     $db_password = $db_info['db_password'];
                     $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-                    $backup_url = project_root.'initializer/niramoy.sql';
+                    $backup_url = "";
+                    if ($common->is_online_host()){
+                        $backup_url = project_root.'initializer/royal-group-production.sql';
+                    }
+                    else{
+                        $backup_url = project_root.'initializer/royal-group.sql';
+                    }
+
                     if (!$common->file_deleter($backup_url)){
                         $return_object['errors'][] = "Before file not deleted";
                     }
@@ -569,9 +582,9 @@ class other{
 
             $db_schema = $common->get_db_tables_schema($common->connection);
             $truncate_tables = array();
-            $exclude_tables = array("accounts_maps","bank_cashes","controllers","devices","features",
+            $exclude_tables = array("accounts_maps","bank_cashes","branches","controllers","devices","features",
                 "last_updates","mapping","map_sources","qna","settings","teams","business_categories",
-                "price_plans","accounts_categories",
+                "price_plans","accounts_categories","branch_bank_cashes","show_rooms","show_room_users",
                 "tags"
                 );
             foreach ($db_schema as $table){
@@ -639,7 +652,19 @@ class other{
                 }catch (Exception $exception){
 
                 }
-                
+
+                /// delete last updates
+                $include_types = array("invoice_user_wise_item","bill_user_wise_item");
+                $join_include_types = $common->sql_in_maker($include_types);
+                try{
+                    $delete = $common->deleter("last_updates","where type in($join_include_types)",array());
+                    if (!$delete){
+                        $return_object['errors'][] = "Last update data not delete";
+                    }
+                }catch (Exception $exception){
+
+                }
+
                 /// delete controllers without system designer and devices
                 try{
                     $delete = $common->deleter("controllers","where user_id not like :user_id",array(
@@ -680,8 +705,6 @@ class other{
                 }
 
 
-
-
             }catch (Exception $exception){
                 $return_object['errors'][] = $exception->getMessage();
             }
@@ -707,8 +730,7 @@ class other{
                 "invoice_bill_return_items","invoice_bill_transports","manufactures","manufacture_items","payments","payment_requests",
                 "receipts","receipt_items","recognition_slips","recognition_slip_items","recognition_slip_item_adjustments",
                 "services","service_items","sms_recharges","support_images","transfer_bills","transfer_bill_items","transfer_bill_transports",
-                "user_sales_records","accounts","accounts_ending_balances","prescriptions","prescription_drugs","prescription_advices","prescription_complains",
-                "prescription_investigations","appointments","global_patients"
+                "user_sales_records","accounts","accounts_ending_balances","draft_invoice_bills","draft_invoice_bill_items"
                 );
             foreach ($clear_tables as $table_name){
                 $truncate_tables[] = "TRUNCATE `".$table_name."`";
@@ -731,6 +753,81 @@ class other{
                 $return_object['status'] = 1;
                 $return_object['messages'][] = "Done";
             }
+            return $return_object;
+        }
+        function stock_fix_by_generated_data(){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $common = $this->common;
+            set_time_limit(0);
+
+            try{
+                $common->connection->exec("TRUNCATE `accounts_ending_balances`; TRUNCATE `analytics_last_updates`");
+
+                //// back cashes balance empty
+                $limit = 1000;
+                while(true){
+                    $get_new_endings = $common->retriever("generated_accounts_ending_balances","*","limit $limit",array(),true);
+                    if (!$get_new_endings){
+                        break;
+                    }
+
+                    if ($get_new_endings){
+                        $total_rows = count($get_new_endings);
+                        $first_id = $get_new_endings[0]['id'];
+                        $last_id = $get_new_endings[$total_rows - 1]['id'];
+
+                        foreach ($get_new_endings as $index => $item){
+                            unset($get_new_endings[$index]['id']);
+                        }
+
+                        $columns = "source_id,account_id,amount,time,branch_id,method,document_source_wise_total,total_debit,total_credit";
+                        $values = ":source_id,:account_id,:amount,:time,:branch_id,:method,:document_source_wise_total,:total_debit,:total_credit";
+                        $save = $common->creator("accounts_ending_balances",$columns,$values,$get_new_endings,true);
+                        $delete = $common->deleter("generated_accounts_ending_balances","where id between :start_id and :end_id",array(
+                            ":start_id" => $first_id,
+                            ":end_id" => $last_id,
+                        ));
+                    }
+                }
+                
+                while(true){
+                    $get_new_stocks = $common->retriever("generated_stocks","*","limit $limit",array(),true);
+                    if (!$get_new_stocks){
+                        break;
+                    }
+
+                    if ($get_new_stocks){
+                        $total_rows = count($get_new_stocks);
+                        $first_id = $get_new_stocks[0]['id'];
+                        $last_id = $get_new_stocks[$total_rows - 1]['id'];
+
+                        foreach ($get_new_stocks as $index => $item){
+                            unset($get_new_stocks[$index]['id']);
+                        }
+
+                        $sql = "stock = :amount where branch_id = :branch_id and branch_item_id = :branch_item_id ";
+                        $save = $common->modifier("branch_items",$sql,$get_new_stocks,true);
+                        $delete = $common->deleter("generated_stocks","where id between :start_id and :end_id",array(
+                            ":start_id" => $first_id,
+                            ":end_id" => $last_id,
+                        ));
+                    }
+
+                }
+                
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+
+            if (!$common->error_in_object($return_object)){
+                $return_object['status'] = 1;
+                $return_object['messages'][] = "Stock migration done";
+            }
+
             return $return_object;
         }
 
@@ -1241,42 +1338,6 @@ class other{
 
             return $return_object;
         }
-        function slider_image_deleter($id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            try{
-                $info = $this->common->retriever("slider_images","*","where id = :id",array(
-                    ":id" => $id
-                ));
-                if ($info){
-                    $sql = "where id=:id";
-                    $data = array(
-                        ":id" => $id,
-                    );
-                    $delete = $this->common->deleter("slider_images",$sql,$data);
-                    if ($delete){
-                        $return_object['status'] = 1;
-                        $this->common->file_deleter($info['image']);
-                    }
-                    else{
-                        $return_object['errors'][] = "Delete failed!";
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Data not found or delete";
-                }
-
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Delete fail for ".$exception->getMessage();
-            }
-
-            return $return_object;
-        }
-
         function device_reset($user_id){
             $return_object = array(
                 "status" => 0,
@@ -1920,7 +1981,6 @@ class other{
                 "bonus_quantity" => 0,
                 "bonus_amount" => 0,
                 "bonus_id" => 0,
-                "cash_back" => 0,
             );
             /// line total calculation
             $rate = $item_info['rate'];
@@ -2018,7 +2078,6 @@ class other{
             $line_total_data['commission'] = $commission_amount;
             $grand_line_total = ($line_total + $labor_cost_amount + $vat_amount) - $commission_amount;
             $line_total_data['grand_total'] = $grand_line_total;
-            $line_total_data['cash_back'] = $grand_line_total * $item_info['cash_back'] / 100;
 
             // line discount
             if ($pos and $with_offer_price and $item_info['selling_price'] > 0){
@@ -2040,9 +2099,6 @@ class other{
             );
             $common = $this->common;
             $branch_id = $common->logged_branch_id();
-            if (isset($_REQUEST['document_branch_id'])){
-                $branch_id = $_REQUEST['document_branch_id'];
-            }
             $document_type = $_REQUEST['document_type'];
             $logged_user_type = $common->logged_user_type();
             $validation = $this->validator->invoice_bill_items_validator();
@@ -2134,7 +2190,7 @@ class other{
                         "unit_id" => $unit_id,
                         "item_id" => $item_id,
                         "rate" => $rate,
-                        "commission" => $commission
+                        "commission" => $commission ?  $commission : 0
                     );
                     if (isset($item_vat_amounts[$i])){
                         $invoice_bill_item_list['vat_amount'] = $item_vat_amounts[$i];
@@ -2197,10 +2253,8 @@ class other{
                         $merge_item_info['selling_price'] = $item_info['selling_price'];
                         $merge_item_info['name'] = $item_info['name'];
 
-
                         $item_full_info_object = array_merge(array(),$invoice_bill_item_info);
                         $item_full_info_object['tax_account_id'] = $item_info['tax_account_id'];
-                        $item_full_info_object['weight_per_unit'] = $item_info['weight_per_unit'];
                         if (isset($invoice_bill_item_info['tax_account_id'])){
                             $item_full_info_object['tax_account_id'] = $invoice_bill_item_info['tax_account_id'];
                         }
@@ -2224,15 +2278,15 @@ class other{
 
 
                             /// validation off when data from sync
-                            if ($document_type == "invoice"){
-                                if ($stock == 0){
-                                    $return_object['messages'][] = "Stock out of ".$item_name;
-                                }
-                                elseif($stock < $quantity_as_default_unit){
-                                    $unit_name = $item['unit_name'];
-                                    $return_object['messages'][] = "Quantity not more than $stock $unit_name"." of ".$item_name;
-                                }
-                            }
+//                            if ($document_type == "invoice"){
+//                                if (!$stock){
+//                                    $return_object['messages'][] = "Stock out of ".$item_name;
+//                                }
+//                                elseif($stock < $quantity_as_default_unit){
+//                                    $unit_name = $item['unit_name'];
+//                                    $return_object['messages'][] = "Quantity not more than $stock $unit_name"." of ".$item_name;
+//                                }
+//                            }
 
 
                         }catch (Exception $exception){
@@ -2291,7 +2345,8 @@ class other{
                         if (isset($invoice_bill_item_info['commission_type'])){
                             $commission_type = $invoice_bill_item_info['commission_type'];
                         }
-
+                        $commission_amount = $commission_amount ? $commission_amount : 0;
+                        $commission_type = $commission_type ? $commission_type : 'flat';
                         $item_full_info_object['commission_amount'] = $commission_amount;
                         $item_full_info_object['commission_type'] = $commission_type;
 
@@ -2310,9 +2365,7 @@ class other{
 
                         /// if bonus available
                         $rule_of_bonus = array();
-                        $merge_item_info['cash_back'] = 0;
                         if ($document_type == "invoice"){
-                            $merge_item_info['cash_back'] = $item_info['cash_back'];
                             if ($item_info['promotion_status']){
                                 $item_bonus_rules = $common->filter_in_array($bonus_rules,array(
                                     "item_id" => $item_id
@@ -2350,8 +2403,6 @@ class other{
                         $item_full_info_object['bonus_quantity'] = $line_calculation['bonus_quantity'];
                         $item_full_info_object['bonus_amount'] = $line_calculation['bonus_amount'];
                         $item_full_info_object['bonus_id'] = $line_calculation['bonus_id'];
-                        $item_full_info_object['cash_back'] = $line_calculation['cash_back'];
-                        $item_full_info_object['cash_back_percent'] = $merge_item_info['cash_back'];
                         /// grand line total
                         $grand_line_total = $line_calculation['grand_total'];
                         $rate_per_unit = 0;
@@ -2530,7 +2581,7 @@ class other{
                 $ware_houses = $ware_houses['find_data'];
             }
             else{
-//                $return_object['errors'][] = "Warehouse data not found";
+                $return_object['errors'][] = "Warehouse data not found";
             }
 
             $items_units = $common->retriever("item_units","*","where item_id in($join_item_ids)",array(),true);
@@ -3548,6 +3599,21 @@ class other{
                             $return_object['errors'][] = "Document delete error in ".$document_sub_type." for ";
                         }
                         else{
+                            /// dependable recognition slips
+//                            $r_sql = "left join documents on documents.id = recognition_slips.document_row_id
+//                            left join documents as parent on parent.id = recognition_slips.document_row_id_of
+//                            where documents.active != :delete and parent.document_id = :document_id ";
+//                            $recognitions = $common->retriever("recognition_slips","documents.document_id,documents.type_option,documents.member_id",$r_sql,array(
+//                                ":delete" => 2,
+//                                ":document_id" => $document_id
+//                            ),true);
+//                            foreach ($recognitions as $recognition){
+//                                $recognition_delete = $this->document_deleter($recognition['document_id'],$recognition['type_option'],false);
+//                                if (!$recognition_delete['status']){
+//                                    $return_object['errors'][] ="Document delete error in ".$document_sub_type." of ".$recognition['member_id'];
+//                                    $return_object = $common->error_in_object($return_object,$recognition_delete);
+//                                }
+//                            }
 
                             /// dependable delivery challans
                             $r_sql = "left join documents on documents.id = delivery_challans.document_row_id 
@@ -3664,18 +3730,6 @@ class other{
                     }
 
                 }
-                elseif($document_sub_type == "undelivered_cancel"){
-                    try{
-                        $delete = $this->undelivered_cancel_data_deleter($document_id);
-                        if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-
-                }
-
 
                 if (!$common->error_in_object($return_object)){
                     /// reverse calculate accounts ending balance
@@ -3756,21 +3810,6 @@ class other{
             $check = $this->common->retriever("delivery_changes",$sql_columns,$sql,$sql_data);
             if ($check){
                 throw new Exception("Not allow. Because change exist.");
-            }
-
-            // find out / check any cancel available
-            $sql = "left join documents as sale_document on sale_document.id = undelivered_cancel_records.document_row_id_of 
-            left join documents on undelivered_cancel_records.document_row_id = documents.id 
-            where sale_document.document_id = :sale_document_id and documents.active = :active 
-            ";
-            $sql_data = array(
-                ":sale_document_id" => $document_id,
-                ":active" => 1,
-            );
-            $sql_columns = "undelivered_cancel_records.id";
-            $check = $this->common->retriever("undelivered_cancel_records",$sql_columns,$sql,$sql_data);
-            if ($check){
-                throw new Exception("Not allow. Because cancel exist.");
             }
 
             
@@ -4201,126 +4240,6 @@ class other{
 
             return $result;
         }
-        function undelivered_cancel_data_deleter($document_id,$validation=false){
-            $result = false;
-            // get invoice total info
-            try{
-                $cancel_sql = "inner join documents on documents.id=undelivered_cancel_records.document_row_id 
-                inner join invoice_bills on invoice_bills.document_row_id = undelivered_cancel_records.document_row_id_of 
-                where documents.document_id=:document_id and documents.active != :active";
-                $cancel_sql_data = array(
-                    ":document_id" => $document_id,
-                    ":active" => 2
-                );
-                $common = $this->common;
-                $columns = "undelivered_cancel_records.*,documents.branch_id,documents.type as document_type,
-                documents.type_option as document_type_option,invoice_bills.receiver_id";
-                $cancel_data = $common->retriever("undelivered_cancel_records",$columns,$cancel_sql,$cancel_sql_data);
-                if ($cancel_data){
-                    $total_paid_amount = $cancel_data['total_paid_amount'];
-                    $total_transaction_amount = $cancel_data['net_payable_amount'];
-                    $document_row_id = $cancel_data['document_row_id'];
-                    $branch_id = $cancel_data['branch_id'];
-                    $document_type = $cancel_data['document_type'];
-                    $document_type_option = $cancel_data['document_type_option'];
-                    $root_document_row_id = $cancel_data['document_row_id_of'];
-
-                    // get invoice items
-                    $retriever = $this->retriever;
-                    // items data with stock or not
-                    
-                    $cancel_items = $common->retriever("undelivered_cancel_items","*","where document_row_id = :document_row_id",array(
-                        ":document_row_id" => $document_row_id
-                    ),true);
-                    
-                    if ($cancel_items){
-                        //new entry for(update stock data) by negative
-
-                        $root_cancel_items = array();
-
-                        $document_base_update_quantities = array();// for invoice
-                        foreach($cancel_items as $item){
-                            $stock_update_amount = $item['flat_quantity'];
-                            $quantity = $stock_update_amount;
-                            $item_id = $item['item_id'];
-                            $root_cancel_items[] = array(
-                                ":update_amount" => $quantity,
-                                ":item_id" => $item_id,
-                                ":document_row_id" => $root_document_row_id,
-                            );
-
-                            /// if invoice remove document base quantities
-                            $document_base_update_quantities[] = array(
-                                "quantity" => $item["flat_quantity"],
-                                "item_id" => $item['item_id'],
-                                "document_row_id" => $document_row_id
-                            );
-
-                        }
-
-                        // reverse root document items return quantity
-                        $return_items_sql = "canceled_quantity = canceled_quantity - :update_amount where item_id = :item_id and document_row_id = :document_row_id";
-                        try{
-                            $update_stock = $common->modifier("invoice_bill_items",$return_items_sql,$root_cancel_items,true);
-                            if (!$update_stock){
-                                throw new Exception("Invoice bill items not updated");
-                            }
-                        }catch (Exception $exception){
-                            throw new Exception($exception->getMessage());
-                        }
-
-
-                        // reverse total cancel amount or this root document
-                        $root_return_amount_sql = "total_cancel_amount = total_cancel_amount - :amount where document_row_id = :document_row_id";
-                        $root_return_amount_sql_data = array(
-                            ":amount" => $total_transaction_amount,
-                            ":document_row_id" => $root_document_row_id
-                        );
-                        try{
-                            $update_return_amount = $common->modifier("invoice_bills",$root_return_amount_sql,$root_return_amount_sql_data);
-                            if (!$update_return_amount){
-                                throw new Exception("Invoice bill total cancel amount not updated");
-                            }
-                        }catch (Exception $exception){
-                            throw new Exception($exception->getMessage());
-                        }
-
-                        /// first find out return support document and delete them
-
-                        $support_document = $common->retriever("documents","*","where id = :id",array(
-                            ":id" => $cancel_data['support_document_row_id']
-                        ));
-
-                        if ($support_document){
-                            $receipt_delete = $this->document_deleter($support_document['document_id'],$support_document['type_option'],false);
-                            if (!$receipt_delete['status']){
-                                throw new Exception(join("\n",array_merge($receipt_delete['errors'],$receipt_delete['messages'])));
-                            }
-                        }
-
-                        //// payment status assign in invoice/bill
-                        $payment_status_assign = $common->assign_payment_status($cancel_data['document_row_id_of']);
-                        if (!$payment_status_assign){
-                            throw new Exception("Payment status not assigned in invoice/bill");
-                        }
-                        $result = true;
-                    }
-                    else{
-                        throw new Exception("Document items not found");
-                    }
-
-                }
-                else{
-                    throw new Exception("Unknown document id");
-                }
-
-            }catch (Exception $exception){
-                throw new Exception($exception->getMessage());
-            }
-
-            return $result;
-        }
-
         function change_data_deleter($document_id,$validation=false){
         $result = false;
         // get invoice total info
@@ -4866,40 +4785,15 @@ class other{
             );
             try{
                 if (isset($_REQUEST['tags'])){
-                    $tags = $_REQUEST['tags'];
-                    if (gettype($tags) != "array"){
-                        $tags = explode(",",$_REQUEST['tags']);
-                    }
-
+                    $tags = explode(",",$_REQUEST['tags']);
                     $sql = "active=:active where id=:id";
-                    if (isset($_REQUEST['delete_by_tag'])){
-                        $sql = "active=:active where tag=:id";
-                    }
                     $delete_data = array();
-                    $controller_type = $this->common->logged_user_type();
-                    $logged_user_id = $this->common->logged_user_id();
-                    if ($controller_type == "seller"){
-                        $sql .= " and user_id = :user_id ";
-                    }
                     foreach ($tags as $tag_id){
-
-                        if ($controller_type == "seller"){
-                            $delete_data[] = array(
-                                ":active" => 2,
-                                ":id" => $tag_id,
-                                ":user_id" => $logged_user_id,
-                            );
-                        }
-                        else{
-                            $delete_data[] = array(
-                                ":active" => 2,
-                                ":id" => $tag_id
-                            );
-                        }
-
-
+                        $delete_data[] = array(
+                            ":active" => 2,
+                            ":id" => $tag_id
+                        );
                     }
-
                     $delete = $this->common->modifier("tags",$sql,$delete_data,true);
                     if (!$delete){
                         $return_object['errors'][] = "Tags delete failed";

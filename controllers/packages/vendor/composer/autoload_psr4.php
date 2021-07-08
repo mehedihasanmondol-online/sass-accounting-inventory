@@ -18,7 +18,6 @@ return array(
     'MatthiasMullie\\PathConverter\\' => array($vendorDir . '/matthiasmullie/path-converter/src'),
     'MatthiasMullie\\Minify\\' => array($vendorDir . '/matthiasmullie/minify/src'),
     'Ifsnop\\' => array($vendorDir . '/ifsnop/mysqldump-php/src/Ifsnop'),
-    'Gumlet\\' => array($vendorDir . '/gumlet/php-image-resize/lib'),
     'Ellumilel\\' => array($vendorDir . '/ellumilel/php-excel-writer/src'),
     'DeviceDetector\\' => array($vendorDir . '/piwik/device-detector'),
 );

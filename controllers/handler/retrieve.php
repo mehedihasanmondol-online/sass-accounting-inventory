@@ -4,8 +4,10 @@
             $request_instance = new AppRenderRequirement();
             return $request_instance->get();
         }
-
-
+        function controller_info($user_id,$member_id = false){
+            $request_instance = new Profile();
+            return $request_instance->controller_info($user_id,$member_id);
+        }
         function simple_controller_info($user_id,$columns="*"){
             $sql = "where user_id = :user_id";
             $sql_data = array(
@@ -13,115 +15,6 @@
             );
             $user = $this->common->retriever("controllers",$columns,$sql,$sql_data);
             return $user;
-        }
-        function get_appointment_frequencies(){
-            $return_object = array(
-                "status" => 1,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $validator = new data_validator();
-            $validation = $validator->appointment_frequencies_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                ///
-                $logged_user_id = $this->common->logged_user_id();
-                $user_id = $_REQUEST['user_id'];
-                $branch_id = $_REQUEST['branch_id'];
-                $time_range = $_REQUEST['time_range'];
-
-                $user_info = $this->simple_controller_info($user_id);
-                if ($user_info){
-                    $tag_info = $this->common->retriever("tags","tag","where id = :id",array(
-                        ":id" => $user_info['time_per_patient']
-                    ));
-
-                    $minute_per_patient = 15;
-
-                    if ($tag_info){
-                        $time_tag = $tag_info['tag'];
-                        $minute_per_patient = 15;
-                        $get_number = $this->common->number_from_text($time_tag);
-                        if (!$get_number){
-                            $get_number = 0;
-                        }
-                        if (strpos($time_tag,"hour") > 0){
-                            $minute_per_patient = $get_number * 60;
-                        }
-                        elseif (strpos($time_tag,"minute") > 0){
-                            $minute_per_patient = $get_number;
-                        }
-
-                        if (!$minute_per_patient){
-                            $minute_per_patient = 15;
-                        }
-                    }
-
-                    $before_appointments_sql = "where branch_id = :branch_id and doctor_id = :doctor_id and (active = :pending or active = :done) and DATE(start_time) = :start_date";
-                    $before_appointments_columns = "*";
-                    $before_appointments = $this->common->retriever("appointments",$before_appointments_columns,$before_appointments_sql,array(
-                        ":branch_id" => $branch_id,
-                        ":doctor_id" => $user_id,
-                        ":start_date" => date("Y-m-d"),
-                        ":pending" => 0,
-                        ":done" => 1
-                    ),true);
-                    if ($logged_user_id){
-                        $filter = $this->common->filter_in_array($before_appointments,array(
-                            "receiver_id" => $this->get_customer_id_by_controller_id($logged_user_id)
-                        ),false);
-                        if ($filter){
-                            $return_object['find_data'] = array();
-                            $return_object['status'] = 1;
-                            $return_object['booking_time'] = $this->common->next_time(0,0,0,"h:i A",$filter['start_time']);
-                            return $return_object;
-
-                        }
-                    }
-
-                    $times = array();
-
-                    $part_of_time_range = explode("to",$time_range);
-                    $start_time = $part_of_time_range[0];
-                    $end_time = $part_of_time_range[1];
-                    $current_date = date("Y-m-d");
-                    while (true){
-                        $current_start_time = $start_time;
-                        $current_end_time = $this->common->next_time(0,0,$minute_per_patient,"H:i",$start_time);
-                        $start_time = "0000-00-00 ".$current_end_time.":00";
-                        $just_start_current_time = explode(" ",$current_start_time)[1];
-                        $just_start_time = explode(" ",$start_time)[1];
-                        if ($start_time > $end_time){
-                            break;
-                        }
-                        else{
-
-                            $filter = $this->common->filter_in_array($before_appointments,array(
-                                "start_time" => $current_date." ".$just_start_current_time,
-                                "end_time" => $current_date." ".$just_start_time,
-                            ),false);
-                            if (!$filter){
-                                $times[] = array(
-                                    "start_time" => $current_date." ".$just_start_current_time,
-                                    "end_time" => $current_date." ".$just_start_time,
-                                    "start_time_12_format" => $this->common->next_time(0,0,0,"h:i A",$current_start_time),
-                                    "end_time_12_format" => $this->common->next_time(0,0,$minute_per_patient,"h:i A",$start_time),
-
-                                );
-                            }
-                        }
-                    }
-                    $return_object['find_data'] = $times;
-                    $return_object['status'] = 1;
-
-                }
-            }
-            return $return_object;
         }
 
         function recaptcha_info(){
@@ -186,8 +79,6 @@
             controllers.name as sales_person_name,ware_house_info.tag as ware_house_type_name,show_room_users.show_room_id";
             $user_info = $this->common->retriever("customer_vendors",$columns,$sql,$data);
             if ($user_info){
-                $user_info['age'] = $user_info['birth_date'];
-                $user_info['gender'] = $this->common->readable_text($user_info['gender']);
                 return $user_info;
             }
             return array();
@@ -469,10 +360,10 @@
                 "messages" => array()
             );
             /// for extra ordinary option
-            $from_main_db = false;
-            $sub_domain_info = array();
-            $sub_domain = false;
-            $retriever = $this;
+//            $from_main_db = false;
+//            $sub_domain_info = array();
+//            $sub_domain = false;
+//            $retriever = $this;
 //            $common = $this->common;
 //            $software_info = null;
 //            $original_connection = $common->connection;
@@ -531,11 +422,6 @@
 //                                        $search_table = "controllers";
 //                                        $search_column = "name";
 //                                    }
-//                                    elseif ($table_name == "store_withdrawals" and $column_name == "sender_name"){
-//                                        $search_table = "branches";
-//                                        $search_column = "name";
-//                                    }
-//
 //                                    elseif ($table_name == "payment_requests" and $column_name == "bank_name"){
 //                                        $search_table = "bank_cashes";
 //                                        $search_column = "name";
@@ -576,11 +462,22 @@
 //                                        $search_table = "tags";
 //                                        $search_column = "tag";
 //                                    }
-//                                    elseif ( $table_name == "documents" and $column_name == "receiver_name"){
-//                                        $search_table = "customer_vendors";
+//                                    elseif ( $table_name == "documents" and $column_name == "due_date"){
+//                                        $search_table = "invoice_bills";
+//                                        $search_column = "due_date";
+//                                    }
+//                                    elseif ( $table_name == "documents" and $column_name == "sales_person_name"){
+//                                        $search_table = "controllers";
 //                                        $search_column = "name";
 //                                    }
-//
+//                                    elseif ( $table_name == "documents" and $column_name == "type_option_name"){
+//                                        $search_table = "documents";
+//                                        $search_column = "type_option";
+//                                    }
+//                                    elseif ( $table_name == "documents" and $column_name == "net_payable_amount"){
+//                                        $search_table = "invoice_bills";
+//                                        $search_column = "net_payable_amount";
+//                                    }
 //
 //
 //
@@ -596,38 +493,14 @@
 //                                        $search_table = "customer_area";
 //                                        $search_column = "tag";
 //                                    }
-//                                    elseif ( $table_name == "drugs" and $column_name == "genetic_name"){
-//                                        $search_table = "tags";
-//                                        $search_column = "tag";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "doctor_name"){
-//                                        $search_table = "controllers";
-//                                        $search_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_name"){
-//                                        $search_table = "branches";
-//                                        $search_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_name"){
-//                                        $search_table = "customer_vendors";
-//                                        $search_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_contact_number"){
-//                                        $search_table = "branches";
-//                                        $search_column = "contact_number";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_contact_number"){
-//                                        $search_table = "customer_vendors";
-//                                        $search_column = "mobile";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_address"){
-//                                        $search_table = "customer_vendors";
-//                                        $search_column = "address_line_1";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_address"){
-//                                        $search_table = "branches";
-//                                        $search_column = "address";
-//                                    }
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -701,19 +574,6 @@
 //                            $sql .= " and payment_requests.check_date != :not_date";
 //                            $sql_data[':not_date'] = "0000-00-00";
 //                        }
-//                        elseif (isset($get_query_data['branch_item_id']) and $table_name == "item_reviews"){
-//                            $simple_item_info = $common->retriever("branch_items","item_id","where branch_item_id = :branch_item_id",array(
-//                                ":branch_item_id" => $get_query_data['branch_item_id']
-//                            ));
-//                            $item_id = "";
-//                            if ($simple_item_info){
-//                                $item_id = $simple_item_info['item_id'];
-//                            }
-//                            $sql .= " and item_reviews.item_id = :item_id";
-//                            $sql_data[':item_id'] = $simple_item_info['item_id'];
-//
-//
-//                        }
 //                        elseif (isset($get_query_data['mobile_bank_reconciliation'])){
 //                            $sql .= " and bank_cashes.type = :bank_type and payment_requests.reconciliation_payment = :reconciliation_payment";
 //                            $sql_data[':bank_type'] = "mobile_bank";
@@ -731,48 +591,10 @@
 //                        elseif ($table_name == "documents"){
 //                            $join_document_options = $common->sql_in_maker($common->viewable_document_options());
 //
-//                            $sql .= " and documents.type_option in('prescription') ";
+//                            $sql .= " and documents.type_option in($join_document_options) ";
 //                            $sql .= " and date(documents.time) = :current_date ";
 //                            $sql_data[':current_date'] = date("Y-m-d");
-//                            $sql .= " and documents.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
 //                        }
-//
-//                        elseif ($table_name == "items"){
-//                            $sql .= " and items.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
-//                        }
-//                        elseif ($table_name == "drugs"){
-//                            if($common->logged_user_type() == "seller"){
-//                                $sql .= " and drugs.user_id = :user_id ";
-//                                $sql_data[':user_id'] = $common->logged_user_id();
-//                            }
-//
-//                        }
-//
-//                        elseif ($table_name == "customer_vendors" and $common->logged_user_type() == "seller"){
-//                            if($common->logged_user_type() == "seller"){
-//                                $sql .= " and (customer_vendors.branch_id = :branch_id or global_patients.doctor_id = :doctor_id) ";
-//                                $sql_data[':branch_id'] = $common->logged_branch_id();
-//                                $sql_data[':doctor_id'] = $common->logged_user_id();
-//                            }
-//                            else{
-//                                $sql .= " and customer_vendors.branch_id = :branch_id ";
-//                                $sql_data[':branch_id'] = $common->logged_branch_id();
-//                            }
-//                        }
-//                        elseif ($table_name == "appointments" and $common->logged_user_type() == "customer_controller"){
-//                            $sql .= " and appointments.receiver_id = :receiver_id ";
-//                            $sql_data[':receiver_id'] = $this->get_customer_id_by_controller_id($common->logged_user_id());
-//                        }
-//                        elseif ($table_name == "appointments" and $common->logged_user_type() == "seller"){
-//                            $sql .= " and appointments.doctor_id = :doctor_id and appointments.branch_id = :branch_id ";
-//                            $sql_data[':doctor_id'] = $common->logged_user_id();
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
-//                        }
-//
-//
-//
 //
 //                        /// if order by fired and its must be query of before limit
 //                        if (isset($_REQUEST['order'])){
@@ -797,11 +619,6 @@
 //                                        $dir_table = "controllers";
 //                                        $dir_column = "name";
 //                                    }
-//                                    elseif ($table_name == "store_withdrawals" and $column_name == "sender_name"){
-//                                        $dir_table = "branches";
-//                                        $dir_column = "name";
-//                                    }
-//
 //                                    elseif ($table_name == "payment_requests" and $column_name == "bank_name"){
 //                                        $dir_table = "bank_cashes";
 //                                        $dir_column = "name";
@@ -839,9 +656,21 @@
 //                                        $dir_table = "tags";
 //                                        $dir_column = "tag";
 //                                    }
-//                                    elseif ($table_name == "documents" and $column_name == "receiver_name"){
-//                                        $dir_table = "customer_vendors";
+//                                    elseif ($table_name == "documents" and $column_name == "due_date"){
+//                                        $dir_table = "invoice_bills";
+//                                        $dir_column = "due_date";
+//                                    }
+//                                    elseif ($table_name == "documents" and $column_name == "sales_person_name"){
+//                                        $dir_table = "controllers";
 //                                        $dir_column = "name";
+//                                    }
+//                                    elseif ($table_name == "documents" and $column_name == "type_option_name"){
+//                                        $dir_table = "documents";
+//                                        $dir_column = "type_option";
+//                                    }
+//                                    elseif ($table_name == "documents" and $column_name == "net_payable_amount"){
+//                                        $dir_table = "invoice_bills";
+//                                        $dir_column = "net_payable_amount";
 //                                    }
 //
 //                                    elseif ($table_name == "items" and $column_name == "brand_name"){
@@ -857,39 +686,12 @@
 //                                        $dir_table = "customer_area";
 //                                        $dir_column = "tag";
 //                                    }
-//                                    elseif ($table_name == "drugs" and $column_name == "genetic_name"){
-//                                        $dir_table = "tags";
-//                                        $dir_column = "tag";
-//                                    }
 //
-//                                    elseif ( $table_name == "appointments" and $column_name == "doctor_name"){
-//                                        $dir_table = "controllers";
-//                                        $dir_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_name"){
-//                                        $dir_table = "branches";
-//                                        $dir_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_name"){
-//                                        $dir_table = "customer_vendors";
-//                                        $dir_column = "name";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_contact_number"){
-//                                        $dir_table = "branches";
-//                                        $dir_column = "contact_number";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_contact_number"){
-//                                        $dir_table = "customer_vendors";
-//                                        $dir_column = "mobile";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "patient_address"){
-//                                        $dir_table = "customer_vendors";
-//                                        $dir_column = "address_line_1";
-//                                    }
-//                                    elseif ( $table_name == "appointments" and $column_name == "chamber_address"){
-//                                        $dir_table = "branches";
-//                                        $dir_column = "address_line_1";
-//                                    }
+//
+//
+//
+//
+//
 //
 //                                    $order_switch = true;
 //                                    if (isset($get_query_data['companies'])){
@@ -934,133 +736,22 @@
 //                        $sql .= " and cron_reports.status = :error ";
 //                        $sql_data[':error'] = 0;
 //                    }
-//                    elseif ($table_name == "controllers"){
-//                        if (isset($get_query_data['controller_type'])){
-//                            $controller_type = $get_query_data['controller_type'];
-//                            if ($controller_type){
-//                                $sql .= " and controllers.user_id like :match_id ";
-//                                $sql_data[':match_id'] = $common->id_type($controller_type)."%";
-//                            }
-//                            else if($common->logged_user_type() != "system_designer"){
-//                                $sql .= " and controllers.user_id not like :match_id ";
-//                                $sql_data[':match_id'] = $common->id_type("system_designer")."%";
-//                            }
-//                        }
-//                        if (isset($get_query_data['speciality'])){
-//                            if ($get_query_data['speciality']){
-//                                $sql .= " and special_tag.tag = :speciality ";
-//                                $sql_data[':speciality'] = $get_query_data['speciality'];
-//                            }
-//
-//                        }
-//                        if (isset($get_query_data['keyword'])){
-//                            if ($get_query_data['keyword']){
-//                                $sql .= " and (controllers.name like :name or controllers.mobile like :mobile  or tags.tag like :designation) ";
-//                                $sql_data[':name'] = "%".$get_query_data['keyword']."%";
-//                                $sql_data[':mobile'] = "%".$get_query_data['keyword']."%";
-//                                $sql_data[':designation'] = "%".$get_query_data['keyword']."%";
-//                            }
-//
-//                        }
-//
-//
-//                    }
-//
-//
 //                    elseif (isset($get_query_data['pos'])){
-//                        $sql .= " and items.active = :only_active and branch_items.stock > :minimum_stock ";
+//                        $sql .= " and items.active = :only_active and branch_items.stock > :minimum_stock and branch_items.branch_id = :branch_id ";
 //                        $sql_data[':only_active'] = 1;
 //                        $sql_data[':minimum_stock'] = 0;
-//                        if (isset($get_query_data['customer_end_sale'])){
-////                            $sql .= " branch_items.branch_id = :branch_id ";
-////                            $sql_data[':only_active'] = 1;
-//                        }
-//                        else{
-//                            $sql .= " and branch_items.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
-//                        }
-//                        if (isset($get_query_data['category_id'])){
-//
-//                            if ($get_query_data['category_id']){
-//                                $join_categor_ids = $common->sql_in_maker($get_query_data['category_id']);
-//                                $sql .= " and items.category in($join_categor_ids) ";
-//                            }
-//                        }
-//
-//                        if (isset($get_query_data['flash_sale'])){
-//                            $start_time =  $get_query_data['start_time'];
-//                            $end_time =  $get_query_data['end_time'];
-//                            $sql .= " and items.promotion_status = :promo and items.end_time >= :current_time ";
-//                            $sql_data[':current_time'] = $common->custom_time();
-//                            $sql_data[':promo'] = 1;
-//                        }
-//
-//
-//                        if (isset($get_query_data['branch_id'])){
-//                            $sql .= " and branch_items.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $get_query_data['branch_id'];
-//
-//                        }
-//                        if (isset($get_query_data['exclude_branch_item_id'])){
-//                            $sql .= " and branch_items.branch_item_id != :branch_item_id ";
-//                            $sql_data[':branch_item_id'] = $get_query_data['exclude_branch_item_id'];
-//
-//                        }
+//                        $sql_data[':branch_id'] = $common->logged_branch_id();
 //
 //                    }
 //                    elseif ($table_name == "branch_items"){
 //                        $sql .= " and items.active = :only_active and branch_items.branch_id = :branch_id ";
 //                        $sql_data[':only_active'] = 1;
 //                        $sql_data[':branch_id'] = $common->logged_branch_id();
-//
-//
 //                    }
 //
-//
-//                    elseif ($table_name == "branches"){
-//                        $logged_user_type = $this->common->logged_user_type();
-//                        if ($logged_user_type and ($logged_user_type != "system_designer" and  $logged_user_type != "admin")){
-//
-//                            ///get permission branches
-//                            $permission_sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-//                            $permission_sql_data = array(
-//                                ":user_id" => $this->common->logged_user_id(),
-//                                ":type" => "permission_branch",
-//                                ":type_option" => "admin",
-//                                ":active" => 1
-//                            );
-//                            $permission_branches = $this->common->retriever("accesses","value",$permission_sql,$permission_sql_data,true);
-//                            $branch_ids = array();
-//                            foreach ($permission_branches as $branch){
-//                                $branch_ids[] = $branch['value'];
-//                            }
-//
-//                            $join_branch_ids = $this->common->sql_in_maker($branch_ids);
-//                            $sql .= " and branches.branch_id in($join_branch_ids) ";
-//                        }
-//
-//                    }
 //
 //                    if (!isset($get_query_data['data_table'])){
-//                        if ($table_name == "customer_vendors"){
-//                            $sql .= " and customer_vendors.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
-//                        }
-//                        elseif ($table_name == "items"){
-//                            $sql .= " and items.branch_id = :branch_id ";
-//                            $sql_data[':branch_id'] = $common->logged_branch_id();
-//                        }
-//
-//
-//
-//
-//                        if ($table_name == "controllers" and isset($get_query_data['popular_doctors'])){
-//                            $sql .= " group by controllers.id order by controllers.total_prescription desc";
-//                        }
-//                        else{
-//                            $sql .= " order by $table_name.id desc";
-//                        }
-//
+//                        $sql .= " order by $table_name.id desc";
 //                    }
 //                    else{
 //                        if (isset($get_query_data["add_to_branch"])){
@@ -1078,43 +769,43 @@
 //                        $table_name_with_join = $table_name." ";
 //
 //                        if ($table_name == "payment_requests"){
-//                            $table_name_with_join .= " left join controllers on controllers.user_id= payment_requests.user_id
-//                            left join customer_vendors on customer_vendors.user_id = payment_requests.user_id
+//                            $table_name_with_join .= " left join controllers on controllers.user_id= payment_requests.user_id 
+//                            left join customer_vendors on customer_vendors.user_id = payment_requests.user_id 
 //                            left join bank_cashes on bank_cashes.bank_id = payment_requests.bank_id";
 //                            $columns = "payment_requests.*,
-//                            case
-//                                when customer_vendors.id is not null then customer_vendors.name
-//                                else controllers.name
+//                            case 
+//                                when customer_vendors.id is not null then customer_vendors.name 
+//                                else controllers.name 
 //                            end as sender_name,
-//                            case
-//                                when customer_vendors.id is not null then customer_vendors.image
-//                                else controllers.image
+//                            case 
+//                                when customer_vendors.id is not null then customer_vendors.image 
+//                                else controllers.image 
 //                            end as sender_image,
 //                            bank_cashes.name as bank_name";
 //                        }
 //                        elseif ($table_name == "cron_reports"){
 //                            $software_info = $retriever->software_info();
 //                            $default_image = $software_info['logo'];
-//                            $table_name_with_join .= " left join customer_vendors on customer_vendors.user_id = cron_reports.user_id
+//                            $table_name_with_join .= " left join customer_vendors on customer_vendors.user_id = cron_reports.user_id  
 //                            left join controllers on controllers.user_id = cron_reports.solutioner ";
 //                            $columns = "cron_reports.*,
-//                            case
-//                                when customer_vendors.id is not null then customer_vendors.company_name
-//                                else 'Self'
+//                            case 
+//                                when customer_vendors.id is not null then customer_vendors.company_name 
+//                                else 'Self' 
 //                            end as receiver_name,
-//                            case
-//                                when customer_vendors.id is not null then customer_vendors.image
-//                                else '$default_image'
+//                            case 
+//                                when customer_vendors.id is not null then customer_vendors.image 
+//                                else '$default_image' 
 //                            end as receiver_image,
-//                            case
-//                                when controllers.id is not null then controllers.name
-//                                else cron_reports.solutioner
+//                            case 
+//                                when controllers.id is not null then controllers.name 
+//                                else cron_reports.solutioner 
 //                            end as solutioner,
-//                            case
-//                                when controllers.id is not null then 1
-//                                else 0
+//                            case 
+//                                when controllers.id is not null then 1 
+//                                else 0 
 //                            end as fail_case,
-//
+//                            
 //                            concat(extract(day from cron_reports.time),' ',MONTHNAME(cron_reports.time)) as time_string";
 //                        }
 //
@@ -1122,23 +813,9 @@
 //                            $table_name_with_join .= " left join  customer_vendors as source on source.user_id = reports.source";
 //                            $columns = "reports.*,source.name as source_name";
 //                        }
-//                        elseif ($table_name == "store_withdrawals"){
-//                            $table_name_with_join .= " left join branches on branches.branch_id = store_withdrawals.branch_id ";
-//                            $columns = "store_withdrawals.*,branches.name as sender_name,branches.logo as sender_image";
-//                        }
-//                        elseif ($table_name == "appointments"){
-//                            $table_name_with_join .= " left join branches on branches.branch_id = appointments.branch_id
-//                            left join customer_vendors on customer_vendors.user_id = appointments.receiver_id
-//                            left join controllers on controllers.user_id = appointments.doctor_id ";
-//                            $columns = "appointments.*,branches.name as chamber_name,customer_vendors.name as patient_name,controllers.name as doctor_name,
-//                            branches.address as chamber_address,customer_vendors.address_line_1 as patient_address,branches.contact_number as chamber_contact_number,
-//                            customer_vendors.mobile as patient_contact_number";
-//                        }
-//
-//
 //                        elseif ($table_name == "recognition_slips"){
-//                            $table_name_with_join .= "
-//                            left join  customer_vendors  on customer_vendors.user_id = recognition_slips.ware_house_id
+//                            $table_name_with_join .= " 
+//                            left join  customer_vendors  on customer_vendors.user_id = recognition_slips.ware_house_id 
 //                            left join controllers on controllers.user_id = recognition_slips.creator ";
 //                            $columns = "recognition_slips.*,customer_vendors.name as warehouse_name,controllers.name as sender_name,
 //                            controllers.image as sender_image";
@@ -1149,47 +826,44 @@
 //                            $table_name_with_join .= " left join  customer_vendors on customer_vendors.user_id = sms_reports.user_id";
 //                            $columns = "sms_reports.*,customer_vendors.name as user_name";
 //                        }
-//                        elseif ($table_name == "drugs"){
-//                            $table_name_with_join .= " left join  tags on tags.id = drugs.genetic_name ";
-//                            $columns = "drugs.*,tags.tag as genetic_name";
-//                        }
 //
 //                        elseif ($table_name == "notifications"){
 //                            $alert_image = "static/app/assets/img/default/reminder.gif";
 //                            $system_image = "static/app/assets/img/default/system.png";
 //                            $table_name_with_join .= " left join  branches on branches.branch_id = notifications.branch_id";
 //                            $columns = "notifications.*,
-//                            case
-//                                when notifications.sender_id = 'system' then '$system_image'
-//                                when notifications.sender_id = 'alert' then '$alert_image'
-//                                else branches.logo end
+//                            case 
+//                                when notifications.sender_id = 'system' then '$system_image' 
+//                                when notifications.sender_id = 'alert' then '$alert_image' 
+//                                else branches.logo end 
 //                            as sender_image,
-//                            case
-//                                when notifications.sender_id = 'system' then 'System'
-//                                when notifications.sender_id = 'alert' then 'Alert'
-//                                else branches.name end
+//                            case 
+//                                when notifications.sender_id = 'system' then 'System' 
+//                                when notifications.sender_id = 'alert' then 'Alert' 
+//                                else branches.name end 
 //                            as sender_name,
-//
+//                            
 //                            concat(extract(day from notifications.time),' ',MONTHNAME(notifications.time)) as time_string";
 //                        }
 //                        elseif ($table_name == "branch_items"){
 //                            $table_name_with_join .= " left join  items on items.item_id = branch_items.item_id ";
-//                            $columns = "items.*,branch_items.stock,branch_items.branch_item_id,branch_items.code,branch_items.total_sale_quantity";
+//                            $columns = "items.*,branch_items.stock,branch_items.branch_item_id";
 //                            if (isset($get_query_data['pos'])){
 //                                $columns .= ",0 as reserve";
 //                            }
 //                        }
 //                        elseif ($table_name == "bank_cashes"){
-//                            $table_name_with_join .= " left join  map_sources on map_sources.dependency = bank_cashes.bank_id
-//                            left join accounts_maps on accounts_maps.accounts_category = map_sources.category_id
+//                            $table_name_with_join .= " left join  map_sources on map_sources.dependency = bank_cashes.bank_id 
+//                            left join accounts_maps on accounts_maps.accounts_category = map_sources.category_id 
 //                            ";
 //                            $columns = "bank_cashes.*";
 //                        }
 //                        elseif ($table_name == "documents"){
-//                            $table_name_with_join .= " left join  prescriptions on prescriptions.document_row_id = documents.id
-//                            left join customer_vendors on customer_vendors.user_id = prescriptions.receiver_id
+//                            $table_name_with_join .= " left join  invoice_bills on invoice_bills.document_row_id = documents.id 
+//                            left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id 
+//                            left join controllers on controllers.user_id = user_sales_records.user_id 
 //                            ";
-//                            $columns = "documents.*,customer_vendors.name as receiver_name";
+//                            $columns = "documents.*,controllers.name as sales_person_name,invoice_bills.net_payable_amount";
 //                        }
 //                        elseif ($table_name == "otp_tokens"){
 //                            $table_name_with_join .= " left join  controllers on controllers.mobile like otp_tokens.mobile ";
@@ -1204,11 +878,7 @@
 //                            $columns = "branches.*,controllers.name as incharge_person_name";
 //                        }
 //                        elseif ($table_name == "controllers"){
-//                            $table_name_with_join .= " left join tags on tags.id = controllers.designation ";
-//                            if (isset($get_query_data['speciality'])){
-//                                $table_name_with_join .= " left join specialities on specialities.user_id = controllers.user_id
-//                                left join tags as special_tag on special_tag.id = specialities.speciality";
-//                            }
+//                            $table_name_with_join .= "";
 //                            $columns = "controllers.*";
 //                        }
 //                        elseif ($table_name == "items" and !isset($get_query_data["add_to_branch"])){
@@ -1216,18 +886,9 @@
 //                            $columns = "items.*,brand_info.tag as brand_name";
 //                        }
 //                        elseif ($table_name == "customer_vendors"){
-//                            $logged_branch_id = $common->logged_branch_id();
-//                            $table_name_with_join .= " left join controllers on controllers.user_id = customer_vendors.sales_person
-//                            left join tags as customer_area on customer_area.id = customer_vendors.area
-//                            left join global_patients on global_patients.receiver_id = customer_vendors.user_id ";
-//                            $columns = "customer_vendors.*,controllers.name as sales_person_name,customer_area.tag as area,
-//                            case when customer_vendors.branch_id = '$logged_branch_id' then 0 else 1 end as global_patient
-//                            ";
-//                        }
-//                        elseif ($table_name == "item_reviews"){
-//                            $table_name_with_join .= " left join invoice_bills on invoice_bills.document_row_id = item_reviews.document_row_id
-//                            left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id ";
-//                            $columns = "item_reviews.*,customer_vendors.name as customer_name";
+//                            $table_name_with_join .= " left join controllers on controllers.user_id = customer_vendors.sales_person 
+//                            left join tags as customer_area on customer_area.id = customer_vendors.area ";
+//                            $columns = "customer_vendors.*,controllers.name as sales_person_name,customer_area.tag as area";
 //                        }
 //
 //
@@ -1236,18 +897,17 @@
 //
 //
 //
-//
-//                        /// dont join above and below if condition
+//                        /// dont join above and below if condition 
 //                        if (isset($get_query_data["add_to_branch"])){
 //                            $branch_id = "";
 //                            $table_name_with_join .= "
-//                            left join item_units on items.default_unit_id = item_units.id
-//                            left join tags as brand_info on brand_info.id = items.brand
-//                            left join branch_items on items.item_id= branch_items.item_id and
-//                            branch_items.branch_id = :branch_id
-//
+//                            left join item_units on items.default_unit_id = item_units.id 
+//                            left join tags as brand_info on brand_info.id = items.brand 
+//                            left join branch_items on items.item_id= branch_items.item_id and 
+//                            branch_items.branch_id = :branch_id 
+//                            
 //                            ";
-//                            $columns = "branch_items.*,items.name,items.item_id,items.time,item_units.unit_name,items.default_unit_id,
+//                            $columns = "branch_items.*,items.name,items.item_id,items.time,item_units.unit_name,items.default_unit_id, 
 //                            case when branch_items.id is not null then branch_items.average_rate else items.purchase_price end
 //                            as average_rate,items.purchase_price,brand_info.tag as brand_name,items.model_number
 //                            ";
@@ -1259,12 +919,12 @@
 //                        elseif (isset($get_query_data["add_to_ware_house"])){
 //                            $ware_house_id = "";
 //                            $table_name_with_join .= "
-//                            left join item_units on items.default_unit_id = item_units.id
-//                            left join customer_vendor_items on items.item_id= customer_vendor_items.item_id and
-//                            customer_vendor_items.user_id = :ware_house_id
-//
+//                            left join item_units on items.default_unit_id = item_units.id 
+//                            left join customer_vendor_items on items.item_id= customer_vendor_items.item_id and 
+//                            customer_vendor_items.user_id = :ware_house_id 
+//                            
 //                            ";
-//                            $columns = "customer_vendor_items.*,items.name,items.item_id,items.time,item_units.unit_name,items.default_unit_id,
+//                            $columns = "customer_vendor_items.*,items.name,items.item_id,items.time,item_units.unit_name,items.default_unit_id, 
 //                            case when customer_vendor_items.id is not null then customer_vendor_items.average_rate else items.purchase_price end
 //                            as average_rate,items.purchase_price
 //                            ";
@@ -1283,11 +943,11 @@
 //                        elseif (isset($get_query_data["branch_permission"])){
 //                            $branch_id = "";
 //                            $table_name_with_join .= "
-//                            left join branch_bank_cashes on bank_cashes.bank_id = branch_bank_cashes.bank_id and
-//                            branch_bank_cashes.branch_id = :branch_id
-//
+//                            left join branch_bank_cashes on bank_cashes.bank_id = branch_bank_cashes.bank_id and 
+//                            branch_bank_cashes.branch_id = :branch_id 
+//                            
 //                            ";
-//                            $columns = "bank_cashes.*,branch_bank_cashes.branch_id,case when branch_bank_cashes.id is null then '0' else branch_bank_cashes.active end  as status
+//                            $columns = "bank_cashes.*,branch_bank_cashes.branch_id,case when branch_bank_cashes.id is null then '0' else branch_bank_cashes.active end  as status 
 //                            ";
 //                            if (isset($_SESSION['logged_branch_id'])){
 //                                $branch_id = $_SESSION["logged_branch_id"];
@@ -1296,25 +956,22 @@
 //                        }
 //                        elseif (isset($get_query_data["companies"])){
 //                            $branch_id = "";
-//                            $table_name_with_join .= " left join controllers on controllers.user_id = customer_vendors.referrer
-//                            left join customer_vendors as company on company.user_id = customer_vendors.referrer
-//                            left join sub_domains on sub_domains.customer_id = customer_vendors.user_id
-//                            left join business_categories on business_categories.id = customer_vendors.business_category
+//                            $table_name_with_join .= " left join controllers on controllers.user_id = customer_vendors.referrer 
+//                            left join customer_vendors as company on company.user_id = customer_vendors.referrer 
+//                            left join sub_domains on sub_domains.customer_id = customer_vendors.user_id 
+//                            left join business_categories on business_categories.id = customer_vendors.business_category 
 //                            ";
 //
 //                            $columns = "customer_vendors.*,date(customer_vendors.time) as date_of_registration,
 //                            case when controllers.id is null then company.mobile else controllers.mobile end as referrer_mobile,
 //                            case when controllers.id is null then company.user_id else controllers.user_id end as referrer_user_id,
 //                            case when controllers.id is null then company.member_id else controllers.member_id end as referrer_member_id,
-//                            sub_domains.sub_domain,business_categories.name as business_category_name
+//                            sub_domains.sub_domain,business_categories.name as business_category_name 
 //                            ";
 //
 //                        }
 //                        if ($count){
 //                            $total_data = $retriever->request_documents_counter($table_name_with_join,"$table_name.id",$count_sql,$sql_data);
-//                            $total_data['sql'] = $sql;
-//                            $total_data['sql_data'] = $sql_data;
-//                            $total_data['join'] = $table_name_with_join;
 //                            return $total_data;
 //                        }
 //                        else{
@@ -1330,19 +987,13 @@
 //                                    $get_data[$index]['type_option_name'] = $this->initial_data->document_type_option_name($item['type'],$item['type_option']);
 //                                }
 //                            }
-//                            if ($table_name == "item_reviews" and $get_query_data["branch_item_id"]){
-//                                foreach ($get_data as $index => $value){
-//                                    $get_data[$index]['time'] = $common->text_date_time("",$value['time']);
-//                                }
-//                            }
 //
 //                            if (isset($get_query_data["add_to_branch"]) or isset($get_query_data["add_to_ware_house"]) or isset($get_query_data['pos'])){
 //                                $items_ids = array();
-//                                $branch_ids = array();
 //                                foreach ($get_data as $item){
 //                                    $item_id = $item['item_id'];
 //                                    $items_ids[] = $item_id;
-//                                    $branch_ids[] = $item['branch_id'];
+//
 //                                }
 //                                $join_item_ids = array();
 //                                foreach($items_ids as $item_id){
@@ -1363,116 +1014,10 @@
 //                                    $get_data[$b_i]["units"] = $filter;
 //                                    $b_i++;
 //                                }
-//
-//                                //// calculation of promotion discount
-//                                // bonus rules
-//                                $bonus_rules_sql = "left join items on items.item_id = item_promotion_rules.item_id
-//                                where item_promotion_rules.item_id in($text_join_ids) and item_promotion_rules.active != :delete and items.start_time <= :time_1 and items.end_time >= :time_2 ";
-//                                $bonus_rules = $common->retriever("item_promotion_rules","item_promotion_rules.*",$bonus_rules_sql,array(
-//                                    ":delete" => 2,
-//                                    ":time_1" => $common->custom_time(),
-//                                    ":time_2" => $common->custom_time(),
-//                                ),true);
-//                                $other = new other();
-//                                foreach ($get_data as $index => $item){
-//                                    $item_id = $item['item_id'];
-//                                    $rule_of_bonus = array();
-//                                    $merge_item_info = array(
-//                                        "quantity" => 1,
-//                                        "unit_id" => $item['default_unit_id'],
-//                                        "item_id" => $item_id,
-//                                        "rate" => $item['selling_price'],
-//                                        "commission" => 0,
-//                                        "offer_price" => $item['offer_price'],
-//                                        "selling_price" => $item['selling_price'],
-//                                        "name" => $item['name'],
-//                                        "labor_cost_amount" => 0,
-//                                        "labor_cost_type" => "flat",
-//                                        "vat_amount" => 0,
-//                                        "commission_amount" => 0,
-//                                        "vat_type" => "flat",
-//                                        "commission_type" => "flat",
-//                                        "flat_quantity" => 1,
-//                                        "cash_back" => $item['cash_back'],
-//                                    );
-//                                    try{
-//                                        $quantity_as_default_unit = $common->item_unit_quantity($merge_item_info['quantity'],$item['default_unit_id'],$item_id,"default",$item['units'],$item['default_unit_id']);
-//                                        $merge_item_info['flat_quantity'] = $quantity_as_default_unit;
-//
-//                                    }catch (Exception $exception){
-//
-//                                    }
-//
-//                                    $item_bonus_rules = $common->filter_in_array($bonus_rules,array(
-//                                        "item_id" => $item_id
-//                                    ));
-//                                    $item_bonus_rules = $common->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
-//
-//                                    if ($item['promotion_status']){
-//                                        if ($item_bonus_rules){
-//                                            if ($item['promotion_category'] == "manual"){
-//
-//                                                foreach ($item_bonus_rules as $rule){
-//                                                    if ($rule['sale_quantity'] <= $merge_item_info['flat_quantity']){
-//                                                        $rule_of_bonus = $rule;
-//                                                        break;
-//                                                    }
-//                                                }
-//                                            }
-//                                            else{
-//                                                $rule_of_bonus = $item_bonus_rules[0];
-//                                            }
-//
-//
-//                                        }
-//
-//                                    }
-//                                    $merge_item_info['bonus_rule'] = $rule_of_bonus;
-//                                    $line_calculation = $other->item_line_total_calculation($merge_item_info);
-//                                    $get_data[$index]['bonus_quantity'] = $line_calculation['bonus_quantity'];
-//                                    $get_data[$index]['bonus_amount'] = $line_calculation['bonus_amount'];
-//                                    $get_data[$index]['bonus_rules'] = $item_bonus_rules;
-//                                }
 //                            }
 //
-//                            if (isset($get_query_data["controller_type"]) and $table_name == "controllers"){
-//                                if ($get_query_data['controller_type'] == "seller"){
-//                                    $doctor_ids = array();
-//                                    foreach ($get_data as $user){
-//                                        $doctor_ids[] = $user['user_id'];
-//                                    }
-//                                    $join_doctor_ids = $common->sql_in_maker($doctor_ids);
-//                                    $sp_sql = "left join tags on tags.id = specialities.speciality
-//                                    where specialities.user_id in($join_doctor_ids) and specialities.active != :delete ";
-//                                    $sp_columns = "tags.tag,specialities.user_id";
-//                                    $specialities = $common->retriever("specialities",$sp_columns,$sp_sql,array(
-//                                        ":delete" => 2
-//                                    ),true);
-//
-//                                    $time = $common->custom_time();
-//                                    foreach ($get_data as $index => $user){
-//                                        $sps = array();
-//                                        $filter = $common->filter_in_array($specialities,array(
-//                                            "user_id" => $user['user_id']
-//                                        ));
-//
-//                                        foreach ($filter as $item){
-//                                            $sps[] = $item['tag'];
-//                                        }
-//
-//                                        $get_data[$index]['speciality'] = join(", ",$sps);
-//                                        if ($user['online_expire'] < $time){
-//                                            $get_data[$index]['online'] = 0;
-//                                        }
-//                                    }
-//
-//                                }
-//                            }
-//
-//
-//                        $return_object['sql'] = $sql;
-//                        $return_object['sql_data'] = $sql_data;
-//                        $return_object['join'] = $table_name_with_join;
+////                        $return_object['sql'] = $sql;
+////                        $return_object['sql_data'] = $sql_data;
 //                            if (!isset($_REQUEST['export'])){
 //                                $return_object['find_data'] = $get_data;
 //                            }
@@ -1577,7 +1122,7 @@
                 $sql_data = array(
                     ":active" => 1
                 );
-                $data = $this->common->retriever("categories","id,name,parent_id,icon",$sql,$sql_data,true);
+                $data = $this->common->retriever("categories","id,name,parent_id",$sql,$sql_data,true);
                 $return_object['status'] = 1;
                 $return_object['find_data'] = $data;
             }catch (Exception $exception){
@@ -1630,23 +1175,15 @@
             return $return_object;
         }
 
-        function item_info($item_id,$barcode=false,$enroll_info=false,$branch_id=null,$promotion_info=false,$rating_info=false){
+        function item_info($item_id,$barcode=false,$enroll_info=false){
             $sql = "left join categories on items.category=categories.id 
             left join tags as brand_info on brand_info.id = items.brand 
             left join tags as group_info on group_info.id = items.group_id 
             left join item_units on items.default_unit_id = item_units.id 
-            left join branch_items on branch_items.item_id = items.item_id 
-             ";
+             where items.id > :id";
             $sql_data = array(
                 ":id" => 0,
             );
-            if ($branch_id){
-                /// for left join branch items above line
-                $sql .= "  and branch_items.branch_id = :branch_id ";
-                $sql_data[':branch_id'] = $branch_id;
-            }
-            $sql .= " where items.id > :id ";
-
             if ($barcode){
                 $sql .= " and items.barcode = :barcode";
                 $sql_data[':barcode'] = $item_id;
@@ -1656,12 +1193,7 @@
                 $sql_data[':item_id'] = $item_id;
             }
             $columns = "items.*,case when categories.name is null then 'Uncategorized' else categories.name end as category_name,
-            item_units.unit_name as default_unit_name,group_info.tag as group_name,brand_info.tag as brand_name,
-            branch_items.total_sale_quantity,branch_items.stock";
-            if ($branch_id){
-                $sql .= " and branch_items.id is not null ";
-                $columns .= ",branch_items.branch_item_id";
-            }
+            item_units.unit_name as default_unit_name,group_info.tag as group_name,brand_info.tag as brand_name";
             $result = $this->common->retriever("items",$columns,$sql,$sql_data);
             if ($result){
                 $barcode = $result['barcode'];
@@ -1669,7 +1201,6 @@
                     $barcode_blob = $this->common->barcode_generator($barcode);
                     $result['barcode_blob'] = $barcode_blob;
                 }
-
                 if ($enroll_info){
                     $branches_data = array();
                     $branches_data_info = $this->branches("branch_id,name");
@@ -1683,7 +1214,11 @@
                         ":delete" => 2,
                     ),true);
                     $result['assign_data'] = $enroll_data;
-
+                    $item_units = $this->common->retriever("item_units","*","where item_id = :item_id and active != :delete",array(
+                        ":item_id" => $item_id,
+                        ":delete" => 2
+                    ),true);
+                    $result['item_units'] = $item_units;
                     $explode_start_time = explode(" ",$result['start_time']);
                     $explode_end_time = explode(" ",$result['end_time']);
                     $start_date = $explode_start_time[0];
@@ -1717,220 +1252,9 @@
                     
                     
                 }
-
-                $item_units = $this->common->retriever("item_units","*","where item_id = :item_id and active != :delete",array(
-                    ":item_id" => $item_id,
-                    ":delete" => 2
-                ),true);
-                $result['item_units'] = $item_units;
-                //// support images
-                $sql = " where support_id = :support_id";
-                $sql_data = array(
-                    ":support_id" => $item_id,
-                );
-                $sql_columns = "support_images.*";
-                $image_data = $this->common->retriever("support_images",$sql_columns,$sql,$sql_data,true);
-                $result['images'] = $image_data;
-
-                if ($promotion_info){
-                    $rule_of_bonus = array();
-                    $item = $result;
-                    $merge_item_info = array(
-                        "quantity" => 1,
-                        "unit_id" => $item['default_unit_id'],
-                        "item_id" => $item_id,
-                        "rate" => $item['selling_price'],
-                        "commission" => 0,
-                        "offer_price" => $item['offer_price'],
-                        "selling_price" => $item['selling_price'],
-                        "name" => $item['name'],
-                        "labor_cost_amount" => 0,
-                        "labor_cost_type" => "flat",
-                        "vat_amount" => 0,
-                        "commission_amount" => 0,
-                        "vat_type" => "flat",
-                        "commission_type" => "flat",
-                        "flat_quantity" => 1,
-                        "cash_back" => $result['cash_back'],
-                    );
-                    try{
-                        $quantity_as_default_unit = $this->common->item_unit_quantity($merge_item_info['quantity'],$item['default_unit_id'],$item_id,"default",$item['item_units'],$item['default_unit_id']);
-                        $merge_item_info['flat_quantity'] = $quantity_as_default_unit;
-
-                    }catch (Exception $exception){
-
-                    }
-
-                    if ($item['promotion_status']){
-                        $item_bonus_rules = $this->common->retriever("item_promotion_rules","*","where item_id = :item_id and active != :delete",array(
-                            ":item_id" => $item_id,
-                            ":delete" => 2
-                        ),true);
-                        if ($item_bonus_rules){
-                            if ($item['promotion_category'] == "manual"){
-                                $item_bonus_rules = $this->common->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
-
-                                foreach ($item_bonus_rules as $rule){
-                                    if ($rule['sale_quantity'] <= $merge_item_info['flat_quantity']){
-                                        $rule_of_bonus = $rule;
-                                        break;
-                                    }
-                                }
-                            }
-                            else{
-                                $rule_of_bonus = $item_bonus_rules[0];
-                            }
-
-
-                        }
-
-                    }
-                    $other = new other();
-                    $merge_item_info['bonus_rule'] = $rule_of_bonus;
-                    $line_calculation = $other->item_line_total_calculation($merge_item_info);
-                    $result['bonus_quantity'] = $line_calculation['bonus_quantity'];
-                    $result['bonus_amount'] = $line_calculation['bonus_amount'];
-                }
-                if ($rating_info){
-                    // rating data
-                    $result['rating_info'] = $this->item_rating_data($item_id);
-
-                }
                 return $result;
             }
             return array();
-        }
-        function drug_info($drug_id){
-            $sql = "
-            left join tags as type_info on type_info.id = drugs.drug_type 
-            left join tags as genetic_name_info on genetic_name_info.id = drugs.genetic_name 
-            left join tags as company_name_info on company_name_info.id = drugs.company_name 
-            where drugs.drug_id = :drug_id 
-             ";
-            $sql_data = array(
-                ":drug_id" => $drug_id,
-            );
-            $columns = "drugs.*,type_info.tag as type_name,genetic_name_info.tag genetic_name_string,company_name_info.tag as company_name_string";
-
-            $result = $this->common->retriever("drugs",$columns,$sql,$sql_data);
-            if ($result){
-                $sql = "left join tags on tags.id = drug_strengths.strength 
-                where drug_strengths.drug_id = :drug_id and drug_strengths.active != :delete";
-                $strengths = $this->common->retriever("drug_strengths","drug_strengths.*,tags.tag as strength_name",$sql,array(
-                    ":drug_id" => $drug_id,
-                    ":delete" => 2
-                ),true);
-                $result['strengths'] = $strengths;
-                
-                $sql = "left join tags on tags.id = drug_types.drug_type 
-                where drug_types.drug_id = :drug_id and drug_types.active != :delete";
-                $drug_types = $this->common->retriever("drug_types","drug_types.*,tags.tag as drug_type_name",$sql,array(
-                    ":drug_id" => $drug_id,
-                    ":delete" => 2
-                ),true);
-                $result['drug_types'] = $drug_types;
-                
-                return $result;
-            }
-            return array();
-        }
-
-        function item_rating_data($item_id){
-            $result = array(
-                array(
-                    "total_star" => 0,
-                    "percent" => 0,
-                    "star_number" => 5
-                ),
-                array(
-                    "total_star" => 0,
-                    "percent" => 0,
-                    "star_number" => 4
-                ),
-                array(
-                    "total_star" => 0,
-                    "percent" => 0,
-                    "star_number" => 3
-                ),
-                array(
-                    "total_star" => 0,
-                    "percent" => 0,
-                    "star_number" => 2
-                ),
-                array(
-                    "total_star" => 0,
-                    "percent" => 0,
-                    "star_number" => 1
-                ),
-            );
-            $rating_data = $this->common->retriever("item_reviews","rating","where item_id = :item_id",array(
-                ":item_id" => $item_id
-            ),true);
-            foreach ($result as $key => $info){
-                $filter = $this->common->filter_in_array($rating_data,array(
-                    "rating" => $info['star_number']
-                ));
-                $result[$key]["total_star"] = count($filter);
-            }
-            $average = 0;
-            $total_rating = 0;
-            $total_rating_person = 0;
-            foreach ($result as $key => $info){
-                $total_rating += $info['star_number'] * $info['total_star'];
-                $total_rating_person += $info['total_star'];
-            }
-
-            /// maker percent
-            foreach ($result as $key => $info){
-                if ($total_rating_person){
-                    $result[$key]["percent"] = $info['total_star'] * 100 / $total_rating_person;
-                }
-            }
-
-            if ($this->common->is_divisional($total_rating,$total_rating_person)){
-                $average = $total_rating / $total_rating_person;
-            }
-
-            return array(
-                "ratings" => $result,
-                "average" => $average
-            );
-        }
-        function item_info_by_branch_item_id($branch_item_id,$barcode=false,$enroll_info=false,$promotion_info=false,$rating_data=false){
-            $result = array();
-            if ($branch_item_id){
-                try{
-                    $branch_item = $this->common->retriever("branch_items","item_id,branch_id","where branch_item_id = :branch_item_id",array(
-                        ":branch_item_id" => $branch_item_id
-                    ));
-                    if ($branch_item){
-                        $item_id = $branch_item['item_id'];
-                        $branch_id = $branch_item['branch_id'];
-                        $result = $this->item_info($item_id,$barcode,$enroll_info,$branch_id,$promotion_info,$rating_data);
-                    }
-
-                }catch (Exception $exception){
-                }
-            }
-            return $result;
-        }
-        function item_info_by_branch_item_code($branch_item_code,$barcode=false,$enroll_info=false,$promotion_info=false,$rating_data=false){
-            $result = array();
-            if ($branch_item_code){
-                try{
-                    $branch_item = $this->common->retriever("branch_items","item_id,branch_id","where code = :code",array(
-                        ":code" => $branch_item_code
-                    ));
-                    if ($branch_item){
-                        $item_id = $branch_item['item_id'];
-                        $branch_id = $branch_item['branch_id'];
-                        $result = $this->item_info($item_id,$barcode,$enroll_info,$branch_id,$promotion_info,$rating_data);
-                    }
-
-                }catch (Exception $exception){
-                }
-            }
-            return $result;
         }
 
         function stock_info($item_id,$branch_id){
@@ -1986,22 +1310,6 @@
             }
             return array();
         }
-
-        function category_info($id){
-            $sql = "
-             where id = :id";
-            $sql_data = array(
-                ":id" => $id,
-            );
-
-            $columns = "*";
-            $result = $this->common->retriever("categories",$columns,$sql,$sql_data);
-            if ($result){
-                return $result;
-            }
-            return array();
-        }
-
 
         function session_accounts_map_info(){
             return $this->common->session_accounts_map_info();
@@ -2065,16 +1373,12 @@
         }
 
         function self_payment_bank_cash(){
-            $account_map_info = $this->session_accounts_map_info();
-            $accounts_category = $account_map_info['accounts_category'];
-
-            $sql = "inner join map_sources on map_sources.dependency = bank_cashes.bank_id and map_sources.active = :account_active 
-             where bank_cashes.type = :bank_cash_type and bank_cashes.active  = :active and map_sources.category_id = :category";
+            $sql = "inner join map_sources on map_sources.dependency = bank_cashes.bank_id and active = :account_active 
+             where bank_cashes.type = :bank_cash_type bank_cashes.active  = :active ";
             $sql_data = array(
                 ":bank_cash_type" => "self",
                 ":active" => 1,
                 ":account_active" => 1,
-                ":category" => $accounts_category,
             );
             $columns = "bank_cashes.*,map_sources.id as account_id";
             $result = $this->common->retriever("bank_cashes",$columns,$sql,$sql_data);
@@ -2205,46 +1509,15 @@
                     "big_size" => "Attention",
                     "small_size" => ""
                 ),
-                "about_page_banner" => array(
-                    "image" => "static/app/assets/img/gallery/doctor-patient.jpg",
-                    "text" => "Have You Any problem?",
-                    "link" => "#"
-                ),
-                "about_page_text_section_1" => array(
-                    "heading" => "Most Popular Doctors",
-                    "message" => "Niramoy has more than thousands of doctors profile. Everyone is special in their own departments. In this section we make a shortthem by their populerity."
-                ),
-                "about_page_text_section_2" => array(
-                    "heading" => "Select Speciality of Doctors",
-                    "message" => "Niramoy has more than thousands of doctors profile. Everyone isspecial in their own departments. In this section we make a shortthem by their populerity. "
-                ),
-
-
-                
                 "about_page_banner_bg" => "static/app/assets/img/default/no-image.png",
                 "about_page_custom_price_logo" => "static/app/assets/img/default/no-image.png",
                 "about_page_faq_image" => "static/app/assets/img/default/question.jpg",
                 "about_page_socials" => array(
                     "facebook" => "",
-                    "whatsapp" => "",
-                    "youtube" => "",
-                    "play_store" => "",
+                    "twitter" => "",
+                    "linkedin" => "",
+                    "youtube" => ""
                 ),
-                "about_page_contact" => array(
-                    "address" => "29, BangabandhuAvenue, Dhaka - 1000.",
-                    "email" => "info@niramoy.org",
-                    "phone" => "+8801710-935544",
-                    "map" => "",
-                ),
-                "about_page_copyright_section" => array(
-                    "copyright_text" => " © Niramoy 2021",
-                    "terms_and_condition_link" => "#",
-                    "privacy_policy_link" => "#",
-                    "helpline_link" => "#",
-                    "message" => "Great doctor if you needyour family member toget effective immediateassistance, emergencytreatment or a simpleconsultation. ",
-                ),
-
-
                 "about_page_footer_links" => array(
                     "link_1" => array(
                         "name" => "",
@@ -2305,14 +1578,6 @@
                         "retained_earnings" => array(),
                     ),
                 ),
-                "store_account_template" => array(
-                    array(
-                        "parent" => "store_account",
-                        "store_account_flow" => array(),
-                    ),
-
-                ),
-
                 "cash_flow_template" => array(
                     array(
                         "parent" => "operating_activities",
@@ -2407,10 +1672,6 @@
                 "cash_flow_template" => array(
                     "cash_flow_template",
                 ),
-                "store_account_template" => array(
-                    "store_account_template",
-                ),
-
                 "mail_template" => array(
                     "document_created_template","due_alert_template","payment_confirmation_template"
                 ),
@@ -2421,8 +1682,6 @@
                     "about_page_seo","about_page_rsc","about_page_attention","about_page_banner_bg","about_page_socials",
                     "about_page_footer_links","about_page_script","about_page_form_heading","about_page_price_plan_heading",
                     "about_page_default_price_plan","about_page_faq_image","about_page_custom_price_logo",
-
-                    "about_page_banner","about_page_text_section_1","about_page_text_section_2","about_page_contact","about_page_copyright_section"
                 ),
                 "pos" => array(
                     "pos","pos_print_notes","pos_print_logo"
@@ -2444,7 +1703,6 @@
                 "accounts" => true,
                 "balance_sheet_template" => true,
                 "cash_flow_template" => true,
-                "store_account_template" => true,
 
             );
             $default_need = array_merge($default_need,$need);
@@ -2626,7 +1884,6 @@
                 "accounts" => false,
                 "balance_sheet_template" => false,
                 "cash_flow_template" => false,
-                "store_account_template" => false,
 
             );
             $default_need = array_merge($default_need,$true_values);
@@ -2649,14 +1906,6 @@
             )));
             return $software_info;
         }
-
-        function store_account_template(){
-            $software_info = $this->software_info_without_error(array_merge($this->settings_need_false_keys(),array(
-                'store_account_template' => true,
-            )));
-            return $software_info;
-        }
-
         function cash_flow_template(){
             $software_info = $this->software_info_without_error(array_merge($this->settings_need_false_keys(),array(
                 'cash_flow_template' => true,
@@ -2807,7 +2056,218 @@
 
             return $return_object;
         }
-        function estimate_items($keyword,$limit = 0){
+
+        function estimate_customer_vendors($user_type,$keyword,$limit=0){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            try{
+                if ($user_type == "customer" or $user_type == "vendor"  or $user_type == "ware_house"){
+                    $id_type = $this->common->id_type($user_type);
+                    $branch_id = $this->common->logged_branch_id();
+                    $sql = " left join tags on tags.id = customer_vendors.area 
+                    left join controllers on controllers.user_id = customer_vendors.sales_person 
+                    left join tags as ware_house_info on ware_house_info.id = customer_vendors.ware_house_type 
+                     where customer_vendors.active = :active and 
+                    (
+                    customer_vendors.member_id like :member_keyword or 
+                    customer_vendors.name like :name_keyword or 
+                    customer_vendors.company_name like :company_keyword or 
+                    customer_vendors.alternate_name like :alternate_name_keyword or 
+                    customer_vendors.mobile like :mobile_keyword 
+                    ) ";
+
+
+                    $sql_data = array(
+                        ":active" => 1,
+                        ":member_keyword" => "%".$keyword."%",
+                        ":name_keyword" => "%".$keyword."%",
+                        ":mobile_keyword" => "%".$keyword."%",
+                        ":company_keyword" => "%".$keyword."%",
+                        ":alternate_name_keyword" => "%".$keyword."%",
+                    );
+                    if ($user_type != "ware_house"){
+                        $sql .= " and customer_vendors.user_id like :user_id ";
+                        $sql_data[':user_id'] = $id_type."%";
+                    }
+                    else{
+                        $sql .= " and customer_vendors.ware_house_type != :empty ";
+                        $sql_data[':empty'] = "";
+                    }
+
+                    $sales_person = "";
+                    if (isset($_REQUEST['sales_person'])){
+                        $sales_person = $_REQUEST['sales_person'];
+                    }
+
+                    if ($sales_person){
+                        $sql .= " and customer_vendors.sales_person = :sales_person ";
+                        $sql_data[':sales_person'] = $sales_person;
+                    }
+                    if(isset($_REQUEST['user_id'])){
+                        $sql .= " and customer_vendors.user_id = :user_id ";
+                        $sql_data[':user_id'] = $_REQUEST['user_id'];
+                    }
+
+                    if (!$limit){
+                        $sql .= " limit 100 ";
+                    }
+                    else{
+                        $sql .= " limit $limit ";
+                    }
+
+
+                    $columns = "customer_vendors.*,customer_vendors.ware_house_type as ware_house_type_id,tags.tag as area_name,ware_house_info.tag as ware_house_type,
+                    controllers.name as sales_person_name";
+                    $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
+                    $i = 0;
+                    foreach($customer_vendors as $user){
+                        $user_id = $user['user_id'];
+                        $id_type = $this->common->id_type_name($user_id);
+                        $customer_vendors[$i]["user_type"] = $id_type;
+                        $customer_vendors[$i]["user_wise_data"] = array(
+
+                        );
+                        $i++;
+                    }
+                    $return_object['find_data'] = $customer_vendors;
+                }
+                else{
+                    $id_type = $this->common->id_type($user_type);
+                    $branch_id = $this->common->logged_branch_id();
+                    $sql = " '  
+                     where controllers.active = :active and 
+                    (
+                    controllers.member_id like :member_keyword or 
+                    controllers.name like :name_keyword or 
+                    controllers.mobile like :mobile_keyword 
+                    ) and 
+                    last_updates.id is null and 
+                    controllers.user_id like :user_id limit 100";
+                    $sql_data = array(
+                        ":active" => 1,
+                        ":member_keyword" => "%".$keyword."%",
+                        ":name_keyword" => "%".$keyword."%",
+                        ":mobile_keyword" => "%".$keyword."%",
+                        ":user_id" => $id_type."%",
+                    );
+                    $columns = "controllers.*";
+                    $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
+                    $i = 0;
+                    foreach($controllers as $user){
+                        $user_id = $user['user_id'];
+                        $id_type = $this->common->id_type_name($user_id);
+                        $controllers[$i]["user_type"] = $id_type;
+                        $i++;
+                    }
+                    $return_object['find_data'] = $controllers;
+                }
+
+                $return_object['status'] = 1;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+
+
+        }
+
+        function find_customer_vendors($keyword,$skip=0,$user_type=null){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            try{
+                $id_type = $this->common->id_type($user_type);
+                $sql = " left join tags on tags.id = customer_vendors.area 
+                    left join controllers on controllers.user_id = customer_vendors.sales_person 
+                    left join tags as ware_house_info on ware_house_info.id = customer_vendors.ware_house_type 
+                     where customer_vendors.active = :active and 
+                    (
+                    customer_vendors.member_id like :member_keyword or 
+                    customer_vendors.name like :name_keyword or 
+                    customer_vendors.company_name like :company_keyword or 
+                    customer_vendors.alternate_name like :alternate_name_keyword or 
+                    customer_vendors.mobile like :mobile_keyword 
+                    ) ";
+
+
+                $sql_data = array(
+                    ":active" => 1,
+                    ":member_keyword" => "%".$keyword."%",
+                    ":name_keyword" => "%".$keyword."%",
+                    ":mobile_keyword" => "%".$keyword."%",
+                    ":company_keyword" => "%".$keyword."%",
+                    ":alternate_name_keyword" => "%".$keyword."%",
+                );
+                $sql .= " and customer_vendors.user_id like :user_id ";
+                $sql_data[':user_id'] = $id_type."%";
+
+                $ware_house_types = array();
+                if (isset($_REQUEST['ware_house_types'])){
+                    if ($_REQUEST['ware_house_types']){
+                        $ware_house_types = $_REQUEST['ware_house_types'];
+                    }
+                }
+                if (gettype($ware_house_types) != "array"){
+                    $ware_house_types = explode(",",$ware_house_types);
+                }
+
+                if ($ware_house_types){
+                    $join_ware_house_type = $this->common->sql_in_maker($ware_house_types);
+                    $sql .= " and ware_house_info.tag in($join_ware_house_type) ";
+                }
+                else{
+                    $sql .= " and ware_house_info.id is null ";
+                }
+
+                if (isset($_REQUEST['sales_person'])){
+                    $sales_person = $_REQUEST['sales_person'];
+                    $sql .= " and customer_vendors.sales_person = :sales_person ";
+                    $sql_data[':sales_person'] = $sales_person;
+                }
+
+
+                $limit_possible = 1;
+                if(isset($_REQUEST['user_id'])){
+                    $sql .= " and customer_vendors.user_id = :user_id ";
+                    $sql_data[':user_id'] = $_REQUEST['user_id'];
+                    $limit_possible = 0;
+                }
+
+                if ($limit_possible){
+                    $limit = 100;
+                    $sql .= " limit $skip,$limit ";
+                }
+
+                $columns = "customer_vendors.*,customer_vendors.ware_house_type as ware_house_type_id,tags.tag as area_name,ware_house_info.tag as ware_house_type,
+                    controllers.name as sales_person_name";
+                $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
+                $i = 0;
+                foreach($customer_vendors as $user){
+                    $user_id = $user['user_id'];
+                    $id_type = $this->common->id_type_name($user_id);
+                    $customer_vendors[$i]["user_type"] = $id_type;
+                    $customer_vendors[$i]["user_wise_data"] = array(
+
+                    );
+                    $i++;
+                }
+                $return_object['find_data'] = $customer_vendors;
+                $return_object['limit_action'] = $limit_possible;
+
+                $return_object['status'] = 1;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+
+
+        }
+        function find_items($keyword,$skip = 0){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
@@ -2815,12 +2275,7 @@
             );
             try{
 
-                $branch_id = "";
-                if (isset($_REQUEST['branch_id'])){
-                    $branch_id = $_REQUEST['branch_id'];
-                }
                 $sql = " left join tags as brand_info on brand_info.id = items.brand 
-                    left join branch_items on branch_items.item_id = items.item_id 
                     left join tags as group_info on group_info.id = items.group_id 
                     left join categories as category_info on category_info.id = items.category  
                      where items.active != :active and 
@@ -2834,6 +2289,22 @@
                     category_info.name like :category_keyword or 
                     group_info.tag like :group_keyword 
                     ) ";
+
+                $limit_possible = 1;
+                if (isset($_REQUEST['item_ids'])){
+                    if (gettype($_REQUEST['item_ids']) != 'array'){
+                        $_REQUEST['item_ids'] = explode(",",$_REQUEST['item_ids']);
+                    }
+                    $join_item_ids = $this->common->sql_in_maker($_REQUEST['item_ids']);
+                    $sql .= " and items.item_id in($join_item_ids) ";
+                    $limit_possible = 0;
+                }
+
+                if ($limit_possible){
+                    $limit = 100;
+                    $sql .= " limit $skip,$limit ";
+                }
+
                 $sql_data = array(
                     ":active" => 2,
                     ":name_keyword" => "%".$keyword."%",
@@ -2845,17 +2316,191 @@
                     ":group_keyword" => "%".$keyword."%",
                     ":category_keyword" => "%".$keyword."%",
                 );
+                $columns = "items.name,items.default_unit_id,
+                group_info.tag as group_name,brand_info.tag as brand_name,items.model_number,items.code as item_code,
+                items.alternate_name,items.item_id,items.category,items.selling_price,items.purchase_price,items.offer_price,
+                items.vat_type,items.vat_amount,items.sale_labor_cost_type,items.sale_labor_cost_amount,items.purchase_labor_cost_type,
+                items.purchase_labor_cost_amount,items.sale_commission_type,items.sale_commission_amount,items.purchase_commission_type,
+                items.purchase_commission_amount,items.tax_account_id,items.bangla_item_name,category_info.name as category_name";
+                $items = $this->common->retriever("items",$columns,$sql,$sql_data,true);
+                $return_object['find_data'] = $items;
 
-                if (!$branch_id){
-                    $sql .= " and branch_items.branch_id = :branch_id ";
-                    $sql_data[':branch_id'] = $this->common->logged_branch_id();
+                $return_object['status'] = 1;
+                $return_object['limit_action'] = $limit_possible;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+        }
+        function find_branch_items($keyword,$skip = 0,$stock_required=false){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            if (isset($_REQUEST['keyword'])){
+                $keyword = $_REQUEST['keyword'];
+            }
+            $return_object['keyword'] = $keyword;
+
+
+            try{
+                $branch_id = $this->common->logged_branch_id();
+
+                $sql = " left join items on items.item_id = branch_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join tags as group_info on group_info.id = items.group_id 
+                left join categories as category_info on category_info.id = items.category  
+                
+                 where branch_items.active = :active and branch_items.branch_id = :branch_id and 
+                 items.active = :item_active and 
+                (
+                items.code like :item_code_keyword or 
+                items.name like :name_keyword or 
+                group_info.tag like :group_keyword or 
+                brand_info.tag like :brand_keyword or 
+                items.alternate_name like :alternate_name_keyword or 
+                items.bangla_item_name like :bangla_item_name_keyword or 
+                items.model_number like :model_number_keyword or 
+                category_info.name like :category_keyword or 
+                items.barcode like :bar_code_keyword 
+                ) 
+                ";
+
+                $sql_data = array(
+                    ":active" => 1,
+                    ":item_active" => 1,
+                    ":item_code_keyword" => "%".$keyword."%",
+                    ":group_keyword" => "%".$keyword."%",
+                    ":brand_keyword" => "%".$keyword."%",
+                    ":alternate_name_keyword" => "%".$keyword."%",
+                    ":model_number_keyword" => "%".$keyword."%",
+                    ":name_keyword" => "%".$keyword."%",
+                    ":bar_code_keyword" => "%".$keyword."%",
+                    ":bangla_item_name_keyword" => "%".$keyword."%",
+                    ":category_keyword" => "%".$keyword."%",
+                    ":branch_id" => $branch_id,
+                );
+
+                $limit_possible = 1;
+                if (isset($_REQUEST['item_ids'])){
+                    if (gettype($_REQUEST['item_ids']) != 'array'){
+                        $_REQUEST['item_ids'] = explode(",",$_REQUEST['item_ids']);
+                    }
+                    $join_item_ids = $this->common->sql_in_maker($_REQUEST['item_ids']);
+                    $sql .= " and branch_items.item_id in($join_item_ids) ";
+                    $limit_possible = 0;
                 }
-                else{
-                    $sql .= " and branch_items.branch_id = :branch_id ";
-                    $sql_data[':branch_id'] = $branch_id;
+
+                if ($stock_required){
+                    $sql .= " and branch_items.stock > :greater_than ";
+                    $sql_data[":greater_than"] = 0;
                 }
 
+                if ($limit_possible){
+                    $limit = 100;
+                    $sql .= " limit $skip,$limit ";
+                }
 
+                $columns = "items.name,branch_items.stock,items.default_unit_id,branch_items.average_rate,
+                group_info.tag as group_name,brand_info.tag as brand_name,items.model_number,items.code as item_code,
+                items.alternate_name,items.item_id,items.category,items.selling_price,items.purchase_price,items.offer_price,
+                items.vat_type,items.vat_amount,items.sale_labor_cost_type,items.sale_labor_cost_amount,items.purchase_labor_cost_type,
+                items.purchase_labor_cost_amount,items.sale_commission_type,items.sale_commission_amount,items.purchase_commission_type,
+                items.purchase_commission_amount,items.tax_account_id,items.bangla_item_name,category_info.name as category_name";
+                $items = $this->common->retriever("branch_items",$columns,$sql,$sql_data,true);
+                $user_wise_data = array();
+                if ($items){
+                    $items_ids = array();
+                    foreach ($items as $item){
+                        $item_id = $item['item_id'];
+                        $items_ids[] = $item_id;
+
+                    }
+                    $join_item_ids = array();
+                    foreach($items_ids as $item_id){
+                        $join_item_ids[] = "'".$item_id."'";
+                    }
+                    $text_join_ids = join(",",$join_item_ids);
+                    $unit_sql = "where item_id in($text_join_ids) and active != :active";
+                    $unit_sql_data = array(
+                        ":active" => 2
+                    );
+                    $unit_data = $this->common->retriever("item_units","*",$unit_sql,$unit_sql_data,true);
+                    $b_i = 0;
+                    foreach($items_ids as $item_id){
+                        $filter_keys = array(
+                            "item_id" => $item_id
+                        );
+                        $filter = $this->common->filter_in_array($unit_data,$filter_keys);
+                        $items[$b_i]["units"] = $filter;
+                        $b_i++;
+                    }
+                    if ( isset($_REQUEST['document_type']) and isset($_REQUEST['user_id']) ){
+                        $user_id = $_REQUEST['user_id'];
+                        $document_type = $_REQUEST['document_type'];
+                        $user_wise_type = "invoice_user_wise_item";
+                        if ($document_type == "bill"){
+                            $user_wise_type = "bill_user_wise_item";
+                        }
+                        $user_wise_sql = "where type = :type and type_option in ($text_join_ids) and source=:source";
+                        $user_wise_sql_data = array(
+                            ":type" => $user_wise_type,
+                            ":source" => $user_id
+                        );
+                        $user_wise_data = $this->common->retriever("last_updates","*",$user_wise_sql,$user_wise_sql_data,true);
+                        if ($user_wise_data){
+                            $u_i = 0;
+                            foreach ($user_wise_data as $item){
+                                $item_id = $item['type_option'];
+                                $json_object = json_decode($item['value'],true);
+                                $data_object = array(
+                                    "user_id" => $user_id,
+                                    "item_id" => $item_id,
+                                    "item_info" => $json_object
+                                );
+                                $user_wise_data[$u_i] = $data_object;
+                                $u_i++;
+                            }
+
+                        }
+                    }
+
+                }
+                $return_object['user_wise_data'] = $user_wise_data;
+                $return_object['find_data'] = $items;
+                $return_object['status'] = 1;
+                $return_object['limit_action'] = $limit_possible;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+
+
+        }
+
+        function estimate_items($keyword,$limit = 0){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            try{
+
+                $sql = " left join tags as brand_info on brand_info.id = items.brand 
+                    left join tags as group_info on group_info.id = items.group_id 
+                    left join categories as category_info on category_info.id = items.category  
+                     where items.active != :active and 
+                    (
+                    items.name like :name_keyword or 
+                    items.bangla_item_name like :bangla_name_keyword or 
+                    items.alternate_name like :alternate_name_keyword or 
+                    items.code like :code_keyword or 
+                    items.model_number like :model_keyword or 
+                    brand_info.tag like :brand_keyword or 
+                    category_info.name like :category_keyword or 
+                    group_info.tag like :group_keyword 
+                    ) ";
                 if($limit){
                     $sql .= " limit $limit ";
                 }
@@ -2863,8 +2508,18 @@
                     $sql .= " limit 100 ";
                 }
 
-
-                $columns = "items.name,items.default_unit_id,branch_items.branch_id,
+                $sql_data = array(
+                    ":active" => 2,
+                    ":name_keyword" => "%".$keyword."%",
+                    ":bangla_name_keyword" => "%".$keyword."%",
+                    ":alternate_name_keyword" => "%".$keyword."%",
+                    ":code_keyword" => "%".$keyword."%",
+                    ":brand_keyword" => "%".$keyword."%",
+                    ":model_keyword" => "%".$keyword."%",
+                    ":group_keyword" => "%".$keyword."%",
+                    ":category_keyword" => "%".$keyword."%",
+                );
+                $columns = "items.name,items.default_unit_id,
                 group_info.tag as group_name,brand_info.tag as brand_name,items.model_number,items.code as item_code,
                 items.alternate_name,items.item_id,items.category,items.selling_price,items.purchase_price,items.offer_price,
                 items.vat_type,items.vat_amount,items.sale_labor_cost_type,items.sale_labor_cost_amount,items.purchase_labor_cost_type,
@@ -2894,8 +2549,6 @@
             $from_main_db = false;
             $sub_domain_info = array();
             $sub_domain = "";
-            $customer_id = "";
-            $logged_branch_id = $common->logged_branch_id();
             $original_connection = $common->connection;
             if (isset($_REQUEST['customer_payments']) or isset($_REQUEST['from_main_db'])){
                 if (isset($_REQUEST['customer_payments'])){
@@ -2907,10 +2560,6 @@
                 if ($sub_domain){
                     $common->connection = $common->main_domain_connection;
                 }
-            }
-
-            if (isset($_REQUEST['receiver_id'])){
-                $customer_id = $_REQUEST['receiver_id'];
             }
             $keyword_labels = array(
                 "receiver_name" => false,
@@ -2925,6 +2574,9 @@
                 "memo_number" => false,
                 "date_search" => false,
                 "document_member_id" => false,
+                "audit_status" => false,
+                "creator_name" => false,
+                "issue_date_search" => false,
             );
 
 
@@ -2945,7 +2597,7 @@
             //// search customization by keyword labels
             if (isset($_REQUEST['keyword_labels'])){
                 $request_keyword_labels = explode(",",$_REQUEST['keyword_labels']);
-                if ($type_option == "cash_sale" or $type_option == "cash_bill"){
+                if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "sale_recognition" or $type_option == "stock_recognition"){
                     foreach ($request_keyword_labels as $value){
                         $keyword_labels[$value] = true;
                     }
@@ -2982,21 +2634,22 @@
                     ";
 
                     if ($keyword){
-                        $sql .= " left join delivery_challans on delivery_challans.document_row_id_of = invoice_bills.document_row_id ";
-                        $sql .= "left join documents as delivery_info on delivery_info.id = delivery_challans.document_row_id ";
                         $sql .= "left join invoice_bill_returns on invoice_bill_returns.document_row_id_of = invoice_bills.document_row_id ";
                         $sql .= "left join documents as return_info on return_info.id = invoice_bill_returns.document_row_id ";
-                        $sql .= "left join delivery_changes on delivery_changes.document_row_id_of = delivery_challans.document_row_id ";
-                        $sql .= "left join documents as change_info on change_info.id = delivery_changes.document_row_id ";
-                        
-                        $sql .= "left join recognition_slips on recognition_slips.document_row_id_of = invoice_bills.document_row_id ";
-                        $sql .= "left join documents as recognition_info on recognition_info.id = recognition_slips.document_row_id ";
-                        
-                        $sql .= "left join undelivered_cancel_records on undelivered_cancel_records.document_row_id_of = invoice_bills.document_row_id ";
-                        $sql .= "left join documents as cancel_info on cancel_info.id = undelivered_cancel_records.document_row_id 
-                        
-                        
-                        ";
+
+                        if ($type_option == "cash_sale"){
+                            $sql .= " left join delivery_challans on delivery_challans.document_row_id_of = invoice_bills.document_row_id ";
+                            $sql .= "left join documents as delivery_info on delivery_info.id = delivery_challans.document_row_id ";
+                            $sql .= "left join delivery_changes on delivery_changes.document_row_id_of = delivery_challans.document_row_id ";
+                            $sql .= "left join documents as change_info on change_info.id = delivery_changes.document_row_id ";
+
+                            $sql .= "left join recognition_slips on recognition_slips.document_row_id_of = invoice_bills.document_row_id ";
+                            $sql .= "left join documents as recognition_info on recognition_info.id = recognition_slips.document_row_id ";
+
+                            $sql .= "left join undelivered_cancel_records on undelivered_cancel_records.document_row_id_of = invoice_bills.document_row_id ";
+                            $sql .= "left join documents as cancel_info on cancel_info.id = undelivered_cancel_records.document_row_id ";
+                        }
+
                     }
                 }
                 elseif ($type_option == "delivery_challan"){
@@ -3009,8 +2662,16 @@
                     
                     ";
                 }
+                elseif ($type_option == "cash_sale_draft"){
+                    $sql .= "  inner join draft_invoice_bills on draft_invoice_bills.document_row_id=documents.id ";
+                    $sql .= " left join customer_vendors on  customer_vendors.user_id = draft_invoice_bills.receiver_id ";
+                    $sql .= " left join user_sales_records on user_sales_records.document_row_id = draft_invoice_bills.document_row_id";
+                    $sql .= " left join controllers on controllers.user_id = user_sales_records.user_id 
+                    ";
+                }
+
                 elseif ($type_option == "undelivered_cash_sale"){
-                    $sql .= "  left join invoice_bills on invoice_bills.document_row_id = documents.id  
+                    $sql .= "  inner join invoice_bills on invoice_bills.document_row_id = documents.id  
                     left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
                     left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                     left join controllers on controllers.user_id = user_sales_records.user_id 
@@ -3032,41 +2693,44 @@
                 elseif ($type_option == "gdn"){
                     $sql .= " inner join gdns on gdns.document_row_id = documents.id ";
                 }
-                elseif ($type_option == "payment"){
-                    $sql .= "left join branches on branches.branch_id = documents.branch_id ";
-                }
-
-                elseif ($type_option == "customer_order"){
-                    $sql .= " left join orders on orders.document_row_id = documents.id ";
-                }
-
                 elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
-                    $sql .= " inner join recognition_slips on recognition_slips.document_row_id = documents.id ";
+                    $sql .= " inner join recognition_slips on recognition_slips.document_row_id = documents.id 
+                    left join controllers on controllers.user_id = recognition_slips.creator ";
                 }
+                elseif ($type_option == "stock_recognition_draft"){
+                    $sql .= " inner join draft_recognition_slips on draft_recognition_slips.document_row_id = documents.id 
+                    left join controllers on controllers.user_id = draft_recognition_slips.creator ";
+                }
+                
 
                 elseif ($memo){
                     $sql .= " inner join payments on payments.document_row_id = documents.id 
                     inner join payment_requests on payment_requests.id = payments.request_row_id 
                     inner join documents as root_document on root_document.id = payment_requests.document_row_id ";
                 }
-                elseif ($document_type == "service" and $type_option == "prescription"){
-                    $sql .= " inner join prescriptions on prescriptions.document_row_id = documents.id 
-                    left join customer_vendors on customer_vendors.user_id = prescriptions.receiver_id ";
-                }
                 elseif ($document_type == "service"){
                     $sql .= " inner join services on services.document_row_id = documents.id ";
                 }
 
 
-
-
+                $logged_branch_id = $common->logged_branch_id();
                 $sql .= " left join checked_documents on checked_documents.document_row_id = documents.id 
-                where documents.type=:type and documents.type_option=:type_option and documents.active!=:active ";
+                where documents.type=:type and documents.type_option=:type_option  ";
                 $sql_data = array(
                     ":type" => $document_type,
                     ":type_option" => $type_option,
                     ":active" => 2,
                 );
+                $with_delete = 0;
+                if (isset($_REQUEST['with_delete'])){
+                    $with_delete = 1;
+                }
+                if ($with_delete){
+                    $sql .= "and documents.active=:active";
+                }
+                else{
+                    $sql .= "and documents.active!=:active";
+                }
 
                 if ($type_option == "undelivered_cash_sale"){
                     $sql .= " and invoice_bills.deliverable = :deliverable_status ";
@@ -3083,34 +2747,15 @@
                     $sql_data[':document_id'] = $_REQUEST['document_id'];
 
                 }
-                if ($type_option == "customer_order" and $customer_id){
-                    $sql .= " and orders.receiver_id = :receiver_id ";
-                    $sql_data[':receiver_id'] = $customer_id;
-                }
-                if ($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-                    $sql .= " and prescriptions.receiver_id = :receiver_id ";
-                    $sql_data[':receiver_id'] = $this->get_customer_id_by_controller_id($common->logged_user_id());
-                }
-
-
 
                 if ($customer_payments){
-
+                    $customer_id = "";
                     if (isset($sub_domain_info['customer_id'])){
                         $customer_id = $sub_domain_info['customer_id'];
                     }
 
                     $sql .= "  and services.receiver_id = :customer_id ";
                     $sql_data[':customer_id']= $customer_id;
-                }
-                elseif($type_option == "customer_order" ){
-
-                }
-                elseif($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-
-                }
-                elseif(isset($_REQUEST['document_id'])){
-
                 }
                 else{
                     $sql .= " and documents.branch_id = :branch_id ";
@@ -3122,11 +2767,12 @@
                     $like_lines = array();
 //                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "delivery_challan" or $type_option == "undelivered_cash_sale"){
                     if ($type_option == "cash_sale" or $type_option == "cash_bill"){
-                        if ($keyword_labels['receiver_name']){
-                            $like_lines[]= " customer_vendors.name like :receiver_name  ";
-                            $sql_data[":receiver_name"] = "%".$keyword."%";
-                        }
 
+
+                        if ($keyword_labels['return_member_id']) {
+                            $like_lines[] = " return_info.member_id like :return_member_id  ";
+                            $sql_data[":return_member_id"] = "%" . $keyword . "%";
+                        }
                         if ($keyword_labels['company_name']){
                             $like_lines[] = " customer_vendors.company_name like :company_name  ";
                             $sql_data[":company_name"] = "%".$keyword."%";
@@ -3137,35 +2783,52 @@
                             $sql_data[":bangla_company_name"] = "%" . $keyword . "%";
                         }
 
-                        if ($keyword_labels['sales_person_name']) {
-                            $like_lines[] = " controllers.name like :sales_person_name  ";
-                            $sql_data[":sales_person_name"] = "%" . $keyword . "%";
+                        if ($type_option == "cash_sale"){
+                            if ($keyword_labels['receiver_name']){
+                                $like_lines[]= " customer_vendors.name like :receiver_name  ";
+                                $sql_data[":receiver_name"] = "%".$keyword."%";
+                            }
+
+                            if ($keyword_labels['sales_person_name']) {
+                                $like_lines[] = " controllers.name like :sales_person_name  ";
+                                $sql_data[":sales_person_name"] = "%" . $keyword . "%";
+                            }
+
+                            if ($keyword_labels['delivery_member_id']) {
+                                $like_lines[] = " delivery_info.member_id like :delivery_member_id  ";
+                                $sql_data[":delivery_member_id"] = "%" . $keyword . "%";
+                            }
+
+
+
+                            if ($keyword_labels['change_member_id']) {
+                                $like_lines[] = " change_info.member_id like :change_member_id  ";
+                                $sql_data[":change_member_id"] = "%" . $keyword . "%";
+                            }
+
+                            if ($keyword_labels['recognition_member_id']) {
+                                $like_lines[] = " recognition_info.member_id like :recognition_member_id  ";
+                                $sql_data[":recognition_member_id"] = "%" . $keyword . "%";
+                            }
+
+                            if ($keyword_labels['cancel_member_id']) {
+                                $like_lines[] = " cancel_info.member_id like :cancel_member_id  ";
+                                $sql_data[":cancel_member_id"] = "%" . $keyword . "%";
+                            }
                         }
 
-                        if ($keyword_labels['delivery_member_id']) {
-                            $like_lines[] = " delivery_info.member_id like :delivery_member_id  ";
-                            $sql_data[":delivery_member_id"] = "%" . $keyword . "%";
+                        if ($keyword_labels['audit_status']) {
+                            if (strtolower($keyword) == "doubtful"){
+                                $sql .= " and checked_documents.status != :verified and checked_documents.id is not null ";
+                                $sql_data[':verified'] = "verified";
+                            }
+                            else{
+                                $like_lines[] = " checked_documents.status like :audit_status  ";
+                                $sql_data[":audit_status"] = "%" . $keyword . "%";
+
+                            }
                         }
 
-                        if ($keyword_labels['return_member_id']) {
-                            $like_lines[] = " return_info.member_id like :return_member_id  ";
-                            $sql_data[":return_member_id"] = "%" . $keyword . "%";
-                        }
-
-                        if ($keyword_labels['change_member_id']) {
-                            $like_lines[] = " change_info.member_id like :change_member_id  ";
-                            $sql_data[":change_member_id"] = "%" . $keyword . "%";
-                        }
-
-                        if ($keyword_labels['recognition_member_id']) {
-                            $like_lines[] = " recognition_info.member_id like :recognition_member_id  ";
-                            $sql_data[":recognition_member_id"] = "%" . $keyword . "%";
-                        }
-
-                        if ($keyword_labels['cancel_member_id']) {
-                            $like_lines[] = " cancel_info.member_id like :cancel_member_id  ";
-                            $sql_data[":cancel_member_id"] = "%" . $keyword . "%";
-                        }
 
 
                     }
@@ -3181,24 +2844,41 @@
                         $sql_data[":root_member_id"] = "%".$keyword."%";
                         $sql_data[":sales_person_name"] = "%".$keyword."%";
                     }
+                    elseif ($type_option == "cash_sale_draft"){
+                        $like_plus .= " or customer_vendors.name like :receiver_name  ";
+                        $like_plus .= " or customer_vendors.company_name like :company_name  ";
+                        $like_plus .= " or customer_vendors.bangla_company_name like :bangla_company_name  ";
+                        $like_plus .= " or controllers.name like :sales_person_name  ";
+                        $like_plus .= " or draft_invoice_bills.memo_number like :memo_number  ";
+                        $sql_data[":receiver_name"] = "%".$keyword."%";
+                        $sql_data[":company_name"] = "%".$keyword."%";
+                        $sql_data[":bangla_company_name"] = "%".$keyword."%";
+                        $sql_data[":sales_person_name"] = "%".$keyword."%";
+                        $sql_data[":memo_number"] = "%".$keyword."%";
+                    }
+
+                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
+                        if ($keyword_labels['memo_number']) {
+                            $like_lines[] = " recognition_slips.memo_number like :memo_number  ";
+                            $sql_data[":memo_number"] = "%" . $keyword . "%";
+                        }
+                        if ($keyword_labels['creator_name']) {
+                            $like_lines[] = " controllers.name like :creator_name  ";
+                            $sql_data[":creator_name"] = "%" . $keyword . "%";
+                        }
+
+                    }
+                    elseif ($type_option == "stock_recognition_draft"){
+                        $like_plus .= " or draft_recognition_slips.memo_number like :memo_number  ";
+                        $like_plus .= " or controllers.name like :creator_name  ";
+                        $sql_data[":memo_number"] = "%".$keyword."%";
+                        $sql_data[":creator_name"] = "%".$keyword."%";
+                    }
 
                     /// not join above condition
                     if ($type_option == "delivery_challan"){
                         $like_plus .= " or root_document.member_id like :root_member_id  ";
                         $sql_data[":root_member_id"] = "%".$keyword."%";
-
-                    }
-                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
-                        $like_plus .= " or recognition_slips.memo_number like :memo_number  ";
-                        $sql_data[":memo_number"] = "%".$keyword."%";
-
-                    }
-                    elseif ($type_option == "payment"){
-                        $like_plus .= " or branches.name like :branch_name  ";
-                        $sql_data[":branch_name"] = "%".$keyword."%";
-                        $like_plus .= " or branches.member_id like :branch_member_id  ";
-                        $sql_data[":branch_member_id"] = "%".$keyword."%";
-
 
                     }
 
@@ -3216,7 +2896,23 @@
                             $like_lines[] = " documents.time like :date_search  ";
                             $sql_data[":date_search"] = "%" . $keyword . "%";
                         }
+                        if ($keyword_labels['issue_date_search']) {
+                            $like_lines[] = " invoice_bills.issue_date like :issue_date_search  ";
+                            $sql_data[":issue_date_search"] = "%" . $keyword . "%";
+                        }
+
                     }
+                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition") {
+                        if ($keyword_labels['date_search']) {
+                            $like_lines[] = " documents.time like :date_search  ";
+                            $sql_data[":date_search"] = "%" . $keyword . "%";
+                        }
+                        if ($keyword_labels['issue_date_search']) {
+                            $like_lines[] = " recognition_slips.issue_date like :issue_date_search  ";
+                            $sql_data[":issue_date_search"] = "%" . $keyword . "%";
+                        }
+                    }
+
                     else{
                         $like_plus .= " or documents.time like :date_search  ";
                         $sql_data[":date_search"] = "%" . $keyword . "%";
@@ -3224,7 +2920,7 @@
 
 
 
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill") {
+                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "sale_recognition" or $type_option == "stock_recognition") {
                         if ($keyword_labels['document_member_id']) {
                             $like_lines[] = " documents.member_id like :document_member_id  ";
                             $sql_data[":document_member_id"] = "%" . $keyword . "%";
@@ -3246,32 +2942,20 @@
 
 
                 }
+
                 if ($initial_data_only){
                     if (isset($_REQUEST['check_next_query_date'])){
                         $initial_data = array();
                         if (isset($_REQUEST['current_search_date'])){
-                            $sql = " where documents.type = :type and documents.type_option = :type_option and date(documents.time) < :current_date
+                            $sql = " where documents.type = :type and documents.type_option = :type_option and documents.branch_id = :branch_id and date(documents.time) < :current_date
                             and documents.active != :delete ";
                             $sql_data = array(
                                 ":type_option" => $type_option,
                                 ":delete" => 2,
                                 ":type" => $document_type,
                                 ":current_date" => $_REQUEST['current_search_date'],
-
+                                ":branch_id" => $logged_branch_id
                             );
-                            if ($type_option != "customer_order"){
-                                if ($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-
-                                }
-                                else{
-                                    $sql .= " and documents.branch_id = :branch_id ";
-                                    $sql_data[':branch_id'] = $logged_branch_id;
-                                }
-
-                            }
-
-
-
                             $join_query = "";
                             if ($type_option == "undelivered_cash_sale"){
                                 $join_query .= " left join invoice_bills on invoice_bills.document_row_id = documents.id ";
@@ -3279,17 +2963,6 @@
                                 $sql_data[':type_option'] = "cash_sale";
                                 $sql_data[':deliverable_status'] = 1;
                             }
-                            elseif ($type_option == "customer_order" and $customer_id){
-                                $join_query .= " left join orders on orders.document_row_id = documents.id ";
-                                $sql .= " and orders.receiver_id = :receiver_id ";
-                                $sql_data[':receiver_id'] = $customer_id;
-                            }
-                            elseif($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-                                $join_query .= " left join prescriptions on prescriptions.document_row_id = documents.id ";
-                                $sql .= " and prescriptions.receiver_id = :receiver_id ";
-                                $sql_data[':receiver_id'] = $this->get_customer_id_by_controller_id($common->logged_user_id());
-                            }
-
 
                             $sql .= " order by documents.time desc ";
                             $next_data = $common->retriever("documents","date(documents.time) as date,documents.id",$join_query.$sql,$sql_data);
@@ -3305,22 +2978,13 @@
                         return $initial_data;
                     }
                     else{
-                        $sql = " where documents.type = :type and documents.type_option = :type_option and documents.active != :delete ";
+                        $sql = " where documents.type = :type and documents.type_option = :type_option and documents.branch_id = :branch_id and documents.active != :delete ";
                         $sql_data = array(
                             ":delete" => 2,
                             ":type_option" => $type_option,
                             ":type" => $document_type,
+                            ":branch_id" => $logged_branch_id
                         );
-                        if ($type_option != "customer_order"){
-                            if ($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-
-                            }
-                            else{
-                                $sql .= " and documents.branch_id = :branch_id ";
-                                $sql_data[':branch_id'] = $logged_branch_id;
-                            }
-                        }
-
                         $join_query = "";
                         if ($type_option == "undelivered_cash_sale"){
                             $join_query .= " left join invoice_bills on invoice_bills.document_row_id = documents.id ";
@@ -3328,17 +2992,6 @@
                             $sql_data[':type_option'] = "cash_sale";
                             $sql_data[':deliverable_status'] = 1;
                         }
-                        elseif ($type_option == "customer_order" and $customer_id){
-                            $join_query .= " left join orders on orders.document_row_id = documents.id ";
-                            $sql .= " and orders.receiver_id = :receiver_id ";
-                            $sql_data[':receiver_id'] = $customer_id;
-                        }
-                        elseif($type_option == "prescription" and $common->logged_user_type() == "customer_controller"){
-                            $join_query .= " left join prescriptions on prescriptions.document_row_id = documents.id ";
-                            $sql .= " and prescriptions.receiver_id = :receiver_id ";
-                            $sql_data[':receiver_id'] = $this->get_customer_id_by_controller_id($common->logged_user_id());
-                        }
-
                         $first_data = $common->retriever("documents","date(documents.time) as date,documents.id",$join_query.$sql,$sql_data);
                         $first_execution_time = $common->date_difference($start_time,$common->custom_time());
                         $sql .= " order by documents.time desc ";
@@ -3374,18 +3027,22 @@
                     concat(extract(day from documents.time),' ',MONTHNAME(documents.time)) as doc_time,
                     documents.authorization_status as authorized,checked_documents.status as check_status_text
                     ";
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "undelivered_cash_sale" ){
-                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image,invoice_bills.distribution_status";
+                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "undelivered_cash_sale"){
+                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image,invoice_bills.distribution_status,invoice_bills.memo_number,
+                        concat(extract(day from invoice_bills.issue_date),' ',MONTHNAME(invoice_bills.issue_date)) as issue_time";
                     }
+                    elseif ($type_option == "cash_sale_draft"){
+                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image,draft_invoice_bills.distribution_status,draft_invoice_bills.memo_number";
+                    }
+
                     elseif ($type_option == "sale_return"){
                         $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image";
                     }
-                    elseif ($type_option == "prescription"){
-                        $columns .= ",customer_vendors.company_name as receiver_name,customer_vendors.mobile as flag";
+                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
+                        $columns .= ",controllers.name as receiver_name,recognition_slips.memo_number as flag,concat(extract(day from recognition_slips.issue_date),' ',MONTHNAME(recognition_slips.issue_date)) as issue_time";
                     }
-
-                    elseif ($type_option == "payment"){
-                        $columns .= ",branches.name as receiver_name,branches.member_id as flag";
+                    elseif ($type_option == "stock_recognition_draft"){
+                        $columns .= ",controllers.name as receiver_name,draft_recognition_slips.memo_number as flag";
                     }
 
 
@@ -3853,8 +3510,8 @@
                 "errors" => array(),
                 "messages" => array()
             );
-            $sql = "left join documents on documents.id=prescriptions.document_row_id 
-            where documents.active !=:active and prescriptions.receiver_id=:user_id  
+            $sql = "left join documents on documents.id=invoice_bills.document_row_id 
+            where documents.active !=:active and invoice_bills.receiver_id=:user_id  
            
             ";
             $sql_data = array(
@@ -3865,7 +3522,7 @@
             $sql .= " order by documents.time desc";
             $columns = "documents.*";
             try{
-                $find = $this->common->retriever("prescriptions",$columns,$sql,$sql_data,true);
+                $find = $this->common->retriever("invoice_bills",$columns,$sql,$sql_data,true);
                 $return_object['find_data'] = $find;
                 $return_object['status'] = 1;
             }catch (Exception $exception){
@@ -4075,7 +3732,7 @@
             }
             return $cash_memo_info;
         }
-        function recognition_slip_info($document_id){
+        function recognition_slip_info($document_id,$activities_data=false){
             $sql = "left join documents on documents.id = recognition_slips.document_row_id 
             left join checked_documents on checked_documents.document_row_id=recognition_slips.document_row_id 
             left join controllers as check_user on checked_documents.user_id=check_user.user_id 
@@ -4103,7 +3760,8 @@
             
             case when prepare.id is null then '' else prepare.name end as prepare_user_name,
             case when prepare.id is null then '' else prepare.signature end as prepare_signature,
-            case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch 
+            case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch,
+            documents.time as document_time 
             
             ";
             $recognition_info = $this->common->retriever("recognition_slips",$columns,$sql,$data);
@@ -4113,6 +3771,15 @@
                 if ($issue_date != "0000-00-00 00:00:00"){
                     $invoice_time = $issue_date;
                 }
+                $different_date = 0;
+                $document_time = $recognition_info['document_time'];
+                $issue_time = $invoice_time;
+                $recognition_info['document_time'] = $this->common->text_date_time(TIME_FORMAT,$document_time);
+                if ($this->common->text_date_time("Y-m-d",$document_time) != $this->common->text_date_time("Y-m-d",$issue_time)){
+                    $different_date = 1;
+                }
+                $recognition_info['different_date'] = $different_date;
+
                 $document_type = $recognition_info['document_type'];
                 $print_date = $this->common->text_date_time();
                 $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
@@ -4192,6 +3859,10 @@
                 $recognition_info['items'] = $items;
                 $recognition_info['adjustment_status'] = $adjustment_status;
 
+                if ($activities_data){
+                    $document_activity = $this->recognition_document_activities($document_row_id);
+                    $recognition_info['activities'] = $document_activity['activities'];
+                }
 
                 //// support images
                 $sql = " where support_id = :support_id";
@@ -4214,25 +3885,28 @@
             }
             return array();
         }
-        function prescription_info($document_id){
-            $sql = "left join documents on documents.id = prescriptions.document_row_id 
-            left join checked_documents on checked_documents.document_row_id=prescriptions.document_row_id 
+
+        function recognition_slip_draft_info($document_id){
+            $sql = "left join documents on documents.id = draft_recognition_slips.document_row_id 
+            left join checked_documents on checked_documents.document_row_id=draft_recognition_slips.document_row_id 
             left join controllers as check_user on checked_documents.user_id=check_user.user_id 
-            left join customer_vendors on customer_vendors.user_id = prescriptions.receiver_id  
-            left join controllers as prepare on prescriptions.creator=prepare.user_id 
+            left join documents as parent_document on parent_document.id = draft_recognition_slips.document_row_id_of 
+            left join customer_vendors on customer_vendors.user_id = draft_recognition_slips.ware_house_id 
+            left join tags on tags.id = customer_vendors.ware_house_type 
+            left join controllers on controllers.user_id = draft_recognition_slips.creator 
+            left join controllers as prepare on draft_recognition_slips.creator=prepare.user_id 
             left join branches on branches.branch_id = documents.branch_id 
-             where documents.document_id = :document_id and prescriptions.active != :delete ";
+             where documents.document_id = :document_id ";
             $data = array(
-                ":document_id" => $document_id,
-                ":delete" => 2,
+                ":document_id" => $document_id
             );
 
-            $columns = "prescriptions.*,customer_vendors.name as receiver_name,customer_vendors.address_line_1 as receiver_address_line_1,
-            customer_vendors.address_line_2 as receiver_address_line_2,customer_vendors.mobile as receiver_mobile,
-            documents.branch_id,customer_vendors.birth_date,customer_vendors.gender as receiver_gender,
-            branches.name as branch_name,branches.address as branch_address,
-            documents.type as document_type,documents.type_option,documents.member_id,
-            documents.check_status,branches.banner as header_image,
+            $columns = "draft_recognition_slips.*,customer_vendors.name as receiver_name,customer_vendors.address_line_1 as receiver_address_line_1,
+            customer_vendors.address_line_2 as receiver_address_line_2,customer_vendors.company_name as receiver_company_name,
+            controllers.name as sender_name,controllers.image as sender_image,documents.branch_id,customer_vendors.bangla_company_name as receiver_bangla_company_name,
+            branches.name as branch_name,branches.address as branch_address,documents.branch_id,
+            documents.type as document_type,documents.type_option,documents.member_id,documents.recognition_status,
+            tags.tag as ware_house_type,parent_document.member_id as parent_member_id,documents.check_status,
             case when check_user.id is null then '' else check_user.name end as check_user_name,
             case when check_user.id is null then '' else check_user.signature end as check_user_signature,
             case when check_user.id is null then 0 else check_user.signature_switch end as check_user_signature_switch,
@@ -4243,86 +3917,93 @@
             case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch 
             
             ";
-            $prescription_info = $this->common->retriever("prescriptions",$columns,$sql,$data);
-            if ($prescription_info){
-                $issue_date= $prescription_info['issue_date'];
-                $invoice_time = $prescription_info['time'];
+            $recognition_info = $this->common->retriever("draft_recognition_slips",$columns,$sql,$data);
+            if ($recognition_info){
+                $issue_date= $recognition_info['issue_date'];
+                $invoice_time = $recognition_info['time'];
                 if ($issue_date != "0000-00-00 00:00:00"){
                     $invoice_time = $issue_date;
                 }
-                $document_type = $prescription_info['document_type'];
+                $document_type = $recognition_info['document_type'];
                 $print_date = $this->common->text_date_time();
                 $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
-                $prescription_info['print_date'] = $print_date;
-                $prescription_info['invoice_date'] = $invoice_date;
-                $prescription_info['document_id'] = $document_id;
-                $prescription_info['issue_date'] = $this->common->text_date_time("Y-m-d",$issue_date);
-
-                $prescription_info['receiver_age'] = $prescription_info['birth_date'];
-                $prescription_info['receiver_gender'] = $this->common->readable_text($prescription_info['receiver_gender']);
-
-                if ($prescription_info['check_status_text']){
-                    $prescription_info['check_status_text'] = $this->common->readable_text($prescription_info['check_status_text']);
+                $recognition_info['print_date'] = $print_date;
+                $recognition_info['invoice_date'] = $invoice_date;
+                $recognition_info['document_id'] = $document_id;
+                $recognition_info['ware_house_type'] = strtolower($recognition_info['ware_house_type']);
+                if ($recognition_info['check_status_text']){
+                    $recognition_info['check_status_text'] = $this->common->readable_text($recognition_info['check_status_text']);
                 }
 
                 /// for currency
                 $software_info = $this->software_info();
                 $currency = $software_info['currency'];
-                $prescription_info['currency'] = $currency;
+                $recognition_info['currency'] = $currency;
 
-                $document_row_id = $prescription_info['document_row_id'];
-                $item_sql = "
-                where prescription_drugs.document_row_id = :document_row_id and prescription_drugs.active != :delete ";
-                $items = $this->common->retriever("prescription_drugs","prescription_drugs.*",$item_sql,array(
+                $document_row_id = $recognition_info['document_row_id'];
+                $item_sql = "left join items on items.item_id = draft_recognition_slip_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = draft_recognition_slip_items.unit_id 
+                where draft_recognition_slip_items.document_row_id = :document_row_id and draft_recognition_slip_items.active != :delete order by draft_recognition_slip_items.id asc";
+                $items = $this->common->retriever("draft_recognition_slip_items","draft_recognition_slip_items.*,items.name,item_units.unit_name,items.default_unit_id,brand_info.tag as brand_name",$item_sql,array(
                     ":document_row_id" => $document_row_id,
                     ":delete" => 2,
                 ),true);
-                $prescription_info['drugs'] = $items;
-
-                // complain
-                $item_sql = "
-                where prescription_complains.document_row_id = :document_row_id and prescription_complains.active != :delete ";
-                $items = $this->common->retriever("prescription_complains","prescription_complains.*",$item_sql,array(
-                    ":document_row_id" => $document_row_id,
-                    ":delete" => 2,
-                ),true);
-
-                $prescription_info['complains'] = $items;
-
-                // prescription_advices
-                $item_sql = "
-                where prescription_advices.document_row_id = :document_row_id and prescription_advices.active != :delete ";
-                $items = $this->common->retriever("prescription_advices","prescription_advices.*",$item_sql,array(
-                    ":document_row_id" => $document_row_id,
-                    ":delete" => 2,
-                ),true);
-                $prescription_info['advices'] = $items;
-
-                // prescription_advices
-                $item_sql = "
-                where prescription_investigations.document_row_id = :document_row_id and prescription_investigations.active != :delete ";
-                $items = $this->common->retriever("prescription_investigations","prescription_investigations.*",$item_sql,array(
-                    ":document_row_id" => $document_row_id,
-                    ":delete" => 2,
-                ),true);
-                $prescription_info['investigations'] = $items;
-
-
-
                 $document_type_info = $this->initial_data->document_types($document_type);
                 if ($document_type_info){
-                    $recognition_option_name = $prescription_info['type_option'];
+                    $recognition_option_name = $recognition_info['type_option'];
                     $recognition_type_name = $document_type_info['name'];
-                    $prescription_info['document_type'] = $recognition_type_name;
+                    $recognition_info['document_type'] = $recognition_type_name;
                     $options = $document_type_info['options'];
                     $keys = array(
                         "label"=> $recognition_option_name
                     );
                     $option_info = $this->initial_data->filter_in_array($options,$keys,false);
                     if ($option_info){
-                        $prescription_info['type_option_name'] = $option_info['name'];
+                        $recognition_info['type_option_name'] = $option_info['name'];
                     }
                 }
+
+                $item_ids = array();
+                foreach ($items as $item){
+                    $item_ids[] = $item['item_id'];
+                }
+
+                $join_item_ids = $this->common->sql_in_maker($item_ids);
+                $item_units = $this->common->retriever("item_units","*","where item_id in($join_item_ids)",array(),true);
+
+                $adjustment_sql = "left join item_units on item_units.id = recognition_slip_item_adjustments.unit_id 
+                where recognition_slip_item_adjustments.document_row_id = :document_row_id";
+                $adjustments = $this->common->retriever("recognition_slip_item_adjustments","recognition_slip_item_adjustments.*,item_units.unit_name",$adjustment_sql,array(
+                    ":document_row_id" => $document_row_id
+                ),true);
+                $adjustment_status = 0;
+                if ($adjustments){
+                    $adjustment_status = 1;
+                }
+
+                foreach ($items as $index => $item){
+                    $line_item_units = $this->common->filter_in_array($item_units,array(
+                        "item_id" => $item['item_id']
+                    ));
+                    $items[$index]['units'] = $line_item_units;
+                    $items[$index]['sl'] = $index + 1;
+
+                    $filter_adjustment = $this->common->filter_in_array($adjustments,array(
+                        "item_id" => $item['item_id']
+                    ),false);
+                    if ($filter_adjustment){
+                        $adjustment_status = 1;
+                        $items[$index]['adjustment'] = $filter_adjustment['quantity']." ".$filter_adjustment['unit_name'];
+                    }
+                }
+
+
+
+
+                $recognition_info['items'] = $items;
+                $recognition_info['adjustment_status'] = $adjustment_status;
+
 
                 //// support images
                 $sql = " where support_id = :support_id";
@@ -4331,16 +4012,17 @@
                 );
                 $sql_columns = "support_images.*";
                 $image_data = $this->common->retriever("support_images",$sql_columns,$sql,$sql_data,true);
-                $prescription_info['support_images'] = $image_data;
+                $recognition_info['support_images'] = $image_data;
                 $support_image_available = 0;
                 if ($image_data){
                     $support_image_available = 1;
                 }
-                $prescription_info['support_image_available'] = $support_image_available;
+                $recognition_info['support_image_available'] = $support_image_available;
+                $coordinator_data = $this->document_coordinator_data($document_row_id);
+                $recognition_info['coordinator_names'] = $coordinator_data['names'];
+                $recognition_info['coordinators'] = $coordinator_data['coordinators'];
 
-
-
-                return $prescription_info;
+                return $recognition_info;
             }
             return array();
         }
@@ -4607,12 +4289,25 @@
             case when prepare.id is null then '' else prepare.name end as prepare_user_name,
             case when prepare.id is null then '' else prepare.signature end as prepare_signature,
             case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch,
-            invoice_bills.note,branches.name as branch_name,invoice_bills.memo_number
+            invoice_bills.note,branches.name as branch_name,invoice_bills.memo_number,documents.time as document_time
             ";
             $delivery_challan_info = $this->common->retriever("delivery_challans",$columns,$sql,$data);
             if ($delivery_challan_info){
                 $invoice_bill_row_id = $delivery_challan_info['document_row_id_of'];
-                $invoice_time = $delivery_challan_info['time'];
+                $invoice_time = $delivery_challan_info['issue_date'];
+                if ($invoice_time == "0000-00-00 00:00:00"){
+                    $invoice_time = $delivery_challan_info['time'];
+                }
+
+                $different_date = 0;
+                $document_time = $delivery_challan_info['document_time'];
+                $issue_time = $invoice_time;
+                $delivery_challan_info['document_time'] = $this->common->text_date_time(TIME_FORMAT,$document_time);
+                if ($this->common->text_date_time("Y-m-d",$document_time) != $this->common->text_date_time("Y-m-d",$issue_time)){
+                    $different_date = 1;
+                }
+                $delivery_challan_info['different_date'] = $different_date;
+
                 $document_type = $delivery_challan_info['document_type'];
                 $print_date = $this->common->text_date_time();
                 $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
@@ -4692,89 +4387,6 @@
                 $delivery_challan_info['items'] = $items;
                 
                 return $delivery_challan_info;
-
-            }
-            return array();
-        }
-
-        function order_info($document_id){
-            $sql = "left join documents on documents.id = orders.document_row_id 
-            left join customer_vendors on orders.receiver_id = customer_vendors.user_id  
-            left join controllers as prepare on orders.creator=prepare.user_id 
-             where documents.document_id = :document_id ";
-            $data = array(
-                ":document_id" => $document_id
-            );
-
-            $columns = "orders.*,customer_vendors.name as receiver_name,customer_vendors.bangla_company_name as receiver_bangla_company_name,
-            customer_vendors.address_line_1 as receiver_address_line_1,customer_vendors.mobile as receiver_mobile,
-            customer_vendors.address_line_2 as receiver_address_line_2,customer_vendors.company_name as receiver_company_name,
-            documents.type as document_type,documents.type_option,documents.member_id,
-            case when prepare.id is null then '' else prepare.name end as prepare_user_name,
-            case when prepare.id is null then '' else prepare.signature end as prepare_signature,
-            case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch
-            
-            ";
-            $order_info = $this->common->retriever("orders",$columns,$sql,$data);
-            if ($order_info){
-                $invoice_time = $order_info['time'];
-                $document_type = $order_info['document_type'];
-                $print_date = $this->common->text_date_time();
-                $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
-                $order_info['print_date'] = $print_date;
-                $order_info['order_date'] = $invoice_date;
-                $order_info['document_id'] = $document_id;
-                /// for currency
-                $software_info = $this->software_info();
-                $currency = $software_info['currency'];
-                $order_info['currency'] = $currency;
-
-                $document_type_info = $this->initial_data->document_types($document_type);
-                if ($document_type_info){
-                    $order_type_name = $document_type_info['name'];
-                    $order_info['document_type'] = $order_type_name;
-                    $options = $document_type_info['options'];
-                    $keys = array(
-                        "label"=> "customer_order"
-                    );
-                    $option_info = $this->initial_data->filter_in_array($options,$keys,false);
-                    if ($option_info){
-                        $order_info['type_option_name'] = $option_info['name'];
-                    }
-                }
-
-                $sql = "left join documents on documents.id = invoice_bills.document_row_id 
-                where invoice_bills.order_id = :order_id";
-                $invoices = $this->common->retriever("invoice_bills","documents.document_id",$sql,array(
-                    ":order_id" => $order_info['document_row_id']
-                ),true);
-                $amount_keys = array(
-                    "grand_total","actual_total_price","total_vat","total_labor_cost","total_transport_cost","total_commission",
-                    "net_payable_amount","round_amount","flat_discount","total_paid_amount","total_return_amount",
-                    "total_purchase_price","withdrawal_paid_amount","net_withdrawal_amount","change_total","change_delivered_total",
-                    "change_balance","total_cancel_amount","bonus_total","total_cash_back"
-                );
-                foreach ($amount_keys as $key){
-                    $order_info[$key] = 0;
-                }
-                $invoice_bills = array();
-                $total_review_customization = 0;
-                foreach ($invoices as $invoice){
-                    $invoice_info = $this->invoice_bill_info($invoice['document_id'],false);
-                    $invoice_bills[] = $invoice_info;
-                    foreach ($amount_keys as $key){
-                        $order_info[$key] += $invoice_info[$key];
-                    }
-                    if ($invoice_info['review_customization']){
-                        $total_review_customization++;
-                    }
-                }
-                $order_info['review_customization'] = 1;
-                if (!$total_review_customization){
-                    $order_info['review_customization'] = 0;
-                }
-                $order_info['invoices'] = $invoice_bills;
-                return $order_info;
 
             }
             return array();
@@ -5039,10 +4651,17 @@
 
 
 
+                $valid_actions = array(
+                    "sale","purchase","edit_cash_sale","edit_undelivered_cancel", "edit_sale_return","edit_bill_return",
+                    "edit_delivery_change","edit_cash_bill","delete_delivery_change","delete_sale_return","delete_delivery_challan",
+                    "document_check","document_check_update","sale_return","add_delivery_change","cancel_undelivered",
+                    "invoice_adjustment","delivery_challan"
+                );
+                $join_actions = $common->sql_in_maker($valid_actions);
                 $join_ids = $common->sql_in_maker($affected_ids);
                 $activity_sql = "left join controllers on controllers.user_id = activities.user_id 
                 left join documents on documents.id = activities.affected_id or documents.document_id = activities.affected_id  
-                where activities.affected_id in($join_ids) order by activities.time desc";
+                where activities.affected_id in($join_ids) and activities.action in($join_actions) order by activities.time desc";
                 $columns = "activities.*,controllers.image,controllers.name,documents.member_id";
                 $activities_data = $common->retriever("activities",$columns,$activity_sql,array(),true);
                 // merge activity details
@@ -5067,6 +4686,56 @@
             $return_object['activities'] = $activities;
             return $return_object;
         }
+        function recognition_document_activities($document_row_id){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $common = $this->common;
+            $document_info = $common->retriever("documents","*","where id = :id",array(
+                ":id" => $document_row_id
+            ));
+            $activities = array();
+            if ($document_info){
+                $valid_actions = array(
+                    "add_recognition","edit_stock_recognition","edit_stock_out_recognition","edit_sale_recognition",
+                    "cancel_recognition","done_recognition"
+                );
+                $join_actions = $common->sql_in_maker($valid_actions);
+                $document_id = $document_info['document_id'];
+                $affected_ids = array($document_row_id,$document_id);
+                $join_ids = $common->sql_in_maker($affected_ids);
+                $activity_sql = "left join controllers on controllers.user_id = activities.user_id 
+                left join documents on documents.id = activities.affected_id or documents.document_id = activities.affected_id  
+                where activities.affected_id in($join_ids) and activities.action in($join_actions) order by activities.time desc";
+                $columns = "activities.*,controllers.image,controllers.name,documents.member_id";
+                $activities_data = $common->retriever("activities",$columns,$activity_sql,array(),true);
+                // merge activity details
+                if($activities_data){
+                    $type_of_activities = $this->initial_data->type_of_activities();
+                    foreach ($activities_data as $index => $activity){
+                        $filter = $common->filter_in_array($type_of_activities,array(
+                            "label" => $activity['action']
+                        ),false);
+                        if ($filter){
+                            $activities_data[$index]['activity'] = $filter['name'];
+                            $activities_data[$index]['icon'] = $filter['icon'];
+                            $activities_data[$index]['time'] = $common->next_time(0,0,0,"d, F, Y h:i A",$activity['time']);
+                        }
+
+                    }
+                    $activities = $activities_data;
+                }
+
+            }
+//            echo "<pre>";
+//            print_r($activities);
+
+            $return_object['activities'] = $activities;
+            return $return_object;
+        }
+
         function invoice_related_links($document_row_id){
             $common = $this->common;
             $links = array();
@@ -5106,10 +4775,6 @@
         function invoice_bill_info($invoice_id,$bangla_text=true,$activities_data = false,$related_links = false,$all_change_data=false){
             $invoice_data = array();
             $bangla_switch = $this->common->bangla_switch();
-//            $sale_return = "(select distinct documents.document_id from invoice_bill_returns
-//            left join documents on documents.id = invoice_bill_returns.document_row_id
-//            where documents.active=:active_return and invoice_bill_returns.document_row_id_of = invoice_bills.document_row_id)";
-
             $invoice_sql = "inner join documents on documents.id=invoice_bills.document_row_id 
             left join controllers on controllers.user_id=invoice_bills.creator_id  
             left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
@@ -5121,8 +4786,6 @@
             left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id 
             left join controllers as sales_person_info on sales_person_info.user_id = user_sales_records.user_id 
             left join controllers as sales_coordinator_info on sales_coordinator_info.user_id = invoice_bills.sales_coordinator 
-            left join branches on branches.branch_id = documents.branch_id 
-            left join couriers on couriers.id = invoice_bills.courier_id 
             where documents.document_id=:document_id";
             $invoice_sql_data = array(
                 ":document_id" => $invoice_id,
@@ -5131,7 +4794,7 @@
             $columns = "invoice_bills.*,documents.member_id,documents.type as document_type,documents.type_option,documents.time as invoice_time,
             customer_vendors.name as receiver_name,customer_vendors.mobile as receiver_mobile,customer_vendors.address_line_1 as receiver_address_line_1,
             customer_vendors.address_line_2 as receiver_address_line_2,customer_vendors.company_name as receiver_company_name,
-            customer_vendors.bangla_company_name as receiver_bangla_company_name,
+            customer_vendors.bangla_company_name as receiver_bangla_company_name,customer_vendors.english_address,
             customer_vendors.email as receiver_email,customer_vendors.image as receiver_image,
             customer_vendors.member_id as receiver_member_id,controllers.name as sender_name,
             controllers.member_id as sender_member_id,documents.check_status,
@@ -5153,8 +4816,7 @@
             case when check_user.id is null then 0 else checked_documents.status end as check_status_text,
             
             invoice_bills.net_payable_amount as total_amount,sales_person_info.name as sales_person_name,sales_person_info.mobile as sales_person_mobile,
-            sales_coordinator_info.name as sales_coordinator_name,branches.name as branch_name,branches.address as branch_address,
-            couriers.name as courier_name
+            sales_coordinator_info.name as sales_coordinator_name,documents.time as document_time
             ";
             $find = $this->common->retriever("invoice_bills",$columns,$invoice_sql,$invoice_sql_data);
             if ($find){
@@ -5162,14 +4824,26 @@
                 $invoice_time = $find['issue_date'];
                 $document_type = $find['document_type'];
                 $print_date = $this->common->text_date_time();
+
+                $different_date = 0;
+                $document_time = $find['document_time'];
+                $issue_time = $find['issue_date'];
+                $invoice_data['document_time'] = $this->common->text_date_time(TIME_FORMAT,$document_time);
+                if ($this->common->text_date_time("Y-m-d",$document_time) != $this->common->text_date_time("Y-m-d",$issue_time)){
+                    $different_date = 1;
+                }
+                $invoice_data['different_date'] = $different_date;
+
                 $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
                 $invoice_data['print_date'] = $print_date;
                 $invoice_data['type'] = $document_type;
                 $invoice_data['invoice_date'] = $invoice_date;
+                $invoice_data['issue_date'] = $this->common->text_date_time("Y-m-d",$invoice_time);
                 $invoice_data['document_id'] = $invoice_id;
                 if ($invoice_data['check_status_text']){
                     $invoice_data['check_status_text'] = $this->common->readable_text($invoice_data['check_status_text']);
                 }
+
                 /// for currency
                 $software_info = $this->software_info();
                 $currency = $software_info['currency'];
@@ -5180,16 +4854,11 @@
                 left join branch_items on branch_items.item_id = invoice_bill_items.item_id and branch_items.branch_id = documents.branch_id  
                 left join tags brand_info on brand_info.id = items.brand 
                 left join item_units on item_units.id = invoice_bill_items.unit_id 
-                left join item_reviews on item_reviews.item_id = invoice_bill_items.item_id and item_reviews.document_row_id = invoice_bill_items.document_row_id 
                 where invoice_bill_items.document_row_id = :document_row_id order by invoice_bill_items.id asc";
                 $sql_data = array(
                     ":document_row_id" => $invoice_row_id
                 );
-                $columns = "invoice_bill_items.*,items.name,items.code,item_units.unit_name,brand_info.tag as brand_name,branch_items.stock,
-                item_reviews.rating,item_reviews.review,
-                case when item_reviews.id is not null then 1 else 0 end 
-                as review_status 
-                ";
+                $columns = "invoice_bill_items.*,items.name,items.code,item_units.unit_name,brand_info.tag as brand_name,branch_items.stock";
                 $find_items = $this->common->retriever("invoice_bill_items",$columns,$sql,$sql_data,true);
 
                 if ($activities_data){
@@ -5220,7 +4889,6 @@
                 $return_adjustment = 0;
                 $total_stock_action_on = 0;
                 $total_return_action_on = 0;
-                $total_review = 0;
                 if ($find_items){
 
                     $recognition_sql = "left join recognition_slips on recognition_slips.document_row_id = recognition_slip_items.document_row_id 
@@ -5261,11 +4929,6 @@
 
                         $flat_quantity = $item['flat_quantity'];
                         $adjustable_quantity = $flat_quantity + $bonus_quantity - ($delivered_quantity);
-
-                        /// review count
-                        if ($item['review_status']){
-                            $total_review++;
-                        }
 
                         $rate = $this->common->amount($item['rate']);
                         $line_total = $this->common->amount($item['line_total']);
@@ -5422,11 +5085,6 @@
                     $customization = 1;
                 }
                 $invoice_data['customization'] = $customization;
-                $review_customization = 1;
-                if (count($find_items) == $total_review){
-                    $review_customization = 0;
-                }
-                $invoice_data['review_customization'] = $review_customization;
 
                 $transport_sql = "left join tags on tags.id = invoice_bill_transports.cost_type 
                 left join transports on transports.transport_id = invoice_bill_transports.transport  
@@ -5643,14 +5301,210 @@
             }
             return $invoice_data;
         }
+        function invoice_bill_draft_info($invoice_id,$bangla_text=true){
+            $invoice_data = array();
+            $bangla_switch = $this->common->bangla_switch();
+            $invoice_sql = "inner join documents on documents.id=draft_invoice_bills.document_row_id 
+            left join controllers on controllers.user_id=draft_invoice_bills.creator_id  
+            left join customer_vendors on customer_vendors.user_id = draft_invoice_bills.receiver_id 
+            left join authorized_documents on authorized_documents.document_row_id=draft_invoice_bills.document_row_id 
+            left join checked_documents on checked_documents.document_row_id=draft_invoice_bills.document_row_id 
+            left join controllers as authorize on  authorized_documents.user_id=authorize.user_id 
+            left join controllers as check_user on checked_documents.user_id=check_user.user_id 
+            left join controllers as prepare on draft_invoice_bills.creator_id=prepare.user_id 
+            left join user_sales_records on user_sales_records.document_row_id = draft_invoice_bills.document_row_id 
+            left join controllers as sales_person_info on sales_person_info.user_id = user_sales_records.user_id 
+            left join controllers as sales_coordinator_info on sales_coordinator_info.user_id = draft_invoice_bills.sales_coordinator 
+            where documents.document_id=:document_id";
+            $invoice_sql_data = array(
+                ":document_id" => $invoice_id,
+//                ":active_return" => 1,
+            );
+            $columns = "draft_invoice_bills.*,documents.member_id,documents.type as document_type,documents.type_option,documents.time as invoice_time,
+            customer_vendors.name as receiver_name,customer_vendors.mobile as receiver_mobile,customer_vendors.address_line_1 as receiver_address_line_1,
+            customer_vendors.address_line_2 as receiver_address_line_2,customer_vendors.company_name as receiver_company_name,
+            customer_vendors.bangla_company_name as receiver_bangla_company_name,customer_vendors.english_address,
+            customer_vendors.email as receiver_email,customer_vendors.image as receiver_image,
+            customer_vendors.member_id as receiver_member_id,controllers.name as sender_name,
+            controllers.member_id as sender_member_id,documents.check_status,
+            documents.authorization_status as authorized,documents.type as document_type,
+            documents.payment_status,documents.delivery_status,documents.branch_id,documents.type_option as document_sub_type,
+            case when authorize.id is null then '' else authorize.name end as authorize_user_name,
+            case when check_user.id is null then '' else check_user.name end as check_user_name,
+            case when authorize.id is null then '' else authorize.name end as authorize_user_name,
+            case when authorize.id is null then '' else authorize.signature end as authorize_signature,
+            case when authorize.id is null then 0 else authorize.signature_switch end as authorize_signature_switch,
+            
+            case when prepare.id is null then '' else prepare.name end as prepare_user_name,
+            case when prepare.id is null then '' else prepare.signature end as prepare_signature,
+            case when prepare.id is null then 0 else prepare.signature_switch end as prepare_signature_switch,
+            
+            case when check_user.id is null then '' else check_user.name end as check_user_user_name,
+            case when check_user.id is null then '' else check_user.signature end as check_user_signature,
+            case when check_user.id is null then 0 else check_user.signature_switch end as check_user_signature_switch,
+            case when check_user.id is null then 0 else checked_documents.status end as check_status_text,
+            
+            draft_invoice_bills.net_payable_amount as total_amount,sales_person_info.name as sales_person_name,sales_person_info.mobile as sales_person_mobile,
+            sales_coordinator_info.name as sales_coordinator_name
+            ";
+            $find = $this->common->retriever("draft_invoice_bills",$columns,$invoice_sql,$invoice_sql_data);
+            if ($find){
+                $invoice_data = $find;
+                $invoice_time = $find['issue_date'];
+                $document_type = $find['document_type'];
+                $print_date = $this->common->text_date_time();
+                $invoice_date = $this->common->text_date_time(TIME_FORMAT,$invoice_time);
+                $invoice_data['print_date'] = $print_date;
+                $invoice_data['type'] = $document_type;
+                $invoice_data['invoice_date'] = $invoice_date;
+                $invoice_data['document_id'] = $invoice_id;
+                if ($invoice_data['check_status_text']){
+                    $invoice_data['check_status_text'] = $this->common->readable_text($invoice_data['check_status_text']);
+                }
+                /// for currency
+                $software_info = $this->software_info();
+                $currency = $software_info['currency'];
+                $invoice_data['currency'] = $currency;
+                $invoice_row_id = $invoice_data['document_row_id'];
+                $sql = " left join items on items.item_id=draft_invoice_bill_items.item_id 
+                left join documents on documents.id = draft_invoice_bill_items.document_row_id 
+                left join branch_items on branch_items.item_id = draft_invoice_bill_items.item_id and branch_items.branch_id = documents.branch_id  
+                left join tags brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = draft_invoice_bill_items.unit_id 
+                where draft_invoice_bill_items.document_row_id = :document_row_id and draft_invoice_bill_items.active != :delete order by draft_invoice_bill_items.id asc";
+                $sql_data = array(
+                    ":document_row_id" => $invoice_row_id,
+                    ":delete" => 2,
+                );
+                $columns = "draft_invoice_bill_items.*,items.name,items.code,item_units.unit_name,brand_info.tag as brand_name,branch_items.stock";
+                $find_items = $this->common->retriever("draft_invoice_bill_items",$columns,$sql,$sql_data,true);
+
+
+                /// get invoice type option name
+                $invoice_type_info = $this->initial_data->document_types($document_type);
+                if ($invoice_type_info){
+                    $invoice_option_name = $invoice_data['type_option'];
+                    $invoice_type_name = $invoice_type_info['name'];
+                    $invoice_data['document_type'] = $invoice_type_name;
+                    $options = $invoice_type_info['options'];
+                    $keys = array(
+                        "label"=> $invoice_option_name
+                    );
+                    $option_info = $this->initial_data->filter_in_array($options,$keys,false);
+                    if ($option_info){
+                        $invoice_data['type_option_name'] = $option_info['name'];
+                    }
+                }
+                if ($find_items){
+                    $i = 0;
+                    foreach ($find_items as $item){
+                        $quantity = $item['quantity'];
+                        $rate = $this->common->amount($item['rate']);
+                        $line_total = $this->common->amount($item['line_total']);
+                        $labor_cost = $this->common->amount($item['labor_cost']);
+                        $commission = $this->common->amount($item['commission']);
+                        $vat = $this->common->amount($item['vat']);
+                        if ($bangla_text){
+                            if ($bangla_switch){
+                                $quantity = $this->common->number_conversion($quantity,"e2b");
+                                $rate = $this->common->number_conversion($rate,"e2b");
+                                $line_total = $this->common->number_conversion($line_total,"e2b");
+                                $labor_cost = $this->common->number_conversion($labor_cost,"e2b");
+                                $commission = $this->common->number_conversion($commission,"e2b");
+                                $vat = $this->common->number_conversion($vat,"e2b");
+                            }
+                        }
+
+                        $find_items[$i]['sl'] = $i+1;
+                        $find_items[$i]['rate'] = $rate;
+                        $find_items[$i]['quantity'] = $quantity;
+                        $find_items[$i]['line_total'] = $line_total;
+                        $find_items[$i]['labor_cost'] = $labor_cost;
+                        $find_items[$i]['commission'] = $commission;
+                        $find_items[$i]['vat'] = $vat;
+
+                        $i++;
+                    }
+
+                    $invoice_data['items'] = $find_items;
+                    $grand_total = $this->common->amount($invoice_data['grand_total']);
+
+                    $actual_total_price = $this->common->amount($invoice_data['actual_total_price']);
+                    $total_vat = $this->common->amount($invoice_data['total_vat']);
+                    $total_labor_cost = $this->common->amount($invoice_data['total_labor_cost']);
+                    $total_transport_cost = $this->common->amount($invoice_data['total_transport_cost']);
+                    $total_commission = $this->common->amount($invoice_data['total_commission']);
+                    $round_amount = $this->common->amount($invoice_data['round_amount']);
+                    $total_return_amount = $this->common->amount($invoice_data['total_return_amount']);
+                    $net_payable_amount = $invoice_data['net_payable_amount'];
+
+                    $discount =$this->common->amount($invoice_data['flat_discount']);
+                    $bonus_total =$this->common->amount($invoice_data['bonus_total']);
+                    if ($bangla_text){
+                        if ($bangla_switch){
+                            $grand_total = $this->common->number_conversion($grand_total,"e2b");
+                            $actual_total_price = $this->common->number_conversion($actual_total_price,"e2b");
+                            $total_vat = $this->common->number_conversion($total_vat,"e2b");
+                            $total_labor_cost = $this->common->number_conversion($total_labor_cost,"e2b");
+                            $total_transport_cost = $this->common->number_conversion($total_transport_cost,"e2b");
+                            $total_commission = $this->common->number_conversion($total_commission,"e2b");
+                            $round_amount = $this->common->number_conversion($round_amount,"e2b");
+                            $discount = $this->common->number_conversion($discount,"e2b");
+                            $net_payable_amount = $this->common->number_conversion($net_payable_amount,"e2b");
+                            $total_return_amount = $this->common->number_conversion($total_return_amount,"e2b");
+                            $bonus_total = $this->common->number_conversion($bonus_total,"e2b");
+                        }
+                    }
+
+                    $payable_amount_as_words = $this->common->convertNumberToWord($invoice_data['net_payable_amount']);
+                    $invoice_data['amount_as_words'] = $payable_amount_as_words;
+                    /// make 2 digit total info
+                    $invoice_data['grand_total'] = $grand_total;
+                    $invoice_data['actual_total_price'] = $actual_total_price;
+                    $invoice_data['total_vat'] = $total_vat;
+                    $invoice_data['total_labor_cost'] = $total_labor_cost;
+                    $invoice_data['total_transport_cost'] = $total_transport_cost;
+                    $invoice_data['total_commission'] = $total_commission;
+                    $invoice_data['round_amount'] = $round_amount;
+                    $invoice_data['discount'] = $discount;
+                    $invoice_data['net_payable_amount'] = $net_payable_amount;
+                    $invoice_data['total_return_amount'] = $total_return_amount;
+                    $invoice_data['bonus_total'] = $bonus_total;
+
+
+                }
+                //// support images
+                $sql = " where support_id = :support_id";
+                $sql_data = array(
+                    ":support_id" => $invoice_row_id,
+                );
+                $sql_columns = "support_images.*";
+                $image_data = $this->common->retriever("support_images",$sql_columns,$sql,$sql_data,true);
+                $invoice_data['support_images'] = $image_data;
+                $support_image_available = 0;
+                if ($image_data){
+                    $support_image_available = 1;
+                }
+                $invoice_data['support_image_available'] = $support_image_available;
+
+                $coordinator_data = $this->document_coordinator_data($invoice_row_id);
+                $invoice_data['coordinator_names'] = $coordinator_data['names'];
+                $invoice_data['coordinators'] = $coordinator_data['coordinators'];
+
+
+            }
+            return $invoice_data;
+        }
+
         function document_coordinator_data($document_row_id){
             $names = array();
             $sql = "left join controllers on controllers.user_id = document_coordinators.coordinator 
-            where document_coordinators.document_row_id = :document_row_id 
+            where document_coordinators.document_row_id = :document_row_id and document_coordinators.active != :delete
             ";
             $columns = "controllers.name,document_coordinators.coordinator";
             $find = $this->common->retriever("document_coordinators",$columns,$sql,array(
-                ":document_row_id" => $document_row_id
+                ":document_row_id" => $document_row_id,
+                ":delete" => 2,
             ),true);
             foreach ($find as $item){
                 $names[] = $item['name'];
@@ -5733,7 +5587,7 @@
             $find = $this->common->retriever("invoice_bill_returns",$columns,$sql,$sql_data);
             if ($find){
                 $sale_return_data = $find;
-                $document_time = $find['issue_date'];
+                $document_time = $find['time'];
                 $document_type = $find['document_type'];
                 $print_date = $this->common->text_date_time();
                 $document_date = $this->common->text_date_time(TIME_FORMAT,$document_time);
@@ -5977,7 +5831,7 @@
             case when check_user.id is null then '' else check_user.name end as check_user_name,
             case when check_user.id is null then '' else check_user.signature end as check_user_signature,
             case when check_user.id is null then 0 else check_user.signature_switch end as check_user_signature_switch,
-            case when check_user.id is null then 0 else checked_documents.status end as check_status_text
+            case when check_user.id is null then 0 else checked_documents.status end as check_status_text,documents.time as document_time
             ";
             $find = $this->common->retriever("transfer_bills",$columns,$sql,$sql_data);
 
@@ -5998,8 +5852,21 @@
                     $find['receive_voucher_id'] = $receive_voucher_info['member_id'];
                 }
                 $transfer_bill_data = $find;
+
+
+                $different_date = 0;
+                $document_time = $transfer_bill_data['document_time'];
+                $issue_time = $transfer_bill_data['issue_date'];
+                $transfer_bill_data['document_time'] = $this->common->text_date_time(TIME_FORMAT,$document_time);
+                if ($this->common->text_date_time("Y-m-d",$document_time) != $this->common->text_date_time("Y-m-d",$issue_time)){
+                    $different_date = 1;
+                }
+                $transfer_bill_data['different_date'] = $different_date;
+
+
                 $document_time = $find['issue_date'];
                 $document_type = $find['document_type'];
+
                 $print_date = $this->common->text_date_time();
                 $document_date = $this->common->text_date_time(TIME_FORMAT,$document_time);
                 $transfer_bill_data['print_date'] = $print_date;
@@ -6238,7 +6105,7 @@
             $bangla_switch = $this->common->bangla_switch();
             $sql = "left join documents on receipts.document_row_id = documents.id 
             left join controllers as creator on receipts.creator_id=creator.user_id 
-            left join branches on branches.branch_id = documents.branch_id 
+            
             left join authorized_documents on authorized_documents.document_row_id=receipts.document_row_id 
             left join controllers as authorize on  authorized_documents.user_id=authorize.user_id 
             left join controllers as prepare on receipts.creator_id=prepare.user_id 
@@ -6247,10 +6114,10 @@
                 ":document_id" => $document_id,
             );
             $columns = "receipts.*,documents.type as document_type,documents.member_id,creator.name as sender_name,
-            documents.type_option,branches.name as branch_name,branches.member_id as branch_member_id,
+            documents.type_option,
             case when prepare.id is null then '' else prepare.name end as prepare_user_name,
-            documents.authorization_status as authorized,branches.contact_number,
-            documents.payment_status,branches.address as branch_address,
+            documents.authorization_status as authorized,
+            documents.payment_status,
             case when authorize.id is null then '' else authorize.name end as authorize_user_name";
             $find = $this->common->retriever("receipts",$columns,$sql,$sql_data);
 
@@ -6793,17 +6660,13 @@
             elseif($document_type_option == "gdn"){
                 $document_info = $retriever->gdn_info($document_id);
             }
+            elseif($document_type_option == "cash_sale_draft"){
+                $document_info = $retriever->invoice_bill_draft_info($document_id);
+            }
+
             elseif($document_type_option == "delivery_challan"){
                 $document_info = $retriever->delivery_challan_info($document_id);
             }
-            elseif($document_type_option == "customer_order"){
-                $document_info = $retriever->order_info($document_id);
-            }
-            elseif($document_type_option == "prescription"){
-                $document_info = $retriever->prescription_info($document_id);
-            }
-
-
             elseif($document_type_option == "undelivered_cash_sale"){
                 $remove_bonus_item = false;
                 if (isset($_REQUEST['remove_bonus_item'])){
@@ -6851,8 +6714,12 @@
             }
 
             elseif($document_type_option == "sale_recognition" or $document_type_option == "stock_recognition"  or $document_type_option == "stock_out_recognition" ){
-                $document_info = $retriever->recognition_slip_info($document_id);
+                $document_info = $retriever->recognition_slip_info($document_id,true  );
             }
+            elseif($document_type_option == "stock_recognition_draft"){
+                $document_info = $retriever->recognition_slip_draft_info($document_id  );
+            }
+
 
 
             elseif($document_type_option == "transferred_bill" ){
@@ -6886,7 +6753,6 @@
 
             $account_map_info = $this->session_accounts_map_info();
             $accounts_category = $account_map_info['accounts_category'];
-
             if ($customer_payments){
                 $common->connection = $common->main_domain_connection;
                 $software_info = $this->software_info_without_error($this->settings_need_false_keys(array(
@@ -6900,7 +6766,6 @@
                     $return_object['errors'][] = "Main domain accounts info not found";
                 }
             }
-
             if ($accounts_category){
                 if ($customer_payments){
                     if ($branch_id == "first_branch"){
@@ -6916,18 +6781,24 @@
                     }
                 }
 
-                $sql = " inner join map_sources on map_sources.dependency = bank_cashes.bank_id 
-                where bank_cashes.active = :bank_cash_active and map_sources.active = :map_source_active and map_sources.category_id = :category";
+                $sql = " inner join bank_cashes on bank_cashes.bank_id = branch_bank_cashes.bank_id 
+                inner join map_sources on map_sources.dependency = bank_cashes.bank_id 
+                where branch_bank_cashes.active=:active  and branch_bank_cashes.branch_id=:branch_id and 
+                bank_cashes.active = :bank_cash_active and map_sources.active = :map_source_active and map_sources.category_id = :category";
                 $sql_data = array(
+                    ":active" => 1,
                     ":bank_cash_active" => 1,
                     ":map_source_active" => 1,
                     ":category" => $accounts_category,
+                    ":branch_id" => $this->common->logged_branch_id(),
                 );
-
+                if ($branch_id){
+                    $sql_data[':branch_id'] = $branch_id;
+                }
 
                 $columns = "bank_cashes.*";
                 try{
-                    $find = $common->retriever("bank_cashes",$columns,$sql,$sql_data,true);
+                    $find = $common->retriever("branch_bank_cashes",$columns,$sql,$sql_data,true);
 
                     $return_object['find_data'] = $find;
                     $return_object['status'] = 1;
@@ -7043,7 +6914,6 @@
                         "paid_amount_of_root" => $root_document_total_paid,
                         "net_payable_amount_of_root" => $document_net_payable_amount,
                         "total_return_amount_of_root" => $document_total_return_amount,
-                        "total_cancel_amount_of_root" => $cash_sale_info['total_cancel_amount'],
                     );
                     $result = $total_info;
                 }
@@ -7057,7 +6927,6 @@
             }
             return $result;
         }
-
         function item_units($item_id){
             $return_object = array(
                 "status" => 0,
@@ -7076,55 +6945,13 @@
             }catch (Exception $exception){
                 $return_object['errors'][] = $exception->getMessage();
             }
-
             return $return_object;
 
 
         }
-
         function branches($columns="*",$connection_object=null){
-            if ($columns == "*"){
-                $columns = "branches.*,controllers.name as incharge_person_name";
-            }
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $sql = "left join controllers on controllers.user_id = branches.incharge_person 
-                 where branches.active != :active";
-                $sql_data = array(
-                    ":active" => 2
-                );
-
-                $logged_user_type = $this->common->logged_user_type();
-                if ($logged_user_type and ($logged_user_type != "system_designer" and $logged_user_type != "admin")){
-                    $user_id = $this->common->logged_user_id();
-                    ///get permission branches
-                    $permission_sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-                    $permission_sql_data = array(
-                        ":user_id" => $user_id,
-                        ":type" => "permission_branch",
-                        ":type_option" => "admin",
-                        ":active" => 1
-                    );
-                    $permission_branches = $this->common->retriever("accesses","value",$permission_sql,$permission_sql_data,true);
-                    $branch_ids = array();
-                    foreach ($permission_branches as $branch){
-                        $branch_ids[] = $branch['value'];
-                    }
-                    $join_branch_ids = $this->common->sql_in_maker($branch_ids);
-                    $sql .= " and branch_id in($join_branch_ids) ";
-                }
-
-                $branches = $this->common->retriever("branches",$columns,$sql,$sql_data,true,$connection_object);
-                $return_object['find_data'] = $branches;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
+            $branch_instance = new Branch();
+            return $branch_instance->branches($columns);
 
 
         }
@@ -7141,34 +6968,6 @@
             }
             return array();
         }
-
-        function get_customer_by_controller($controller_id){
-            $sql = " where controller_id = :id ";
-            $data = array(
-                ":id" => $controller_id,
-            );
-            $columns = "*";
-            $customer_info = $this->common->retriever("customer_vendors",$columns,$sql,$data);
-            if ($customer_info){
-                return $customer_info;
-            }
-            return array();
-        }
-
-        function get_customer_id_by_controller_id($controller_id){
-            $result = "";
-            $sql = " where controller_id = :id ";
-            $data = array(
-                ":id" => $controller_id,
-            );
-            $columns = "user_id";
-            $customer_info = $this->common->retriever("customer_vendors",$columns,$sql,$data);
-            if ($customer_info){
-                $result = $customer_info['user_id'];
-            }
-            return $result;
-        }
-
         function branch_info($branch_id,$member_id = false){
             $sql = "left join tags as country_info on country_info.id=branches.country 
               left join controllers on controllers.user_id = branches.incharge_person 
@@ -7188,81 +6987,10 @@
             country_info.tag as country_name";
             $branch_info = $this->common->retriever("branches",$columns,$sql,$data);
             if ($branch_info){
-                $service_times = $this->common->retriever("branch_service_times","*","where branch_id = :branch_id and user_id = :user_id and active != :delete",array(
-                    ":branch_id" => $branch_info['branch_id'],
-                    ":user_id" => $this->common->logged_user_id(),
-                    ":delete" => 2
-                ),true);
-                foreach ($service_times as $index => $time_info){
-                    $service_times[$index]['start_time'] = $this->common->next_time(0,0,0,"h:i A",$time_info['start_time']);
-                    $service_times[$index]['end_time'] = $this->common->next_time(0,0,0,"h:i A",$time_info['end_time']);
-                }
-                $branch_info['service_times'] = $service_times;
                 return $branch_info;
             }
             return array();
         }
-        function store_info($branch_id,$member_id = false){
-            $sql = "left join tags as country_info on country_info.id=branches.country 
-              left join controllers on controllers.user_id = branches.incharge_person 
-              where branches.id > :id ";
-            $data = array(
-                ":id" => 0,
-            );
-            if ($member_id){
-                $sql .= " and branches.member_id = :member_id";
-                $data[':member_id'] = $branch_id;
-            }
-            else{
-                $sql .= " and branches.branch_id = :branch_id";
-                $data[':branch_id'] = $branch_id;
-            }
-            $columns = "branches.*,controllers.name as incharge_person_name,
-            country_info.tag as country_name";
-            $branch_info = $this->common->retriever("branches",$columns,$sql,$data);
-            if ($branch_info){
-                return $branch_info;
-            }
-            return array();
-        }
-        function store_info_by_branch_item_id($branch_item_id){
-            $sql = "left join tags as country_info on country_info.id=branches.country 
-              left join controllers on controllers.user_id = branches.incharge_person 
-              left join branch_items on branch_items.branch_id = branches.branch_id 
-              where branch_items.branch_item_id = :branch_item_id";
-            $data = array(
-                ":branch_item_id" => $branch_item_id,
-            );
-
-            $columns = "branches.*,controllers.name as incharge_person_name,
-            country_info.tag as country_name";
-            $branch_info = $this->common->retriever("branches",$columns,$sql,$data);
-            if ($branch_info){
-                return $branch_info;
-            }
-            return array();
-        }
-
-        function store_info_by_branch_item_code($branch_item_code){
-            $sql = "left join tags as country_info on country_info.id=branches.country 
-              left join controllers on controllers.user_id = branches.incharge_person 
-              left join branch_items on branch_items.branch_id = branches.branch_id 
-              where branch_items.code = :branch_item_code";
-            $data = array(
-                ":branch_item_code" => $branch_item_code,
-            );
-
-            $columns = "branches.*,controllers.name as incharge_person_name,
-            country_info.tag as country_name";
-            $branch_info = $this->common->retriever("branches",$columns,$sql,$data);
-            if ($branch_info){
-                return $branch_info;
-            }
-            return array();
-        }
-
-
-
         function show_room_info($show_room_id,$member_id = false){
             $sql = "left join tags as country_info on country_info.id=show_rooms.country 
               left join controllers on controllers.user_id = show_rooms.incharge_person 
@@ -7412,363 +7140,6 @@
             }
             return array();
         }
-        function courier_pricing_rule_info($id){
-            $sql = " 
-              where courier_pricing_rules.id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "courier_pricing_rules.*";
-            $courier_pricing_rule_info = $this->common->retriever("courier_pricing_rules",$columns,$sql,$data);
-            if ($courier_pricing_rule_info){
-                $courier_pricing_rule_id = $courier_pricing_rule_info['id'];
-                $specifications_sql = "
-                where courier_pricing_rule_items.rule_id = :rule_id and 
-                courier_pricing_rule_items.active != :active order by courier_pricing_rule_items.unit asc";
-                $specifications_sql_data = array(
-                    ":rule_id" => $courier_pricing_rule_id,
-                    ":active" => 2
-                );
-                $specifications_sql_columns = "courier_pricing_rule_items.*";
-                $specifications = $this->common->retriever("courier_pricing_rule_items",$specifications_sql_columns,$specifications_sql,$specifications_sql_data,true);
-                $courier_pricing_rule_info['rule_items'] = $specifications;
-                return $courier_pricing_rule_info;
-            }
-            return array();
-        }
-        function courier_info($id){
-            $sql = " 
-              where couriers.id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "couriers.*";
-            $courier_pricing_rule_info = $this->common->retriever("couriers",$columns,$sql,$data);
-            if ($courier_pricing_rule_info){
-                $courier_pricing_rule_id = $courier_pricing_rule_info['id'];
-                $specifications_sql = "left join tags on tags.id = courier_areas.area 
-                left join courier_pricing_rules on courier_pricing_rules.id = courier_areas.rule 
-                where courier_areas.courier_id = :courier_id and 
-                courier_areas.active != :active";
-                $specifications_sql_data = array(
-                    ":courier_id" => $courier_pricing_rule_id,
-                    ":active" => 2
-                );
-                $specifications_sql_columns = "courier_areas.*,tags.tag as area_name,courier_pricing_rules.name as rule_name";
-                $specifications = $this->common->retriever("courier_areas",$specifications_sql_columns,$specifications_sql,$specifications_sql_data,true);
-                $courier_pricing_rule_info['areas'] = $specifications;
-                return $courier_pricing_rule_info;
-            }
-            return array();
-        }
-
-        function slider_info($id){
-            $sql = " 
-              where sliders.id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "sliders.*";
-            $slider_info = $this->common->retriever("sliders",$columns,$sql,$data);
-            if ($slider_info){
-                $slider_info['location_name'] = $this->common->readable_text($slider_info['location']);
-                $slider_id = $slider_info['id'];
-                //// support images
-                $sql = " where slider_id = :support_id order by priority asc";
-                $sql_data = array(
-                    ":support_id" => $slider_id,
-                );
-                $sql_columns = "slider_images.*";
-                $image_data = $this->common->retriever("slider_images",$sql_columns,$sql,$sql_data,true);
-                $slider_info['images'] = $image_data;
-
-                return $slider_info;
-            }
-            return array();
-        }
-        function get_slider($type){
-            $sql = " 
-              where sliders.location = :location and active = :active ";
-            $data = array(
-                ":location" => $type,
-                ":active" => 1,
-            );
-
-            $columns = "sliders.*";
-            $slider_info = $this->common->retriever("sliders",$columns,$sql,$data);
-            if ($slider_info){
-                $slider_info['location_name'] = $this->common->readable_text($slider_info['location']);
-                $slider_id = $slider_info['id'];
-                //// support images
-                $sql = " where slider_id = :support_id order by priority asc";
-                $sql_data = array(
-                    ":support_id" => $slider_id,
-                );
-                $sql_columns = "slider_images.*";
-                $image_data = $this->common->retriever("slider_images",$sql_columns,$sql,$sql_data,true);
-                $slider_info['images'] = $image_data;
-
-                return $slider_info;
-            }
-            return array();
-        }
-
-
-        function product_section_info($id,$all_data=false){
-            $sql = "
-              where product_sections.id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "product_sections.*";
-            $section_info = $this->common->retriever("product_sections",$columns,$sql,$data);
-            if ($section_info){
-                $section_info['layout_type_name'] = $this->common->readable_text($section_info['layout_type']);
-                if ($all_data){
-                    $section_ids = array($section_info['id']);
-
-                    $join_rule_ids = $this->common->sql_in_maker($section_ids);
-                    $section_blocks_sql = "left join controllers on controllers.user_id = product_section_blocks.description 
-                    where product_section_blocks.section_id in($join_rule_ids) and 
-                    product_section_blocks.active = :active order by product_section_blocks.priority asc";
-                    $section_blocks_sql_data = array(
-                        ":active" => 1
-                    );
-                    $section_blocks_sql_columns = "product_section_blocks.*,
-                    controllers.name as item_name,
-                    controllers.image as item_image
-                     
-                    ";
-                    $section_blocks = $this->common->retriever("product_section_blocks",$section_blocks_sql_columns,$section_blocks_sql,$section_blocks_sql_data,true);
-                    $section_info['blocks'] = $section_blocks;
-                }
-
-                return $section_info;
-            }
-            return array();
-        }
-        function simple_item_info($id){
-            $sql = "left join tags on tags.id = items.brand 
-              where items.item_id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "items.*,tags.tag as brand_name";
-            $section_info = $this->common->retriever("items",$columns,$sql,$data);
-            if ($section_info){
-                return $section_info;
-            }
-            return array();
-        }
-
-
-        function product_section_block_info($id){
-            $sql = "left join controllers on controllers.user_id = product_section_blocks.description 
-            left join branches on branches.branch_id = product_section_blocks.additional 
-            left join product_sections on product_sections.id = product_section_blocks.section_id 
-              where product_section_blocks.id = :id ";
-            $data = array(
-                ":id" => $id,
-            );
-
-            $columns = "product_section_blocks.*,controllers.image as item_image,controllers.name as item_name,branches.name as branch_name,
-            product_sections.block_per_line,controllers.member_id";
-            $section_info = $this->common->retriever("product_section_blocks",$columns,$sql,$data);
-            if ($section_info){
-                $section_info['block_type_name'] = $this->common->readable_text($section_info['block_type']);
-                return $section_info;
-            }
-            return array();
-        }
-
-
-        
-
-        function courier_pricing_rules(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $sql = " 
-              where courier_pricing_rules.active != :delete ";
-            $data = array(
-                ":delete" => 2,
-            );
-
-            $columns = "courier_pricing_rules.*";
-            $courier_pricing_rule_info = $this->common->retriever("courier_pricing_rules",$columns,$sql,$data,true);
-            if ($courier_pricing_rule_info){
-                $rule_ids = array();
-                foreach ($courier_pricing_rule_info as $rule){
-                    $rule_ids[] = $rule['id'];
-                }
-                $join_rule_ids = $this->common->sql_in_maker($rule_ids);
-                $specifications_sql = "
-                where courier_pricing_rule_items.rule_id in($join_rule_ids) and 
-                courier_pricing_rule_items.active != :active order by courier_pricing_rule_items.unit asc";
-                $specifications_sql_data = array(
-                    ":active" => 2
-                );
-                $specifications_sql_columns = "courier_pricing_rule_items.*";
-                $specifications = $this->common->retriever("courier_pricing_rule_items",$specifications_sql_columns,$specifications_sql,$specifications_sql_data,true);
-
-                foreach ($courier_pricing_rule_info as $index => $rule){
-                    $filter = $this->common->filter_in_array($specifications,array(
-                        "rule_id" => $rule['id']
-                    ));
-                    $courier_pricing_rule_info[$index]['rule_items'] = $filter;
-                }
-                $return_object['find_data'] = $courier_pricing_rule_info;
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function check_flash_sale($start_time,$end_time){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $sql = " 
-              where product_section_blocks.active != :delete and product_section_blocks.start_time = :start_time and product_section_blocks.end_time = :end_time and 
-              product_section_blocks.end_time > :current_time";
-            $data = array(
-                ":delete" => 2,
-                ":start_time" => $start_time,
-                ":end_time" => $end_time,
-                ":current_time" => $this->common->custom_time(),
-            );
-
-            $columns = "product_section_blocks.id";
-            $available = $this->common->retriever("product_section_blocks",$columns,$sql,$data);
-            if ($available){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-
-
-        function product_sections($all_data=true,$block_limit=10){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $sql = " 
-              where product_sections.active = :active order by priority asc";
-            $data = array(
-                ":active" => 1,
-            );
-
-            $columns = "product_sections.*";
-            $product_sections = $this->common->retriever("product_sections",$columns,$sql,$data,true);
-            if ($product_sections){
-                if ($all_data){
-                    $section_ids = array();
-                    foreach ($product_sections as $rule){
-                        $section_ids[] = $rule['id'];
-                    }
-                    $join_rule_ids = $this->common->sql_in_maker($section_ids);
-                    $section_blocks_sql = "left join controllers on controllers.user_id = product_section_blocks.description 
-                    where product_section_blocks.section_id in($join_rule_ids) and 
-                    product_section_blocks.active = :active and (product_section_blocks.end_time = :empty_time or product_section_blocks.end_time > :current_time) 
-                    order by product_section_blocks.priority asc";
-                    $section_blocks_sql_data = array(
-                        ":active" => 1,
-                        ":empty_time" => "0000-00-00",
-                        ":current_time" => $this->common->custom_time()
-                    );
-                    $section_blocks_sql_columns = "product_section_blocks.*,controllers.member_id,
-                    controllers.name as item_name,
-                    controllers.image as item_image,
-                    controllers.active as item_active_status
-                     
-                    ";
-                    $section_blocks = $this->common->retriever("product_section_blocks",$section_blocks_sql_columns,$section_blocks_sql,$section_blocks_sql_data,true);
-
-                    foreach ($product_sections as $index => $rule){
-                        $filter = $this->common->filter_in_array($section_blocks,array(
-                            "section_id" => $rule['id']
-                        ));
-                        $available_blocks = array();
-                        foreach ($filter as $block_index => $block){
-                            if ($block['block_type'] == "item"){
-                                if ($block['item_active_status'] == 1){
-                                    $available_blocks[] = $block;
-                                }
-                            }
-                            else{
-                                $available_blocks[] = $block;
-                            }
-                        }
-                        if ($block_limit and $available_blocks){
-                            $available_blocks = array_slice($available_blocks, 0, $block_limit);
-                        }
-                        $product_sections[$index]['blocks'] = $available_blocks;
-                        $product_sections[$index]['block_per_line_sm'] = round($rule['block_per_line'] / 2);
-                    }
-                }
-
-                $return_object['find_data'] = $product_sections;
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-        function couriers(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $sql = " 
-              where couriers.active = :active ";
-            $data = array(
-                ":active" => 1,
-            );
-
-            $columns = "couriers.*";
-            $courier = $this->common->retriever("couriers",$columns,$sql,$data,true);
-            if ($courier){
-                $courier_ids = array();
-                foreach ($courier as $rule){
-                    $courier_ids[] = $rule['id'];
-                }
-                $join_courier_ids = $this->common->sql_in_maker($courier_ids);
-                $courier_areas_sql = "left join tags on tags.id = courier_areas.area 
-                where courier_areas.courier_id in($join_courier_ids) and 
-                courier_areas.active != :active";
-                $courier_areas_sql_data = array(
-                    ":active" => 2
-                );
-                $courier_areas_sql_columns = "courier_areas.*,tags.tag as area_name";
-                $courier_areas = $this->common->retriever("courier_areas",$courier_areas_sql_columns,$courier_areas_sql,$courier_areas_sql_data,true);
-
-                foreach ($courier as $index => $rule){
-                    $filter = $this->common->filter_in_array($courier_areas,array(
-                        "courier_id" => $rule['id']
-                    ));
-                    $courier[$index]['areas'] = $filter;
-                }
-                $return_object['find_data'] = $courier;
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-
-
 
 
         function user_wise_item($user_id,$item_id,$document_type){
@@ -7830,134 +7201,6 @@
             return $return_object;
         }
 
-        function estimate_customer_vendors($user_type,$keyword,$limit=0){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if ($user_type == "customer" or $user_type == "vendor"  or $user_type == "ware_house"){
-                    $id_type = $this->common->id_type($user_type);
-                    $branch_id = $this->common->logged_branch_id();
-                    $sql = " left join global_patients on global_patients.receiver_id = customer_vendors.user_id 
-                     where customer_vendors.active = :active and 
-                    (
-                    customer_vendors.name like :name_keyword or 
-                    customer_vendors.mobile like :mobile_keyword or 
-                    customer_vendors.birth_date like :birth_date_keyword 
-                    ) ";
-
-
-                    $sql_data = array(
-                        ":active" => 1,
-                        ":name_keyword" => "%".$keyword."%",
-                        ":mobile_keyword" => "%".$keyword."%",
-                        ":birth_date_keyword" => "%".$keyword."%",
-                    );
-                    if ($user_type != "ware_house"){
-                        $sql .= " and customer_vendors.user_id like :user_id ";
-                        $sql_data[':user_id'] = $id_type."%";
-                    }
-                    else{
-                        $sql .= " and customer_vendors.ware_house_type != :empty ";
-                        $sql_data[':empty'] = "";
-                    }
-
-
-                    if ($this->common->logged_user_type() == "seller"){
-                        $sql .= " and (customer_vendors.branch_id = :branch_id or global_patients.doctor_id = :doctor_id) ";
-                        $sql_data[':branch_id'] = $this->common->logged_branch_id();
-                        $sql_data[':doctor_id'] = $this->common->logged_user_id();
-                    }
-
-                    if (isset($_REQUEST['user_id'])){
-                        $sql .= " and customer_vendors.user_id = :user_id ";
-                        $sql_data[':user_id'] = $_REQUEST['user_id'];
-                    }
-
-                    if (!$limit){
-                        $sql .= " limit 100 ";
-                    }
-                    else{
-                        $sql .= " limit $limit ";
-                    }
-
-
-                    $columns = "customer_vendors.*";
-                    $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
-                    $i = 0;
-                    foreach($customer_vendors as $user){
-                        $user_id = $user['user_id'];
-                        $id_type = $this->common->id_type_name($user_id);
-                        $customer_vendors[$i]["user_type"] = $id_type;
-                        $customer_vendors[$i]['age'] = $user['birth_date'];
-                        $customer_vendors[$i]['gender'] = $this->common->readable_text($user['gender']);
-
-                        $i++;
-                    }
-                    $return_object['find_data'] = $customer_vendors;
-                }
-                else{
-                    $id_type = $this->common->id_type($user_type);
-                    $branch_id = $this->common->logged_branch_id();
-                    $sql = " '  
-                     where controllers.active = :active and 
-                    (
-                    controllers.member_id like :member_keyword or 
-                    controllers.name like :name_keyword or 
-                    controllers.mobile like :mobile_keyword 
-                    ) and 
-                    last_updates.id is null and 
-                    controllers.user_id like :user_id limit 100";
-                    $sql_data = array(
-                        ":active" => 1,
-                        ":member_keyword" => "%".$keyword."%",
-                        ":name_keyword" => "%".$keyword."%",
-                        ":mobile_keyword" => "%".$keyword."%",
-                        ":user_id" => $id_type."%",
-                    );
-                    $columns = "controllers.*";
-                    $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-                    $i = 0;
-                    foreach($controllers as $user){
-                        $user_id = $user['user_id'];
-                        $id_type = $this->common->id_type_name($user_id);
-                        $controllers[$i]["user_type"] = $id_type;
-                        $i++;
-                    }
-                    $return_object['find_data'] = $controllers;
-                }
-                
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-        function customer_by_controller($controller_id){
-            $sql = " left join tags on tags.id = customer_vendors.area 
-            left join controllers on controllers.user_id = customer_vendors.sales_person 
-            left join tags as ware_house_info on ware_house_info.id = customer_vendors.ware_house_type 
-             where customer_vendors.controller_id = :controller_id  
-            ";
-
-            $sql_data = array(
-                ":controller_id" => $controller_id,
-            );
-
-            $columns = "customer_vendors.*,customer_vendors.ware_house_type as ware_house_type_id,tags.tag as area_name,ware_house_info.tag as ware_house_type,
-                controllers.name as sales_person_name";
-            $customer = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data);
-            if ($customer){
-                return $customer;
-            }
-            return array();
-
-
-        }
 
         function estimate_sub_domains($keyword){
             $return_object = array(
@@ -8228,8 +7471,7 @@
                 items.alternate_name,items.item_id,items.category,items.selling_price,items.purchase_price,items.offer_price,
                 items.vat_type,items.vat_amount,items.sale_labor_cost_type,items.sale_labor_cost_amount,items.purchase_labor_cost_type,
                 items.purchase_labor_cost_amount,items.sale_commission_type,items.sale_commission_amount,items.purchase_commission_type,
-                items.purchase_commission_amount,items.tax_account_id,items.bangla_item_name,category_info.name as category_name,
-                items.weight_per_unit";
+                items.purchase_commission_amount,items.tax_account_id,items.bangla_item_name,category_info.name as category_name";
                 $items = $this->common->retriever("branch_items",$columns,$sql,$sql_data,true);
                 $user_wise_data = array();
                 if ($items){
@@ -8403,372 +7645,6 @@
 
 
         }
-        function estimate_tags($keyword,$type,$skip=0,$parent_ids=""){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $keyword = trim($keyword);
-                if (gettype($parent_ids) != 'array'){
-                    $parent_ids = explode(",",$parent_ids);
-                }
-                $join_parent_ids = $this->common->sql_in_maker($parent_ids);
-                
-                $sql = " 
-                 where tags.active = :active and tags.type = :type and 
-                (
-                tags.tag like :keyword 
-                ) 
-                ";
-
-                $sql_data = array(
-                    ":active" => 1,
-                    ":type" => $type,
-                    ":keyword" => "%".$keyword."%",
-                );
-                if ($join_parent_ids){
-                    $sql .= " and tags.parent_id in($join_parent_ids) ";
-                }
-                if ($this->common->logged_user_type() == "seller"){
-                    $sql .= " and tags.user_id = :user_id ";
-                    $sql_data[':user_id'] = $this->common->logged_user_id();
-                }
-                $limit = 100;
-                $sql .= " order by tags.id desc limit $skip,$limit ";
-
-                $columns = "tags.*";
-                $tags = $this->common->retriever("tags",$columns,$sql,$sql_data,true);
-                $return_object['find_data'] = $tags;
-                $return_object['status'] = 1;
-                $return_object['limit'] = $limit;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-
-        function specialities(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $sql = " left join specialities on specialities.speciality = tags.id  
-                 where tags.active = :active and tags.type = :type 
-                ";
-
-                $sql_data = array(
-                    ":active" => 1,
-                    ":type" => "speciality",
-                );
-                $sql .= " group by tags.tag ";
-
-                $columns = "tags.*,count(tags.id) as total";
-                $tags = $this->common->retriever("tags",$columns,$sql,$sql_data,true);
-                $return_object['find_data'] = $tags;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-
-        function estimate_drugs($keyword,$skip=0,$parent_ids=""){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $join_parent_ids = "";
-                $keyword = trim($keyword);
-                if($parent_ids){
-                    if (gettype($parent_ids) != 'array'){
-                        $parent_ids = explode(",",$parent_ids);
-                    }
-                    $join_parent_ids = $this->common->sql_in_maker($parent_ids);
-                }
-
-                $sql = " left join tags as genetic  on genetic.id = drugs.genetic_name 
-                left join tags as drug_type on drug_type.id = drugs.drug_type 
-                left join tags as company on company.id = drugs.company_name  
-                 where drugs.active = :active and 
-                (
-                drugs.name like :keyword 
-                ) 
-                ";
-
-
-                $sql_data = array(
-                    ":active" => 1,
-                    ":keyword" => "%".$keyword."%",
-                );
-                if ($join_parent_ids){
-                    $sql .= " and drugs.parent_id in($join_parent_ids) ";
-                }
-                if (isset($_REQUEST['drug_ids'])){
-                    if (gettype($_REQUEST['drug_ids']) != 'array'){
-                        $_REQUEST['drug_ids'] = explode(",",$_REQUEST['drug_ids']);
-                    }
-                    $join_drug_ids = $this->common->sql_in_maker($_REQUEST['drug_ids']);
-                    $sql .= " and drugs.drug_id in($join_drug_ids) ";
-                }
-
-                if ($this->common->logged_user_type() == "seller"){
-                    $sql .= " and (drugs.user_id = :user_id or drugs.global = :global) ";
-                    $sql_data[':user_id'] = $this->common->logged_user_id();
-                    $sql_data[':global'] = 1;
-                }
-                $limit = 100;
-                $sql .= " limit $skip,$limit ";
-
-                $columns = "drugs.*,genetic.tag as genetic_name,drug_type.tag as drug_type,company.tag as company_name";
-                $drugs = $this->common->retriever("drugs",$columns,$sql,$sql_data,true);
-
-                $drug_ids = array();
-                foreach ($drugs as $drug){
-                    $drug_ids[] = $drug['drug_id'];
-                }
-                $join_drug_ids = $this->common->sql_in_maker($drug_ids);
-                $sql = "left join tags on tags.id =  drug_strengths.strength 
-                where drug_strengths.drug_id in($join_drug_ids) and drug_strengths.active != :delete";
-                $strengths = $this->common->retriever("drug_strengths","tags.tag as strength,tags.id,drug_strengths.drug_id",$sql,array(
-                    ":delete" => 2
-                ),true);
-
-                // drug type assign
-                $sql = "left join tags on tags.id =  drug_types.drug_type 
-                where drug_types.drug_id in($join_drug_ids) and drug_types.active != :delete";
-                $drug_types = $this->common->retriever("drug_types","tags.tag as drug_type,tags.id,drug_types.drug_id",$sql,array(
-                    ":delete" => 2
-                ),true);
-                // last update assign
-                $sql = "
-                where source in($join_drug_ids) and user_row_id = :user_id and type = :type ";
-                $last_updates = $this->common->retriever("last_updates","last_updates.*",$sql,array(
-                    ":type" => "drug_info",
-                    ":user_id" => $this->common->logged_user_id(),
-                ),true);
-
-                foreach ($drugs as $index => $drug){
-                    $drugs[$index]['drug_types'] = $this->common->filter_in_array($drug_types,array("drug_id" => $drug['drug_id']));
-
-                    $drugs[$index]['strengths'] = $this->common->filter_in_array($strengths,array("drug_id" => $drug['drug_id']));
-
-
-                    $filter_last_update = $this->common->filter_in_array($last_updates,array("source" => $drug['drug_id']));
-                    $drugs[$index]['last_update'] = array();
-                    foreach ($filter_last_update as $item){
-                        $drugs[$index]['last_update'][$item['type_option']] = $item['value'];
-                    }
-                    if (!$filter_last_update){
-                        $drugs[$index]['last_update'] = array(
-                            "strength" => "",
-                            "drug_type" => "",
-                            "frequency" => "",
-                            "serving" => "",
-                            "serving_type" => "",
-                            "note" => "",
-                        );
-                    }
-
-                }
-
-
-                
-                $return_object['find_data'] = $drugs;
-                $return_object['status'] = 1;
-                $return_object['limit'] = $limit;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-        function estimate_controllers($keyword,$skip=0,$controller_type=null){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $keyword = trim($keyword);
-
-                $sql = " left join specialities on specialities.user_id = controllers.user_id 
-                left join tags on tags.id = specialities.speciality  
-                left join tags as designation_info on designation_info.id = controllers.designation 
-                 where controllers.active = :active and 
-                (
-                controllers.name like :name_keyword or 
-                controllers.expert like :expert_keyword or 
-                controllers.mobile like :mobile_keyword or 
-                controllers.member_id like :member_keyword or 
-                tags.tag like :tag_keyword 
-                ) 
-                ";
-
-
-                $sql_data = array(
-                    ":active" => 1,
-                    ":name_keyword" => "%".$keyword."%",
-                    ":expert_keyword" => "%".$keyword."%",
-                    ":mobile_keyword" => "%".$keyword."%",
-                    ":tag_keyword" => "%".$keyword."%",
-                    ":member_keyword" => "%".$keyword."%",
-                );
-
-                if (isset($_REQUEST['controller_ids'])){
-                    if (gettype($_REQUEST['controller_ids']) != 'array'){
-                        $_REQUEST['controller_ids'] = explode(",",$_REQUEST['controller_ids']);
-                    }
-                    $join_controller_ids = $this->common->sql_in_maker($_REQUEST['controller_ids']);
-                    $sql .= " and controllers.user_id in($join_controller_ids) ";
-                }
-                if ($controller_type){
-                    $sql .= " and controllers.user_id like :user_id ";
-                    $sql_data[':user_id'] = $this->common->id_type($controller_type)."%";
-                }
-
-                $limit = 100;
-                $sql .= " group by controllers.id ";
-                $sql .= " limit $skip,$limit ";
-
-                $columns = "controllers.*,designation_info.tag as designation";
-                $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-
-                $controller_ids = array();
-                foreach ($controllers as $controller){
-                    $controller_ids[] = $controller['user_id'];
-                }
-                $join_controller_ids = $this->common->sql_in_maker($controller_ids);
-                $sql = "left join tags on tags.id =  specialities.speciality  
-                where specialities.user_id in($join_controller_ids) and specialities.active != :delete";
-                $specialities = $this->common->retriever("specialities","tags.tag,specialities.user_id",$sql,array(
-                    ":delete" => 2
-                ),true);
-
-                foreach ($controllers as $index => $controller){
-                    $sps = array();
-                    $filter = $this->common->filter_in_array($specialities,array(
-                        "user_id" => $controller['user_id']
-                    ));
-                    foreach ($filter as $item){
-                        $sps[] = $item['tag'];
-                    }
-                    $controllers[$index]['speciality'] = join(", ",$sps);
-                }
-                $return_object['find_data'] = $controllers;
-                $return_object['status'] = 1;
-                $return_object['limit'] = $limit;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-        function controllers_by_member_id($member_ids){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if(gettype($member_ids) != "array"){
-                    $member_ids = explode(",",$member_ids);
-                }
-                $join_member_ids = $this->common->sql_in_maker($member_ids);
-                $sql = "  where controllers.member_id in($join_member_ids) 
-                 
-                ";
-
-                $sql_data = array();
-
-
-
-
-                $columns = "controllers.name,controllers.image,controllers.member_id";
-                $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-
-                $return_object['find_data'] = $controllers;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-        }
-        function controllers_by_user_id($user_ids){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if(gettype($user_ids) != "array"){
-                    $user_ids = explode(",",$user_ids);
-                }
-                $join_user_ids = $this->common->sql_in_maker($user_ids);
-                $sql = "  where controllers.user_id in($join_user_ids) 
-                 
-                ";
-
-                $sql_data = array();
-
-
-
-
-                $columns = "controllers.name,controllers.image,controllers.user_id";
-                $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-
-                $return_object['find_data'] = $controllers;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-        }
-        
-        function online_status_check($user_ids){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if(gettype($user_ids) != "array"){
-                    $user_ids = explode(",",$user_ids);
-                }
-                $join_user_ids = $this->common->sql_in_maker($user_ids);
-                $sql = "  where controllers.user_id in($join_user_ids) and 
-                 controllers.online_expire >= :current_time
-                ";
-
-                $sql_data = array(
-                    ":current_time" => $this->common->custom_time()
-                );
-
-                $columns = "controllers.user_id,controllers.online";
-                $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-
-                $return_object['find_data'] = $controllers;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-        }
-
 
         function ware_houses(){
             $return_object = array(
@@ -8777,10 +7653,9 @@
                 "messages" => array()
             );
             $sql = "left join tags on tags.id = customer_vendors.ware_house_type 
-            where customer_vendors.active != :active and customer_vendors.ware_house_type != :empty";
+            where customer_vendors.active != :active and tags.id is not null ";
             $data = array(
                 ":active" => 2,
-                ":empty" => "",
             );
             $columns = "customer_vendors.*,tags.tag as center_type";
             $ware_house_info = $this->common->retriever("customer_vendors",$columns,$sql,$data,true);
@@ -9670,7 +8545,6 @@
             }
             return $info;
         }
-
         function sms_account_data(){
             $info = array(
                 'bank_reconciliation' => 0,
@@ -9728,208 +8602,6 @@
             $count = $common->data_counter("notifications","id",$sql,$sql_data);
             return $count;
         }
-
-        function wallet_data(){
-            $info = array(
-                'bank_reconciliation' => 0,
-                'bank_reconciliation_type' => "",
-                'balance' => 0,
-            );
-            $logged_user_id = $this->common->logged_user_id();
-            $account_info = $this->get_customer_by_controller($logged_user_id);
-            if ($account_info){
-                $info['balance'] = $account_info['balance'];
-                $sql = "left join documents on documents.id = receipts.document_row_id 
-                where documents.type = :type and documents.type_option = :type_option and documents.active != :delete and 
-                documents.branch_id = :branch_id and receipts.bank_reconciliation = :pending and receipts.receiver_id = :receiver_id 
-                ";
-                $columns = "receipts.bank_reconciliation,receipts.bank_reconciliation_type";
-                $reconciliation_data = $this->common->retriever("receipts",$columns,$sql,array(
-                    ":type" => "receipt",
-                    ":type_option" => "collection",
-                    ":branch_id" => "public",
-                    ":pending" => 1,
-                    ":delete" => 2,
-                    ":receiver_id" => $account_info['user_id'],
-                ));
-                if ($reconciliation_data){
-                    $info['bank_reconciliation'] = $reconciliation_data['bank_reconciliation'];
-                    $info['bank_reconciliation_type'] = $reconciliation_data['bank_reconciliation_type'];
-                }
-
-            }
-
-            return $info;
-        }
-
-        function call_possibility_check($doctor_id,$branch_id){
-            $info = array(
-                'status' => 0,
-                'errors' => array(),
-                'messages' => array(),
-            );
-            $logged_user_id = $this->common->logged_user_id();
-            $account_info = $this->get_customer_by_controller($logged_user_id);
-            if ($account_info){
-                $info['balance'] = $account_info['balance'];
-                $doctor_info = $this->common->retriever('branches',"consultation_fee",
-                    "where incharge_person=:incharge_person and branch_id=:branch_id",
-                    array(
-                        ":branch_id" => $branch_id,
-                        ":incharge_person" => $doctor_id
-                    ));
-                if ($doctor_info){
-                    if ($doctor_info['consultation_fee'] <= $account_info['balance']){
-                        $info['status'] = 1;
-                    }
-                }
-            }
-            return $info;
-        }
-
-
-        function store_wallet_data(){
-            $info = array(
-                'bank_reconciliation' => 0,
-                'bank_reconciliation_type' => "",
-                'balance' => 0,
-            );
-            $logged_branch_id = $this->common->logged_branch_id();
-            $account_info = $this->branch_info($logged_branch_id);
-            if ($account_info){
-                $info['balance'] = $account_info['balance'];
-                $sql = "where store_withdrawals.branch_id = :branch_id and store_withdrawals.active = :pending";
-                $columns = "store_withdrawals.id";
-                $reconciliation_data = $this->common->retriever("store_withdrawals",$columns,$sql,array(
-                    ":branch_id" => $logged_branch_id,
-                    ":pending" => 0,
-                ));
-                if ($reconciliation_data){
-                    $info['bank_reconciliation'] = 1;
-                }
-
-            }
-
-            return $info;
-        }
-
-
-        function wallet_flow_requirement_data(){
-            $info = array(
-                'customer_id' => $this->common->logged_customer_id(),
-                'account_id' => $this->account_receivable_account_id(),
-            );
-
-            return $info;
-        }
-        function store_wallet_flow_requirement_data(){
-            $info = array(
-                'branch_id' => $this->common->logged_branch_id(),
-                'account_ids' => array(),
-            );
-            $template = $this->store_account_template();
-            if (isset($template['store_account_template'])){
-                foreach ($template['store_account_template'] as $t_data){
-                    if ($t_data['parent'] == "store_account"){
-                        $info['account_ids'] = $t_data['store_account_flow'];
-                    }
-                }
-            }
-
-            return $info;
-        }
-
-
-        function wallet_recharge_account_id(){
-            $account_id = 0;
-            if (isset($_SESSION['wallet_recharge_account_id'])){
-                $account_id = $_SESSION['wallet_recharge_account_id'];
-            }
-            else{
-                $accounts_types_data = $this->accounts_types_data(false);
-                if (isset($accounts_types_data['find_data'])){
-                    foreach ($accounts_types_data['find_data'] as $account){
-                        if (strtolower($account['grand_parent_name']) == 'income' and strtolower($account['parent_name']) == 'advance collection' and strtolower($account['name']) == 'wallet recharge'){
-                            $account_id = $account['id'];
-                            $_SESSION['wallet_recharge_account_id'] = $account_id;
-                            break;
-                        }
-                    }
-                }
-
-            }
-
-            return $account_id;
-        }
-
-        function call_account_id(){
-            $account_id = 0;
-            if (isset($_SESSION['call_account_id'])){
-                $account_id = $_SESSION['call_account_id'];
-            }
-            else{
-                $accounts_types_data = $this->accounts_types_data(false);
-                if (isset($accounts_types_data['find_data'])){
-                    foreach ($accounts_types_data['find_data'] as $account){
-                        if (strtolower($account['grand_parent_name']) == 'income' and strtolower($account['parent_name']) == 'service income' and strtolower($account['name']) == 'call'){
-                            $account_id = $account['id'];
-                            $_SESSION['call_account_id'] = $account_id;
-                            break;
-                        }
-                    }
-                }
-
-            }
-
-            return $account_id;
-        }
-
-        function store_withdrawal_account_id(){
-            $account_id = 0;
-            if (isset($_SESSION['store_withdrawal_account_id'])){
-                $account_id = $_SESSION['store_withdrawal_account_id'];
-            }
-            else{
-                $accounts_types_data = $this->accounts_types_data(false);
-                if (isset($accounts_types_data['find_data'])){
-                    foreach ($accounts_types_data['find_data'] as $account){
-                        if (strtolower($account['grand_parent_name']) == 'expenses' and strtolower($account['parent_name']) == 'withdrawal' and strtolower($account['name']) == 'store withdrawal'){
-                            $account_id = $account['id'];
-                            $_SESSION['store_withdrawal_account_id'] = $account_id;
-                            break;
-                        }
-                    }
-                }
-
-            }
-
-            return $account_id;
-        }
-
-        function account_receivable_account_id(){
-            $account_id = 0;
-            if (isset($_SESSION['account_receivable_account_id'])){
-                $account_id = $_SESSION['account_receivable_account_id'];
-            }
-            else{
-                $accounts_types_data = $this->accounts_types_data(false);
-                if (isset($accounts_types_data['find_data'])){
-                    foreach ($accounts_types_data['find_data'] as $account){
-                        if (strtolower($account['grand_parent_name']) == 'assets' and strtolower($account['parent_name']) == 'expected payments from customers' and strtolower($account['name']) == 'accounts receivable'){
-                            $account_id = $account['id'];
-                            $_SESSION['account_receivable_account_id'] = $account_id;
-                            break;
-                        }
-                    }
-                }
-
-            }
-
-            return $account_id;
-        }
-
-
-
         function other_total_unread_notification(){
             $user_id = "xxxx";
             $sql = "where user_id = :user_id and read_status = :read_status";
@@ -9980,21 +8652,21 @@
             }
             return $info;
         }
-        function cart_items($branch_item_ids){
-            $branch_item_ids = explode(",",$branch_item_ids);
+        function cart_items($item_ids){
+            $item_ids = explode(",",$item_ids);
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
                 "messages" => array()
             );
             try{
-                $join = $this->common->sql_in_maker($branch_item_ids);
+                $join = $this->common->sql_in_maker($item_ids);
                 $sql = "inner join branch_items on branch_items.item_id = items.item_id 
-                 where items.active != :active and branch_items.branch_item_id in($join)";
+                 where items.active != :active and items.item_id in($join)";
                 $sql_data = array(
                     ":active" => 2,
                 );
-                $columns = "items.*,branch_items.stock,branch_items.branch_item_id";
+                $columns = "items.*,branch_items.stock";
                 $finds = $this->common->retriever("items",$columns,$sql,$sql_data,true);
 
                 // merge units data
@@ -10004,37 +8676,19 @@
                     $items_ids[] = $item_id;
 
                 }
-                $join_item_ids = $this->common->sql_in_maker($items_ids);
+                $join_item_ids = $this->common->sql_in_maker($item_ids);
                 $unit_sql = "where item_id in($join_item_ids) and active != :active";
                 $unit_sql_data = array(
                     ":active" => 2
                 );
                 $unit_data = $this->common->retriever("item_units","*",$unit_sql,$unit_sql_data,true);
-                // bonus rules
-                $bonus_rules_sql = "left join items on items.item_id = item_promotion_rules.item_id 
-                    where item_promotion_rules.item_id in($join_item_ids) and item_promotion_rules.active != :delete and items.start_time <= :time_1 and items.end_time >= :time_2 ";
-                $bonus_rules = $this->common->retriever("item_promotion_rules","item_promotion_rules.*",$bonus_rules_sql,array(
-                    ":delete" => 2,
-                    ":time_1" => $this->common->custom_time(),
-                    ":time_2" => $this->common->custom_time(),
-                ),true);
-
-
-                foreach($finds as $index => $item){
+                foreach($items_ids as $index => $item_id){
                     $filter_keys = array(
-                        "item_id" => $item['item_id']
+                        "item_id" => $item_id
                     );
                     $filter = $this->common->filter_in_array($unit_data,$filter_keys);
                     $finds[$index]["units"] = $filter;
-
-                    $item_bonus_rules = $this->common->filter_in_array($bonus_rules,array(
-                        "item_id" => $item['item_id']
-                    ));
-                    $item_bonus_rules = $this->common->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
-                    $finds[$index]["bonus_rules"] = $item_bonus_rules;
                 }
-
-
 
 
                 $return_object['find_data'] = $finds;
@@ -10120,7 +8774,7 @@
             }
             return $return_object;
         }
-        function other_link(){
+        function qna(){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
@@ -10128,12 +8782,12 @@
             );
             try{
                 $sql = "
-                 where other_link.active = :active";
+                 where qna.active = :active";
                 $sql_data = array(
                     ":active" => 1,
                 );
-                $columns = "other_link.*";
-                $finds = $this->common->retriever("other_link",$columns,$sql,$sql_data,true);
+                $columns = "qna.*";
+                $finds = $this->common->retriever("qna",$columns,$sql,$sql_data,true);
                 $return_object['find_data'] = $finds;
                 $return_object['status'] = 1;
             }catch (Exception $exception){
@@ -10141,17 +8795,6 @@
             }
             return $return_object;
         }
-        function menu(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array(),
-                "find_data" => array()
-            );
-
-            return $return_object;
-        }
-        
         function about_page_videos(){
             $return_object = array(
                 "status" => 0,
@@ -10271,8 +8914,7 @@
                 "messages" => array(),
                 "features" => array(),
                 "teams" => array(),
-                "other_link" => array(),
-                "menu" => array(),
+                "qna" => array(),
                 "about_page_videos" => array(),
                 "price_calculation_data" => $this->initial_data->price_calculation_requirement(),
                 "software_info" => array(),
@@ -10291,15 +8933,10 @@
                 $return_object['features'] = $features['find_data'];
             }
 
-            $other_link = $this->other_link();
-            if (isset($other_link['find_data'])){
-                $return_object['other_link'] = $other_link['find_data'];
+            $qna = $this->qna();
+            if (isset($qna['find_data'])){
+                $return_object['qna'] = $qna['find_data'];
             }
-            $menu = $this->menu();
-            if (isset($menu['find_data'])){
-                $return_object['menu'] = $menu['find_data'];
-            }
-            
 
             $about_page_videos = $this->about_page_videos();
             if (isset($about_page_videos['find_data'])){
@@ -10342,6 +8979,11 @@
                     ":accounts_map" => $accounts_map,
                     ":source_type" => "account",
                 );
+
+                if(!$with_quantity_accounts){
+                    $sql .= " and map_sources.advance_type != :advance_type ";
+                    $sql_data[':advance_type'] = "branch_item";
+                }
                 $columns = "map_sources.*,parent.name as parent_name,grand_parent.name as grand_parent_name";
                 $accounts_data = $this->common->retriever("map_sources",$columns,$sql,$sql_data,true);
                 if (!$with_quantity_accounts){
@@ -10466,22 +9108,6 @@
 
             return $id;
         }
-        function reserve_stock_category_id(){
-            $id = 0;
-            $accounts_sub_categories = $this->accounts_sub_categories_data();
-            if (isset($accounts_sub_categories['find_data'])){
-                $accounts_sub_categories = $accounts_sub_categories['find_data'];
-                foreach ($accounts_sub_categories as $category){
-                    if (strtolower($category['name']) == 'reserve stock' and strtolower($category['parent_name']) == 'assets'){
-                        $id = $category['id'];
-                        break;
-                    }
-                }
-            }
-
-            return $id;
-        }
-
 
 
 
@@ -10523,6 +9149,7 @@
             $accounts = $this->common->retriever("map_sources",$columns,$sql,$sql_data,true);
             return $accounts;
         }
+
         function report_data_by_account_param($account_names,$start_date,$end_date,$account_ids=false,$names_is_parents=false,$branch_id="",$amount_as_negative=true,$user_id="",$options=array(),$report_type=""){
             $result = array();
             $default_options = array(
@@ -10531,15 +9158,20 @@
                 "by_time" => false,
                 "document_id" => null,
                 "ending_balance_calculate" => true,
+                "accounts_id_unique" => true,
+                "with_delete_document" => false
             );
             $options = array_merge($default_options,$options);
-            $sql = " inner join documents on documents.document_id = accounts.document_id and documents.active = '1' 
+            $without_delete_document = " and documents.active = '1' ";
+            if ($options['with_delete_document']){
+                $without_delete_document = "";
+            }
+            $sql = " left join documents on documents.document_id = accounts.document_id $without_delete_document
                 
                 left join map_sources on accounts.account_source = map_sources.id and map_sources.active = '1' 
                 left join map_sources as parent on parent.id = map_sources.parent_id 
                 left join map_sources as grand_parent on grand_parent.id = parent.parent_id 
                 left join map_sources as document_sources on accounts.document_source  = document_sources.id 
-                left join map_sources as document_source_parent on document_sources.parent_id  = document_source_parent.id 
                 
                 where accounts.id > :initial_id and accounts.amount != :empty_amount 
                 
@@ -10571,7 +9203,7 @@
             else{
                 if ($account_ids){
                     $join_names = $this->common->sql_in_maker($account_names);
-                    $sql .= " and map_sources.id in($join_names) ";
+                    $sql .= " and accounts.account_source in($join_names) ";
                 }
                 else{
                     $join_names = $this->common->sql_in_maker($account_names);
@@ -10617,16 +9249,74 @@
                 $sql .= " and accounts.document_id = :document_id ";
                 $sql_data[':document_id'] = $options['document_id'];
             }
-            $sql .= " group by accounts.id ";
-//            $sql .= " order by accounts.id desc ";
+
+            if ($options['accounts_id_unique']){
+                $sql .= " group by accounts.id ";
+            }
+            $sql .= " having document_found = 'yes'";
+
 
             $columns = "accounts.*,map_sources.name,document_sources.transaction_type,map_sources.parent_id,
-                parent.name as parent_name,grand_parent.name as grand_parent_name,document_source_parent.comment as transaction_name,
+                parent.name as parent_name,grand_parent.name as grand_parent_name,document_sources.name as transaction_name,
                 documents.member_id as document_member_id,documents.type_option as document_type_option,documents.type as document_type,
-                accounts.note as event_comment";
+                accounts.note as event_comment,documents.active as document_status,documents.id as document_row_id,
+                case when documents.id is null then 'no' else 'yes' end as document_found 
+                ";
             $result = $this->common->retriever("accounts",$columns,$sql,$sql_data,true);
 
-            $customize_list = array();
+
+            if ($options['with_delete_document']){
+                $delete_document_list = array();
+                $delete_document_ids = array();
+                foreach ($result as $index => $item){
+                    if ($item['document_status'] == 2){
+                        $delete_document_list[] = $item;
+                        $delete_document_ids[] = $item['document_row_id'];
+                    }
+
+                }
+
+                if ($delete_document_ids){
+                    $possible_action_keys = array();
+                    $document_types = $this->initial_data->document_types("");
+                    foreach ($document_types as $document_type){
+                        foreach ($document_type['options'] as $option){
+                            $possible_action_keys[] = "delete_".$option['label'];
+                        }
+                    }
+
+                    $join_possible_keys = $this->common->sql_in_maker(array_unique($possible_action_keys));
+                    $join_document_ids = $this->common->sql_in_maker(array_unique($delete_document_ids));
+                    $delete_sql = "left join documents on documents.document_id = activities.affected_id
+                    where documents.id in($join_document_ids) and documents.id is not null and activities.action in($join_possible_keys)
+                    ";
+                    $delete_activities = $this->common->retriever("activities","activities.time,documents.id",$delete_sql,array(
+
+                    ),true);
+                    $transaction_type_setter = array(
+                        "credit" => "debit",
+                        "debit" => "credit"
+                    );
+                    foreach ($delete_document_list as $item){
+                        $item['transaction_type'] = $transaction_type_setter[$item['transaction_type']];
+                        $time = $item['time'];
+                        $filter_delete = $this->common->filter_in_array($delete_activities,array(
+                            "id" => $item['document_row_id']
+                        ),false);
+                        if ($filter_delete){
+                            $time = $filter_delete['time'];
+                        }
+                        $item['time'] = $time;
+                        $item['transaction_name'] = $item['transaction_name']."(Delete)";
+                        if ($item['event_comment']){
+                            $item['event_comment'] = $item['event_comment']."(Delete)";
+                        }
+
+                        $result[] = $item;
+                    }
+                }
+            }
+
             foreach ($result as $index => $item){
                 $amount = $item['amount'];
                 $transaction_type = $item['transaction_type'];
@@ -10635,14 +9325,13 @@
                         $amount = $this->common->negative_number($amount);
                     }
                 }
-
-                $item['amount'] = $this->common->amount($amount);
-                $customize_list[] = $item;
-
+                $result[$index]['timestamp'] = $item['time'];
+                $result[$index]['amount'] = $this->common->amount($amount);
             }
-            $result = $customize_list;
+
             return $result;
         }
+
 
         function profit_and_loss_report_data(){
             $return_object = array(
@@ -12093,13 +10782,26 @@
 
             return $return_object;
         }
-        function transactions_report(){
+
+        function report_total_amount($sources,$common) {
+            $total_amount = 0;
+            foreach ($sources as $source){
+                $amount = $source['amount'];
+
+                $total_amount += $amount;
+            }
+            return $total_amount;
+        }
+
+        function transactions_report($report_for = "accounts",$export=false){
+            // report type accounts/stock
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
                 "messages" => array(),
             );
             $common = $this->common;
+
             $validator = new data_validator($common->connection);
             $validation = $validator->transactions_report_info_validator();
             if (!$validation['status']){
@@ -12110,6 +10812,13 @@
 
             }
             else{
+                $last_update_resolver_data = false;
+                $resolve_account_ids = array();
+                if (isset($_REQUEST['last_update_resolver_data'])){
+                    $last_update_resolver_data = true;
+                    $resolve_account_ids = $_REQUEST['resolve_account_ids'];
+                }
+
                 $accounts_map_info = $this->common->session_accounts_map_info();
                 $accounts_map = $accounts_map_info['accounts_map'];
                 if (!$accounts_map){
@@ -12136,6 +10845,22 @@
                     }
 
                 }
+                
+                $item_id = "";
+                if (isset($_REQUEST['item_id'])){
+                    if ($_REQUEST['item_id']){
+                        $item_id = $_REQUEST['item_id'];
+                    }
+
+                }
+
+                if (!$item_id){
+                    $return_object['messages'][] = "Select a item first";
+                    return $return_object;
+                }
+
+                
+
                 $start_date = $_REQUEST['start_date'];
                 $end_date = $_REQUEST['end_date'];
                 $start_date_string = $common->text_date_time("M d,Y",$start_date." 00:00:00");
@@ -12156,20 +10881,50 @@
                     if (!$selected_accounts_type){
                         $selected_accounts_type = "all";
                     }
+                    $with_stock_accounts = true;
+                    if ($report_for == "accounts"){
+                        $with_stock_accounts = false;
+                    }
 
                     $accounts_ids = array();
                     if ($selected_accounts_type != "all"){
                         $accounts_ids[] = $selected_accounts_type;
                     }
                     else{
-                        $accounts_types_data = $this->accounts_types_data();
-                        if (isset($accounts_types_data['find_data'])){
-                            $accounts_types = $accounts_types_data['find_data'];
+                        if ($last_update_resolver_data){
+                            $accounts_ids = $resolve_account_ids;
+                        }
+                        else{
+                            if (!$item_id){
+                                $accounts_types_data = $this->accounts_types_data($with_stock_accounts);
+                                if (isset($accounts_types_data['find_data'])){
+                                    $accounts_types = $accounts_types_data['find_data'];
 
-                            foreach ($accounts_types as $account){
-                                $accounts_ids[] = $account['id'];
+                                    foreach ($accounts_types as $account){
+                                        $accounts_ids[] = $account['id'];
+                                    }
+                                }
+                            }
+                            else{
+                                $item_account_sql = "left join map_sources on map_sources.dependency = branch_items.branch_item_id 
+                                where branch_items.item_id = :item_id 
+                                ";
+                                $item_account_sql_data = array(
+                                    ":item_id" => $item_id
+                                );
+                                if ($branch_id){
+                                    $item_account_sql .= " and branch_items.branch_id = :branch_id ";
+                                    $item_account_sql_data[':branch_id'] = $branch_id;
+                                }
+                                $item_accounts_data = $common->retriever("branch_items","map_sources.id",$item_account_sql,$item_account_sql_data,true);
+                                $accounts_ids = array();
+                                foreach ($item_accounts_data as $item){
+                                    $accounts_ids[] = $item['id'];
+                                }
                             }
                         }
+
+
                     }
 
                     $now = $common->custom_time();
@@ -12178,7 +10933,13 @@
                         $source_ids[] = $user_id;
 
                     }
-                    $last_ending_balance_data = $common->ending_balances($source_ids,$branch_id,$accounts_ids,$ending_balance_date,$report_type);
+
+                    $last_ending_balance_data = array();
+                    if (!$last_update_resolver_data){
+                        $last_ending_balance_data = $common->ending_balances($source_ids,$branch_id,$accounts_ids,$ending_balance_date,$report_type);
+                    }
+                    $return_object['last_ending_balances'] = $last_ending_balance_data;
+
 
                     $join_account_ids = $common->sql_in_maker($accounts_ids);
                     $branch_items_by_accounts_sql = "left join branch_items on map_sources.dependency = branch_items.branch_item_id 
@@ -12186,23 +10947,28 @@
                     left join item_units on item_units.id = items.default_unit_id 
                     where map_sources.id in($join_account_ids)
                     ";
+
                     $branch_items_by_accounts = $common->retriever("map_sources","map_sources.id,item_units.unit_name",$branch_items_by_accounts_sql,array(),true);
 
-                    $reports_data = $this->report_data_by_account_param($accounts_ids,$start_date,$end_date,true,false,$branch_id,false,$user_id,array(),$report_type);
-                    function total_amount($sources,$common) {
-                        $total_amount = 0;
-                        foreach ($sources as $source){
-                            $amount = $source['amount'];
+                    $start_time = $common->custom_time();
 
-                            $total_amount += $amount;
-                        }
-                        return $total_amount;
-                    }
+                    $reports_data = $this->report_data_by_account_param($accounts_ids,$start_date,$end_date,true,false,$branch_id,false,$user_id,array(
+                        "accounts_id_unique" => false,
+                        "with_delete_document" => true,
+                    ),$report_type);
+                    $return_object['time'] = $common->date_difference($start_time,$common->custom_time());
+
+
+
                     $arranged_data = array();
                     $accounts_info_by_accounts_ids = $this->accounts_ids_info($accounts_ids);
                     if (!$accounts_info_by_accounts_ids){
                         $return_object['errors'][] = "Accounts data not found by account ids";
                     }
+                    $starting_balances = array();
+                    $ending_balances = array();
+
+//                    echo "<pre>";
                     foreach ($accounts_info_by_accounts_ids as $account_info){
                         $account_id = $account_info['id'];
                         $ending_balance = 0;
@@ -12213,6 +10979,10 @@
                             $ending_balance += $info['amount'];
                         }
                         $starting_balance = $ending_balance;
+                        $starting_balances[] = array(
+                            "account_id" => $account_id,
+                            "amount" => $starting_balance
+                        );
                         $account_change = 0;
 
                         $total_debit = 0;
@@ -12221,7 +10991,10 @@
                         $filter_data = $common->filter_in_array($reports_data,array(
                             "account_source" => $account_id
                         ));
+                        array_multisort(array_column($filter_data, 'timestamp'), SORT_ASC, $filter_data);
+
                         foreach ($filter_data as $index => $item){
+//                            echo "<br>".$ending_balance;
                             $amount = $item['amount'];
                             $transaction_type = $item['transaction_type'];
                             $grand_parent_name = $item['grand_parent_name'];
@@ -12231,11 +11004,13 @@
                                     $ending_balance += $amount;
                                     $total_debit += $amount;
                                     $account_change += $amount;
+//                                    echo "+".$amount." = ".$ending_balance;
                                 }
                                 else{
                                     $ending_balance -= $amount;
                                     $account_change -= $amount;
                                     $total_credit += $amount;
+//                                    echo "-".$amount." = ".$ending_balance;
                                 }
                             }
                             else{
@@ -12243,18 +11018,31 @@
                                     $ending_balance += $amount;
                                     $account_change += $amount;
                                     $total_credit += $amount;
+//                                    echo "+".$amount." = ".$ending_balance;
                                 }
                                 else{
                                     $ending_balance -= $amount;
                                     $account_change -= $amount;
                                     $total_debit += $amount;
+//                                    echo "-".$amount." = ".$ending_balance;
                                 }
                             }
 
+                            if ($last_update_resolver_data){
+                                $filter_data[$index]['total_debit'] = $total_debit;
+                                $filter_data[$index]['total_credit'] = $total_credit;
+                            }
+
                             $filter_data[$index]['line_balance'] = $ending_balance;
-                            $filter_data[$index]['time'] = $common->text_date_time("M d, Y",$item['time']);
+
+                            $filter_data[$index]['time'] = $common->text_date_time(TIME_FORMAT,$item['time']);
+                            if($report_for == "stock"){
+                                $filter_data[$index]['amount'] = $common->number($item['amount']);
+                            }
 
                         }
+
+
 
                         if ($filter_data){
                             $stock_account = 0;
@@ -12272,6 +11060,7 @@
                             }
                             $arranged_data[] = array(
                                 "account_name" => $account_info['name'],
+                                "account_id" => $account_id,
                                 "path" => "Under: ".$account_info['grand_parent_name']." > ".$account_info['parent_name'],
                                 "total_debit" => $total_debit,
                                 "total_credit" => $total_credit,
@@ -12284,10 +11073,93 @@
                             );
                         }
 
+                        $ending_balances[] = array(
+                            "account_id" => $account_id,
+                            "amount" => $ending_balance,
+                        );
+
 
                     }
+                    $return_object['starting_balances'] = $starting_balances;
+                    $return_object['ending_balances'] = $ending_balances;
+                    if (!$export){
+                        $return_object['report_data'] = $arranged_data;
+                    }
+                    else{
+                        $excel_rows = array();
+                        if ($arranged_data){
+                            $report_title = "Stock flow";
 
-                    $return_object['report_data'] = $arranged_data;
+                            $excel_rows[] = array("simple_row" => $report_title." report");
+                            $excel_rows[] = array("general_row" => array(
+                                "Date range",$return_object['date_range_string']
+                            ));
+                            foreach ($arranged_data as $item){
+                                $excel_rows[] = array("simple_row" => $item['account_name']);
+                                $excel_rows[] = array("simple_row" => $item['path']);
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Starting balance" , $item['starting_balance']." ".$item['unit_name']
+                                    )
+                                );
+                                $unit_name = $item['unit_name'];
+                                $rows = array();
+                                foreach ($item['rows'] as $entry){
+                                    $description = $entry['transaction_name'];
+                                    $debit = "";
+                                    $credit = "";
+                                    if ($entry['event_comment']){
+                                        $description = $entry['event_comment'];
+                                    }
+                                    if ($entry['transaction_type'] == "debit"){
+                                        $debit = $entry['amount']." ".$unit_name;
+                                    }
+                                    else{
+                                        $credit = $entry['amount']." ".$unit_name;
+                                    }
+
+                                    $update_entry = array(
+                                        "date" => $entry['time'],
+                                        "description" => $description,
+                                        "document_id" => $entry['document_member_id'],
+                                        "in" => $debit,
+                                        "out" => $credit,
+                                        "line_balance" => $entry['line_balance']." ".$unit_name,
+                                    );
+
+                                    $rows[] = $update_entry;
+
+                                }
+                                $excel_rows[] = $rows;
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Totals and Ending Balance" , $item['ending_balance']." ".$item['unit_name']
+                                    )
+                                );
+                                $excel_rows[] = array(
+                                    "general_row" => array(
+                                        "Difference between starting and ending balances" , $item['account_change']." ".$item['unit_name']
+                                    )
+                                );
+
+                            }
+                            $excel_rows[] = array("simple_row" => "Report generate on ".$common->custom_time());
+
+                            try{
+                                $result = $common->excel_file_maker_by_group($excel_rows,$report_title." report");
+                                $return_object['status'] = 1;
+                                $return_object = array_merge($return_object,$result);
+                            }catch (Exception $exception){
+                                $return_object['errors'][] = $exception->getMessage();
+                                $return_object['status'] = 0;
+                            }
+                        }
+                        else{
+                            $return_object['status']= 0;
+                            $return_object['messages'][] = "Data not found";
+                        }
+                    }
+
 
                     $return_object['status'] = 1;
                 }catch (Exception $exception){
@@ -12481,6 +11353,12 @@
                 if (isset($_REQUEST['area'])){
                     $area = $_REQUEST['area'];
                 }
+
+                $status_type = "";
+                if (isset($_REQUEST['status_type'])){
+                    $status_type = $_REQUEST['status_type'];
+                }
+                
                 $sales_person = "";
                 if (isset($_REQUEST['sales_person'])){
                     $sales_person = $_REQUEST['sales_person'];
@@ -12497,6 +11375,13 @@
                 $document_member_id = "";
                 if (isset($_REQUEST['document_member_id'])){
                     $document_member_id = $_REQUEST['document_member_id'];
+                }
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
                 }
 
 
@@ -12522,6 +11407,15 @@
                     $report_info .= "<p>Delivery center: ".$branch_info['name'];
                     $report_info_array[] = "Delivery center: ".$branch_info['name'];
                 }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
+                }
+                if ($status_type){
+                    $report_info .= "<p>Status: ".$common->readable_text($status_type);
+                    $report_info_array[] = "Status: ".$common->readable_text($status_type);
+                }
+
                 if ($area){
                     $info_sql = "where tags.id = :id 
                     ";
@@ -12576,12 +11470,25 @@
                 left join tags on tags.id = customer_vendors.area 
                 left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                 left join controllers on controllers.user_id = user_sales_records.user_id 
-                where documents.active != :delete and invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity < invoice_bill_items.flat_quantity and documents.type_option = :type_option 
+                where documents.active != :delete  and documents.type_option = :type_option 
                 ";
+
                 $sales_sql_data = array(
                     ":delete" => 2,
                     ":type_option" => "cash_sale",
                 );
+                if ($status_type == "undelivered"){
+                    $sales_sql .= " and invoice_bill_items.delivered_quantity = :undelivered_quantity ";
+                    $sales_sql_data[':undelivered_quantity'] = 0;
+                }
+                elseif ($status_type == "partial_delivered"){
+                    $sales_sql .= " and invoice_bill_items.delivered_quantity > :partial_delivered_quantity  and invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity < invoice_bill_items.flat_quantity ";
+                    $sales_sql_data[':partial_delivered_quantity'] = 0;
+                }
+                else{
+                    $sales_sql .= " and invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity < invoice_bill_items.flat_quantity ";
+                }
+
                 if ($branch_id){
                     $sales_sql .= " and documents.branch_id = :branch_id ";
                     $sales_sql_data[':branch_id'] = $branch_id;
@@ -12611,12 +11518,23 @@
 
 
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
@@ -12627,62 +11545,52 @@
                 invoice_bill_items.line_total,item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
                 tags.tag as location,invoice_bill_items.flat_quantity,invoice_bill_items.delivered_quantity,documents.time,
                 invoice_bills.memo_number,customer_vendors.company_name as receiver_name,invoice_bill_items.canceled_quantity,
-                customer_vendors.address_line_1,customer_vendors.english_address,invoice_bill_items.bonus_quantity,invoice_bill_items.delivered_bonus_quantity";
+                customer_vendors.address_line_1,customer_vendors.english_address,invoice_bill_items.bonus_quantity,invoice_bill_items.delivered_bonus_quantity,
+                invoice_bill_items.flat_quantity - invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity as undelivered_quantity,
+                invoice_bill_items.bonus_quantity - invoice_bill_items.delivered_bonus_quantity as undelivered_bonus_quantity,
+                invoice_bill_items.id
+                ";
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",invoice_bills.issue_date as time";
+                }
                 $sales_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
+                $result_ids = array();
                 foreach ($sales_data as $index => $item){
                     $total += $item['line_total'];
+                    $result_ids[] = $item['id'];
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
-                    $sales_data[$index]['undelivered_quantity'] = $item['flat_quantity'] - ($item['delivered_quantity'] + $item['canceled_quantity']);
-                    $sales_data[$index]['undelivered_bonus_quantity'] = $item['bonus_quantity'] - $item['delivered_bonus_quantity'];
                 }
                 $return_object['total'] = $total;
                 if (!$export) {
                     $return_object['rows'] = $sales_data;
                 }
 
-                $item_ids = array();
-                foreach ($sales_data as $row){
-                    $item_ids[] = $row['item_id'];
-                }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
+                /// total calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = invoice_bill_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where  invoice_bill_items.id in($join_result_ids) 
+                ";
 
+                $sales_sql_data = array(
+                );
+                $sales_columns = "brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
+                sum(invoice_bill_items.flat_quantity - (invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity)) as regular_total,
+                sum((invoice_bill_items.flat_quantity - (invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity)) * invoice_bill_items.rate) as regular_total_value,
+                sum(invoice_bill_items.bonus_quantity - invoice_bill_items.delivered_bonus_quantity) as bonus_total,
+                sum(invoice_bill_items.flat_quantity - (invoice_bill_items.delivered_quantity + invoice_bill_items.canceled_quantity))
+                 + 
+                sum(invoice_bill_items.bonus_quantity - invoice_bill_items.delivered_bonus_quantity)
+                 as grand_total
+                ";
 
+                $sales_sql .= " group by invoice_bill_items.item_id ";
+                $total_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
-                $total_data_action = 0;
-                if (true){
-                    foreach ($item_ids as $item_id){
-                        $filter = $common->filter_in_array($sales_data,array(
-                            "item_id" => $item_id
-                        ));
-
-                        $item_total = 0;
-                        $item_bonus_total = 0;
-                        foreach ($filter as $item){
-                            $item_total += $item['undelivered_quantity'];
-                            $item_bonus_total += $item['undelivered_bonus_quantity'];
-                        }
-                        $unit_name = "";
-                        $brand_name = "";
-                        $item_name = "";
-                        if ($filter){
-                            $unit_name = $filter[0]['unit_name'];
-                            $brand_name = $filter[0]['brand_name'];
-                            $item_name = $filter[0]['item_name'];
-                        }
-                        $total_data[] = array(
-                            "total" => $item_total,
-                            "bonus_total" => $item_bonus_total,
-                            "unit_name" => $unit_name ,
-                            "brand_name" => $brand_name ,
-                            "item_name" => $item_name ,
-                        );
-
-                    }
-                    $total_data_action = 1;
-                }
+                $total_data_action = 1;
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
                 }
@@ -12724,6 +11632,8 @@
 
             return $return_object;
         }
+
+
         function delete_report($export=false){
             $return_object = array(
                 "status" => 0,
@@ -12998,7 +11908,7 @@
             return $return_object;
         }
 
-        function delivered_report($export=false){
+        function delivered_report($export=false,$delete=false){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
@@ -13050,6 +11960,13 @@
                 if (isset($_REQUEST['document_member_id'])){
                     $document_member_id = $_REQUEST['document_member_id'];
                 }
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
 
 
 
@@ -13070,6 +11987,10 @@
                     $branch_info = $this->branch_info($branch_id);
                     $report_info .= "<p>Delivery center: ".$branch_info['name'];
                     $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
                 }
                 if ($area){
                     $info_sql = "where tags.id = :id 
@@ -13128,11 +12049,18 @@
                 left join tags on tags.id = customer_vendors.area 
                 left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                 left join controllers on controllers.user_id = user_sales_records.user_id 
-                where documents.active != :delete  
+                where 
                 ";
                 $sales_sql_data = array(
                     ":delete" => 2,
                 );
+
+                if ($delete){
+                    $sales_sql .= " documents.active = :delete  ";
+                }
+                else{
+                    $sales_sql .= " documents.active != :delete  ";
+                }
                 if ($branch_id){
                     $sales_sql .= " and documents.branch_id = :branch_id ";
                     $sales_sql_data[':branch_id'] = $branch_id;
@@ -13162,12 +12090,23 @@
 
 
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(delivery_challans.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(delivery_challans.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
@@ -13177,11 +12116,18 @@
                 documents.type_option as document_type_option,brand_info.tag as brand_name,items.item_id,
                 item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
                 tags.tag as location,delivery_challan_items.flat_quantity,documents.time,customer_vendors.english_address,
-                invoice_bills.memo_number,customer_vendors.company_name as receiver_name,delivery_challan_items.bonus_quantity";
+                invoice_bills.memo_number,customer_vendors.company_name as receiver_name,delivery_challan_items.bonus_quantity,
+                delivery_challan_items.id";
+
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",delivery_challans.issue_date as time";
+                }
                 $sales_data = $common->retriever("delivery_challan_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
+                $result_ids = array();
                 foreach ($sales_data as $index => $item){
+                    $result_ids[] = $item['id'];
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
                 }
                 $return_object['total'] = $total;
@@ -13189,47 +12135,33 @@
                     $return_object['rows'] = $sales_data;
                 }
 
-                $item_ids = array();
-                foreach ($sales_data as $row){
-                    $item_ids[] = $row['item_id'];
-                }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
+
+                /// total calculation
+
+                $total_data_action = 1;
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = delivery_challan_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where delivery_challan_items.id in($join_result_ids) 
+                ";
+                $sales_sql_data = array(
+
+                );
+
+                $sales_columns = "brand_info.tag as brand_name,
+                item_units.unit_name,items.name as item_name,
+                sum(delivery_challan_items.flat_quantity) as regular_total,
+                sum(delivery_challan_items.bonus_quantity) as bonus_total,
+                
+                sum(delivery_challan_items.flat_quantity)
+                +
+                sum(delivery_challan_items.bonus_quantity) as grand_total
+                ";
+                $sales_sql .= " group by delivery_challan_items.item_id ";
+                $total_data = $common->retriever("delivery_challan_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
 
-
-                $total_data_action = 0;
-                if (true){
-                    foreach ($item_ids as $item_id){
-                        $filter = $common->filter_in_array($sales_data,array(
-                            "item_id" => $item_id
-                        ));
-
-                        $item_total = 0;
-                        $item_bonus_total = 0;
-                        foreach ($filter as $item){
-                            $item_total += $item['flat_quantity'];
-                            $item_bonus_total += $item['bonus_quantity'];
-                        }
-                        $unit_name = "";
-                        $brand_name = "";
-                        $item_name = "";
-                        if ($filter){
-                            $unit_name = $filter[0]['unit_name'];
-                            $brand_name = $filter[0]['brand_name'];
-                            $item_name = $filter[0]['item_name'];
-                        }
-                        $total_data[] = array(
-                            "total" => $item_total,
-                            "bonus_total" => $item_bonus_total,
-                            "unit_name" => $unit_name ,
-                            "brand_name" => $brand_name ,
-                            "item_name" => $item_name ,
-                        );
-
-                    }
-                    $total_data_action = 1;
-                }
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
                 }
@@ -13323,6 +12255,13 @@
                 if (isset($_REQUEST['document_member_id'])){
                     $document_member_id = $_REQUEST['document_member_id'];
                 }
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
 
 
 
@@ -13343,6 +12282,10 @@
                     $branch_info = $this->branch_info($branch_id);
                     $report_info .= "<p>Delivery center: ".$branch_info['name'];
                     $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
                 }
                 if ($area){
                     $info_sql = "where tags.id = :id 
@@ -13437,12 +12380,23 @@
 
 
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(delivery_challans.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(delivery_challans.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
@@ -13452,11 +12406,17 @@
                 documents.type_option as document_type_option,brand_info.tag as brand_name,items.item_id,
                 item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
                 tags.tag as location,delivery_challan_items.flat_quantity,documents.time,customer_vendors.english_address,
-                invoice_bills.memo_number,customer_vendors.company_name as receiver_name,delivery_challan_items.bonus_quantity";
+                invoice_bills.memo_number,customer_vendors.company_name as receiver_name,delivery_challan_items.bonus_quantity,
+                delivery_challan_items.id";
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",delivery_challans.issue_date as time";
+                }
                 $sales_data = $common->retriever("delivery_challan_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
+                $result_ids = array();
                 foreach ($sales_data as $index => $item){
+                    $result_ids[] = $item['id'];
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
                 }
                 $return_object['total'] = $total;
@@ -13464,47 +12424,29 @@
                     $return_object['rows'] = $sales_data;
                 }
 
-                $item_ids = array();
-                foreach ($sales_data as $row){
-                    $item_ids[] = $row['item_id'];
-                }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
+                //total calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = delivery_challan_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where delivery_challan_items.id in($join_result_ids)  
+                ";
+                $sales_sql_data = array(
+                );
+                $sales_columns = "brand_info.tag as brand_name,
+                item_units.unit_name,items.name as item_name,
+                sum(delivery_challan_items.flat_quantity) as regular_total,
+                sum(delivery_challan_items.bonus_quantity) as bonus_total,
+                sum(delivery_challan_items.flat_quantity) 
+                + 
+                sum(delivery_challan_items.bonus_quantity) as grand_total 
+                ";
+                $sales_sql .= " group by delivery_challan_items.item_id ";
+                $total_data = $common->retriever("delivery_challan_items",$sales_columns,$sales_sql,$sales_sql_data,true);
+
+                $total_data_action = 1;
 
 
-
-                $total_data_action = 0;
-                if (true){
-                    foreach ($item_ids as $item_id){
-                        $filter = $common->filter_in_array($sales_data,array(
-                            "item_id" => $item_id
-                        ));
-
-                        $item_total = 0;
-                        $item_bonus_total = 0;
-                        foreach ($filter as $item){
-                            $item_total += $item['flat_quantity'];
-                            $item_bonus_total += $item['bonus_quantity'];
-                        }
-                        $unit_name = "";
-                        $brand_name = "";
-                        $item_name = "";
-                        if ($filter){
-                            $unit_name = $filter[0]['unit_name'];
-                            $brand_name = $filter[0]['brand_name'];
-                            $item_name = $filter[0]['item_name'];
-                        }
-                        $total_data[] = array(
-                            "total" => $item_total,
-                            "bonus_total" => $item_bonus_total,
-                            "unit_name" => $unit_name ,
-                            "brand_name" => $brand_name ,
-                            "item_name" => $item_name ,
-                        );
-
-                    }
-                    $total_data_action = 1;
-                }
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
                 }
@@ -13548,7 +12490,7 @@
             return $return_object;
         }
 
-        function stock_in_out_report($type="in",$export=false){
+        function stock_in_out_report($type="in",$export=false,$delete = false){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
@@ -13587,10 +12529,26 @@
                 if (isset($_REQUEST['vendor'])){
                     $vendor = $_REQUEST['vendor'];
                 }
+                
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
+                
+                
                 $item_id = "";
                 if (isset($_REQUEST['item_id'])){
                     $item_id = $_REQUEST['item_id'];
                 }
+
+                $recognition_slip_number = "";
+                if (isset($_REQUEST['recognition_slip_number'])){
+                    $recognition_slip_number = $_REQUEST['recognition_slip_number'];
+                }
+
 
 
                 $start_date = $_REQUEST['start_date'];
@@ -13620,6 +12578,11 @@
                     $report_info .= "<p>Vendor type: ".$item_info['tag'];
                     $report_info_array[] = "Vendor type: ".$item_info['tag'];
                 }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
+                }
+
                 if ($item_id){
                     $info_sql = "left join tags on tags.id = items.brand 
                     where items.item_id = :item_id 
@@ -13636,6 +12599,11 @@
                     $report_info .= "<p>Vendor: ".$user_info['company_name'];
                     $report_info_array[] = "Vendor: ".$user_info['company_name'];
                 }
+                if ($recognition_slip_number){
+                    $report_info .= "<p>Requisition slip: ".$recognition_slip_number;
+                    $report_info_array[] = "Requisition slip: ".$recognition_slip_number;
+                }
+
 
                 $report_info .= "<p>Date range: ".$return_object['date_range_string']."</p>";
                 $report_info_array[] = "Date range: ".$return_object['date_range_string']."";
@@ -13656,12 +12624,20 @@
                 left join customer_vendors on customer_vendors.user_id = recognition_slips.ware_house_id 
                 left join tags on tags.id = customer_vendors.ware_house_type  
                 left join recognition_slip_item_adjustments on recognition_slip_item_adjustments.item_id = recognition_slip_items.item_id and recognition_slip_item_adjustments.document_row_id = recognition_slip_items.document_row_id  
-                where documents.active != :delete  and documents.type_option = :type_option and recognition_slip_item_adjustments.id is not null 
+                where  documents.type_option = :type_option and recognition_slip_item_adjustments.id is not null 
                 ";
                 $sales_sql_data = array(
                     ":delete" => 2,
                     ":type_option" => "stock_recognition",
                 );
+
+
+                if ($delete){
+                    $sales_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $sales_sql .= " and documents.active != :delete ";
+                }
                 if ($type == "out"){
                     $sales_sql_data[':type_option'] = "stock_out_recognition";
                 }
@@ -13687,59 +12663,79 @@
                     $sales_sql .= " and items.item_id = :item_id ";
                     $sales_sql_data[':item_id'] = $item_id;
                 }
+                if ($recognition_slip_number){
+                    $sales_sql .= " and recognition_slips.memo_number = :memo_number ";
+                    $sales_sql_data[':memo_number'] = $recognition_slip_number;
+                }
+
+
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(recognition_slips.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(recognition_slips.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
 
 
+
                 $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
                 customer_vendors.company_name as vendor_name,tags.tag as ware_house_type,items.item_id,documents.time,
-                recognition_slip_item_adjustments.flat_quantity,recognition_slips.memo_number,items.model_number";
+                recognition_slip_item_adjustments.flat_quantity,recognition_slips.memo_number,items.model_number,
+                recognition_slip_item_adjustments.id";
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",recognition_slips.issue_date as time";
+                }
                 $sales_data = $common->retriever("recognition_slip_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
                 $item_ids = array();
+                $result_ids = array();
                 foreach ($sales_data as $index => $row){
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$row['time']);
                     $item_ids[] = $row['item_id'];
+                    $result_ids[] = $row['id'];
                 }
                 if (!$export) {
                     $return_object['rows'] = $sales_data;
                 }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
-                foreach ($item_ids as $item_id){
-                    $filter = $common->filter_in_array($sales_data,array(
-                        "item_id" => $item_id
-                    ));
 
-                    $item_total = 0;
-                    foreach ($filter as $item){
-                        $item_total += $item['flat_quantity'];
-                    }
-                    $unit_name = "";
-                    $brand_name = "";
-                    $item_name = "";
-                    if ($filter){
-                        $unit_name = $filter[0]['unit_name'];
-                        $brand_name = $filter[0]['brand_name'];
-                        $item_name = $filter[0]['item_name'];
-                    }
-                    $total_data[] = array(
-                        "total" => $item_total,
-                        "unit_name" => $unit_name ,
-                        "brand_name" => $brand_name ,
-                        "item_name" => $item_name ,
-                    );
-                }
+                $ex_start_time = $common->custom_time();
+
+                /// total calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = recognition_slip_item_adjustments.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where recognition_slip_item_adjustments.id in($join_result_ids) 
+                ";
+                $sales_sql_data = array(
+
+                );
+
+                $sales_columns = "
+                brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
+                sum(recognition_slip_item_adjustments.flat_quantity) as total";
+                $sales_sql .= " group by recognition_slip_item_adjustments.item_id ";
+
+                $total_data = $common->retriever("recognition_slip_item_adjustments",$sales_columns,$sales_sql,$sales_sql_data,true);
+
+                $return_object['ex_time'] = $common->date_difference($ex_start_time,$common->custom_time());
 
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
@@ -13766,6 +12762,179 @@
                             $excel_rows[] = array(array("Total data"=>""));
                             $excel_rows[] = $total_data;
                         }
+
+                        try{
+                            $result = $common->excel_file_maker_by_group($excel_rows,$report_title." report");
+                            $return_object['status'] = 1;
+                            $return_object = array_merge($return_object,$result);
+                        }catch (Exception $exception){
+                            $return_object['errors'][] = $exception->getMessage();
+                            $return_object['status'] = 0;
+                        }
+                    }
+                    else{
+                        $return_object['status']= 0;
+                        $return_object['messages'][] = "Data not found";
+                    }
+
+
+                }
+            }
+
+
+            return $return_object;
+        }
+        function audit_report($export=false){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array(),
+            );
+            $common = $this->common;
+            $validator = new data_validator($common->connection);
+            $validation = $validator->doubtful_info_validator();
+            if (!$validation['status']){
+                $messages = $validation['messages'];
+                $errors = $validation['errors'];
+                $return_object['errors'] = $errors;
+                $return_object['messages'] = $messages;
+
+            }
+            else{
+
+                $branch_id = "";
+                if (isset($_REQUEST['branch_id'])){
+                    $branch_id = $_REQUEST['branch_id'];
+                    if (!$branch_id){
+                        $branch_id = $common->logged_branch_id();
+                    }
+                    elseif ($branch_id == "all"){
+                        $branch_id = "";
+                    }
+                }
+                else{
+                    $branch_id = $common->logged_branch_id();
+                }
+
+                $document_type = "";
+                if (isset($_REQUEST['document_type'])){
+                    $document_type = strtolower($_REQUEST['document_type']);
+                    if ($document_type == 'transfer'){
+                        $document_type = "bill";
+                    }
+                }
+
+                $document_sub_type = "";
+                if (isset($_REQUEST['document_sub_type'])){
+                    $document_sub_type = $_REQUEST['document_sub_type'];
+                }
+
+                $status_type = "pending";
+                if (isset($_REQUEST['status_type'])){
+                    $status_type = $_REQUEST['status_type'];
+                }
+
+
+
+                $start_date = $_REQUEST['start_date'];
+                $end_date = $_REQUEST['end_date'];
+                $start_date_string = $common->text_date_time("M d,Y",$start_date." 00:00:00");
+                $end_date_string = $common->text_date_time("M d,Y",$end_date." 00:00:00");
+                $return_object['date_range_string'] = $start_date_string." to ".$end_date_string;
+                $return_object['start_date'] = $start_date;
+                $return_object['end_date'] = $end_date;
+                $return_object['branch_id'] = $_REQUEST['branch_id'];
+
+                $software_info = $this->software_info();
+                $company_name = $software_info['company_name'];
+                $report_info = "<h4>$company_name</h4>";
+                $report_info_array = array($company_name);
+                if ($branch_id){
+                    $branch_info = $this->branch_info($branch_id);
+                    $report_info .= "<p>Delivery center: ".$branch_info['name'];
+                    $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($document_sub_type){
+                    $document_type_option_name = $this->initial_data->document_type_option_name($document_type,$document_sub_type);
+                    $report_info .= "<p>Document type: ".$document_type_option_name;
+                    $report_info_array[] = "Document type: ".$document_type_option_name;
+                }
+                if ($document_sub_type){
+                    $report_info .= "<p>Status type: ".$common->readable_text($status_type);
+                    $report_info_array[] = "Status type: ".$common->readable_text($status_type);
+                }
+
+
+
+                $report_info .= "<p>Date range: ".$return_object['date_range_string']."</p>";
+                $report_info_array[] = "Date range: ".$return_object['date_range_string']."";
+                $return_object['report_info'] = $report_info;
+                $footer_text = "";
+                $logged_user_info = $this->simple_controller_info($common->logged_user_id());
+                if ($logged_user_info){
+                    $footer_text .= "Generated by ".$logged_user_info['name'];
+                }
+                $footer_text .= " - on ".date("M d,Y H:i:s A");
+                $return_object['print_time'] = $footer_text;
+
+                $sales_sql = "left join checked_documents on checked_documents.document_row_id = documents.id  
+                where documents.active != :delete  and 
+                documents.type = :type and documents.type_option = :type_option";
+                $sales_sql_data = array(
+                    ":delete" => 2,
+                    ":type" => $document_type,
+                    ":type_option" => $document_sub_type,
+                );
+                if ($status_type == "pending"){
+                    $sales_sql .= " and checked_documents.id is null ";
+                }
+                elseif ($status_type == "verified"){
+                    $sales_sql .= " and checked_documents.status = :verified ";
+                    $sales_sql_data[':verified'] = "verified";
+                }
+                else{
+                    $sales_sql .= " and checked_documents.id is not null  and checked_documents.status != :verified ";
+                    $sales_sql_data[':verified'] = "verified";
+                }
+
+
+
+                if ($start_date){
+                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    $sales_sql_data[':start_date'] = $start_date;
+
+                }
+                if ($end_date){
+                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    $sales_sql_data[':end_date'] = $end_date;
+
+                }
+
+
+                $sales_columns = "documents.member_id,documents.document_id,documents.time,documents.type,documents.type_option,
+                case when checked_documents.id is null then 'Audit pending' else checked_documents.status end as status
+                ";
+                $sales_data = $common->retriever("documents",$sales_columns,$sales_sql,$sales_sql_data,true);
+
+                foreach ($sales_data as $index => $row){
+                    $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$row['time']);
+
+                }
+                if (!$export) {
+                    $return_object['rows'] = $sales_data;
+                }
+
+                $return_object['status'] = 1;
+                if ($export){
+                    $excel_rows = array();
+                    if ($sales_data){
+                        $report_title = "Doubtful";
+
+                        $excel_rows[] = array("simple_row" => $report_title." report");
+                        foreach ($report_info_array as $line){
+                            $excel_rows[] = array("simple_row" => $line);
+                        }
+                        $excel_rows[] = $sales_data;
 
                         try{
                             $result = $common->excel_file_maker_by_group($excel_rows,$report_title." report");
@@ -13912,44 +13081,35 @@
                 $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
                 items.item_id,documents.time,branches.name as branch_name,from_branch.name as from_name,
-                transfer_bill_items.flat_quantity,items.model_number";
+                transfer_bill_items.flat_quantity,items.model_number,
+                transfer_bill_items.id";
                 $sales_data = $common->retriever("transfer_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
                 $item_ids = array();
+                $result_ids = array();
                 foreach ($sales_data as $index => $row){
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$row['time']);
                     $item_ids[] = $row['item_id'];
+                    $result_ids[] = $row['id'];
                 }
                 if (!$export) {
                     $return_object['rows'] = $sales_data;
                 }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
-                foreach ($item_ids as $item_id){
-                    $filter = $common->filter_in_array($sales_data,array(
-                        "item_id" => $item_id
-                    ));
 
-                    $item_total = 0;
-                    foreach ($filter as $item){
-                        $item_total += $item['flat_quantity'];
-                    }
-                    $unit_name = "";
-                    $brand_name = "";
-                    $item_name = "";
-                    if ($filter){
-                        $unit_name = $filter[0]['unit_name'];
-                        $brand_name = $filter[0]['brand_name'];
-                        $item_name = $filter[0]['item_name'];
-                    }
-                    $total_data[] = array(
-                        "total" => $item_total,
-                        "unit_name" => $unit_name ,
-                        "brand_name" => $brand_name ,
-                        "item_name" => $item_name ,
-                    );
-                }
+                /// total calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = transfer_bill_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where transfer_bill_items.id in($join_result_ids) 
+                ";
+                $sales_sql_data = array(
+                );
+                $sales_columns = "brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
+                sum(transfer_bill_items.flat_quantity) as total";
+                $sales_sql .= " group by transfer_bill_items.item_id ";
+                $total_data = $common->retriever("transfer_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
@@ -14112,44 +13272,36 @@
                 $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
                 items.item_id,documents.time,branches.name as branch_name,
-                damage_out_items.flat_quantity,items.model_number";
+                damage_out_items.flat_quantity,items.model_number,
+                damage_out_items.id";
                 $sales_data = $common->retriever("damage_out_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
                 $item_ids = array();
+                $result_ids = array();
                 foreach ($sales_data as $index => $row){
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$row['time']);
                     $item_ids[] = $row['item_id'];
+                    $result_ids[] = $row['id'];
                 }
                 if (!$export) {
                     $return_object['rows'] = $sales_data;
                 }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
-                foreach ($item_ids as $item_id){
-                    $filter = $common->filter_in_array($sales_data,array(
-                        "item_id" => $item_id
-                    ));
 
-                    $item_total = 0;
-                    foreach ($filter as $item){
-                        $item_total += $item['flat_quantity'];
-                    }
-                    $unit_name = "";
-                    $brand_name = "";
-                    $item_name = "";
-                    if ($filter){
-                        $unit_name = $filter[0]['unit_name'];
-                        $brand_name = $filter[0]['brand_name'];
-                        $item_name = $filter[0]['item_name'];
-                    }
-                    $total_data[] = array(
-                        "total" => $item_total,
-                        "unit_name" => $unit_name ,
-                        "brand_name" => $brand_name ,
-                        "item_name" => $item_name ,
-                    );
-                }
+                //total calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = damage_out_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where damage_out_items.id in($join_result_ids) 
+                ";
+                $sales_sql_data = array(
+                );
+                $sales_columns = "brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
+                sum(damage_out_items.flat_quantity) as total";
+                $sales_sql .= "group by damage_out_items.item_id ";
+                $total_data = $common->retriever("damage_out_items",$sales_columns,$sales_sql,$sales_sql_data,true);
+
 
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
@@ -14235,6 +13387,13 @@
                 if (isset($_REQUEST['item_id'])){
                     $item_id = $_REQUEST['item_id'];
                 }
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
 
 
                 $start_date = $_REQUEST['start_date'];
@@ -14254,6 +13413,10 @@
                     $branch_info = $this->branch_info($branch_id);
                     $report_info .= "<p>Delivery center: ".$branch_info['name'];
                     $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
                 }
                 if ($ware_house_type){
                     $info_sql = "where tags.id = :id 
@@ -14321,74 +13484,76 @@
                     $sales_sql_data[':item_id'] = $item_id;
                 }
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
 
 
-
-
                 $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
                 customer_vendors.company_name as vendor_name,tags.tag as ware_house_type,items.item_id,
-                invoice_bill_items.flat_quantity,invoice_bill_items.rate,documents.time,invoice_bill_items.return_quantity";
+                invoice_bill_items.flat_quantity,invoice_bill_items.rate,documents.time,invoice_bill_items.return_quantity,
+                invoice_bill_items.id";
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",invoice_bills.issue_date as time";
+                }
                 $sales_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
 
                 $total = 0;
                 $item_ids = array();
+                $result_ids = array();
                 foreach ($sales_data as $index => $row){
                     $item_ids[] = $row['item_id'];
+                    $result_ids[] = $row['id'];
                     $sales_data[$index]['rate'] = $common->amount($row['rate'])." ".$software_info['currency'];
                     $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$row['time']);
                 }
                 if (!$export) {
                     $return_object['rows'] = $sales_data;
                 }
-                $item_ids = array_unique($item_ids);
-                $total_data = array();
-                foreach ($item_ids as $item_id){
-                    $filter = $common->filter_in_array($sales_data,array(
-                        "item_id" => $item_id
-                    ));
 
-                    $item_total = 0;
-                    $item_return_total = 0;
-                    foreach ($filter as $item){
-                        $item_total += $item['flat_quantity'];
-                        $item_return_total += $item['return_quantity'];
-                    }
-                    $item_net_quantity = $item_total - $item_return_total;
-                    $unit_name = "";
-                    $brand_name = "";
-                    $item_name = "";
-                    if ($filter){
-                        $unit_name = $filter[0]['unit_name'];
-                        $brand_name = $filter[0]['brand_name'];
-                        $item_name = $filter[0]['item_name'];
-                    }
-                    $total_data[] = array(
-                        "total" => $item_total,
-                        "return_total" => $item_return_total,
-                        "net_total" => $item_net_quantity,
-                        "unit_name" => $unit_name ,
-                        "brand_name" => $brand_name ,
-                        "item_name" => $item_name ,
-                    );
-                }
+                /// calculation
+                $join_result_ids = $common->sql_in_maker($result_ids);
+                $sales_sql = "left join items on items.item_id = invoice_bill_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                where  invoice_bill_items.id in($join_result_ids) 
+                ";
+                $sales_sql_data = array(
+                );
+                $sales_columns = "brand_info.tag as brand_name,item_units.unit_name,items.name as item_name,
+                sum(invoice_bill_items.flat_quantity) as total,
+                sum(invoice_bill_items.return_quantity) as return_total,
+                
+                sum(invoice_bill_items.flat_quantity) 
+                -
+                sum(invoice_bill_items.return_quantity) as net_total
+                ";
+                $sales_sql .= " group by invoice_bill_items.item_id ";
+                $total_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
+
 
                 if (!$export) {
                     $return_object['total_data'] = $total_data;
                 }
 
-//                foreach ($sales_data as $item){
-//                    $total += $item['line_total'];
-//                }
                 $return_object['total'] = $total;
                 $return_object['status'] = 1;
 
@@ -14427,7 +13592,7 @@
             return $return_object;
         }
 
-        function sale_report($export=false){
+        function sale_report($export=false,$delete=false){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
@@ -14475,6 +13640,14 @@
                 if (isset($_REQUEST['customer_id'])){
                     $customer_id = $_REQUEST['customer_id'];
                 }
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
+
 
 
 
@@ -14497,6 +13670,10 @@
                     $branch_info = $this->branch_info($branch_id);
                     $report_info .= "<p>Delivery center: ".$branch_info['name'];
                     $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
                 }
                 if ($area){
                     $info_sql = "where tags.id = :id 
@@ -14541,22 +13718,6 @@
                 $return_object['print_time'] = $footer_text;
 
 
-                $return_sub_sql = "(
-                select sum(invoice_bill_return_items.line_total) as total from invoice_bill_return_items 
-                left join documents as return_document on return_document.id = invoice_bill_return_items.document_row_id 
-                left join invoice_bill_returns on invoice_bill_returns.document_row_id = invoice_bill_return_items.document_row_id 
-                where documents.active != '2' and invoice_bill_returns.document_row_id_of = invoice_bill_items.document_row_id and 
-                invoice_bill_return_items.item_id = invoice_bill_items.item_id 
-                )";
-
-                $cancel_sub_sql = "(
-                select sum(undelivered_cancel_items.line_total) as total from undelivered_cancel_items 
-                left join documents as cancel_document on cancel_document.id = undelivered_cancel_items.document_row_id 
-                left join undelivered_cancel_records on undelivered_cancel_records.document_row_id = undelivered_cancel_items.document_row_id 
-                where documents.active != '2' and undelivered_cancel_records.document_row_id_of = invoice_bill_items.document_row_id and 
-                undelivered_cancel_items.item_id = invoice_bill_items.item_id 
-                )";
-
                 $sales_sql = "left join documents on documents.id = invoice_bill_items.document_row_id 
                 left join items on items.item_id = invoice_bill_items.item_id 
                 left join tags as brand_info on brand_info.id = items.brand 
@@ -14566,13 +13727,19 @@
                 left join tags on tags.id = customer_vendors.area 
                 left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                 left join controllers on controllers.user_id = user_sales_records.user_id 
-                where documents.active != :delete and invoice_bill_items.line_total > :initial and documents.type_option = :type_option 
+                where invoice_bill_items.line_total > :initial and documents.type_option = :type_option 
                 ";
                 $sales_sql_data = array(
                     ":delete" => 2,
                     ":initial" => 0,
                     ":type_option" => "cash_sale",
                 );
+                if ($delete){
+                    $sales_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $sales_sql .= " and documents.active != :delete ";
+                }
                 if ($branch_id){
                     $sales_sql .= " and documents.branch_id = :branch_id ";
                     $sales_sql_data[':branch_id'] = $branch_id;
@@ -14590,30 +13757,50 @@
                     $sales_sql_data[':item_id'] = $item_id;
                 }
                 if ($start_date){
-                    $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $sales_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $sales_sql_data[':end_date'] = $end_date;
 
                 }
-                $sales_sql .= " order by documents.id desc ";
+                if ($customer_id){
+                    $sales_sql .= " and invoice_bills.receiver_id = :customer_id ";
+                    $sales_sql_data[':customer_id'] = $customer_id;
+
+                }
+
 
 
                 $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,
                 invoice_bill_items.line_total,item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
                 tags.tag as location,items.model_number,customer_vendors.company_name,customer_vendors.english_address,
-                case when $return_sub_sql then $return_sub_sql else 0 end as return_total,
-                case when $cancel_sub_sql then $cancel_sub_sql else 0 end as cancel_total,
-                invoice_bill_items.bonus_quantity,invoice_bill_items.bonus_amount
+                invoice_bill_items.return_quantity * invoice_bill_items.rate as return_total,
+                invoice_bill_items.canceled_quantity * invoice_bill_items.rate as cancel_total,
+                invoice_bill_items.bonus_quantity,invoice_bill_items.bonus_amount,documents.time,
+                invoice_bill_items.rate,invoice_bill_items.flat_quantity
                 ";
-                $sales_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
-                if (!$export){
-                    $return_object['rows'] = $sales_data;
+
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",invoice_bills.issue_date as time";
                 }
+                $sales_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
+
+
 
 
 
@@ -14626,16 +13813,24 @@
                 left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
                 left join items on items.item_id = delivery_change_new_items.item_id 
                 left join tags as brand_info on brand_info.id = items.brand 
-                left join item_units on item_units.item_id = delivery_change_new_items.unit_id 
+                left join item_units on item_units.item_id = items.default_unit_id 
                 left join tags on tags.id = customer_vendors.area 
                 left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                 left join controllers on controllers.user_id = user_sales_records.user_id 
                 
-                where documents.active != :delete
+                where documents.id > :initial 
                 ";
                 $change_sql_data = array(
                     ":delete" => 2,
+                    ":initial" => 0,
                 );
+                if ($delete){
+                    $change_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $change_sql .= " and documents.active != :delete ";
+                }
+
                 if ($branch_id){
                     $change_sql .= " and documents.branch_id = :branch_id ";
                     $change_sql_data[':branch_id'] = $branch_id;
@@ -14653,25 +13848,39 @@
                     $change_sql_data[':item_id'] = $item_id;
                 }
                 if ($start_date){
-                    $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $change_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $change_sql_data[':end_date'] = $end_date;
 
                 }
+                if ($customer_id){
+                    $change_sql .= " and invoice_bills.receiver_id = :customer_id ";
+                    $change_sql_data[':customer_id'] = $customer_id;
 
-                $change_sql .= " order by documents.id desc ";
+                }
+
                 $change_sql_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,
                 delivery_change_new_items.line_total,item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
-                tags.tag as location,items.model_number,customer_vendors.company_name";
+                tags.tag as location,items.model_number,customer_vendors.company_name,delivery_change_new_items.rate,delivery_change_new_items.flat_quantity,
+                delivery_change_new_items.time";
                 $change_out_data = $common->retriever("delivery_change_new_items",$change_sql_columns,$change_sql,$change_sql_data,true);
-                if (!$export) {
-                    $return_object['change_out_data'] = $change_out_data;
-                }
+
                 /// change in
                 $change_sql = "left join documents on documents.id = delivery_change_items.document_row_id
                 left join delivery_changes on delivery_changes.document_row_id = delivery_change_items.document_row_id 
@@ -14680,16 +13889,24 @@
                 left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
                 left join items on items.item_id = delivery_change_items.item_id 
                 left join tags as brand_info on brand_info.id = items.brand 
-                left join item_units on item_units.item_id = delivery_change_items.unit_id 
+                left join item_units on item_units.item_id = items.default_unit_id 
                 left join tags on tags.id = customer_vendors.area 
                 left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
                 left join controllers on controllers.user_id = user_sales_records.user_id 
                 
-                where documents.active != :delete
+                where documents.id > :initial 
                 ";
                 $change_sql_data = array(
                     ":delete" => 2,
+                    ":initial" => 0,
                 );
+                if ($delete){
+                    $change_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $change_sql .= " and documents.active != :delete ";
+                }
+
                 if ($branch_id){
                     $change_sql .= " and documents.branch_id = :branch_id ";
                     $change_sql_data[':branch_id'] = $branch_id;
@@ -14707,25 +13924,40 @@
                     $change_sql_data[':item_id'] = $item_id;
                 }
                 if ($start_date){
-                    $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
                     $change_sql_data[':start_date'] = $start_date;
 
                 }
                 if ($end_date){
-                    $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
                     $change_sql_data[':end_date'] = $end_date;
 
                 }
 
-                $change_sql .= " order by documents.id desc ";
+                if ($customer_id){
+                    $change_sql .= " and invoice_bills.receiver_id = :customer_id ";
+                    $change_sql_data[':customer_id'] = $customer_id;
+
+                }
+
                 $change_sql_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
                 documents.type_option as document_type_option,brand_info.tag as brand_name,
                 delivery_change_items.line_total,item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
-                tags.tag as location,items.model_number,customer_vendors.company_name";
+                tags.tag as location,items.model_number,customer_vendors.company_name,delivery_change_items.rate,delivery_change_items.flat_quantity,
+                delivery_change_items.time";
                 $change_in_data = $common->retriever("delivery_change_items",$change_sql_columns,$change_sql,$change_sql_data,true);
-                if (!$export) {
-                    $return_object['change_in_data'] = $change_in_data;
-                }
+
 
                 $total = 0;
                 $invoice_total = 0;
@@ -14734,18 +13966,26 @@
                 $change_in_total = 0;
                 $change_out_total = 0;
                 $bonus_total = 0;
-                foreach ($sales_data as $item){
+                foreach ($sales_data as $index => $item){
                     $invoice_total += $item['line_total'];
                     $return_total += $item['return_total'];
                     $cancel_total += $item['cancel_total'];
                     $bonus_total += $item['bonus_amount'];
+                    $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
                 }
-                foreach ($change_in_data as $item){
+                foreach ($change_in_data as $index => $item){
                     $change_in_total += $item['line_total'];
+                    $change_in_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
                 }
 
-                foreach ($change_out_data as $item){
+                foreach ($change_out_data as $index => $item){
                     $change_out_total += $item['line_total'];
+                    $change_out_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
+                }
+                if (!$export) {
+                    $return_object['rows'] = $sales_data;
+                    $return_object['change_in_data'] = $change_in_data;
+                    $return_object['change_out_data'] = $change_out_data;
                 }
 
 
@@ -14816,6 +14056,436 @@
 
             return $return_object;
         }
+        function average_sale_report($export=false,$delete=false){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array(),
+            );
+            $common = $this->common;
+            $validator = new data_validator($common->connection);
+            $validation = $validator->average_sale_report_info_validator();
+            if (!$validation['status']){
+                $messages = $validation['messages'];
+                $errors = $validation['errors'];
+                $return_object['errors'] = $errors;
+                $return_object['messages'] = $messages;
+
+            }
+            else{
+                $return_object['ex_start_time'] = $common->custom_time();
+
+                $branch_id = "";
+                if (isset($_REQUEST['branch_id'])){
+                    $branch_id = $_REQUEST['branch_id'];
+                    if (!$branch_id){
+                        $branch_id = $common->logged_branch_id();
+                    }
+                    elseif ($branch_id == "all"){
+                        $branch_id = "";
+                    }
+                }
+                else{
+                    $branch_id = $common->logged_branch_id();
+                }
+
+                $sales_person = "";
+                if (isset($_REQUEST['sales_person'])){
+                    $sales_person = $_REQUEST['sales_person'];
+                }
+                $item_id = "";
+                if (isset($_REQUEST['item_id'])){
+                    $item_id = $_REQUEST['item_id'];
+                }
+
+                $date_type = "";
+                if (isset($_REQUEST['date_type'])){
+                    $date_type = $_REQUEST['date_type'];
+                }
+                if (!$date_type){
+                    $date_type = "issue_date";
+                }
+
+
+
+
+
+
+                $start_date = $_REQUEST['start_date'];
+                $end_date = $_REQUEST['end_date'];
+                $start_date_string = $common->text_date_time("M d,Y",$start_date." 00:00:00");
+                $end_date_string = $common->text_date_time("M d,Y",$end_date." 00:00:00");
+                $return_object['date_range_string'] = $start_date_string." to ".$end_date_string;
+                $return_object['start_date'] = $start_date;
+                $return_object['end_date'] = $end_date;
+                $return_object['branch_id'] = $_REQUEST['branch_id'];
+
+                $software_info = $this->software_info();
+                $company_name = $software_info['company_name'];
+                $report_info = "<h4>$company_name</h4>";
+                $report_info_array = array($company_name);
+                if ($branch_id){
+                    $branch_info = $this->branch_info($branch_id);
+                    $report_info .= "<p>Delivery center: ".$branch_info['name'];
+                    $report_info_array[] = "Delivery center: ".$branch_info['name'];
+                }
+                if ($date_type){
+                    $report_info .= "<p>Date type: ".$common->readable_text($date_type);
+                    $report_info_array[] = "Date type: ".$common->readable_text($date_type);
+                }
+
+                if ($item_id){
+                    $info_sql = "left join tags on tags.id = items.brand 
+                    where items.item_id = :item_id 
+                    ";
+                    $item_info = $common->retriever("items","items.*,tags.tag as brand_name",$info_sql,array(
+                        ":item_id" => $item_id
+                    ));
+                    $report_info .= "<p>Item: ".$item_info['name']."<span class='uk-display-block uk-text-muted'>".$item_info['brand_name']."</span>";
+                    $report_info_array[] = "Item: ".$item_info['name']." ".$item_info['brand_name']."";
+                }
+                if ($sales_person){
+                    $user_info = $this->simple_controller_info($sales_person);
+                    $report_info .= "<p>Sales person: ".$user_info['name'];
+                    $report_info_array[] = "Sales person: ".$user_info['name'];
+                }
+
+                $report_info .= "<p>Date range: ".$return_object['date_range_string']."</p>";
+                $report_info_array[] = "Date range: ".$return_object['date_range_string']."";
+                $return_object['report_info'] = $report_info;
+                $footer_text = "";
+                $logged_user_info = $this->simple_controller_info($common->logged_user_id());
+                if ($logged_user_info){
+                    $footer_text .= "Generated by ".$logged_user_info['name'];
+                }
+                $footer_text .= " - on ".date("M d,Y H:i:s A");
+                $return_object['print_time'] = $footer_text;
+
+
+                $sales_sql = "left join documents on documents.id = invoice_bill_items.document_row_id 
+                left join items on items.item_id = invoice_bill_items.item_id 
+                left join tags as brand_info on brand_info.id = items.brand 
+                left join item_units on item_units.id = items.default_unit_id 
+                left join invoice_bills on invoice_bills.document_row_id = invoice_bill_items.document_row_id 
+                left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
+                left join controllers on controllers.user_id = user_sales_records.user_id 
+                where invoice_bill_items.line_total > :initial and documents.type_option = :type_option and user_sales_records.id is not null 
+                ";
+                $sales_sql_data = array(
+                    ":delete" => 2,
+                    ":initial" => 0,
+                    ":type_option" => "cash_sale",
+                );
+                if ($delete){
+                    $sales_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $sales_sql .= " and documents.active != :delete ";
+                }
+                if ($branch_id){
+                    $sales_sql .= " and documents.branch_id = :branch_id ";
+                    $sales_sql_data[':branch_id'] = $branch_id;
+                }
+
+                if ($sales_person){
+                    $sales_sql .= " and user_sales_records.user_id = :sales_person ";
+                    $sales_sql_data[':sales_person'] = $sales_person;
+                }
+                if ($item_id){
+                    $sales_sql .= " and items.item_id = :item_id ";
+                    $sales_sql_data[':item_id'] = $item_id;
+                }
+                if ($start_date){
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
+                    $sales_sql_data[':start_date'] = $start_date;
+
+                }
+                if ($end_date){
+                    if ($date_type == "issue_date"){
+                        $sales_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $sales_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
+                    $sales_sql_data[':end_date'] = $end_date;
+
+                }
+                $sales_sql .= " group by invoice_bill_items.item_id,controllers.user_id,documents.branch_id ";
+
+
+                $sales_columns = "documents.member_id as document_member_id,documents.document_id,documents.type as document_type,
+                documents.type_option as document_type_option,brand_info.tag as brand_name,
+                item_units.unit_name,items.name as item_name,controllers.name as sales_person_name,
+                items.model_number,invoice_bill_items.document_row_id,
+                sum(invoice_bill_items.line_total) as grand_line_total,
+                sum(invoice_bill_items.return_quantity * invoice_bill_items.rate) as grand_return_total,
+                sum(invoice_bill_items.canceled_quantity * invoice_bill_items.rate) as grand_cancel_total,invoice_bill_items.bonus_quantity,
+                sum(invoice_bill_items.bonus_amount) as grand_bonus_amount,documents.time,user_sales_records.user_id,
+                
+                sum(invoice_bill_items.flat_quantity) as grand_line_total_quantity,
+                sum(invoice_bill_items.return_quantity) as grand_return_total_quantity,
+                sum(invoice_bill_items.canceled_quantity) as grand_cancel_total_quantity,invoice_bill_items.bonus_quantity,
+                sum(invoice_bill_items.bonus_quantity) as grand_bonus_amount_quantity,documents.time,user_sales_records.user_id,
+                
+                invoice_bill_items.rate,documents.branch_id,invoice_bill_items.item_id
+                ";
+
+                if ($date_type == "issue_date"){
+                    $sales_columns .= ",invoice_bills.issue_date as time";
+                }
+                $sales_data = $common->retriever("invoice_bill_items",$sales_columns,$sales_sql,$sales_sql_data,true);
+
+                $document_row_ids = array();
+                foreach ($sales_data as $item){
+                    $document_row_ids[] = $item['document_row_id'];
+                }
+                $join_document_ids = $common->sql_in_maker($document_row_ids);
+
+
+                /// change data
+                // change out
+                $change_sql = "left join documents on documents.id = delivery_change_new_items.document_row_id
+                left join delivery_changes on delivery_changes.document_row_id = delivery_change_new_items.document_row_id 
+                left join invoice_bills on invoice_bills.document_row_id = delivery_changes.document_row_id_of 
+                left join user_sales_records on user_sales_records.document_row_id = delivery_changes.document_row_id_of 
+                where documents.id > :initial and delivery_changes.document_row_id_of in($join_document_ids) 
+                ";
+                $change_sql_data = array(
+                    ":delete" => 2,
+                    ":initial" => 0,
+                );
+                if ($delete){
+                    $change_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $change_sql .= " and documents.active != :delete ";
+                }
+
+                if ($branch_id){
+                    $change_sql .= " and documents.branch_id = :branch_id ";
+                    $change_sql_data[':branch_id'] = $branch_id;
+                }
+
+                if ($start_date){
+                    $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    $change_sql_data[':start_date'] = $start_date;
+                }
+                if ($end_date){
+                    $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    $change_sql_data[':end_date'] = $end_date;
+
+                }
+
+                if ($start_date){
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
+                    $change_sql_data[':start_date'] = $start_date;
+
+                }
+                if ($end_date){
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
+                    $change_sql_data[':end_date'] = $end_date;
+
+                }
+                $change_sql .= " group by delivery_change_new_items.item_id,user_sales_records.user_id,documents.branch_id ";
+
+
+
+                $change_sql_columns = "delivery_change_new_items.item_id,user_sales_records.user_id,documents.branch_id,
+                sum(delivery_change_new_items.line_total) as grand_line_total,
+                sum(delivery_change_new_items.flat_quantity) as grand_line_total_quantity
+                ";
+                $change_out_data = $common->retriever("delivery_change_new_items",$change_sql_columns,$change_sql,$change_sql_data,true);
+
+                /// change in
+                $change_sql = "left join documents on documents.id = delivery_change_items.document_row_id
+                left join delivery_changes on delivery_changes.document_row_id = delivery_change_items.document_row_id 
+                left join invoice_bills on invoice_bills.document_row_id = delivery_changes.document_row_id_of 
+                left join user_sales_records on user_sales_records.document_row_id = delivery_changes.document_row_id_of 
+                where documents.id > :initial and delivery_changes.document_row_id_of in($join_document_ids) 
+                ";
+                $change_sql_data = array(
+                    ":delete" => 2,
+                    ":initial" => 0,
+                );
+                if ($delete){
+                    $change_sql .= " and documents.active = :delete ";
+                }
+                else{
+                    $change_sql .= " and documents.active != :delete ";
+                }
+
+                if ($branch_id){
+                    $change_sql .= " and documents.branch_id = :branch_id ";
+                    $change_sql_data[':branch_id'] = $branch_id;
+                }
+
+                if ($start_date){
+                    $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    $change_sql_data[':start_date'] = $start_date;
+                }
+                if ($end_date){
+                    $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    $change_sql_data[':end_date'] = $end_date;
+
+                }
+
+                if ($start_date){
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)>=:start_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)>=:start_date ";
+                    }
+                    $change_sql_data[':start_date'] = $start_date;
+
+                }
+                if ($end_date){
+                    if ($date_type == "issue_date"){
+                        $change_sql .= " and DATE(invoice_bills.issue_date)<=:end_date ";
+                    }
+                    else{
+                        $change_sql .= " and DATE(documents.time)<=:end_date ";
+                    }
+
+                    $change_sql_data[':end_date'] = $end_date;
+
+                }
+                $change_sql .= " group by delivery_change_new_items.item_id,user_sales_records.user_id,documents.branch_id ";
+
+
+                $change_sql_columns = "delivery_change_items.item_id,user_sales_records.user_id,documents.branch_id,
+                sum(delivery_change_items.line_total) as grand_line_total,
+                sum(delivery_change_items.flat_quantity) as grand_line_total_quantity
+                ";
+                $change_in_data = $common->retriever("delivery_change_items",$change_sql_columns,$change_sql,$change_sql_data,true);
+
+
+
+                $grand_net_total = 0;
+                $grand_net_total_quantity = 0;
+                $grand_average_price = 0;
+                foreach ($sales_data as $index => $item){
+                    $grand_line_total = $item['grand_line_total'];
+                    $grand_return_total = $item['grand_return_total'];
+                    $grand_cancel_total = $item['grand_cancel_total'];
+                    $grand_bonus_amount = $item['grand_bonus_amount'];
+
+                    $grand_line_total_quantity = $item['grand_line_total_quantity'];
+                    $grand_return_total_quantity = $item['grand_return_total_quantity'];
+                    $grand_cancel_total_quantity = $item['grand_cancel_total_quantity'];
+                    $grand_bonus_amount_quantity = $item['grand_bonus_amount_quantity'];
+
+                    $sales_data[$index]['date'] = $common->text_date_time(TIME_FORMAT,$item['time']);
+                    $branch_id = $item['branch_id'];
+                    $item_id = $item['item_id'];
+                    $user_id = $item['user_id'];
+                    $filter = $common->filter_in_array($change_in_data,array(
+                        "item_id" => $item_id,
+                        "user_id" => $user_id,
+                        "branch_id" => $branch_id,
+                    ));
+                    $change_in_total = 0;
+                    $change_in_total_quantity = 0;
+                    foreach ($filter as $change){
+                        $change_in_total += $change['grand_line_total'];
+                        $change_in_total_quantity += $change['grand_line_total_quantity'];
+                    }
+                    $filter = $common->filter_in_array($change_out_data,array(
+                        "item_id" => $item_id,
+                        "user_id" => $user_id,
+                        "branch_id" => $branch_id,
+                    ));
+
+                    $change_out_total = 0;
+                    $change_out_total_quantity = 0;
+                    foreach ($filter as $change){
+                        $change_out_total += $change['grand_line_total'];
+                        $change_out_total_quantity += $change['grand_line_total_quantity'];
+                    }
+
+
+                    $net_total = ($grand_line_total + $change_out_total) - ($grand_return_total + $grand_cancel_total + $change_in_total + $grand_bonus_amount);
+                    $net_total_quantity = ($grand_line_total_quantity + $change_out_total_quantity) - ($grand_return_total_quantity + $grand_cancel_total_quantity + $change_in_total_quantity + $grand_bonus_amount_quantity);
+                    $grand_net_total += $net_total;
+                    $grand_net_total_quantity += $net_total_quantity;
+                    $sales_data[$index]['net_total'] = $net_total;
+                    $sales_data[$index]['net_total_quantity'] = $net_total_quantity;
+                    $sales_data[$index]['average_price'] = 0;
+                    if ($common->is_divisional($net_total,$net_total_quantity)){
+                        $sales_data[$index]['average_price'] = $common->amount($net_total / $net_total_quantity);
+                    }
+
+                }
+
+                $return_object['grand_average_price'] = 0;
+                if ($common->is_divisional($grand_net_total,$grand_net_total_quantity)){
+                    $return_object['grand_average_price'] = $common->amount($grand_net_total / $grand_net_total_quantity);
+                }
+
+
+                $return_object['status'] = 1;
+                $return_object['execution_time'] = $common->date_difference($return_object['ex_start_time'], $common->custom_time(), "Minute %i : Seconds %s");
+
+                if ($export){
+                    $excel_rows = array();
+                    if ($sales_data){
+                        $excel_rows[] = array("simple_row" => "Average sale report");
+                        foreach ($report_info_array as $line){
+                            $excel_rows[] = array("simple_row" => $line);
+                        }
+
+                        $excel_rows[] = $sales_data;
+                        if ($change_in_data){
+                            $excel_rows[] = array(array("Change in"=>""));
+                            $excel_rows[] = $change_in_data;
+                        }
+                        if ($change_out_data){
+                            $excel_rows[] = array(array("Change out"=>""));
+                            $excel_rows[] = $change_out_data;
+                        }
+
+                        try{
+                            $result = $common->excel_file_maker_by_group($excel_rows,"sales report");
+                            $return_object['status'] = 1;
+                            $return_object = array_merge($return_object,$result);
+                        }catch (Exception $exception){
+                            $return_object['errors'][] = $exception->getMessage();
+                            $return_object['status'] = 0;
+                        }
+                    }
+                    else{
+                        $return_object['status']= 0;
+                        $return_object['messages'][] = "Data not found";
+                    }
+
+
+                }
+                else{
+                    $return_object['rows'] = $sales_data;
+                }
+            }
+
+
+            return $return_object;
+        }
+
         function customer_report($export=false){
             $return_object = array(
                 "status" => 0,
@@ -14912,7 +14582,7 @@
                 $sales_columns = "customer_vendors.company_name,customer_vendors.bangla_company_name,customer_vendors.address_line_1 as address,customer_vendors.name as contact_person,tags.tag as location,
                 customer_vendors.mobile,controllers.name as sales_person,
                 case when customer_vendors.active = 1 then 'active' else 'inactive' end 
-                as status 
+                as status,customer_vendors.english_address 
                 ";
                 $sales_data = $common->retriever("customer_vendors",$sales_columns,$sales_sql,$sales_sql_data,true);
                 if (!$export){
@@ -15113,6 +14783,10 @@
                 if (isset($_REQUEST['item_id'])){
                     $item_id = $_REQUEST['item_id'];
                 }
+                $customer_id = "";
+                if (isset($_REQUEST['customer_id'])){
+                    $customer_id = $_REQUEST['customer_id'];
+                }
 
 
 
@@ -15159,6 +14833,11 @@
                     $report_info .= "<p>Sales person: ".$user_info['name'];
                     $report_info_array[] = "Sales person: ".$user_info['name'];
                 }
+                if ($customer_id){
+                    $user_info = $this->customer_vendor_info($customer_id);
+                    $report_info .= "<p>Customer: ".$user_info['company_name'];
+                    $report_info_array[] = "Customer: ".$user_info['company_name'];
+                }
 
                 $report_info .= "<p>Date range: ".$return_object['date_range_string']."</p>";
                 $report_info_array[] = "Date range: ".$return_object['date_range_string']."";
@@ -15204,6 +14883,10 @@
                 if ($item_id){
                     $sales_sql .= " and items.item_id = :item_id ";
                     $sales_sql_data[':item_id'] = $item_id;
+                }
+                if ($customer_id){
+                    $sales_sql .= " and customer_vendors.user_id = :customer_id ";
+                    $sales_sql_data[':customer_id'] = $customer_id;
                 }
                 if ($start_date){
                     $sales_sql .= " and DATE(documents.time)>=:start_date ";
@@ -15414,10 +15097,11 @@
                     $stock_sql .= " and items.category = :category ";
                     $stock_sql_data[':category'] = $category;
                 }
+                $stock_sql .= " group by branch_items.item_id ";
 
 
 
-                $sales_columns = "branch_items.stock,item_units.unit_name,brand_info.tag as brand_name,group_info.tag as group_name,
+                $sales_columns = "sum(branch_items.stock) as stock,item_units.unit_name,brand_info.tag as brand_name,group_info.tag as group_name,
                 categories.name as category_name,items.name as item_name,branches.name as branch_name,
                 case when categories.name is null then 'Uncategorized' else categories.name end as category_name,
                 items.model_number";
@@ -15901,39 +15585,65 @@
             $_REQUEST['end_date'] = $current_date;
 
             /// total sales amount
-            $prescriptions_sql = "where documents.active != :delete and documents.type_option = :type_option  and 
+            $sales_sql = "left join documents on invoice_bills.document_row_id = documents.id 
+            where documents.active != :delete and documents.type_option = :type_option  and 
             date(documents.time) = :current_date";
-            $prescriptions_columns = "1 as amount,time(documents.time) as date";
-            $prescription_sql_data = array(
+            $sales_columns = "invoice_bills.net_payable_amount as amount,time(invoice_bills.time) as date,invoice_bills.document_row_id";
+            $sales = $common->retriever("invoice_bills",$sales_columns,$sales_sql,array(
                 ":delete" => 2,
-                ":type_option" => "prescription",
+                ":type_option" => "cash_sale",
                 ":current_date" => $current_date,
-            );
-            $prescriptions_sql .= " and documents.branch_id = :branch_id ";
-            $prescription_sql_data[':branch_id'] = $logged_branch_id;
+            ),true);
+            $return_object['total_sale'] = $this->make_peity_visitor_data($sales);
 
-            $prescriptions = $common->retriever("documents",$prescriptions_columns,$prescriptions_sql,$prescription_sql_data,true);
-            $return_object['total_prescription'] = $this->make_peity_visitor_data($prescriptions);
-
-            /// total appointments
-            $appointments_sql = " 
-            where appointments.active != :delete  and 
-            date(appointments.time) = :current_date";
-            $appointments_columns = "time(appointments.time) as date,1 as amount,appointments.active";
-            $appointment_sql_data = array(
-                ":delete" => 2,
-                ":current_date" => $current_date,
-            );
-            if ($common->logged_user_type() == "seller"){
-                $appointments_sql .= " and appointments.doctor_id = :user_id ";
-                $appointment_sql_data[':user_id'] = $common->logged_user_id();
+            /// total invoice quantity
+            $total_sales = array();
+            foreach ($sales as $sale){
+                $total_sales[] = array(
+                    "amount" => 1,
+                    "date" => $sale['date']
+                );
             }
-            $appointments = $common->retriever("appointments",$appointments_columns,$appointments_sql,$appointment_sql_data,true);
+            $return_object['total_invoice'] = $this->make_peity_visitor_data($total_sales);
 
-            $return_object['total_appointment'] = $this->make_peity_visitor_data($appointments);
-            $return_object['total_done_appointment'] = $this->make_peity_visitor_data($common->filter_in_array($appointments,array(
-                "active" => 1
-            )));
+            /// total requisitions
+            $recognitions_sql = "left join documents on recognition_slips.document_row_id = documents.id 
+            where documents.active != :delete and 
+            date(documents.time) = :current_date";
+            $recognitions_columns = "time(recognition_slips.time) as date,recognition_slips.document_row_id";
+            $recognitions = $common->retriever("recognition_slips",$recognitions_columns,$recognitions_sql,array(
+                ":delete" => 2,
+                ":current_date" => $current_date,
+            ),true);
+            $total_recognitions = array();
+            foreach ($recognitions as $recognition){
+                $total_recognitions[] = array(
+                    "amount" => 1,
+                    "date" => $recognition['date']
+                );
+            }
+            $return_object['total_recognition'] = $this->make_peity_visitor_data($total_recognitions);
+
+            /// total local purchase
+            $bills_sql = "left join documents on invoice_bills.document_row_id = documents.id 
+            left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
+            left join tags on tags.id = customer_vendors.ware_house_type 
+            where documents.active != :delete and tags.tag = :local_purchase and 
+            date(documents.time)  = :current_date";
+            $bills_columns = "time(invoice_bills.time) as date,invoice_bills.document_row_id";
+            $bills = $common->retriever("invoice_bills",$bills_columns,$bills_sql,array(
+                ":delete" => 2,
+                ":local_purchase" => "local purchase",
+                ":current_date" => $current_date,
+            ),true);
+            $total_bills = array();
+            foreach ($bills as $recognition){
+                $total_bills[] = array(
+                    "amount" => 1,
+                    "date" => $recognition['date']
+                );
+            }
+            $return_object['total_bill'] = $this->make_peity_visitor_data($total_bills);
 
             if (!$common->error_in_object($return_object)){
                 $return_object['status'] = 1;

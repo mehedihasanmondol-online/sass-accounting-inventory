@@ -1,19 +1,8 @@
 <?php
-
     use Rakit\Validation\Validator;
     use Rakit\Validation\Rule;
     class data_validator{
-        public $common;
-        public $retriever;
-        public $initial;
-        function __construct($connection_object = null)
-        {
-            $db = new common($connection_object);
-            $initial = new initial_data($connection_object);
-            $this->retriever = new retrieve($connection_object);
-            $this->initial = $initial;
-            $this->common = $db;
-        }
+
         function validate($rules = [],$messages = [], $methods = false){
 
             $validate_object = new stdClass();
@@ -67,17 +56,9 @@
 //                'second_contact'        => 'integer|min:10',
                 'maximum_device_allow'        => 'integer|positive_number|greater_than:0',
             ];
-            if ($controller_type !== "system_designer" and $controller_type !== "admin" and $controller_type !== "seller" and $controller_type !== "customer_controller"){
+            if ($controller_type !== "system_designer" and $controller_type !== "admin"){
                 $rules['department'] = "required";
             }
-            if ($controller_type == "seller"){
-                $rules['speciality'] = "required";
-            }
-            if ($controller_type == "customer_controller"){
-                unset($rules['email']);
-            }
-
-
             $same_user = false;
             $maximum_device_allow = 0;
             if (isset($_REQUEST['maximum_device_allow'])){
@@ -140,9 +121,6 @@
                     ":login_schedule_switch" => $_REQUEST['login_schedule_switch'],
                     ":login_schedule" => $_REQUEST['login_schedule'],
                     ":signature_switch" => $signature_switch,
-                    ":expert" => isset($_REQUEST['expert']) ? $_REQUEST['expert'] : "",
-                    ":biography" => isset($_REQUEST['biography']) ? $_REQUEST['biography'] : "",
-                    ":time_per_patient" => isset($_REQUEST['time_per_patient']) ? $_REQUEST['time_per_patient'] : "",
                 );
 //                if (!$_REQUEST['login_schedule_switch']){
 //                    $data[":login_schedule"] = $_REQUEST['login_schedule'];
@@ -175,24 +153,21 @@
                     // email existence
                     try{
                         $email = $_REQUEST['email'];
-                        if ($email){
-                            $sql = " where email = :email and active != :active ";
-                            $sql_data = array(
-                                ":email" => $email,
-                                ":active" => 2
-                            );
-                            /// editable is true email will be with not self user id
-                            if (isset($_REQUEST['edit'])){
-                                $sql .= " and user_id != :user_id";
-                                $sql_data[":user_id"] = $_REQUEST['user_id'];
-                            }
-                            $check_email = $this->common->retriever("controllers","user_id",$sql,$sql_data,false);
-                            if ($check_email){
-                                $return_object['messages'][] = "Email already exist";
-                                $return_object['status'] = 0;
-                            }
+                        $sql = " where email = :email and active != :active ";
+                        $sql_data = array(
+                            ":email" => $email,
+                            ":active" => 2
+                        );
+                        /// editable is true email will be with not self user id
+                        if (isset($_REQUEST['edit'])){
+                            $sql .= " and user_id != :user_id";
+                            $sql_data[":user_id"] = $_REQUEST['user_id'];
                         }
-
+                        $check_email = $this->common->retriever("controllers","user_id",$sql,$sql_data,false);
+                        if ($check_email){
+                            $return_object['messages'][] = "Email already exist";
+                            $return_object['status'] = 0;
+                        }
                     }catch (Exception $exception){
                         $return_object['errors'][] = "Email check error for ".$exception->getMessage();
                     }
@@ -214,14 +189,19 @@
                     if ($menus_ids[0] == "all"){
                         $active = 1;
                     }
-                    $first_stage_ids = array(95,42,93,99,100,105,145,146);
+                    $first_stage_ids = array(95,42,93,99,100,105);
                     $selected_first_stage_ids = array();
+                    $partial_first_stage_ids = array();
                     $time = $this->common->custom_time();
                     foreach ($estimate_menu_ids as $item){
                         $menu_id = $item['id'];
                         if ($menus_ids[0] != "all"){
                             if (!in_array($menu_id,$first_stage_ids)){
                                 if (in_array($menu_id,$menus_ids)){
+                                    $menu_info = $this->common->filter_in_array($estimate_menu_ids,array("id" => $menu_id),false);
+                                    if ($menu_info){
+                                        $partial_first_stage_ids[] = $menu_info['parent_id'];
+                                    }
                                     $active = 1;
                                 }
                                 else{
@@ -263,6 +243,17 @@
                             );
                         }
                     }
+                    $parent_ids = array_merge($selected_first_stage_ids,array_unique($partial_first_stage_ids));
+                    foreach (array_unique($parent_ids) as $parent_id){
+                        $data_for_entry[] = array(
+                            ":user_id" => $user_id,
+                            ":type" => $type,
+                            ":type_option" => $type_option,
+                            ":active" => 1,
+                            ":time" => $time,
+                            ":value" => $parent_id,
+                        );
+                    }
                     $return_object['estimate_access_menus'] = $data_for_entry;
                 }
                 else{
@@ -289,8 +280,8 @@
                     if ($menus_ids[0] == "all"){
                         $active = 1;
                     }
-                    $first_stage_ids = array(1,7,27,40,59);
-                    $second_stage_ids = array(2,8,13,16,20,54,24,28,32,36,41,44);
+                    $first_stage_ids = array(1,7,27,40);
+                    $second_stage_ids = array(2,8,13,16,20,54,24,28,32,36,41,44,59);
                     $selected_first_stage_ids = array();
                     $selected_second_stage_ids = array();
                     $time = $this->common->custom_time();
@@ -402,26 +393,6 @@
                     if (isset($branches_data['find_data'])){
                         $branches = $branches_data['find_data'];
                     }
-
-
-                    if ($controller_type == "seller" and isset($_REQUEST['edit'])){
-                        $edit_user_id = "";
-                        if (isset($_REQUEST['user_id'])){
-                            $edit_user_id = $_REQUEST['user_id'];
-                        }
-                        $seller_branch_sql = "where incharge_person = :user_id and active != :delete";
-                        $branches = $this->common->retriever("branches","branch_id,name",$seller_branch_sql,array(
-                            ":user_id" => $edit_user_id,
-                            ":delete" => 2
-                        ),true);
-
-                    }
-                    elseif($controller_type == "seller" and !isset($_REQUEST['edit'])){
-                        $seller_branch_sql = "where branch_id = :branch_id";
-                        $branches = $this->common->retriever("branches","branch_id,name",$seller_branch_sql,array(
-                            ":branch_id" => $part_ids[0],
-                        ),true);
-                    }
                     $estimate_ids = $branches;
                     $user_id = "";
                     $type = "permission_branch";
@@ -454,9 +425,8 @@
                     $return_object['permission_branches'] = $data_for_entry;
                 }
             }
-
             //// check branch or access menu available or not
-            if($controller_type == "worker"){
+            if($controller_type == "admin" or $controller_type == "worker"){
                 if (!$same_user){
                     $multiple_branch = $software_info['multiple_branch'];
                     if ($multiple_branch){
@@ -481,7 +451,6 @@
                 }
 
             }
-
             $this->common->connection = $original_connection;
             if (!$this->common->error_in_object($return_object)){
                 $return_object['status'] = 1;
@@ -503,11 +472,10 @@
             $rules = [
                 'name'                  => 'required',
                 'member_id'             => 'required',
-                'birth_date'          => 'required',
-                'gender'          => 'required',
-//                'address_line_1'        => 'required',
+                'company_name'          => 'required',
+                'address_line_1'        => 'required',
+//                'email'                 => 'required|email',
                 'mobile'                => 'required|integer',
-                'age'                => 'integer|positive_number',
             ];
 
             $_REQUEST['member_id'] = isset($_REQUEST['member_id']) ? $_REQUEST['member_id'] : "";
@@ -518,8 +486,6 @@
 
             $_REQUEST['english_address'] = isset($_REQUEST['english_address']) ? $_REQUEST['english_address'] : "";
             $_REQUEST['alternate_name'] = isset($_REQUEST['alternate_name']) ? $_REQUEST['alternate_name'] : "";
-            $_REQUEST['birth_date'] = isset($_REQUEST['birth_date']) ? $_REQUEST['birth_date'] : "";
-            $_REQUEST['age'] = isset($_REQUEST['age']) ? $_REQUEST['age'] : "";
 
 
             if (isset($_REQUEST['from_pos']) or isset($_REQUEST['from_sync'])){
@@ -529,7 +495,13 @@
                 unset($rules['address_line_1']);
                 unset($rules['address_line_2']);
             }
-
+            if($user_type == "customer"){
+                $rules['bangla_company_name'] = "required";
+                $rules['sales_person'] = "required";
+            }
+            else{
+                $rules['ware_house_type'] = "required";
+            }
 
             if (!$edit){
                 if ($user_type == ""){
@@ -540,12 +512,20 @@
 
             if (isset($_REQUEST['from_document'])){
                 unset($rules['member_id']);
+                unset($rules['name']);
 
                 $_REQUEST['member_id'] = "";
+                if($user_type == "customer"){
+                    unset($rules['bangla_company_name']);
+                }
+                else{
+                    unset($rules['ware_house_type']);
+                }
+
             }
 
             $messages = [
-                'birth_date' => 'Age required',
+                'name' => 'Contact person required',
                 'address_line_1' => 'Address required',
                 'bangla_company_name' => 'Company name (Bangla) required',
                 'ware_house_type' => 'Vendor type required',
@@ -589,10 +569,9 @@
 
 
 
-
                 $data = array(
                     ":name" => $_REQUEST['name'],
-                    ":company_name" => $_REQUEST['name'],
+                    ":company_name" => $_REQUEST['company_name'],
                     ":member_id" => $_REQUEST['member_id'],
                     ":mobile" => $_REQUEST['mobile'],
                     ":email" => $_REQUEST['email'],
@@ -610,42 +589,40 @@
                     ":sales_person" => $_REQUEST['sales_person'],
                     ":english_address" => $_REQUEST['english_address'],
                     ":alternate_name" => $_REQUEST['alternate_name'],
-                    ":birth_date" => $_REQUEST['birth_date'],
-                    ":gender" => $_REQUEST['gender'],
                 );
 
-//                if ($edit){
-//                    unset($data[":balance"]);
-//                    unset($data[":business_category"]);
-//
-//                    /// check alternate name already exist
-//                    if ($_REQUEST['alternate_name']){
-//                        $name_duplication_sql = "where alternate_name = :alternate_name and user_id != :user_id ";
-//                        $name_duplication_sql_data = array(
-//                            ":alternate_name" => $_REQUEST['alternate_name'],
-//                            ":user_id" => $_REQUEST['user_id'],
-//                        );
-//                        $name_duplication = $this->common->retriever("customer_vendors","name",$name_duplication_sql,$name_duplication_sql_data,true);
-//                        if ($name_duplication){
-//                            $return_object['messages'][] = "Alternate name already exist";
-//                        }
-//                    }
-//
-//
-//                }
-//                else{
-//                    /// check company name already exist and assign alternate name
-//                    $name_duplication_sql = "where company_name = :company_name";
-//                    $name_duplication_sql_data = array(
-//                        ":company_name" => $_REQUEST['company_name']
-//                    );
-//                    $name_duplication = $this->common->retriever("customer_vendors","name",$name_duplication_sql,$name_duplication_sql_data,true);
-//                    $total_duplicate_name = count($name_duplication);
-//                    if ($total_duplicate_name){
-//                        $next_duplicate_sl = $total_duplicate_name + 1;
-//                        $data[':alternate_name'] = $_REQUEST['company_name']."". $next_duplicate_sl;
-//                    }
-//                }
+                if ($edit){
+                    unset($data[":balance"]);
+                    unset($data[":business_category"]);
+
+                    /// check alternate name already exist
+                    if ($_REQUEST['alternate_name']){
+                        $name_duplication_sql = "where alternate_name = :alternate_name and user_id != :user_id ";
+                        $name_duplication_sql_data = array(
+                            ":alternate_name" => $_REQUEST['alternate_name'],
+                            ":user_id" => $_REQUEST['user_id'],
+                        );
+                        $name_duplication = $this->common->retriever("customer_vendors","name",$name_duplication_sql,$name_duplication_sql_data,true);
+                        if ($name_duplication){
+                            $return_object['messages'][] = "Alternate name already exist";
+                        }
+                    }
+
+
+                }
+                else{
+                    /// check company name already exist and assign alternate name
+                    $name_duplication_sql = "where company_name = :company_name";
+                    $name_duplication_sql_data = array(
+                        ":company_name" => $_REQUEST['company_name']
+                    );
+                    $name_duplication = $this->common->retriever("customer_vendors","name",$name_duplication_sql,$name_duplication_sql_data,true);
+                    $total_duplicate_name = count($name_duplication);
+                    if ($total_duplicate_name){
+                        $next_duplicate_sl = $total_duplicate_name + 1;
+                        $data[':alternate_name'] = $_REQUEST['company_name']."". $next_duplicate_sl;
+                    }
+                }
 
                 $return_object['data'] = $data;
             }
@@ -692,40 +669,6 @@
             return $return_object;
 
         }
-        function item_category_info_validator(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $rules = [
-                'category_name'            => 'required',
-                'id'                => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status){
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                $active = 0;
-                if (isset($_REQUEST['active'])){
-                    $active = $_REQUEST['active'];
-                }
-                $data = array(
-                    ":category_name" => $_REQUEST['category_name'],
-                    ":id" => $_REQUEST['id'],
-                    ":icon" => $_REQUEST['icon'],
-                );
-                $return_object['data'] = $data;
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-
-        }
-
         function map_source_info_validator(){
             $return_object = array(
                 "status" => 0,
@@ -816,6 +759,7 @@
             );
             $rules = [
                 'item_name' => 'required',
+                'bangla_item_name' => 'required',
                 'vat_amount' => 'required|numeric|positive_number',
                 'vat_type' => 'required',
                 'selling_price' => 'required|numeric|min:1|positive_number',
@@ -828,8 +772,10 @@
                 'purchase_labor_cost' => 'numeric|positive_number',
                 'sale_commission_amount' => 'numeric|positive_number',
                 'purchase_commission_amount' => 'numeric|positive_number',
-                'weight_per_unit' => 'required|numeric|positive_number',
-                'cash_back' => 'required|numeric|positive_number',
+                'group_id' => 'required',
+                'brand' => 'required',
+                'model_number' => 'required',
+//                'alternate_name' => 'required',
             ];
             $edit = 0;
             if (isset($_REQUEST['edit'])){
@@ -886,7 +832,7 @@
                 }
                 $data = array(
                     ":name" => $_REQUEST['item_name'],
-                    ":code" => isset($_REQUEST['code']) ? $_REQUEST['code'] : "",
+                    ":code" => $_REQUEST['code'],
                     ":category" => $_REQUEST['category'],
                     ":vat_type" => $vat_type,
                     ":vat_amount" => $vat_amount,
@@ -894,10 +840,9 @@
 
                     ":selling_price" => $_REQUEST['selling_price'],
                     ":purchase_price" => $_REQUEST['purchase_price'] ? $_REQUEST['purchase_price'] : 0,
-                    ":offer_price" => isset($_REQUEST['offer_price']) ? $_REQUEST['offer_price'] : 0,
-                    ":cash_back" => $_REQUEST['cash_back'] ? $_REQUEST['cash_back'] : 0,
+                    ":offer_price" => $_REQUEST['offer_price'] ? $_REQUEST['offer_price'] : 0,
                     ":image" => $this->common->default_image("item"),
-                    ":barcode" => isset($_REQUEST['barcode']) ? $_REQUEST['barcode'] : "",
+                    ":barcode" => $_REQUEST['barcode'],
                     ":notification_switch" => $notification_switch,
                     ":notification_amount" => $notification_amount,
                     ":sale_labor_cost_type" => $_REQUEST['sale_labor_cost_type'],
@@ -911,7 +856,6 @@
 
                     ":purchase_commission_type" => $_REQUEST['purchase_commission_type'],
                     ":purchase_commission_amount" => $_REQUEST['purchase_commission_amount'] ? $_REQUEST['purchase_commission_amount'] : 0,
-                    ":weight_per_unit" => $_REQUEST['weight_per_unit'] ? $_REQUEST['weight_per_unit'] : 0,
 
                     ":active" => $active,
                     ":for_purchase" => $for_purchase,
@@ -919,14 +863,11 @@
                     ":for_sale" => $for_sale,
                     ":average_price_day" => $average_price_day,
                     ":first_in_first_out" => $first_in_first_out,
-                    ":brand" => isset($_REQUEST['brand']) ? $_REQUEST['brand'] : "",
-                    ":group_id" => isset($_REQUEST['group_id']) ? $_REQUEST['group_id'] : "",
-                    ":model_number" => isset($_REQUEST['model_number']) ? $_REQUEST['model_number'] : "",
-                    ":alternate_name" => isset($_REQUEST['alternate_name']) ? $_REQUEST['alternate_name'] : "",
-                    ":bangla_item_name" => isset($_REQUEST['bangla_item_name']) ? $_REQUEST['bangla_item_name'] : "",
-                    ":short_description" => isset($_REQUEST['short_description']) ? $_REQUEST['short_description'] : "",
-                    ":description" => isset($_REQUEST['description']) ? $_REQUEST['description'] : "",
-                    ":video" => isset($_REQUEST['video']) ? $_REQUEST['video'] : "",
+                    ":brand" => $_REQUEST['brand'],
+                    ":group_id" => $_REQUEST['group_id'],
+                    ":model_number" => $_REQUEST['model_number'],
+                    ":alternate_name" => $_REQUEST['alternate_name'],
+                    ":bangla_item_name" => $_REQUEST['bangla_item_name'],
                     ":time" => $this->common->custom_time()
                 );
                 if ($edit){
@@ -938,32 +879,80 @@
                 }
 
 
-                // item model existence
+                // item code existence
                 try{
-                    $item_model = $_REQUEST['model_number'];
-                    if ($item_model){
-                        $sql = " where model_number = :item_model and active != :active ";
+                    $item_code = $_REQUEST['code'];
+                    if ($item_code){
+                        $sql = " where code = :item_code and active != :active ";
                         $sql_data = array(
-                            ":item_model" => $item_model,
+                            ":item_code" => $item_code,
                             ":active" => 2,
                         );
-                        /// editable is true item model will be with not self item id
+                        /// editable is true item code will be with not self item id
                         if (isset($_REQUEST['edit'])){
                             $sql .= " and item_id != :item_id";
                             $sql_data[":item_id"] = $_REQUEST['item_id'];
                         }
-                        $check_item_model = $this->common->retriever("items","item_id",$sql,$sql_data);
-                        if ($check_item_model){
-                            $return_object['messages'][] = "Item model already exist";
+                        $check_item_code = $this->common->retriever("items","item_id",$sql,$sql_data);
+                        if ($check_item_code){
+                            $return_object['messages'][] = "Item code already exist";
                             $return_object['status'] = 0;
                         }
                     }
 
                 }catch (Exception $exception){
-                    $return_object['errors'][] = "Item model check error for ".$exception->getMessage();
+                    $return_object['errors'][] = "Item code check error for ".$exception->getMessage();
                 }
 
+                // alternate name existence
+                try{
+                    $alternate_name = $_REQUEST['alternate_name'];
+                    if ($alternate_name){
+                        $sql = " where alternate_name = :alternate_name and active != :active ";
+                        $sql_data = array(
+                            ":alternate_name" => $alternate_name,
+                            ":active" => 2,
+                        );
+                        /// editable is true item code will be with not self item id
+                        if (isset($_REQUEST['edit'])){
+                            $sql .= " and item_id != :item_id";
+                            $sql_data[":item_id"] = $_REQUEST['item_id'];
+                        }
+                        $check_item_code = $this->common->retriever("items","item_id",$sql,$sql_data);
+                        if ($check_item_code){
+                            $return_object['messages'][] = "Alternate name already exist";
+                            $return_object['status'] = 0;
+                        }
+                    }
 
+                }catch (Exception $exception){
+                    $return_object['errors'][] = "Alternate name check error for ".$exception->getMessage();
+                }
+
+                
+                try{
+                    $barcode = $_REQUEST['barcode'];
+                    if ($barcode){
+                        $sql = " where barcode = :barcode and active != :active ";
+                        $sql_data = array(
+                            ":barcode" => $barcode,
+                            ":active" => 2,
+                        );
+                        /// editable is true item code will be with not self item id
+                        if (isset($_REQUEST['edit'])){
+                            $sql .= " and item_id != :item_id";
+                            $sql_data[":item_id"] = $_REQUEST['item_id'];
+                        }
+                        $check_barcode = $this->common->retriever("items","item_id",$sql,$sql_data);
+                        if ($check_barcode){
+                            $return_object['messages'][] = "Item barcode already exist";
+                            $return_object['status'] = 0;
+                        }
+                    }
+
+                }catch (Exception $exception){
+                    $return_object['errors'][] = "Item barcode check error for ".$exception->getMessage();
+                }
 
                 if (!$this->common->error_in_object($return_object)){
                     if (!$account_id){
@@ -1031,96 +1020,6 @@
 
                 $return_object['data'] = $data;
                 
-
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-        function drug_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $rules = [
-                'name' => 'required',
-                'strengths' => 'array|required',
-                'drug_types' => 'array|required',
-                'genetic_name' => 'required',
-                'company' => 'required',
-
-            ];
-            $edit = 0;
-            if (isset($_REQUEST['edit'])){
-                $edit = 1;
-            }
-
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else {
-                $active = 1;
-                if (isset($_REQUEST['active'])){
-                    $active = $_REQUEST['active'];
-                }
-                $global = 1;
-                if ($edit){
-                    $global = 0;
-                }
-                if (isset($_REQUEST['global'])){
-                    $global = $_REQUEST['global'];
-                }
-
-                
-                $data = array(
-                    ":name" => $_REQUEST['name'],
-                    ":genetic_name" => $_REQUEST['genetic_name'],
-                    ":company_name" => $_REQUEST['company'],
-                    ":global" => $global,
-                    ":active" => $active,
-                    ":time" => $this->common->custom_time(),
-                    ":image" => $this->common->default_image("drug"),
-
-                );
-                if ($edit){
-                    unset($data[':time']);
-                }
-
-                // drug name existence
-                try{
-                    $name = $_REQUEST['name'];
-                    if ($name){
-                        $sql = " where name = :name and active != :active and user_id = :user_id ";
-                        $sql_data = array(
-                            ":name" => $name,
-                            ":active" => 2,
-                            ":user_id" => $this->common->logged_user_id(),
-                        );
-                        /// editable is true item model will be with not self item id
-                        if (isset($_REQUEST['edit'])){
-                            $sql .= " and drug_id != :drug_id";
-                            $sql_data[":drug_id"] = $_REQUEST['drug_id'];
-                        }
-                        $check_name = $this->common->retriever("drugs","drug_id",$sql,$sql_data);
-                        if ($check_name){
-                            $return_object['messages'][] = "Drug name already exist";
-                            $return_object['status'] = 0;
-                        }
-                    }
-
-                }catch (Exception $exception){
-                    $return_object['errors'][] = "Drug name check error for ".$exception->getMessage();
-                }
-
-
-                $return_object['data'] = $data;
-
 
             }
             if (!$this->common->error_in_object($return_object)){
@@ -1441,9 +1340,6 @@
                 "messages" => array()
             );
             $logged_branch_id = $this->common->logged_branch_id();
-            if (isset($_REQUEST['document_branch_id'])){
-                $logged_branch_id = $_REQUEST['document_branch_id'];
-            }
             if (!$logged_branch_id){
                 $return_object['messages'][] = "Select a branch first";
             }
@@ -1456,12 +1352,6 @@
                 'discount' => 'numeric|positive_number',
                 'transport_cost' => 'numeric|positive_number',
                 'labor_cost' => 'numeric|positive_number',
-                'courier_id' => 'required',
-                'area' => 'required',
-                'shipping_address' => 'required',
-                'bank_id' => 'required',
-                'payment_mode' => 'required',
-                'bank_type' => 'required',
             ];
             $messages = [
                 'worker_id' => 'Staff required',
@@ -1998,8 +1888,12 @@
             $rules = [
                 'name' => 'required',
                 'address' => 'required',
-                'commission' => 'numeric|positive_number',
-                'consultation_fee' => 'numeric|positive_number',
+                'incharge_person' => 'required',
+//                'country' => 'required',
+//                'post_code' => 'required',
+//                'email' => 'required',
+//                'address' => 'required',
+//                'since' => 'required',
             ];
 
             if (isset($_REQUEST['registration'])){
@@ -2020,14 +1914,21 @@
                 if (isset($_REQUEST['active'])){
                     $active = $_REQUEST['active'];
                 }
-
                 // check branch existence
                 $sql = "where name=:name and active != :active";
                 $sql_data = array(
                     ":name" => $_REQUEST['name'],
                     ":active" => 2,
                 );
-
+                if ($edit){
+                    $branch_id = $_REQUEST['branch_id'];
+                    $sql .= " and branch_id != :branch_id";
+                    $sql_data[":branch_id"] = $branch_id;
+                }
+                $check = $this->common->retriever("branches","id",$sql,$sql_data);
+                if ($check){
+                    $return_object['messages'][] = "This branch name already exist";
+                }
                 $data = array(
                     ":name" => $_REQUEST['name'],
                     ":incharge_person" => $_REQUEST['incharge_person'],
@@ -2047,77 +1948,6 @@
                 if ($edit){
                     unset($data[':time']);
                 }
-                if (isset($_REQUEST['start_time'])){
-                    foreach ($_REQUEST['start_time'] as $index => $start_time){
-                        $end_time = $_REQUEST['end_time'][$index];
-                        $part_start_time = explode(" ",$start_time);
-                        $part_end_time = explode(" ",$end_time);
-                        if (count($part_end_time) != 2 and count($part_start_time) != 2){
-                            $return_object['messages'][] = "Wrong format ".$start_time." to ".$end_time;
-                        }
-                        else{
-                            $_REQUEST['start_time'][$index] = date("H:i", strtotime($start_time));
-                            $_REQUEST['end_time'][$index] = date("H:i", strtotime($end_time));
-                        }
-                    }
-                    if ($this->common->error_in_object($return_object)){
-                        return $return_object;
-                    }
-                    $check_strings = array();
-                    $check_sql_data = array();
-                    $current_times = array();
-                    foreach($_REQUEST['start_time'] as $index => $start_time){
-                        $sl = $index + 1;
-                        $end_time = $_REQUEST['end_time'][$index];
-                        $start_date_time = "0000-00-00 ".$start_time.":00";
-                        $end_date_time = "0000-00-00 ".$end_time.":00";
-                        if ($start_date_time >= $end_date_time){
-                            $return_object['messages'][] = "End time $sl must be greater than start time";
-                        }
-
-                        $check_strings[] = " TIME(start_time)>=:start_time_$sl and DATE(end_time)<=:end_time_$sl ";
-                        $check_sql_data["start_time_$sl"] = $start_time.":00";
-                        $check_sql_data["end_time_$sl"] = $end_time.":00";
-                        $current_times[] = array(
-                            "start_time" =>$start_date_time,
-                            "end_time" => $end_date_time,
-                        );
-                    }
-
-                    if ($this->common->logged_user_id()){
-                        $join_check_string = join(" or ",$check_strings);
-                        $check_sql = "left join branches on branches.branch_id = branch_service_times.branch_id 
-                         where branch_service_times.user_id = :user_id and branch_service_times.active != :delete and ($join_check_string)";
-                        $check_sql_data[':user_id'] = $this->common->logged_user_id();
-                        $check_sql_data[':delete'] = 2;
-                        if (isset($_REQUEST['branch_id'])){
-                            $check_sql .= " and branch_service_times.branch_id != :branch_id ";
-                            $check_sql_data[':branch_id'] = $_REQUEST['branch_id'];
-                        }
-                        $check_data = $this->common->retriever("branch_service_times","branch_service_times.*,branches.name as branch_name",$check_sql,$check_sql_data,true);
-                        if ($check_data){
-                            foreach ($current_times as $current_time){
-                                $current_start_time = $current_time['start_time'];
-                                $current_end_time = $current_time['end_time'];
-                                $filter = array_filter($check_data,function ($this_item) use($current_start_time,$current_end_time){
-                                    $result = false;
-                                    if ( $this_item['start_time'] <= $current_start_time and $this_item['end_time'] >= $current_end_time){
-                                        $result = true;
-                                    }
-                                    return $result;
-                                });
-                                if ($filter){
-                                    $filter = array_values($filter);
-                                    $return_object['messages'][] = $this->common->next_time(0,0,0,"H:i",$current_start_time)." to ".$this->common->next_time(0,0,0,"H:i",$current_end_time)." Already exist in (".$filter[0]['branch_name'].")";
-                                }
-
-                            }
-
-
-                        }
-                    }
-
-                }
                 $return_object['data'] = $data;
             }
 
@@ -2126,64 +1956,6 @@
             }
             return $return_object;
         }
-        function store_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $rules = [
-                'name' => 'required',
-                'address' => 'required',
-                'mobile' => 'required',
-//                'email' => 'required',
-                'password' => 'required',
-                'chamber_address' => 'required',
-                'speciality' => 'required',
-                'chamber_name' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function customer_controller_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $rules = [
-                'name' => 'required',
-//                'address' => 'required',
-                'mobile' => 'required',
-//                'email' => 'required',
-                'password' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
         function show_room_info_validator()
         {
             $return_object = array(
@@ -2331,8 +2103,6 @@
             }
             return $return_object;
         }
-
-
         function special_item_info_validator()
         {
             $return_object = array(
@@ -2626,7 +2396,6 @@
             if (isset($_REQUEST['edit'])){
                 $edit = true;
             }
-            $logged_branch_id = $this->common->logged_branch_id();
 
             $rules = [
                 'issue_date' => 'required|date',
@@ -2718,8 +2487,8 @@
                         $user_balance_adjustment = 1;
                     }
 
-                    if ($logged_branch_id){
-                        $data['branch_id'] = $logged_branch_id;
+                    if (isset($_SESSION['logged_branch_id'])){
+                        $data['branch_id'] = $_SESSION['logged_branch_id'];
                     }
                     else{
                         $return_object['messages'][] = "Select a branch first";
@@ -2871,100 +2640,6 @@
             }
             return $return_object;
         }
-        function store_withdrawal_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'description' => 'required',
-                'amount' => 'required|numeric|positive_number',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                $data = array(
-                    "description" => $_REQUEST['description'],
-                    "branch_id" => $this->common->logged_branch_id(),
-                    "amount" => $_REQUEST['amount'],
-                    "time" => $this->common->custom_time(),
-                    "active" => 0,
-                );
-
-                if ($edit){
-                    unset($data[':time']);
-                }
-                $return_object['data'] = $data;
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function store_withdrawal_honor_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'bank_id' => 'required',
-                'bank_type' => 'required',
-                'withdrawal_id' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function store_withdrawal_cancel_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'withdrawal_id' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
 
         function dynamic_report_info_validator()
         {
@@ -2995,391 +2670,6 @@
             }
             return $return_object;
         }
-        function courier_pricing_rule_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'name' => 'required',
-                'unit' => 'array',
-                'unit.*' => 'required|positive_number',
-                'rate' => 'array',
-                'rate.*' => 'required|positive_number',
-
-            ];
-            if ($edit){
-                $rules['rule_id'] = "required";
-            }
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                /// rule name duplicate check
-                $name = $_REQUEST['name'];
-                $check_sql = "where name = :name and active != :active";
-                $check_sql_data = array(
-                    ":name" => $name,
-                    ":active" => 2,
-                );
-                if ($edit){
-                    $check_sql .= " and id != :id ";
-                    $check_sql_data[':id'] = $_REQUEST['rule_id'];
-                }
-                $check = $this->common->retriever("courier_pricing_rules","id",$check_sql,$check_sql_data);
-                if ($check){
-                    $return_object['messages'][] = "This rule name already exist";
-                }
-                $rule_data = array(
-                    ":name" => $name,
-                    ":time" => $this->common->custom_time(),
-                    ":active" => 1
-                );
-                if ($edit){
-                    unset($rule_data[':time']);
-                    unset($rule_data[':active']);
-                }
-                $rule_items = array();
-                $time = $this->common->custom_time();
-                foreach ($_REQUEST['unit'] as $index => $unit){
-                    $rule_items[] = array(
-                        ":unit" => $unit,
-                        ":rate" => $_REQUEST['rate'][$index],
-                        ":time" => $time,
-                        ":active" => 1
-                    );
-                }
-                $return_object['data'] = $rule_data;
-                $return_object['rule_items'] = $rule_items;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function content_sorting_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'table_name' => 'required',
-                'ids' => 'array',
-                'ids.*' => 'required',
-                'serials' => 'array',
-                'serials.*' => 'required',
-
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-        function slider_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'name' => 'required',
-                'location' => 'required',
-                'caption' => 'array',
-                'link' => 'array',
-            ];
-            if ($edit){
-                $rules['slider_id'] = "required";
-            }
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                /// rule name duplicate check
-                $name = $_REQUEST['name'];
-                $check_sql = "where name = :name and active != :active";
-                $check_sql_data = array(
-                    ":name" => $name,
-                    ":active" => 2,
-                );
-                if ($edit){
-                    $check_sql .= " and id != :id ";
-                    $check_sql_data[':id'] = $_REQUEST['slider_id'];
-                }
-                $check = $this->common->retriever("sliders","id",$check_sql,$check_sql_data);
-                if ($check){
-                    $return_object['messages'][] = "This slider name already exist";
-                }
-                $rule_data = array(
-                    ":name" => $name,
-                    ":location" => $_REQUEST['location'],
-                    ":time" => $this->common->custom_time(),
-                    ":active" => 1
-                );
-                if ($edit){
-                    unset($rule_data[':time']);
-                }
-
-                $return_object['data'] = $rule_data;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-        function courier_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'name' => 'required',
-                'courier_area' => 'array',
-                'courier_area.*' => 'required',
-                'rule' => 'array',
-                'rule.*' => 'required',
-
-            ];
-            if ($edit){
-                $rules['courier_id'] = "required";
-            }
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                /// rule name duplicate check
-                $name = $_REQUEST['name'];
-                $check_sql = "where name = :name and active != :active";
-                $check_sql_data = array(
-                    ":name" => $name,
-                    ":active" => 2,
-                );
-                if ($edit){
-                    $check_sql .= " and id != :id ";
-                    $check_sql_data[':id'] = $_REQUEST['courier_id'];
-                }
-                $check = $this->common->retriever("couriers","id",$check_sql,$check_sql_data);
-                if ($check){
-                    $return_object['messages'][] = "This courier name already exist";
-                }
-                $active = 1;
-                if (isset($_REQUEST['active'])){
-                    $active = $_REQUEST['active'];
-                }
-                $rule_data = array(
-                    ":name" => $name,
-                    ":time" => $this->common->custom_time(),
-                    ":active" => $active
-                );
-                if ($edit){
-                    unset($rule_data[':time']);
-                }
-
-                $rule_items = array();
-                $time = $this->common->custom_time();
-                foreach ($_REQUEST['area'] as $index => $area){
-                    $rule_items[] = array(
-                        ":area" => $area,
-                        ":rule" => $_REQUEST['rule'][$index],
-                        ":time" => $time,
-                        ":active" => 1
-                    );
-                }
-                $return_object['data'] = $rule_data;
-                $return_object['items'] = $rule_items;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function product_section_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'name' => 'required',
-                'layout_type' => 'required',
-                'block_per_line' => 'required|positive_number|greater_than:0|less_than:7',
-
-            ];
-            if ($edit){
-                $rules['section_id'] = "required";
-            }
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                /// rule name duplicate check
-                $name = $_REQUEST['name'];
-                $check_sql = "where name = :name and active != :active";
-                $check_sql_data = array(
-                    ":name" => $name,
-                    ":active" => 2,
-                );
-                if ($edit){
-                    $check_sql .= " and id != :id ";
-                    $check_sql_data[':id'] = $_REQUEST['section_id'];
-                }
-                $check = $this->common->retriever("product_sections","id",$check_sql,$check_sql_data);
-                if ($check){
-                    $return_object['messages'][] = "This product section name already exist";
-                }
-                $active = 1;
-                if (isset($_REQUEST['active'])){
-                    $active = $_REQUEST['active'];
-                }
-                $rule_data = array(
-                    ":name" => $name,
-                    ":layout_type" => $_REQUEST['layout_type'],
-                    ":block_per_line" => $_REQUEST['block_per_line'],
-                    ":time" => $this->common->custom_time(),
-                    ":active" => $active
-                );
-                if ($edit){
-                    unset($rule_data[':time']);
-                }
-
-                $return_object['data'] = $rule_data;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-        function product_section_block_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-
-            $rules = [
-                'name' => 'required',
-                'block_type' => 'required',
-                'link' => 'required',
-                'section_id' => 'required',
-
-            ];
-            if ($edit){
-                $rules['block_id'] = "required";
-            }
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                /// rule name duplicate check
-                $name = $_REQUEST['name'];
-                $check_sql = "where name = :name and active != :active and section_id = :section_id";
-                $check_sql_data = array(
-                    ":name" => $name,
-                    ":active" => 2,
-                    ":section_id" => $_REQUEST['section_id'],
-                );
-                if ($edit){
-                    $check_sql .= " and id != :id ";
-                    $check_sql_data[':id'] = $_REQUEST['block_id'];
-                }
-                $check = $this->common->retriever("product_section_blocks","id",$check_sql,$check_sql_data);
-                if ($check){
-                    $return_object['messages'][] = "This product section block name already exist";
-                }
-                $active = 1;
-                if (isset($_REQUEST['active'])){
-                    $active = $_REQUEST['active'];
-                }
-                $start_date = isset($_REQUEST['start_date']) ? $_REQUEST['start_date'] : "0000-00-00";
-                $end_date = isset($_REQUEST['end_date']) ? $_REQUEST['end_date'] : "0000-00-00";
-                $start_time = isset($_REQUEST['start_time']) ? $_REQUEST['start_time'] : "00:00:00";
-                $end_time = isset($_REQUEST['end_time']) ? $_REQUEST['end_time'] : "00:00:00";
-                $rule_data = array(
-                    ":name" => $name,
-                    ":block_type" => $_REQUEST['block_type'],
-                    ":section_id" => $_REQUEST['section_id'],
-                    ":additional" => $_REQUEST['branch_id'],
-                    ":description" => $_REQUEST['block_type'] == "item" ? $_REQUEST['item_id'] : $_REQUEST['description'],
-                    ":link" => $_REQUEST['link'],
-                    ":image" => $this->common->default_image("item"),
-                    ":time" => $this->common->custom_time(),
-                    ":start_time" => $start_date." ".$start_time,
-                    ":end_time" => $end_date." ".$end_time,
-                    ":active" => $active
-                );
-                if ($edit){
-                    unset($rule_data[':time']);
-                    unset($rule_data[':section_id']);
-                }
-
-                $return_object['data'] = $rule_data;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
         function report_generate_info_validator()
         {
             $return_object = array(
@@ -3669,7 +2959,7 @@
             return $return_object;
         }
 
-        function other_link_info_validator()
+        function qna_info_validator()
         {
             $return_object = array(
                 "status" => 0,
@@ -3681,8 +2971,8 @@
                 $edit = true;
             }
             $rules = [
-                'name' => 'required',
-                'link' => 'required',
+                'question' => 'required',
+                'answer' => 'required',
             ];
 
 
@@ -3692,8 +2982,8 @@
             }
             else{
                 $data = array(
-                    ':name' => $_REQUEST['name'],
-                    ':link' => $_REQUEST['link'],
+                    ':question' => $_REQUEST['question'],
+                    ':answer' => $_REQUEST['answer'],
                     ':time' => $this->common->custom_time(),
                     ':active' => 1,
                 );
@@ -3709,47 +2999,6 @@
             }
             return $return_object;
         }
-        function menu_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            if (isset($_REQUEST['edit'])){
-                $edit = true;
-            }
-            $rules = [
-                'name' => 'required',
-                'link' => 'required',
-            ];
-
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                $data = array(
-                    ':name' => $_REQUEST['name'],
-                    ':link' => $_REQUEST['link'],
-                    ':time' => $this->common->custom_time(),
-                    ':active' => 1,
-                );
-                if ($edit){
-                    unset($data[':time']);
-                    unset($data[':active']);
-                }
-                $return_object['data'] = $data;
-
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
         function about_page_video_validator()
         {
             $return_object = array(
@@ -3971,6 +3220,29 @@
             return $return_object;
         }
 
+        function draft_to_invoice_info_validator()
+        {
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $edit = false;
+            $rules = [
+                'document_row_id' => 'required',
+            ];
+
+            $validation = $this->validate($rules);
+            if (!$validation->status) {
+                $return_object['messages'] = $validation->messages;
+            }
+            if (!$this->common->error_in_object($return_object)){
+                $return_object['status'] = 1;
+            }
+            return $return_object;
+        }
+
+
         function promotion_adjustment_info_validator()
         {
             $return_object = array(
@@ -4046,36 +3318,6 @@
             }
             return $return_object;
         }
-
-        function review_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            $rules = [
-                'document_row_id' => 'required',
-                'item_id' => 'array|required',
-                'item_id.*' => 'required',
-//                'center' => 'array',
-//                'quantity' => 'array',
-//                'quantity.*' => 'required|numeric',
-//                'center.*' => 'required',
-
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
         function delivery_change_info_validator()
         {
             $return_object = array(
@@ -4106,39 +3348,6 @@
             }
             return $return_object;
         }
-        function prescription_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $edit = false;
-            $rules = [
-                'receiver_id' => 'required',
-                'drug_id' => 'array|required',
-                'drug_id.*' => 'required',
-                'drug_name' => 'array|required',
-                'drug_name.*' => 'required',
-                'strength' => 'array|required',
-                'strength.*' => 'required',
-                'drug_type' => 'array|required',
-                'drug_type.*' => 'required',
-                'frequency' => 'array|required',
-                'frequency.*' => 'required',
-
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
         function delivery_return_info_validator()
         {
             $return_object = array(
@@ -4487,6 +3696,55 @@
             }
             return $return_object;
         }
+        function average_sale_report_info_validator()
+        {
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $edit = false;
+            $rules = [
+                'start_date' => 'required|date',
+                'end_date' => 'required|date',
+                'item_id' => 'required',
+            ];
+
+            $validation = $this->validate($rules);
+            if (!$validation->status) {
+                $return_object['messages'] = $validation->messages;
+            }
+            if (!$this->common->error_in_object($return_object)){
+                $return_object['status'] = 1;
+            }
+            return $return_object;
+        }
+
+        function doubtful_info_validator()
+        {
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $edit = false;
+            $rules = [
+                'start_date' => 'required|date',
+                'end_date' => 'required|date',
+                'document_type' => 'required',
+                'document_sub_type' => 'required',
+            ];
+
+            $validation = $this->validate($rules);
+            if (!$validation->status) {
+                $return_object['messages'] = $validation->messages;
+            }
+            if (!$this->common->error_in_object($return_object)){
+                $return_object['status'] = 1;
+            }
+            return $return_object;
+        }
+
         function delete_report_info_validator()
         {
             $return_object = array(
@@ -4692,8 +3950,8 @@
                     curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
                     curl_setopt($curl, CURLOPT_POST, true);
                     curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
-                    $link = curl_exec($curl);
-                    $result = json_decode($link,true);
+                    $answer = curl_exec($curl);
+                    $result = json_decode($answer,true);
                     if (!$result['success']){
                         $return_object['messages'] = array_merge($return_object['messages'],$result['error-codes']);
                     }
@@ -4887,13 +4145,6 @@
                 'labor_cost' => 'required|numeric|positive_number',
                 'transport_cost' => 'required|numeric|positive_number',
             ];
-            if (isset($_REQUEST['type_option'])){
-                $type_option = $_REQUEST['type_option'];
-                if ($type_option == "cash_sale"){
-                    unset($rules['labor_cost']);
-                    unset($rules['transport_cost']);
-                }
-            }
 
             $validation = $this->validate($rules);
             if (!$validation->status) {
@@ -4913,8 +4164,8 @@
                 $data = array(
                     ':document_row_id' => $_REQUEST['document_row_id'],
                     ':memo_number' => $_REQUEST['memo_number'],
-                    ':labor_cost' => isset($_REQUEST['labor_cost']) ? $_REQUEST['labor_cost'] : 0,
-                    ':transport_cost' => isset($_REQUEST['transport_cost']) ? $_REQUEST['transport_cost'] : 0,
+                    ':labor_cost' => $_REQUEST['labor_cost'],
+                    ':transport_cost' => $_REQUEST['transport_cost'],
                     ':note' => $note,
                 );
 
@@ -5068,69 +4319,6 @@
             }
             return $return_object;
         }
-        function appointment_frequencies_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $rules = [
-                'user_id' => 'required',
-                'branch_id' => 'required',
-                'time_range' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
-        function appointment_info_validator()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $rules = [
-                'user_id' => 'required',
-                'branch_id' => 'required',
-                'start_time' => 'required',
-                'end_time' => 'required',
-            ];
-
-            $validation = $this->validate($rules);
-            if (!$validation->status) {
-                $return_object['messages'] = $validation->messages;
-            }
-            else{
-                $data = array(
-                    ":doctor_id" => $_REQUEST['user_id'],
-                    ":branch_id" => $_REQUEST['branch_id'],
-                    ":receiver_id" => $this->retriever->get_customer_id_by_controller_id($this->common->logged_user_id()),
-                    ":start_time" => $_REQUEST['start_time'],
-                    ":end_time" => $_REQUEST['end_time'],
-                    ":active" => 0,
-                    ":time" => $this->common->custom_time(),
-                );
-                $return_object['data'] = $data;
-            }
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-        }
-
 
 
 

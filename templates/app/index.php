@@ -1,18 +1,17 @@
 <?php
+    $server_instance = new Server();
+    $client_instance = new Client();
+    $page_instance = new Page();
+    $array_instance = new ArrayAction();
     $software_title = "";
     $software_favicon = "";
-    require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
     $request_page = $_SERVER['REQUEST_URI'];
     $request_page = trim($request_page,"/");
     $explode_page = explode("/",$request_page);
     $root_page = $explode_page[0];
 
-    $server_instance = new Server();
-    $page_instance = new Page();
-    $array_instance = new ArrayAction();
     $protocol = $server_instance->site_protocol();
-    $main_domain = $client->main_domain();
-
+    $main_domain = $client_instance->main_domain();
 
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
@@ -32,8 +31,7 @@
 
     $server_name = $_SERVER['SERVER_NAME'];
     /// is unlogged user redirect login page
-    $logged_user_id = $client->logged_user_id();
-
+    $logged_user_id = $client_instance->logged_user_id();
 
     if (!$page_instance->is_public_page($_SERVER['REQUEST_URI'])){
         if (!$logged_user_id){
@@ -44,17 +42,16 @@
 
     }
 
-    $browser_name = $client->getBrowser()['name'];
+    $browser_name = $client_instance->getBrowser()['name'];
     $compress = 1;
     $local_servers = array(
-        "niramoy-localhost.com",
+        "royal-group-localhost.com",
         "localhost",
     );
 //    if (strlen($common->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
 
 
-//    if (strlen($common->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name))){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -74,17 +71,8 @@
         <title><?php echo $software_title ?></title>
         <base href="<?php echo PROJECT_BASE;?>"/>
         <link rel="icon" href="<?php echo $software_favicon ?>">
-        <link rel="apple-touch-icon" href="static/app/assets/icons/niramoy/icon-192x192.png">
+        <link rel="apple-touch-icon" href="static/app/assets/icons/royal/icon-192x192.png">
         <style>
-            #header_main .sSwitch .sSwitchIcon, #header_main .sSwitch .sSwitchIcon::before, #header_main .sSwitch .sSwitchIcon::after {
-                background: #3a2929;
-            }
-            #header_main {
-                background: white;
-            }
-            #header_main * {
-                color: #444;
-            }
             @media (max-width: 767px) {
                 .uk-visible-medium {
                     display: none !important;
@@ -137,58 +125,6 @@
             .initial-loading h1 {
                 margin: 0px;
             }
-            .brand-color-red{
-                background: #FE0000 !important;
-                color:white !important;
-            }
-            .brand-color-yellow{
-                background: #FEF200 !important;
-            }
-            .brand-color-black{
-                background: #000000 !important;
-                color:white !important
-            }
-
-            .brand-text-color-red{
-                color: #FE0000 !important;
-            }
-            .brand-text-color-yellow{
-                color: #FEF200 !important;
-            }
-            .brand-text-color-black{
-                color: #000000 !important;
-            }
-            .full-layout header, .full-layout #page_content {
-                margin-left: 0 !important;
-            }
-            .full-layout #sidebar_main{
-                visibility: hidden;
-            }
-            .full-layout #header_main,.full-layout-active #header_main{
-                padding: 0 !important;
-            }
-
-            .full-layout-active .default-bg{
-                background: #009D7A !important;
-                color: white;
-            }
-            .full-layout-active #header_main *{
-                color: white !important;
-            }
-            .md-list-borderless li{
-                border: 0 !important;
-            }
-            .uk-hidden {
-                display: none !important;
-                visibility: hidden !important;
-            }
-            .full-layout-active #header_main nav ul .uk-dropdown a{
-                color: initial !important;
-            }
-
-
-
-
         </style>
 
         <?php if ($compress):?>
@@ -209,25 +145,20 @@
         <?php } ?>
 
     </head>
-    <body class="disable_transitions sidebar_main_open header_full sidebar_main_swipe page_heading_active full-layout  ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2')) ((layout_design | if : 'full-layout-active' : 'user'))" ng-controller="basic">
-
-    <!-- main header -->
-        <header id="header_main" class="uk-hidden-small default-bg" style="((layout_design | if : 'margin-left:0' : 'user'))">
-            <div class="uk-container-center uk-width-9-10" style="((layout_design | if : 'margin:0;width:100%' : 'admin'))">
-                <div class="header_main_content">
-                    <nav class="uk-navbar" ng-if="nav_switch"  ng-include="'templates/app/body-parts/nav.html'" onload="nav_init()">
-                        <!-- nav bar -->
-                    </nav>
-                </div>
-                <div class="header_main_search_form" ng-if="search_switch" ng-include="'templates/app/body-parts/search-bar.html'" >
-
-                </div>
+    <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
+        <!-- main header -->
+        <header id="header_main" class="uk-hidden-small">
+            <div class="header_main_content">
+                <nav class="uk-navbar" ng-if="nav_switch"  ng-include="'templates/app/body-parts/nav.html'" onload="nav_init()">
+                    <!-- nav bar -->
+                </nav>
             </div>
+            <div class="header_main_search_form" ng-if="search_switch" ng-include="'templates/app/body-parts/search-bar.html'" onload="search_bar_init()">
 
+            </div>
         </header><!-- main header end -->
-
         <!-- main sidebar -->
-        <aside id="sidebar_main" class="uk-hidden-small" style="((layout_design | if : 'visibility:hidden' : 'user'))">
+        <aside id="sidebar_main" class="uk-hidden-small">
             <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="'templates/app/body-parts/main-header.html'" onload="main_header_init()">
                 <!-- side bar main -->
             </div>
@@ -238,7 +169,7 @@
         </aside>
         <!-- main sidebar end -->
 
-        <div id="page_content" class="left-margin-remove-small " style="((layout_design | if : 'margin-left:0' : 'user'))" ng-view role="main" ng-if="logged && !denied_page_switch">
+        <div id="page_content" class="left-margin-remove-small" ng-view role="main" ng-if="logged && !denied_page_switch">
             <div id="page_content_inner" class="initial-loading">
                 <h1>Please wait </h1>
 
@@ -257,115 +188,16 @@
 
             </div>
         </div>
-
-        <div id="page_content" ng-if="call_switch" ng-include="'templates/app/pages/call.html'">
-
-        </div>
-        <div id="page_content" ng-if="meeting_switch" ng-include="'templates/app/pages/meeting.html'">
-
-        </div>
-
-        <footer ng-if="footer_switch" class="uk-hidden">
-            <div class="uk-width-9-10 uk-container-center">
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-1-4 uk-width-1-2">
-                        <div class="uk-text-center">
-                            <img ng-src="((software_info.logo))" alt="" height="15" width="71"/>
-                        </div>
-
-                        <p class="footer-font-size">
-                            ((software_info.about_page_copyright_section.message))
-                        </p>
-                    </div>
-                    <div class="uk-width-medium-1-4 uk-width-1-2">
-                        <h3>Niramoy</h3>
-                        <ul class="md-list md-list-borderless">
-                            <li ng-repeat="link_info in footer_other_links">
-                                <a href="((link_info.link))" class="footer-font-size">((link_info.name))</a>
-                            </li>
-
-                        </ul>
-                    </div>
-                    <div class="uk-width-medium-1-4 uk-width-1-2">
-                        <h3>Quick Link</h3>
-                        <ul class="md-list md-list-borderless">
-                            <li>
-                                <a href="((software_info.about_page_socials.play_store))" class="footer-font-size">
-                                    <img src="static/app/assets/img/default/get-it-on-google-play.png" style="margin-left: -20px;margin-top: -30px;">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="categories" class="footer-font-size default-bg theme-round-border uk-display-block uk-text-center">
-                                    Categories
-                                </a>
-                            </li>
-                            <li>
-                                <a href="doctors" class="footer-font-size default-bg theme-round-border uk-display-block uk-text-center">
-                                    Doctors
-                                </a>
-                            </li>
-
-                        </ul>
-                        <h3>Social Link</h3>
-                        <div class="social-icons">
-                            <a href="((software_info.about_page_socials.facebook))" class="facebook"></a>
-                            <a href="((software_info.about_page_socials.youtube))" class="youtube"></a>
-                            <a href="((software_info.about_page_socials.whatsapp))" class="whatsapp"></a>
-                        </div>
-                    </div>
-                    <div class="uk-width-medium-1-4 uk-width-1-2">
-                        <h3>Contact Us</h3>
-                        <ul class="md-list md-list-borderless">
-                            <li  class="footer-font-size">
-                                ((software_info.about_page_contact.address))
-                            </li>
-                            <li  class="footer-font-size">
-                                mail: ((software_info.about_page_contact.email))
-                            </li>
-                            <li class="footer-font-size">
-                                Tel: ((software_info.about_page_contact.phone))
-                            </li>
-                            <li>
-                                <a href="((software_info.about_page_contact.map))" class="footer-font-size theme-round-border uk-display-block uk-text-center">
-                                    View on Google map
-                                </a>
-                            </li>
-
-
-                        </ul>
-
-                    </div>
-
-
-                </div>
-            </div>
-        </footer>
-        <div ng-if="footer_switch" ng-init="footer_load()"  class="uk-hidden grand-footer-div" style="background: #969696;padding-top: 10px;padding-bottom: 10px">
-            <div class="grand-footer uk-width-9-10 uk-container-center" >
-                <div class="uk-navbar-flip">
-                    <a href="((software_info.about_page_copyright_section.terms_and_condition_link))" style="font-size: 17px">Terms & Condition </a>
-                    <a href="((software_info.about_page_copyright_section.privacy_policy_link))" style="font-size: 17px">Privacy & Policy </a>
-                    <a href="((software_info.about_page_copyright_section.helpline_link))" style="font-size: 17px">Help Line </a>
-                </div>
-                <div class="uk-float-left" style="font-size: 17px;">
-                    ((software_info.about_page_copyright_section.copyright_text                                                                                                                                                                                                                                                               ))
-                </div>
-                <div class="clearfix"></div>
-            </div>
-        </div>
-
         <div id="page_content" class="left-margin-remove-small" ng-if="!page_access && logged">
             <ng-include ng-if="denied_page_switch" src="'templates/app/pages/505.html'"></ng-include>
         </div>
 
-
-
-<!--        <div ng-if="!logged && !denied_page_switch" >-->
-<!--            <ng-include src="'templates/app/pages/login-recommend.html'" onload="login_init()"></ng-include>-->
-<!--        </div>-->
+        <div ng-if="!logged && !denied_page_switch" >
+            <ng-include src="'templates/app/pages/login-recommend.html'" onload="login_init()"></ng-include>
+        </div>
 
         <!-- message box error -->
-        <div class="md-card message-box uk-hidden-small uk-hidden" >
+        <div class="md-card message-box uk-hidden-small" >
             <i class="material-icons message-box-close md-icon">close</i>
             <div class="md-card-content">
 
@@ -396,9 +228,6 @@
         <script type="offline-symbol" class="offline-pin-symbol">
             <li class="offline-symbol"><a data-uk-tooltip="" title="Offline activated" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">offline_pin</i></a></li>
         </script>
-
-
-
 
         <?php
             echo "<script> let compress = $compress;  let offline_switch = $software_offline_switch; </script>";
@@ -434,6 +263,7 @@
                 }
             </script>
         <?php else:?>
+        <link rel="stylesheet" href="static/app/assets/skins/jquery-fancytree/ui.fancytree.min.css" media="all">
         <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
         <!-- altair admin -->
         <link rel="stylesheet" href="static/app/assets/skins/dropify/css/dropify.css" media="all">
@@ -448,6 +278,7 @@
         <script src="static/app/assets/js/angular-route.min.js"></script>
         <script src="static/app/assets/js/angular-sanitize.min.js"></script>
         <script src="static/app/assets/js/common.min.js"></script>
+        <script src="static/app/assets/js/js_jquery.scrollTo-min.js"></script>
         <!-- uikit functions -->
         <script src="static/app/assets/js/uikit_custom.js"></script>
         <!-- altair common functions/helpers -->
@@ -456,11 +287,30 @@
         <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
         <script src="static/app/bower_components/dropify/dist/js/dropify.min.js"></script>
         <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
+        <script src="static/app/bower_components/jquery.fancytree/dist/jquery.fancytree-all.min.js"></script>
+        <script src="static/app/assets/js/pages/plugins_tree.js"></script>
+        <!-- datatables -->
+        <script src="static/app/bower_components/datatables/media/js/jquery.dataTables.min.js"></script>
+        <!-- datatables buttons-->
+        <script src="static/app/bower_components/datatables-buttons/js/dataTables.buttons.js"></script>
+        <script src="static/app/assets/js/custom/datatables/buttons.uikit.js"></script>
 
+        <script src="static/app/bower_components/datatables-buttons/js/buttons.colVis.js"></script>
+        <script src="static/app/bower_components/datatables-buttons/js/buttons.html5.js"></script>
+        <script src="static/app/bower_components/datatables-buttons/js/buttons.print.js"></script>
+        <!-- datatables custom integration -->
+        <script src="static/app/assets/js/custom/datatables/datatables.uikit.min.js"></script>
+        <!--  datatables functions -->
+        <script src="static/app/assets/js/pages/plugins_datatables.js"></script>
+        <script src="static/app/assets/js/pages/page_documents.js"></script>
 
         <script src="static/app/bower_components/handlebars/handlebars.min.js"></script>
         <script src="static/app/assets/js/custom/handlebars_helpers.min.js"></script>
-
+        <script src="static/app/assets/js/plugins/Simple-Inline-Autocomplete-Autosuggest-Plugin-suggest-js/src/jquery.suggest.js"></script>
+        <script src="static/app/assets/js/plugins/Lightweight-jQuery-Read-More-Link-Plugin-Readmore-js/readmore.js"></script>
+        <script src="static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js"></script>
+        <script src="static/app/assets/js/plugins/jquery-pos-master/jquery.pos.js"></script>
+        <script src="static/app/assets/js/plugins/clipboard.js-master/dist/clipboard.min.js"></script>
         <script src="static/app/assets/js/functions.js"></script>
         <script src="static/app/assets/js/custom.js"></script>
         <script src="static/app/assets/js/app.js"></script>

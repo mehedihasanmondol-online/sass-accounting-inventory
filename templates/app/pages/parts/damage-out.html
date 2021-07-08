@@ -207,11 +207,11 @@
                 </div>
                 <div class="uk-width-medium-1-1 uk-margin-top">
                     {{#ifCond note '!==' '' }}
-                    <p>
+                    <p class="document-note">
                         <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
-                        <span>
+                        <span class="content">
                         {{note}}
-                    </span>
+                        </span>
                     </p>
                     {{/ifCond}}
                 </div>
@@ -450,8 +450,8 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
-                    <select type="text" class="document-service-name" name="item_id[]" >
+                <div class="uk-width-medium-3-10" >
+                    <select type="text" class="document-service-name branch-item-finder" name="item_id[]" >
                         <option value="">Select item</option>
 
                     </select>
@@ -535,7 +535,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
+                <div class="uk-width-medium-3-10" >
                     <select type="text" class="document-special-service-name" name="special_item_id[]" >
                         <option value="">Select item</option>
 

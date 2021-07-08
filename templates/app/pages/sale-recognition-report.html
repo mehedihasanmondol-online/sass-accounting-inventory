@@ -17,12 +17,15 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-10">
-                            <p class="uk-margin-top">Date range</p>
-                        </div>
+
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize">
+                            <select class="date-shortcut-selectize" >
                                 <option value="">Select shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">
+                            <select class="date-type-selectize" name="date_type">
+                                <option value="">Date type</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-2-10">
@@ -52,7 +55,7 @@
 
 
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
+                        <div class="uk-width-medium-3-10">
                             <select type="text" class="item-selectize" name="item_id" >
                                 <option value="">Select item</option>
 
@@ -70,7 +73,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Vendor">
+                        <div class="uk-width-medium-3-10">
                             <select class="user-selector" name="vendor">
                                 <option value="">Vendor</option>
                             </select>
@@ -122,7 +125,6 @@
                             <tbody>
                             <tr ng-repeat="row in total_data">
                                 <td>((row.item_name))
-                                    <span class="uk-text-muted uk-text-small uk-display-block">((row.brand_name))</span>
                                 </td>
                                 <td>((row.brand_name))</td>
                                 <td>((row.total)) ((row.unit_name))</td>
@@ -189,8 +191,10 @@
         </div>
     </div>
 </div>
-
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 <script type="column-selector-template" class="columns-template">
     {{#each this}}
     <li style="margin-top: 5px">

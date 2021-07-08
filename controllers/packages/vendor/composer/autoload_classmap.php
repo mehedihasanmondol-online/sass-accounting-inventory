@@ -7,13 +7,13 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Activity' => $baseDir . '/../record/Activity.php',
-    'Add' => $baseDir . '/../app/profile/add.php',
     'AppRenderRequirement' => $baseDir . '/../system/AppRenderRequirement.php',
     'ArrayAction' => $baseDir . '/../assistant/arrayAction.php',
     'BanglaNumberToWord' => $baseDir . '/../handler/BanglaNumberToWord.php',
     'BankCash' => $baseDir . '/../app/bank-cash/BankCash.php',
     'Base32' => $baseDir . '/other/cpanel-UAPI-class/otphp/vendor/base32.php',
     'BaseSendGridClientInterface' => $vendorDir . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
+    'Branch' => $baseDir . '/../app/branch/Branch.php',
     'Client' => $baseDir . '/../assistant/client.php',
     'CommonAssistant' => $baseDir . '/../share/commonAssistant.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
@@ -37,6 +37,7 @@ return array(
     'OTPHP\\OTP' => $baseDir . '/other/cpanel-UAPI-class/otphp/lib/otp.php',
     'OTPHP\\TOTP' => $baseDir . '/other/cpanel-UAPI-class/otphp/lib/totp.php',
     'Page' => $baseDir . '/../authentication/Page.php',
+    'Profile' => $baseDir . '/../app/profile/Profile.php',
     'Route' => $baseDir . '/../record/Route.php',
     'SendGrid' => $vendorDir . '/sendgrid/sendgrid/lib/SendGrid.php',
     'Server' => $baseDir . '/../assistant/server.php',

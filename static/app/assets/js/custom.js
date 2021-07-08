@@ -4,21 +4,11 @@ $(document).ready(function () {
         $("form button").removeAttr("active");
         $(this).attr("active",true)
     });
-    $("body").removeClass("full-layout");
-    $(".message-box").removeClass("uk-hidden");
 
     $("body").on("click",":reset",function () {
         setTimeout(function () {
             Models.update_inputs();
         },100)
-
-    });
-    $(window).resize(function () {
-        // Models.image_size_adjustment();
-        console.log("resize");
-    });
-    $("body").on("click",".prevent-default",function (e) {
-        e.preventDefault();
 
     });
     // When all resource loaded done. then <style> tag remove because sidebar menu dynamic change css is active
@@ -60,6 +50,36 @@ $(document).ready(function () {
 
 
     });
+    $("body").on("click",".scroll-top,.scroll-bottom",function () {
+        if ($(this).hasClass("scroll-top")){
+            $(window).animate({ scrollTop: 0 }, 200);
+        }
+        else {
+            $(window).animate({ scrollTop: $(document).height() }, 200);
+        }
+
+    });
+
+
+
+    $(window).on("scroll",function(e){
+        if($(window).scrollTop() + $(window).height() > $(document).height() - 100) {
+            $(".scroll-top").removeClass("uk-hidden");
+            $(".scroll-bottom").addClass("uk-hidden");
+        }
+        else if($(window).scrollTop() === 0) {
+            $(".scroll-top").addClass("uk-hidden");
+            $(".scroll-bottom").removeClass("uk-hidden");
+        }
+        else if($(window).scrollTop() !== 0) {
+            $(".scroll-top").removeClass("uk-hidden");
+            $(".scroll-bottom").removeClass("uk-hidden");
+        }
+
+
+
+    });
+
 });
 
 window.addEventListener("beforeprint", function(event) {
@@ -124,3 +144,78 @@ if(navigator.onLine){
 }
 
 Models.connection = 1;
+//
+// if (Models.offline_switch && Number(offline_switch)){
+//     if (compress){
+//
+//         if("serviceWorker" in navigator){
+//             if(Models.connection){
+//                 Models.main_header_status(1,"App mode initiating...");
+//             }
+//
+//             navigator.serviceWorker.register("sw.js")
+//                 .then(function () {
+//                     if(Models.connection) {
+//                         Models.main_header_status(1, "App mode initiate done");
+//                         setTimeout(function () {
+//                             Models.main_header_status(0);
+//                         },2000);
+//                     }
+//                 }).catch(function (result) {
+//                 if(Models.connection) {
+//                     Models.main_header_status(1, "App mode initiate failed");
+//                 }
+//
+//             });
+//         }
+//     }
+//     else{
+//
+//         if("serviceWorker" in navigator){
+//             if(Models.connection){
+//                 Models.main_header_status(1,"App mode initiating...");
+//             }
+//
+//             navigator.serviceWorker.register("uncompress-sw.js")
+//                 .then(function () {
+//                     if(Models.connection) {
+//                         Models.main_header_status(1, "App mode initiate done");
+//                         setTimeout(function () {
+//                             Models.main_header_status(0);
+//                         },2000);
+//                     }
+//                 }).catch(function (result) {
+//                 if(Models.connection) {
+//                     Models.main_header_status(1, "App mode initiate failed");
+//                 }
+//
+//             });
+//
+//         }
+//     }
+//
+//
+// }
+// else{
+//     if("serviceWorker" in navigator){
+//         navigator.serviceWorker.getRegistration()
+//             .then((registration) => {
+//
+//                 if (registration !== undefined){
+//                     registration.active.postMessage('purge_cache');
+//                     registration.unregister()
+//                         .then((success) => {
+//                             // console.log('Service worker unregistration status: ' + success);
+//                         })
+//                         .catch((err) => {
+//                             // console.log('Service worker unregistration failed', err);
+//                         });
+//                 }
+//
+//             })
+//             .catch((err) => {
+//                 // console.log(err);
+//             });
+//     }
+//
+// }

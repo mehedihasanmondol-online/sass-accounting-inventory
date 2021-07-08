@@ -101,11 +101,10 @@
         <div class="imageuploadify-overlay">
         <i class="fa fa-picture-o"></i>
         </div>
-        <button type="button" class="btn btn-default transparent-button add-image-button">
+        <div class="imageuploadify-images-list text-center">
+          <button type="button" class="btn btn-default transparent-button">
             <span class='imageuploadify-message'>Add support document</span>
           </button>
-        <div class="imageuploadify-images-list text-center">
-          
         </div>
       </div>
       `);
@@ -117,11 +116,8 @@
       let imagesList = dragbox.find(".imageuploadify-images-list");
       let addIcon = dragbox.find(".imageuploadify-images-list i");
       let addMsg = dragbox.find(".imageuploadify-images-list span");
-      let button = dragbox.find("button");
-      let input_placehoder = $(self).attr("placeholder");
-      if (input_placehoder !== undefined){
-          dragbox.find(".imageuploadify-message").text(input_placehoder);
-      }
+      let button = dragbox.find(".imageuploadify-images-list button");
+
 
       /** FUNCTIONS  **/
 
@@ -133,171 +129,115 @@
           if (!accept || compareMimeType(result, files[index].type, /(?:\.([^.]+))?$/.exec(files[index].name)[1])) {
             // Unique number to save the image.
             const id = Math.random().toString(36).substr(2, 9);
-              readingFile(id, files[index]);
-              totalFiles.push({
-                  id:   id,
-                  file: files[index]
-              });
 
+            readingFile(id, files[index]);
+            totalFiles.push({
+              id:   id,
+              file: files[index]
+            });
           }
         }
       }
 
-      function image_checker(file,call_back) {
-
-            let reader         = new FileReader();
-            let image          = new Image();
-            reader.readAsDataURL(file);
-            reader.onload = function(_file) {
-                let error_message = "";
-                image.src = _file.target.result;
-                image.onload = function() {
-                    let error_found = 0;
-                    if (settings.minWidth && settings.minWidth > this.width) {
-
-                        error_found = 1;
-                        error_message += "Too small width <br>";
-                    }
-
-                    if (settings.maxWidth && settings.maxWidth < this.width) {
-
-                        error_found = 1;
-                        error_message += "Too large width <br>";
-                    }
-
-                    if (settings.minHeight && settings.minHeight > this.height) {
-
-                        error_found = 1;
-                        error_message += "Too small height<br>";
-                    }
-
-                    if (settings.maxHeight && settings.maxHeight < this.height) {
-
-                        error_found = 1;
-                        error_message += "Too large height";
-                    }
-
-                    if (!error_found){
-                        error_message = null;
-                    }
-                    call_back(error_message);
-
-
-                };
-
-            };
-
-        }
       // Function to read a file.
       const readingFile = (id, file) => {
-        image_checker(file,function (error) {
-            const fReader = new FileReader();
-            let error_class = "";
-            if (error){
-                error_class = "error-file";
+        const fReader = new FileReader();
+
+        // Compute the number of box that could fit in the dragbox and the
+        // margin according to it.
+        const width = dragbox.width();
+        const boxesNb = Math.floor(width / 100);
+        const marginSize = Math.floor((width - (boxesNb * 100)) / (boxesNb + 1));
+
+        // Create the preview file container box.
+        let container = $(`<div class='imageuploadify-container'>
+          <button type='button' class='btn btn-danger glyphicon glyphicon-remove transparent-button'><span class="material-icons">clear</span> </button>
+          <div class='imageuploadify-details'>
+            <span>${file.name}</span>
+            <span>${file.type}</span>
+            <span>${file.size}</span>
+          </div>
+        </div>`);
+
+        let details = container.find(".imageuploadify-details");
+        let deleteBtn = container.find("button");
+
+        // Preview file container box CSS
+        container.css("margin-left", marginSize + "px");
+
+        // Manage display/hidding details about preview files.
+        details.hover(function() {
+          $(this).css("opacity", "1");
+        })
+        .mouseleave(function() {
+          $(this).css("opacity", "0");
+        });
+       
+        // If the given file in the parameter is an image.
+        if (file.type && file.type.search(/image/) != -1) {
+          // Associated function to a ending load
+          fReader.onloadend = function (e) {
+            // Create the image tag for preview.
+            let image = $("<img>");
+            // Paste the image source to display the image preview.
+            image.attr("src", e.target.result);
+
+            // Append the image to its container and then the container to the
+            // list of files.
+            container.append(image);
+            imagesList.append(container);
+
+            // Apply left margin to first container of each row and right to last.
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
+          };
+
+        }
+        else if (file.type) {
+          // Create the generic icon for unknown type file.
+          let type = "<i class='fa fa-file'></i>";
+
+          // If the file is an audio file, replace the icon by an audio file icon.
+          if (file.type.search(/audio/) != -1) {
+            type = "<i class='fa fa-file-audio-o'></i>";
+          }
+          // If the file is an video file, replace the icon by an video file icon.
+          else if (file.type.search(/video/) != -1) {
+            type = "<i class='fa fa-file-video-o'></i>"; 
+          }
+
+          // Associated function to a ending load
+          fReader.onloadend = function (e) {
+            // Create the span tag for the file type.
+            let span = $("<span>" + type + "</span>");
+
+            // Span CSS.
+            span.css("font-size", "5em");
+
+            // Append the span to its container and then the container to the
+            // list of files.
+            container.append(span);
+            imagesList.append(container);
+
+            // Apply left margin to first container of each row and right to last.
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
+          };
+        }
+
+        // Delete the file from the list.
+        deleteBtn.on("click", function() {
+          $(this.parentElement).remove();
+          for (let index = 0; totalFiles.length > index; ++index) {
+            if (totalFiles[index].id === id) {
+              totalFiles.splice(index, 1);
+              break;    
             }
-            else{
-                error = "";
-            }
-
-            // Compute the number of box that could fit in the dragbox and the
-            // margin according to it.
-            const width = dragbox.width();
-            const boxesNb = Math.floor(width / 100);
-            const marginSize = Math.floor((width - (boxesNb * 100)) / (boxesNb + 1));
-            // Create the preview file container box.
-            let container = $(`<div class='imageuploadify-container ${error_class}' data-uk-tooltip='' title='${error}'>
-            <button type='button' class='btn btn-danger glyphicon glyphicon-remove transparent-button'><span class="material-icons">clear</span> </button>
-            <div class='imageuploadify-details'>
-              <span>${file.name}</span>
-              <span>${file.type}</span>
-              <span>${file.size}</span>
-            </div>
-          </div>`);
-
-            let details = container.find(".imageuploadify-details");
-            let deleteBtn = container.find("button");
-
-            // Preview file container box CSS
-            // container.css("margin-left", marginSize + "px");
-
-            // Manage display/hidding details about preview files.
-            details.hover(function() {
-                $(this).css("opacity", "1");
-            })
-                .mouseleave(function() {
-                    $(this).css("opacity", "0");
-                });
-
-
-            // If the given file in the parameter is an image.
-            if (file.type && file.type.search(/image/) != -1) {
-                // Associated function to a ending load
-                fReader.onloadend = function (e) {
-                    // Create the image tag for preview.
-                    let image = $("<img>");
-                    // Paste the image source to display the image preview.
-                    image.attr("src", e.target.result);
-
-                    // Append the image to its container and then the container to the
-                    // list of files.
-                    container.append(image);
-                    imagesList.append(container);
-
-
-                    // Apply left margin to first container of each row and right to last.
-                    // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
-                    // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
-                };
-
-            }
-            else if (file.type) {
-                // Create the generic icon for unknown type file.
-                let type = "<i class='fa fa-file'></i>";
-
-                // If the file is an audio file, replace the icon by an audio file icon.
-                if (file.type.search(/audio/) != -1) {
-                    type = "<i class='fa fa-file-audio-o'></i>";
-                }
-                // If the file is an video file, replace the icon by an video file icon.
-                else if (file.type.search(/video/) != -1) {
-                    type = "<i class='fa fa-file-video-o'></i>";
-                }
-
-                // Associated function to a ending load
-                fReader.onloadend = function (e) {
-                    // Create the span tag for the file type.
-                    let span = $("<span>" + type + "</span>");
-
-                    // Span CSS.
-                    span.css("font-size", "5em");
-
-                    // Append the span to its container and then the container to the
-                    // list of files.
-                    container.append(span);
-                    imagesList.append(container);
-
-                    // Apply left margin to first container of each row and right to last.
-                    // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
-                    // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
-                };
-            }
-
-            // Delete the file from the list.
-            deleteBtn.on("click", function() {
-                $(this.parentElement).remove();
-                for (let index = 0; totalFiles.length > index; ++index) {
-                    if (totalFiles[index].id === id) {
-                        totalFiles.splice(index, 1);
-                        break;
-                    }
-                }
-            });
-
-            // Use the FileReader to read the content of a File.
-            fReader.readAsDataURL(file);
+          }
         });
 
+        // Use the FileReader to read the content of a File.
+        fReader.readAsDataURL(file);
       };
 
       const disableMouseEvents = () => {
@@ -398,14 +338,14 @@
 
             // Reset all margins of containers boxes.
             let containers = imagesList.find(".imageuploadify-container");
-            // for (let index = 0; index < containers.length; ++index) {
-            //   $(containers[index]).css("margin-right", "0px");
-            //   $(containers[index]).css("margin-left", marginSize + "px");
-            // }
+            for (let index = 0; index < containers.length; ++index) {
+              $(containers[index]).css("margin-right", "0px");
+              $(containers[index]).css("margin-left", marginSize + "px");
+            }
 
             // Apply left margin to first container of each row and right to last.
-            // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
-            // imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+4)").css("margin-left", marginSize + "px");
+            imagesList.find(".imageuploadify-container:nth-child(" + boxesNb + "n+3)").css("margin-right", marginSize + "px");
           }, 500);
         });
       })
@@ -482,10 +422,6 @@
 
   // Default configuraiton of the plugin.
   $.fn.imageuploadify.defaults = {
-      minHeight:null,
-      minWidth:null,
-      maxHeight:null,
-      maxWidth:null
   };
 
 }(jQuery, window, document));

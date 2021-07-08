@@ -93,13 +93,13 @@
 
 
                 {{#ifCond current_document_type '==' 'invoice'}}
-                <!--<div>-->
-                    <!--<span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}-->
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}
 
-                <!--</div>-->
-                <!--<div>-->
-                    <!--<span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}-->
-                <!--</div>-->
+                </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}
+                </div>
                 {{/ifCond}}
 
                 {{#ifCond coordinator_names '!==' ''}}
@@ -219,11 +219,11 @@
             </div>
             <div class="uk-width-medium-1-1 uk-margin-top">
                 {{#ifCond note '!==' '' }}
-                <p>
+                <p class="document-note">
                     <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
-                    <span>
+                    <span class="content">
                         {{note}}
-                    </span>
+                        </span>
                 </p>
                 {{/ifCond}}
             </div>

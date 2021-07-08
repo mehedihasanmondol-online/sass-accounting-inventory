@@ -1,7 +1,5 @@
 <div id="page_content_inner" ng-controller="branches">
-    <h3 class="heading_b uk-margin-bottom">Chambers
-        <a ng-if="logged_user_type == 'system_designer'" href="store-account-template-adjustment" data-uk-tooltip="" title="Store account template adjustment"><i class="material-icons md-icon">settings_input_svideo</i> </a>
-    </h3>
+    <h3 class="heading_b uk-margin-bottom">Delivery centers</h3>
     <div class="md-card uk-margin-medium-bottom">
         <div class="md-card-content">
             <div class="uk-grid" data-uk-grid-margin>
@@ -49,8 +47,8 @@
                     <ul class="md-list">
                         <li>
                             <div class="md-list-content">
-                                <span class="md-list-heading">Contact number</span>
-                                <span class="uk-text-small uk-text-muted uk-text-truncate">((branch.contact_number))</span>
+                                <span class="md-list-heading">Incharge person</span>
+                                <span class="uk-text-small uk-text-muted uk-text-truncate">((branch.incharge_person_name))</span>
                             </div>
                         </li>
                         <li>

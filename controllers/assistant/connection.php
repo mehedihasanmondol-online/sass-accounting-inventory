@@ -22,7 +22,7 @@ class Connection extends db
         $this->name_of_db_user = $this->db_user_name;
         $this->password_of_user = $this->db_password;
         // যদি অফলাইন কানেকশন হয় তাহলে লোকাল ডেভেলপমেন্টের ডাটাবেস কানেকশন সেট করা হয়েছে।
-        $server = new server();
+        $server = new Server();
         if ($server->is_localhost()){
             $local_db_info = new local_db();
             $this->host_of_db = $local_db_info->db_host;

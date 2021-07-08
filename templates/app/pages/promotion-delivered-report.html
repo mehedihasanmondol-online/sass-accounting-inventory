@@ -17,12 +17,14 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-10">
-                            <p class="uk-margin-top">Date range</p>
-                        </div>
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize">
+                            <select class="date-shortcut-selectize" >
                                 <option value="">Select shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">
+                            <select class="date-type-selectize" name="date_type">
+                                <option value="">Date type</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-2-10">
@@ -50,7 +52,7 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
+                        <div class="uk-width-medium-3-10">
                             <select type="text" class="item-selectize" name="item_id" >
                                 <option value="">Item</option>
                             </select>
@@ -62,7 +64,7 @@
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10">
-                            <div data-uk-tooltip="" title="Customer">
+                            <div >
                                 <select class="user-selector" name="customer_id">
                                     <option value="">Customer</option>
                                 </select>
@@ -115,16 +117,21 @@
                             <thead>
                             <tr>
                                 <th>Item name</th>
-                                <th class="">Brand</th>
+                                <th>Brand</th>
+                                <th class="">Regular</th>
+                                <th class="">Bonus</th>
                                 <th class="">Total</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in total_data">
                                 <td>((row.item_name))
+
                                 </td>
                                 <td>((row.brand_name))</td>
-                                <td>((row.total)) <span ng-if="row.bonus_total != 0"> + ((row.bonus_total))</span> ((row.unit_name))</td>
+                                <td>((row.regular_total)) ((row.unit_name))</td>
+                                <td><span ng-if="row.bonus_total != 0"> ((row.bonus_total)) ((row.unit_name))</span> </td>
+                                <td>((row.grand_total)) ((row.unit_name)) </td>
 
                             </tr>
                             </tbody>
@@ -195,7 +202,10 @@
         </div>
     </div>
 </div>
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 
 <script type="column-selector-template" class="columns-template">
     {{#each this}}

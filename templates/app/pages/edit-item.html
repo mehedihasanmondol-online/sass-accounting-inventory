@@ -2,18 +2,38 @@
 <div id="page_content_inner" data-ng-controller="edit_item">
     <form method="post" class="add-item" id="form" data-ng-submit="submit()">
         <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
-            <div class="uk-width-medium-1-11">
+            <div class="uk-width-large-1-11">
                 <div class="md-card user_content">
-                    <h4 class="heading_c uk-margin-bottom ">Edit item</h4>
-                    <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
-                        <div class="uk-width-medium-1-2 parsley-row">
+                    <h4 class="heading_c uk-margin-bottom ">
+                        Edit item
+                        <button type="button" data-ng-click="submit(true)" class="md-btn md-btn-flat-primary md-btn-small uk-float-right" data-button-name="save_and_next" >Save and next</button>
+                    </h4>
+                    <div class="uk-grid" data-uk-grid-margin>
+                        <div class="uk-width-large-1-2 parsley-row">
                             <div class="uk-grid "  data-uk-grid-margin>
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <label>Item name</label>
-                                    <input class="md-input item-name-field" type="text" name="item_name" required  value="((item.name))" maxlength="100">
-                                    <span class="uk-text-small uk-text-muted">Max character length 100</span>
+                                    <input class="md-input item-name-field" type="text" name="item_name" required  value="((item.name))">
                                 </div>
-
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Item name (Bangla)</label>
+                                    <input class="md-input" type="text" name="bangla_item_name" value="((item.bangla_item_name))">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Item alternate name</label>
+                                    <input class="md-input" type="text" name="alternate_name" value="((item.alternate_name))">
+                                </div>
+                                <div class="uk-width-medium-1-1 parsley-row">
+                                    <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                                        <select name="group_id">
+                                            <option value="">Select group</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+                                </div>
                                 <div class="uk-width-medium-1-1 parsley-row">
                                     <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                                         <select name="brand">
@@ -25,53 +45,37 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <label>Model number</label>
                                     <input class="md-input" type="text" name="model_number" value="((item.model_number))">
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-
-                                    <div class="uk-grid" data-uk-grid-margin="">
-                                        <div class="uk-width-medium-1-2">
-                                            <label>Unit</label>
-                                            <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
-                                        </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label>Weight per unit (KG)</label>
-                                            <input class="md-input" type="text" name="weight_per_unit" required value="((item.weight_per_unit))">
-
-                                            <div class="uk-input-group uk-hidden">
-                                                <span class="uk-input-group-addon">
-                                                    <i class="material-icons md-icon " data-uk-tooltip="" title="Manage unit" item-unit-manager >more_vert</i>
-                                                </span>
-                                            </div>
-                                        </div>
-
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <div class="uk-input-group">
+                                        <label>Unit</label>
+                                        <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage unit" item-unit-manager >more_vert</i>
+                                        </span>
                                     </div>
-
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Item code</label>
+                                    <input class="md-input" type="text" name="code" value="((item.code))">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Barcode</label>
+                                    <input class="md-input" type="text" name="barcode" value="((item.barcode))">
+                                </div>
+
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <label>Selling price</label>
                                     <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <label>Cash back (%)</label>
-                                    <input class="md-input item-price-field" type="tel" name="cash_back" value="((item.cash_back))">
-                                </div>
-
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <label>Purchase price</label>
                                     <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <label>Short description</label>
-                                    <textarea class="md-input autosized" type="text" name="short_description" maxlength="300">((item.short_description))</textarea>
-                                    <span class="uk-text-small uk-text-muted">Max character length 300</span>
-                                </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <label class="uk-margin-bottom uk-display-block uk-text-muted uk-text-small">Description</label>
-                                    <textarea id="description" ng-bind-html="((item.description))" name="description" ></textarea>
-                                </div>
+
 
                                 <div class="uk-width-medium-1-1">
                                     <input type="hidden" value="0" name="notification_amount">
@@ -79,63 +83,33 @@
                                     <input type="hidden" value="1" name="for_purchase">
                                     <input type="hidden" value="1" name="first_in_first_out">
                                     <input type="hidden" value="30" name="average_price_day">
+                                    <input type="hidden" value="0" name="offer_price">
                                 </div>
 
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-1-2 uk-margin-top">
+                        <div class="uk-width-large-1-2 uk-margin-top">
                             <div class="uk-grid"  data-uk-grid-margin>
+                                <div class="uk-width-large-1-1 parsley-row">
 
-                                <div class="uk-width-medium-4-10 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom">Default image</h3>
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="item.active" checked data-switchery id="user_edit_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!item.active" data-switchery id="user_edit_active" name="active" value="1">
+                                        <label for="user_edit_active" class="inline-label">Active</label>
+                                    </div>
 
-                                    <div class="item-image image-by-size" data-image-type="square">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+
+                                    <div class="item-image">
                                         <input type="file" accept="image/*" data-default-file="((item.image))" multiple class="dropify" name="image">
                                     </div>
-                                    <div class="image-messages ">
-                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
-                                        <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
-                                    </div>
-                                </div>
-                                <div class="uk-width-medium-6-10 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom">Video</h3>
-                                    <iframe class="uk-responsive-width item-video md-bg-grey-900" src="" frameborder="0" allowfullscreen></iframe>
-                                    <div class="uk-form-row uk-margin-top uk-margin-bottom">
-                                        <label>Youtube video id</label>
-                                        <input class="md-input item-video-field" type="text" name="video" value="((youtube_video_url))">
-
-                                    </div>
 
                                 </div>
 
-
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom ">Other image</h3>
-
-                                    <div class="uk-grid" data-uk-grid-margin="" ng-if="item.images.length">
-                                        <div class="uk-width-medium-1-4 support-document-item uk-width-small-1-4 " ng-repeat="image_info in item.images">
-                                            <div class="md-card">
-                                                <div class="md-card-content">
-                                                    <div href="((image_info.image))" data-uk-lightbox="{group:'gallery'}">
-                                                        <img ng-src="((image_info.image))" alt="">
-                                                    </div>
-
-                                                    <span class="support-document-deleter" data-uk-tooltip="" title="Delete support document" data-id="((image_info.id))"><i class="material-icons">delete_forever</i> </span>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <div class="more-item-image heading_a_height_margin">
-                                        <input type="file" class="multiple-file-uploader" name="images[]" placeholder="Add image" accept="image/*" multiple>
-                                        <div class="image-messages ">
-                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">Width <span class="width"></span> & </p>
-                                            <p class="uk-display-inline-block uk-margin-remove uk-text-muted uk-text-small">height <span class="height"></span></p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <h3 class="uk-accordion-title">Enrolment</h3>
                                     <div class="access-permission-branches">
                                         <ul style="">
@@ -179,7 +153,7 @@
                                                 </div>
 
                                                 <div class="uk-text-center uk-margin-top">
-                                                    <button type="button" class="md-btn md-btn-small md-btn-success update-stock-button">Update stock</button>
+                                                    <button type="button" class="md-btn md-btn-small md-btn-flat update-stock-button">Update stock</button>
 
                                                 </div>
                                             </div>
@@ -241,11 +215,11 @@
                                                     <!--As ratio form-->
                                                     <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
                                                         <div class="uk-grid" data-uk-grid-margin="">
-                                                            <div class="uk-width-medium-4-2">
+                                                            <div class="uk-width-medium-1-2">
                                                                 <label>Sale QTY</label>
                                                                 <input type="tel" name="sale_quantity" class="md-input" value="">
                                                             </div>
-                                                            <div class="uk-width-medium-6-10">
+                                                            <div class="uk-width-medium-1-2">
                                                                 <div class="uk-input-group">
                                                                     <span class="uk-input-group-addon">
                                                                         <input type="radio" checked name="bonus_type" id="bonus_type" data-md-icheck />
@@ -270,11 +244,11 @@
                                                             <div class="uk-width-medium-1-1">
                                                                 <div class="uk-input-group">
                                                                     <div class="uk-grid" data-uk-grid-margin="">
-                                                                        <div class="uk-width-medium-4-10">
+                                                                        <div class="uk-width-medium-1-2">
                                                                             <label>Min.Sale QTY</label>
                                                                             <input class="md-input" type="text" name="minimum_sale_quantity" value="" >
                                                                         </div>
-                                                                        <div class="uk-width-medium-6-10">
+                                                                        <div class="uk-width-medium-1-2">
                                                                             <div class="uk-input-group">
                                                                                 <span class="uk-input-group-addon">
                                                                                     <input type="radio" name="bonus_type" checked id="bonus_type" data-md-icheck />
@@ -304,7 +278,7 @@
                                                 </ul>
 
                                                 <div class="uk-text-center uk-margin-top">
-                                                    <button type="button" class="md-btn md-btn-small md-btn-success promotion-update-button">Update promotion</button>
+                                                    <button type="button" class="md-btn md-btn-small md-btn-flat promotion-update-button">Update promotion</button>
 
                                                 </div>
                                             </div>
@@ -316,7 +290,7 @@
 
 
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-width-large-1-1 parsley-row">
                                     <h3 class="uk-accordion-title">Categories</h3>
                                     <div class="uk-grid">
                                         <div class="uk-width-medium-1-2">
@@ -346,22 +320,13 @@
                                     </div>
 
                                 </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="item.active" checked data-switchery id="user_edit_active" name="active" value="1">
-                                        <input type="checkbox" ng-if="!item.active" data-switchery id="user_edit_active" name="active" value="1">
-                                        <label for="user_edit_active" class="inline-label">Active</label>
-                                    </div>
-
-                                </div>
                             </div>
 
                         </div>
 
                     </div>
                     <div class="uk-grid">
-                        <div class="uk-width-medium-1-2">
+                        <div class="uk-width-large-1-2">
                             <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
                             <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
                         </div>
@@ -464,11 +429,11 @@
         <div class="uk-width-medium-1-1">
             <div class="uk-input-group">
                 <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-4-10">
+                    <div class="uk-width-medium-1-2">
                         <label>Min.Sale QTY</label>
                         <input class="md-input" type="text" name="minimum_sale_quantity" value="{{sale_quantity}}" >
                     </div>
-                    <div class="uk-width-medium-6-10">
+                    <div class="uk-width-medium-1-2">
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon">
                                 <input type="radio" name="bonus_type_{{id}}" {{#ifCond bonus_type '==' 'quantity'}} checked {{/ifCond}} id="bonus_type" data-md-icheck />
@@ -504,11 +469,11 @@
     <div class="uk-width-medium-1-1">
         <div class="uk-input-group">
             <div class="uk-grid" data-uk-grid-margin="">
-                <div class="uk-width-medium-4-10">
+                <div class="uk-width-medium-1-2">
                     <label>Min.Sale QTY</label>
                     <input class="md-input" type="text" name="minimum_sale_quantity" value="" >
                 </div>
-                <div class="uk-width-medium-6-10">
+                <div class="uk-width-medium-1-2">
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon">
                             <input type="radio" name="bonus_type_{{id}}" checked id="bonus_type" data-md-icheck />

@@ -1,0 +1,302 @@
+-- phpMyAdmin SQL Dump
+-- version 4.8.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Jun 26, 2021 at 06:15 AM
+-- Server version: 10.1.33-MariaDB
+-- PHP Version: 7.2.6
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `analytics`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `analytics_last_updates`
+--
+
+CREATE TABLE `analytics_last_updates` (
+  `id` int(11) NOT NULL,
+  `sl` int(11) NOT NULL,
+  `branch_id` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `analytics_last_updates`
+--
+
+INSERT INTO `analytics_last_updates` (`id`, `sl`, `branch_id`) VALUES
+(2, 50, '011000000000100000000010000000002000000000000000000000000000000000'),
+(3, 50, '011000000000100000000240000000017000000000000000000000000000000000'),
+(4, 50, '011000000000100000000240000000015000000000000000000000000000000000');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `stock_match`
+--
+
+CREATE TABLE `stock_match` (
+  `id` int(11) NOT NULL,
+  `item_name` text NOT NULL,
+  `branch_name` int(11) NOT NULL,
+  `available_stock` double NOT NULL,
+  `last_stock` double NOT NULL,
+  `brand_name` text
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `stock_match`
+--
+
+INSERT INTO `stock_match` (`id`, `item_name`, `branch_name`, `available_stock`, `last_stock`, `brand_name`) VALUES
+(16, 'DF 20 SILENCER', 0, 0, 0, NULL),
+(17, '20 PISTON (4G)', 0, 0, 0, 'ROYAL GOLD'),
+(18, '8.5 HANDLE', 0, 0, 0, 'NORMAL'),
+(19, 'SF37151 XL SHAFT', 0, 0, 0, 'ABC'),
+(20, 'DF39110 XL SHAFT', 0, 0, 0, 'ABC'),
+(21, 'SF BIG WHEEL HUBS  ASSY', 0, 0, 0, NULL),
+(22, 'R175 WATER TANK', 0, 0, 0, NULL),
+(23, 'R170A WATER TANK', 0, 0, 0, 'NORMAL'),
+(24, '12 WATER TANK', 0, 0, 0, NULL),
+(25, '8.5 WATER TANK', 0, 0, 0, NULL),
+(26, 'ZH20 WATER PUMP', 0, 0, 0, NULL),
+(27, 'DF20 WATER PUMP', 0, 0, 0, NULL),
+(28, '12 WATER KEY (1NO)', 0, 0, 0, NULL),
+(29, '4 WATER KEY (THIN)', 0, 0, 0, NULL),
+(30, '8\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(31, '7.5\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(32, '7\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(33, '12 VALVE SPRING', 0, 0, 0, 'NORMAL'),
+(34, 'L32 VALVE SPRING', 0, 0, 0, 'ROYAL GOLD'),
+(35, '12 VALVE SPRING', 0, 0, 0, 'ABC/EXCEL'),
+(36, '50KG SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(37, '20 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(38, '12 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(39, 'R175 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(40, 'R170A SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(41, '8.5 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(42, '6 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(43, '4 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(44, '12 SEAT', 0, 0, 0, 'ABC'),
+(45, '20 SEAT', 0, 0, 0, 'ABC'),
+(46, 'R170A SEAT', 0, 0, 0, 'ABC'),
+(47, '8.5 SEAT', 0, 0, 0, 'ABC'),
+(48, '6 SEAT', 0, 0, 0, 'ABC'),
+(49, '4 SEAT', 0, 0, 0, 'ABC'),
+(50, 'ZS 1130/CT 1130 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(51, '20 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(52, 'ZH1130 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(53, 'ZH1125 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(54, 'ZH20 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(55, '52KG VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(56, '50KG VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(57, '12 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(58, 'R175 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(59, 'R170A VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(60, 'L28/L32 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(61, '8.5 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(62, '6 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(63, '4 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(64, '12 VALVE KIT', 0, 0, 0, 'ABC'),
+(65, '20 VALVE KIT', 0, 0, 0, 'ABC'),
+(66, 'ZH1135 LINER', 19, 0, 0, 'NORMAL'),
+(67, 'JD300 LINER ', 19, 0, 0, 'NORMAL'),
+(68, 'L28/L32 LOCK CONE', 19, 250, 83, 'ROYAL GOLD'),
+(69, '(STOP)1125/L28 D.VALVE ', 19, 0, 0, 'XINIA'),
+(70, 'R170A/6 RUBBER PIPE (STEEL)', 19, 60, 0, 'NORMAL'),
+(71, 'SF IRON WHEEL (10 PIPE)', 19, 2, 0, 'ROYAL GOLD'),
+(72, '6204 SHAFT', 19, 111, 96, 'NORMAL'),
+(73, '20 SIDE COVER Assy ', 19, 1, 9, 'ROYAL GOLD/NORMAL'),
+(74, 'NF 214 BEARING', 19, 0, 20, 'ROYAL GOLD'),
+(75, '1125 PLUNGER (48)', 19, 5, 60, 'XINYA'),
+(76, '37134 KALSHI BUSH', 19, 0, 63, 'ROYAL GOLD'),
+(77, 'UCP 206 BEARING', 19, 0, 0, 'CASA/KRG'),
+(78, '37140 GEAR (DF)', 19, 0, 0, 'ROYAL GOLD'),
+(79, '(STOP)12 LINER KIT 4G', 19, 0, 0, 'ROYAL GOLD'),
+(80, 'CF1130 VALVE KIT', 19, 90, 10, 'ROYAL GOLD'),
+(81, 'DF 20 SILENCER', 19, 0, 0, NULL),
+(82, '20 PISTON (4G)', 19, 392, 73, 'ROYAL GOLD'),
+(83, '8.5 HANDLE', 19, 91, 122, 'NORMAL'),
+(84, 'SF37151 XL SHAFT', 19, 205, 9, 'ABC'),
+(85, 'DF39110 XL SHAFT', 19, 9, 7, 'ABC'),
+(86, 'SF BIG WHEEL HUBS  ASSY', 19, 0, 2, NULL),
+(87, 'R175 WATER TANK', 19, 2, 7, NULL),
+(88, 'R170A WATER TANK', 19, 10, 6, 'NORMAL'),
+(89, '12 WATER TANK', 19, 0, 0, NULL),
+(90, '8.5 WATER TANK', 19, 0, 0, NULL),
+(91, 'ZH20 WATER PUMP', 19, 3, 3, NULL),
+(92, 'DF20 WATER PUMP', 19, 0, 0, NULL),
+(93, '12 WATER KEY (1NO)', 19, 863, 903, NULL),
+(94, '4 WATER KEY (THIN)', 19, 630, 1195, NULL),
+(95, '8\" V-PULLEY', 19, 10, 2, 'NORMAL'),
+(96, '7.5\" V-PULLEY', 19, 0, 3, 'NORMAL'),
+(97, '7\" V-PULLEY', 19, 5, 0, 'NORMAL'),
+(98, '12 VALVE SPRING', 19, 0, 0, 'NORMAL'),
+(99, 'L32 VALVE SPRING', 19, 90, 160, 'ROYAL GOLD'),
+(100, '12 VALVE SPRING', 19, 126, 81, 'ABC/EXCEL'),
+(101, '50KG SEAT', 19, 0, 0, 'ROYAL GOLD'),
+(102, '20 SEAT', 19, 425, 390, 'ROYAL GOLD'),
+(103, '12 SEAT', 19, 280, 390, 'ROYAL GOLD'),
+(104, 'R175 SEAT', 19, 420, 340, 'ROYAL GOLD'),
+(105, 'R170A SEAT', 19, 195, 355, 'ROYAL GOLD'),
+(106, '8.5 SEAT', 19, 445, 605, 'ROYAL GOLD'),
+(107, '6 SEAT', 19, 335, 195, 'ROYAL GOLD'),
+(108, '4 SEAT', 19, 220, 260, 'ROYAL GOLD'),
+(109, '12 SEAT', 19, 534, 570, 'ABC'),
+(110, '20 SEAT', 19, 242, 592, 'ABC'),
+(111, 'R170A SEAT', 19, 520, 680, 'ABC'),
+(112, '8.5 SEAT', 19, 0, 0, 'ABC'),
+(113, '6 SEAT', 19, 4, 94, 'ABC'),
+(114, '4 SEAT', 19, 530, 700, 'ABC'),
+(115, 'ZS 1130/CT 1130 VALVE KIT', 19, 10, 44, 'ROYAL GOLD'),
+(116, 'ZH1135 LINER', 0, 0, 0, 'NORMAL'),
+(117, 'JD300 LINER ', 0, 0, 0, 'NORMAL'),
+(118, 'L28/L32 LOCK CONE', 0, 0, 0, 'ROYAL GOLD'),
+(119, '(STOP)1125/L28 D.VALVE ', 0, 0, 0, 'XINIA'),
+(120, 'R170A/6 RUBBER PIPE (STEEL)', 0, 0, 0, 'NORMAL'),
+(121, 'SF IRON WHEEL (10 PIPE)', 0, 0, 0, 'ROYAL GOLD'),
+(122, '6204 SHAFT', 0, 0, 0, 'NORMAL'),
+(123, '20 SIDE COVER Assy ', 0, 0, 0, 'ROYAL GOLD/NORMAL'),
+(124, 'NF 214 BEARING', 0, 0, 0, 'ROYAL GOLD'),
+(125, '1125 PLUNGER (48)', 0, 0, 0, 'XINYA'),
+(126, '37134 KALSHI BUSH', 0, 0, 0, 'ROYAL GOLD'),
+(127, 'UCP 206 BEARING', 0, 0, 0, 'CASA/KRG'),
+(128, '37140 GEAR (DF)', 0, 0, 0, 'ROYAL GOLD'),
+(129, '(STOP)12 LINER KIT 4G', 0, 0, 0, 'ROYAL GOLD'),
+(130, 'CF1130 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(131, 'DF 20 SILENCER', 0, 0, 0, NULL),
+(132, '20 PISTON (4G)', 0, 0, 0, 'ROYAL GOLD'),
+(133, '8.5 HANDLE', 0, 0, 0, 'NORMAL'),
+(134, 'SF37151 XL SHAFT', 0, 0, 0, 'ABC'),
+(135, 'DF39110 XL SHAFT', 0, 0, 0, 'ABC'),
+(136, 'SF BIG WHEEL HUBS  ASSY', 0, 0, 0, NULL),
+(137, 'R175 WATER TANK', 0, 0, 0, NULL),
+(138, 'R170A WATER TANK', 0, 0, 0, 'NORMAL'),
+(139, '12 WATER TANK', 0, 0, 0, NULL),
+(140, '8.5 WATER TANK', 0, 0, 0, NULL),
+(141, 'ZH20 WATER PUMP', 0, 0, 0, NULL),
+(142, 'DF20 WATER PUMP', 0, 0, 0, NULL),
+(143, '12 WATER KEY (1NO)', 0, 0, 0, NULL),
+(144, '4 WATER KEY (THIN)', 0, 0, 0, NULL),
+(145, '8\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(146, '7.5\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(147, '7\" V-PULLEY', 0, 0, 0, 'NORMAL'),
+(148, '12 VALVE SPRING', 0, 0, 0, 'NORMAL'),
+(149, 'L32 VALVE SPRING', 0, 0, 0, 'ROYAL GOLD'),
+(150, '12 VALVE SPRING', 0, 0, 0, 'ABC/EXCEL'),
+(151, '50KG SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(152, '20 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(153, '12 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(154, 'R175 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(155, 'R170A SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(156, '8.5 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(157, '6 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(158, '4 SEAT', 0, 0, 0, 'ROYAL GOLD'),
+(159, '12 SEAT', 0, 0, 0, 'ABC'),
+(160, '20 SEAT', 0, 0, 0, 'ABC'),
+(161, 'R170A SEAT', 0, 0, 0, 'ABC'),
+(162, '8.5 SEAT', 0, 0, 0, 'ABC'),
+(163, '6 SEAT', 0, 0, 0, 'ABC'),
+(164, '4 SEAT', 0, 0, 0, 'ABC'),
+(165, 'ZS 1130/CT 1130 VALVE KIT', 0, 0, 0, 'ROYAL GOLD'),
+(166, 'ZH1135 LINER', 26, 0, 0, 'NORMAL'),
+(167, 'JD300 LINER ', 26, 0, 0, 'NORMAL'),
+(168, 'L28/L32 LOCK CONE', 26, 0, 0, 'ROYAL GOLD'),
+(169, '(STOP)1125/L28 D.VALVE ', 26, 0, 0, 'XINIA'),
+(170, 'R170A/6 RUBBER PIPE (STEEL)', 26, 0, 0, 'NORMAL'),
+(171, 'SF IRON WHEEL (10 PIPE)', 26, 0, 0, 'ROYAL GOLD'),
+(172, '6204 SHAFT', 26, 0, 0, 'NORMAL'),
+(173, '20 SIDE COVER Assy ', 26, 0, 0, 'ROYAL GOLD/NORMAL'),
+(174, 'NF 214 BEARING', 26, 0, 0, 'ROYAL GOLD'),
+(175, '1125 PLUNGER (48)', 26, 0, 0, 'XINYA'),
+(176, '37134 KALSHI BUSH', 26, 0, 0, 'ROYAL GOLD'),
+(177, 'UCP 206 BEARING', 26, 0, 0, 'CASA/KRG'),
+(178, '37140 GEAR (DF)', 26, 0, 0, 'ROYAL GOLD'),
+(179, '(STOP)12 LINER KIT 4G', 26, 0, 0, 'ROYAL GOLD'),
+(180, 'CF1130 VALVE KIT', 26, 0, 0, 'ROYAL GOLD'),
+(181, 'DF 20 SILENCER', 26, 0, 0, NULL),
+(182, '20 PISTON (4G)', 26, 0, 0, 'ROYAL GOLD'),
+(183, '8.5 HANDLE', 26, 0, 0, 'NORMAL'),
+(184, 'SF37151 XL SHAFT', 26, 0, 0, 'ABC'),
+(185, 'DF39110 XL SHAFT', 26, 0, 0, 'ABC'),
+(186, 'SF BIG WHEEL HUBS  ASSY', 26, 0, 0, NULL),
+(187, 'R175 WATER TANK', 26, 0, 0, NULL),
+(188, 'R170A WATER TANK', 26, 0, 0, 'NORMAL'),
+(189, '12 WATER TANK', 26, 0, 0, NULL),
+(190, '8.5 WATER TANK', 26, 0, 0, NULL),
+(191, 'ZH20 WATER PUMP', 26, 0, 0, NULL),
+(192, 'DF20 WATER PUMP', 26, 0, 0, NULL),
+(193, '12 WATER KEY (1NO)', 26, 0, 0, NULL),
+(194, '4 WATER KEY (THIN)', 26, 0, 0, NULL),
+(195, '8\" V-PULLEY', 26, 0, 0, 'NORMAL'),
+(196, '7.5\" V-PULLEY', 26, 0, 0, 'NORMAL'),
+(197, '7\" V-PULLEY', 26, 0, 0, 'NORMAL'),
+(198, '12 VALVE SPRING', 26, 0, 0, 'NORMAL'),
+(199, 'L32 VALVE SPRING', 26, 0, 0, 'ROYAL GOLD'),
+(200, '12 VALVE SPRING', 26, 0, 0, 'ABC/EXCEL'),
+(201, '50KG SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(202, '20 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(203, '12 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(204, 'R175 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(205, 'R170A SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(206, '8.5 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(207, '6 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(208, '4 SEAT', 26, 0, 0, 'ROYAL GOLD'),
+(209, '12 SEAT', 26, 0, 0, 'ABC'),
+(210, '20 SEAT', 26, 0, 0, 'ABC'),
+(211, 'R170A SEAT', 26, 0, 0, 'ABC'),
+(212, '8.5 SEAT', 26, 0, 0, 'ABC'),
+(213, '6 SEAT', 26, 0, 0, 'ABC'),
+(214, '4 SEAT', 26, 0, 0, 'ABC'),
+(215, 'ZS 1130/CT 1130 VALVE KIT', 26, 0, 0, 'ROYAL GOLD');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `analytics_last_updates`
+--
+ALTER TABLE `analytics_last_updates`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `stock_match`
+--
+ALTER TABLE `stock_match`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `analytics_last_updates`
+--
+ALTER TABLE `analytics_last_updates`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `stock_match`
+--
+ALTER TABLE `stock_match`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=216;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

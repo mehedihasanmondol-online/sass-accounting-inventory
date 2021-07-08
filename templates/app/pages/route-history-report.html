@@ -17,10 +17,8 @@
             <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-10">
-                            <p class="uk-margin-top">Date range</p>
-                        </div>
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Shortcut range">
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
@@ -122,7 +120,10 @@
         </div>
     </div>
 </div>
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 
 <script type="column-selector-template" class="columns-template">
     {{#each this}}

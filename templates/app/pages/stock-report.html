@@ -23,8 +23,8 @@
                                 <option value="">Select delivery center</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
-                            <select type="text" class="item-selectize" name="item_id" >
+                        <div class="uk-width-medium-3-10">
+                            <select type="text" class="item-finder" name="item_id" >
                                 <option value="">Select item</option>
 
                             </select>
@@ -136,7 +136,10 @@
         </div>
     </div>
 </div>
-
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
 <script type="column-selector-template" class="columns-template">
     {{#each this}}
     <li style="margin-top: 5px">

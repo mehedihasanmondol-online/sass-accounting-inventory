@@ -78,9 +78,20 @@
                 <div class="uk-hidden visible-print">
                     <span class="uk-text-muted uk-text-bold">Print time:</span> {{print_date}}
                 </div>
+
+                {{#if different_date}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
+                </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Issue date:</span> {{document_date}}
+                </div>
+                {{else}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_date}}
                 </div>
+                {{/if}}
+
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{type_option_name}}:</span> {{member_id}}
                 </div>
@@ -278,11 +289,11 @@
             </div>
             <div class="uk-width-medium-1-1 uk-margin-top">
                 {{#ifCond note '!==' '' }}
-                <p>
+                <p class="document-note">
                     <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
-                    <span>
+                    <span class="content">
                         {{note}}
-                    </span>
+                        </span>
                 </p>
                 {{/ifCond}}
             </div>
@@ -479,8 +490,8 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-6-10" data-uk-tooltip="" title="Item name">
-                    <select type="text" class="document-service-name" name="item_id[]" >
+                <div class="uk-width-medium-6-10" >
+                    <select type="text" class="document-service-name branch-item-finder" name="item_id[]" >
                         <option value="">Select item</option>
 
                     </select>

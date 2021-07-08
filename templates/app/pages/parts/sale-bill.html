@@ -16,6 +16,8 @@
             </div>
             {{/if}}
             {{#if total_drop_down_list}}
+            {{#if public_view}}
+            {{else}}
             <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
@@ -29,6 +31,12 @@
                         {{#if edit}}
                         <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Edit</a></li>
                         {{/if}}
+                        {{#ifCond current_document_type '==' 'invoice'}}
+                        {{#if clone}}
+                        <li><a href="#" class="uk-text-info document-clone not-allow-offline" data-id={{document_row_id}}><i class="material-icons">content_copy</i> Clone as draft</a></li>
+                        {{/if}}
+                        {{/ifCond}}
+
                         {{#if delete}}
                             <li><a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
@@ -56,6 +64,7 @@
                 </div>
             </div>
             {{/if}}
+            {{/if}}
 
         </div>
         <h3 class="md-card-toolbar-heading-text large" id="document_name">
@@ -67,20 +76,23 @@
             <div class="uk-width-small-2-5">
                 <div class="uk-margin-medium-bottom">
                     <address>
-                        <p><strong>{{receiver_bangla_company_name}}</strong></p>
-                        <p>{{receiver_name}}</p>
-                        <p>{{receiver_address_line_1}}</p>
-                        <p>{{receiver_address_line_2}}</p>
-                        <p class="uk-text-bold">{{receiver_mobile}}</p>
+                        {{#ifCond current_document_type '==' 'invoice'}}
+                            <p><strong>{{receiver_company_name}}</strong></p>
+                            <p>{{receiver_name}}</p>
+                            <p>{{english_address}}</p>
+                            <p class="uk-text-bold">{{receiver_mobile}}</p>
+                        {{/ifCond}}
+                        {{#ifCond current_document_type '==' 'bill'}}
+                            <p><strong>{{receiver_bangla_company_name}}</strong></p>
+                            <p>{{receiver_name}}</p>
+                            <p>{{receiver_address_line_1}}</p>
+                            <p>{{receiver_address_line_2}}</p>
+                            <p class="uk-text-bold">{{receiver_mobile}}</p>
+                        {{/ifCond}}
+
+
 
                     </address>
-                    {{#ifCond shipping_address '!==' ''}}
-                    <address class="uk-margin-top">
-                        <p><strong>Shipping to</strong> {{courier_name}}</p>
-                        <p>{{shipping_address}}</p>
-                    </address>
-                    {{/ifCond}}
-
                 </div>
             </div>
             <div class="uk-width-small-1-5 uk-padding-remove">
@@ -100,9 +112,21 @@
                 <div class="uk-hidden visible-print">
                     <span class="uk-text-muted uk-text-bold">Print time:</span> {{print_date}}
                 </div>
+
+
+                {{#if different_date}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
+                </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Issue date:</span> {{invoice_date}}
+                </div>
+                {{else}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Date:</span> {{invoice_date}}
                 </div>
+                {{/if}}
+
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{type_option_name}}:</span> {{member_id}}
                 </div>
@@ -114,19 +138,20 @@
 
 
                 {{#ifCond current_document_type '==' 'invoice'}}
-                    <!--<div>-->
-                        <!--<span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}-->
-
-                    <!--</div>-->
-                    <!--<div>-->
-                        <!--<span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}-->
-                    <!--</div>-->
-                    {{#ifCond coordinator_names '!==' ''}}
+                    {{#if sales_person_name}}
                     <div>
-                        <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}
-                    </div>
-                    {{/ifCond}}
+                        <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}
 
+                    </div>
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}
+                    </div>
+                    {{/if}}
+                {{/ifCond}}
+                {{#ifCond coordinator_names '!==' ''}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}
+                </div>
                 {{/ifCond}}
 
 
@@ -156,21 +181,6 @@
                     {{/ifCond}}
 
                 </p>
-
-                <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
-                    {{#ifCond payment_status '==' 'unpaid'}}
-                    <span class="uk-badge uk-badge-danger uk-margin-top payment-status">Unpaid</span>
-                    {{/ifCond}}
-                    {{#ifCond payment_status '==' 'partial_paid'}}
-                    <span class="uk-badge uk-badge-warning uk-margin-top payment-status">Partial paid</span>
-                    {{/ifCond}}
-
-                    {{#ifCond payment_status '==' 'paid'}}
-                    <span class="uk-badge uk-badge-success uk-margin-top payment-status">Paid</span>
-                    {{/ifCond}}
-
-                </p>
-
                 {{#if delivery_change_new_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info change-status uk-margin-top">Changed</span>
@@ -195,6 +205,8 @@
 
         </div>
 
+        {{#if public_view}}
+        {{else}}
         {{#if customization}}
         <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print" data-uk-grid-margin="">
             <div class="uk-width-medium-4-10 hr-line">
@@ -220,19 +232,34 @@
                 <hr class="uk-grid-divider">
             </div>
             {{#if customization}}
-            <div class="uk-width-medium-1-1 uk-text-right  uk-position-relative ">
+            <div class="uk-width-medium-1-1  uk-position-relative ">
                 <div class="stock-adjustment-helper-style uk-hidden">
-                    <p class="uk-margin-right">
-                        <label for="select_all" class="inline-label"></label>
-                        <input type="checkbox" name="select_all" id="select_all" data-md-icheck />
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-4-10">
+                            <div class="uk-input-group issue-date-field">
+                                <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
+                                <label>Issue date</label>
+                                <input class="md-input" name="issue_date" type="text" value="{{issue_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-4-10 "></div>
+                        <div class="uk-width-medium-2-10 uk-text-right">
+                            <p class="uk-margin-right">
+                                <label for="select_all" class="inline-label"></label>
+                                <input type="checkbox" name="select_all" id="select_all" data-md-icheck />
 
-                    </p>
+                            </p>
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
             {{/if}}
 
         </div>
+        {{/if}}
         {{/if}}
 
         <div class="uk-grid uk-margin-large-bottom">
@@ -273,7 +300,14 @@
                             {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
                             <td>{{commission}}</td>
                             {{/ifCond}}
-                            <td class="uk-text-right">{{line_total}} </td>
+                            <td class="uk-text-right">
+                                {{#ifCond bonus_quantity '===' '0'}}
+                                    {{#ifCond bonus_amount '>' 0}}
+                                            ({{bonus_amount}})
+                                    {{/ifCond}}
+                                {{/ifCond}}
+                                {{line_total}}
+                            </td>
                         </tr>
                         {{#if ../customization}}
                         <tr class="uk-table-middle details-view-line uk-hidden">
@@ -439,9 +473,8 @@
 
 
                         {{#if invoice_payment}}
-                        {{#ifCond current_document_type '==' 'invoice'}}
                         {{#ifCond payment_amount '>' 0}}
-                        <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{adjustment_text}}</button>
+                        <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button disabled">{{adjustment_text}}</button>
                         <div class="md-card uk-hidden payment-form uk-margin-top hidden-print">
                             <div class="md-card-content">
                                 {{#ifCond bank_reconciliation '==' '0'}}
@@ -510,7 +543,6 @@
                                 {{/ifCond}}
                             </div>
                         </div>
-                        {{/ifCond}}
                         {{/ifCond}}
                         {{/if}}
 
@@ -591,12 +623,6 @@
                                 <td class="uk-text-right">{{round_amount}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}
-                            {{#ifCond total_cash_back '>' 0}}
-                            <tr>
-                                <td>Cash back:</td>
-                                <td class="uk-text-right">{{total_cash_back}} {{currency}}</td>
-                            </tr>
-                            {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
                                 <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{currency}}</td>
@@ -606,9 +632,11 @@
                     </div>
                     <div class="uk-width-medium-1-1">
                         {{#ifCond note '!==' '' }}
-                        <p>
+                        <p class="document-note">
                             <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
-                            {{note}}
+                            <span class="content">
+                        {{note}}
+                        </span>
                         </p>
                         {{/ifCond}}
                     </div>
@@ -910,7 +938,17 @@
     <form action="" class="uk-form-stacked add-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                <button data-uk-tooltip="" title="Ctrl+S" type="button" class="transparent-button" data-button-name="save"><i class="md-icon material-icons">&#xE161;</i></button>
+                {{#ifCond document_type '==' 'invoice'}}
+                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
+                {{/ifCond}}
+
+                {{#ifCond document_type '==' 'bill'}}
+                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Vendor/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
+                {{/ifCond}}
+
+                <button data-uk-tooltip="" title="Cancel" type="button" class="transparent-button cancel-button"><i class="md-icon material-icons">cancel_presentation</i></button>
+
+                <button data-uk-tooltip="" title="Save invoice" type="button" class="transparent-button" data-button-name="save"><i class="md-icon material-icons">&#xE161;</i></button>
             </div>
             <h4 class="document-heading">{{document_type_option_name}}</h4>
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
@@ -936,7 +974,6 @@
                     </div>
 
                 </div>
-                {{#ifCond document_type '==' 'invoice'}}
                 <div class="uk-width-medium-1-3">
                     <div class="">
                         <div class="uk-input-group">
@@ -954,7 +991,6 @@
                     </div>
 
                 </div>
-                {{/ifCond}}
 
 
 
@@ -963,7 +999,7 @@
                 <div class="uk-width-medium-8-10">
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon">To:</span>
-                        <div data-uk-tooltip="" title="User (Ctrl+Alt+A) related search">
+                        <div>
                             <select class="user-selector" name="receiver_id">
                                 {{#ifCond document_type '==' 'invoice'}}
                                 <option value="">Customer</option>
@@ -1155,7 +1191,10 @@
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
-                    <button type="button" class="md-btn md-btn-primary" data-uk-tooltip="" title="Ctrl+S" data-button-name="save" >Save</button>
+                    {{#ifCond document_type '==' 'invoice'}}
+                    <button type="button" class="md-btn md-btn-primary" data-uk-tooltip="" title="Ctrl+S" data-button-name="save_draft" >Save draft</button>
+                    {{/ifCond}}
+                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save invoice</button>
                     <!--<button type="reset" class="md-btn md-btn-flat">Cancel</button>-->
                 </div>
             </div>
@@ -1179,7 +1218,6 @@
                     <label>Memo number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
-                {{#ifCond document_sub_type '==' 'cash_bill'}}
                 <div class="uk-width-medium-1-3">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">
@@ -1189,8 +1227,7 @@
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
-                {{/ifCond}}
-                <div class="uk-width-medium-1-1 uk-hidden" data-uk-tooltip="" title="Coordinator">
+                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
                     <select class="sales-person-selectize" name="coordinator[]" multiple>
                         <option value="">Coordinator</option>
                     </select>
@@ -1269,8 +1306,8 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
-                    <select type="text" class="document-service-name" name="item_id[]" >
+                <div class="uk-width-medium-3-10" >
+                    <select type="text" class="document-service-name branch-item-finder" name="item_id[]" >
                         <option value="">Item</option>
 
                     </select>
@@ -1354,7 +1391,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
+                <div class="uk-width-medium-3-10" >
                     <select type="text" class="document-special-service-name" name="special_item_id[]" >
                         <option value="">Select item</option>
 

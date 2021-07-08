@@ -1,17 +1,6 @@
 <?php
     class modify{
-        public $common;
-        public $validator;
-        public $retriever;
-        public $other;
-        function __construct($connection_object=null)
-        {
-            $db = new common($connection_object);
-            $this->retriever = new retrieve($connection_object);
-            $this->validator = new data_validator($connection_object);
-            $this->common = $db;
-            $this->other = new other();
-        }
+
         function edit_profile_in_main_db($sub_domain){
             $return_object = array(
                 "status" => 0,
@@ -56,7 +45,6 @@
                 "errors" => array(),
                 "messages" => array()
             );
-
             require_once project_root."controllers/handler/security.php";
             $user_id = $_REQUEST['user_id'];
 
@@ -231,18 +219,11 @@
                         $data[':maximum_device_allow'] = $maximum_device_allow;
                     }
 
-                    if (isset($_REQUEST['workspace'])){
-                        $workspace = $_REQUEST['workspace'];
-                        $more_sql .= ",workspace=:workspace";
-                        $data[':workspace'] = $workspace;
-                    }
-
-
                     $sql = "member_id=:member_id,name=:name,mobile=:mobile,email=:email$more_sql,
                     active=:active,joining_date=:joining_date,nid=:nid,basic_salary=:basic_salary,designation=:designation,
                     second_contact=:second_contact,blood_group=:blood_group,time=:time,image=:image,department=:department,address=:address,
                     login_schedule_switch=:login_schedule_switch,login_schedule=:login_schedule,signature=:signature,
-                    signature_switch=:signature_switch,expert=:expert,biography=:biography,time_per_patient=:time_per_patient 
+                    signature_switch=:signature_switch 
                     where user_id=:user_id";
                     $data[':nid'] = $nid_file_name;
                     $data[':image'] = $profile_file_name;
@@ -254,15 +235,11 @@
                             $data[":active"] = $_REQUEST['before_active'];
                         }
                     }
-
                     if (!$return_object['errors'] and !$return_object['messages']){
-
                         if ($data){
                             try{
-
 //                                print_r($data);
                                 $send = $common->modifier("controllers",$sql,$data);
-
                                 if ($send){
                                     // delete before files
                                     if ($before_image_delete_path){
@@ -285,13 +262,10 @@
                                         }
                                     }
 
-
                                     /// if logged user id and editable user id is be same
                                     $logged_user_id = $_SESSION['logged_user_id'];
                                     if ($logged_user_id == $user_id){
-
                                         $this_profile_info = $this->retriever->controller_info($user_id);
-
                                         if ($this_profile_info){
                                             $return_object['profile_info'] = $this_profile_info;
                                         }
@@ -300,8 +274,6 @@
                                         }
 
                                     }
-
-
                                     /// if profile type is mpo then worker territory entry enabled
                                     if (isset($_REQUEST['territory'])){
                                         $territories = $_REQUEST['territory'];
@@ -320,7 +292,6 @@
                                     /// record for activities this task
                                     $activity_type = "edit_".$controller_type;
 
-
                                     try{
                                         $activity_description = "";
                                         if ($original_user_info){
@@ -337,84 +308,9 @@
                                     }catch (Exception $exception){
                                         $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
                                     }
-                                    //speciality update
-
-                                    if ($controller_type == "seller"){
-                                        if (isset($_REQUEST['speciality'])){
-                                            // set the user id in permission parts
-                                            $i = 0;
-                                            $specialities = $_REQUEST['speciality'];
-
-                                            /// check all menu id exist/assigned in permission parts
-                                            /// send new data for not existence accesses
-                                            $join = $common->sql_in_maker($specialities);
-                                            $check_sql = "where user_id=:user_id and speciality in($join)";
-                                            $check_sql_data = array(
-                                                ":user_id" => $user_id,
-                                            );
-                                            $check_finder = $this->common->retriever("specialities","speciality",$check_sql,$check_sql_data,true);
-                                            $new_entries = array();
-                                            $update_entries = array();
-                                            foreach ($specialities as $id){
-                                                $filter_keys = array(
-                                                    "speciality" => $id
-                                                );
-                                                $check_in_finder = $common->filter_in_array($check_finder,$filter_keys,false);
-                                                if (!$check_in_finder){
-                                                    $new_object = array(
-                                                        ":user_id" => $user_id,
-                                                        ":speciality" => $id,
-                                                        ":active" => 1,
-                                                        ":time" => $common->custom_time()
-                                                    );
-                                                    $new_entries[] = $new_object;
-                                                }
-                                                else{
-                                                    $update_entries[] =array(
-                                                        ":user_id" => $user_id,
-                                                        ":speciality" => $id,
-                                                        ":active" => 1,
-                                                    );
-                                                }
-                                            }
-                                            $deactivate_before = $common->modifier("specialities","active = :delete where user_id = :user_id",array(
-                                                ":user_id" => $user_id,
-                                                ":delete" => 2
-                                            ));
-
-                                            if ($new_entries){
-                                                $columns = "user_id,speciality,time,active";
-                                                $values = ":user_id,:speciality,:time,:active";
-                                                try{
-                                                    $send = $common->creator("specialities",$columns,$values,$new_entries,true);
-                                                    if (!$send){
-                                                        $return_object['errors'][] = "New entry failed for specialities";
-                                                    }
-                                                }catch (Exception $exception){
-                                                    $return_object['errors'][] = "speciality new entry failed for ".$exception->getMessage();
-                                                }
-
-                                            }
-                                            if ($update_entries){
-                                                $sql = "active = :active where user_id=:user_id and speciality=:speciality";
-                                                try{
-                                                    $send = $common->modifier("specialities",$sql,$update_entries,true);
-                                                    if (!$send){
-                                                        $return_object['errors'][] = "Update entry failed for specialities";
-                                                    }
-                                                }catch (Exception $exception){
-                                                    $return_object['errors'][] = "speciality update entry failed for ".$exception->getMessage();
-                                                }
-
-                                            }
-
-
-                                        }
-                                    }
-
                                     /// access menu and permission part access data entry
                                     if ($_REQUEST['user_id'] !=$_SESSION['logged_user_id']){
-                                        if ($controller_type == "admin" or $controller_type == "worker" or $controller_type == "seller"){
+                                        if ($controller_type == "admin" or $controller_type == "worker"){
 //                                        print_r($validation);
                                             //access menus
                                             if ($controller_type == "admin"){
@@ -558,94 +454,83 @@
                                                 }
                                             }
 
-                                            if ($controller_type != "admin"){
-                                                $software_info = $this->retriever->software_info();
-                                                $multiple_branch = $software_info['multiple_branch'];
-                                                if ($multiple_branch){
-                                                    /// permission parts
-                                                    if (isset($validation['permission_branches'])){
-                                                        $parts_data = $validation['permission_branches'];
-                                                        // set the user id in permission parts
-                                                        $i = 0;
-                                                        $selected_ids = array();
-                                                        foreach ($parts_data as $item){
-                                                            $selected_ids[] = "'".$item[':value']."'";
-                                                            $parts_data[$i][":user_id"] = $user_id;
-                                                            $i++;
-                                                        }
+                                            $software_info = $this->retriever->software_info();
+                                            $multiple_branch = $software_info['multiple_branch'];
+                                            if ($multiple_branch){
+                                                /// permission parts
+                                                if (isset($validation['permission_branches'])){
+                                                    $parts_data = $validation['permission_branches'];
+                                                    // set the user id in permission parts
+                                                    $i = 0;
+                                                    $selected_ids = array();
+                                                    foreach ($parts_data as $item){
+                                                        $selected_ids[] = "'".$item[':value']."'";
+                                                        $parts_data[$i][":user_id"] = $user_id;
+                                                        $i++;
+                                                    }
 
-                                                        /// check all menu id exist/assigned in permission parts
-                                                        /// send new data for not existence accesses
-                                                        $join = join(",",$selected_ids);
-                                                        $check_sql = "where user_id=:user_id and type=:type and type_option=:type_option and value in ($join)";
-                                                        $check_sql_data = array(
-                                                            ":user_id" => $user_id,
-                                                            ":type" => "permission_branch",
-                                                            ":type_option" => "admin"
+                                                    /// check all menu id exist/assigned in permission parts
+                                                    /// send new data for not existence accesses
+                                                    $join = join(",",$selected_ids);
+                                                    $check_sql = "where user_id=:user_id and type=:type and type_option=:type_option and value in ($join)";
+                                                    $check_sql_data = array(
+                                                        ":user_id" => $user_id,
+                                                        ":type" => "permission_branch",
+                                                        ":type_option" => "admin"
+                                                    );
+                                                    $check_finder = $this->common->retriever("accesses","value",$check_sql,$check_sql_data,true);
+                                                    $new_entries = array();
+                                                    foreach ($parts_data as $menu_info){
+                                                        $menu_id = $menu_info[":value"];
+                                                        $filter_keys = array(
+                                                            "value" => $menu_id
                                                         );
-                                                        $check_finder = $this->common->retriever("accesses","value",$check_sql,$check_sql_data,true);
-                                                        $new_entries = array();
-                                                        foreach ($parts_data as $menu_info){
-                                                            $menu_id = $menu_info[":value"];
-                                                            $filter_keys = array(
-                                                                "value" => $menu_id
+                                                        $check_in_finder = $common->filter_in_array($check_finder,$filter_keys,false);
+                                                        if (!$check_in_finder){
+
+                                                            $new_object = array(
+                                                                ":user_id" => $user_id,
+                                                                ":type" => "permission_branch",
+                                                                ":type_option" => "admin",
+                                                                ":value" => $menu_id,
+                                                                ":active" => 0,
+                                                                ":time" => $common->custom_time()
                                                             );
-                                                            $check_in_finder = $common->filter_in_array($check_finder,$filter_keys,false);
-                                                            if (!$check_in_finder){
-
-                                                                $new_object = array(
-                                                                    ":user_id" => $user_id,
-                                                                    ":type" => "permission_branch",
-                                                                    ":type_option" => "admin",
-                                                                    ":value" => $menu_id,
-                                                                    ":active" => 0,
-                                                                    ":time" => $common->custom_time()
-                                                                );
-                                                                $new_entries[] = $new_object;
-                                                            }
+                                                            $new_entries[] = $new_object;
                                                         }
-                                                        if ($new_entries){
-                                                            $columns = "user_id,type,type_option,value,time,active";
-                                                            $values = ":user_id,:type,:type_option,:value,:time,:active";
-                                                            try{
-                                                                $send = $common->creator("accesses",$columns,$values,$new_entries,true);
-                                                                if (!$send){
-                                                                    $return_object['errors'][] = "New entry failed for permission branches";
-                                                                }
-                                                            }catch (Exception $exception){
-                                                                $return_object['errors'][] = "permission branches new entry failed for ".$exception->getMessage();
-                                                            }
-
-                                                        }
-                                                        $sql = "active=:active,time=:time where user_id=:user_id and type=:type and type_option=:type_option 
-                                                    and value=:value";
+                                                    }
+                                                    if ($new_entries){
+                                                        $columns = "user_id,type,type_option,value,time,active";
+                                                        $values = ":user_id,:type,:type_option,:value,:time,:active";
                                                         try{
-                                                            $send = $common->modifier("accesses",$sql,$parts_data,true);
+                                                            $send = $common->creator("accesses",$columns,$values,$new_entries,true);
                                                             if (!$send){
-                                                                $return_object['errors'][] = "permission branches data send fail!";
+                                                                $return_object['errors'][] = "New entry failed for access menus";
                                                             }
                                                         }catch (Exception $exception){
-                                                            $return_object['errors'][] = "permission branches error for ".$exception->getMessage();
-                                                        }
-                                                    }
-                                                    else{
-                                                        if ($controller_type != "seller"){
-                                                            $return_object['errors'][] = "permission branches not set";
+                                                            $return_object['errors'][] = "Access menus new entry failed for ".$exception->getMessage();
                                                         }
 
                                                     }
+                                                    $sql = "active=:active,time=:time where user_id=:user_id and type=:type and type_option=:type_option 
+                                                    and value=:value";
+                                                    try{
+                                                        $send = $common->modifier("accesses",$sql,$parts_data,true);
+                                                        if (!$send){
+                                                            $return_object['errors'][] = "Permission parts data send fail!";
+                                                        }
+                                                    }catch (Exception $exception){
+                                                        $return_object['errors'][] = "Permission parts error for ".$exception->getMessage();
+                                                    }
+                                                }
+                                                else{
+                                                    $return_object['errors'][] = "Permission parts not set";
                                                 }
                                             }
 
 
-
                                         }
-
                                     }
-                                    else{
-                                        $return_object['profile_info'] = $this->retriever->controller_info($user_id);
-                                    }
-
 
                                 }
                                 else{
@@ -832,21 +717,69 @@
                     $sql = "member_id=:member_id,name=:name,company_name=:company_name,email=:email,mobile=:mobile,alternate_name = :alternate_name,
                     address_line_1=:address_line_1,address_line_2=:address_line_2,active=:active,time=:time,image=:image,
                     area=:area,nid=:nid,trade_license=:trade_license,ware_house_type=:ware_house_type,english_address=:english_address,
-                     second_contact=:second_contact,contact_person=:contact_person,bangla_company_name=:bangla_company_name,sales_person=:sales_person,
-                     birth_date = :birth_date,gender=:gender  
+                     second_contact=:second_contact,contact_person=:contact_person,bangla_company_name=:bangla_company_name,sales_person=:sales_person
                      $business_category where user_id = :user_id";
                     $data[':image'] = $profile_file_name;
                     $data[':nid'] = $nid_file_name;
                     $data[':trade_license'] = $trade_license_file_name;
                     $data[":user_id"] = $user_id;
-                    unset($data[':balance']);
-
                     if (!$return_object['errors'] and !$return_object['messages']){
                         if ($data){
                             try{
 //                                print_r($data);
                                 $send = $common->modifier("customer_vendors",$sql,$data);
                                 if ($send){
+//                                    if ($common->is_main_domain() and $user_type == "customer"){
+//                                        $sub_domain_info = $this->retriever->sub_domain_info_by_customer($user_id,false);
+//                                        if ($sub_domain_info){
+//                                            $sub_domain_connection = $common->connection_by_sub_domain($sub_domain_info['db_host'],$sub_domain_info['db_name'],$sub_domain_info['db_user_name'],$sub_domain_info['db_password']);
+//                                            if (!$sub_domain_connection){
+//                                                $return_object['errors'][] = "Sub domain connection failed";
+//                                                return $return_object;
+//                                            }
+//                                            else{
+//                                                $common->connection = $sub_domain_connection;
+//                                            }
+//                                            $sub_domain_common = $this->common;
+//                                            $feature_data = array(
+//                                                array(
+//                                                    ":type" => "software_email",
+//                                                    ":type_option" => "",
+//                                                    ":value" => $_REQUEST['email'],
+//                                                ),
+//                                                array(
+//                                                    ":type" => "software_company_name",
+//                                                    ":type_option" => "",
+//                                                    ":value" => $_REQUEST['company_name'],
+//                                                ),
+//
+//                                            );
+//                                            try{
+//                                                $sql = "value = :value where type = :type and type_option = :type_option";
+//                                                $update_settings = $sub_domain_common->modifier("settings",$sql,$feature_data,true);
+//                                                if (!$update_settings){
+//                                                    $return_object['errors'][] = "Default settings update failed";
+//                                                }
+//                                            }catch (Exception $exception){
+//                                                $return_object['errors'][] = $exception->getMessage();
+//                                            }
+//                                            $common->connection = $original_connection;
+//
+//                                        }
+//                                        else{
+//                                            $return_object['errors'][] = "Sub domain info not found";
+//                                        }
+//
+//                                        // if company/customer is deactivated
+//                                        if (!$data[':active']){
+//                                            /// delete crons this company/customer
+//                                            $cron_delete = $common->customer_cron_delete($user_id,true);
+//                                            $return_object['errors'] = array_merge($return_object['errors'],$cron_delete['errors']);
+//                                            $return_object['messages'] = array_merge($return_object['messages'],$cron_delete['messages']);
+//                                        }
+//
+//
+//                                    }
 
 
                                     // delete before files
@@ -866,38 +799,6 @@
                                         $delete = $common->file_deleter($before_trade_license_delete_path);
                                         if (!$delete){
                                             $return_object['errors'][] = "Before trade license not deleted";
-                                        }
-                                    }
-
-                                    /// edit customer controller
-                                    if (isset($_REQUEST['controller_id'])){
-                                        $controller_id = $_REQUEST['controller_id'];
-                                        $return_object['customer_controller'] = true;
-                                        if ($controller_id){
-                                            $controller_info = $this->retriever->simple_controller_info($controller_id);
-
-                                            $_REQUEST['user_id'] = $controller_info['user_id'];
-                                            $_REQUEST['before_member_id'] = $controller_info['member_id'];
-                                            $_REQUEST['before_password'] = $controller_info['password'];
-                                            $_REQUEST['before_mobile'] = $controller_info['mobile'];
-                                            $_REQUEST['before_image'] = $controller_info['image'];
-                                            $_REQUEST['before_nid'] = $controller_info['nid'];
-                                            $_REQUEST['before_signature'] = $controller_info['signature'];
-                                            $_REQUEST['before_active'] = $controller_info['active'];
-                                            $_REQUEST['before_login_schedule'] = "";
-                                            $_REQUEST['login_schedule'] = "";
-
-                                            $_REQUEST['designation'] = "Customer controller";
-                                            $_REQUEST['joining_date'] = "0000-00-00";
-                                            $_REQUEST['basic_salary'] = "0";
-                                            $_REQUEST['blood_group'] = "";
-                                            $_REQUEST['address'] = $_REQUEST['address_line_1'];
-                                            $_REQUEST['login_schedule_switch'] = 0;
-                                            $_REQUEST['login_schedule'] = "";
-                                            $modify_customer_controller = $this->edit_profile();
-                                            if (!$modify_customer_controller['status']){
-                                                $return_object = $common->merge_return_objects($return_object,$modify_customer_controller);
-                                            }
                                         }
                                     }
 
@@ -992,7 +893,7 @@
                     $return_object['errors'][] = "Item data not set";
                 }
                 if(!$common->error_in_object($return_object)){
-                    $before_item_info = $common->retriever("items","name,alternate_name,bangla_item_name","where item_id = :item_id",array(
+                    $before_item_info = $common->retriever("items","name,alternate_name,bangla_item_name,id","where item_id = :item_id",array(
                         ":item_id" => $item_id
                     ));
 
@@ -1039,8 +940,7 @@
                         purchase_commission_type=:purchase_commission_type,purchase_commission_amount=:purchase_commission_amount,
                         active=:active,for_sale=:for_sale,for_purchase=:for_purchase,stock_trace=:stock_trace,first_in_first_out=:first_in_first_out,
                         average_price_day=:average_price_day,tax_account_id = :account_id,brand=:brand,group_id=:group_id,alternate_name=:alternate_name,
-                        model_number=:model_number,bangla_item_name=:bangla_item_name,weight_per_unit=:weight_per_unit,short_description=:short_description,
-                        description=:description,video=:video,cash_back=:cash_back       
+                        model_number=:model_number,bangla_item_name=:bangla_item_name      
                          where item_id=:item_id";
 
                         try {
@@ -1051,32 +951,6 @@
                                     $delete = $common->file_deleter($before_image_delete_path);
                                     if (!$delete){
                                         $return_object['errors'][] = "Before image not deleted";
-                                    }
-                                }
-
-                                //upload multiple image
-                                $support_document_files = $common->multiple_image_uploader("images","item");
-                                if ($support_document_files['status']){
-                                    $upload_data = $support_document_files['upload_data'];
-                                    $support_images_entries = array();
-                                    $time = $common->custom_time();
-                                    foreach ($upload_data as $file_info){
-                                        $support_images_entries[] = array(
-                                            ":support_id" => $item_id,
-                                            ":time" => $time,
-                                            ":active" => 1,
-                                            ":image" => $file_info['file_path']
-                                        );
-                                    }
-                                    try {
-                                        $columns = "support_id,image,active,time";
-                                        $values = ":support_id,:image,:active,:time";
-                                        $save_images = $common->creator("support_images",$columns,$values,$support_images_entries,true);
-                                        if (!$save_images){
-                                            $return_object['errors'][] = "Support images data not send";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
                                     }
                                 }
 
@@ -1190,782 +1064,25 @@
 
 
                     }
-                }
 
-            }
-            return $return_object;
-        }
-        function edit_drug(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            $drug_id = $before_image = $before_image_delete_path = "";
-            if (!isset($_REQUEST['drug_id'])){
-                $return_object['errors'][] = "drug id not defined";
-            }
-            else{
-                $drug_id = $_REQUEST['drug_id'];
-            }
-            if (!isset($_REQUEST['before_image'])){
-                $return_object['errors'][] = "Before image not defined";
-            }
-            else{
-                $before_image = $_REQUEST['before_image'];
-            }
-
-
-            require_once project_root."controllers/handler/security.php";
-            if ($common->error_in_object($return_object)){
-                return $return_object;
-            }
-
-            $validation = $this->validator->drug_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else {
-                $data = $validation['data'];
-                if (!$data){
-                    $return_object['errors'][] = "drug data not set";
-                }
-                if(!$common->error_in_object($return_object)){
-
-                    //drug image upload
-                    $drug_image = "";
-                    if (isset($_FILES['image']['name']) and !empty($_FILES['image']['name'])){
-                        $upload_image = $common->image_uploader("image","drug",'drug');
-                        if ($upload_image['status']){
-                            $upload_data = $upload_image['upload_data'];
-                            $drug_image = $upload_data['file_path'];
-                            $before_image_delete_path = project_root.$before_image;
-                        }
-                    }
-                    else{
-                        $drug_image = $before_image;
-                    }
-
-                    if (!$common->error_in_object($return_object)){
-
-                        $data[':image'] = $drug_image;
-                        $data[':drug_id'] = $drug_id;
-                        $sql ="name=:name,genetic_name=:genetic_name,company_name=:company_name,global=:global,image=:image,active=:active       
-                         where drug_id=:drug_id";
-
-                        try {
-                            $send = $common->modifier("drugs", $sql, $data);
-                            if ($send) {
-                                // delete before files
-                                if ($before_image_delete_path){
-                                    $delete = $common->file_deleter($before_image_delete_path);
-                                    if (!$delete){
-                                        $return_object['errors'][] = "Before image not deleted";
-                                    }
-                                }
-                                $sql = "left join tags on tags.id = drug_strengths.strength 
-                                where drug_strengths.drug_id = :drug_id and drug_strengths.active != :delete";
-                                $before_strengths = $this->common->retriever("drug_strengths","drug_strengths.*,tags.tag as strength_name",$sql,array(
-                                    ":drug_id" => $drug_id,
-                                    ":delete" => 2
-                                ),true);
-                                // deactivate before strengths
-                                $deactivate = $common->modifier("drug_strengths","active = :delete where drug_id = :drug_id",array(
-                                    ":drug_id" => $drug_id,
-                                    ":delete" => 2
-                                ));
-                                $update_entries = array();
-                                $strength_entries = array();
-                                foreach ($_REQUEST['strengths'] as $strength){
-                                    $filter = $common->filter_in_array($before_strengths,array(
-                                        "strength" => $strength
-                                    ),false);
-                                    if ($filter){
-                                        $update_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":strength" => $strength,
-                                            ":active" => 1,
-                                        );
-                                    }
-                                    else{
-                                        $strength_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":strength" => $strength,
-                                            ":time" => $common->custom_time(),
-                                            ":active" => 1,
-                                        );
-                                    }
-
-                                }
-                                if ($strength_entries){
-                                    $columns = "drug_id,strength,time,active";
-                                    $values = ":drug_id,:strength,:time,:active";
-                                    $save_strength = $common->creator("drug_strengths",$columns,$values,$strength_entries,true);
-                                }
-                                if ($update_entries){
-                                    $sql = "active = :active where drug_id=:drug_id and strength=:strength";
-                                    $activate_strength = $common->modifier("drug_strengths",$sql,$update_entries,true);
-                                }
-
-                                /// deactivate drug types
-                                $sql = "left join tags on tags.id = drug_drug_types.drug_type 
-                                where drug_drug_types.drug_id = :drug_id and drug_drug_types.active != :delete";
-                                $before_drug_types = $this->common->retriever("drug_types","drug_types.*,tags.tag as drug_type_name",$sql,array(
-                                    ":drug_id" => $drug_id,
-                                    ":delete" => 2
-                                ),true);
-                                // deactivate before drug_types
-                                $deactivate = $common->modifier("drug_types","active = :delete where drug_id = :drug_id",array(
-                                    ":drug_id" => $drug_id,
-                                    ":delete" => 2
-                                ));
-                                $update_entries = array();
-                                $drug_type_entries = array();
-                                foreach ($_REQUEST['drug_types'] as $drug_type){
-                                    $filter = $common->filter_in_array($before_drug_types,array(
-                                        "drug_type" => $drug_type
-                                    ),false);
-                                    if ($filter){
-                                        $update_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":drug_type" => $drug_type,
-                                            ":active" => 1,
-                                        );
-                                    }
-                                    else{
-                                        $drug_type_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":drug_type" => $drug_type,
-                                            ":time" => $common->custom_time(),
-                                            ":active" => 1,
-                                        );
-                                    }
-
-                                }
-                                if ($drug_type_entries){
-                                    $columns = "drug_id,drug_type,time,active";
-                                    $values = ":drug_id,:drug_type,:time,:active";
-                                    $save_drug_type = $common->creator("drug_types",$columns,$values,$drug_type_entries,true);
-                                }
-                                if ($update_entries){
-                                    $sql = "active = :active where drug_id=:drug_id and drug_type=:drug_type";
-                                    $activate_drug_type = $common->modifier("drug_types",$sql,$update_entries,true);
-                                }
-
-
-
-
-
-
-                                $return_object['messages'][] = "Data successfully updated.";
-                                $return_object['status'] = 1;
-                                $return_object['drug_id'] = $drug_id;
-
-                            }
-                            else{
-                                $return_object['errors'][] = "drug update fail ";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "drug data update fail for ".$exception->getMessage();
-                        }
-
-
-                    }
-                }
-
-            }
-            return $return_object;
-        }
-        function edit_prescription(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            $validation = $this->validator->prescription_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $time = $common->custom_time();
-                $user_cookies = $common->user_cookies_data();
-                $logged_user_id = $user_cookies['logged_user_id'];
-                $logged_user_row_id = $user_cookies['logged_user_row_id'];
-                $device = $user_cookies['device'];
-                $logged_branch_id = $common->logged_branch_id();
-
-                /// define some variable
-                $id_maker = "";
-
-                $time = $common->custom_time();
-
-                $document_type = "service";
-                $document_sub_type = "prescription";
-                $delivery_change_data = array();
-                $advice_entries = array();
-                $complain_entries = array();
-                $investigation_entries = array();
-                $drug_entries = array();
-
-                try{
-                    if (true) {
-                        $prescription_row_id = $_REQUEST['document_row_id'];
-                        $prescription_data = array(
-                            ":document_row_id" => $prescription_row_id,
-                            ":receiver_id" => $_REQUEST['receiver_id'],
-                            ":time" => $time,
-                            ":issue_date" => $_REQUEST['issue_date'],
-                            ":active" => 1,
-                            ":creator" => $logged_user_id,
+                    if ($before_item_info){
+                        $next_sql = "where id < :current_id and active != :delete order by time desc";
+                        $next_sql_data = array(
+                            ":current_id" => $before_item_info['id'],
+                            ":delete" => 2
                         );
-
-                        $new_items = array();
-
-                        $new_drug_types = array();
-                        $new_drug_strengths = array();
-                        /// prescription new items entries data
-                        foreach ($_REQUEST['drug_id'] as $index => $drug_id){
-                            $strength = $_REQUEST['strength'][$index];
-                            $drug_type = $_REQUEST['drug_type'][$index];
-                            $frequency = $_REQUEST['frequency'][$index];
-                            $serving = $_REQUEST['serving'][$index];
-                            $drug_name = $_REQUEST['drug_name'][$index];
-                            $note = $_REQUEST['note'][$index];
-                            $serving_type = $_REQUEST['serving_type'][$index];
-                            $drug_entries[] = array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":drug_id" => $drug_id,
-                                ":active" => 1,
-                                ":time" => $time,
-                                ":strength" => $strength,
-                                ":drug_type" => $drug_type,
-                                ":frequency" => $frequency,
-                                ":serving" => $serving,
-                                ":serving_type" => $serving_type,
-                                ":note" => $note,
-                                ":drug_name" => $drug_name,
-                            );
-
-                            if ($drug_id == "new"){
-                                $new_items[] = array(
-                                    "strength" => $strength,
-                                    "drug_type" => $drug_type,
-                                    "name" => $drug_name
-                                );
-                                $new_drug_types[] = $drug_type;
-                                $new_drug_strengths[] = $strength;
-                            }
-                        }
-
-//                        echo "<pre>";
-//                        print_r($new_items);
-                        if ($new_items){
-                            $tag_types = $common->sql_in_maker(array("drug_type","strength"));
-                            $join_tags = $common->sql_in_maker(array_merge($new_drug_strengths,$new_drug_types));
-                            $before_tags = $common->retriever("tags","*","where type in($tag_types) and tag in($join_tags) and active != :delete",array(
-                                ":delete" => 2
-                            ),true);
-                            $new_tag_entries = array();
-
-                            foreach ($new_drug_types as $drug_type){
-                                $filter = $common->filter_in_array($before_tags,array(
-                                    "type" => "drug_type",
-                                    "tag" => $drug_type
-                                ),false);
-                                if (!$filter){
-                                    $new_tag_entries[] = array(
-                                        ":tag" => $drug_type,
-                                        ":type" => "drug_type",
-                                        ":user_id" => $logged_user_id,
-                                        ":active" => 1,
-                                        ":time" => $time,
-
-                                    );
-                                }
-                            }
-
-                            foreach ($new_drug_strengths as $strength){
-                                $filter = $common->filter_in_array($before_tags,array(
-                                    "type" => "strength",
-                                    "tag" => $strength
-                                ),false);
-                                if (!$filter){
-                                    $new_tag_entries[] = array(
-                                        ":tag" => $strength,
-                                        ":type" => "strength",
-                                        ":user_id" => $logged_user_id,
-                                        ":active" => 1,
-                                        ":time" => $time,
-
-                                    );
-                                }
-                            }
-
-                            $new_tag_columns = "tag,type,user_id,active,time";
-                            $new_tag_values = ":tag,:type,:user_id,:active,:time";
-
-                            if ($new_tag_entries){
-                                $send = $common->creator("tags",$new_tag_columns,$new_tag_values,$new_tag_entries,true);
-                                if ($send){
-                                    $before_tags = $common->retriever("tags","*","where type in($tag_types) and tag in($join_tags) and active != :delete",array(
-                                        ":delete" => 2
-                                    ),true);
-
-                                }
-                                else{
-                                    $return_object['errors'][] = "New $type data send failed";
-                                }
-                            }
-
-                            $drug_ids = array();
-                            $new_drug_entries = array();
-                            $new_drug_type_entries = array();
-                            $new_drug_strength_entries = array();
-                            $id_type = "drug";
-                            $option = "user_id";
-                            $last_amount_of_drug_id = $common->get_last_amount($id_type,$option,$logged_user_row_id,$device);
-
-                            foreach ($new_items as $index => $item){
-                                try{
-                                    $id_maker = new id_maker($id_type,$logged_user_row_id,$device,"",$last_amount_of_drug_id,$common->connection);
-                                    $drug_id = $id_maker->generate_id;
-                                    if ($drug_id){
-                                        $last_amount_of_drug_id += 1;
-                                        $new_drug_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":time" => $time,
-                                            ":active" => 1,
-                                            ":user_id" => $logged_user_id,
-                                            ":name" => $item['name'],
-                                            ":drug_type" => "",
-                                            ":genetic_name" => "",
-                                            ":company_name" => "",
-                                            ":global" => 0,
-                                            ":image" => $common->default_image("drug"),
-                                        );
-                                        $strength_id = 0;
-                                        $filter_strength = $common->filter_in_array($before_tags,array(
-                                            "type" => "strength",
-                                            "tag" => $item['strength'],
-                                        ),false);
-                                        if ($filter_strength){
-                                            $strength_id = $filter_strength['id'];
-                                        }
-                                        $new_drug_strength_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":time" => $time,
-                                            ":strength" => $strength_id,
-                                            ":active" => 1,
-                                        );
-
-                                        $drug_type_id = 0;
-                                        $filter_drug_type = $common->filter_in_array($before_tags,array(
-                                            "type" => "drug_type",
-                                            "tag" => $item['drug_type'],
-                                        ),false);
-                                        if ($filter_drug_type){
-                                            $drug_type_id = $filter_drug_type['id'];
-                                        }
-                                        $new_drug_type_entries[] = array(
-                                            ":drug_id" => $drug_id,
-                                            ":time" => $time,
-                                            ":drug_type" => $drug_type_id,
-                                            ":active" => 1,
-                                        );
-
-
-                                        $new_items[$index]['drug_id'] = $drug_id;
-                                        $drug_ids[] = $drug_id;
-                                    }
-                                    else{
-                                        $return_object['errors'][] = "Item id empty" ;
-                                    }
-                                }catch (Exception $exception){
-                                    $return_object['errors'][] = "Id generate failed" .$exception->getMessage();
-
-                                }
-
-
-                            }
-                            // new drug,new strenth,new drug type save
-                            if ($new_drug_entries){
-                                try{
-                                    $update_last_udpate = $common->change_last_update($id_type,$last_amount_of_drug_id,$option,false,$logged_user_row_id,$device);
-                                    if ($update_last_udpate){
-                                        $columns = "drug_id,time,active,user_id,name,drug_type,genetic_name,company_name,global,image";
-                                        $values = ":drug_id,:time,:active,:user_id,:name,:drug_type,:genetic_name,:company_name,:global,:image";
-                                        $send = $common->creator("drugs",$columns,$values,$new_drug_entries,true);
-                                        if ($send){
-
-                                            if($new_drug_strength_entries){
-                                                $columns = "drug_id,time,active,strength";
-                                                $values = ":drug_id,:time,:active,:strength";
-                                                $send = $common->creator("drug_strengths",$columns,$values,$new_drug_strength_entries,true);
-
-                                            }
-                                            if($new_drug_type_entries){
-                                                $columns = "drug_id,time,active,drug_type";
-                                                $values = ":drug_id,:time,:active,:drug_type";
-                                                $send = $common->creator("drug_types",$columns,$values,$new_drug_type_entries,true);
-
-                                            }
-                                            foreach ($_REQUEST['drug_name'] as $index => $drug_name){
-
-                                                $filter = $common->filter_in_array($new_items,array(
-                                                    "name" => $drug_name
-                                                ),false);
-                                                if ($filter){
-                                                    $_REQUEST["drug_id"][$index] = $filter['drug_id'];
-                                                }
-                                            }
-
-                                            /// merge new drug ids of drug entries
-                                            foreach ($drug_entries as $index => $entry){
-                                                if ($entry[':drug_id'] == "new"){
-                                                    $filter_new_drug = $common->filter_in_array($new_items,array(
-                                                        "name" => $entry[':drug_name']
-                                                    ),false);
-                                                    if ($filter_new_drug){
-                                                        $drug_entries[$index][':drug_id'] = $filter_new_drug['drug_id'];
-                                                    }
-                                                }
-                                            }
-
-
-                                        }
-                                    }
-                                    else{
-                                        $return_object['errors'][] = "Last update failed of item create counting";
-                                    }
-                                }catch (Exception $exception){
-                                    $return_object['errors'][] = $exception->getMessage();
-                                }
-
-                            }
-                        }
-                        if (!isset($_REQUEST['complain'])){
-                            $_REQUEST['complain'] = array();
-                        }
-                        if (!isset($_REQUEST['complain'])){
-                            $_REQUEST['complain'] = array();
-                        }
-                        if (!isset($_REQUEST['investigation'])){
-                            $_REQUEST['investigation'] = array();
-                        }
-                        if (!isset($_REQUEST['advice'])){
-                            $_REQUEST['advice'] = array();
-                        }
-
-                        $available_tags = array(
-
-                        );
-                        $tag_types = array("advice","complain","referred","investigation","suffer_from");
-                        foreach ($tag_types as $type){
-                            $available_tags[$type] = array();
-                        }
-                        /// prescription new complain entries data
-                        foreach ($_REQUEST['complain'] as $index => $complain){
-                            if ($complain){
-                                $suffer_from = $_REQUEST['suffer_from'][$index];
-                                $complain_entries[] = array(
-                                    ":document_row_id" => $prescription_row_id,
-                                    ":complain" => $complain,
-                                    ":suffer_from" => $suffer_from,
-                                    ":active" => 1,
-                                    ":time" => $time,
-                                );
-                                $available_complains[] = $complain;
-                                $available_tags["complain"][] = $complain;
-                                $available_tags["suffer_from"][] = $suffer_from;
-
-                            }
+                        $next_item_info = $common->retriever("items","item_id",$next_sql,$next_sql_data);
+                        if ($next_item_info){
+                            $return_object['next_item_id'] = $next_item_info['item_id'];
 
                         }
-                        /// prescription new investigation entries data
-                        foreach ($_REQUEST['investigation'] as $index => $investigation){
-                            if ($investigation){
-                                $referred = $_REQUEST['referred'][$index];
-                                $investigation_entries[] = array(
-                                    ":document_row_id" => $prescription_row_id,
-                                    ":investigation" => $investigation,
-                                    ":referred" => $referred,
-                                    ":active" => 1,
-                                    ":time" => $time,
-                                );
-                                $available_investigations[] = $investigation;
-                                $available_referrers[] = $referred;
-                                $available_tags["investigation"][] = $investigation;
-                                $available_tags["referred"][] = $referred;
-                            }
-
-                        }
-
-                        /// prescription new advice entries data
-                        foreach ($_REQUEST['advice'] as $index => $advice){
-                            if ($advice){
-                                $advice_entries[] = array(
-                                    ":document_row_id" => $prescription_row_id,
-                                    ":advice" => $advice,
-                                    ":active" => 1,
-                                    ":time" => $time,
-                                );
-                                $available_advices[] = $advice;
-                                $available_tags["advice"][] = $advice;
-                            }
-
-                        }
-                        try {
-                            //// deactivated before all information of this prescription
-                            $sql = "active = :delete where document_row_id = :document_row_id";
-                            $deactivate_prescription_info = $common->modifier("prescriptions",$sql,array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":delete" => 2
-                            ));
-
-                            $deactivate_prescription_drug_info = $common->modifier("prescription_drugs",$sql,array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":delete" => 2
-                            ));
-
-                            $deactivate_prescription_advice_info = $common->modifier("prescription_advices",$sql,array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":delete" => 2
-                            ));
-                            $deactivate_prescription_complain_info = $common->modifier("prescription_complains",$sql,array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":delete" => 2
-                            ));
-                            $deactivate_prescription_investigation_info = $common->modifier("prescription_investigations",$sql,array(
-                                ":document_row_id" => $prescription_row_id,
-                                ":delete" => 2
-                            ));
-
-
-                            $columns = "document_row_id,receiver_id,creator,time,active,issue_date";
-                            $values = ":document_row_id,:receiver_id,:creator,:time,:active,:issue_date";
-                            $save = $common->creator("prescriptions",$columns,$values,$prescription_data);
-                            if (!$save){
-                                $return_object['errors'][] = "Prescription data not saved";
-                            }
-                            else{
-                                //upload profile image
-                                $support_document_files = $common->multiple_image_uploader("image",$_REQUEST['type_option']);
-                                if ($support_document_files['status']){
-                                    $upload_data = $support_document_files['upload_data'];
-                                    $support_images_entries = array();
-                                    $time = $common->custom_time();
-                                    foreach ($upload_data as $file_info){
-                                        $support_images_entries[] = array(
-                                            ":support_id" => $prescription_row_id,
-                                            ":time" => $time,
-                                            ":active" => 1,
-                                            ":image" => $file_info['file_path']
-                                        );
-                                    }
-                                    try {
-                                        $columns = "support_id,image,active,time";
-                                        $values = ":support_id,:image,:active,:time";
-                                        $save_images = $common->creator("support_images",$columns,$values,$support_images_entries,true);
-                                        if (!$save_images){
-                                            $return_object['errors'][] = "Support images data not send";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-
-                                if ($drug_entries){
-                                    $columns = "document_row_id,drug_id,active,time,strength,drug_type,frequency,serving,serving_type,note,drug_name";
-                                    $values = ":document_row_id,:drug_id,:active,:time,:strength,:drug_type,:frequency,:serving,:serving_type,:note,:drug_name";
-                                    $save = $common->creator("prescription_drugs",$columns,$values,$drug_entries,true);
-                                    if (!$save){
-                                        $return_object['errors'][] = "Drug item data not saved";
-                                    }
-                                    else{
-                                        /// advice
-                                        $columns = "document_row_id,advice,time,active";
-                                        $values = ":document_row_id,:advice,:time,:active";
-                                        $save = $common->creator("prescription_advices",$columns,$values,$advice_entries,true);
-                                        if (!$save){
-                                            $return_object['errors'][] = "Advice item data not saved";
-                                        }
-
-                                        /// complain
-                                        $columns = "document_row_id,complain,time,active,suffer_from";
-                                        $values = ":document_row_id,:complain,:time,:active,:suffer_from";
-                                        $save = $common->creator("prescription_complains",$columns,$values,$complain_entries,true);
-                                        if (!$save){
-                                            $return_object['errors'][] = "Complain item data not saved";
-                                        }
-
-                                        /// investigation
-                                        $columns = "document_row_id,referred,time,active,investigation";
-                                        $values = ":document_row_id,:referred,:time,:active,:investigation";
-                                        $save = $common->creator("prescription_investigations",$columns,$values,$investigation_entries,true);
-                                        if (!$save){
-                                            $return_object['errors'][] = "Investigation item data not saved";
-                                        }
-
-                                        $return_object['new_found'] = array();
-                                        foreach ($tag_types as $type){
-                                            $return_object['new_found'][$type] = array();
-                                        }
-                                        /// check tag existence and status back for front end
-                                        $new_tag_columns = "tag,type,user_id,active,time";
-                                        $new_tag_values = ":tag,:type,:user_id,:active,:time";
-                                        foreach ($tag_types as $type){
-                                            $tags = $available_tags[$type];
-                                            if ($tags){
-                                                $new_entries = array();
-                                                $join_advices = $common->sql_in_maker($tags);
-                                                $check = $common->retriever("tags","tag","where tag in($join_advices) and active != :delete and type = :type and user_id = :user_id",array(
-                                                    ":delete" => 2,
-                                                    ":user_id" => $logged_user_id,
-                                                    ":type" => $type
-                                                ),true);
-                                                foreach ($tags as $tag){
-                                                    $filter = $common->filter_in_array($check,array(
-                                                        "tag" => $tag
-                                                    ),false);
-                                                    if (!$filter){
-                                                        $new_entries[] = array(
-                                                            ":tag" => $tag,
-                                                            ":type" => $type,
-                                                            ":user_id" => $logged_user_id,
-                                                            ":active" => 1,
-                                                            ":time" => $time,
-
-                                                        );
-                                                    }
-                                                }
-                                                if ($new_entries){
-                                                    $send = $common->creator("tags",$new_tag_columns,$new_tag_values,$new_entries,true);
-                                                    if ($send){
-                                                        $check = $common->retriever("tags","tags.*","where tag in($join_advices) and active != :delete and type = :type and user_id = :user_id",array(
-                                                            ":delete" => 2,
-                                                            ":user_id" => $logged_user_id,
-                                                            ":type" => $type
-                                                        ),true);
-                                                        $return_object['new_found'][$type] = $check;
-
-                                                    }
-                                                    else{
-                                                        $return_object['errors'][] = "New $type data send failed";
-                                                    }
-                                                }
-                                            }
-
-                                        }
-
-
-                                        /// last update data set for all drug
-                                        $last_update_types = array(
-                                            "strength",
-                                            "drug_type",
-                                            "frequency",
-                                            "serving",
-                                            "serving_type",
-                                            "note",
-                                        );
-                                        $join_drug_ids = $common->sql_in_maker($_REQUEST['drug_id']);
-                                        $join_update_types = $common->sql_in_maker($last_update_types);
-                                        $find_before = $common->retriever("last_updates","*","where type = :type and source in($join_drug_ids) and user_row_id = :user_id",array(
-                                            ":user_id" => $logged_user_id,
-                                            ":type" => "drug_info"
-                                        ),true);
-                                        $new_updates = array();
-                                        $change_updates = array();
-                                        foreach ($drug_entries as $drug_entry){
-                                            $filter = $common->filter_in_array($find_before,array(
-                                                "source" => $drug_entry[':drug_id']
-                                            ),false);
-                                            foreach ($last_update_types as $type){
-                                                $change_object = array(
-                                                    ":type_option" => $type,
-                                                    ":source" => $drug_entry[':drug_id'],
-                                                    ":user_row_id" => $logged_user_id,
-                                                    ":value" => $drug_entry[":".$type],
-                                                    ":type" => "drug_info",
-                                                );
-                                                if (!$filter){
-
-                                                    $change_object[':time'] = $time;
-                                                    $new_updates[] = $change_object;
-
-                                                }
-                                                else{
-                                                    $change_updates[] = $change_object;
-                                                }
-
-                                            }
-
-                                        }
-                                        if ($new_updates){
-                                            $columns = "type,type_option,value,user_row_id,time,source";
-                                            $values = ":type,:type_option,:value,:user_row_id,:time,:source";
-                                            $send_update = $common->creator("last_updates",$columns,$values,$new_updates,true);
-                                        }
-                                        if ($change_updates){
-                                            $sql = "value=:value where type=:type and type_option=:type_option and user_row_id=:user_row_id and source=:source";
-                                            $send_update = $common->modifier("last_updates",$sql,$change_updates,true);
-                                        }
-
-
-
-
-
-
-                                        if (!$common->error_in_object($return_object)){
-                                            // get gdn data
-                                            $sql = " where documents.id=:document_row_id";
-
-                                            $columns = "documents.*,
-                                            concat(extract(day from documents.time),' ',MONTHNAME(documents.time)) as doc_time
-                                            ";
-                                            $sql_data = array(
-                                                ":document_row_id" => $prescription_row_id,
-                                            );
-                                            $find = $common->retriever("documents",$columns,$sql,$sql_data);
-                                            $return_object['data'] = $find;
-                                            $return_object['status'] = 1;
-                                            $_REQUEST['drug_ids'] = $_REQUEST['drug_id'];
-                                            $drug_data = $this->retriever->estimate_drugs("");
-                                            $return_object['drugs'] = array();
-                                            if (isset($drug_data['find_data'])){
-                                                $return_object['drugs'] = $drug_data['find_data'];
-                                            }
-                                        }
-                                    }
-
-
-                                }
-                                else{
-                                    $return_object['errors'][] = "Change items not found";
-                                }
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = $exception->getMessage();
-                        }
-
-
                     }
-                }catch (Exception $exception){
-                    $return_object['errors'] = $exception->getMessage();
                 }
 
             }
             return $return_object;
         }
+
         function edit_item_from_pos(){
             $return_object = array(
                 "status" => 0,
@@ -2614,10 +1731,10 @@
                 "messages" => array()
             );
             $common = $this->common;
-//            require_once project_root."controllers/handler/security.php";
-//            if ($common->error_in_object($return_object)){
-//                return $return_object;
-//            }
+            require_once project_root."controllers/handler/security.php";
+            if ($common->error_in_object($return_object)){
+                return $return_object;
+            }
 
             if (isset($_REQUEST['type']) and isset($_REQUEST['value'])){
                 $type = $_REQUEST['type'];
@@ -2723,83 +1840,6 @@
 
             return $return_object;
         }
-        function store_account_template_adjustment(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            require_once project_root."controllers/handler/security.php";
-            if ($common->error_in_object($return_object)){
-                return $return_object;
-            }
-
-            $template = array();
-
-            if (isset($_REQUEST['parents'])){
-                $parents = $_REQUEST['parents'];
-                foreach ($parents as $parent){
-                    if (isset($_REQUEST[$parent."_childes"])){
-                        $childes = $_REQUEST[$parent."_childes"];
-                        foreach ($childes as $child){
-                            if (isset($_REQUEST[$parent."_".$child."_account_ids"])){
-                                $account_ids = $_REQUEST[$parent."_".$child."_account_ids"];
-                                $template[] = array(
-                                    "parent" => $parent,
-                                    $child => $account_ids,
-                                    "key" => $child
-                                );
-                            }
-                        }
-                    }
-
-                }
-            }
-            $before_template = $this->retriever->store_account_template();
-            $before_template = $before_template['store_account_template'];
-            $new_template = array();
-
-            foreach ($before_template as $field){
-
-                $parent = $field['parent'];
-                $keys = array_keys($field);
-                $field_key = $keys[1];
-                $filter_into_template = $common->filter_in_array($template,array(
-                    "parent" => $parent,
-                    "key" => $field_key
-                ),false);
-
-                if ($filter_into_template){
-                    unset($filter_into_template['key']);
-                    $new_template[] = $filter_into_template;
-                }
-                else{
-                    $field[$field_key] = array();
-                    $new_template[] = $field;
-                }
-
-            }
-
-            $type = "software_store_account_template";
-            $value = json_encode($new_template);
-            $type_option = "";
-
-            if (!$common->error_in_object($return_object)){
-                try{
-                    $last_update = new assign_last_update($type,$type_option,"","",$value,"settings","",$common->connection);
-                    if ($last_update->status){
-                        $return_object['status'] = 1;
-
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = $exception->getMessage();
-                }
-            }
-
-            return $return_object;
-        }
-
         function cash_flow_template_adjustment(){
             $return_object = array(
                 "status" => 0,
@@ -2995,124 +2035,6 @@
 
             return $return_object;
         }
-        function update_about_page_banner()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $image_path = "";
-            $before_image = $_REQUEST['before_image'];
-            $image_upload = $this->common->image_uploader("image","about page banner bg","doctor_patient");
-            if ($image_upload['status']){
-                $upload_data = $image_upload['upload_data'];
-                $image_path = $upload_data['file_path'];
-            }
-
-            $type = "software_about_page_banner";
-            $data = array(
-                "text" => $_REQUEST['text'],
-                "link" => $_REQUEST['link'],
-                "image" => $image_path,
-            );
-            $value = json_encode($data);
-
-            // description update
-            $_REQUEST['type'] = $type;
-            $_REQUEST['value'] = $value;
-            if (!$this->common->error_in_object($return_object)){
-                $description_update = $this->software_info_update();
-                $delete_path = project_root.$before_image;
-                if ($delete_path){
-                    $delete = $this->common->file_deleter($delete_path);
-                    if (!$delete){
-                        $return_object['errors'][] = "Before image not deleted";
-                    }
-                }
-
-                $return_object = array_merge($return_object,$description_update);
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-                $return_object['data'] = $data;
-
-            }
-
-            return $return_object;
-        }
-        function update_about_page_text_section_1()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-
-            $type = "software_about_page_text_section_1";
-            $data = array(
-                "heading" => $_REQUEST['heading'],
-                "message" => $_REQUEST['message'],
-            );
-            $value = json_encode($data);
-
-            // description update
-            $_REQUEST['type'] = $type;
-            $_REQUEST['value'] = $value;
-            if (!$this->common->error_in_object($return_object)){
-                $description_update = $this->software_info_update();
-
-                $return_object = array_merge($return_object,$description_update);
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-                $return_object['data'] = $data;
-
-            }
-
-            return $return_object;
-        }
-        function update_about_page_text_section_2()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-
-            $type = "software_about_page_text_section_2";
-            $data = array(
-                "heading" => $_REQUEST['heading'],
-                "message" => $_REQUEST['message'],
-            );
-            $value = json_encode($data);
-
-            // description update
-            $_REQUEST['type'] = $type;
-            $_REQUEST['value'] = $value;
-            if (!$this->common->error_in_object($return_object)){
-                $description_update = $this->software_info_update();
-
-                $return_object = array_merge($return_object,$description_update);
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-                $return_object['data'] = $data;
-
-            }
-
-            return $return_object;
-        }
-
         function update_about_custom_price_logo()
         {
             $return_object = array(
@@ -3206,14 +2128,15 @@
             );
 
             $facebook = $_REQUEST['facebook'];
-            $whatsapp = $_REQUEST['whatsapp'];
+            $twitter = $_REQUEST['twitter'];
+            $linkedin = $_REQUEST['linkedin'];
             $youtube = $_REQUEST['youtube'];
             $type = "software_about_page_socials";
             $data = array(
                 "facebook" => $facebook,
-                "whatsapp" => $whatsapp,
+                "twitter" => $twitter,
+                "linkedin" => $linkedin,
                 "youtube" => $youtube,
-                "play_store" => $_REQUEST['play_store'],
             );
             $value = json_encode($data);
 
@@ -3233,76 +2156,6 @@
 
             return $return_object;
         }
-        function update_about_page_contact()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $type = "software_about_page_contact";
-            $data = array(
-                "address" => $_REQUEST['address'],
-                "phone" => $_REQUEST['phone'],
-                "email" => $_REQUEST['email'],
-                "map" => $_REQUEST['map'],
-            );
-            $value = json_encode($data);
-
-            // description update
-            $_REQUEST['type'] = $type;
-            $_REQUEST['value'] = $value;
-            if (!$this->common->error_in_object($return_object)){
-                $description_update = $this->software_info_update();
-                $return_object = array_merge($return_object,$description_update);
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-                $return_object['data'] = $data;
-            }
-
-            return $return_object;
-        }
-        function update_about_page_copyright_section()
-        {
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $type = "software_about_page_copyright_section";
-            $data = array(
-                "copyright_text" => $_REQUEST['copyright_text'],
-                "terms_and_condition_link" => $_REQUEST['terms_and_condition_link'],
-                "privacy_policy_link" => $_REQUEST['privacy_policy_link'],
-                "helpline_link" => $_REQUEST['helpline_link'],
-                "message" => $_REQUEST['message'],
-            );
-            $value = json_encode($data);
-
-            // description update
-            $_REQUEST['type'] = $type;
-            $_REQUEST['value'] = $value;
-            if (!$this->common->error_in_object($return_object)){
-                $description_update = $this->software_info_update();
-                $return_object = array_merge($return_object,$description_update);
-            }
-
-
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-                $return_object['data'] = $data;
-            }
-
-            return $return_object;
-        }
-        
-
-
         function update_about_footer_links()
         {
             $return_object = array(
@@ -3839,7 +2692,7 @@
                         ":id" => $request_id
                     );
 
-                    $update = $common->modifier("appointments",$update_sql,$update_sql_data);
+                    $update = $common->modifier("custom_software_appointments",$update_sql,$update_sql_data);
                     if (!$update){
                         $return_object['errors'][] = "Appointment request not update";
                     }
@@ -3911,84 +2764,6 @@
             }
             return $return_object;
         }
-
-        function default_courier($id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $sql = "default_courier = :off";
-            try{
-                $update = $this->common->modifier("couriers",$sql,array(
-                    ":off" => 0
-                ));
-                if ($update){
-                    $sql = "default_courier = :on where id = :id";
-                    $update = $this->common->modifier("couriers",$sql,array(
-                        ":on" => 1,
-                        ":id" => $id
-                    ));
-                    if (!$update){
-                        $return_object['errors'][] = "Default courier switch of failed";
-                    }
-                    else{
-                        $return_object['status'] = 1;
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Default courier update failed";
-                }
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-        }
-
-        function edit_item_category(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $validation = $this->validator->item_category_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $data = $validation['data'];
-                if ($data){
-                    $sql = "name=:category_name,icon=:icon where id=:id";
-                    try{
-                        $update = $this->common->modifier("categories",$sql,$data);
-                        if ($update){
-                            $return_object['status']=1;
-                            $return_object['data'] = array(
-                                "title" => $data[':category_name'].' <i class="material-icons edit" data-id="'.$data[':id'].'" data-uk-tooltip="" title="Edit">create</i>'.' <i class="material-icons delete" data-id="'.$data[':id'].'" data-uk-tooltip="" title="Delete">delete_forever</i>',
-                                "key" => $data[':id'],
-                                "icon" => $data[':icon'],
-                            );
-                        }
-                        else{
-                            $return_object['errors'][] = "Unit data update failed";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Unit data empty";
-                }
-            }
-            return $return_object;
-        }
-
 
         function update_preview_unit(){
             $return_object = array(
@@ -4107,22 +2882,7 @@
                     $sql = "name=:name,contact_number=:contact_number,country=:country,post_code=:post_code,
                     email=:email,web_address=:web_address,address=:address,since=:since,number_of_employee=:number_of_employee,
                     banner=:banner,logo=:logo,active=:active,incharge_person=:incharge_person 
-                    ";
-                    if (isset($_REQUEST['commission'])){
-                        $commission = $_REQUEST['commission'];
-                        if (!$commission){
-                            $commission = 0;
-                        }
-                        $sql .= ",commission = :commission";
-                        $data[':commission'] = $commission;
-                    }
-                    if (isset($_REQUEST['consultation_fee'])){
-                        $sql .= ",consultation_fee=:consultation_fee";
-                        $data[':consultation_fee'] = $_REQUEST['consultation_fee'];
-                    }
-
-
-                    $sql .= " where branch_id=:branch_id";
+                    where branch_id=:branch_id";
 
                     $data[':banner'] = $banner_file_name;
                     $data[':logo'] = $logo_file_name;
@@ -4152,68 +2912,6 @@
                                     $return_object['member_id'] = $before_member_id;
                                     $return_object['messages'][] = "Data successfully updated.";
                                     $return_object['status'] = 1;
-
-                                    /// service time entry
-                                    $before_times = $common->retriever("branch_service_times","*","where user_id = :user_id and branch_id = :branch_id",array(
-                                        ":user_id" => $logged_user_id,
-                                        ":branch_id" => $branch_id
-                                    ),true);
-                                    $deactivate_before_times = $common->modifier("branch_service_times","active=:active where branch_id = :branch_id and user_id = :user_id",array(
-                                        ":user_id" => $logged_user_id,
-                                        ":branch_id" => $branch_id,
-                                        ":active" => 2
-                                    ));
-                                    $new_time_entries = array();
-                                    $update_time_entries = array();
-                                    if (isset($_REQUEST['start_time'])){
-                                        $time = $common->custom_time();
-                                        foreach ($_REQUEST['start_time'] as $index => $start_time){
-                                            $end_time = $_REQUEST['end_time'][$index];
-                                            $start_date_time = "0000-00-00 ".$start_time.":00";
-                                            $end_date_time = "0000-00-00 ".$end_time.":00";
-                                            $filter = $common->filter_in_array($before_times,array(
-                                                "start_time" => $start_date_time,
-                                                "end_time" => $end_date_time
-                                            ),false);
-                                            if ($filter){
-                                                $update_time_entries[] = array(
-                                                    ":start_time" => $start_date_time,
-                                                    ":end_time" => $end_date_time,
-                                                    ":branch_id" => $branch_id,
-                                                    ":user_id" => $logged_user_id,
-                                                    ":active" => 1
-                                                );
-                                            }
-                                            else{
-                                                $new_time_entries[] = array(
-                                                    ":start_time" => $start_date_time,
-                                                    ":end_time" => $end_date_time,
-                                                    ":branch_id" => $branch_id,
-                                                    ":user_id" => $logged_user_id,
-                                                    ":active" => 1,
-                                                    ":time" => $time,
-                                                );
-                                            }
-
-                                        }
-
-                                        if ($new_time_entries){
-                                            $columns = "user_id,branch_id,start_time,end_time,active,time";
-                                            $values = ":user_id,:branch_id,:start_time,:end_time,:active,:time";
-                                            $send = $common->creator("branch_service_times",$columns,$values,$new_time_entries,true);
-                                            if (!$send){
-                                                $return_object['errors'][] = "Service time new data send failed";
-                                            }
-                                        }
-                                        if ($update_time_entries){
-                                            $sql = "active = :active where user_id=:user_id and branch_id=:branch_id and start_time=:start_time and end_time=:end_time ";
-                                            $send = $common->modifier("branch_service_times",$sql,$update_time_entries,true);
-                                            if (!$send){
-                                                $return_object['errors'][] = "Service time update data send failed";
-                                            }
-                                        }
-
-                                    }
 
                                     $software_info = $this->retriever->software_info();
                                     if ($software_info['offline']['active']) {
@@ -4454,165 +3152,6 @@
             }
             return $return_object;
         }
-        function store_withdrawal_honor(){
-
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-
-            $common = $this->common;
-            $user_cookies = $common->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            $logged_user_row_id = $user_cookies['logged_user_row_id'];
-            $device = $user_cookies['device'];
-            $validation = $this->validator->store_withdrawal_honor_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $withdrawal_id = $_REQUEST['withdrawal_id'];
-                $withdrawal_info = $common->retriever("store_withdrawals","*","where id = :id and active != :delete",array(
-                    ":id" => $withdrawal_id,
-                    ":delete" => 2
-                ));
-
-                if ($withdrawal_info){
-                    if ($withdrawal_info['active'] == 3){
-                        $return_object['messages'][] = "Its already canceled";
-                    }
-                    elseif ($withdrawal_info['active'] == 1){
-                        $return_object['messages'][] = "Its already honored";
-                    }
-                    elseif ($withdrawal_info['active'] == 0){
-                        $withdrawal_sub_type = "payment";
-                        $_REQUEST['issue_date'] = date("Y-m-d");
-                        $_REQUEST['receiver_id'] = $withdrawal_info['branch_id'];
-                        $_REQUEST['branch_id'] = $withdrawal_info['branch_id'];
-
-                        $amount = $withdrawal_info['amount'];
-                        $_REQUEST['amount'] = array();
-                        $_REQUEST['source'][] = "";
-                        $_REQUEST['category_name'][] = "Withdrawal";
-                        $_REQUEST['account_id'][] = $this->retriever->store_withdrawal_account_id();
-                        $_REQUEST['amount'][] = $amount;
-
-                        $_REQUEST['note'] = "Store withdrawal";
-                        $_REQUEST['document_type'] = "receipt";
-                        $_REQUEST['document_sub_type'] = $withdrawal_sub_type;
-                        $_REQUEST['user_balance_adjustment'] = 1;
-                        $passed = new passed();
-                        $receipt_generate = $passed->add_receipt();
-                        if (!$receipt_generate['status']){
-                            $receipt_errors = $receipt_generate['errors'];
-                            $receipt_messages = $receipt_generate['messages'];
-                            $return_object['errors'] = array_merge($return_object['errors'],$receipt_errors);
-                            $return_object['messages'] = array_merge($return_object['messages'],$receipt_messages);
-                        }
-                        else{
-                            $_REQUEST['amount'] = $amount;
-                            $_REQUEST['document_row_id'] = $receipt_generate['data']['id'];
-                            $payment = $passed->payment();
-                            if (!$payment['status']){
-                                $return_object = $common->merge_return_objects($return_object,$payment);
-                            }
-                        }
-
-                        if (!$common->error_in_object($return_object)){
-                            /// update status
-                            try{
-                                $update = $common->modifier("store_withdrawals","active = :active where id = :id",array(
-                                    ":active" => 1,
-                                    ":id" => $withdrawal_id
-                                ));
-                                if (!$update){
-                                    $return_object['errors'][] = "Status not update";
-                                }
-                                else{
-                                    $return_object['status'] = 1;
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = $exception->getMessage();
-                            }
-
-
-                        }
-
-                    }
-
-
-                }
-            }
-            return $return_object;
-        }
-        function store_withdrawal_cancel(){
-
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-
-            $common = $this->common;
-            $user_cookies = $common->user_cookies_data();
-            $logged_user_id = $user_cookies['logged_user_id'];
-            $logged_user_row_id = $user_cookies['logged_user_row_id'];
-            $device = $user_cookies['device'];
-            $validation = $this->validator->store_withdrawal_cancel_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $withdrawal_id = $_REQUEST['withdrawal_id'];
-                $withdrawal_info = $common->retriever("store_withdrawals","*","where id = :id and active != :delete",array(
-                    ":id" => $withdrawal_id,
-                    ":delete" => 2
-                ));
-
-                if ($withdrawal_info){
-                    if ($withdrawal_info['active'] == 3){
-                        $return_object['messages'][] = "Its already canceled";
-                    }
-                    elseif ($withdrawal_info['active'] == 1){
-                        $return_object['messages'][] = "Its already honored";
-                    }
-                    elseif ($withdrawal_info['active'] == 0){
-                        if (!$common->error_in_object($return_object)){
-                            /// update status
-                            try{
-                                $update = $common->modifier("store_withdrawals","active = :active where id = :id",array(
-                                    ":active" => 3,
-                                    ":id" => $withdrawal_id
-                                ));
-                                if (!$update){
-                                    $return_object['errors'][] = "Status not update";
-                                }
-                                else{
-                                    $return_object['status'] = 1;
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = $exception->getMessage();
-                            }
-
-
-                        }
-
-                    }
-
-
-                }
-            }
-            return $return_object;
-        }
 
         function edit_transport(){
             $return_object = array(
@@ -4751,38 +3290,6 @@
 
             return $return_object;
         }
-        function online_status_assign($user_id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            require_once project_root."controllers/handler/security.php";
-            $common = $this->common;
-            $assign_sql = "online=:status,online_expire=:expire where user_id=:user_id";
-            $assign_sql_data = array(
-                ":status" => 1,
-                ":expire" => $this->common->next_time(0,0,0,"Y-m-d H:i:s",null,10),
-                ":user_id" => $user_id
-            );
-            try{
-                $assign = $common->modifier("controllers",$assign_sql,$assign_sql_data);
-                if ($assign){
-                    $return_object['status'] = 1;
-                }
-                else{
-                    $return_object['errors'][] = "online status assigned failed";
-                }
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-
-
-
-            return $return_object;
-        }
-
         function edit_special_item(){
             $return_object = array(
                 "status" => 0,
@@ -4947,637 +3454,6 @@
             }
             return $return_object;
         }
-        function edit_courier_pricing_rule(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $rule_id = $_REQUEST['rule_id'];
-            $common = $this->common;
-            $validation = $this->validator->courier_pricing_rule_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $data = $validation['data'];
-                $rule_items = $validation['rule_items'];
-                if (!$rule_items){
-                    $return_object['errors'][] = "Rule item empty";
-                }
-                else{
-                    try{
-                        $data[":rule_id"] = $rule_id;
-                        $sql = "name=:name where id=:rule_id";
-                        $send = $common->modifier("courier_pricing_rules",$sql,$data);
-                        if ($send){
-                            //// get before rule items
-                            $before_specifications_sql = "where rule_id = :rule_id and active != :active";
-                            $before_specifications_sql_data = array(
-                                ":rule_id" => $rule_id,
-                                ":active" => 2
-                            );
-                            $before_specifications_columns = "*";
-                            $before_specifications = $common->retriever("courier_pricing_rule_items",$before_specifications_columns,$before_specifications_sql,$before_specifications_sql_data,true);
-
-                            /// get specifications and save
-                            $specification_entries = array();
-                            $update_specification_entries = array();
-                            $delete_specification_entries = array();
-                            if (isset($_REQUEST['unit'])){
-                                $i = 0;
-                                $time = $common->custom_time();
-                                foreach($_REQUEST['unit'] as $unit){
-                                    $rate = $_REQUEST['rate'][$i];
-                                    $filter_keys = array(
-                                        "unit" => $unit
-                                    );
-                                    $filter = $common->filter_in_array($before_specifications,$filter_keys,false);
-                                    if (!$filter){
-                                        $specification_entries[] = array(
-                                            ":unit" => $unit,
-                                            ":rate" => $rate,
-                                            ":rule_id" => $rule_id,
-                                            ":time" => $time,
-                                            ":active" => 1,
-                                        );
-                                    }
-                                    else{
-                                        $row_id = $filter['id'];
-                                        $update_specification_entries[] = array(
-                                            ":id" => $row_id,
-                                            ":unit" => $unit,
-                                            ":rate" => $rate,
-                                        );
-                                    }
-
-                                    $i++;
-                                }
-                                $j = 0;
-                                foreach ($before_specifications as $specification){
-                                    $row_id = $specification['id'];
-                                    $unit = $specification['unit'];
-                                    $index_number = $common->index_number_in_list($_REQUEST['unit'],$unit);
-                                    if (!strlen($index_number)){
-                                        $delete_specification_entries[] = array(
-                                            ":id" => $row_id,
-                                            ":active" => 2
-                                        );
-                                    }
-
-                                }
-
-
-                                if ($specification_entries){
-                                    $specification_columns = "unit,rate,rule_id,time,active";
-                                    $specification_values = ":unit,:rate,:rule_id,:time,:active";
-                                    try{
-                                        $send_specification = $common->creator("courier_pricing_rule_items",$specification_columns,$specification_values,$specification_entries,true);
-                                        if(!$send_specification){
-                                            $return_object['errors'][] = "Courier pricing rule items data save failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-                                if ($update_specification_entries){
-                                    $update_specification_sql = "unit=:unit,rate=:rate where id=:id";
-
-                                    try{
-                                        $update_specification = $common->modifier("courier_pricing_rule_items",$update_specification_sql,$update_specification_entries,true);
-                                        if(!$update_specification){
-                                            $return_object['errors'][] = "Courier pricing rule items data update failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-                                if ($delete_specification_entries){
-                                    $delete_specification_sql = "active=:active where id=:id";
-
-                                    try{
-                                        $delete_specification = $common->modifier("courier_pricing_rule_items",$delete_specification_sql,$delete_specification_entries,true);
-                                        if(!$delete_specification){
-                                            $return_object['errors'][] = "Courier pricing rule items data delete failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-
-
-                            }
-
-
-
-                            $return_object['rule_id'] = $rule_id;
-                            $return_object['messages'][] = "Data successfully updated.";
-                            $return_object['status'] = 1;
-                            /// record for activities this task
-                            $activity_type = "edit_courier_pricing_rule";
-
-                            try{
-                                $record = $common->add_activities($activity_type,$rule_id);
-                                if (!$record){
-                                    $return_object['errors'][] = "Activity record failed";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                            }
-                        }
-                        else{
-                            $return_object['errors'][] = "courier pricing rule data update fail of ".$controller_type;
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                    }
-                }
-
-
-            }
-            return $return_object;
-        }
-
-        function edit_slider(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $slider_id = $_REQUEST['slider_id'];
-            $common = $this->common;
-            $validation = $this->validator->slider_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $data = $validation['data'];
-                try{
-                    $data[":slider_id"] = $slider_id;
-                    $sql = "name=:name,location=:location,active=:active where id=:slider_id";
-                    $send = $common->modifier("sliders",$sql,$data);
-                    if ($send){
-
-                        $return_object['slider_id'] = $slider_id;
-                        $return_object['messages'][] = "Data successfully updated.";
-                        $return_object['status'] = 1;
-
-
-                        //upload multiple image
-                        $support_document_files = $this->common->multiple_image_uploader("image","slider");
-                        if ($support_document_files['status']){
-                            $upload_data = $support_document_files['upload_data'];
-                            $support_images_entries = array();
-                            $time = $this->common->custom_time();
-                            $update_entries = array();
-
-                            foreach ($upload_data as $file_info){
-                                $index = $file_info['index'];
-                                $caption = $_REQUEST['caption'][$index];
-                                $link = $_REQUEST['link'][$index];
-                                $image_id = $_REQUEST['image_id'][$index];
-                                if ($image_id){
-                                    $update_entries[] = array(
-                                        ":id" => $image_id,
-                                        ":caption" => $caption,
-                                        ":link" => $link,
-                                        ":image" => $file_info['file_path'],
-                                    );
-                                }
-                                else{
-                                    $support_images_entries[] = array(
-                                        ":support_id" => $slider_id,
-                                        ":caption" => $caption,
-                                        ":link" => $link,
-                                        ":time" => $time,
-                                        ":active" => 1,
-                                        ":image" => $file_info['file_path'],
-                                    );
-                                }
-
-                            }
-                            try {
-                                $columns = "slider_id,caption,link,image,active,time";
-                                $values = ":support_id,:caption,:link,:image,:active,:time";
-                                $save_images = $this->common->creator("slider_images",$columns,$values,$support_images_entries,true);
-                                if (!$save_images){
-                                    $return_object['errors'][] = "Support images data not send";
-                                }
-                                $update_images = $this->common->modifier("slider_images","caption = :caption,link=:link,image=:image where id = :id",$update_entries,true);
-                                if (!$update_images){
-                                    $return_object['errors'][] = "Update data not send";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = $exception->getMessage();
-                            }
-                        }
-
-                        /// record for activities this task
-                        $activity_type = "edit_slider";
-
-                        try{
-                            $record = $common->add_activities($activity_type,$slider_id);
-                            if (!$record){
-                                $return_object['errors'][] = "Activity record failed";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        $return_object['errors'][] = "Slider data update fail of ".$controller_type;
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                }
-
-
-            }
-            return $return_object;
-        }
-        function content_sorting(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $common = $this->common;
-            $validation = $this->validator->content_sorting_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                try{
-                    $update_entries = array();
-                    foreach ($_REQUEST['ids'] as $index => $id){
-                        $update_entries[] = array(
-                            ":id" => $id,
-                            ":priority" => $_REQUEST['serials'][$index]
-                        );
-                    }
-                    $sql = "priority = :priority where id=:id";
-                    $send = $common->modifier($_REQUEST['table_name'],$sql,$update_entries,true);
-                    if ($send){
-                        $return_object['messages'][] = "Data successfully updated.";
-                        $return_object['status'] = 1;
-                    }
-                    else{
-                        $return_object['errors'][] = "Content sorting data update fail of ".$controller_type;
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                }
-
-
-            }
-            return $return_object;
-        }
-
-        function edit_courier(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $courier_id = $_REQUEST['courier_id'];
-            $common = $this->common;
-            $validation = $this->validator->courier_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $data = $validation['data'];
-                $rule_items = $validation['items'];
-                if (!$rule_items){
-                    $return_object['errors'][] = "Area empty";
-                }
-                else{
-                    try{
-                        $data[":courier_id"] = $courier_id;
-                        $sql = "name=:name,active=:active where id=:courier_id";
-                        $send = $common->modifier("couriers",$sql,$data);
-                        if ($send){
-                            //// get before rule items
-                            $before_specifications_sql = "where courier_id = :rule_id and active != :active";
-                            $before_specifications_sql_data = array(
-                                ":rule_id" => $courier_id,
-                                ":active" => 2
-                            );
-                            $before_specifications_columns = "*";
-                            $before_specifications = $common->retriever("courier_areas",$before_specifications_columns,$before_specifications_sql,$before_specifications_sql_data,true);
-
-                            /// get specifications and save
-                            $specification_entries = array();
-                            $update_specification_entries = array();
-                            $delete_specification_entries = array();
-                            if (isset($_REQUEST['area'])){
-                                $i = 0;
-                                $time = $common->custom_time();
-                                foreach($_REQUEST['area'] as $area){
-                                    $rule = $_REQUEST['rule'][$i];
-                                    $filter_keys = array(
-                                        "area" => $area
-                                    );
-                                    $filter = $common->filter_in_array($before_specifications,$filter_keys,false);
-                                    if (!$filter){
-                                        $specification_entries[] = array(
-                                            ":area" => $area,
-                                            ":rule" => $rule,
-                                            ":courier_id" => $courier_id,
-                                            ":time" => $time,
-                                            ":active" => 1,
-                                        );
-                                    }
-                                    else{
-                                        $row_id = $filter['id'];
-                                        $update_specification_entries[] = array(
-                                            ":id" => $row_id,
-                                            ":area" => $area,
-                                            ":rule" => $rule,
-                                        );
-                                    }
-
-                                    $i++;
-                                }
-                                $j = 0;
-                                foreach ($before_specifications as $specification){
-                                    $row_id = $specification['id'];
-                                    $area = $specification['area'];
-                                    $index_number = $common->index_number_in_list($_REQUEST['area'],$area);
-                                    if (!strlen($index_number)){
-                                        $delete_specification_entries[] = array(
-                                            ":id" => $row_id,
-                                            ":active" => 2
-                                        );
-                                    }
-
-                                }
-
-
-                                if ($specification_entries){
-                                    $specification_columns = "area,rule,courier_id,time,active";
-                                    $specification_values = ":area,:rule,:courier_id,:time,:active";
-                                    try{
-                                        $send_specification = $common->creator("courier_areas",$specification_columns,$specification_values,$specification_entries,true);
-                                        if(!$send_specification){
-                                            $return_object['errors'][] = "Courier areas data save failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-                                if ($update_specification_entries){
-                                    $update_specification_sql = "area=:area,rule=:rule where id=:id";
-
-                                    try{
-                                        $update_specification = $common->modifier("courier_areas",$update_specification_sql,$update_specification_entries,true);
-                                        if(!$update_specification){
-                                            $return_object['errors'][] = "Courier pricing rule items data update failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-                                if ($delete_specification_entries){
-                                    $delete_specification_sql = "active=:active where id=:id";
-
-                                    try{
-                                        $delete_specification = $common->modifier("courier_areas",$delete_specification_sql,$delete_specification_entries,true);
-                                        if(!$delete_specification){
-                                            $return_object['errors'][] = "Courier areas data delete failed";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-
-
-                            }
-
-
-
-                            $return_object['courier_id'] = $courier_id;
-                            $return_object['messages'][] = "Data successfully updated.";
-                            $return_object['status'] = 1;
-                            /// record for activities this task
-                            $activity_type = "edit_courier";
-
-                            try{
-                                $record = $common->add_activities($activity_type,$courier_id);
-                                if (!$record){
-                                    $return_object['errors'][] = "Activity record failed";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                            }
-                        }
-                        else{
-                            $return_object['errors'][] = "courier data update fail of ".$controller_type;
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                    }
-                }
-
-
-            }
-            return $return_object;
-        }
-        function edit_product_section(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $section_id = $_REQUEST['section_id'];
-            $common = $this->common;
-            $validation = $this->validator->product_section_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $data = $validation['data'];
-                try{
-                    $data[":section_id"] = $section_id;
-                    $sql = "name=:name,block_per_line = :block_per_line,layout_type=:layout_type,active=:active";
-                    if (isset($_REQUEST['priority'])){
-                        $priority = $_REQUEST['priority'];
-                        if ($priority){
-                            $sql .= ",priority=:priority";
-                            $data[':priority'] = $priority;
-                            $changeable_section_info = $common->retriever("product_sections","*","where priority = :priority and active != :delete",array(
-                                ":priority" => $priority,
-                                ":delete" => 2,
-                            ));
-                            $current_section_info = $this->retriever->product_section_info($section_id);
-                            if ($changeable_section_info){
-                                $update = $common->modifier("product_sections","priority = :priority where id = :id",array(
-                                    ":priority" => $current_section_info['priority'],
-                                    ":id" => $changeable_section_info['id']
-                                ));
-                                if(!$update){
-                                    $return_object['errors'][] = "Priority update failed";
-                                    return $return_object;
-                                }
-                            }
-                        }
-                    }
-                    $sql .= " where id=:section_id";
-                    $send = $common->modifier("product_sections",$sql,$data);
-                    if ($send){
-
-                        $return_object['section_id'] = $section_id;
-                        $return_object['messages'][] = "Data successfully updated.";
-                        $return_object['status'] = 1;
-                        /// record for activities this task
-                        $activity_type = "edit_product_section";
-
-                        try{
-                            $record = $common->add_activities($activity_type,$section_id);
-                            if (!$record){
-                                $return_object['errors'][] = "Activity record failed";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        $return_object['errors'][] = "product section data update fail of ".$controller_type;
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                }
-
-
-            }
-            return $return_object;
-        }
-        function edit_product_section_block(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            require_once project_root."controllers/handler/security.php";
-            $block_id = $_REQUEST['block_id'];
-            $before_image = $_REQUEST['before_image'];
-            $before_image_delete_path = "";
-            $common = $this->common;
-            $validation = $this->validator->product_section_block_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-            }
-            else{
-                $data = $validation['data'];
-                try{
-                    $data[":block_id"] = $block_id;
-                    $sql = "name=:name,block_type=:block_type,image=:image,description=:description,link=:link,active=:active,additional=:additional,start_time=:start_time,end_time=:end_time";
-                    if (isset($_REQUEST['priority'])){
-                        $priority = $_REQUEST['priority'];
-                        if ($priority){
-                            $sql .= ",priority=:priority";
-                            $data[':priority'] = $priority;
-
-                            $current_section_block_info = $this->retriever->product_section_block_info($block_id);
-                            if ($current_section_block_info){
-                                $changeable_section_block_info = $common->retriever("product_section_blocks","*","where priority = :priority and active != :delete and section_id = :section_id",array(
-                                    ":priority" => $priority,
-                                    ":delete" => 2,
-                                    ":section_id" => $current_section_block_info['section_id'],
-                                ));
-
-                                if ($changeable_section_block_info){
-                                    $update = $common->modifier("product_section_blocks","priority = :priority where id = :id",array(
-                                        ":priority" => $current_section_block_info['priority'],
-                                        ":id" => $changeable_section_block_info['id']
-                                    ));
-                                    if(!$update){
-                                        $return_object['errors'][] = "Priority update failed";
-                                        return $return_object;
-                                    }
-                                }
-                            }
-
-                        }
-                    }
-
-                    //upload image
-                    $image_file_name = "";
-                    if (isset($_FILES['image']['name']) and !empty($_FILES['image']['name'])){
-                        $upload_image_image = $common->image_uploader("image","block image");
-                        if ($upload_image_image['status']){
-                            $upload_data = $upload_image_image['upload_data'];
-                            $image_file_name = $upload_data['file_path'];
-                            $before_image_delete_path = project_root.$before_image;
-                        }
-                    }
-                    else{
-                        $image_file_name = $before_image;
-                    }
-                    $data[':image'] = $image_file_name;
-
-
-                    $sql .= " where id=:block_id";
-                    $send = $common->modifier("product_section_blocks",$sql,$data);
-                    if ($send){
-                        // delete before files
-                        if ($before_image_delete_path){
-                            $delete = $common->file_deleter($before_image_delete_path);
-                            if (!$delete){
-                                $return_object['errors'][] = "Before image not deleted";
-                            }
-                        }
-
-                        $return_object['block_id'] = $block_id;
-                        $return_object['messages'][] = "Data successfully updated.";
-                        $return_object['status'] = 1;
-                        /// record for activities this task
-                        $activity_type = "edit_product_section_block";
-
-                        try{
-                            $record = $common->add_activities($activity_type,$block_id);
-                            if (!$record){
-                                $return_object['errors'][] = "Activity record failed";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        $return_object['errors'][] = "product section block data update fail of ".$controller_type;
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = "Data send fail for ".$exception->getMessage();
-                }
-
-
-            }
-            return $return_object;
-        }
-
         function edit_dynamic_report(){
             $return_object = array(
                 "status" => 0,
@@ -5937,13 +3813,13 @@
 
         }
 
-        function edit_other_link(){
+        function edit_qna(){
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),
                 "messages" => array()
             );
-            $validation = $this->validator->other_link_info_validator();
+            $validation = $this->validator->qna_info_validator();
             if (!$validation['status']){
                 $messages = $validation['messages'];
                 $errors = $validation['errors'];
@@ -5956,21 +3832,21 @@
                 $id = $_REQUEST['id'];
                 $data = $validation['data'];
                 $data[':id'] = $id;
-                $sql = "name=:name,link=:link where id = :id";
+                $sql = "question=:question,answer=:answer where id = :id";
                 try{
-                    $send_data = $this->common->modifier("other_link",$sql,$data);
+                    $send_data = $this->common->modifier("qna",$sql,$data);
                     if ($send_data){
                         $return_object['id'] = $id;
                         $return_object['status'] = 1;
                         $return_object['data'] = array(
-                            "name" => $data[':name'],
-                            "link" => $data[':link']
+                            "question" => $data[':question'],
+                            "answer" => $data[':answer']
                         );
 
 
                         /// record for activities this task
                         try{
-                            $record = $this->common->add_activities("edit_other_link",$id);
+                            $record = $this->common->add_activities("edit_qna",$id);
                             if (!$record){
                                 $return_object['errors'][] = "Activity record failed";
                             }
@@ -5979,7 +3855,7 @@
                         }
                     }
                     else{
-                        $return_object['errors'][] = "other link data update failed";
+                        $return_object['errors'][] = "Qna data update failed";
                     }
                 }catch (Exception $exception){
                     $return_object['errors'][] = $exception->getMessage();
@@ -5989,59 +3865,6 @@
             return $return_object;
 
         }
-        function edit_menu(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $validation = $this->validator->menu_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $before_image_delete_path = "";
-                $id = $_REQUEST['id'];
-                $data = $validation['data'];
-                $data[':id'] = $id;
-                $sql = "name=:name,link=:link where id = :id";
-                try{
-                    $send_data = $this->common->modifier("menu",$sql,$data);
-                    if ($send_data){
-                        $return_object['id'] = $id;
-                        $return_object['status'] = 1;
-                        $return_object['data'] = array(
-                            "name" => $data[':name'],
-                            "link" => $data[':link']
-                        );
-
-
-                        /// record for activities this task
-                        try{
-                            $record = $this->common->add_activities("edit_menu",$id);
-                            if (!$record){
-                                $return_object['errors'][] = "Activity record failed";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        $return_object['errors'][] = "other link data update failed";
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = $exception->getMessage();
-                }
-            }
-
-            return $return_object;
-
-        }
-        
         function edit_about_page_videos(){
             $return_object = array(
                 "status" => 0,
@@ -6667,6 +4490,24 @@
                             $return_object['messages'][] = "Status changed";
                             return $return_object;
                         }
+                        $recognition_adjustment = $common->retriever("recognition_slip_item_adjustments","id","where document_row_id = :id",array(
+                            ":id" => $document_row_id
+                        ));
+                        if ($recognition_adjustment){
+                            $return_object['messages'][] = "Adjustment exist";
+                            $return_object['status'] = 1;
+                            $update_sql = "active = :active where document_row_id = :document_row_id";
+                            try {
+                                $update = $common->modifier("recognition_slips", $update_sql, array(
+                                    ":document_row_id" => $document_row_id,
+                                    ":active" => 1,
+                                ));
+                            }catch (Exception $exception){
+                                $return_object['errors'][] = $exception->getMessage();
+                            }
+                            return $return_object;
+
+                        }
                         $document_type_option = $recognition_info['type_option'];
                         $document_type = $recognition_info['document_type'];
                         $item_ids = $_REQUEST['item_id'];
@@ -7056,7 +4897,6 @@
 
             }
             else{
-                $document_sub_type = $_REQUEST['type_option'];
                 $data = $validation['data'];
                 $document_row_id = $data[":document_row_id"];
                 $invoice_bill_info = $common->retriever("invoice_bills","*","where document_row_id = :document_row_id",array(
@@ -7066,43 +4906,30 @@
                     $new_transport_cost = $data[':transport_cost'];
                     $new_labor_cost = $data[':labor_cost'];
 
-                    if ($document_sub_type == "cash_bill"){
-                        $grand_total = ($invoice_bill_info['actual_total_price'] + $new_labor_cost + $new_transport_cost + $invoice_bill_info['total_vat']) - $invoice_bill_info['total_commission'] - $invoice_bill_info['bonus_total'];
-                        $grand_total = $this->common->amount($grand_total);
-                        //// total information
-                        $discount = $invoice_bill_info['discount'];
+                    $grand_total = ($invoice_bill_info['actual_total_price'] + $new_labor_cost + $new_transport_cost + $invoice_bill_info['total_vat']) - $invoice_bill_info['total_commission'] - $invoice_bill_info['bonus_total'];
+                    $grand_total = $this->common->amount($grand_total);
+                    //// total information
+                    $discount = $invoice_bill_info['discount'];
+                    $discount = $common->amount($discount);
+                    $discount_type = $invoice_bill_info['discount_type'];
+                    if ($discount_type == "percent"){
+                        $discount = ($grand_total*$discount)/100;
                         $discount = $common->amount($discount);
-                        $discount_type = $invoice_bill_info['discount_type'];
-                        if ($discount_type == "percent"){
-                            $discount = ($grand_total*$discount)/100;
-                            $discount = $common->amount($discount);
-                        }
-
-                        $net_payable_amount = $grand_total - $discount;
-                        /// action for round figure of net payable amount
-                        $round_info = $common->round($net_payable_amount);
-                        $round_amount = $round_info['round_amount'];
-                        $net_payable_amount = $round_info['amount'];
-
-                        $data[':net_payable_amount'] = $net_payable_amount;
-                        $data[':grand_total'] = $grand_total;
-                        $data[':round_amount'] = $round_amount;
-                        $data[':flat_discount'] = $discount;
-                    }
-                    else{
-                        unset($data[':labor_cost']);
-                        unset($data[':transport_cost']);
                     }
 
+                    $net_payable_amount = $grand_total - $discount;
+                    /// action for round figure of net payable amount
+                    $round_info = $common->round($net_payable_amount);
+                    $round_amount = $round_info['round_amount'];
+                    $net_payable_amount = $round_info['amount'];
+
+                    $data[':net_payable_amount'] = $net_payable_amount;
+                    $data[':grand_total'] = $grand_total;
+                    $data[':round_amount'] = $round_amount;
+                    $data[':flat_discount'] = $discount;
                     try {
-                        $append_sql = "";
-                        if ($document_sub_type == "cash_bill"){
-                            $append_sql = "net_payable_amount = :net_payable_amount,total_transport_cost = :transport_cost,total_labor_cost = :labor_cost,
-                            grand_total = :grand_total,round_amount = :round_amount,flat_discount=:flat_discount,";
-
-                        }
-                        $sql = "$append_sql
-                        memo_number = :memo_number,note=:note
+                        $sql = "net_payable_amount = :net_payable_amount,total_transport_cost = :transport_cost,total_labor_cost = :labor_cost,
+                        memo_number = :memo_number,grand_total = :grand_total,round_amount = :round_amount,note=:note,flat_discount=:flat_discount 
                         where document_row_id = :document_row_id";
                         $update = $common->modifier("invoice_bills",$sql,$data);
                         if ($update){
@@ -7212,6 +5039,371 @@
 
             return $return_object;
 
+        }
+        function edit_cash_sale_draft(){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $common = $this->common;
+            require_once project_root."controllers/handler/security.php";
+            if ($common->error_in_object($return_object)){
+                return $return_object;
+            }
+
+            $user_cookies = $common->user_cookies_data();
+            $logged_user_id = $user_cookies['logged_user_id'];
+            $logged_user_row_id = $user_cookies['logged_user_row_id'];
+            $logged_branch_id = $common->logged_branch_id();
+            $device = $user_cookies['device'];
+            /// define some variable
+            $id_maker = $member_id_maker = $user_id = $member_id = "";
+            $update_amount = 0;
+            $document_type = "";
+            $document_sub_type = "";
+            $validation = $this->validator->invoice_bill_info_validator();
+            if (!$validation['status']){
+                $messages = $validation['messages'];
+                $errors = $validation['errors'];
+                $return_object['errors'] = $errors;
+                $return_object['messages'] = $messages;
+
+            }
+            else {
+                $document_row_id = $_REQUEST['document_row_id'];
+                $document_id = $_REQUEST['document_id'];
+                $draft_info = $this->retriever->invoice_bill_draft_info($document_id);
+
+                $invoice_bill_data = $validation['data'];
+                if (!$invoice_bill_data){
+                    $return_object['errors'][] = "Document data not set";
+                }
+                else{
+                    $document_type = $invoice_bill_data['document_type'];
+                    $type_option = "cash_sale_draft";
+
+                    $invoice_bill_items = array();
+                    $invoice_bill_data['transport_items'] = array();
+
+                    /// validate and get items first
+                    $items_validator = $this->other->invoice_bill_items_of_form();
+                    if (!$items_validator['status']){
+                        $messages = $items_validator['messages'];
+                        $errors = $items_validator['errors'];
+                        $return_object['errors'] = $errors;
+                        $return_object['messages'] = $messages;
+                        return $return_object;
+                    }
+                    else{
+                        ////// get items of invoice_bill
+                        if (isset($items_validator['data'])){
+                            $invoice_bill_items = $items_validator['data'];
+                            $invoice_bill_data['items'] = $invoice_bill_items;
+
+                            try{
+                                $calculation = $common->invoice_bill_calculation($invoice_bill_data);
+                                $invoice_bill_data["total_info"] = $calculation;
+
+                            }catch (Exception $exception){
+                                $return_object['errors'][] = $exception->getMessage();
+                            }
+
+                        }
+
+                    }
+
+
+                    /// check required information has been exist
+                    if (isset($invoice_bill_data['items']) and isset($invoice_bill_data['total_info'])){
+                        /// create document
+                        try{
+
+                            $document_sub_type = $type_option;
+                            /// document date by issue date
+                            $date_time = $common->custom_time();
+                            if (isset($_REQUEST['issue_date'])){
+                                $time = $common->text_date_time("H:i:s",$date_time);
+                                $date_time = $common->text_date_time("Y-m-d H:i:s",$_REQUEST['issue_date']." ".$time);
+                            }
+                            $support_files = array();
+                            $total_info = $invoice_bill_data["total_info"];
+                            $invoice_bill_sql_data = array(
+                                ":document_row_id" => $document_row_id,
+                                ":receiver_id" => $invoice_bill_data['receiver_id'],
+                                ":grand_total" => $total_info['grand_total'],
+                                ":actual_total_price" => $total_info['actual_total_price'],
+                                ":total_vat" => $total_info['total_vat'],
+                                ":total_labor_cost" => $total_info['total_labor_cost'],
+                                ":total_transport_cost" => $total_info['total_transport_cost'],
+                                ":total_commission" => $total_info['total_commission'],
+                                ":net_payable_amount" => $total_info['net_payable_amount'],
+                                ":round_amount" => $total_info['round_amount'],
+                                ":issue_date" => $invoice_bill_data['issue_date'],
+                                ":due_day" => $invoice_bill_data['due_day'],
+                                ":due_date" => $invoice_bill_data['due_date'],
+                                ":note" => $invoice_bill_data['note'],
+                                ":memo_number" => $invoice_bill_data['memo_number'],
+                                ":sales_coordinator" => $invoice_bill_data['sales_coordinator'],
+                                ":discount" => $invoice_bill_data['discount'],
+                                ":discount_type" => $invoice_bill_data['discount_type'],
+                                ":flat_discount" => $total_info['discount'],
+                                ":active" => 1,
+                                ":time" => $date_time,
+                                ":total_paid_amount" => 0,
+                                ":creator_id" => $logged_user_id,
+                                ":payment_modes" => "",
+                                ":bank_reconciliation" => 0,
+                                ":image" => "",
+                                ":notify_date" => $invoice_bill_data['notify_date'],
+                                ":item_discounts" => json_encode($total_info['item_discounts']),
+                                ":total_purchase_price" => $total_info['total_purchase_price'],
+                                ":bonus_total" => $total_info['total_bonus_amount'],
+                            );
+
+
+
+                            //// send invoice_bill data
+                            $invoice_bill_sql = "receiver_id=:receiver_id,grand_total=:grand_total,actual_total_price=:actual_total_price,
+                                total_labor_cost=:total_labor_cost,total_transport_cost=:total_transport_cost,total_commission=:total_commission,notify_date=:notify_date,
+                                net_payable_amount=:net_payable_amount,round_amount=:round_amount,issue_date=:issue_date,due_day=:due_day,due_date=:due_date,note=:note,discount=:discount,discount_type=:discount_type,
+                                flat_discount=:flat_discount,active=:active,time=:time,total_paid_amount=:total_paid_amount,creator_id=:creator_id,total_vat=:total_vat,payment_modes=:payment_modes,bank_reconciliation=:bank_reconciliation,
+                                item_discounts=:item_discounts,total_purchase_price=:total_purchase_price,image=:image,memo_number=:memo_number,sales_coordinator=:sales_coordinator,bonus_total=:bonus_total 
+                                where document_row_id=:document_row_id";
+
+
+                            try{
+                                $send_invoice_bill = $common->modifier("draft_invoice_bills",$invoice_bill_sql,$invoice_bill_sql_data);
+                                if (!$send_invoice_bill){
+                                    $return_object['errors'][] = "invoice_bill data send failed";
+                                }
+                                else{
+                                    $invoice_bill_items_sql_data = array();
+                                    $item_ids = array();
+
+                                    /// deactive before items
+                                    $deactive_sql = "active = :active where document_row_id = :document_row_id";
+                                    $deactive_sql_data = array(
+                                        ":active" => 2,
+                                        ":document_row_id" => $document_row_id,
+                                    );
+
+                                    $deactive = $common->modifier("draft_invoice_bill_items",$deactive_sql,$deactive_sql_data);
+
+
+                                    /// too document base stock data for average price/stock value
+
+                                    $new_invoice_bill_items_sql_data = array();
+                                    foreach ($invoice_bill_items as $item_info){
+                                        $new_object = array(
+                                            ":document_row_id" => $document_row_id,
+                                            ":item_id" => $item_info['item_id'],
+                                            ":unit_id" => $item_info['unit_id'],
+                                            ":quantity" => $item_info['quantity'],
+                                            ":flat_quantity" => $item_info['flat_quantity'],
+                                            ":rate" => $item_info['rate'],
+                                            ":line_total" => $item_info['line_total'],
+                                            ":tax_account_id" => $item_info['tax_account_id'],
+                                            ":labor_cost" => $item_info['labor_cost'],
+                                            ":labor_cost_amount" => $item_info['labor_cost_amount'],
+                                            ":labor_cost_type" => $item_info['labor_cost_type'],
+                                            ":commission" => $item_info['commission'],
+                                            ":commission_amount" => $item_info['commission_amount'],
+                                            ":commission_type" => $item_info['commission_type'],
+                                            ":vat" => $item_info['vat'],
+                                            ":vat_amount" => $item_info['vat_amount'],
+                                            ":vat_type" => $item_info['vat_type'],
+                                            ":grand_line_total" => $item_info['grand_line_total'],
+                                            ":rate_per_unit" => $item_info['rate_per_unit'],
+                                            ":bonus_quantity" => $item_info['bonus_quantity'],
+                                            ":bonus_amount" => $item_info['bonus_amount'],
+                                            ":bonus_id" => $item_info['bonus_id'],
+                                            ":active" => 1,
+                                            ":time" => $date_time,
+                                            ":line_purchase_price" => 0,
+                                            ":purchase_price_data" => json_encode(array()),
+                                        );
+                                        if ($document_type == "invoice"){
+                                            $new_object[':line_purchase_price'] = $item_info['line_purchase_price'];
+                                            $new_object[':purchase_price_data'] = json_encode($item_info['purchase_price_data']);
+                                        }
+
+
+                                        $filter = $common->filter_in_array($draft_info['items'],array(
+                                            "item_id" => $item_info['item_id']
+                                        ),false);
+                                        $new_invoice_bill_items_sql_data[] = $new_object;
+                                        $item_ids[] = $item_info['item_id'];
+
+
+
+                                    }
+                                    /// send invoice_bill items
+                                    $invoice_bill_items_columns = "document_row_id,item_id,unit_id,quantity,flat_quantity,bonus_quantity,bonus_amount,bonus_id,
+                                        rate,line_total,labor_cost,labor_cost_type,labor_cost_amount,commission,commission_amount,commission_type,vat,vat_amount,vat_type,
+                                        active,time,grand_line_total,rate_per_unit,line_purchase_price,purchase_price_data,tax_account_id";
+
+                                    $invoice_bill_items_values = ":document_row_id,:item_id,:unit_id,:quantity,:flat_quantity,:bonus_quantity,:bonus_amount,:bonus_id,
+                                        :rate,:line_total,:labor_cost,:labor_cost_type,:labor_cost_amount,:commission,:commission_amount,:commission_type,:vat,:vat_amount,:vat_type,
+                                        :active,:time,:grand_line_total,:rate_per_unit,:line_purchase_price,:purchase_price_data,:tax_account_id";
+
+
+
+//                                    /// update invoice_bill items
+//                                    $invoice_bill_items_sql = "unit_id=:unit_id,quantity=:quantity,flat_quantity=:flat_quantity,bonus_quantity=:bonus_quantity,bonus_amount=:bonus_amount,bonus_id=:bonus_id,
+//                                        rate=:rate,line_total=:line_total,labor_cost=:labor_cost,labor_cost_type=:labor_cost_type,labor_cost_amount=:labor_cost_amount,commission=:commission,commission_amount=:commission_amount,commission_type=:commission_type,vat=:vat,vat_amount=:vat_amount,vat_type=:vat_type,
+//                                        active=:active,time=:time,grand_line_total=:grand_line_total,rate_per_unit=:rate_per_unit,line_purchase_price=:line_purchase_price,purchase_price_data=:purchase_price_data,tax_account_id=:tax_account_id
+//                                        where document_row_id=:document_row_id and item_id=:item_id";
+
+                                    try{
+                                        $send_items = $common->creator("draft_invoice_bill_items", $invoice_bill_items_columns, $invoice_bill_items_values, $new_invoice_bill_items_sql_data, true);
+
+                                        if (!$send_items){
+                                            $return_object['errors'][] = "invoice_bill items data send failed";
+                                        }
+                                        else{
+                                            $customer_info = $this->retriever->customer_vendor_info($invoice_bill_data['receiver_id']);
+                                            if ($customer_info){
+                                                if ($customer_info['sales_person']){
+                                                    $user_sales_record_columns = "user_id,document_row_id,time,active,show_room_id";
+                                                    $user_sales_record_values = ":user_id,:document_row_id,:time,:active,:show_room_id";
+                                                    try {
+                                                        $record_sales = $common->creator("user_sales_records",$user_sales_record_columns,$user_sales_record_values,array(
+                                                            ":user_id" => $customer_info['sales_person'],
+                                                            ":show_room_id" => $customer_info['show_room_id'],
+                                                            ":document_row_id" => $document_row_id,
+                                                            ":time" => $common->custom_time(),
+                                                            ":active" => 1
+                                                        ));
+                                                        if (!$record_sales){
+                                                            $return_object['errors'][] = "Sales record data not saved";
+                                                        }
+                                                    }catch (Exception $exception){
+                                                        $return_object['errors'][] = $exception->getMessage();
+                                                    }
+                                                }
+                                            }
+
+                                            if (isset($_REQUEST['coordinator'])){
+
+                                                /// deactive before coordinators
+                                                $deactive_sql = "active = :active where document_row_id = :document_row_id";
+                                                $deactive_sql_data = array(
+                                                    ":active" => 2,
+                                                    ":document_row_id" => $document_row_id,
+                                                );
+                                                $deactive = $common->modifier("document_coordinators",$deactive_sql,$deactive_sql_data);
+
+
+                                                $time = $common->custom_time();
+                                                $new_coordinators = array();
+                                                $update_coordinators = array();
+                                                foreach ($_REQUEST['coordinator'] as $coordinator){
+                                                    $new_coordinators[] =array(
+                                                        ":document_row_id" => $document_row_id,
+                                                        ":coordinator" => $coordinator,
+                                                        ":active" => 1,
+                                                        ":time" => $time,
+                                                    );
+                                                }
+                                                if ($new_coordinators){
+                                                    $c_columns = "document_row_id,coordinator,active,time";
+                                                    $c_values = ":document_row_id,:coordinator,:active,:time";
+                                                    $save_coordinators = $common->creator("document_coordinators",$c_columns,$c_values,$new_coordinators,true);
+                                                    if (!$save_coordinators){
+                                                        $return_object['errors'][] = "Coordinator data not saved";
+                                                    }
+                                                }
+
+                                            }
+
+                                            //upload support  image
+                                            $support_document_files = $common->multiple_image_uploader("image",$type_option);
+                                            if ($support_document_files['status']){
+                                                $upload_data = $support_document_files['upload_data'];
+                                                $support_images_entries = array();
+                                                $time = $common->custom_time();
+                                                foreach ($upload_data as $file_info){
+                                                    $support_images_entries[] = array(
+                                                        ":support_id" => $document_row_id,
+                                                        ":time" => $time,
+                                                        ":active" => 1,
+                                                        ":image" => $file_info['file_path']
+                                                    );
+                                                }
+                                                try {
+                                                    $columns = "support_id,image,active,time";
+                                                    $values = ":support_id,:image,:active,:time";
+                                                    $save_images = $common->creator("support_images",$columns,$values,$support_images_entries,true);
+                                                    if (!$save_images){
+                                                        $return_object['errors'][] = "Support images data not send";
+                                                    }
+                                                }catch (Exception $exception){
+                                                    $return_object['errors'][] = $exception->getMessage();
+                                                }
+                                            }
+
+
+                                            // get invoice_bill data
+                                            $sql = " inner join invoice_bills on invoice_bills.document_row_id=documents.id 
+                                                left join customer_vendors on  customer_vendors.user_id = invoice_bills.receiver_id 
+                                                left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
+                                                left join controllers on controllers.user_id = user_sales_records.user_id 
+                                                where documents.id=:document_row_id";
+
+                                            $columns = "documents.*,customer_vendors.company_name as receiver_name,controllers.name as flag,
+                                                concat(extract(day from documents.time),' ',MONTHNAME(documents.time)) as doc_time
+                                                ";
+                                            $sql_data = array(
+                                                ":document_row_id" => $document_row_id,
+                                            );
+                                            $find = $common->retriever("documents",$columns,$sql,$sql_data);
+                                            $return_object['data'] = $find;
+                                            $return_object['net_payable_amount'] = $total_info['net_payable_amount'];
+
+
+                                            $return_object['last_updates'] = array(
+                                                "note" => $invoice_bill_data['note'],
+                                            );
+
+                                            /// record for activities this task
+                                            try{
+                                                $activity_action = "sale_draft_edit";
+                                                $record = $common->add_activities($activity_action,$document_id);
+                                                if (!$record){
+                                                    $return_object['errors'][] = "Activity record failed";
+                                                }
+                                            }catch (Exception $exception){
+                                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
+                                            }
+
+
+                                        }
+                                    }catch (Exception $exception){
+                                        $return_object['errors'][] = $exception->getMessage();
+                                    }
+
+                                }
+                            }catch (Exception $exception){
+                                $return_object['errors'][] = $exception->getMessage();
+                            }
+
+                        }catch (Exception $exception){
+                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                        }
+                    }
+                    else{
+                        $return_object['errors'][] = "invoice_bill items and total info undefined";
+                    }
+                }
+            }
+
+            //// if any error not found success status 1
+            if (!$common->error_in_object($return_object)){
+                $return_object['status'] = 1;
+
+            }
+            return $return_object;
         }
         function edit_invoice_bill_return(){
             $return_object = array(
@@ -7349,7 +5541,268 @@
             return $return_object;
 
         }
+        function edit_stock_recognition_draft(){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $common = $this->common;
+            $time = $common->custom_time();
+            require_once project_root."controllers/handler/security.php";
+            if ($common->error_in_object($return_object)){
+                return $return_object;
+            }
+            $validation = $this->validator->stock_recognition_info_validator();
+            if (!$validation['status']){
+                $messages = $validation['messages'];
+                $errors = $validation['errors'];
+                $return_object['errors'] = $errors;
+                $return_object['messages'] = $messages;
 
+            }
+            else {
+                $document_row_id = $_REQUEST['document_row_id'];
+                $document_id = $_REQUEST['document_id'];
+                $logged_user_id = $common->logged_user_id();
+                $receiver_id = $_REQUEST['receiver_id'];
+
+                $merge_data = array();
+                foreach ($_REQUEST['item_id'] as $index => $item_id){
+                    $quantity = $_REQUEST['quantity'][$index];
+                    if (isset($merge_data[$item_id])){
+                        $merge_data[$item_id]['quantity'] += $quantity;
+                        $merge_data[$item_id]['time_of_item'] += 1;
+                    }
+                    else{
+                        $merge_data[$item_id] = array(
+                            "quantity" => $quantity,
+                            "time_of_item" => 1
+                        );
+                    }
+                }
+
+                $_REQUEST['item_id'] = array_unique($_REQUEST['item_id']);
+
+                foreach ($merge_data as $item_id => $item){
+                    if ($item['time_of_item'] > 1){
+                        $index_of_item = $common->index_number_in_list($_REQUEST['item_id'],$item_id);
+
+                        if (strlen($index_of_item)){
+                            $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
+                        }
+                    }
+                }
+
+                $item_ids = $_REQUEST['item_id'];
+                $quantities = $_REQUEST['quantity'];
+                $units = $_REQUEST['item_unit'];
+                $document_type_option = $_REQUEST['type_option'];
+                $items_data = array();
+                $recognition_slip = array();
+                $recognition_slip_item_entries = array();
+                foreach ($item_ids as $index => $item_id){
+                    $quantity = $quantities[$index];
+                    $unit_id = $units[$index];
+                    if ($quantity){
+                        $items_data[] = array(
+                            "item_id" => $item_id,
+                            "quantity" => $quantity,
+                            "unit_id" => $unit_id
+                        );
+                    }
+                }
+                $join_item_ids = $common->sql_in_maker($item_ids);
+                $items_information = $common->retriever("items","*","where item_id in($join_item_ids)",array(),true);
+                $items_units = $common->retriever("item_units","*","where item_id in($join_item_ids)",array(),true);
+
+                if ($items_data){
+                    /// make a recognition slip id
+                    try{
+                        $recognition_document_row_id = $document_row_id;
+                        $note = "";
+                        if (isset($_REQUEST['note'])){
+                            $note = $_REQUEST['note'];
+                        }
+                        $memo_number = "";
+                        if (isset($_REQUEST['memo_number'])){
+                            $memo_number = $_REQUEST['memo_number'];
+                        }
+
+                        $issue_date = $time;
+                        if (isset($_REQUEST['issue_date'])){
+                            $issue_date = $_REQUEST['issue_date'];
+                        }
+                        $recognition_slip = array(
+                            ":document_row_id" => $recognition_document_row_id,
+                            ":document_row_id_of" => "",
+                            ":ware_house_id" => $receiver_id,
+                            ":time" => $time,
+                            ":active" => 0,
+                            ":creator" => $logged_user_id,
+                            ":note" => $note,
+                            ":memo_number" => $memo_number,
+                            ":issue_date" => $issue_date,
+                        );
+
+
+                        foreach ($items_data as $item){
+                            $item_units = $common->filter_in_array($items_units,array(
+                                "item_id" => $item['item_id']
+                            ));
+                            $flat_quantity = $common->item_unit_quantity($item['quantity'],$item['unit_id'],$item['item_id'],"default",$item_units);
+                            $recognition_slip_item_entries[] = array(
+                                ":document_row_id" => $recognition_document_row_id,
+                                ":item_id" => $item['item_id'],
+                                ":unit_id" => $item['unit_id'],
+                                ":quantity" => $item['quantity'],
+                                ":flat_quantity" => $flat_quantity,
+                                ":time" => $time,
+                                ":active" => 0,
+                            );
+                        }
+
+                        if ($recognition_slip){
+                            $sql = "document_row_id_of=:document_row_id_of,ware_house_id=:ware_house_id,time=:time,active=:active,creator=:creator,note=:note,memo_number=:memo_number,issue_date=:issue_date where document_row_id=:document_row_id";
+
+                            $save = $common->modifier("draft_recognition_slips",$sql,$recognition_slip);
+                            if (!$save){
+                                $return_object['errors'][] = "Recognition slip data not saved";
+                            }
+                            else{
+                                /// deactive before items
+                                $deactive_sql = "active = :active where document_row_id = :document_row_id";
+                                $deactive_sql_data = array(
+                                    ":active" => 2,
+                                    ":document_row_id" => $document_row_id,
+                                );
+
+                                $deactive = $common->modifier("draft_recognition_slip_items",$deactive_sql,$deactive_sql_data);
+
+
+                                $columns = "document_row_id,item_id,unit_id,quantity,flat_quantity,time,active";
+                                $values = ":document_row_id,:item_id,:unit_id,:quantity,:flat_quantity,:time,:active";
+                                $save = $common->creator("draft_recognition_slip_items",$columns,$values,$recognition_slip_item_entries,true);
+                                if (!$save){
+                                    $return_object['errors'][] = "Recognition slip item data not saved";
+                                }
+                            }
+
+                            /// coordinator add
+                            if (isset($_REQUEST['coordinator'])){
+                                /// deactive before coordinators
+                                $deactive_sql = "active = :active where document_row_id = :document_row_id";
+                                $deactive_sql_data = array(
+                                    ":active" => 2,
+                                    ":document_row_id" => $document_row_id,
+                                );
+                                $deactive = $common->modifier("document_coordinators",$deactive_sql,$deactive_sql_data);
+
+                                $time = $common->custom_time();
+                                $new_coordinators = array();
+                                foreach ($_REQUEST['coordinator'] as $coordinator){
+                                    $new_coordinators[] =array(
+                                        ":document_row_id" => $recognition_document_row_id,
+                                        ":coordinator" => $coordinator,
+                                        ":active" => 1,
+                                        ":time" => $time,
+                                    );
+                                }
+                                if ($new_coordinators){
+                                    $c_columns = "document_row_id,coordinator,active,time";
+                                    $c_values = ":document_row_id,:coordinator,:active,:time";
+                                    $save_coordinators = $common->creator("document_coordinators",$c_columns,$c_values,$new_coordinators,true);
+                                    if (!$save_coordinators){
+                                        $return_object['errors'][] = "Coordinator data not saved";
+                                    }
+                                }
+                            }
+
+                            //upload support  image
+                            $support_document_files = $common->multiple_image_uploader("image",$document_type_option);
+                            if ($support_document_files['status']){
+                                $upload_data = $support_document_files['upload_data'];
+                                $support_images_entries = array();
+                                $time = $common->custom_time();
+                                foreach ($upload_data as $file_info){
+                                    $support_images_entries[] = array(
+                                        ":support_id" => $recognition_document_row_id,
+                                        ":time" => $time,
+                                        ":active" => 1,
+                                        ":image" => $file_info['file_path']
+                                    );
+                                }
+                                try {
+                                    $columns = "support_id,image,active,time";
+                                    $values = ":support_id,:image,:active,:time";
+                                    $save_images = $common->creator("support_images",$columns,$values,$support_images_entries,true);
+                                    if (!$save_images){
+                                        $return_object['errors'][] = "Support images data not send";
+                                    }
+                                }catch (Exception $exception){
+                                    $return_object['errors'][] = $exception->getMessage();
+                                }
+                            }
+                            /// save note  for last update by this logged user
+                            try{
+                                $helpers = array(
+                                    "note" => $recognition_slip[':note'],
+                                );
+                                $update = $common->update_document_helpers($helpers,'recognition',$document_type_option);
+                                if (!$update){
+                                    $return_object['errors'][] = "Note not update";
+                                }
+                            }catch (Exception $exception){
+                                $return_object['errors'][] = "Last note not updated for ".$exception->getMessage();
+                            }
+
+
+                            $recognition_status = $common->assign_recognition_status($recognition_document_row_id);
+                            if (!$recognition_status){
+                                $return_object['errors'][] = "Recognition status update failed";
+                            }
+                            else{
+                                // get gdn data
+                                $sql = " where documents.id=:document_row_id";
+
+                                $columns = "documents.*,
+                                    concat(extract(day from documents.time),' ',MONTHNAME(documents.time)) as doc_time
+                                    ";
+                                $sql_data = array(
+                                    ":document_row_id" => $recognition_document_row_id,
+                                );
+                                $find = $common->retriever("documents",$columns,$sql,$sql_data);
+                                $return_object['data'] = $find;
+                                $return_object['status'] = 1;
+
+                                /// record for activities this task
+                                try{
+                                    $activity_action = "stock_in_draft_edit";
+
+                                    $record = $common->add_activities($activity_action,$recognition_document_row_id);
+                                    if (!$record){
+                                        $return_object['errors'][] = "Activity record failed";
+                                    }
+                                }catch (Exception $exception){
+                                    $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
+                                }
+
+                            }
+                        }
+
+                    }catch (Exception $exception){
+                        $return_object['errors'][] = $exception->getMessage();
+                    }
+                }
+                else{
+                    $return_object['messages'][] = "At least 1 valid item required";
+                }
+
+
+            }
+            return $return_object;
+
+        }
         function edit_recognition(){
             $return_object = array(
                 "status" => 0,

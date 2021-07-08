@@ -32,22 +32,6 @@
           onAccept:function () {
 
           },
-          onFound:function () {
-
-          },
-          onNotFound:function () {
-
-          },
-          onTabResultNotFound:function () {
-
-          },
-
-
-
-          onInitialize:function () {
-
-          },
-
 
           addOptions:function (options_array=[]) {
             source = Models.unique_array(source.concat(options_array));
@@ -128,7 +112,7 @@
           // already on keydown, let's prevent that
           // unless the alt key is pressed for convenience
           if (code == 9 && !e.altKey) {
-            e.preventDefault();
+            // e.preventDefault();
 
           // let's prevent default enter behavior while a suggestion
           // is being accepted (e.g. while submitting a form)
@@ -150,7 +134,6 @@
               } else if (code == 38 && suggestions.index > 0) {
                 suggestions.suggest.html(suggestions.all[--suggestions.index]);
               }
-
               $(this).data('suggestions').index = suggestions.index;
             }
           }
@@ -177,7 +160,7 @@
 
           // accept suggestion with 'enter' or 'tab'
           // if the suggestion hasn't been accepted yet
-          if (code == 9 || code == 13) {
+          if (code == 13) {
             // only accept if there's anything suggested
             if ($suggest.text().length > 0) {
               e.preventDefault();
@@ -187,12 +170,6 @@
               // clean the suggestion for the looks
               $suggest.empty();
               return false;
-            }
-            else{
-              if (code == 9){
-                  settings.onTabResultNotFound(this,source,e)
-              }
-
             }
           }
 
@@ -234,10 +211,6 @@
             if (suggestions.length > 1) {
               $more.show();
             }
-              settings.onFound(this,source,e);
-          }
-          else{
-              settings.onNotFound(this,source,e);
           }
         })
 
@@ -251,7 +224,6 @@
         // insert the suggestion helpers within the wrapper
         $suggest.insertAfter($this);
         $more.insertAfter($suggest);
-        settings.onInitialize($this);
 
     });
 

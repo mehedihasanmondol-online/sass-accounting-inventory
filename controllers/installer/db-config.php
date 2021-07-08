@@ -7,31 +7,31 @@
 
 	class db{
 	    protected $db_host = "localhost";
-	    protected $db_name = "admin_niramoy";
-	    protected $db_user_name = "admin_niramoy";
-	    protected $db_password = "SyqwGNNNcP";
+	    protected $db_name = "admin_royal_group_ltd";
+	    protected $db_user_name = "admin_royal_gr";
+	    protected $db_password = "dVPuAkHWlW";
     }
 
     class online_test_db{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_vendor_base_ecommerce";
-	    public $db_user_name = "admin_ven_ecom";
-	    public $db_password = "0cMHsT6ZmS";
+	    public $db_name = "admin_royal_group_test_db";
+	    public $db_user_name = "admin_royal_tes";
+	    public $db_password = "g9Zy4zgaIE";
     }
 
 
     class local_db{
 	    public $db_host = "localhost";
-//	    public $db_name = "niramoy_online";
-	    public $db_name = "niramoy";
+	    public $db_name = "accounting_inventory";
+//	    public $db_name = "royal_group_online";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
     class latest_db_for_schema_update{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_niramoy_schema_updater";
-	    public $db_user_name = "admin_niramoy_su";
-	    public $db_password = "mrE5ndTZL9";
+	    public $db_name = "admin_royal_group_ltd_schema_updater";
+	    public $db_user_name = "admin_royal_sch";
+	    public $db_password = "kbOJTwt7oS";
     }
 
     class format_db{
