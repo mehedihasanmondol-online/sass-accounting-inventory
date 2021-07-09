@@ -5,9 +5,13 @@
  * Date: 7/6/2021
  * Time: 7:28 PM
  */
+use System\Setting\Model;
 
 class AppRenderRequirement
 {
+    public $model;
+    public $assistant;
+
     public $is_main_domain = 1;
     public $main_domain = "royal-group-localhost.com";
     public $site_protocol = "80";
@@ -37,22 +41,45 @@ class AppRenderRequirement
     public $logged_branch;
     public $status = 0;
 
-    public function __construct()
+    public function __construct($connection=null)
     {
+        $this->model = new System\Setting\Model\AppRenderRequirement();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    function get_requirement(){
+        $return_object = array(
+            "status" => 1,
+            "errors" => array(),
+            "messages" => array()
+        );
+        $properties = get_object_vars($this);
+        unset($properties['model']);
+        unset($properties['assistant']);
+        $return_object['basic_info'] = $properties;
+
+        return $return_object;
+    }
+
+    function update_properties(){
         $client_instance = new Client();
         $id_generate_instance = new IdGenerator();
         $setting_instance = new Setting();
         $document_instance = new Document();
         $bank_cash_instance = new BankCash();
-        $profile_instance = new Profile();
+        $profile_instance = new Profile($this->assistant->crud->connection);
         $branch_instance = new Branch();
+
 
         $this->is_main_domain = $client_instance->is_main_domain();
         $this->main_domain = $client_instance->main_domain();
         $this->id_types = $id_generate_instance->id_type();
         $this->id_type_option = $id_generate_instance->id_type_option();
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
-        $this->software_info = $setting_instance->get();
+
+        $setting_instance->update_property();
+        $this->software_info = $setting_instance->get_setting();
         $this->document_types = $document_instance->document_types();
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
@@ -60,16 +87,7 @@ class AppRenderRequirement
         $this->logged_branch_id = $client_instance->logged_branch_id();
         $this->logged_branch = $branch_instance->get($this->logged_branch_id);
         $this->branches = $branch_instance->branches()['find_data'];
+        return true;
     }
 
-    function get(){
-        $return_object = array(
-            "status" => 1,
-            "errors" => array(),
-            "messages" => array()
-        );
-
-        $return_object['basic_info'] = get_object_vars($this);
-        return $return_object;
-    }
 }

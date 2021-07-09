@@ -6,12 +6,25 @@
  * Time: 8:00 PM
  */
 
-class Profile extends CommonAssistant
+use App\Profile\Model;
+class Profile
 {
-    public function __construct()
+    public $model;
+    public $assistant;
+
+    public $user_id = "";
+    public $member_id = "";
+    public $mobile = "";
+    public $email = "";
+    public $password = "";
+    public $type = "";
+
+    public function __construct($connection)
     {
-        parent::__construct();
+        $this->assistant = new CommonAssistant($connection);
+        $this->model = new App\Profile\Model\Profile();
     }
+
 
     function controller_info($user_id,$member_id = false){
         $id_generate_instance = new IdGenerator();

@@ -1,0 +1,55 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/9/2021
+ * Time: 5:27 PM
+ */
+
+namespace App\Admin\Model;
+
+
+class Admin
+{
+    public $id = "";
+    public $user_id = "";
+    public $name = "";
+    public $second_contact = "";
+    public $joining_date = "";
+    public $basic_salary = "";
+    public $designation = "";
+    public $blood_group = "";
+    public $address = "";
+    public $active = "";
+    public $maximum_device_allow = "";
+    public $nid = "";
+    public $signature = "";
+    public $login_schedule_switch = "";
+    public $signature_switch = "";
+    public $time = "";
+    public $image = "";
+    public $login_schedule = "";
+}
+class AdminView extends Admin {
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->name = "admins.name";
+        $this->second_contact = "admins.second_contact";
+        $this->joining_date = "admins.joining_date";
+        $this->basic_salary = "admins.basic_salary";
+        $this->designation = "admins.designation";
+        $this->blood_group = "admins.blood_group";
+        $this->address = "admins.address";
+        $this->active = "admins.active";
+        $this->maximum_device_allow = "admins.maximum_device_allow";
+        $this->nid = "admins.nid";
+        $this->signature = "admins.signature";
+        $this->login_schedule_switch = "admins.login_schedule_switch";
+        $this->signature_switch = "admins.signature_switch";
+        $this->signature_switch = "admins.signature_switch";
+        $this->time = "admins.time";
+        $this->image = "admins.image";
+        $this->login_schedule = "admins.login_schedule";
+    }
+}

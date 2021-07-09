@@ -11,9 +11,9 @@ class CommonAssistant
     public $crud;
     public $debugger;
 
-    function __construct()
+    function __construct($connection=null)
     {
-        $this->crud = new Crud();
+        $this->crud = new Crud($connection);
         $this->debugger = new Debugger();
     }
 

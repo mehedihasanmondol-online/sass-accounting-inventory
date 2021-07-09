@@ -9,11 +9,14 @@
 class Crud
 {
     public $connection;
-    function __construct()
+    function __construct($connection=null)
     {
-        if (!$this->connection) {
+        if (!$connection) {
             $connection_obj = new Connection();
             $this->connection = $connection_obj->connection;
+        }
+        else{
+            $this->connection = $connection;
         }
     }
 
@@ -245,10 +248,13 @@ class Crud
     }
     function columns_by_model($model_object){
         $vars = get_object_vars($model_object);
-        $columns = array();
-        foreach ($vars as $key => $value){
-            $columns[] = $value;
-        }
+        $columns = array_map(
+            function ($value){
+                return $value;
+            },
+            array_values($vars)
+        );
+
         return join(", ",$columns);
     }
 
