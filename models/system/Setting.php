@@ -9,7 +9,7 @@
 namespace System\Setting\Model;
 
 
-class Setting
+class Setting implements \ModelInterface
 {
     public $id = "";
     public $type = "";
@@ -25,6 +25,10 @@ class Setting
 
 //        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
 //        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
     }
 }
 

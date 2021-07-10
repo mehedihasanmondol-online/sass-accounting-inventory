@@ -58,5 +58,14 @@ class Admin extends Profile
         return $properties;
     }
 
+    public function add(){
+        $result = false;
+        $save = $this->assistant->crud->creator("admins",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        if ($save){
+            $result = true;
+        }
+        return $result;
+    }
+
 
 }

@@ -142,7 +142,8 @@ class Login extends CommonAssistant
                                 $_SESSION['logged_user_row_id'] = $user_row_id;
                                 $_SESSION['device'] = $device_id;
                                 $app_render_requirement = new AppRenderRequirement();
-                                $get_basic_info = $app_render_requirement->get();
+                                $app_render_requirement->update_properties();
+                                $get_basic_info = $app_render_requirement->get_requirement();
                                 $basic_info = $get_basic_info['basic_info'];
                                 /// last routed page
                                 $excluded_pages = $this->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));

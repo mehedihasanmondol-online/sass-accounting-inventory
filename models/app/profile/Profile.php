@@ -7,7 +7,7 @@
  */
 
 namespace App\Profile\Model;
-class Profile
+class Profile implements \ModelInterface
 {
     public $id = "";
     public $user_id = "";
@@ -16,4 +16,12 @@ class Profile
     public $email = "";
     public $password = "";
     public $type = "";
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
 }

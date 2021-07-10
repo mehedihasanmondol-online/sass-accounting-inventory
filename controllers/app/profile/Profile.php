@@ -25,8 +25,7 @@ class Profile
         $this->model = new App\Profile\Model\Profile();
     }
 
-
-    function controller_info($user_id,$member_id = false){
+    public function controller_info($user_id,$member_id = false){
         $id_generate_instance = new IdGenerator();
         $menu_instance = new Menu();
         $sql = "left join tags as des on des.id=controllers.designation 
@@ -54,7 +53,7 @@ class Profile
             blood.id as blood_group_id,
             department.tag as department,referrer_tokens.token,
             department.id as department_id";
-        $user_info = $this->crud->retriever("controllers",$columns,$sql,$data);
+        $user_info = $this->assistant->crud->retriever("controllers",$columns,$sql,$data);
         if ($user_info){
             unset($user_info['password']);
             $user_id = $user_info['user_id'];
@@ -72,7 +71,7 @@ class Profile
                 ":type_option" => "admin",
                 ":active" => 1
             );
-            $access_menus = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $access_menus = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
             $user_info["access_menus"] = $access_menus;
 
             $user_id_type_name = $id_generate_instance->id_type_name($user_id);
@@ -98,7 +97,7 @@ class Profile
                 ":type_option" => "admin",
                 ":active" => 1
             );
-            $permission_parts = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $permission_parts = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
             $user_info["permission_parts"] = $permission_parts;
 
             ///get permission branches
@@ -109,11 +108,19 @@ class Profile
                 ":type_option" => "admin",
                 ":active" => 1
             );
-            $permission_branches = $this->crud->retriever("accesses","value",$sql,$sql_data,true);
+            $permission_branches = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
             $user_info["permission_branches"] = $permission_branches;
 
             return $user_info;
         }
         return array();
+    }
+    public function add(){
+        $result = false;
+        $save = $this->assistant->crud->creator("settings",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        if ($save){
+            $result = true;
+        }
+        return $result;
     }
 }

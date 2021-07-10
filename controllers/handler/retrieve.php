@@ -2,7 +2,8 @@
     class retrieve{
         function basic_info(){
             $request_instance = new AppRenderRequirement();
-            return $request_instance->get();
+            $request_instance->update_properties();
+            return $request_instance->get_requirement();
         }
         function controller_info($user_id,$member_id = false){
             $request_instance = new Profile();

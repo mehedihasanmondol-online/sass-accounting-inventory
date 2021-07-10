@@ -616,8 +616,8 @@ class Menu
         );
 
         // settings wise menu
-        $software_info = $setting_instance->get();
-        $multiple_branch_switch = $software_info['multiple_branch'];
+        $setting_instance->update_property();
+        $multiple_branch_switch = $setting_instance->multiple_branch;
         if (!$multiple_branch_switch){
 
             $remove_list = array("add-branch","branches","branch-bank-cashes","branch-items","items");

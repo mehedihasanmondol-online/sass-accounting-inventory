@@ -9,7 +9,7 @@
 namespace App\Admin\Model;
 
 
-class Admin
+class Admin implements \ModelInterface
 {
     public $id = "";
     public $user_id = "";
@@ -29,6 +29,15 @@ class Admin
     public $time = "";
     public $image = "";
     public $login_schedule = "";
+
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
 }
 class AdminView extends Admin {
     public function __construct()

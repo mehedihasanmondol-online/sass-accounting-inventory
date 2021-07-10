@@ -258,4 +258,13 @@ class Crud
         return join(", ",$columns);
     }
 
+    public function prepare_insert_data($model,$object){
+        $data = get_object_vars($model);
+        unset($data['id']);
+        foreach ($data as $key => $value){
+            $data[$key] = $object->$key;
+        }
+        return $data;
+    }
+
 }
