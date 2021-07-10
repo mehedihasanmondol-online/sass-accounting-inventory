@@ -64,7 +64,7 @@ class AppRenderRequirement
 
     function update_properties(){
         $client_instance = new Client();
-        $id_generate_instance = new IdGenerator();
+        $id_generate_instance = new IdInformation();
         $setting_instance = new Setting();
         $document_instance = new Document();
         $bank_cash_instance = new BankCash();

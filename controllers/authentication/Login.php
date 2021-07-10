@@ -56,7 +56,7 @@ class Login extends CommonAssistant
                         $array_assistant = new ArrayAction();
                         $number_assistant = new NumberAction();
                         $string_assistant = new StringAction();
-                        $id_generator = new IdGenerator();
+                        $id_generator = new IdInformation();
                         /// check login schedule
                         if ($find['login_schedule_switch']){
                             $schedules = json_decode($find['login_schedule'],true);

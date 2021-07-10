@@ -26,7 +26,7 @@ class Profile
     }
 
     public function controller_info($user_id,$member_id = false){
-        $id_generate_instance = new IdGenerator();
+        $id_information_instance = new IdInformation();
         $menu_instance = new Menu();
         $sql = "left join tags as des on des.id=controllers.designation 
             left join tags as blood on blood.id=controllers.blood_group 
@@ -74,7 +74,7 @@ class Profile
             $access_menus = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
             $user_info["access_menus"] = $access_menus;
 
-            $user_id_type_name = $id_generate_instance->id_type_name($user_id);
+            $user_id_type_name = $id_information_instance->id_type_name($user_id);
             if ($user_id_type_name){
                 if ($user_id_type_name != "admin" and $user_id_type_name != "system_designer"){
                     $estimate_menus = $menu_instance->estimated_access_menus($user_id_type_name);

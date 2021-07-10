@@ -64,7 +64,7 @@ class Device extends CommonAssistant
                     $get_data = $this->crud->retriever("devices","id",$check_sql,array_merge($check_sql_data,array(":delete" => 2)));
 
                     if (!$get_data){
-                        $id_generator = new IdGenerator();
+                        $id_generator = new IdInformation();
                         new MysqlTransaction(function ($transaction) use($user_id,$id_generator,$maximum_device_allow,$device_info,&$result){
 
                             if ($id_generator->id_type_name($user_id) != "system_designer"){

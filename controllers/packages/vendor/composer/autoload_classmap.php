@@ -31,7 +31,7 @@ return array(
     'Document' => $baseDir . '/../app/document/Document.php',
     'FileAction' => $baseDir . '/../assistant/FileAction.php',
     'HOPTTest' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
-    'IdGenerator' => $baseDir . '/../assistant/idGenerator.php',
+    'IdGenerator' => $baseDir . '/../assistant/idInformation.php',
     'LastUpdate' => $baseDir . '/../system/LastUpdate.php',
     'Login' => $baseDir . '/../authentication/Login.php',
     'Menu' => $baseDir . '/../system/Menu.php',

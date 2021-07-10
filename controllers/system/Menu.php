@@ -1506,7 +1506,7 @@ class Menu
     }
     function main_menus(){
         $menus = array();
-        $id_generator_instance = new IdGenerator();
+        $id_generator_instance = new IdInformation();
         if (isset($_SESSION['logged_user_id'])){
             $logged_user_id = $_SESSION['logged_user_id'];
             if ($logged_user_id){

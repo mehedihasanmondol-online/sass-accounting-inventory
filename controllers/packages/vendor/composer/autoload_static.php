@@ -162,7 +162,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Document' => __DIR__ . '/../..' . '/../app/document/Document.php',
         'FileAction' => __DIR__ . '/../..' . '/../assistant/FileAction.php',
         'HOPTTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
-        'IdGenerator' => __DIR__ . '/../..' . '/../assistant/idGenerator.php',
+        'IdGenerator' => __DIR__ . '/../..',
         'LastUpdate' => __DIR__ . '/../..' . '/../system/LastUpdate.php',
         'Login' => __DIR__ . '/../..' . '/../authentication/Login.php',
         'Menu' => __DIR__ . '/../..' . '/../system/Menu.php',

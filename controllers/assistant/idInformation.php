@@ -6,7 +6,7 @@
  * Time: 4:56 PM
  */
 
-class IdGenerator
+class IdInformation
 {
     function id_info($id,$info_type){
         $id_type = substr($id,0,3);

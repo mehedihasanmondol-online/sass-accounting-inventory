@@ -84,6 +84,9 @@ class LastUpdate
         if ($save){
             $result = true;
         }
+        else{
+            throw new Exception("Failed update last_updates");
+        }
         return $result;
     }
 
