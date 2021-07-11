@@ -6819,7 +6819,7 @@ Models.tag_chooser = function ($http,$scope,call_back,options) {
         if (default_options.type){
             Models.request_sender($http,"get","tags",function (data) {
                 if (data.status){
-                    let data_list = data.find_data;
+                    let data_list = data.data;
                     for (let item of data_list){
                         let obj = {
                             value:item.id,

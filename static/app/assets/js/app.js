@@ -5197,10 +5197,10 @@ app.controller("login",['$scope','$http','$rootScope','service','$location','$ro
                 $(".login_page").removeClass("middle-padding");
 
                 if (data.redirect_url !== undefined){
-                    window.location = data.redirect_url;
+                    window.location = data.data.redirect_url;
                     return true;
                 }
-                $rootScope.basic_info = data.basic_info;
+                $rootScope.basic_info = data.data.basic_info;
                 $rootScope.main_menus = undefined;
 
                 let logged_user = $rootScope.basic_info.logged_user;

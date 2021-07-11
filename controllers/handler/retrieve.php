@@ -306,7 +306,7 @@
 
         function login(){
             $request_instance = new Login();
-            return $request_instance->login();
+            return $request_instance->login()->conclusion();
         }
         function request_documents_counter($table_name,$param_column = "",$param_sql="",$param_sql_data=array()){
             $return_object = array(
@@ -1093,24 +1093,8 @@
 
 
         function tags($type){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $sql = " where type=:type and active=:active";
-                $sql_data = array(
-                    ":type" => $type,
-                    ":active" => 1
-                );
-                $data = $this->common->retriever("tags","*",$sql,$sql_data,true);
-                $return_object['find_data'] = $data;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Get data error for ".$exception->getMessage();
-            }
-            return $return_object;
+            $tag_instance = new Tag();
+            return $tag_instance->get_tags($type)->conclusion();
         }
         function categories(){
             $return_object = array(

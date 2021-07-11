@@ -6,6 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'Access' => $baseDir . '/../system/Access.php',
     'Activity' => $baseDir . '/../record/Activity.php',
     'Admin' => $baseDir . '/../app/profile/Admin.php',
     'AppRenderRequirement' => $baseDir . '/../system/AppRenderRequirement.php',
@@ -55,14 +56,20 @@ return array(
     'Setting' => $baseDir . '/../system/Setting.php',
     'SimpleXLSX' => $vendorDir . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
     'StringAction' => $baseDir . '/../assistant/StringAction.php',
+    'System\\Access\\Model\\Access' => $baseDir . '/../../models/system/Access.php',
+    'System\\Access\\Model\\AccessView' => $baseDir . '/../../models/system/Access.php',
     'System\\LastUpdate\\Model\\LastUpdate' => $baseDir . '/../../models/system/LastUpdate.php',
     'System\\LastUpdate\\Model\\LastUpdateView' => $baseDir . '/../../models/system/LastUpdate.php',
     'System\\Setting\\Model\\AppRenderRequirement' => $baseDir . '/../../models/system/AppRenderRequirement.php',
     'System\\Setting\\Model\\Setting' => $baseDir . '/../../models/system/Setting.php',
     'System\\Setting\\Model\\SettingView' => $baseDir . '/../../models/system/Setting.php',
+    'System\\Tag\\Model\\Tag' => $baseDir . '/../../models/system/Tag.php',
+    'System\\Tag\\Model\\TagListView' => $baseDir . '/../../models/system/Tag.php',
+    'System\\Tag\\Model\\TagView' => $baseDir . '/../../models/system/Tag.php',
     'TOPTTest' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/TOTPTest.php',
     'TableDataDecoder' => $baseDir . '/../assistant/TableDataDecoder.php',
     'TableRowMaker' => $baseDir . '/../handler/pos-print-helper.php',
+    'Tag' => $baseDir . '/../app/tag/Tag.php',
     'TestOTP' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/OTPTest.php',
     'TestTest' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/TestTest.php',
     'Time' => $baseDir . '/../assistant/time.php',

@@ -6,21 +6,17 @@
  * Time: 5:06 PM
  */
 
-class Login extends CommonAssistant
+class Login
 {
-
+    public $assistant;
     function __construct()
     {
-        parent::__construct();
+        $this->assistant = new CommonAssistant();
     }
 
 
     function login(){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
+        $debugger_instance = new Debugger();
 
         $rule = [
             "mobile" => "required|integer|min:10",
@@ -30,7 +26,7 @@ class Login extends CommonAssistant
         $validation = $validator->validate($rule);
 
         if (!$validation->status){
-            $return_object['messages'] = $validation->messages;
+            $debugger_instance->messages = $validation->messages;
         }
         else{
             $mobile = $_REQUEST['mobile'];
@@ -44,15 +40,14 @@ class Login extends CommonAssistant
                 ":delete" => 2,
             );
             $expected_columns = "*";
-            $find = $this->crud->retriever("controllers",$expected_columns,$sql,$data);
+            $find = $this->assistant->crud->retriever("controllers",$expected_columns,$sql,$data);
 
             if ($find){
                 $active = $find['active'];
                 $user_id = $find['user_id'];
                 $user_row_id = $find['id'];
-                if (!$this->debugger->error_in_object($return_object)){
+                if (!$debugger_instance->issue_found()){
                     if ($active){
-
                         $array_assistant = new ArrayAction();
                         $number_assistant = new NumberAction();
                         $string_assistant = new StringAction();
@@ -122,8 +117,8 @@ class Login extends CommonAssistant
                             }
 
                             if (!$login_permission_at_this_time){
-                                $return_object['messages'][] = "Sorry you are not permitted at this time!";
-                                return $return_object;
+                                $debugger_instance->add_message("Sorry you are not permitted at this time!");
+                                return $debugger_instance;
                             }
                         }
 
@@ -133,11 +128,9 @@ class Login extends CommonAssistant
                         //assign device ip address
                         try{
                             $device = new Device();
-
                             $device_id = $device->assign_device();
-
                             if ($device_id){
-                                $return_object['status'] = 1;
+                                $debugger_instance->status = 1;
 
                                 $_SESSION['logged_user_row_id'] = $user_row_id;
                                 $_SESSION['device'] = $device_id;
@@ -146,9 +139,9 @@ class Login extends CommonAssistant
                                 $get_basic_info = $app_render_requirement->get_requirement();
                                 $basic_info = $get_basic_info['basic_info'];
                                 /// last routed page
-                                $excluded_pages = $this->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));
+                                $excluded_pages = $this->assistant->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));
                                 $routed_page_sql = "where page not in ($excluded_pages) and page not like :edit_page and user_id  = :user_id order by id desc";
-                                $routed_page_info = $this->crud->retriever("routed_history","page",$routed_page_sql,array(
+                                $routed_page_info = $this->assistant->crud->retriever("routed_history","page",$routed_page_sql,array(
                                     ":edit_page" => "edit%",
                                     ":user_id" => $user_id,
                                 ));
@@ -157,10 +150,8 @@ class Login extends CommonAssistant
                                 if ($routed_page_info){
                                     $last_routed_page = $routed_page_info['page'];
                                 }
-                                $return_object['last_routed_page'] = $last_routed_page;
-
-
-                                $return_object['basic_info'] = $basic_info;
+                                $debugger_instance->data['last_routed_page'] = $last_routed_page;
+                                $debugger_instance->data['basic_info'] = $basic_info;
                                 $id_type_name = $id_generator->id_type_name($user_id);
                                 if ($id_type_name == "customer_controller"){
                                     if (isset($basic_info['logged_user']['customer_id'])){
@@ -170,27 +161,22 @@ class Login extends CommonAssistant
                             }
                             else{
                                 unset($_SESSION['logged_user_id']);
-                                $return_object['errors'][] = "Device id not set";
+                                $debugger_instance->add_error("Device id not set");
                             }
                         }catch (Exception $exception){
                             unset($_SESSION['logged_user_id']);
-                            $return_object['errors'][] = $exception->getMessage();
+                            $debugger_instance->add_error($exception->getMessage());
                         }
-
-
-
-
                     }else{
-                        $return_object['messages'][] = "You are suspended now!";
+                        $debugger_instance->add_message("You are suspended now!");
                     }
                 }
-
             }
             else{
-                $return_object['messages'][] = "Mobile or password not correct!";
+                $debugger_instance->add_message("Mobile or password not correct!");
             }
 
         }
-        return $return_object;
+        return $debugger_instance;
     }
 }

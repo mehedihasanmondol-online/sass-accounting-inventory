@@ -10,7 +10,7 @@ class Branch
 {
     public $model;
     public $assistant;
-    public function __construct($connection)
+    public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
     }

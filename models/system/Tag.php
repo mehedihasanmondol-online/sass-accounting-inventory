@@ -1,0 +1,43 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/11/2021
+ * Time: 5:18 PM
+ */
+
+namespace System\Tag\Model;
+
+
+class Tag implements \ModelInterface
+{
+    public $tag = "";
+    public $type = "";
+    public $time = "";
+    public $active = 0;
+
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+class TagView extends Tag {
+    public function __construct()
+    {
+        $this->type = "tags.type";
+        $this->tag = "tags.tag";
+        $this->active = "tags.active";
+    }
+}
+class TagListView extends Tag {
+    public $id;
+    public function __construct()
+    {
+        $this->tag = "tags.tag";
+        $this->id = "tags.id";
+    }
+}

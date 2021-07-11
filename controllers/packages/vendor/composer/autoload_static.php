@@ -137,6 +137,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $classMap = array (
+        'Access' => __DIR__ . '/../..' . '/../system/Access.php',
         'Activity' => __DIR__ . '/../..' . '/../record/Activity.php',
         'Admin' => __DIR__ . '/../..' . '/../app/profile/Admin.php',
         'AppRenderRequirement' => __DIR__ . '/../..' . '/../system/AppRenderRequirement.php',
@@ -186,14 +187,20 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Setting' => __DIR__ . '/../..' . '/../system/Setting.php',
         'SimpleXLSX' => __DIR__ . '/..' . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
         'StringAction' => __DIR__ . '/../..' . '/../assistant/StringAction.php',
+        'System\\Access\\Model\\Access' => __DIR__ . '/../..' . '/../../models/system/Access.php',
+        'System\\Access\\Model\\AccessView' => __DIR__ . '/../..' . '/../../models/system/Access.php',
         'System\\LastUpdate\\Model\\LastUpdate' => __DIR__ . '/../..' . '/../../models/system/LastUpdate.php',
         'System\\LastUpdate\\Model\\LastUpdateView' => __DIR__ . '/../..' . '/../../models/system/LastUpdate.php',
         'System\\Setting\\Model\\AppRenderRequirement' => __DIR__ . '/../..' . '/../../models/system/AppRenderRequirement.php',
         'System\\Setting\\Model\\Setting' => __DIR__ . '/../..' . '/../../models/system/Setting.php',
         'System\\Setting\\Model\\SettingView' => __DIR__ . '/../..' . '/../../models/system/Setting.php',
+        'System\\Tag\\Model\\Tag' => __DIR__ . '/../..' . '/../../models/system/Tag.php',
+        'System\\Tag\\Model\\TagListView' => __DIR__ . '/../..' . '/../../models/system/Tag.php',
+        'System\\Tag\\Model\\TagView' => __DIR__ . '/../..' . '/../../models/system/Tag.php',
         'TOPTTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/TOTPTest.php',
         'TableDataDecoder' => __DIR__ . '/../..' . '/../assistant/TableDataDecoder.php',
         'TableRowMaker' => __DIR__ . '/../..' . '/../handler/pos-print-helper.php',
+        'Tag' => __DIR__ . '/../..' . '/../app/tag/Tag.php',
         'TestOTP' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/OTPTest.php',
         'TestTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/TestTest.php',
         'Time' => __DIR__ . '/../..' . '/../assistant/time.php',
