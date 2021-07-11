@@ -40,7 +40,7 @@ class Crud
                 }
             }
         }catch (Exception $exception){
-            throw new Exception($table_name." (retrieve) ".$exception->getMessage());
+//            throw new Exception($table_name." (retrieve) ".$exception->getMessage());
         }
 
         return $find_data;

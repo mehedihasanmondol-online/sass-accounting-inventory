@@ -6,11 +6,13 @@
  * Time: 11:30 AM
  */
 
-class Branch extends CommonAssistant
+class Branch
 {
-    public function __construct()
+    public $model;
+    public $assistant;
+    public function __construct($connection)
     {
-        parent::__construct();
+        $this->assistant = new CommonAssistant($connection);
     }
 
     function get($branch_id,$member_id = false){
@@ -30,7 +32,7 @@ class Branch extends CommonAssistant
         }
         $columns = "branches.*,controllers.name as incharge_person_name,
             country_info.tag as country_name";
-        $branch_info = $this->crud->retriever("branches",$columns,$sql,$data);
+        $branch_info = $this->assistant->crud->retriever("branches",$columns,$sql,$data);
 
         return $branch_info;
     }
@@ -64,16 +66,16 @@ class Branch extends CommonAssistant
                     ":type_option" => "admin",
                     ":active" => 1
                 );
-                $permission_branches = $this->crud->retriever("accesses","value",$permission_sql,$permission_sql_data,true);
+                $permission_branches = $this->assistant->crud->retriever("accesses","value",$permission_sql,$permission_sql_data,true);
                 $branch_ids = array();
                 foreach ($permission_branches as $branch){
                     $branch_ids[] = $branch['value'];
                 }
-                $join_branch_ids = $this->crud->sql_in_maker($branch_ids);
+                $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
                 $sql .= " and branch_id in($join_branch_ids) ";
             }
 
-            $branches = $this->crud->retriever("branches",$columns,$sql,$sql_data,true);
+            $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
             $return_object['find_data'] = $branches;
             $return_object['status'] = 1;
         }catch (Exception $exception){

@@ -28,6 +28,9 @@ class Admin extends Profile
     public $time = "";
     public $image = "";
     public $login_schedule = "";
+    public $access_menus = array();
+    public $access_branches = array();
+    public $access_page_components = array();
 
     public function __construct($connection=null)
     {
@@ -69,6 +72,9 @@ class Admin extends Profile
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+            $this->form_data_access_menu_collection();
+            $this->form_data_branches_collection();
+            $this->form_data_access_page_components();
 
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
             $email_exist = parent::is_email_exist();
@@ -158,6 +164,191 @@ class Admin extends Profile
         $this->password = md5($this->password);
         return true;
     }
+    public function form_data_access_menu_collection(){
+        $menu_instance = new Menu();
+        $array_instance = new ArrayAction();
+        /// access menu  entry
+        if (isset($_REQUEST['menu_ids'])){
+            $menus_ids = $_REQUEST['menu_ids'];
+            $data_for_entry = array();
+            $estimate_menu_ids = $menu_instance->estimated_access_menus("admin");
+            $user_id = "";
+            $type = "access_menu";
+            $type_option = "admin";
+            $active = 0;
+            if ($menus_ids[0] == "all"){
+                $active = 1;
+            }
+            $first_stage_ids = array(95,42,93,99,100,105);
+            $selected_first_stage_ids = array();
+            $partial_first_stage_ids = array();
+            $time = $this->assistant->time->current_time_stamp();
+            foreach ($estimate_menu_ids as $item){
+                $menu_id = $item['id'];
+                if ($menus_ids[0] != "all"){
+                    if (!in_array($menu_id,$first_stage_ids)){
+                        if (in_array($menu_id,$menus_ids)){
+                            $menu_info = $array_instance->filter_in_array($estimate_menu_ids,array("id" => $menu_id),false);
+                            if ($menu_info){
+                                $partial_first_stage_ids[] = $menu_info['parent_id'];
+                            }
+                            $active = 1;
+                        }
+                        else{
+                            $active = 0;
+                        }
+                    }
+                    else{
+                        if (in_array($menu_id,$menus_ids)){
+                            $selected_first_stage_ids[] = $menu_id;
+                        }
+                    }
 
+                }
+
+                $this->access_menus[] = array(
+                    "id" => $menu_id,
+                    "active" => $active
+                );
+            }
+            foreach ($selected_first_stage_ids as $id){
+                $filter_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
+                    "parent_id" => $id
+                ));
+                foreach ($filter_childes as $menu){
+                    $this->access_menus[] = array(
+                        "id" => $menu['id'],
+                        "active" => 1
+                    );
+                }
+            }
+            $parent_ids = array_merge($selected_first_stage_ids,array_unique($partial_first_stage_ids));
+            foreach (array_unique($parent_ids) as $parent_id){
+                $this->access_menus[] = array(
+                    "id" => $parent_id,
+                    "active" => 1
+                );
+            }
+
+        }
+
+    }
+    public function form_data_branches_collection(){
+        $branch_instance = new Branch($this->assistant->crud->connection);
+        /// permission branches entry
+        $branches_data = $branch_instance->branches("branch_id,name");
+
+        if (isset($_REQUEST['permission_branches'])){
+            $part_ids = $_REQUEST['permission_branches'];
+            $data_for_entry = array();
+            $branches = array();
+
+            if (isset($branches_data['find_data'])){
+                $branches = $branches_data['find_data'];
+            }
+            $estimate_ids = $branches;
+            $user_id = "";
+            $type = "permission_branch";
+            $type_option = "admin";
+            $active = 0;
+            if ($part_ids[0] == "all"){
+                $active = 1;
+            }
+            $time = $this->assistant->time->current_time_stamp();
+            foreach ($estimate_ids as $item){
+                $menu_id = $item['branch_id'];
+                if ($part_ids[0] != "all"){
+                    if (in_array($menu_id,$part_ids)){
+                        $active = 1;
+                    }
+                    else{
+                        $active = 0;
+                    }
+                }
+                $this->access_branches[] = array(
+                    "id" => $menu_id,
+                    "active" => $active
+                );
+            }
+
+        }
+    }
+    public function form_data_access_page_components(){
+        $page_component_instance = new PageComponent();
+        $array_instance = new ArrayAction();
+        $menus_ids = $_REQUEST['permission_parts'];
+        $data_for_entry = array();
+        $estimate_menu_ids = $page_component_instance->get_components();
+        $user_id = "";
+        $type = "permission_part";
+        $type_option = "admin";
+        $active = 0;
+        if ($menus_ids[0] == "all"){
+            $active = 1;
+        }
+        $first_stage_ids = array(1,7,27,40);
+        $second_stage_ids = array(2,8,13,16,20,54,24,28,32,36,41,44,59);
+        $selected_first_stage_ids = array();
+        $selected_second_stage_ids = array();
+        $time = $this->assistant->time->current_time_stamp();
+        foreach ($estimate_menu_ids as $item){
+            $menu_id = $item['id'];
+            if ($menus_ids[0] != "all"){
+                $process = true;
+
+                if (in_array($menu_id,$first_stage_ids)){
+                    $process = false;
+                    if (in_array($menu_id,$menus_ids)){
+                        $selected_first_stage_ids[] = $menu_id;
+                    }
+                }
+                elseif (in_array($menu_id,$second_stage_ids)){
+                    $process = false;
+                    if (in_array($menu_id,$menus_ids)){
+                        $selected_second_stage_ids[] = $menu_id;
+                    }
+                }
+
+                if ($process){
+                    if (in_array($menu_id,$menus_ids)){
+                        $active = 1;
+                    }
+                    else{
+                        $active = 0;
+                    }
+                }
+
+            }
+
+            $this->access_page_components[] = array(
+                "id" => $menu_id,
+                "active" => $active
+            );
+        }
+
+
+        foreach ($selected_first_stage_ids as $id){
+            $filter_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
+                "parent_id" => $id
+            ));
+            foreach ($filter_childes as $child){
+                $selected_second_stage_ids[] = $child['id'];
+            }
+        }
+
+
+        foreach ($selected_second_stage_ids as $id){
+            $filter_childes = $array_instance->filter_in_array($estimate_menu_ids,array(
+                "parent_id" => $id
+            ));
+            foreach ($filter_childes as $menu){
+
+                $this->access_page_components[] = array(
+                    "id" => $menu['id'],
+                    "active" => 1
+                );
+            }
+        }
+    }
 
 }

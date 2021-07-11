@@ -46,6 +46,7 @@ return array(
     'OTPHP\\OTP' => $baseDir . '/other/cpanel-UAPI-class/otphp/lib/otp.php',
     'OTPHP\\TOTP' => $baseDir . '/other/cpanel-UAPI-class/otphp/lib/totp.php',
     'Page' => $baseDir . '/../authentication/Page.php',
+    'PageComponent' => $baseDir . '/../system/PageComponent.php',
     'Profile' => $baseDir . '/../app/profile/Profile.php',
     'Route' => $baseDir . '/../record/Route.php',
     'SendGrid' => $vendorDir . '/sendgrid/sendgrid/lib/SendGrid.php',

@@ -177,6 +177,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OTPHP\\OTP' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/lib/otp.php',
         'OTPHP\\TOTP' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/lib/totp.php',
         'Page' => __DIR__ . '/../..' . '/../authentication/Page.php',
+        'PageComponent' => __DIR__ . '/../..' . '/../system/PageComponent.php',
         'Profile' => __DIR__ . '/../..' . '/../app/profile/Profile.php',
         'Route' => __DIR__ . '/../..' . '/../record/Route.php',
         'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
