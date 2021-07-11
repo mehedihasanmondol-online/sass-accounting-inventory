@@ -3,13 +3,19 @@ class MysqlTransaction {
 
     public $connection;
     public $status = 0;
-    function __construct($call_back)
+    public $error = "";
+    function __construct($call_back,$on_error)
     {
-        $connection_obj = new Connection();
-        $this->connection = $connection_obj->connection;
+        try {
+            $connection_obj = new Connection();
+            $this->connection = $connection_obj->connection;
 
-        $this->connection->beginTransaction();
-        $call_back($this);
+            $this->connection->beginTransaction();
+            $call_back($this);
+        } catch (Exception $exception) {
+            $this->error = $exception->getMessage();
+            $on_error($this);
+        }
     }
 
     function __destruct()

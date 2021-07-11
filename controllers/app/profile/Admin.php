@@ -61,15 +61,31 @@ class Admin extends Profile
     public function add(){
         $debugger_instance = new Debugger();
         try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-                $validation_result = $this->form_data_validation();
-                if (!$validation_result->status){
-                    $debugger_instance->merge_issues_from_other($validation_result);
-                    return false;
-                }
-                $this->form_data_collection();
-
                 /// create profile
                 $save_admin = parent::create("admin");
                 if (!$save_admin){
@@ -85,6 +101,8 @@ class Admin extends Profile
                     $transaction->status = 1;
                 }
 
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
             });
 
 

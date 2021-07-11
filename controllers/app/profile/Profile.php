@@ -135,4 +135,46 @@ class Profile
         }
         return $result;
     }
+
+    public function is_mobile_exist(){
+        $result = false;
+        $mobile = substr($this->mobile,-10);
+        $sql = " where mobile like :mobile and active != :active ";
+
+        /// editable is true mobile number will be with not self user id
+        if ($this->user_id){
+            $sql .= " and user_id != :user_id";
+            $sql_data[":user_id"] = $this->user_id;
+        }
+        $check = $this->assistant->crud->retriever("controllers","user_id",$sql,array(
+            ":mobile" => "%".$mobile,
+            ":active" => 2,
+        ),false);
+
+        if ($check){
+            $result = true;
+        }
+        return $result;
+    }
+
+    public function is_email_exist(){
+        $result = false;
+        $sql = " where email = :email and active != :active ";
+
+        /// editable is true email will be with not self user id
+        if ($this->user_id){
+            $sql .= " and user_id != :user_id";
+            $sql_data[":user_id"] = $this->user_id;
+        }
+        $check = $this->assistant->crud->retriever("controllers","user_id",$sql,array(
+            ":mobile" => $this->email,
+            ":active" => 2,
+        ),false);
+
+        if ($check){
+            $result = true;
+        }
+        return $result;
+    }
+
 }
