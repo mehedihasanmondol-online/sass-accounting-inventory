@@ -22,19 +22,25 @@ class Crud
 
     function retriever($table_name,$columns,$sql,$data=array(),$multiple_data=false){
         $find_data = array();
-        $query = $this->connection->prepare("select $columns from $table_name $sql");
-        $query->execute($data);
+        try{
+            $query = $this->connection->prepare("select $columns from $table_name $sql");
+            $query->execute($data);
 
-        if ($multiple_data){
-            $result = $query->fetchAll(PDO::FETCH_ASSOC);
-            $find_data = $result;
-        }
-        else{
-            $result = $query->fetch(PDO::FETCH_ASSOC);
-            if (isset($result['active'])){
-                $result['active'] = intval($result['active']);
+            if ($multiple_data){
+                $result = $query->fetchAll(PDO::FETCH_ASSOC);
+                $find_data = $result;
             }
-
+            else{
+                $result = $query->fetch(PDO::FETCH_ASSOC);
+                if (isset($result['active'])){
+                    $result['active'] = intval($result['active']);
+                }
+                if ($result){
+                    $find_data = $result;
+                }
+            }
+        }catch (Exception $exception){
+            throw new Exception($table_name." (retrieve) ".$exception->getMessage());
         }
 
         return $find_data;
@@ -135,8 +141,8 @@ class Crud
 
     function deleter($table_name,$sql,$data=array(),$multiple=false){
 
-
         try{
+            $query = $this->connection->prepare("delete from $table_name $sql");
             if ($multiple){
                 $total_data = count($data);
                 $total_response = 0;
@@ -156,7 +162,7 @@ class Crud
 
             }
             else{
-                $query = $this->connection->prepare("delete from $table_name $sql");
+
                 $action = $query->execute($data);
                 if ($action){
                     return true;

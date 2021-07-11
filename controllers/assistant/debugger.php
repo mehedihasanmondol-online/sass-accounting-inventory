@@ -28,6 +28,14 @@ class Debugger
     function add_message($message){
         $this->messages[] = $message;
     }
+    function merge_issues_from_other($debugger_class){
+        $this->errors = array_merge($this->errors,$debugger_class->errors);
+        $this->messages = array_merge($this->messages,$debugger_class->messages);
+    }
+
+
+
+
     function issue_found(){
         $result = false;
         if ($this->errors or $this->messages){
@@ -35,6 +43,7 @@ class Debugger
         }
         return $result;
     }
+
 
 
 }

@@ -23,8 +23,10 @@ class LastUpdate
 
     public function __construct($connection = null)
     {
+
         $this->model = new System\LastUpdate\Model\LastUpdate();
         $this->assistant = new CommonAssistant($connection);
+
     }
     public function update_properties($type,$type_option="",$user_row_id="",$device=""){
         $columns = $this->assistant->crud->columns_by_model(new System\LastUpdate\Model\LastUpdateView());
@@ -53,12 +55,14 @@ class LastUpdate
             $this->assigned = 1;
         }
         else{
-            $this->assigned = 0;
+            $time_instance = new Time();
 
+            $this->assigned = 0;
             $this->type = $type;
             $this->type_option = $type_option;
             $this->user_row_id = $user_row_id;
             $this->device = $device;
+            $this->time = $time_instance->current_time_stamp();
         }
         return true;
 

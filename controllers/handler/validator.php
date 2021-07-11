@@ -73,6 +73,7 @@
                     $same_user = true;
                 }
             }
+
             /// if registration of customer/company by public
             if (isset($_REQUEST['registration']) or isset($_REQUEST['auto_sign_up'])){
                 unset($rules['designation']);

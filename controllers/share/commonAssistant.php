@@ -9,12 +9,12 @@
 class CommonAssistant
 {
     public $crud;
-    public $debugger;
+    public $time;
 
     function __construct($connection=null)
     {
         $this->crud = new Crud($connection);
-        $this->debugger = new Debugger();
+        $this->time = new Time();
     }
 
 }

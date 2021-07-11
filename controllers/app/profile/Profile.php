@@ -129,8 +129,6 @@ class Profile
         $member_id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
         $this->member_id = $member_id_maker_instance->generated_id;
 
-
-
         $save = $this->assistant->crud->creator("profiles",$this->assistant->crud->prepare_insert_data($this->model,$this));
         if ($save){
             $result = true;

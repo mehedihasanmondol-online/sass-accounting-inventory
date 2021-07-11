@@ -4,7 +4,7 @@
 
         function add_controller($controller_type,$as_this_sub_domain=null,$connection = null,$just_validation = false){
             $request_instance = new Admin();
-            return $request_instance->add();
+            return $request_instance->add()->conclusion();
 
 
             $return_object = array(

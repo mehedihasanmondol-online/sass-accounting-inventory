@@ -63,6 +63,13 @@ class Admin extends Profile
         try{
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
+                $validation_result = $this->form_data_validation();
+                if (!$validation_result->status){
+                    $debugger_instance->merge_issues_from_other($validation_result);
+                    return false;
+                }
+                $this->form_data_collection();
+
                 /// create profile
                 $save_admin = parent::create("admin");
                 if (!$save_admin){
@@ -85,11 +92,53 @@ class Admin extends Profile
             $debugger_instance->add_error($exception->getMessage());
         }
 
-        return $debugger_instance->conclusion();
+        return $debugger_instance;
     }
-    public function validation(){
-        $validation_instance = new DataValidator();
 
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'name'                  => 'required',
+            'member_id'             => 'required',
+            'email'                 => 'required|email',
+            'mobile'                => 'required|integer|min:10',
+            'designation'           => 'required',
+            'password'              => 'required|min:8',
+            'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
+        ];
+        $validation = $validation_instance->validate($rules);
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
+        $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
+        $this->email = $_REQUEST['email'] ?? $this->email;
+        $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;
+        $this->joining_date = $_REQUEST['joining_date'] ?? $this->joining_date;
+        $this->basic_salary = $_REQUEST['basic_salary'] ?? $this->basic_salary;
+        $this->blood_group = $_REQUEST['blood_group'] ?? $this->blood_group;
+        $this->address = $_REQUEST['address'] ?? $this->address;
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->login_schedule_switch = $_REQUEST['login_schedule_switch'] ?? $this->login_schedule_switch;
+        $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;
+        $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
+
+        /// password encripted by md5
+        $this->password = md5($this->password);
+        return true;
     }
 
 
