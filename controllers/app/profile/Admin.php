@@ -76,6 +76,13 @@ class Admin extends Profile
             $this->form_data_branches_collection();
             $this->form_data_access_page_components();
 
+            if (!$this->access_menus){
+                $debugger_instance->add_message("At least 1 menu required");
+            }
+            if (!$this->access_branches){
+                $debugger_instance->add_message("At least 1 Institute required");
+            }
+
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
             $email_exist = parent::is_email_exist();
             if ($email_exist){
@@ -102,6 +109,11 @@ class Admin extends Profile
                 if (!$save){
                     $debugger_instance->add_error("Admin data save failed");
                 }
+                /// save access
+                $this->save_access_menu();
+                $this->save_access_branch();
+                $this->save_access_page_components();
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -118,6 +130,55 @@ class Admin extends Profile
 
         return $debugger_instance;
     }
+    public function save_access_menu(){
+
+        $access_instance = new Access($this->assistant->crud->connection);
+        foreach ($this->access_menus as $menu){
+            $access_instance->user_id = $this->user_id;
+            $access_instance->type = "access_menu";
+            $access_instance->type_option = "admin";
+            $access_instance->active = $menu['active'];
+            $access_instance->value = $menu['id'];
+            $save = $access_instance->add();
+            if (!$save){
+                throw new Exception("Access menu save failed");
+            }
+        }
+        return true;
+    }
+    public function save_access_branch(){
+
+        $access_instance = new Access($this->assistant->crud->connection);
+        foreach ($this->access_branches as $menu){
+            $access_instance->user_id = $this->user_id;
+            $access_instance->type = "permission_branch";
+            $access_instance->type_option = "admin";
+            $access_instance->active = $menu['active'];
+            $access_instance->value = $menu['id'];
+            $save = $access_instance->add();
+            if (!$save){
+                throw new Exception("Access branch save failed");
+            }
+        }
+        return true;
+    }
+    public function save_access_page_components(){
+
+        $access_instance = new Access($this->assistant->crud->connection);
+        foreach ($this->access_page_components as $menu){
+            $access_instance->user_id = $this->user_id;
+            $access_instance->type = "permission_part";
+            $access_instance->type_option = "admin";
+            $access_instance->active = $menu['active'];
+            $access_instance->value = $menu['id'];
+            $save = $access_instance->add();
+            if (!$save){
+                throw new Exception("Access page components save failed");
+            }
+        }
+        return true;
+    }
+
 
     public function form_data_validation(){
         $debugger_instance = new Debugger();
