@@ -8,6 +8,10 @@
 
 class Debugger
 {
+    public $errors = array();
+    public $messages = array();
+    public $data = array();
+    public $status = 0;
     function error_in_object($object_data){
         $result = false;
         if ($object_data['errors'] or $object_data['messages']){
@@ -15,5 +19,22 @@ class Debugger
         }
         return $result;
     }
+    function conclusion(){
+        return get_object_vars($this);
+    }
+    function add_error($error){
+        $this->errors[] = $error;
+    }
+    function add_message($message){
+        $this->messages[] = $message;
+    }
+    function issue_found(){
+        $result = false;
+        if ($this->errors or $this->messages){
+            $result = true;
+        }
+        return $result;
+    }
+
 
 }

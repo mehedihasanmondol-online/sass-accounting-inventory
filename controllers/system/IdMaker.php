@@ -57,7 +57,7 @@ class IdMaker
         $id = $id_type_digit_part.$serial_part.$user_id_part.$device_part.$option_part;
         $this->generated_id = $id;
 
-        $last_update_instance->update();
+        $last_update_instance->assign();
 
     }
 }

@@ -2,24 +2,21 @@
 class MysqlTransaction {
 
     public $connection;
-    public $transaction_status = 0;
+    public $status = 0;
     function __construct($call_back)
     {
-        try {
-            $connection_obj = new Connection();
-            $this->connection = $connection_obj->connection;
+        $connection_obj = new Connection();
+        $this->connection = $connection_obj->connection;
 
-            $this->connection->beginTransaction();
-            $call_back($this);
-        } catch (PDOException $e) {
-        }
+        $this->connection->beginTransaction();
+        $call_back($this);
     }
 
     function __destruct()
     {
         // TODO: Implement __destruct() method.
         // যদি সব ডাটা ঠিক মত এন্টী হয় তাহলে commit অথবা rollback করতে হবে।
-        if ($this->transaction_status){
+        if ($this->status){
             $this->connection->commit();
         }
         else{

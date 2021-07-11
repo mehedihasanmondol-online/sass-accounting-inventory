@@ -130,10 +130,15 @@ class Client
         return $ip;
     }
     function logged_user_id(){
-        $user_cookies = $this->user_cookies_data();
-        $logged_user_id = $user_cookies['logged_user_id'];
-        return $logged_user_id;
+        return $this->user_cookies_data()['logged_user_id'];
     }
+    function logged_user_row_id(){
+        return $this->user_cookies_data()['logged_user_row_id'];
+    }
+    function logged_user_device(){
+        return $this->user_cookies_data()['device'];
+    }
+
     function logged_branch_id(){
         $branch_id = "public";
         if (isset($_SESSION['logged_branch_id'])){
@@ -174,7 +179,7 @@ class Client
     function logged_user_type(){
         $user_cookies = $this->user_cookies_data();
         $logged_user_id = $user_cookies['logged_user_id'];
-        $id_generator = new IdGenerator();
+        $id_generator = new IdInformation();
         if ($logged_user_id){
             return $id_generator->id_type_name($logged_user_id);
         }

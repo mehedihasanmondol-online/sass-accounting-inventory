@@ -34,8 +34,9 @@ class Crud
             if (isset($result['active'])){
                 $result['active'] = intval($result['active']);
             }
-            $find_data = $result;
+
         }
+
         return $find_data;
     }
     function data_counter($table_name,$columns,$sql,$data=array()){
@@ -57,25 +58,11 @@ class Crud
 
                 )
         */
+
         $param_sql = $sql;
-        if (!$multiple){
-            if (isset($data['updates'])){
-                $new_data = array();
-                $set_columns = array();
-                foreach ($data['updates'] as $key => $value){
-                    $new_data[":".$key] = $value;
-                    $set_columns[] = $key."=:".$key;
-                }
-                $sql = join(", ",$set_columns)." ";
-                $sql .= $param_sql;
-                $data = array_merge($new_data,$data['condition_data']);
 
-            }
-        }
-
-        $query = $this->connection->prepare("update $table_name set $sql");
-        if ($multiple){
-            try{
+        try{
+            if ($multiple){
                 $total_data = count($data);
                 $total_response = 0;
                 foreach ($data as $item){
@@ -112,25 +99,45 @@ class Crud
                     return true;
                 }
 
-            }catch (Exception $exception){
-                throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when modify");
             }
+            else{
+                if (isset($data['updates'])){
+                    $new_data = array();
+                    $set_columns = array();
+                    foreach ($data['updates'] as $key => $value){
+                        $new_data[":".$key] = $value;
+                        $set_columns[] = $key."=:".$key;
+                    }
+                    $sql = join(", ",$set_columns)." ";
+                    $sql .= $param_sql;
+                    $data = array_merge($new_data,$data['condition_data']);
+
+                }
+                $query = $this->connection->prepare("update $table_name set $sql");
+                $action = $query->execute($data);
+                if ($action){
+                    return true;
+                }
+                else{
+                    $error_info = "Error in $table_name when modify";
+                    throw new Exception($error_info);
+                }
+            }
+
+        }catch (Exception $exception){
+            throw new Exception($table_name." (modify) ".$exception->getMessage());
         }
-        $action = $query->execute($data);
-        if ($action){
-            return true;
-        }
-        else{
-            $error_info = "Error in $table_name when modify";
-            throw new Exception($error_info);
-        }
+
+
+        return true;
+
     }
 
     function deleter($table_name,$sql,$data=array(),$multiple=false){
 
-        $query = $this->connection->prepare("delete from $table_name $sql");
-        if ($multiple){
-            try{
+
+        try{
+            if ($multiple){
                 $total_data = count($data);
                 $total_response = 0;
                 foreach ($data as $item){
@@ -147,40 +154,32 @@ class Crud
                     return true;
                 }
 
-            }catch (Exception $exception){
-                throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when delete");
             }
+            else{
+                $query = $this->connection->prepare("delete from $table_name $sql");
+                $action = $query->execute($data);
+                if ($action){
+                    return true;
+                }
+                else{
+                    $error_info = "Error in $table_name when delete";
+                    throw new Exception($error_info);
+                }
+            }
+
+        }catch (Exception $exception){
+            throw new Exception($table_name." (delete) ".$exception->getMessage());
         }
-        $action = $query->execute($data);
-        if ($action){
-            return true;
-        }
-        else{
-            $error_info = "Error in $table_name when delete";
-            throw new Exception($error_info);
-        }
+
+
+
     }
 
     function creator($table_name,$data=array(),$multiple = false,$get_inserted_ids = false){
         $inserted_ids = array();
 
-        $columns = array();
-        $values = array();
-        if (!$multiple){
-            $new_data = array();
-            foreach ($data as $key => $value){
-                $new_data[":".$key] = $value;
-                $columns[] = $key;
-                $values[] = ":".$key;
-            }
-            $columns = join(",",$columns);
-            $values = join(",",$values);
-            $data = $new_data;
-        }
-
-        $query = $this->connection->prepare("insert into $table_name ($columns) values ($values)");
-        if ($multiple){
-            try{
+        try{
+            if ($multiple){
                 $total_data = count($data);
                 $total_response = 0;
                 foreach ($data as $item){
@@ -222,20 +221,41 @@ class Crud
                     return true;
                 }
 
-            }catch (Exception $exception){
-                throw new Exception("Bulk data not pass for ".$exception->getMessage()." in ".$table_name." when create");
+
             }
+            else{
+                $columns = array();
+                $values = array();
+                $new_data = array();
+                foreach ($data as $key => $value){
+                    $new_data[":".$key] = $value;
+                    $columns[] = $key;
+                    $values[] = ":".$key;
+                }
+                $columns = join(",",$columns);
+                $values = join(",",$values);
+                $data = $new_data;
+
+                $query = $this->connection->prepare("insert into $table_name ($columns) values ($values)");
+
+                $action = $query->execute($data);
+                if ($action){
+                    return true;
+                }
+                else{
+
+                    $error_info = "Error in $table_name when create";
+                    throw new Exception($error_info);
+                }
+            }
+
+        }catch (Exception $exception){
+            throw new Exception($table_name." (create) ".$exception->getMessage());
         }
 
-        $action = $query->execute($data);
-        if ($action){
-            return true;
-        }
-        else{
 
-            $error_info = "Error in $table_name when create";
-            throw new Exception($error_info);
-        }
+        return true;
+
     }
     function sql_in_maker($list){
         $list = array_unique($list);
@@ -248,11 +268,12 @@ class Crud
     }
     function columns_by_model($model_object){
         $vars = get_object_vars($model_object);
-        $columns = array_map(
+
+        $columns = array_filter(
+            array_values($vars),
             function ($value){
                 return $value;
-            },
-            array_values($vars)
+            }
         );
 
         return join(", ",$columns);

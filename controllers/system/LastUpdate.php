@@ -14,11 +14,12 @@ class LastUpdate
 
     public $type = "";
     public $type_option = "";
-    public $value = "";
+    public $value = 0;
     public $user_row_id = "";
     public $device = "";
     public $source = "";
     public $time = "";
+    public $assigned = 0;
 
     public function __construct($connection = null)
     {
@@ -44,9 +45,20 @@ class LastUpdate
             $data[':device'] = $device;
         }
 
-        $result = $this->assistant->crud->retriever("last_updates",$columns,$sql,$data) or array();
+        $result = $this->assistant->crud->retriever("last_updates",$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+
+            $this->type = $type;
+            $this->type_option = $type_option;
+            $this->user_row_id = $user_row_id;
+            $this->device = $device;
         }
         return true;
 
@@ -56,6 +68,7 @@ class LastUpdate
         $properties = get_object_vars($this);
         unset($properties['model']);
         unset($properties['assistant']);
+        unset($properties['assigned']);
         return $properties;
     }
 
@@ -86,6 +99,17 @@ class LastUpdate
         }
         else{
             throw new Exception("Failed update last_updates");
+        }
+        return $result;
+    }
+
+    public function assign(){
+        $result = false;
+        if ($this->assigned){
+            $result = $this->update();
+        }
+        else{
+            $result = $this->add();
         }
         return $result;
     }

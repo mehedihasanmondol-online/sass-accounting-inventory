@@ -3,6 +3,10 @@
 
 
         function add_controller($controller_type,$as_this_sub_domain=null,$connection = null,$just_validation = false){
+            $request_instance = new Admin();
+            return $request_instance->add();
+
+
             $return_object = array(
                 "status" => 0,
                 "errors" => array(),

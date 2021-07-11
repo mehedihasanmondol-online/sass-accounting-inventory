@@ -30,7 +30,7 @@ class MemberIdMaker
         $member_id = $prefix.$user_row_id.$device.$next_amount;
         $this->generated_id = $member_id;
 
-        $last_update_instance->update();
+        $last_update_instance->assign();
 
     }
 }

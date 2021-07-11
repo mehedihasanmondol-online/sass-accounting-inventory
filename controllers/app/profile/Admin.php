@@ -42,7 +42,7 @@ class Admin extends Profile
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
             ":user_id" => $user_id
-        )) or array();
+        ));
 
         foreach ($result as $key => $value){
             $this->$key = $value;
@@ -59,12 +59,37 @@ class Admin extends Profile
     }
 
     public function add(){
-        $result = false;
-        $save = $this->assistant->crud->creator("admins",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        if ($save){
-            $result = true;
+        $debugger_instance = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// create profile
+                $save_admin = parent::create("admin");
+                if (!$save_admin){
+                    $debugger_instance->add_error("Profile data save failed");
+                }
+                //save admin
+                $save = $this->assistant->crud->creator("admins",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                if (!$save){
+                    $debugger_instance->add_error("Admin data save failed");
+                }
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
         }
-        return $result;
+
+        return $debugger_instance->conclusion();
+    }
+    public function validation(){
+        $validation_instance = new DataValidator();
+
     }
 
 

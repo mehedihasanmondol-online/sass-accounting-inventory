@@ -46,17 +46,17 @@
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="user_name">Name</label>
-                                            <input class="md-input" id="user_name" required type="text" name="name" ng-model="user_name">
+                                            <input class="md-input" id="user_name"  type="text" name="name" ng-model="user_name">
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label for="member_id">Member id</label>
-                                            <input class="md-input" required type="text" id="member_id" name="member_id" ng-model="member_id">
+                                            <input class="md-input"  type="text" id="member_id" name="member_id" ng-model="member_id">
                                         </div>
                                     </div>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="mobile">Mobile</label>
-                                            <input class="md-input" type="tel" name="mobile" id="mobile" required>
+                                            <input class="md-input" type="tel" name="mobile" id="mobile" >
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label for="email">Email</label>
@@ -70,15 +70,16 @@
                                         </div>
                                         <div class="uk-width-medium-1-2 password-relative">
                                             <label for="password">Password</label>
-                                            <input class="md-input" type="password" required id="password" name="password"/>
+                                            <input class="md-input" type="password"  id="password" name="password"/>
                                             <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
                                         </div>
                                     </div>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 parsley-row">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">
-                                                <select name="designation" required>
+                                                <select name="designation" >
                                                     <option value="">Select Designation</option>
+                                                    <option>Select Designation</option>
                                                 </select>
                                                 <span class="uk-input-group-addon">
                                                     <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
@@ -100,6 +101,7 @@
                                             <div class="uk-input-group blood-tag-chooser" data-uk-tooltip="" title="Blood group">
                                                 <select name="blood_group" >
                                                     <option value="">Select blood group</option>
+                                                    <option>Select blood group</option>
                                                 </select>
                                                 <span class="uk-input-group-addon">
                                                     <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
@@ -111,8 +113,9 @@
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin'">
                                             <div class="uk-input-group department-tag-chooser">
-                                                <select name="department" required>
+                                                <select name="department" >
                                                     <option value="">Select department</option>
+                                                    <option>Select department</option>
                                                 </select>
                                                 <span class="uk-input-group-addon">
                                                     <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>

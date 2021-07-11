@@ -9,7 +9,7 @@
 use App\Profile\Model;
 class Profile
 {
-    public $model;
+    private $model;
     public $assistant;
 
     public $user_id = "";
@@ -115,9 +115,23 @@ class Profile
         }
         return array();
     }
-    public function add(){
+    public function create($id_type_name){
         $result = false;
-        $save = $this->assistant->crud->creator("settings",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $client_instance = new Client();
+        $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+        $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+
+        /// make user id
+        $id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
+        $this->user_id = $id_maker_instance->generated_id;
+
+        // make member id
+        $member_id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
+        $this->member_id = $member_id_maker_instance->generated_id;
+
+
+
+        $save = $this->assistant->crud->creator("profiles",$this->assistant->crud->prepare_insert_data($this->model,$this));
         if ($save){
             $result = true;
         }

@@ -4163,68 +4163,68 @@ app.controller("add_controller",['$scope','$http','$rootScope','service','$locat
                     form_name:".add-controller",
                     data:{}
                 };
-                others.data.login_schedule_switch = 0;
-                others.data.login_schedule = "";
-                let login_schedule_switch = $(".login-schedule [data-switchery]").prop("checked");
-                if (login_schedule_switch){
-                    others.data.login_schedule_switch = 1;
-                    if ($(".scheduler:visible").length){
-                        let export_data = $(".scheduler").jqs('export');
-                        let json_data = JSON.parse(export_data);
-                        let readable_data = [];
-                        for (let item of json_data){
-                            let new_periods = [];
-                            for (let period of item.periods){
-                                let new_period = [period.start,period.end];
-                                new_periods.push(new_period);
-                            }
-                            let new_schedule = {
-                                day: item.day,
-                                periods: new_periods
-                            };
-                            readable_data.push(new_schedule);
-                        }
-
-                        others.data.login_schedule = JSON.stringify(readable_data);
-                    }
-
-                }
-                let tree = [];
-                if ($scope.controller_type === "admin"){
-                    tree = [
-                        {
-                            element_name:".tree-checkbox" ,
-                            selected_name:"menu_ids[]" ,
-                            active_name:"parent"
-                        },
-                        {
-                            element_name: ".access-permission-parts",
-                            selected_name: "permission_parts[]",
-                            active_name: "parent"
-                        },
-
-                    ];
-                    others.fancy_tree = tree;
-                }
-                else if ($scope.controller_type === "worker"){
-                    tree = [
-
-                    ];
-                    others.fancy_tree = tree;
-                }
-                if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
-                    // if multiple branch switch off . the branch selector hidden
-                    let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
-                    if(multiple_branch_setting){
-                        tree.push(
-                            {
-                                element_name:".access-permission-branches" ,
-                                selected_name:"permission_branches[]" ,
-                                active_name:"parent"
-                            }
-                        );
-                    }
-                }
+                // others.data.login_schedule_switch = 0;
+                // others.data.login_schedule = "";
+                // let login_schedule_switch = $(".login-schedule [data-switchery]").prop("checked");
+                // if (login_schedule_switch){
+                //     others.data.login_schedule_switch = 1;
+                //     if ($(".scheduler:visible").length){
+                //         let export_data = $(".scheduler").jqs('export');
+                //         let json_data = JSON.parse(export_data);
+                //         let readable_data = [];
+                //         for (let item of json_data){
+                //             let new_periods = [];
+                //             for (let period of item.periods){
+                //                 let new_period = [period.start,period.end];
+                //                 new_periods.push(new_period);
+                //             }
+                //             let new_schedule = {
+                //                 day: item.day,
+                //                 periods: new_periods
+                //             };
+                //             readable_data.push(new_schedule);
+                //         }
+                //
+                //         others.data.login_schedule = JSON.stringify(readable_data);
+                //     }
+                //
+                // }
+                // let tree = [];
+                // if ($scope.controller_type === "admin"){
+                //     tree = [
+                //         {
+                //             element_name:".tree-checkbox" ,
+                //             selected_name:"menu_ids[]" ,
+                //             active_name:"parent"
+                //         },
+                //         {
+                //             element_name: ".access-permission-parts",
+                //             selected_name: "permission_parts[]",
+                //             active_name: "parent"
+                //         },
+                //
+                //     ];
+                //     others.fancy_tree = tree;
+                // }
+                // else if ($scope.controller_type === "worker"){
+                //     tree = [
+                //
+                //     ];
+                //     others.fancy_tree = tree;
+                // }
+                // if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
+                //     // if multiple branch switch off . the branch selector hidden
+                //     let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
+                //     if(multiple_branch_setting){
+                //         tree.push(
+                //             {
+                //                 element_name:".access-permission-branches" ,
+                //                 selected_name:"permission_branches[]" ,
+                //                 active_name:"parent"
+                //             }
+                //         );
+                //     }
+                // }
 
 
                 Models.request_sender($http,'post',"add_controller",function (data) {
