@@ -42,8 +42,8 @@ class Admin extends Profile
     public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
         $sql = "left join admins on admins.user_id = profiles.user_id 
-        left join tags as designation_tag on designation_tag.id = system_designers.designation 
-        left join tags as blood_group_tag on blood_group_tag.id = system_designers.blood_group 
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
             ":user_id" => $user_id
@@ -67,6 +67,7 @@ class Admin extends Profile
     public function add(){
         $debugger_instance = new Debugger();
         try{
+            $this->type = "admin";
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -109,7 +110,7 @@ class Admin extends Profile
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 /// create profile
-                $this->type = "admin";
+
                 $save_admin = parent::create($this->type);
                 if (!$save_admin){
                     $debugger_instance->add_error("Profile data save failed");

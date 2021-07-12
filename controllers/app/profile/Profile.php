@@ -52,97 +52,6 @@ class Profile
     }
 
 
-
-    public function controller_info($user_id,$member_id = false){
-        $id_information_instance = new IdInformation();
-        $menu_instance = new Menu();
-        $sql = "left join tags as des on des.id=controllers.designation 
-            left join tags as blood on blood.id=controllers.blood_group 
-            left join tags as department on department.id=controllers.department 
-            left join referrer_tokens on referrer_tokens.user_id = controllers.user_id 
-              where controllers.id > :id 
-              ";
-        $data = array(
-            ":id" => 0,
-        );
-        if ($member_id){
-            $sql .= " and controllers.member_id = :member_id";
-            $data[':member_id'] = $user_id;
-        }
-        else{
-            $sql .= " and controllers.user_id = :user_id";
-            $data[':user_id'] = $user_id;
-        }
-
-        $columns = "controllers.*,
-            des.tag as designation,
-            des.id as designation_id,
-            blood.tag as blood_group,
-            blood.id as blood_group_id,
-            department.tag as department,referrer_tokens.token,
-            department.id as department_id";
-        $user_info = $this->assistant->crud->retriever("controllers",$columns,$sql,$data);
-        if ($user_info){
-            unset($user_info['password']);
-            $user_id = $user_info['user_id'];
-            $mobile_number = $user_info['mobile'];
-            if (strlen($mobile_number) == 10){
-                $user_info['mobile'] = "0".$mobile_number;
-            }
-            /// check the user type admin possibility. if its true , then get access menus and permission part rights
-
-            ///get access menus
-            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-            $sql_data = array(
-                ":user_id" => $user_id,
-                ":type" => "access_menu",
-                ":type_option" => "admin",
-                ":active" => 1
-            );
-            $access_menus = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
-            $user_info["access_menus"] = $access_menus;
-
-            $user_id_type_name = $id_information_instance->id_type_name($user_id);
-            if ($user_id_type_name){
-                if ($user_id_type_name != "admin" and $user_id_type_name != "system_designer"){
-                    $estimate_menus = $menu_instance->estimated_access_menus($user_id_type_name);
-                    $access = array();
-                    foreach ($estimate_menus as $menu){
-                        $menu_id = $menu['id'];
-                        $access[] = array(
-                            "value" => $menu_id
-                        );
-                    }
-                    $user_info["access_menus"] = $access;
-                }
-            }
-
-            ///get permission part
-            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-            $sql_data = array(
-                ":user_id" => $user_id,
-                ":type" => "permission_part",
-                ":type_option" => "admin",
-                ":active" => 1
-            );
-            $permission_parts = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
-            $user_info["permission_parts"] = $permission_parts;
-
-            ///get permission branches
-            $sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-            $sql_data = array(
-                ":user_id" => $user_id,
-                ":type" => "permission_branch",
-                ":type_option" => "admin",
-                ":active" => 1
-            );
-            $permission_branches = $this->assistant->crud->retriever("accesses","value",$sql,$sql_data,true);
-            $user_info["permission_branches"] = $permission_branches;
-
-            return $user_info;
-        }
-        return array();
-    }
     public function create($id_type_name){
         $result = false;
         $client_instance = new Client();
@@ -221,6 +130,7 @@ class Profile
     public function user_info($user_id){
         $user_info = array();
         $this->update_properties($user_id);
+
 
         if ($this->type == "admin"){
             $admin_instance = new Admin($this->assistant->crud->connection);

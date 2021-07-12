@@ -68,6 +68,7 @@ class SystemDesigner extends Profile
     public function add(){
         $debugger_instance = new Debugger();
         try{
+            $this->type = "system_designer";
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -87,6 +88,11 @@ class SystemDesigner extends Profile
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
             }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -94,7 +100,7 @@ class SystemDesigner extends Profile
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 /// create profile
-                $this->type = "system_designer";
+
                 $save_profile = parent::create($this->type);
                 if (!$save_profile){
                     $debugger_instance->add_error("Profile data save failed");
@@ -126,6 +132,44 @@ class SystemDesigner extends Profile
 
         return $debugger_instance;
     }
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+        //upload nid image
+        $upload_nid = $file_instance->image_uploader("nid",$this->type."nid","no_image");
+        if ($upload_nid->status){
+            $upload_data = $upload_nid->data;
+            $this->nid = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_nid);
+        }
+
+        //upload profile image
+        $upload_profile_image = $file_instance->image_uploader("image",$this->type."profile",'profile');
+        if ($upload_profile_image->status){
+            $upload_data = $upload_profile_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_profile_image);
+        }
+        //upload signature image
+        $upload_signature_image = $file_instance->image_uploader("signature",$this->type."signature",'no_image');
+        if ($upload_signature_image->status){
+            $upload_data = $upload_signature_image->data;
+            $this->signature = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_signature_image);
+        }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
     public function send_email_of_registration(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $message_instance = new Message();

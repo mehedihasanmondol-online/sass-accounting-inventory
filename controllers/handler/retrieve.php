@@ -10,7 +10,6 @@
             $result = array();
             if ($member_id){
                 $request_instance->update_properties_by_member_id($user_id);
-
                 $result = $request_instance->user_info($request_instance->user_id);
 
             }

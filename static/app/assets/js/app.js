@@ -4793,9 +4793,10 @@ app.controller("edit_customer_vendor",['$scope','$http','$rootScope','service','
 app.controller("profile",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     Models.get_basic_info($http,$rootScope,function () {
 
+        $scope.logged_member_id = Models.logged_user($rootScope).member_id || '';
+        $routeParams.member_id = $routeParams.member_id || $scope.logged_member_id;
         Models.request_sender($http,"get","controller_info",function (data) {
             $scope.user = data;
-            // console.log(data);
             // reformat joining date for date picker
             let joining_date = $scope.user.joining_date;
             let split = joining_date.split(" ");

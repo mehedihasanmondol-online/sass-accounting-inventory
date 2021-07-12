@@ -55,8 +55,8 @@ class AdminView extends Admin {
         $this->second_contact = "admins.second_contact";
         $this->joining_date = "admins.joining_date";
         $this->basic_salary = "admins.basic_salary";
-        $this->designation = "system_designers.designation as designation_id ";
-        $this->blood_group = "system_designers.blood_group as blood_group_id";
+        $this->designation = "admins.designation as designation_id ";
+        $this->blood_group = "admins.blood_group as blood_group_id";
         $this->address = "admins.address";
         $this->active = "admins.active";
         $this->maximum_device_allow = "admins.maximum_device_allow";
