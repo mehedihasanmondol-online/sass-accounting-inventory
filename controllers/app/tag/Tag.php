@@ -92,14 +92,17 @@ class Tag
     public function get_tags($type=""){
         $debugger_instance = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new System\Tag\Model\TagListView());
-        $sql = "";
-        $data = array();
+        $sql = " where active=:active ";
+        $data = array(
+            ":active" => 1
+        );
         if ($type){
-            $sql .= " where type = :type";
+            $sql .= " and type = :type ";
             $data[':type'] = $type;
         }
         $result = $this->assistant->crud->retriever("tags",$columns,$sql,$data,true);
         $debugger_instance->data = $result;
+        $debugger_instance->status = 1;
         return $debugger_instance;
     }
 

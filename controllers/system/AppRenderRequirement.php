@@ -86,7 +86,7 @@ class AppRenderRequirement
         $this->logged_user = $profile_instance->controller_info($this->logged_user_id);
         $this->logged_branch_id = $client_instance->logged_branch_id();
         $this->logged_branch = $branch_instance->get($this->logged_branch_id);
-        $this->branches = $branch_instance->branches()['find_data'];
+        $this->branches = $branch_instance->branches()->data;
         return true;
     }
 

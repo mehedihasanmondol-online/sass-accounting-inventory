@@ -38,16 +38,12 @@ class Branch
     }
 
     function branches($columns="*"){
+        $debugger_instance = new Debugger();
         $client_instance = new Client();
         if ($columns == "*"){
             $columns = "branches.*,controllers.name as incharge_person_name";
         }
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "find_data" => array(),
-            "messages" => array()
-        );
+
         try{
             $sql = "left join controllers on controllers.user_id = branches.incharge_person 
                  where branches.active != :active";
@@ -76,12 +72,12 @@ class Branch
             }
 
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
-            $return_object['find_data'] = $branches;
-            $return_object['status'] = 1;
+            $debugger_instance->data = $branches;
+            $debugger_instance->status = 1;
         }catch (Exception $exception){
-            $return_object['errors'][] = $exception->getMessage();
+            $debugger_instance->add_error($exception->getMessage());
         }
-        return $return_object;
+        return $debugger_instance;
 
 
     }

@@ -6,7 +6,6 @@
  * Time: 8:00 PM
  */
 
-use App\Profile\Model;
 class Profile
 {
     private $model;
@@ -18,12 +17,28 @@ class Profile
     public $email = "";
     public $password = "";
     public $type = "";
+    public $active = 0;
 
-    public function __construct($connection)
+    public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\Profile\Model\Profile();
     }
+    public function update_properties_by_member_id($member_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
+        $sql = "
+        where profiles.member_id = :member_id ";
+        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":member_id" => $member_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
+    }
+
+
 
     public function controller_info($user_id,$member_id = false){
         $id_information_instance = new IdInformation();
@@ -177,4 +192,20 @@ class Profile
         return $result;
     }
 
+    public function enrol_requirement($profile_type){
+        $debugger = new Debugger();
+        $menu_instance = new Menu();
+        $page_component_instance = new PageComponent();
+        $branch_instance = new Branch();
+        $estimate_access_menus = $menu_instance->estimated_access_menus($profile_type);
+        $debugger->data['access_menus'] = $estimate_access_menus;
+        $debugger->data['permission_branches'] = $branch_instance->branches("branches.branch_id,branches.name")->data;
+
+        $debugger->data['permission_parts'] = $page_component_instance->get_components();
+        $debugger->status = 1;
+        return $debugger;
+    }
+    public function profile_info(){
+
+    }
 }

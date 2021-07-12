@@ -16,6 +16,7 @@ class Profile implements \ModelInterface
     public $email = "";
     public $password = "";
     public $type = "";
+    public $active = "";
     public function get_schema()
     {
         // TODO: Implement get_schema() method.
@@ -23,5 +24,17 @@ class Profile implements \ModelInterface
     public function table_name()
     {
         // TODO: Implement table_name() method.
+    }
+}
+
+class ProfileView extends Profile {
+    public function __construct()
+    {
+        $this->member_id = "profiles.member_id";
+        $this->user_id = "profiles.user_id";
+        $this->type = "profiles.type";
+        $this->email = "profiles.email";
+        $this->mobile = "profiles.mobile";
+        $this->active = "profiles.active";
     }
 }

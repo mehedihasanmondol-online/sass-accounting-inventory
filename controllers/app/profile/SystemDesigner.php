@@ -1,0 +1,235 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/12/2021
+ * Time: 11:51 AM
+ */
+
+class SystemDesigner extends Profile
+{
+    public $model;
+    public $assistant;
+
+    public $user_id = "";
+    public $name = "";
+    public $second_contact = "";
+    public $joining_date = "";
+    public $basic_salary = "";
+    public $designation = "";
+    public $blood_group = "";
+    public $address = "";
+    public $active = "";
+    public $maximum_device_allow = "";
+    public $nid = "";
+    public $signature = "";
+    public $login_schedule_switch = "";
+    public $signature_switch = "";
+    public $time = "";
+    public $image = "";
+    public $login_schedule = "";
+    public $generated_password = "";
+
+    public function __construct($connection=null)
+    {
+        parent::__construct($connection);
+        $this->model = new App\Admin\Model\Admin();
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
+        $sql = "left join admins on admins.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = profiles.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = profiles.blood_group 
+        where profiles.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+    }
+
+    public function get_system_designer(){
+        $properties = get_object_vars($this);
+        unset($properties['model']);
+        unset($properties['assistant']);
+        unset($properties['password']);
+        unset($properties['generated_password']);
+        return $properties;
+    }
+
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// create profile
+                $this->type = "system_designer";
+                $save_profile = parent::create($this->type);
+                if (!$save_profile){
+                    $debugger_instance->add_error("Profile data save failed");
+                }
+                //save system designer
+                $save = $this->assistant->crud->creator("system_designers",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                if (!$save){
+                    $debugger_instance->add_error("System designer data save failed");
+                }
+                $mail_send = $this->send_email_of_registration();
+                if (!$mail_send->status){
+                    $debugger_instance->merge_issues_from_other($mail_send);
+                }
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function send_email_of_registration(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $message_instance = new Message();
+        $server_instance = new Server();
+        $debugger_instance = new Debugger();
+        try{
+            $mobile_number = $this->mobile;
+            $password = $this->generated_password;
+            $from_info = array(
+                "email" => "mahadirahman23@gmail.com",
+                "name" => "Mahadi hasan"
+            );
+
+            $from_info['name'] = $setting_instance->company_name or $from_info['email'];
+            $from_info['email'] = $setting_instance->email or $from_info['name'];
+            $to_info = array(
+                "email" => "mhnoyonmondol@gmail.com",
+                "name" => "Noyon mondol"
+            );
+            $server_name = $_SERVER['SERVER_NAME'];
+            $subject = "System designer alert!";
+            $message = "<h1>Login information for $server_name</h1>";
+            $message .= "<table border='1px'>";
+            $message .= "<tr>";
+            $message .= "<td>Mobile number</td>";
+            $message .= "<td>$mobile_number</td>";
+            $message .= "</tr>";
+            $message .= "<tr>";
+            $message .= "<td>Password</td>";
+            $message .= "<td>$password</td>";
+            $message .= "</tr>";
+            $message .= "</table>";
+            $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message);
+            if (!$send_mail){
+                $debugger_instance->add_error("Private mail send fail");
+            }
+            // send alternative mail
+            if ($server_instance->is_online_host()){
+                $to_info = array(
+                    "email" => "bizcare24@gmail.com",
+                    "name" => "Shayaduzzaman"
+                );
+                $send_mail = $message_instance->mail_sender($from_info,$to_info,$subject,$message);
+                if (!$send_mail){
+                    $debugger_instance->add_error("Alternative private mail send fail");
+                }
+            }
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error( "Private mail send fail for ".$exception->getMessage());
+        }
+        if (!$debugger_instance->issue_found()){
+            $debugger_instance->status = 1;
+        }
+        return $debugger_instance;
+    }
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'name'                  => 'required',
+//            'member_id'             => 'required',
+            'email'                 => 'required|email',
+            'mobile'                => 'required|integer|min:10',
+            'designation'           => 'required',
+            'password'              => 'required|min:8',
+            'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
+        ];
+        $validation = $validation_instance->validate($rules);
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $string_instance = new StringAction();
+
+        $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
+        $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
+        $this->email = $_REQUEST['email'] ?? $this->email;
+        $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;
+        $this->joining_date = $_REQUEST['joining_date'] ?? $this->joining_date;
+        $this->basic_salary = $_REQUEST['basic_salary'] ?? $this->basic_salary;
+        $this->blood_group = $_REQUEST['blood_group'] ?? $this->blood_group;
+        $this->address = $_REQUEST['address'] ?? $this->address;
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->login_schedule_switch = $_REQUEST['login_schedule_switch'] ?? $this->login_schedule_switch;
+        $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;
+        $this->login_schedule = json_encode($this->login_schedule);
+        $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
+
+
+        /// password encripted by md5
+        $this->password = $string_instance->password_generator();
+        $this->generated_password = $this->password;
+        $this->password = md5($this->password);
+        return true;
+    }
+
+}

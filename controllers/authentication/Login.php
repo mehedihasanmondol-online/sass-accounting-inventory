@@ -40,7 +40,7 @@ class Login
                 ":delete" => 2,
             );
             $expected_columns = "*";
-            $find = $this->assistant->crud->retriever("controllers",$expected_columns,$sql,$data);
+            $find = $this->assistant->crud->retriever("profiles",$expected_columns,$sql,$data);
 
             if ($find){
                 $active = $find['active'];
@@ -52,6 +52,20 @@ class Login
                         $number_assistant = new NumberAction();
                         $string_assistant = new StringAction();
                         $id_generator = new IdInformation();
+                        $user_type = $find['type'];
+                        $user_info = array();
+                        if ($user_type == "admin"){
+                            $admin_instance = new Admin($this->assistant->crud->connection);
+                            $admin_instance->update_properties($user_id);
+                            $user_info = $admin_instance->get_admin();
+                        }
+                        elseif($user_type == "system_designer"){
+                            $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
+                            $system_designer_instance->update_properties($user_id);
+                            $user_info = $system_designer_instance->get_system_designer();
+                        }
+                        $find['login_schedule_switch'] = $user_info['login_schedule_switch'] ?? 0;
+
                         /// check login schedule
                         if ($find['login_schedule_switch']){
                             $schedules = json_decode($find['login_schedule'],true);
@@ -128,7 +142,8 @@ class Login
                         //assign device ip address
                         try{
                             $device = new Device();
-                            $device_id = $device->assign_device();
+                            $device->update_properties($user_id);
+                            $device_id = $device->id;
                             if ($device_id){
                                 $debugger_instance->status = 1;
 

@@ -1,0 +1,65 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/12/2021
+ * Time: 11:49 AM
+ */
+
+namespace App\SystemDesigner\Model;
+
+
+class SystemDesigner implements \ModelInterface
+{
+    public $id = "";
+    public $user_id = "";
+    public $name = "";
+    public $second_contact = "";
+    public $joining_date = "";
+    public $basic_salary = "";
+    public $designation = "";
+    public $blood_group = "";
+    public $address = "";
+    public $active = "";
+    public $maximum_device_allow = "";
+    public $nid = "";
+    public $signature = "";
+    public $login_schedule_switch = "";
+    public $signature_switch = "";
+    public $time = "";
+    public $image = "";
+    public $login_schedule = "";
+
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class SystemDesignerView extends SystemDesigner {
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->name = "system_designers.name";
+        $this->second_contact = "system_designers.second_contact";
+        $this->joining_date = "system_designers.joining_date";
+        $this->basic_salary = "system_designers.basic_salary";
+        $this->designation = "system_designers.designation";
+        $this->blood_group = "system_designers.blood_group";
+        $this->address = "system_designers.address";
+        $this->active = "system_designers.active";
+        $this->maximum_device_allow = "system_designers.maximum_device_allow";
+        $this->nid = "system_designers.nid";
+        $this->signature = "system_designers.signature";
+        $this->login_schedule_switch = "system_designers.login_schedule_switch";
+        $this->signature_switch = "system_designers.signature_switch";
+        $this->signature_switch = "system_designers.signature_switch";
+        $this->time = "system_designers.time";
+        $this->image = "system_designers.image";
+        $this->login_schedule = "system_designers.login_schedule";
+    }
+}

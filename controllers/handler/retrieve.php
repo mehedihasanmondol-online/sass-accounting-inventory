@@ -7,7 +7,22 @@
         }
         function controller_info($user_id,$member_id = false){
             $request_instance = new Profile();
-            return $request_instance->controller_info($user_id,$member_id);
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($member_id);
+                if ($request_instance->type == "admin"){
+                    $admin_instance = new Admin($request_instance->assistant->crud->connection);
+                    $admin_instance->update_properties($request_instance->user_id);
+                    $result = $admin_instance->get_admin();
+                }
+                elseif ($request_instance->type == "system_designer"){
+                    $system_designer_instance = new SystemDesigner($request_instance->assistant->crud->connection);
+                    $system_designer_instance->update_properties($request_instance->user_id);
+                    $result = $system_designer_instance->get_system_designer();
+                }
+
+            }
+            return $result;
         }
         function simple_controller_info($user_id,$columns="*"){
             $sql = "where user_id = :user_id";
@@ -228,42 +243,8 @@
             return $return_object;
         }
         function controller_enrol_basic_info($controller_type,$connection = null){
-            $return_object = array(
-                "status" => 1,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $original_connection = $this->common->connection;
-            if ($connection){
-                $this->common->connection = $connection;
-            }
-            try{
-                $next_member_id_info = $this->next_member_id($controller_type,$this->common->connection);
-                if ($next_member_id_info['status']){
-                    $return_object['member_id'] = $next_member_id_info['member_id'];
-                    $return_object['last_amount'] = $next_member_id_info['last_amount'];
-                }
-                else{
-                    $return_object['errors'][]  = "Member id not generated";
-                }
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Member id failed for ".$exception->getMessage();
-            }
-
-            $this->initial_data->connection = $this->common->connection;
-            $estimate_access_menus = $this->initial_data->estimated_access_menus($controller_type);
-            $return_object['access_menus'] = $estimate_access_menus;
-            $branches = array();
-            $branches_data = $this->branches("branch_id,name");
-            if (isset($branches_data['find_data'])){
-                $branches = $branches_data['find_data'];
-            }
-
-            $return_object['permission_branches'] = $branches;
-            $return_object['permission_parts'] = $this->initial_data->admin_permission_parts();
-
-            $this->common->connection = $original_connection;
-            return $return_object;
+            $profile_instance = new Profile();
+            return $profile_instance->enrol_requirement($controller_type)->conclusion();
         }
         function check_otp_send_exist(){
             $return_object = array(

@@ -29,15 +29,13 @@ class Message
                 if (!isset($to_info['email'])){
                     throw new Exception("To email not set");
                 }
-//                    if (!isset($to_info['name'])){
-//                        throw new Exception("To name not set");
-//                    }
             }
             if (!$message){
                 throw new Exception("Message not set");
             }
             try{
                 $response_code = $this->third_party_mail_sender($from_info,$to_info,$subject,$message);
+
             }catch (Exception $exception){
                 throw new Exception("Mail send failed of third party for ".$exception->getMessage());
             }

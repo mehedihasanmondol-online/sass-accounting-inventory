@@ -578,7 +578,7 @@ class other{
                 "errors" => array(),
                 "messages" => array()
             );
-            $common = $this->common;
+            $common = new common();
 
             $db_schema = $common->get_db_tables_schema($common->connection);
             $truncate_tables = array();

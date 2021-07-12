@@ -18,7 +18,6 @@ class Access implements \ModelInterface
     public $user_id = "";
     public $time = "";
     public $active = 0;
-    public $assigned = 0;
 
     public function get_schema()
     {
