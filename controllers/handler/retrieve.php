@@ -9,17 +9,9 @@
             $request_instance = new Profile();
             $result = array();
             if ($member_id){
-                $request_instance->update_properties_by_member_id($member_id);
-                if ($request_instance->type == "admin"){
-                    $admin_instance = new Admin($request_instance->assistant->crud->connection);
-                    $admin_instance->update_properties($request_instance->user_id);
-                    $result = $admin_instance->get_admin();
-                }
-                elseif ($request_instance->type == "system_designer"){
-                    $system_designer_instance = new SystemDesigner($request_instance->assistant->crud->connection);
-                    $system_designer_instance->update_properties($request_instance->user_id);
-                    $result = $system_designer_instance->get_system_designer();
-                }
+                $request_instance->update_properties_by_member_id($user_id);
+
+                $result = $request_instance->user_info($request_instance->user_id);
 
             }
             return $result;

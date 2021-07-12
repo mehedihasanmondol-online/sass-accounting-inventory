@@ -47,6 +47,7 @@ class Device
         $dd = new DeviceDetector($userAgent);
 
         $dd->parse();
+        $this->user_id = $user_id;
         if (!$dd->isBot()) {
             $clientInfo = $dd->getClient();
             $osInfo = $dd->getOs();
@@ -60,6 +61,7 @@ class Device
             $this->client_type = $clientInfo['type'];
             $this->client_name = $clientInfo['name'];
             $this->ip = $ip;
+
         }
         $this->time = $this->assistant->time->current_time_stamp();
 
@@ -68,7 +70,7 @@ class Device
                         type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
                         active != :delete";
         $data = array(
-            ":user_id" => $user_id,
+            ":user_id" => $this->user_id,
             ":ip" => $this->ip,
             ":name" => $this->name,
             ":brand_name" => $this->brand_name,
@@ -87,6 +89,10 @@ class Device
         }
         if ($result){
             $this->assigned = 1;
+        }
+
+        else{
+            $this->active = 1;
         }
 
         return true;

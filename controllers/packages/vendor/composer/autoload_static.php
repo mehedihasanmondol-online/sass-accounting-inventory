@@ -193,6 +193,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SystemDesigner' => __DIR__ . '/../..' . '/../app/profile/SystemDesigner.php',
         'System\\Access\\Model\\Access' => __DIR__ . '/../..' . '/../../models/system/Access.php',
         'System\\Access\\Model\\AccessView' => __DIR__ . '/../..' . '/../../models/system/Access.php',
+        'System\\Device\\Model\\Device' => __DIR__ . '/../..' . '/../../models/system/Device.php',
+        'System\\Device\\Model\\DeviceView' => __DIR__ . '/../..' . '/../../models/system/Device.php',
         'System\\LastUpdate\\Model\\LastUpdate' => __DIR__ . '/../..' . '/../../models/system/LastUpdate.php',
         'System\\LastUpdate\\Model\\LastUpdateView' => __DIR__ . '/../..' . '/../../models/system/LastUpdate.php',
         'System\\Setting\\Model\\AppRenderRequirement' => __DIR__ . '/../..' . '/../../models/system/AppRenderRequirement.php',

@@ -4795,7 +4795,7 @@ app.controller("profile",['$scope','$http','$rootScope','service','$location','$
 
         Models.request_sender($http,"get","controller_info",function (data) {
             $scope.user = data;
-            console.log(data);
+            // console.log(data);
             // reformat joining date for date picker
             let joining_date = $scope.user.joining_date;
             let split = joining_date.split(" ");

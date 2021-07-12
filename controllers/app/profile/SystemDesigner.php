@@ -29,6 +29,8 @@ class SystemDesigner extends Profile
     public $image = "";
     public $login_schedule = "";
     public $generated_password = "";
+    public $designation_id = "";
+    public $blood_group_id = "";
 
     public function __construct($connection=null)
     {
@@ -38,10 +40,10 @@ class SystemDesigner extends Profile
     }
 
     public function update_properties($user_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
-        $sql = "left join admins on admins.user_id = profiles.user_id 
-        left join tags as designation_tag on designation_tag.id = profiles.designation 
-        left join tags as blood_group_tag on blood_group_tag.id = profiles.blood_group 
+        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerView());
+        $sql = "left join system_designers on system_designers.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = system_designers.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = system_designers.blood_group 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
             ":user_id" => $user_id

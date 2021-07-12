@@ -40,6 +40,14 @@ class Admin implements \ModelInterface
     }
 }
 class AdminView extends Admin {
+    public $designation_id = "designation_tag.tag as designation";
+    public $blood_group_id = "blood_group_tag.tag as blood_group";
+
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+    public $type = "profiles.type";
+
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
@@ -47,8 +55,8 @@ class AdminView extends Admin {
         $this->second_contact = "admins.second_contact";
         $this->joining_date = "admins.joining_date";
         $this->basic_salary = "admins.basic_salary";
-        $this->designation = "admins.designation";
-        $this->blood_group = "admins.blood_group";
+        $this->designation = "system_designers.designation as designation_id ";
+        $this->blood_group = "system_designers.blood_group as blood_group_id";
         $this->address = "admins.address";
         $this->active = "admins.active";
         $this->maximum_device_allow = "admins.maximum_device_allow";

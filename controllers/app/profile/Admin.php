@@ -42,8 +42,8 @@ class Admin extends Profile
     public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
         $sql = "left join admins on admins.user_id = profiles.user_id 
-        left join tags as designation_tag on designation_tag.id = profiles.designation 
-        left join tags as blood_group_tag on blood_group_tag.id = profiles.blood_group 
+        left join tags as designation_tag on designation_tag.id = system_designers.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = system_designers.blood_group 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
             ":user_id" => $user_id
@@ -96,6 +96,12 @@ class Admin extends Profile
             if ($mobile_exist){
                 $debugger_instance->add_message("Mobile number already used");
             }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -108,6 +114,7 @@ class Admin extends Profile
                 if (!$save_admin){
                     $debugger_instance->add_error("Profile data save failed");
                 }
+
                 //save admin
                 $save = $this->assistant->crud->creator("admins",$this->assistant->crud->prepare_insert_data($this->model,$this));
                 if (!$save){
@@ -181,6 +188,43 @@ class Admin extends Profile
             }
         }
         return true;
+    }
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+        //upload nid image
+        $upload_nid = $file_instance->image_uploader("nid",$this->type."nid","no_image");
+        if ($upload_nid->status){
+            $upload_data = $upload_nid->data;
+            $this->nid = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_nid);
+        }
+
+        //upload profile image
+        $upload_profile_image = $file_instance->image_uploader("image",$this->type."profile",'profile');
+        if ($upload_profile_image->status){
+            $upload_data = $upload_profile_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_profile_image);
+        }
+        //upload signature image
+        $upload_signature_image = $file_instance->image_uploader("signature",$this->type."signature",'no_image');
+        if ($upload_signature_image->status){
+            $upload_data = $upload_signature_image->data;
+            $this->signature = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_signature_image);
+        }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
     }
 
 

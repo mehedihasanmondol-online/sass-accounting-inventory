@@ -5,10 +5,14 @@
     use Ifsnop\Mysqldump as IMysqldump;
 
 class other{
+        public $common;
+        public function __construct()
+        {
+            $this->common = new common();
+        }
 
 
-
-        function install(){
+    function install(){
             $db_host = $db_name = $db_user_name = $db_password = null;
             extract($_REQUEST);
             $return_object = array(
@@ -1057,6 +1061,7 @@ class other{
         }
 
         function logout(){
+
             $return_object = array(
                 "status" => 1,
                 "errors" => array(),

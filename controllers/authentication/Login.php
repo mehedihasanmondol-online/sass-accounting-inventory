@@ -52,18 +52,9 @@ class Login
                         $number_assistant = new NumberAction();
                         $string_assistant = new StringAction();
                         $id_generator = new IdInformation();
-                        $user_type = $find['type'];
-                        $user_info = array();
-                        if ($user_type == "admin"){
-                            $admin_instance = new Admin($this->assistant->crud->connection);
-                            $admin_instance->update_properties($user_id);
-                            $user_info = $admin_instance->get_admin();
-                        }
-                        elseif($user_type == "system_designer"){
-                            $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
-                            $system_designer_instance->update_properties($user_id);
-                            $user_info = $system_designer_instance->get_system_designer();
-                        }
+                        $profile_instance = new Profile($this->assistant->crud->connection);
+
+                        $user_info = $profile_instance->user_info($user_id);
                         $find['login_schedule_switch'] = $user_info['login_schedule_switch'] ?? 0;
 
                         /// check login schedule
@@ -143,6 +134,10 @@ class Login
                         try{
                             $device = new Device();
                             $device->update_properties($user_id);
+                            if (!$device->id){
+                                $device->assign();
+                                $device->update_properties($user_id);
+                            }
                             $device_id = $device->id;
                             if ($device_id){
                                 $debugger_instance->status = 1;

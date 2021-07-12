@@ -62,11 +62,8 @@ class FileAction
     }
 
     function image_uploader($input_name,$prefix,$default=''){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
+        $debugger_instance = new Debugger();
+
         /// if expected file missing or empty
         if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
             $default_image = $this->default_image($default);
@@ -74,19 +71,19 @@ class FileAction
                 $data = array(
                     "file_path" => $default_image
                 );
-                $return_object['status'] = 1;
-                $return_object['upload_data'] = $data;
+                $debugger_instance->status = 1;
+                $debugger_instance->data = $data;
             }
-            return $return_object;
+            return $debugger_instance;
         }
 
         $directory = "media/images/".date("Y/m/d");
-        $date_root = project_root.$directory;
+        $date_root = PROJECT_ROOT.$directory;
         if (!file_exists($date_root)){
             $status = mkdir($date_root,0777,true);
             if (!$status){
-                $return_object['errors'][] = "Folder not created";
-                return $return_object;
+                $debugger_instance->add_error("Folder not created");
+                return $debugger_instance;
             }
         }
         $storage = new \Upload\Storage\FileSystem($date_root);
@@ -115,7 +112,7 @@ class FileAction
         $data = array(
             'file_path'  => $directory."/".$file->getNameWithExtension(),
         );
-        $this->compress_image(project_root.$data['file_path'],project_root.$data['file_path']);
+        $this->compress_image(PROJECT_ROOT.$data['file_path'],PROJECT_ROOT.$data['file_path']);
 
         // Try to upload file
         try {
@@ -124,13 +121,13 @@ class FileAction
         } catch (\Exception $e) {
             // Fail!
             $errors = $file->getErrors();
-            $return_object['errors'][] = $errors;
+            $debugger_instance->add_error($errors);
         }
-        if (!$return_object['errors']){
-            $return_object['status'] = 1;
-            $return_object['upload_data'] = $data;
+        if (!$debugger_instance->issue_found()){
+            $debugger_instance->status = 1;
+            $debugger_instance->data = $data;
         }
-        return $return_object;
+        return $debugger_instance;
     }
     function multiple_image_uploader($input_name,$prefix,$default=''){
         $return_object = array(

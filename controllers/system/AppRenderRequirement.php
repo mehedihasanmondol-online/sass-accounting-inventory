@@ -83,10 +83,17 @@ class AppRenderRequirement
         $this->document_types = $document_instance->document_types();
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
-        $this->logged_user = $profile_instance->controller_info($this->logged_user_id);
         $this->logged_branch_id = $client_instance->logged_branch_id();
         $this->logged_branch = $branch_instance->get($this->logged_branch_id);
         $this->branches = $branch_instance->branches()->data;
+
+        $this->logged_user = $profile_instance->user_info($this->logged_user_id);
+
+
+
+
+
+
         return true;
     }
 

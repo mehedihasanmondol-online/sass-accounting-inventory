@@ -37,6 +37,19 @@ class Profile
         }
         return true;
     }
+    public function update_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
+        $sql = "
+        where profiles.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
+    }
 
 
 
@@ -205,7 +218,20 @@ class Profile
         $debugger->status = 1;
         return $debugger;
     }
-    public function profile_info(){
+    public function user_info($user_id){
+        $user_info = array();
+        $this->update_properties($user_id);
 
+        if ($this->type == "admin"){
+            $admin_instance = new Admin($this->assistant->crud->connection);
+            $admin_instance->update_properties($user_id);
+            $user_info = $admin_instance->get_admin();
+        }
+        elseif($this->type == "system_designer"){
+            $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
+            $system_designer_instance->update_properties($user_id);
+            $user_info = $system_designer_instance->get_system_designer();
+        }
+        return $user_info;
     }
 }

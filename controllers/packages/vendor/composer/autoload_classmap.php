@@ -62,6 +62,8 @@ return array(
     'SystemDesigner' => $baseDir . '/../app/profile/SystemDesigner.php',
     'System\\Access\\Model\\Access' => $baseDir . '/../../models/system/Access.php',
     'System\\Access\\Model\\AccessView' => $baseDir . '/../../models/system/Access.php',
+    'System\\Device\\Model\\Device' => $baseDir . '/../../models/system/Device.php',
+    'System\\Device\\Model\\DeviceView' => $baseDir . '/../../models/system/Device.php',
     'System\\LastUpdate\\Model\\LastUpdate' => $baseDir . '/../../models/system/LastUpdate.php',
     'System\\LastUpdate\\Model\\LastUpdateView' => $baseDir . '/../../models/system/LastUpdate.php',
     'System\\Setting\\Model\\AppRenderRequirement' => $baseDir . '/../../models/system/AppRenderRequirement.php',

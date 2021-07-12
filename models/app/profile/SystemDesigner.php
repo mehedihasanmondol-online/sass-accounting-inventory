@@ -9,6 +9,8 @@
 namespace App\SystemDesigner\Model;
 
 
+use App\Profile\Model\Profile;
+
 class SystemDesigner implements \ModelInterface
 {
     public $id = "";
@@ -41,6 +43,14 @@ class SystemDesigner implements \ModelInterface
 }
 
 class SystemDesignerView extends SystemDesigner {
+    public $designation_id = "designation_tag.tag as designation";
+    public $blood_group_id = "blood_group_tag.tag as blood_group";
+
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+    public $type = "profiles.type";
+
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
@@ -48,8 +58,8 @@ class SystemDesignerView extends SystemDesigner {
         $this->second_contact = "system_designers.second_contact";
         $this->joining_date = "system_designers.joining_date";
         $this->basic_salary = "system_designers.basic_salary";
-        $this->designation = "system_designers.designation";
-        $this->blood_group = "system_designers.blood_group";
+        $this->designation = "system_designers.designation as designation_id ";
+        $this->blood_group = "system_designers.blood_group as blood_group_id";
         $this->address = "system_designers.address";
         $this->active = "system_designers.active";
         $this->maximum_device_allow = "system_designers.maximum_device_allow";
@@ -63,3 +73,4 @@ class SystemDesignerView extends SystemDesigner {
         $this->login_schedule = "system_designers.login_schedule";
     }
 }
+
