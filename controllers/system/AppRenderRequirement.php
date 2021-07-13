@@ -69,7 +69,8 @@ class AppRenderRequirement
         $document_instance = new Document();
         $bank_cash_instance = new BankCash();
         $profile_instance = new Profile($this->assistant->crud->connection);
-        $branch_instance = new Branch();
+        $branch_instance = new Branch($this->assistant->crud->connection);
+        $last_update_instance = new LastUpdate($this->assistant->crud->connection);
 
 
         $this->is_main_domain = $client_instance->is_main_domain();
@@ -84,11 +85,16 @@ class AppRenderRequirement
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
         $this->logged_branch_id = $client_instance->logged_branch_id();
-        $this->logged_branch = $branch_instance->get($this->logged_branch_id);
+
+        $branch_instance->update_properties($this->logged_branch_id);
+        $this->logged_branch = $branch_instance->get_branch();
+
         $this->branches = $branch_instance->branches()->data;
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
+        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id);
+        $all_info['last_activate_branch'] = $last_update_instance->value;
 
 
 

@@ -13,6 +13,9 @@
                 $result = $request_instance->user_info($request_instance->user_id);
 
             }
+            else{
+                $result = $request_instance->user_info($user_id);
+            }
             return $result;
         }
         function simple_controller_info($user_id,$columns="*"){
@@ -326,12 +329,16 @@
             return $return_object;
         }
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "find_data" => array(),
-                "messages" => array()
-            );
+            $result = array();
+            $query_data = $_REQUEST['query_data'] ?? array();
+            if ($table_name == "admins"){
+                $admin_instance = new Admin();
+                $result = $admin_instance->get_admins(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
+
             /// for extra ordinary option
 //            $from_main_db = false;
 //            $sub_domain_info = array();
@@ -1060,7 +1067,7 @@
 //            else{
 //                $return_object['errors'][] = "Query info empty!";
 //            }
-            return $return_object;
+            return $result;
         }
 
 
@@ -6908,7 +6915,7 @@
         }
         function branches($columns="*",$connection_object=null){
             $branch_instance = new Branch();
-            return $branch_instance->branches($columns);
+            return $branch_instance->branches()->conclusion();
 
 
         }

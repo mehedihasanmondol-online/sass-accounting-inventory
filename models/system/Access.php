@@ -38,3 +38,10 @@ class AccessView extends Access {
         $this->active = "accesses.active";
     }
 }
+class AccessListView extends Access {
+    public function __construct()
+    {
+        $this->value = "accesses.value";
+        $this->user_id = "accesses.user_id";
+    }
+}

@@ -70,3 +70,15 @@ class AdminView extends Admin {
         $this->login_schedule = "admins.login_schedule";
     }
 }
+class AdminListView extends Admin {
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->name = "admins.name";
+        $this->image = "admins.image";
+    }
+}

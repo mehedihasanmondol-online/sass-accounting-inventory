@@ -38,10 +38,10 @@ class Setting
             $query_labels[] = "software_".$key;
         }
 
-        $sql = "where type_option = :type_option and (source = :source or source is null)  and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
+        $sql = "where type_option = :type_option and (user_id = :user_id or user_id is null)  and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
         $sql_data = array(
             ":type_option" => "",
-            ":source" => "",
+            ":user_id" => "",
         );
 
         $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView);

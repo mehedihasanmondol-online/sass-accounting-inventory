@@ -15,7 +15,7 @@ class LastUpdate implements \ModelInterface
     public $type = "";
     public $type_option = "";
     public $value = "";
-    public $user_row_id = "";
+    public $user_id = "";
     public $device = "";
     public $source = "";
     public $time = "";
@@ -36,7 +36,7 @@ class LastUpdateView extends LastUpdate{
         $this->value = "last_updates.value";
         $this->type = "last_updates.type";
         $this->type_option = "last_updates.type_option";
-        $this->user_row_id = "last_updates.user_row_id";
+        $this->user_id = "last_updates.user_id";
         $this->device = "last_updates.device";
 
     }

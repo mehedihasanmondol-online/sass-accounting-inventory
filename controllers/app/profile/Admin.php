@@ -40,6 +40,7 @@ class Admin extends Profile
     }
 
     public function update_properties($user_id){
+        $access_instance = new Access($this->assistant->crud->connection);
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
         $sql = "left join admins on admins.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
@@ -52,6 +53,10 @@ class Admin extends Profile
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->login_schedule = json_decode($this->login_schedule);
+        $this->access_menus = $access_instance->get_accesses($this->user_id,"access_menu","admin");
+        $this->access_page_components = $access_instance->get_accesses($this->user_id,"permission_part","admin");
+        $this->access_branches = $access_instance->get_accesses($this->user_id,"permission_branch","admin");
 
         return true;
     }
@@ -61,7 +66,30 @@ class Admin extends Profile
         unset($properties['model']);
         unset($properties['assistant']);
         unset($properties['password']);
+
         return $properties;
+    }
+
+    public function get_admins($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
+        $sql = " left join profiles on profiles.user_id = admins.user_id 
+         where  (profiles.mobile like :mobile or admins.name like :name) and admins.active != :delete";
+        $data = array(
+            ":mobile" => "%".$search_keyword."%",
+            ":name" => "%".$search_keyword."%",
+            ":delete" => 2,
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $result = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
     }
 
     public function add(){
@@ -141,6 +169,9 @@ class Admin extends Profile
         }
 
         return $debugger_instance;
+    }
+    public function update(){
+        
     }
     public function save_access_menu(){
 

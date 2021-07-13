@@ -30,7 +30,7 @@ class Access
     }
     public function update_properties($user_id,$type,$type_option,$value,$active=0){
         $columns = $this->assistant->crud->columns_by_model(new System\Access\Model\AccessView());
-        $sql = "where type = :type  and type_option = :type_option  and user_row_id = :user_row_id and value = :value ";
+        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id and value = :value ";
         $data = array(
             ":type" => $type,
             ":type_option" => $type_option,
@@ -56,6 +56,19 @@ class Access
             $this->time = $time_instance->current_time_stamp();
         }
         return true;
+
+    }
+
+    public function get_accesses($user_id,$type,$type_option){
+        $columns = $this->assistant->crud->columns_by_model(new System\Access\Model\AccessListView());
+        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id ";
+        $data = array(
+            ":type" => $type,
+            ":type_option" => $type_option,
+            ":user_id" => $user_id,
+        );
+        $result = $this->assistant->crud->retriever("accesses",$columns,$sql,$data,true);
+        return $result;
 
     }
 

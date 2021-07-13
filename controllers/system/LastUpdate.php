@@ -6,7 +6,6 @@
  * Time: 10:20 AM
  */
 
-use System\LastUpdate\Model;
 class LastUpdate
 {
     public $model;
@@ -15,7 +14,7 @@ class LastUpdate
     public $type = "";
     public $type_option = "";
     public $value = 0;
-    public $user_row_id = "";
+    public $user_id = "";
     public $device = "";
     public $source = "";
     public $time = "";
@@ -28,7 +27,7 @@ class LastUpdate
         $this->assistant = new CommonAssistant($connection);
 
     }
-    public function update_properties($type,$type_option="",$user_row_id="",$device=""){
+    public function update_properties($type,$type_option="",$user_id="",$device=""){
         $columns = $this->assistant->crud->columns_by_model(new System\LastUpdate\Model\LastUpdateView());
         $sql = "where type = :type ";
         $data = array(
@@ -38,9 +37,9 @@ class LastUpdate
             $sql .= " and type_option = :type_option ";
             $data[':type_option'] = $type_option;
         }
-        if ($user_row_id){
-            $sql .= " and user_row_id = :user_row_id ";
-            $data[':user_row_id'] = $user_row_id;
+        if ($user_id){
+            $sql .= " and user_id = :user_id ";
+            $data[':user_id'] = $user_id;
         }
         if ($device){
             $sql .= " and device = :device ";
@@ -60,7 +59,7 @@ class LastUpdate
             $this->assigned = 0;
             $this->type = $type;
             $this->type_option = $type_option;
-            $this->user_row_id = $user_row_id;
+            $this->user_id = $user_id;
             $this->device = $device;
             $this->time = $time_instance->current_time_stamp();
         }
@@ -86,7 +85,7 @@ class LastUpdate
     }
     public function update(){
         $result = false;
-        $sql = "where type=:type and type_option=:type_option and user_row_id=:user_row_id and device=:device";
+        $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
         $save = $this->assistant->crud->modifier("last_updates",$sql,array(
             'updates' => array(
                 "value" => $this->value
@@ -95,7 +94,7 @@ class LastUpdate
                 ":type" => $this->type,
                 ":type_option" => $this->type_option,
                 ":device" => $this->device,
-                ":user_row_id" => $this->user_row_id,
+                ":user_id" => $this->user_id,
             )
         ));
         if ($save){

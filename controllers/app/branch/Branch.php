@@ -10,68 +10,92 @@ class Branch
 {
     public $model;
     public $assistant;
-    public function __construct($connection=null)
+
+    public $branch_id = "";
+    public $member_id = "";
+    public $name = "";
+    public $contact_number = "";
+    public $country = "";
+    public $post_code = "";
+    public $email = "";
+    public $web_address = "";
+    public $address = "";
+    public $since = "";
+    public $number_of_employee = "";
+    public $banner = "";
+    public $logo = "";
+    public $time = "";
+    public $active = "";
+    public $recurring_service_cron_date = "";
+    public $service_notification_cron_date = "";
+    public $due_notification_cron_date = "";
+    public $incharge_person = "";
+    public $type = "";
+
+    public function __construct($connection = null)
     {
+
+        $this->model = new System\LastUpdate\Model\LastUpdate();
         $this->assistant = new CommonAssistant($connection);
+
     }
 
-    function get($branch_id,$member_id = false){
-        $sql = "left join tags as country_info on country_info.id=branches.country 
-              left join controllers on controllers.user_id = branches.incharge_person 
-              where branches.id > :id ";
+    public function update_properties($branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new System\Branch\Model\BranchView());
+        $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
+        where branches.branch_id = :branch_id";
         $data = array(
-            ":id" => 0,
+            ":branch_id" => $branch_id,
         );
-        if ($member_id){
-            $sql .= " and branches.member_id = :member_id";
-            $data[':member_id'] = $branch_id;
-        }
-        else{
-            $sql .= " and branches.branch_id = :branch_id";
-            $data[':branch_id'] = $branch_id;
-        }
-        $columns = "branches.*,controllers.name as incharge_person_name,
-            country_info.tag as country_name";
-        $branch_info = $this->assistant->crud->retriever("branches",$columns,$sql,$data);
 
-        return $branch_info;
+        $result = $this->assistant->crud->retriever("branches",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if (!$result){
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+
+        return true;
+
     }
 
-    function branches($columns="*"){
+    public function get_branch(){
+        $properties = get_object_vars($this);
+        unset($properties['model']);
+        unset($properties['assistant']);
+        return $properties;
+    }
+
+    function branches($type="branch"){
         $debugger_instance = new Debugger();
         $client_instance = new Client();
-        if ($columns == "*"){
-            $columns = "branches.*,controllers.name as incharge_person_name";
-        }
 
         try{
-            $sql = "left join controllers on controllers.user_id = branches.incharge_person 
-                 where branches.active != :active";
+            $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+                 where branches.active != :active and type = :type";
             $sql_data = array(
-                ":active" => 2
+                ":active" => 2,
+                ":type" => $type
             );
 
             $logged_user_type = $client_instance->logged_user_type();
-            if ($logged_user_type and ($logged_user_type != "system_designer" and $logged_user_type != "admin")){
+
+            if ($logged_user_type and $logged_user_type == "admin"){
+                $access_instance = new Access($this->assistant->crud->connection);
                 $user_id = $client_instance->logged_user_id();
-                ///get permission branches
-                $permission_sql = "where user_id=:user_id and type=:type and type_option=:type_option and active=:active";
-                $permission_sql_data = array(
-                    ":user_id" => $user_id,
-                    ":type" => "permission_branch",
-                    ":type_option" => "admin",
-                    ":active" => 1
-                );
-                $permission_branches = $this->assistant->crud->retriever("accesses","value",$permission_sql,$permission_sql_data,true);
+
+                $permission_branches = $access_instance->get_accesses($user_id,"permission_branch","admin");
                 $branch_ids = array();
                 foreach ($permission_branches as $branch){
                     $branch_ids[] = $branch['value'];
                 }
                 $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
-                $sql .= " and branch_id in($join_branch_ids) ";
+                $sql .= " and branches.branch_id in($join_branch_ids) ";
             }
-
+            $columns = $this->assistant->crud->columns_by_model(new System\Branch\Model\BranchListView());
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
+
             $debugger_instance->data = $branches;
             $debugger_instance->status = 1;
         }catch (Exception $exception){

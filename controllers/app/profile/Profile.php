@@ -121,9 +121,8 @@ class Profile
         $branch_instance = new Branch();
         $estimate_access_menus = $menu_instance->estimated_access_menus($profile_type);
         $debugger->data['access_menus'] = $estimate_access_menus;
-        $debugger->data['permission_branches'] = $branch_instance->branches("branches.branch_id,branches.name")->data;
-
-        $debugger->data['permission_parts'] = $page_component_instance->get_components();
+        $debugger->data['access_branches'] = $branch_instance->branches("branch")->data;
+        $debugger->data['access_page_components'] = $page_component_instance->get_components();
         $debugger->status = 1;
         return $debugger;
     }

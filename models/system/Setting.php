@@ -15,7 +15,7 @@ class Setting implements \ModelInterface
     public $type = "";
     public $type_option = "";
     public $value = '';
-    public $user_row_id = "";
+    public $user_id = "";
     public $device = "";
     public $time = "";
     public $source = "";

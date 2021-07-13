@@ -5662,35 +5662,33 @@ Models.request_data_load = function ($http, $scope, $rootScope, $timeout,call_ba
     Object.assign(data,$scope.query_data);
     let collection_name = $scope.collection_name;
     let skip = $scope.skip;
-    // console.log($scope.page);
-    if(skip>=0 && skip<$scope.total) {
-        $scope.prev_switch = 1;
+    if ($scope.next_load){
         let method = "request_data_list('" + collection_name + "','" + $scope.limit + "','" + skip + "')";
 
         let extra_data = Models.retrive_request_object(method);
         extra_data['query_data'] = JSON.stringify(data);
         let form_data = Models.form_data_maker("", extra_data);
         Models.$http($http, form_data, function (response, status) {
-            let finds = response.find_data || [];
-            if (finds !== undefined){
-                if (finds.length) {
-                    for (let x in finds) {
-                        let item = finds[x];
-                        /// check duplicate has been exist , but check first data length maximum 5000
-                        if ($scope.rows.length <= 5000){
-                            if (Models.unique_checker($scope.rows,item)){
-                                $scope.rows.push(item);
-                                $scope.skip += 1;
-                            }
-                        }
-                        else{
+            let finds = response.data || [];
+            if (finds.length) {
+                for (let item of finds) {
+                    /// check duplicate has been exist , but check first data length maximum 5000
+                    if ($scope.rows.length <= 5000){
+                        if (Models.unique_checker($scope.rows,item)){
                             $scope.rows.push(item);
                             $scope.skip += 1;
                         }
                     }
+                    else{
+                        $scope.rows.push(item);
+                        $scope.skip += 1;
+                    }
                 }
             }
-
+            else if($scope.rows){
+                not_more_call_back();
+                $scope.next_load = 0;
+            }
 
             $timeout(function () {
                 call_back(response, status);
@@ -5698,9 +5696,7 @@ Models.request_data_load = function ($http, $scope, $rootScope, $timeout,call_ba
 
         });
     }
-    else{
-        not_more_call_back();
-    }
+
 };
 
 
@@ -9325,6 +9321,37 @@ Models.script_load = function (url,call_back) {
     }
 
 };
+Models.multiple_script_loader = function(script_list,call_back){
+    let fns = {
+        loader:function (script_list,call_back) {
+            let instance = this;
+            if (script_list.length){
+                let current_script = script_list[0];
+                Models.script_load(current_script,function () {
+                    script_list.shift();
+                    instance.loader(script_list,function () {
+                        call_back();
+                    })
+                })
+            }
+            else{
+                call_back();
+            }
+
+        },
+        init:function (script_list,call_back) {
+            this.loader(script_list,function () {
+                call_back();
+            })
+
+        }
+    };
+    fns.init(script_list,function () {
+        call_back();
+    });
+    return fns;
+};
+
 Models.working_schedule_calendar_init = function () {
     let schedule_calender = {
         script_load:function (call_back) {
