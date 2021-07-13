@@ -171,21 +171,112 @@ class Admin extends Profile
         return $debugger_instance;
     }
     public function update(){
-        
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation(array(
+                "password" => "min:8"
+            ));
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+            $this->form_data_access_menu_collection();
+            $this->form_data_branches_collection();
+            $this->form_data_access_page_components();
+
+            if (!$this->access_menus){
+                $debugger_instance->add_message("At least 1 menu required");
+            }
+            if (!$this->access_branches){
+                $debugger_instance->add_message("At least 1 Institute required");
+            }
+
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update profile
+                parent::update();
+
+                //update admin
+                $sql = "where user_id = :user_id ";
+                $this->assistant->crud->modifier("admins",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":user_id" => $this->user_id
+                    )
+                ));
+
+                ///clear before accesses
+                $this->clear_before_accesses();
+
+                /// save access
+                $this->save_access_menu();
+                $this->save_access_branch();
+                $this->save_access_page_components();
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function clear_before_accesses(){
+        $access_instance = new Access($this->assistant->crud->connection);
+        $access_instance->clear_accesses($this->user_id,array(
+            "access_menu","permission_branch","permission_part"
+        ),array("admin"));
+
     }
     public function save_access_menu(){
 
         $access_instance = new Access($this->assistant->crud->connection);
+
         foreach ($this->access_menus as $menu){
             $access_instance->user_id = $this->user_id;
             $access_instance->type = "access_menu";
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $save = $access_instance->add();
-            if (!$save){
-                throw new Exception("Access menu save failed");
-            }
+            $access_instance->add();
+
         }
         return true;
     }
@@ -198,10 +289,8 @@ class Admin extends Profile
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $save = $access_instance->add();
-            if (!$save){
-                throw new Exception("Access branch save failed");
-            }
+            $access_instance->add();
+
         }
         return true;
     }
@@ -214,10 +303,7 @@ class Admin extends Profile
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $save = $access_instance->add();
-            if (!$save){
-                throw new Exception("Access page components save failed");
-            }
+            $access_instance->add();
         }
         return true;
     }
@@ -260,7 +346,7 @@ class Admin extends Profile
     }
 
 
-    public function form_data_validation(){
+    public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
@@ -272,6 +358,8 @@ class Admin extends Profile
             'password'              => 'required|min:8',
             'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
         ];
+        $rules = array_merge($rules,$update_rules);
+
         $validation = $validation_instance->validate($rules);
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
@@ -284,7 +372,9 @@ class Admin extends Profile
     }
 
     public function form_data_collection(){
+        $default_password = $this->password;
         $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->active = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
@@ -301,14 +391,21 @@ class Admin extends Profile
         $this->login_schedule = $_REQUEST['login_schedule'] ?? $this->login_schedule;
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
+        $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
+
 
         /// password encripted by md5
         $this->password = md5($this->password);
+        if ($this->user_id and !$this->password){
+            $this->password = $default_password;
+        }
+
         return true;
     }
     public function form_data_access_menu_collection(){
         $menu_instance = new Menu();
         $array_instance = new ArrayAction();
+        $this->access_menus = array();
         /// access menu  entry
         if (isset($_REQUEST['menu_ids'])){
             $menus_ids = $_REQUEST['menu_ids'];
@@ -377,12 +474,13 @@ class Admin extends Profile
     }
     public function form_data_branches_collection(){
         $branch_instance = new Branch($this->assistant->crud->connection);
-        /// permission branches entry
 
+        /// permission branches entry
+        $this->access_branches = array();
         if (isset($_REQUEST['permission_branches'])){
             $part_ids = $_REQUEST['permission_branches'];
             $data_for_entry = array();
-            $estimate_ids = $branch_instance->branches("branch_id,branches.name")->data;
+            $estimate_ids = $branch_instance->branches("branch")->data;
             $user_id = "";
             $type = "permission_branch";
             $type_option = "admin";
@@ -411,6 +509,7 @@ class Admin extends Profile
     public function form_data_access_page_components(){
         $page_component_instance = new PageComponent();
         $array_instance = new ArrayAction();
+        $this->access_page_components = array();
         $menus_ids = $_REQUEST['permission_parts'] ?? array();
         if ($menus_ids){
             $data_for_entry = array();

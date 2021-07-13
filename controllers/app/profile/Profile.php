@@ -73,6 +73,18 @@ class Profile
         return $result;
     }
 
+    public function update(){
+        $sql = "where user_id = :user_id";
+        return $this->assistant->crud->modifier("profiles",$sql,array(
+            "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+            "condition_data" => array(
+                ":user_id" => $this->user_id
+            )
+        ));
+
+    }
+
+
     public function is_mobile_exist(){
         $result = false;
         $mobile = substr($this->mobile,-10);
@@ -83,19 +95,14 @@ class Profile
             $sql .= " and user_id != :user_id";
             $sql_data[":user_id"] = $this->user_id;
         }
-        $check = $this->assistant->crud->retriever("controllers","user_id",$sql,array(
+        return $this->assistant->crud->retriever("controllers","user_id",$sql,array(
             ":mobile" => "%".$mobile,
             ":active" => 2,
         ),false);
 
-        if ($check){
-            $result = true;
-        }
-        return $result;
     }
 
     public function is_email_exist(){
-        $result = false;
         $sql = " where email = :email and active != :active ";
 
         /// editable is true email will be with not self user id
@@ -103,15 +110,11 @@ class Profile
             $sql .= " and user_id != :user_id";
             $sql_data[":user_id"] = $this->user_id;
         }
-        $check = $this->assistant->crud->retriever("controllers","user_id",$sql,array(
+        return $this->assistant->crud->retriever("controllers","user_id",$sql,array(
             ":mobile" => $this->email,
             ":active" => 2,
         ),false);
 
-        if ($check){
-            $result = true;
-        }
-        return $result;
     }
 
     public function enrol_requirement($profile_type){

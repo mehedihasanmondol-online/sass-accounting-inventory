@@ -304,7 +304,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                     if (data.profile_info !== undefined){
                         $rootScope.basic_info.logged_user = data.profile_info;
                     }
-                    let url = "/profile/"+data.member_id;
+                    let url = "/profile/"+data.data.member_id;
                     Models.add_action(data,$location,url);
                 }
             },[],others);

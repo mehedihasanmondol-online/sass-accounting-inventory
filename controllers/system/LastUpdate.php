@@ -76,17 +76,11 @@ class LastUpdate
     }
 
     public function add(){
-        $result = false;
-        $save = $this->assistant->crud->creator("last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        if ($save){
-            $result = true;
-        }
-        return $result;
+        return $this->assistant->crud->creator("last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
     public function update(){
-        $result = false;
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
-        $save = $this->assistant->crud->modifier("last_updates",$sql,array(
+        return $this->assistant->crud->modifier("last_updates",$sql,array(
             'updates' => array(
                 "value" => $this->value
             ),
@@ -97,13 +91,6 @@ class LastUpdate
                 ":user_id" => $this->user_id,
             )
         ));
-        if ($save){
-            $result = true;
-        }
-        else{
-            throw new Exception("Failed update last_updates");
-        }
-        return $result;
     }
 
     public function assign(){

@@ -108,12 +108,8 @@ class Device
     }
 
     public function add(){
-        $result = false;
-        $save = $this->assistant->crud->creator("devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        if ($save){
-            $result = true;
-        }
-        return $result;
+        return $this->assistant->crud->creator("devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
     }
 
     public function assign(){

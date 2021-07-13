@@ -61,17 +61,27 @@ class Access
 
     public function get_accesses($user_id,$type,$type_option){
         $columns = $this->assistant->crud->columns_by_model(new System\Access\Model\AccessListView());
-        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id ";
+        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id and active = :active ";
         $data = array(
             ":type" => $type,
             ":type_option" => $type_option,
             ":user_id" => $user_id,
+            ":active" => 1,
         );
-        $result = $this->assistant->crud->retriever("accesses",$columns,$sql,$data,true);
-        return $result;
+        return $this->assistant->crud->retriever("accesses",$columns,$sql,$data,true);
+
 
     }
 
+    public function clear_accesses($user_id,$types=array(),$type_options=array()){
+        $join_types = $this->assistant->crud->sql_in_maker($types);
+        $join_type_options = $this->assistant->crud->sql_in_maker($type_options);
+        $sql = "where type in($join_types) and type_option in($join_type_options) and user_id = :user_id ";
+        return $this->assistant->crud->deleter("accesses",$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
     public function get_last_update(){
         $properties = get_object_vars($this);
         unset($properties['model']);
@@ -81,17 +91,11 @@ class Access
     }
 
     public function add(){
-        $result = false;
-        $save = $this->assistant->crud->creator("accesses",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        if ($save){
-            $result = true;
-        }
-        return $result;
+       return $this->assistant->crud->creator("accesses",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
     public function update(){
-        $result = false;
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and value=:value";
-        $save = $this->assistant->crud->modifier("accesses",$sql,array(
+        return $this->assistant->crud->modifier("accesses",$sql,array(
             'updates' => array(
                 "active" => $this->value
             ),
@@ -102,13 +106,6 @@ class Access
                 ":value" => $this->value,
             )
         ));
-        if ($save){
-            $result = true;
-        }
-        else{
-            throw new Exception("Failed update last_updates");
-        }
-        return $result;
     }
 
     public function assign(){
