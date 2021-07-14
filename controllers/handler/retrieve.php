@@ -337,6 +337,13 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "system_designers"){
+                $admin_instance = new SystemDesigner();
+                $result = $admin_instance->get_system_designers(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
 
 
             /// for extra ordinary option

@@ -10,11 +10,13 @@ class CommonAssistant
 {
     public $crud;
     public $time;
+    public $client;
 
     function __construct($connection=null)
     {
         $this->crud = new Crud($connection);
         $this->time = new Time();
+        $this->client = new Client();
     }
 
 }

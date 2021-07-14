@@ -74,3 +74,15 @@ class SystemDesignerView extends SystemDesigner {
     }
 }
 
+class SystemDesignerListView extends SystemDesigner {
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->name = "system_designers.name";
+        $this->image = "system_designers.image";
+    }
+}

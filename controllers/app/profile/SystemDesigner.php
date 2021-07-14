@@ -65,6 +65,27 @@ class SystemDesigner extends Profile
         return $properties;
     }
 
+    public function get_system_designers($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerListView());
+        $sql = " left join profiles on profiles.user_id = system_designers.user_id 
+         where  (profiles.mobile like :mobile or system_designers.name like :name) and system_designers.active != :delete";
+        $data = array(
+            ":mobile" => "%".$search_keyword."%",
+            ":name" => "%".$search_keyword."%",
+            ":delete" => 2,
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("system_designers",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -114,6 +135,76 @@ class SystemDesigner extends Profile
                 if (!$mail_send->status){
                     $debugger_instance->merge_issues_from_other($mail_send);
                 }
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation(array(
+                "password" => "min:8"
+            ));
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update profile
+                parent::update();
+
+                //update admin
+                $sql = "where user_id = :user_id ";
+                $this->assistant->crud->modifier("system_designers",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":user_id" => $this->user_id
+                    )
+                ));
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
@@ -226,7 +317,7 @@ class SystemDesigner extends Profile
         }
         return $debugger_instance;
     }
-    public function form_data_validation(){
+    public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
@@ -238,6 +329,8 @@ class SystemDesigner extends Profile
             'password'              => 'required|min:8',
             'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
         ];
+        $rules = array_merge($rules,$update_rules);
+
         $validation = $validation_instance->validate($rules);
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
@@ -250,9 +343,16 @@ class SystemDesigner extends Profile
     }
 
     public function form_data_collection(){
-        $string_instance = new StringAction();
 
+        $default_password = $this->password;
+        $default_active = $this->active;
         $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->active = 0;
+        if ($this->user_id){
+            if ($this->user_id == $this->assistant->client->logged_user_id()){
+                $this->active = $default_active;
+            }
+        }
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
@@ -272,9 +372,17 @@ class SystemDesigner extends Profile
 
 
         /// password encripted by md5
-        $this->password = $string_instance->password_generator();
+        if (!$this->user_id){
+            $string_instance = new StringAction();
+            $this->password = $string_instance->password_generator();
+        }
+
         $this->generated_password = $this->password;
         $this->password = md5($this->password);
+        if ($this->user_id and !$this->password){
+            $this->password = $default_password;
+        }
+
         return true;
     }
 

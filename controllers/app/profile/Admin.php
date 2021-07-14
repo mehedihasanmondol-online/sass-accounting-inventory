@@ -234,13 +234,17 @@ class Admin extends Profile
                     )
                 ));
 
-                ///clear before accesses
-                $this->clear_before_accesses();
+                if ($this->user_id != $this->assistant->client->logged_user_id()){
+                    ///clear before accesses
+                    $this->clear_before_accesses();
 
-                /// save access
-                $this->save_access_menu();
-                $this->save_access_branch();
-                $this->save_access_page_components();
+                    /// save access
+                    $this->save_access_menu();
+                    $this->save_access_branch();
+                    $this->save_access_page_components();
+
+                }
+
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -373,8 +377,15 @@ class Admin extends Profile
 
     public function form_data_collection(){
         $default_password = $this->password;
+        $default_active = $this->active;
         $this->password = $_REQUEST['password'] ?? $this->password;
         $this->active = 0;
+        if ($this->user_id){
+            if ($this->user_id == $this->assistant->client->logged_user_id()){
+                $this->active = $default_active;
+            }
+        }
+
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
