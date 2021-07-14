@@ -35,7 +35,7 @@ class SystemDesigner extends Profile
     public function __construct($connection=null)
     {
         parent::__construct($connection);
-        $this->model = new App\Admin\Model\Admin();
+        $this->model = new App\SystemDesigner\Model\SystemDesigner();
         $this->assistant = new CommonAssistant($connection);
     }
 
@@ -121,16 +121,11 @@ class SystemDesigner extends Profile
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 /// create profile
+                parent::create($this->type);
 
-                $save_profile = parent::create($this->type);
-                if (!$save_profile){
-                    $debugger_instance->add_error("Profile data save failed");
-                }
                 //save system designer
-                $save = $this->assistant->crud->creator("system_designers",$this->assistant->crud->prepare_insert_data($this->model,$this));
-                if (!$save){
-                    $debugger_instance->add_error("System designer data save failed");
-                }
+                $this->assistant->crud->creator("system_designers",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
                 $mail_send = $this->send_email_of_registration();
                 if (!$mail_send->status){
                     $debugger_instance->merge_issues_from_other($mail_send);
@@ -332,7 +327,6 @@ class SystemDesigner extends Profile
             'mobile'                => 'required|integer|min:10',
             'designation'           => 'required',
             'password'              => 'required|min:8',
-            'maximum_device_allow'  => 'integer|positive_number|greater_than:0',
         ];
         $rules = array_merge($rules,$update_rules);
 

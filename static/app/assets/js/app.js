@@ -1190,6 +1190,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                 }
             }
 
+
             if (Models.intervals.length){
                 for (let item of Models.intervals){
                     clearInterval(item.id);

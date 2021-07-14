@@ -66,11 +66,8 @@ class Profile
         $member_id_maker_instance->create($id_type_name,$client_instance->logged_user_row_id(),$client_instance->logged_user_device());
         $this->member_id = $member_id_maker_instance->generated_id;
 
-        $save = $this->assistant->crud->creator("profiles",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        if ($save){
-            $result = true;
-        }
-        return $result;
+
+        return $this->assistant->crud->creator("profiles",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
     public function update(){
@@ -110,6 +107,9 @@ class Profile
             $sql .= " and user_id != :user_id";
             $sql_data[":user_id"] = $this->user_id;
         }
+        if (!$this->email){
+            return false;
+        }
         return $this->assistant->crud->retriever("controllers","user_id",$sql,array(
             ":mobile" => $this->email,
             ":active" => 2,
@@ -129,6 +129,7 @@ class Profile
         $debugger->status = 1;
         return $debugger;
     }
+
     public function user_info($user_id){
         $user_info = array();
         $this->update_properties($user_id);
@@ -144,6 +145,12 @@ class Profile
             $system_designer_instance->update_properties($user_id);
             $user_info = $system_designer_instance->get_system_designer();
         }
+        elseif($this->type == "vendor"){
+            $vendor_instance = new Vendor($this->assistant->crud->connection);
+            $vendor_instance->update_properties($user_id);
+            $user_info = $vendor_instance->get_vendor();
+        }
+
         return $user_info;
     }
 }

@@ -1,0 +1,55 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/14/2021
+ * Time: 5:35 PM
+ */
+
+namespace App\Vendor\Model;
+
+
+class Vendor
+{
+    public $id = "";
+    public $user_id = "";
+    public $company_name = "";
+    public $company_bangla_name= "";
+    public $address =  "";
+    public $contact_person =  "";
+    public $second_contact =  "";
+    public $active =  "";
+    public $vendor_type =  "";
+    public $image =  "";
+    public $time =  "";
+
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class VendorView extends Vendor {
+    public $designation_id = "vendor_type_tag.tag as vendor_type";
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+
+    public function __construct()
+    {
+        $this->user_id = "vendors.user_id";
+        $this->company_name = "vendors.company_name";
+        $this->company_bangla_name = "vendors.company_bangla_name";
+        $this->address = "vendors.address";
+        $this->contact_person = "vendors.contact_person";
+        $this->second_contact = "vendors.second_contact";
+        $this->active = "vendors.active";
+        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+        $this->image = "vendors.image";
+
+    }
+}

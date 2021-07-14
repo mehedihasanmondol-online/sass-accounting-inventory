@@ -3059,18 +3059,16 @@ Models.script_load = function (url,call_back) {
                     load_call_back();
                 }
                 else{
-                    setTimeout(function () {
-                        fns.total_loop += 1;
-                        let loaded = $("script[src='"+url+"']").attr("loaded");
-                        if (loaded !== undefined){
+                    fns.total_loop += 1;
+                    let loaded = $("script[src='"+url+"']").attr("loaded");
+                    if (loaded !== undefined){
+                        load_call_back();
+                    }
+                    else{
+                        fns.check_load(function () {
                             load_call_back();
-                        }
-                        else{
-                            fns.check_load(function () {
-                                load_call_back();
-                            })
-                        }
-                    },1000);
+                        })
+                    }
                 }
 
             }

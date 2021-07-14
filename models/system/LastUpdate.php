@@ -17,7 +17,6 @@ class LastUpdate implements \ModelInterface
     public $value = "";
     public $user_id = "";
     public $device = "";
-    public $source = "";
     public $time = "";
 
     public function get_schema()

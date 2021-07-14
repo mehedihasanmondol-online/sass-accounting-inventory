@@ -67,31 +67,17 @@
         }
 
         function customer_vendor_info($user_id,$member_id = false){
-            $sql = "left join tags on tags.id = customer_vendors.area 
-            left join tags as ware_house_info on ware_house_info.id = customer_vendors.ware_house_type 
-            left join controllers on controllers.user_id = customer_vendors.sales_person 
-            left join show_room_users on show_room_users.user_id = controllers.user_id 
-            left join referrer_tokens on referrer_tokens.user_id = customer_vendors.user_id 
-            left join business_categories on business_categories.id = customer_vendors.business_category 
-             where customer_vendors.id > :id ";
-            $data = array(
-                ":id" => 0,
-            );
+            $request_instance = new Profile();
+            $result = array();
             if ($member_id){
-                $sql .= " and customer_vendors.member_id = :member_id";
-                $data[':member_id'] = $user_id;
+                $request_instance->update_properties_by_member_id($user_id);
+                $result = $request_instance->user_info($request_instance->user_id);
+
             }
             else{
-                $sql .= " and customer_vendors.user_id = :user_id";
-                $data[':user_id'] = $user_id;
+                $result = $request_instance->user_info($user_id);
             }
-            $columns = "customer_vendors.*,tags.tag as area_name,referrer_tokens.token,business_categories.name as business_category_name,
-            controllers.name as sales_person_name,ware_house_info.tag as ware_house_type_name,show_room_users.show_room_id";
-            $user_info = $this->common->retriever("customer_vendors",$columns,$sql,$data);
-            if ($user_info){
-                return $user_info;
-            }
-            return array();
+            return $result;
         }
 
 

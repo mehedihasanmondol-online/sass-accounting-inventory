@@ -18,7 +18,6 @@ class Setting implements \ModelInterface
     public $user_id = "";
     public $device = "";
     public $time = "";
-    public $source = "";
 
     public function get_schema(){
         /// to be continue when available time
