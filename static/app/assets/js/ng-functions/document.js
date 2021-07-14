@@ -1,0 +1,1561 @@
+Models.get_receipt_sources = function ($http,$rootScope,call_back) {
+    if ($rootScope.receipt_sources !== undefined){
+        call_back($rootScope.receipt_sources);
+    }
+    else{
+        Models.request_sender($http,"get","get_receipt_sources",function (data) {
+            if (data.find_data !== undefined){
+                call_back(data.find_data);
+                $rootScope.receipt_sources = data.find_data;
+            }
+        })
+    }
+
+};
+Models.get_service_sources = function ($http,$rootScope,call_back) {
+    if ($rootScope.service_sources !== undefined){
+        call_back($rootScope.service_sources);
+    }
+    else{
+        Models.request_sender($http,"get","get_service_sources",function (data) {
+            if (data.find_data !== undefined){
+                call_back(data.find_data);
+                $rootScope.service_sources = data.find_data;
+            }
+        })
+    }
+
+};
+Models.put_data_in_service = function ($scope,data,service,call_back=function () {}) {
+    $(service).data(data);
+    let item_instance = Models.get_selectize_instance($(service).find(".document-service-name"));
+    if (item_instance){
+        if ($(item_instance.$input).attr("data-default-value") !== undefined){
+            call_back();
+            return;
+        }
+    }
+    let bangla_switch = Models.bangla_switch();
+    let item_id = data.item_id;
+    let rate = Number(data.selling_price);
+    let commission = Number(data.sale_commission_amount);
+    let vat = Number(data.vat_amount);
+    if ($scope.doc_type === "bill"){
+        rate = Number(data.purchase_price);
+        commission = Number(data.purchase_commission_amount);
+    }
+    let offer_price = Number(data.offer_price);
+    if (offer_price){
+        rate = offer_price;
+    }
+    rate = Models.amount(rate);
+    commission = Models.amount(commission);
+    vat = Models.amount(vat);
+    if (bangla_switch){
+        rate = Models.number_conversion(rate);
+        commission = Models.number_conversion(commission);
+        vat = Models.number_conversion(vat);
+    }
+    let rate_input = $(service).find("[name='rate[]']");
+    let quantity_input = $(service).find("[name='quantity[]']");
+    let commission_input = $(service).find("[name='commission[]']");
+    let vat_input = $(service).find("[name='vat[]']");
+
+    let selected_user_id = $(".user-selector").val();
+    if(Models.connection){
+        if (selected_user_id !== ""){
+            Models.get_document_save_users($scope.root,function (users) {
+                let selected_user = Models.filter_in_array(users,{user_id:selected_user_id});
+                if (selected_user){
+                    let user_wise_data = selected_user.user_wise_data;
+                    let item = Models.filter_in_array(user_wise_data,{item_id:item_id});
+                    if (item){
+                        let item_info = item.item_info;
+                        let user_wise_rate = item_info.rate;
+                        let user_wise_commission = item_info.commission;
+                        let user_wise_quantity = item_info.quantity;
+                        let user_wise_unit_id = item_info.unit_id;
+                        if (bangla_switch){
+                            user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
+                            user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
+                            user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+                        }
+                        if (!offer_price){
+                            rate = user_wise_rate;
+                        }
+                        commission = user_wise_commission;
+
+                        let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
+                        unit_selectize.setValue(user_wise_unit_id);
+                        quantity_input.val(user_wise_quantity);
+
+                    }
+                    else{
+                        Models.request_sender($scope.http,"get","user_wise_item",function (response) {
+
+                            if (response.item_id !== undefined){
+                                let item_info = response.item_info;
+                                let user_wise_rate = item_info.rate;
+                                let user_wise_commission = item_info.commission;
+                                let user_wise_quantity = item_info.quantity;
+                                let user_wise_unit_id = item_info.unit_id;
+                                if (bangla_switch){
+                                    user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
+                                    user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
+                                    user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+                                }
+                                if (!offer_price){
+                                    rate = user_wise_rate;
+                                }
+                                commission = user_wise_commission;
+
+                                let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
+                                unit_selectize.setValue(user_wise_unit_id);
+                                // quantity_input.val(user_wise_quantity);
+
+                                commission_input.val(user_wise_commission);
+                                rate_input.val(rate);
+                                // append new item info
+                                let index_of_user = Models.index_number(users,"user_id",selected_user_id);
+                                if (index_of_user !== -1){
+                                    $scope.root.document_save_users[index_of_user].user_wise_data.push(response);
+
+                                }
+
+                            }
+                        },["'"+selected_user_id+"'","'"+item_id+"'","'"+$scope.doc_type+"'"]);
+                    }
+                }
+            })
+        }
+    }
+
+    rate_input.val(rate);
+    commission_input.val(commission);
+    vat_input.val(vat);
+    if (!Models.fast_sale_mode()){
+        Models.update_inputs();
+        altair_md.inputs();
+    }
+
+    call_back();
+
+};
+
+Models.put_data_in_special_service = function ($scope,data,service,call_back=function () {}) {
+    let bangla_switch = Models.bangla_switch();
+    $(service).data(data);
+    let item_id = data.item_id;
+    let specifications_data = {specifications:data.items};
+    let specification_template = $("#item_specifications_template").html();
+
+    let compile_template = Models.compiler(specification_template,specifications_data);
+    service.find(".item-specifications").html(compile_template);
+
+    let unit_element = service.find(".document-special-service-unit");
+    let this_unit_selecter = unit_element.get(0).selectize;
+    this_unit_selecter.clearOptions();
+    let units = data.units;
+    units = units.split(",");
+    if (units !== undefined){
+        let i=0;
+        for (let name of units){
+            this_unit_selecter.addOption({
+                label:name,
+                value:name
+            });
+            if (i===0){
+                this_unit_selecter.setValue(name);
+            }
+            i++;
+        }
+
+    }
+
+    let commission = 0;
+    let selected_user_id = $(".user-selector").val();
+    // let commission_input = $(service).find("[name='special_item_commission[]']");
+    if (selected_user_id !== ""){
+        Models.get_document_save_users($scope.root,function (users) {
+            let selected_user = Models.filter_in_array(users,{user_id:selected_user_id});
+            if (selected_user){
+                let user_wise_data = selected_user.user_wise_data;
+                let item = Models.filter_in_array(user_wise_data,{item_id:item_id});
+                if (item){
+                    let item_info = item.item_info;
+                    // let user_wise_commission = item_info.commission;
+                    // let user_wise_commission_type = item_info.commission_type;
+                    let user_wise_unit_id = item_info.unit_id;
+                    // if (bangla_switch){
+                    //     user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+                    // }
+                    let unit_selectize = $(service).find(".document-special-service-unit").get(0).selectize;
+                    unit_selectize.setValue(user_wise_unit_id);
+
+                    // let commission_type_selectize = $(service).find(".commission-type-selectize").get(0).selectize;
+                    // commission_type_selectize.setValue(user_wise_commission_type);
+                    // commission = user_wise_commission;
+                }
+                else{
+                    Models.request_sender($scope.http,"get","user_wise_item",function (response) {
+                        if (response.item_id !== undefined){
+
+                            let item_info = response.item_info;
+                            // let user_wise_commission = item_info.commission;
+                            // let user_wise_commission_type = item_info.commission_type;
+                            let user_wise_unit_id = item_info.unit_id;
+                            // if (bangla_switch){
+                            //     user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+                            // }
+                            // commission = user_wise_commission;
+                            let unit_selectize = $(service).find(".document-special-service-unit").get(0).selectize;
+                            unit_selectize.setValue(user_wise_unit_id);
+
+                            // let commission_type_selectize = $(service).find(".commission-type-selectize").get(0).selectize;
+                            // commission_type_selectize.setValue(user_wise_commission_type);
+
+                            // commission_input.val(commission);
+                            // // append new item info
+                            // let index_of_user = Models.index_number(users,"user_id",selected_user_id);
+                            // if (index_of_user !== -1){
+                            //     $scope.root.document_save_users[index_of_user].user_wise_data.push(response);
+                            //
+                            // }
+
+                        }
+                    },["'"+selected_user_id+"'","'"+item_id+"'","'"+$scope.doc_type+"'"]);
+                }
+            }
+        })
+    }
+    // commission_input.val(commission);
+    Models.update_inputs();
+    altair_md.inputs();
+    call_back();
+
+};
+Models.transport_cost_calculation = function(){
+    let total = 0;
+    // $(".transport-item").each(function () {
+    //     let service_item = $(this);
+    //     let rate = service_item.find("[name='amount[]']").val();
+    //     rate = Models.number_conversion(rate,"b2e");
+    //     total += rate;
+    // });
+    if ($("[name='transport_cost']").length){
+        total = $("[name='transport_cost']").val();
+    }
+
+    total = Models.number_conversion(total,"b2e");
+
+    let calculate_object = {
+        total: total
+    };
+    return calculate_object;
+};
+Models.labor_cost_calculation = function(){
+    let total = 0;
+    if ($("[name='labor_cost']").length){
+        total = $("[name='labor_cost']").val();
+    }
+
+    total = Models.number_conversion(total,"b2e");
+
+    let calculate_object = {
+        total: total
+    };
+    return calculate_object;
+};
+Models.item_line_total_calculation = function(item_info,$scope=null,service_item=null,with_offer_price=true){
+    let return_object = {
+        line_total: 0,
+        rate: 0,
+        quantity: 0,
+        labor_cost: 0,
+        labor_cost_amount: 0,
+        labor_cost_type: 0,
+        commission: 0,
+        vat: 0,
+        grand_total:0,
+        discount:0,
+        name:"",
+        item_id:"",
+        unit_id:"",
+        flat_quantity:0,
+        commission_amount: 0,
+        commission_type: "flat",
+        vat_amount: 0,
+        vat_type:"flat",
+        grand_line_total:0,
+        rate_per_unit:0,
+        distribution_amount: 0,
+        return_quantity:0,
+        tax_account_id:item_info.tax_account_id,
+
+    };
+    let data_item_id = item_info['item_id'];
+    if (data_item_id === ""){
+        return return_object;
+    }
+    return_object.item_id = data_item_id;
+
+    if (data_item_id !== undefined){
+        // console.log(item_info);
+        let quantity,rate,unit_id;
+        if (service_item){
+            quantity = service_item.find("[name='quantity[]']").val();
+            quantity = Models.number_conversion(quantity,"b2e");
+
+            unit_id = service_item.find("[name='item_unit[]']").val();
+            return_object.unit_id = unit_id;
+
+            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
+            rate = service_item.find("[name='rate[]']").val();
+            rate = Models.number_conversion(rate,"b2e");
+        }
+        else{
+            quantity = Number(item_info.quantity);
+            rate = Number(item_info.selling_price);
+            if (with_offer_price){
+                if (Number(item_info.offer_price)){
+                    rate = Number(item_info.offer_price);
+                }
+            }
+            unit_id = item_info.default_unit_id;
+            return_object.unit_id = unit_id;
+            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
+
+        }
+        return_object.quantity = quantity;
+        return_object.rate = rate;
+
+
+        // actual total price
+        let line_total = quantity*rate;
+        line_total = Models.amount(line_total);
+        if (service_item){
+            service_item.find("[name='total[]']").val(Models.number_conversion(line_total,"e2b"));
+        }
+        return_object.line_total = line_total;
+
+
+        // labor cost
+        let labor_cost_amount = item_info.sale_labor_cost_amount;
+        let labor_cost_type = item_info.sale_labor_cost_type;
+        if (service_item){
+            if ($scope.doc_type === "bill"){
+                labor_cost_amount = item_info.purchase_labor_cost_amount;
+                labor_cost_type = item_info.purchase_labor_cost_type;
+            }
+        }
+
+        return_object.labor_cost_type = labor_cost_type;
+        return_object.labor_cost_amount = labor_cost_amount;
+
+        if (labor_cost_type === "percent"){
+            labor_cost_amount = (line_total*labor_cost_amount)/100;
+
+        }
+        else{
+            labor_cost_amount = return_object.flat_quantity * labor_cost_amount;
+        }
+        labor_cost_amount = Models.amount(labor_cost_amount);
+        return_object.labor_cost = labor_cost_amount;
+
+        // commission
+        let commission_amount;
+        if (service_item){
+            commission_amount = service_item.find("[name='commission[]']").val();
+        }
+        else{
+            commission_amount = Number(item_info.sale_commission_amount);
+        }
+        commission_amount = Models.number_conversion(commission_amount,"b2e");
+        let commission_type = item_info.sale_commission_type;
+        if (service_item){
+            if ($scope.doc_type === "bill"){
+                commission_type = item_info.purchase_commission_type;
+            }
+        }
+        return_object.commission_amount = commission_amount;
+
+        if (commission_type === "percent"){
+            commission_amount = (line_total*commission_amount)/100;
+        }
+        else{
+            commission_amount = return_object.flat_quantity * commission_amount;
+        }
+        commission_amount = Models.amount(commission_amount);
+        if (service_item){
+            service_item.find("[name='total_commission[]']").val(Models.number_conversion(commission_amount,"e2b"));
+        }
+        return_object.commission = commission_amount;
+        return_object.commission_type = commission_type;
+
+        // vat
+        let vat_amount = item_info.vat_amount;
+        return_object.vat_amount = vat_amount;
+        let vat_type = item_info.vat_type;
+        if (vat_type === "percent"){
+            vat_amount = (line_total*vat_amount)/100;
+        }
+        vat_amount = Models.amount(vat_amount);
+        return_object.vat = vat_amount;
+        return_object.vat_type = vat_type;
+        if (service_item){
+            service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
+        }
+        let grand_total = (line_total + labor_cost_amount + vat_amount) - commission_amount;
+        return_object.grand_total = grand_total;
+        return_object.grand_line_total = grand_total;
+        if (Models.is_divisional(grand_total,quantity)){
+            return_object.rate_per_unit = grand_total / quantity;
+        }
+        if (!service_item && with_offer_price && Number(item_info.offer_price) > 0){
+            let selling_price_calculation = this.item_line_total_calculation(item_info,$scope,service_item,false);
+            let selling_price_grand_total = selling_price_calculation.grand_total;
+            let line_discount = selling_price_grand_total - grand_total;
+            return_object.discount = line_discount;
+            return_object.name = item_info.name;
+        }
+    }
+    return return_object;
+};
+Models.transfer_item_line_total_calculation = function(item_info,$scope=null,service_item=null){
+    let return_object = {
+        line_total: 0,
+        rate: 0,
+        quantity: 0,
+        labor_cost: 0,
+        name:"",
+        item_id:"",
+        unit_id:"",
+        flat_quantity:0,
+
+    };
+    let data_item_id = item_info['item_id'];
+    if (data_item_id === ""){
+        return return_object;
+    }
+    return_object.item_id = data_item_id;
+
+    if (data_item_id !== undefined){
+        let quantity,rate,unit_id;
+        if (service_item){
+            quantity = service_item.find("[name='quantity[]']").val();
+            quantity = Models.number_conversion(quantity,"b2e");
+
+            unit_id = service_item.find("[name='item_unit[]']").val();
+            return_object.unit_id = unit_id;
+
+            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
+            rate = service_item.find("[name='rate[]']").val();
+            rate = Models.number_conversion(rate,"b2e");
+        }
+
+        return_object.quantity = quantity;
+        return_object.rate = rate;
+
+
+        // actual total price
+        let line_total = quantity*rate;
+        line_total = Models.amount(line_total);
+        if (service_item){
+            service_item.find("[name='total[]']").val(Models.number_conversion(line_total,"e2b"));
+        }
+        return_object.line_total = line_total;
+
+    }
+    return return_object;
+};
+
+Models.fast_sale_mode = function(){
+    let result = false;
+    let faster_mode_elem = $("#faster_switch");
+    if (faster_mode_elem.length && faster_mode_elem.prop("checked")){
+        result = true;
+    }
+    return result;
+};
+Models.next_service_item_elem = function(this_service){
+    let next_service = this_service.next(".service-item");
+    let next_hr = this_service.next("hr");
+
+    if (next_hr.length){
+        next_service = next_hr.next(".service-item");
+    }
+    else if(next_service.length){
+        next_service = next_hr.next(".service-item");
+    }
+    return next_service;
+};
+Models.previous_service_item_elem = function(this_service){
+    let next_service = this_service.prev(".service-item");
+    let next_hr = this_service.prev("hr");
+
+    if (next_hr.length){
+        next_service = next_hr.prev(".service-item");
+    }
+    else if(next_service.length){
+        next_service = next_hr.prev(".service-item");
+    }
+    return next_service;
+};
+Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=false) {
+    let return_object = {};
+    return_object.calculation = function (calculate_force=false) {
+
+        if (!calculate_force){
+            if (Models.fast_sale_mode()){
+                return false;
+            }
+        }
+
+
+        let actual_total_price = 0;
+        let total_labor_cost = 0;
+        let total_transport_cost = 0;
+        let total_commission = 0;
+        let total_vat = 0;
+        let discount = 0;
+        let grand_total = 0;
+        let net_payable_amount = 0;
+        let round_amount = 0;
+        let item_wise_discounts = [];
+        let offer_discount = 0;
+        let items_for_offline = [];
+        let discount_amount = 0;
+        let discount_type = "flat";
+        if(pos){
+            for (let item_info of items){
+                if (item_info.item_id !== "demo_item"){
+                    let line_total_calculation = Models.item_line_total_calculation(item_info,$scope,null);
+                    if (full_data){
+                        items_for_offline.push(line_total_calculation);
+                    }
+
+                    actual_total_price += line_total_calculation.line_total;
+                    total_labor_cost += line_total_calculation.labor_cost;
+                    total_commission += line_total_calculation.commission;
+                    total_vat += line_total_calculation.vat;
+                    if (line_total_calculation.discount > 0){
+                        offer_discount += line_total_calculation.discount;
+                        item_wise_discounts.push({
+                            name:line_total_calculation.name,
+                            amount:line_total_calculation.discount
+                        });
+                    }
+                }
+
+            }
+        }
+        else{
+            $(".service-item").each(function () {
+                let service_item = $(this);
+                let item_info = service_item.data();
+                if (item_info.item_id !== "demo_item"){
+
+                    let line_total_calculation = Models.item_line_total_calculation(item_info,$scope,service_item);
+                    if (full_data){
+                        items_for_offline.push(line_total_calculation);
+                    }
+                    actual_total_price += line_total_calculation.line_total;
+                    total_labor_cost += line_total_calculation.labor_cost;
+                    // total_commission += line_total_calculation.commission;
+                    total_vat += line_total_calculation.vat;
+                    if (line_total_calculation.discount > 0){
+                        offer_discount += line_total_calculation.discount;
+                        item_wise_discounts.push({
+                            name:line_total_calculation.name,
+                            amount:line_total_calculation.discount
+                        });
+                    }
+                }
+
+
+            });
+
+            // total transport cost
+            let transport_cost_calculation = Models.transport_cost_calculation();
+            total_transport_cost = Number(transport_cost_calculation.total);
+
+            let labor_cost_calculation = Models.labor_cost_calculation();
+            total_labor_cost = Number(labor_cost_calculation.total);
+
+            /// total special items
+            let special_calculation = Models.invoice_bill_special_items_calculation($scope);
+            actual_total_price += special_calculation.actual_total_price;
+            total_labor_cost += special_calculation.total_labor_cost;
+            // total_commission += special_calculation.total_commission;
+            total_vat += special_calculation.total_vat;
+        }
+
+
+        // grand total
+        grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat) - total_commission;
+        grand_total = Models.amount(grand_total);
+
+        // discount
+        if (pos){
+            discount = $(".calculation").find("[name='discount']").val();
+            discount = Number(discount);
+            discount_type = $(".discount-type .uk-active").attr("data-type");
+        }
+        else{
+            discount = $("#document").find("[name='discount']").val();
+            discount = Number(discount);
+            discount_type = $(".discount-type .uk-active").attr("data-type");
+        }
+        discount_amount = discount;
+
+        discount = Models.number_conversion(discount,"b2e");
+
+        if (discount_type === "percent"){
+            discount = (grand_total*discount)/100;
+            discount = Models.amount(discount);
+        }
+        net_payable_amount = grand_total - discount;
+        /// action for round figure of net payable amount
+        let round_info = Models.round(net_payable_amount);
+        round_amount = round_info.round_amount;
+        net_payable_amount = round_info.amount;
+        let calculate_object = {
+            grand_total:grand_total,
+            actual_total_price:actual_total_price,
+            total_labor_cost: total_labor_cost,
+            total_transport_cost: total_transport_cost,
+            total_commission: total_commission,
+            discount:discount,
+            net_payable_amount:net_payable_amount,
+            round_amount:round_amount,
+            total_vat:total_vat,
+            offer_discount:offer_discount,
+            item_wise_discounts:item_wise_discounts,
+            discount_amount:discount_amount,
+            discount_type:discount_type,
+            due_day:0,
+            note:"",
+
+        };
+        if (full_data){
+            calculate_object.items_for_offline = items_for_offline;
+            // customer id
+            if(!pos){
+                calculate_object.receiver_id = $("[name='receiver_id']").val() || null;
+                let due_day = $("[name='due_day']").val() || 0;
+                calculate_object.due_day = Models.number_conversion(due_day,"b2e");
+                calculate_object.note = $("[name='note']").val() || null;
+            }
+            else{
+                calculate_object.receiver_id = $("[name='pos_user']").val() || null;
+
+            }
+
+        }
+        if (!pos){
+            $(".grand_total span").html(Models.number_conversion(calculate_object.grand_total,"e2b"));
+            $(".actual_price span").html(Models.number_conversion(calculate_object.actual_total_price,"e2b"));
+            $(".total_labor_cost span").html(Models.number_conversion(calculate_object.total_labor_cost,"e2b"));
+            $(".total_transport_cost span").html(Models.number_conversion(calculate_object.total_transport_cost,"e2b"));
+            $(".total_commission span").html(Models.number_conversion(calculate_object.total_commission,"e2b"));
+            $(".total_discount span").html(Models.number_conversion(calculate_object.discount,"e2b"));
+            $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+            $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
+            $(".total_vat span").html(Models.number_conversion(calculate_object.total_vat,"e2b"));
+
+        }
+        if (!Models.fast_sale_mode()){
+            Models.update_inputs();
+        }
+
+        return calculate_object;
+    };
+
+    if (!pos){
+        $("#page_content").on("keyup paste","#document_form input,#document_edit_form input",function (e) {
+            let selectize_parent = $(this).closest(".selectize-control");
+            if (!selectize_parent.length){
+                return_object.calculation();
+            }
+
+        });
+
+        $("#page_content").on("click","#document_form .discount-type button,#document_edit_form .discount-type button",function (e) {
+            return_object.calculation();
+        });
+    }
+
+    return return_object;
+};
+Models.transfer_bill_calculation = function ($scope,items=[],full_data=false) {
+    let return_object = {};
+    return_object.calculation = function () {
+        let total_transport_cost = 0;
+        let grand_total = 0;
+        let net_payable_amount = 0;
+        let round_amount = 0;
+        let actual_total_price = 0;
+        $(".service-item").each(function () {
+            let service_item = $(this);
+            let item_info = service_item.data();
+            if (item_info.item_id !== "demo_item"){
+                let line_total_calculation = Models.transfer_item_line_total_calculation(item_info,$scope,service_item);
+                actual_total_price += line_total_calculation.line_total;
+            }
+        });
+
+        // total transport cost
+        let transport_cost_calculation = Models.transport_cost_calculation();
+        total_transport_cost = transport_cost_calculation.total;
+
+        // grand total
+        grand_total = (actual_total_price + total_transport_cost);
+        grand_total = Models.amount(grand_total);
+
+        net_payable_amount = grand_total;
+        /// action for round figure of net payable amount
+        let round_info = Models.round(net_payable_amount);
+        round_amount = round_info.round_amount;
+        net_payable_amount = round_info.amount;
+        let calculate_object = {
+            grand_total:grand_total,
+            actual_total_price:actual_total_price,
+            total_transport_cost: total_transport_cost,
+            net_payable_amount:net_payable_amount,
+            round_amount:round_amount,
+            due_day:0,
+            note:"",
+        };
+
+        $(".grand_total span").html(Models.number_conversion(calculate_object.grand_total,"e2b"));
+        $(".actual_price span").html(Models.number_conversion(calculate_object.actual_total_price,"e2b"));
+        $(".total_transport_cost span").html(Models.number_conversion(calculate_object.total_transport_cost,"e2b"));
+        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+        $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
+
+        Models.update_inputs();
+        return calculate_object;
+    };
+
+    $("#page_content").on("keyup paste","#document_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+
+        }
+
+    });
+
+    return return_object;
+};
+
+Models.change_calculation = function ($scope,items=[],full_data=false) {
+    let return_object = {};
+    let document_info = $('#document_edit_form').data();
+    return_object.calculation = function () {
+        let total_transport_cost = 0;
+        let grand_total = 0;
+        let delivered_total = 0;
+        let net_payable_amount = 0;
+        let round_amount = 0;
+        let actual_total_price = 0;
+        $(".service-item").each(function () {
+            let service_item = $(this);
+            let item_info = service_item.data();
+            if (item_info.item_id !== "demo_item"){
+                let line_total_calculation = Models.transfer_item_line_total_calculation(item_info,$scope,service_item);
+                actual_total_price += line_total_calculation.line_total;
+            }
+        });
+
+        if (document_info.items !== undefined){
+            let items = document_info.items;
+
+            $(".decision-row").each(function () {
+                let service_item = $(this);
+                let checkbox = service_item.find("[type='checkbox']");
+                let item_id = checkbox.attr("data-item-id");
+                let check_status = checkbox.prop("checked");
+                let item_info = Models.filter_in_array(items,{item_id:item_id});
+                if (item_info && check_status){
+                    let next_change_row = service_item.next(".change-row");
+                    let rate = item_info.rate;
+                    let quantity = next_change_row.find("[name='change_quantity[]']").val();
+                    let line_total = rate * quantity;
+                    delivered_total += line_total;
+                    next_change_row.find("[name='total']").val(line_total);
+                }
+            });
+        }
+        else{
+            Models.notify("Items data undefined in preview element");
+        }
+
+
+        // total transport cost
+        let transport_cost_calculation = Models.transport_cost_calculation();
+        total_transport_cost = transport_cost_calculation.total;
+
+        // grand total
+        grand_total = actual_total_price - delivered_total;
+        grand_total = Models.amount(grand_total);
+
+        /// action for round figure of net payable amount
+        let round_info = Models.round(grand_total);
+        round_amount = round_info.round_amount;
+        net_payable_amount = round_info.amount;
+        let calculate_object = {
+            delivered_total:delivered_total,
+            changed_total:actual_total_price,
+            grand_total:grand_total,
+            net_payable_amount:net_payable_amount,
+            round_amount:round_amount,
+            due_day:0,
+            note:"",
+        };
+
+        $(".changed_total span").html(Models.number_conversion(calculate_object.changed_total,"e2b"));
+        $(".delivered_total span").html(Models.number_conversion(calculate_object.delivered_total,"e2b"));
+        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+        $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
+
+        Models.update_inputs();
+        return calculate_object;
+    };
+
+    $("#page_content").on("keyup paste","#document_edit_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+        }
+    });
+
+    $("#page_content").on("keyup paste","[name='change_quantity[]']",function () {
+        if (document_info.items !== undefined) {
+            let items = document_info.items;
+            let row_elem = $(this).closest(".change-row");
+            let prev_row= row_elem.prev("tr");
+            let checkbox = prev_row.find("[type='checkbox']");
+            let item_id = checkbox.attr("data-item-id");
+            let item_info = Models.filter_in_array(items,{item_id:item_id});
+            if (item_info){
+                let before_quantity = item_info.adjustable_quantity;
+                let current_quantity = $(this).val();
+                if (current_quantity > before_quantity){
+                    Models.notify("Not more thant "+before_quantity +" of "+item_info.name);
+                    $(this).val(before_quantity);
+                }
+                else if (current_quantity < 1 && current_quantity !== ''){
+                    Models.notify("Minimum 1"+" of "+item_info.name);
+                    $(this).val(1);
+                }
+
+            }
+        }
+
+
+    });
+
+    return return_object;
+};
+
+
+Models.receipt_calculation = function ($scope) {
+    let return_object = {};
+    return_object.calculation = function () {
+        let net_payable_amount = 0;
+        $(".service-item").each(function () {
+            let service_item = $(this);
+            let item_info = service_item.data();
+            let data_item_id = item_info['item_id'];
+            let amount = service_item.find("[name='amount[]']").val();
+            amount = Models.number_conversion(amount,"b2e");
+            net_payable_amount += amount;
+        });
+        let calculate_object = {
+            net_payable_amount:net_payable_amount,
+        };
+        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+        Models.update_inputs();
+        return calculate_object;
+    };
+    // return_object.calculation();
+    $("#page_content").on("keyup paste","#document_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+        }
+    });
+
+    return return_object;
+};
+
+Models.invoice_bill_special_items_calculation = function ($scope) {
+    let actual_total_price = 0;
+    let total_labor_cost = 0;
+    let total_commission = 0;
+    let total_vat = 0;
+    let i = 0;
+    $(".special-service-item").each(function () {
+        let i_sl = i+1;
+        let service_item = $(this);
+        let special_item_info = service_item.data();
+        let data_item_id = special_item_info['item_id'];
+        if (data_item_id !== "demo_item"){
+            let line_total_quantity = 0;
+            let line_actual_total_price = 0;
+            let line_total_vat = 0;
+            let line_total_commission = 0;
+            let line_total_labor_cost = 0;
+
+            if (data_item_id !== undefined){
+                let root_unit_selectize = service_item.find(".document-special-service-unit").get(0).selectize;
+
+                let j = 0;
+                service_item.find(".service-item-specification").each(function () {
+                    let j_sl = j+1;
+                    let specification_element = $(this);
+                    let item_id = specification_element.attr("data-id");
+                    if (item_id !== undefined){
+                        let item_info = Models.filter_in_array(special_item_info.items,{item_id:item_id});
+                        if(item_info){
+                            let quantity = specification_element.find("[name='sp_item_quantity[]']").val();
+                            quantity = Models.number_conversion(quantity,"b2e");
+                            let flat_quantity = 0;
+                            line_total_quantity += Models.amount(quantity);
+                            let rate = item_info.selling_price;
+                            if ($scope.doc_type === "bill"){
+                                rate = item_info.purchase_price;
+                            }
+                            let offer_price = item_info.offer_price;
+                            if (Number(offer_price)){
+                                rate = offer_price;
+                            }
+                            /// item rate convert by unit
+                            let units = item_info.units;
+                            let unit_name = root_unit_selectize.getValue();
+                            if (unit_name !== ""){
+                                let input_unit = Models.filter_in_array(units,{unit_name:unit_name});
+                                let item_name = item_info.name;
+                                if (input_unit){
+                                    rate = Models.item_unit_price(rate,item_info.default_unit_id,item_info,input_unit.id);
+                                    flat_quantity = Models.amount(Models.item_unit_quantity(quantity,input_unit.id,item_info));
+                                }
+                                else{
+                                    Models.notify("Input unit info not found of "+item_name);
+                                }
+                            }
+
+                            // actual total price
+                            let line_total = quantity*rate;
+                            line_total = Models.amount(line_total);
+                            line_actual_total_price += line_total;
+                            let tooltip_title = "Price: "+ Models.number_conversion(rate);
+                            tooltip_title += " x Quantity: " + Models.number_conversion(quantity);
+                            tooltip_title += " = Total: " + Models.number_conversion(line_total);
+                            specification_element.attr("title",tooltip_title);
+                            // labor cost
+                            let labor_cost_amount = item_info.sale_labor_cost_amount;
+                            let labor_cost_type = item_info.sale_labor_cost_type;
+                            if ($scope.doc_type === "bill"){
+                                labor_cost_amount = item_info.purchase_labor_cost_amount;
+                                labor_cost_type = item_info.purchase_labor_cost_type;
+                            }
+                            if (labor_cost_type === "percent"){
+                                labor_cost_amount = (line_total*labor_cost_amount)/100;
+                            }
+                            else{
+                                labor_cost_amount = flat_quantity * labor_cost_amount;
+                            }
+                            labor_cost_amount = Models.amount(labor_cost_amount);
+                            line_total_labor_cost += labor_cost_amount;
+
+                            // commission
+                            let commission_amount = item_info.sale_commission_amount;
+                            let commission_type = item_info.sale_commission_type;
+                            if ($scope.doc_type === "bill"){
+                                commission_amount = item_info.purchase_commission_amount;
+                                commission_type = item_info.purchase_commission_type;
+                            }
+                            if (commission_type === "percent"){
+                                commission_amount = (line_total*commission_amount)/100;
+                            }
+                            else{
+                                commission_amount = flat_quantity * commission_amount;
+                            }
+                            commission_amount = Models.amount(commission_amount);
+                            line_total_commission += commission_amount;
+
+                            // vat
+                            let vat_amount = item_info.vat_amount;
+                            let vat_type = item_info.vat_type;
+                            if (vat_type === "percent"){
+                                vat_amount = (line_total*vat_amount)/100;
+                            }
+                            vat_amount = Models.amount(vat_amount);
+                            line_total_vat += vat_amount;
+                        }
+                        else{
+                            Models.notify(j_sl+" no. item specification empty of "+i_sl+" no. row");
+                        }
+                    }
+                    else{
+                        Models.notify(j_sl+" no. item_id undefined of "+i_sl+" no. row");
+                    }
+                    j++;
+
+                });
+
+            }
+            actual_total_price += line_actual_total_price;
+            total_labor_cost += line_total_labor_cost;
+            total_commission += line_total_commission;
+            total_vat += line_total_vat;
+            service_item.find("[name='special_item_vat[]']").val(Models.number_conversion(line_total_vat,"e2b"));
+            service_item.find("[name='special_item_total[]']").val(Models.number_conversion(line_actual_total_price,"e2b"));
+            service_item.find("[name='special_item_commission[]']").val(Models.number_conversion(line_total_commission,"e2b"));
+            service_item.find("[name='special_item_total_quantity[]']").val(Models.number_conversion(line_total_quantity,"e2b"));
+            i++;
+        }
+
+
+    });
+
+    let calculate_object = {
+        actual_total_price:actual_total_price,
+        total_labor_cost: total_labor_cost,
+        total_commission: total_commission,
+        total_vat:total_vat,
+
+    };
+    return calculate_object;
+};
+
+Models.demo_item = function () {
+    let item = {
+        active: "1",
+        barcode: "",
+        branch_id: "",
+        category: "0",
+        code: "",
+        default_unit_id: "0",
+        id: "0",
+        image: "static/app/assets/img/default/item.png",
+        item_id: "demo_item",
+        name: "",
+        notification_amount: "0",
+        notification_switch: "0",
+        offer_price: "0",
+        preview_unit_id: "0",
+        purchase_commission_amount: "0",
+        purchase_commission_type: "flat",
+        purchase_labor_cost_amount: "0",
+        purchase_labor_cost_type: "flat",
+        purchase_price: "0",
+        sale_commission_amount: "0",
+        sale_commission_type: "flat",
+        sale_labor_cost_amount: "0",
+        sale_labor_cost_type: "flat",
+        selling_price: "0",
+        time: "",
+        vat_amount: "0",
+        average_rate: "0",
+        vat_type: "flat",
+        units:[],
+
+    };
+    return item;
+};
+
+Models.demo_special_item = function () {
+    let item = {
+        active: "1",
+        id: "15",
+        item_id:"",
+        items:[],
+        member_id: "",
+        name:"",
+        time: "",
+        units:""
+    };
+    return item;
+};
+
+Models.estimate_bonus_quantity = function (bonus_quantities,amount) {
+    /// get all number in array of bonus minimum quantities
+    amount = Number(amount);
+    let minimum_list = [];
+    for (let minimum_info of bonus_quantities){
+        minimum_list.push(Number(minimum_info.minimum));
+    }
+    let sort_minimum_list = minimum_list.sort(function (a,b) {
+        return b-a;
+    });
+    let estimate_number = 0;
+    for (let current_number of sort_minimum_list){
+        if (current_number <= amount){
+            estimate_number = current_number;
+            break;
+        }
+    }
+    if (estimate_number){
+        /// find out the estimate number info
+        let info = Models.custom_filter(bonus_quantities,"minimum",estimate_number.toString());
+        if (info !== undefined){
+            return Number(info.bonus);
+        }
+    }
+    return 0;
+};
+
+Models.get_document = function ($http,$scope,document_id,call_back,extra_data={},document_type_option=null) {
+    let other = {
+        data:extra_data
+    };
+    if (!document_type_option){
+        document_type_option = $scope.document_sub_type;
+    }
+    Models.request_sender($http,"get","get_document",function (data) {
+        call_back(data);
+    },["'"+document_id+"'","'"+document_type_option+"'","'"+$scope.doc_type+"'"],other);
+};
+
+Models.get_invoice_last_info = function ($http,$rootScope,call_back) {
+    if ($rootScope.invoice_last_update !== undefined){
+        call_back($rootScope.invoice_last_update);
+    }
+    else{
+        Models.request_sender($http,"get","invoice_last_update",function (data) {
+            $rootScope.invoice_last_update = data;
+            call_back(data);
+        });
+    }
+};
+Models.last_invoice_value = function ($rootScope,type) {
+    let result = "";
+    if($rootScope.invoice_last_update !== undefined){
+        result = $rootScope.invoice_last_update[type];
+    }
+    return result;
+};
+Models.scroll_by_document_service = function (element) {
+    //first check this element is  object of selectize
+    let selectize_wraper = element.$wrapper;
+    let service_item_element = "";
+    if (selectize_wraper !== undefined){
+        service_item_element = selectize_wraper;
+    }
+    else{
+        service_item_element = element;
+    }
+    let content_element = $(".header_double_height .md-card-single .md-card-content");
+    //http://demos.flesler.com/jquery/scrollTo/
+    //(where,animation duration,animation_object)
+    content_element.scrollTo(service_item_element,150);
+};
+Models.empty_service_item = function () {
+    let result = false;
+    $(".service-item").each(function () {
+        $(this).find("input,textarea").each(function () {
+            let value = "";
+            let selectize_parent = $(this).closest(".selectize-control");
+            if (selectize_parent.length){
+                let select_element = selectize_parent.prev("select,input");
+                value = select_element.val();
+                if (value === ""){
+                    let instance = select_element.get(0).selectize;
+                    instance.focus();
+                    Models.scroll_by_document_service(instance);
+                }
+            }
+            else{
+                value = $(this).val();
+                if (value === ""){
+                    $(this).focus();
+                    Models.scroll_by_document_service($(this).closest(".service-item"));
+                }
+            }
+            if (value === ""){
+                result = true;
+            }
+
+        });
+    });
+    return result;
+};
+Models.payment_details_switch = function (type_name,reconciliation_required=false) {
+    let reconciliation_box = $(".reconciliation-box");
+    let reconciliation = $(".reconciliation");
+    let bank_details = $(".bank-details");
+    let mobile_bank_details = $(".mobile-bank-details");
+    let payment_switch = {
+        init:function (type_name) {
+            let that = this;
+            let bank_reconciliation_checkbox = $("#bank_reconciliation");
+            let mobile_bank_reconciliation_checkbox = $("#mobile_bank_reconciliation");
+            if (type_name === "bank"){
+                this.bank_details_on();
+                if (reconciliation_required){
+                    that.reconciliation_on();
+                    bank_reconciliation_checkbox.iCheck("check");
+                }
+            }
+            else if(type_name === "mobile_bank"){
+                this.mobile_bank_details_on();
+                if (reconciliation_required) {
+                    that.reconciliation_on();
+                    mobile_bank_reconciliation_checkbox.iCheck("check");
+                }
+            }
+            else {
+                this.all_off();
+            }
+
+            /// for bank reconciliation
+
+            bank_reconciliation_checkbox.on("ifChecked",function () {
+                that.reconciliation_on();
+            });
+            bank_reconciliation_checkbox.on("ifUnchecked",function () {
+                that.reconciliation_off();
+            });
+
+            // for mobile bank reconciliation
+            mobile_bank_reconciliation_checkbox.on("ifChecked",function () {
+                that.reconciliation_on();
+            });
+            mobile_bank_reconciliation_checkbox.on("ifUnchecked",function () {
+                that.reconciliation_off();
+            });
+
+
+
+        },
+        all_off:function () {
+            this.reconciliation_box_off();
+            this.reconciliation_off();
+            this.bank_details_off();
+            this.mobile_bank_details_off();
+        },
+        reconciliation_box_off:function () {
+            reconciliation_box.addClass("uk-hidden");
+        },
+        reconciliation_off:function () {
+            reconciliation.addClass("uk-hidden");
+        },
+        bank_details_off:function () {
+            bank_details.addClass("uk-hidden");
+        },
+        mobile_bank_details_off:function () {
+            mobile_bank_details.addClass("uk-hidden");
+        },
+        bank_details_on:function () {
+            this.all_off();
+            reconciliation_box.removeClass("uk-hidden");
+            bank_details.removeClass("uk-hidden");
+        },
+        mobile_bank_details_on:function () {
+            this.all_off();
+            reconciliation_box.removeClass("uk-hidden");
+            mobile_bank_details.removeClass("uk-hidden");
+            altair_uikit.reinitialize_grid_margin();
+        },
+        reconciliation_on:function () {
+            reconciliation.removeClass("uk-hidden");
+            altair_uikit.reinitialize_grid_margin();
+        },
+
+    };
+    payment_switch.init(type_name);
+
+};
+Models.document_payment_status = function (info={}) {
+    let status = "unpaid";
+    let default_info = {
+        net_payable_amount:0,
+        total_paid_amount: 0
+    };
+    Object.assign(default_info,info);
+    let net_payable_amount = Number(default_info.net_payable_amount);
+    let total_paid_amount = Number(default_info.total_paid_amount);
+
+    if (total_paid_amount < net_payable_amount && total_paid_amount !== 0){
+        status = "partial_paid";
+    }
+    else if(total_paid_amount === net_payable_amount){
+        status = "paid";
+    }
+    else if (total_paid_amount === 0){
+        status = "unpaid";
+    }
+
+    return status;
+};
+Models.payment_status_name = function(status_label){
+    let result = "Unpaid";
+    if (status_label === "paid"){
+        result = "Paid";
+    }
+    else if(status_label === "partial_paid"){
+        result = "Partial paid";
+    }
+    return result;
+};
+
+Models.recognition_status_name = function(status_label){
+    let result = "Pending";
+    if (status_label === "done"){
+        result = "Done";
+    }
+    else if(status_label === "canceled"){
+        result = "Canceled";
+    }
+    return result;
+};
+
+
+Models.delivery_status_name = function(status_label){
+    let result = "Undelivered";
+    if (status_label === "delivered"){
+        result = "Delivered";
+    }
+    else if(status_label === "partial_delivered"){
+        result = "Partial delivered";
+    }
+    else if(status_label === "canceled"){
+        result = "Canceled";
+    }
+
+
+    return result;
+};
+
+
+Models.payment_status_class = function(status_label){
+    let result = "uk-badge-danger";
+    if (status_label === "paid"){
+        result = "uk-badge-success";
+    }
+    else if(status_label === "partial_paid"){
+        result = "uk-badge-warning";
+    }
+    return result;
+};
+
+Models.recognition_status_class = function(status_label){
+    let result = "uk-badge-danger";
+    if (status_label === "done"){
+        result = "uk-badge-success";
+    }
+    else if(status_label === "canceled"){
+        result = "uk-badge-warning";
+    }
+    return result;
+};
+
+Models.delivery_status_class = function(status_label){
+    let result = "uk-badge-danger";
+    if (status_label === "delivered"){
+        result = "uk-badge-success";
+    }
+    else if(status_label === "partial_delivered"){
+        result = "uk-badge-warning";
+    }
+    else if(status_label === "canceled"){
+        result = "uk-badge-info";
+    }
+
+    return result;
+};
+
+Models.remove_badge_class = function(element){
+    $(element).removeClass("uk-badge-danger uk-badge-warning uk-badge-success");
+};
+Models.sale_return_calculate = function () {
+    let return_object = {};
+    return_object.calculation = function () {
+        let policy_reduce_field = $("[name='policy_reduce']");
+        let policy_reduce = policy_reduce_field.val();
+        policy_reduce = Models.number_conversion(policy_reduce,"b2e");
+
+        let grand_total = 0;
+        let total_policy_reduce = 0;
+        let net_payable_amount = 0;
+        let total_fine = 0;
+
+        $(".service-item").each(function () {
+            let this_service = $(this);
+            let quantity_field = this_service.find(".return-quantity");
+            let before_quantity_field = this_service.find("[name='before_quantity[]']");
+            let rate_field = this_service.find("[name='rate[]']");
+            let total_field = this_service.find("[name='total[]']");
+            let quantity = quantity_field.val();
+            quantity = Models.number_conversion(quantity,"b2e");
+            let before_quantity = before_quantity_field.val();
+            before_quantity = Models.number_conversion(before_quantity,"b2e");
+            if (quantity > before_quantity){
+                quantity_field.val(Models.number_conversion(before_quantity,"e2b"));
+                quantity = before_quantity;
+                Models.notify("Quantity not more that " + before_quantity);
+            }
+            let rate = rate_field.val();
+            rate = Models.number_conversion(rate,"b2e");
+            let line_total = quantity * rate;
+            line_total = Models.amount(line_total);
+            total_field.val(Models.number_conversion(line_total));
+            grand_total += line_total;
+        });
+        total_policy_reduce = (grand_total * policy_reduce) / 100;
+        total_policy_reduce = Models.amount(total_policy_reduce);
+        net_payable_amount = grand_total - total_policy_reduce;
+        let round_amount = Models.round(net_payable_amount);
+        net_payable_amount = round_amount.amount;
+        let total_object = {
+            total_policy_reduce:total_policy_reduce,
+            grand_total:grand_total,
+            net_payable_amount:net_payable_amount
+        };
+        $(".grand_total span").html(Models.number_conversion(total_object.grand_total));
+        $(".net_payable_amount span").html(Models.number_conversion(total_object.net_payable_amount));
+        $(".total_policy_reduce span").html(Models.number_conversion(total_object.total_policy_reduce));
+        return total_object;
+    };
+
+    $("#page_content").on("keyup",".return-quantity,[name='policy_reduce']",function () {
+        let l = return_object.calculation();
+        // console.log(l);
+    });
+    return return_object;
+
+};
+Models.return_calculation = function ($scope,items=[],full_data=false) {
+    let return_object = {};
+    let document_info = $('#document_edit_form').data();
+
+    return_object.calculation = function () {
+        let grand_total = 0;
+        let net_payable_amount = 0;
+        let round_amount = 0;
+        let actual_total_price = 0;
+        let total_policy_reduce = 0;
+        let total_fine = 0;
+
+        if (document_info.items !== undefined){
+            let items = document_info.items;
+
+            $(".decision-row").each(function () {
+                let service_item = $(this);
+                let checkbox = service_item.find("[type='checkbox']");
+                let item_id = checkbox.attr("data-item-id");
+                let check_status = checkbox.prop("checked");
+                let item_info = Models.filter_in_array(items,{item_id:item_id});
+                if (item_info && check_status){
+                    let next_change_row = service_item.next(".change-row");
+                    let rate = item_info.rate;
+                    let quantity = next_change_row.find("[name='quantity[]']").val();
+
+                    let line_total = rate * quantity;
+                    actual_total_price += line_total;
+                    next_change_row.find("[name='total']").val(line_total);
+                }
+            });
+        }
+        else{
+            Models.notify("Items data undefined in preview element");
+        }
+
+        let policy_reduce_field = $("[name='policy_reduce']");
+        let policy_reduce = policy_reduce_field.val();
+        policy_reduce = Models.number_conversion(policy_reduce,"b2e");
+
+
+        // grand total
+        grand_total = actual_total_price;
+        grand_total = Models.amount(grand_total);
+
+        total_policy_reduce = (grand_total * policy_reduce) / 100;
+        total_policy_reduce = Models.amount(total_policy_reduce);
+        grand_total = grand_total - total_policy_reduce;
+
+        /// action for round figure of net payable amount
+        let round_info = Models.round(grand_total);
+        round_amount = round_info.round_amount;
+        net_payable_amount = round_info.amount;
+        let calculate_object = {
+            grand_total:grand_total,
+            total_policy_reduce:total_policy_reduce,
+            net_payable_amount:net_payable_amount,
+            round_amount:round_amount,
+            due_day:0,
+            note:"",
+        };
+
+        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+        $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
+
+        Models.update_inputs();
+        return calculate_object;
+    };
+
+    $("#page_content").on("keyup paste","#document_edit_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+        }
+    });
+
+    $("#page_content").on("keyup paste","[name='quantity[]']",function () {
+        if (document_info.items !== undefined) {
+            let items = document_info.items;
+            let row_elem = $(this).closest(".change-row");
+            let prev_row= row_elem.prev("tr");
+            let checkbox = prev_row.find("[type='checkbox']");
+            let item_id = checkbox.attr("data-item-id");
+            let item_info = Models.filter_in_array(items,{item_id:item_id});
+            if (item_info){
+                let before_quantity = item_info.adjustable_quantity;
+                let current_quantity = $(this).val();
+                if (current_quantity > before_quantity){
+                    Models.notify("Not more thant "+before_quantity +" of "+item_info.name);
+                    $(this).val(before_quantity);
+                }
+                else if (current_quantity < 1 && current_quantity !== ''){
+                    Models.notify("Minimum 1"+" of "+item_info.name);
+                    $(this).val(1);
+                }
+
+            }
+        }
+
+
+    });
+
+    return return_object;
+};
+Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_back=function () {}) {
+    Models.get_document_save_users($rootScope,function (users) {
+
+        let index_of_user = Models.index_number(users,"user_id",user_id);
+        if (index_of_user !== -1){
+            let user_info = Models.filter_in_array(users,{user_id:user_id});
+            if (user_info){
+                let before_user_wise_data = user_info.user_wise_data;
+                for (let item of user_wise_data){
+                    let item_id = item.item_id;
+                    let exist_item = Models.filter_in_array(before_user_wise_data,{item_id:item_id});
+                    if (exist_item){
+                        let index_of_exist_item = Models.index_number(before_user_wise_data,"item_id",item_id);
+                        if (index_of_exist_item !== -1){
+                            $rootScope.document_save_users[index_of_user].user_wise_data[index_of_exist_item] = item;
+                        }
+                    }
+                    else{
+                        $rootScope.document_save_users[index_of_user].user_wise_data.push(item);
+                    }
+
+                }
+            }
+        }
+        call_back();
+    });
+};

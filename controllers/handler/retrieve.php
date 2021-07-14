@@ -328,10 +328,21 @@
             }
             return $return_object;
         }
+
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();
             $query_data = $_REQUEST['query_data'] ?? json_encode(array());
             $query_data = json_decode($query_data,true);
+            $data_table_request = $query_data['data_table'] ?? false;
+            if ($data_table_request){
+                $table_format_data = array(
+                    "draw"=>intval($_REQUEST['draw']),
+                    "recordsTotal"=>0,
+                    "recordsFiltered"=>0,
+                    "data"=>array(),
+                );
+                return $table_format_data;
+            }
             if ($table_name == "admins"){
                 $admin_instance = new Admin();
                 $result = $admin_instance->get_admins(array(

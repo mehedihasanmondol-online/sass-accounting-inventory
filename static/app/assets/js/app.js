@@ -1,6 +1,6 @@
 let base_path = '';
 let template_dir = base_path+"templates/app/pages/";
-let template_script_dir = base_path+"templates/app/scripts/";
+let template_script_dir = base_path+"static/app/assets/js/ng-pages/";
 let static_dir = "static/app/assets/";
 let app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 /// url key for find location / keyword like /home and page is html file for which is content of this page

@@ -263,10 +263,8 @@
                 }
             </script>
         <?php else:?>
-        <link rel="stylesheet" href="static/app/assets/skins/jquery-fancytree/ui.fancytree.min.css" media="all">
         <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
         <!-- altair admin -->
-        <link rel="stylesheet" href="static/app/assets/skins/dropify/css/dropify.css" media="all">
         <link rel="stylesheet" href="static/app/assets/css/main.css" media="all">
         <!-- themes -->
         <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css" media="all">
@@ -285,32 +283,8 @@
         <script src="static/app/assets/js/altair_admin_common.js"></script>
         <!-- plugins -->
         <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
-        <script src="static/app/bower_components/dropify/dist/js/dropify.min.js"></script>
         <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
-        <script src="static/app/bower_components/jquery.fancytree/dist/jquery.fancytree-all.min.js"></script>
-        <script src="static/app/assets/js/pages/plugins_tree.js"></script>
-        <!-- datatables -->
-        <script src="static/app/bower_components/datatables/media/js/jquery.dataTables.min.js"></script>
-        <!-- datatables buttons-->
-        <script src="static/app/bower_components/datatables-buttons/js/dataTables.buttons.js"></script>
-        <script src="static/app/assets/js/custom/datatables/buttons.uikit.js"></script>
 
-        <script src="static/app/bower_components/datatables-buttons/js/buttons.colVis.js"></script>
-        <script src="static/app/bower_components/datatables-buttons/js/buttons.html5.js"></script>
-        <script src="static/app/bower_components/datatables-buttons/js/buttons.print.js"></script>
-        <!-- datatables custom integration -->
-        <script src="static/app/assets/js/custom/datatables/datatables.uikit.min.js"></script>
-        <!--  datatables functions -->
-        <script src="static/app/assets/js/pages/plugins_datatables.js"></script>
-        <script src="static/app/assets/js/pages/page_documents.js"></script>
-
-        <script src="static/app/bower_components/handlebars/handlebars.min.js"></script>
-        <script src="static/app/assets/js/custom/handlebars_helpers.min.js"></script>
-        <script src="static/app/assets/js/plugins/Simple-Inline-Autocomplete-Autosuggest-Plugin-suggest-js/src/jquery.suggest.js"></script>
-        <script src="static/app/assets/js/plugins/Lightweight-jQuery-Read-More-Link-Plugin-Readmore-js/readmore.js"></script>
-        <script src="static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js"></script>
-        <script src="static/app/assets/js/plugins/jquery-pos-master/jquery.pos.js"></script>
-        <script src="static/app/assets/js/plugins/clipboard.js-master/dist/clipboard.min.js"></script>
         <script src="static/app/assets/js/functions.js"></script>
         <script src="static/app/assets/js/custom.js"></script>
         <script src="static/app/assets/js/app.js"></script>
