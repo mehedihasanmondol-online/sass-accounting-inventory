@@ -55,6 +55,28 @@ class Vendor extends Profile
         unset($properties['generated_password']);
         return $properties;
     }
+
+    public function get_vendors($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerListView());
+        $sql = " left join profiles on profiles.user_id = system_designers.user_id 
+         where  (profiles.mobile like :mobile or system_designers.name like :name) and system_designers.active != :delete";
+        $data = array(
+            ":mobile" => "%".$search_keyword."%",
+            ":name" => "%".$search_keyword."%",
+            ":delete" => 2,
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("system_designers",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{

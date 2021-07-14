@@ -53,3 +53,21 @@ class VendorView extends Vendor {
 
     }
 }
+
+class VendorListView extends Vendor {
+    public $designation_id = "vendor_type_tag.tag as vendor_type";
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+
+    public function __construct()
+    {
+        $this->user_id = "vendors.user_id";
+        $this->company_name = "vendors.company_name";
+        $this->contact_person = "vendors.contact_person";
+        $this->active = "vendors.active";
+        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+
+
+    }
+}

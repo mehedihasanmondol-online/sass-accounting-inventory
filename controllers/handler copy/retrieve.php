@@ -883,11 +883,14 @@
                     else{
                         $sql .= " where $self_table_name"."active!=:delete_active ";
                     }
+
+
                     $sql_data[":delete_active"] = 2;
                     // if data table on
                     if (isset($get_query_data['data_table'])){
                         $skip = $_REQUEST['start'];
                         $limit = $_REQUEST['length'];
+
                         $search_key = $_REQUEST['search']['value'];
                         $columns_fields = $_REQUEST['columns'];
                         /// query by search keyword
