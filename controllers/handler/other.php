@@ -1105,183 +1105,21 @@ class other{
             return $return_object;
         }
         function deleter($table_name,$id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if($table_name == "map_sources"){
-                    $sql = "where id = :id";
-                    $sql_data = array(
-                        ":id" => $id
-                    );
-                    $find = $this->common->retriever($table_name,"*",$sql,$sql_data);
-                    if ($find){
-                        if ($find['source_type'] == "account"){
-                            //find out any transaction entry in this account source
-                            $transaction_sql = "left join accounts on accounts.map_id = mapping.id 
-                            left join map_sources on map_sources.id = mapping.account_source 
-                            where mapping.account_source = :account_id 
-                            ";
-                            $transaction_sql_data = array(
-                                ":account_id" => $find['id']
-                            );
-                            $transaction_columns = "accounts.*";
-                            $transaction = $this->common->retriever("mapping",$transaction_columns,$transaction_sql,$transaction_sql_data);
-                            if ($transaction){
-                                $return_object['errors'][] = "Delete not allow because accounts entries already exist";
-                                return $return_object;
-                            }
-                        }
 
-                    }
+            $result = array();
+            if ($table_name == "admins"){
+                $request_instance = new Admin();
+                $result = $request_instance->delete($id)->conclusion();
 
-                }
-                elseif ($table_name == "bank_cashes"){
-                    //// try to delete accounts source first
-                    $sql = " inner join map_sources on map_sources.dependency = bank_cashes.bank_id 
-                    where bank_cashes.id = :id 
-                    ";
-                    $sql_data = array(
-                        ":id" => $id
-                    );
-                    $columns = "map_sources.*";
-                    $find_dependency_in_bank_cashes = $this->common->retriever("bank_cashes",$columns,$sql,$sql_data);
-                    if ($find_dependency_in_bank_cashes){
-                        $delete_account_source = $this->deleter("map_sources",$find_dependency_in_bank_cashes['id']);
-                        if (!$delete_account_source['status']){
-                            return $delete_account_source;
-                        }
-                    }
-                }
-                $sql = " active=:active where id=:id";
-                $data = array(
-                    ":id" => $id,
-                    ":active" => 2
-                );
-                $delete = $this->common->modifier($table_name,$sql,$data);
-                if ($delete){
-                    $return_object['status'] = 1;
-                    $return_object['id'] = $id;
-                    $return_object['table_name'] = $table_name;
+            }
+            elseif ($table_name == "system_designers"){
+                $request_instance = new SystemDesigner();
+                $result = $request_instance->delete($id)->conclusion();
 
-                    /// record for activities this task
-                    $activity = "";
-                    $affected_id = "";
-                    $sql = "where id = :id";
-                    $sql_data = array(
-                        ":id" => $id
-                    );
-                    $find = $this->common->retriever($table_name,"*",$sql,$sql_data);
-                    if ($find){
-                        if ($table_name == "controllers"){
-                            $user_id = $find['user_id'];
-                            $id_type_name = $this->common->id_type_name($user_id);
-                            $activity = "delete_".$id_type_name;
-                            $affected_id = $user_id;
-                        }
-                        elseif ($table_name == "items"){
-                            $affected_id = $find['item_id'];
-                            $activity = "delete_item";
-                        }
-                        elseif ($table_name == "chemists"){
-                            $affected_id = $find['user_id'];
-                            $activity = "delete_chemist";
-                        }
-                        elseif ($table_name == "vendors"){
-                            $affected_id = $find['user_id'];
-                            $activity = "delete_vendor";
-                        }
-                        elseif ($table_name == "raw_items"){
-                            $affected_id = $find['item_id'];
-                            $activity = "delete_raw_item";
-                        }
-                        elseif ($table_name == "batches"){
-                            $affected_id = $find['batch_id'];
-                            $activity = "delete_batch";
-                        }
-                        elseif ($table_name == "bank_cashes"){
-                            $affected_id = $find['bank_id'];
-                            $activity = "delete_bank_cash";
-                        }
-                        elseif ($table_name == "accounts_maps"){
-                            $affected_id = $find['id'];
-                            $activity = "delete_accounts_map";
-                        }
-                        elseif ($table_name == "accounts_categories"){
-                            $affected_id = $find['id'];
-                            $activity = "delete_accounts_category";
-                        }
-
-
-                        elseif ($table_name == "customer_vendors"){
-                            $affected_id = $find['user_id'];
-                            $id_type_name = $this->common->id_type_name($affected_id);
-                            $activity = "delete_".$id_type_name;
-
-                        }
-
-                        if ($table_name == "map_sources" and $find['source_type'] == "account"){
-                            /// find out dependency
-                            $accounts_category_id = $find['category_id'];
-                            $sql = "where dependency = :dependency and source_type = :source_type and transaction_type = :transaction_type and 
-                            category_id = :category_id";
-                            $columns = "*";
-                            $sql_data = array(
-                                ":dependency" => $find['id'],
-                                ":source_type" => "document",
-                                ":transaction_type" => "",
-                                ":category_id" => $accounts_category_id,
-
-                            );
-                            $find_out = $this->common->retriever("map_sources",$columns,$sql,$sql_data);
-                            if ($find_out){
-                                $id = $find_out['id'];
-                                $sql = " active=:active where id=:id";
-                                $data = array(
-                                    ":id" => $id,
-                                    ":active" => 2
-                                );
-                                try{
-                                    $delete = $this->common->modifier($table_name,$sql,$data);
-                                    if (!$delete){
-                                        $return_object['errors'][] = "Dependency not delete of this account type";
-                                    }
-                                }catch (Exception $exception){
-                                    $return_object['errors'][] = $exception->getMessage();
-                                }
-
-
-                            }
-                        }
-
-
-
-                        if($activity){
-                            try{
-                                $record = $this->common->add_activities($activity,$affected_id);
-                                if (!$record){
-                                    $return_object['errors'][] = "Activity record failed";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                            }
-                        }
-
-
-                    }
-
-
-                }
-                else{
-                    $return_object['errors'][] = "Delete failed!";
-                }
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Delete fail for ".$exception->getMessage();
             }
 
-            return $return_object;
+
+            return $result;
         }
         function permanent_deleter($table_name,$column_name,$value){
             $return_object = array(

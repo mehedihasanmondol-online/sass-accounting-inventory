@@ -75,19 +75,21 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
                 $scope.query_data.search_keyword = $scope.search_value;
                 $scope.rows = [];
                 $scope.skip = 0;
+                $scope.next_load = 1;
                 $scope.contact_list_load();
             }
 
         };
-        $scope.delete = function (id) {
-            Models.deleter($http,$rootScope,$scope.collection_name,id,function (data) {
+
+        $scope.delete = function (user_id) {
+            Models.deleter($http,$rootScope,$scope.collection_name,user_id,function (data) {
                 if (data.status){
-                    let index = Models.index_number($scope.rows,"id",id);
+                    let index = Models.index_number($scope.rows,"user_id",user_id);
                     if (index !==-1){
                         $scope.rows.splice(index, 1);
                     }
                 }
-                // console.log(data);
+                console.log(data);
             })
 
         };

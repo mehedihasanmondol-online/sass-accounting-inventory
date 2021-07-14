@@ -4,11 +4,16 @@ class MysqlTransaction {
     public $connection;
     public $status = 0;
     public $error = "";
-    function __construct($call_back,$on_error)
+    function __construct($call_back,$on_error,$connection=null)
     {
         try {
-            $connection_obj = new Connection();
-            $this->connection = $connection_obj->connection;
+            if ($connection){
+                $this->connection = $connection;
+            }
+            else{
+                $connection_obj = new Connection();
+                $this->connection = $connection_obj->connection;
+            }
 
             $this->connection->beginTransaction();
             $call_back($this);

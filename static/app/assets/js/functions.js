@@ -6682,7 +6682,7 @@ Models.deleter = function ($http,$rootScope,table_name,id,call_back) {
                                 }
                             },[],password_confirm_data);
                         }
-                    },["'"+table_name+"'",id]);
+                    },["'"+table_name+"'","'"+id+"'"]);
                 }
             },[],password_confirm_data);
 
@@ -6698,7 +6698,7 @@ Models.deleter = function ($http,$rootScope,table_name,id,call_back) {
         Models.confirm(function () {
             Models.request_sender($http,"other","deleter",function (data) {
                 call_back(data);
-            },["'"+table_name+"'",id]);
+            },["'"+table_name+"'","'"+id+"'"]);
         })
 
     }

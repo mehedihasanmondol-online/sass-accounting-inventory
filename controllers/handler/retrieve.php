@@ -330,7 +330,8 @@
         }
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();
-            $query_data = $_REQUEST['query_data'] ?? array();
+            $query_data = $_REQUEST['query_data'] ?? json_encode(array());
+            $query_data = json_decode($query_data,true);
             if ($table_name == "admins"){
                 $admin_instance = new Admin();
                 $result = $admin_instance->get_admins(array(

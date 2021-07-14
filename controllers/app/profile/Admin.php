@@ -42,18 +42,18 @@ class Admin extends Profile
     public function update_properties($user_id){
         $access_instance = new Access($this->assistant->crud->connection);
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
-        $sql = "left join admins on admins.user_id = profiles.user_id 
+        $sql = "left join profiles on admins.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
         left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
         where profiles.user_id = :user_id ";
-        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+        $result = $this->assistant->crud->retriever("admins",$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
-        $this->login_schedule = json_decode($this->login_schedule);
+        $this->login_schedule = json_decode($this->login_schedule,true);
         $this->access_menus = $access_instance->get_accesses($this->user_id,"access_menu","admin");
         $this->access_page_components = $access_instance->get_accesses($this->user_id,"permission_part","admin");
         $this->access_branches = $access_instance->get_accesses($this->user_id,"permission_branch","admin");
@@ -314,8 +314,13 @@ class Admin extends Profile
     public function save_images(){
         $debugger = new Debugger();
         $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->user_id){
+            $default_image_switch = 0;
+        }
         //upload nid image
-        $upload_nid = $file_instance->image_uploader("nid",$this->type."nid","no_image");
+        $upload_nid = $file_instance->image_uploader("nid",$this->type."nid",$default_image_switch ? "no_image" : '');
         if ($upload_nid->status){
             $upload_data = $upload_nid->data;
             $this->nid = $upload_data['file_path'];
@@ -325,7 +330,7 @@ class Admin extends Profile
         }
 
         //upload profile image
-        $upload_profile_image = $file_instance->image_uploader("image",$this->type."profile",'profile');
+        $upload_profile_image = $file_instance->image_uploader("image",$this->type."profile",$default_image_switch ? 'profile' : '');
         if ($upload_profile_image->status){
             $upload_data = $upload_profile_image->data;
             $this->image = $upload_data['file_path'];
@@ -334,7 +339,7 @@ class Admin extends Profile
             $debugger->merge_issues_from_other($upload_profile_image);
         }
         //upload signature image
-        $upload_signature_image = $file_instance->image_uploader("signature",$this->type."signature",'no_image');
+        $upload_signature_image = $file_instance->image_uploader("signature",$this->type."signature",$default_image_switch ? 'no_image' : '');
         if ($upload_signature_image->status){
             $upload_data = $upload_signature_image->data;
             $this->signature = $upload_data['file_path'];
@@ -597,6 +602,46 @@ class Admin extends Profile
             }
         }
 
+    }
+
+    public function delete($user_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($user_id){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+
+                $this->assistant->crud->modifier("admins","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
     }
 
 }
