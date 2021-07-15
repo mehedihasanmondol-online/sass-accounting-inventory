@@ -143,6 +143,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'AppRenderRequirement' => __DIR__ . '/../..' . '/../system/AppRenderRequirement.php',
         'App\\Admin\\Model\\Admin' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
         'App\\Admin\\Model\\AdminListView' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
+        'App\\Admin\\Model\\AdminSelectView' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
         'App\\Admin\\Model\\AdminView' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
         'App\\Customer\\Model\\Customer' => __DIR__ . '/../..' . '/../../models/app/profile/Customer.php',
         'App\\Customer\\Model\\CustomerListDataTableView' => __DIR__ . '/../..' . '/../../models/app/profile/Customer.php',

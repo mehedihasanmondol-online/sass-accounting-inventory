@@ -38,6 +38,7 @@ class VendorView extends Vendor {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
+    public $password = "profiles.password";
 
     public function __construct()
     {

@@ -37,228 +37,236 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
         $scope.controller_type = controller_type;
     }
 
-    Models.get_basic_info($http,$rootScope,function () {
-        if ($scope.controller_type){
+    Models.dropify_resource(function () {
+        Models.fancy_tree_resource(function () {
+            $scope.$applyAsync(function () {
+                Models.get_basic_info($http,$rootScope,function () {
+                    if ($scope.controller_type){
 
-            if ($scope.controller_type === "admin"){
-                $scope.access_menus_switch = 1;
-                $scope.permission_parts_switch = 1;
-                $scope.permission_branches_switch = 1;
-                $scope.device_permission = 1;
-            }
-            else if ($scope.controller_type === "worker"){
-                $scope.permission_parts_switch = 1;
-            }
+                        if ($scope.controller_type === "admin"){
+                            $scope.access_menus_switch = 1;
+                            $scope.permission_parts_switch = 1;
+                            $scope.permission_branches_switch = 1;
+                            $scope.device_permission = 1;
+                        }
+                        else if ($scope.controller_type === "worker"){
+                            $scope.permission_parts_switch = 1;
+                        }
 
-            // if multiple branch switch off . the branch selector hidden
-            let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
-            if (!multiple_branch_setting){
-                $scope.permission_parts_switch = 0;
-            }
+                        // if multiple branch switch off . the branch selector hidden
+                        let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
+                        if (!multiple_branch_setting){
+                            $scope.permission_parts_switch = 0;
+                        }
 
 
 
-            Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
-                console.log(data);
-                if (data.status){
-                    $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
-                    $scope.permission_parts = Models.tree_maker(data.data.permission_parts);
-                    $scope.permission_branches = data.data.permission_branches;
+                        Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
 
-                    if ($scope.controller_type === "admin"){
+                            if (data.status){
+                                $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
+                                $scope.permission_parts = Models.tree_maker(data.data.access_page_components);
+                                $scope.permission_branches = data.data.access_branches;
+
+                                if ($scope.controller_type === "admin"){
+                                    $timeout(function () {
+                                        altair_tree.tree_a();
+                                        altair_tree.tree_a(".access-permission-parts");
+                                        altair_tree.tree_a(".access-permission-branches");
+                                    });
+                                }
+                                else if ($scope.controller_type === "worker"){
+                                    $timeout(function () {
+                                        altair_tree.tree_a(".access-permission-parts");
+                                    });
+                                }
+                                Models.init_requirement();
+
+
+                            }
+
+                        },["'"+$scope.controller_type+"'"]);
+
+                        /// let's work here for add information
                         $timeout(function () {
-                            altair_tree.tree_a();
-                            altair_tree.tree_a(".access-permission-parts");
-                            altair_tree.tree_a(".access-permission-branches");
-                        });
-                    }
-                    else if ($scope.controller_type === "worker"){
-                        $timeout(function () {
-                            altair_tree.tree_a(".access-permission-parts");
-                        });
-                    }
-                    Models.init_requirement();
-
-
-                }
-
-            },["'"+$scope.controller_type+"'"]);
-
-            /// let's work here for add information
-            $timeout(function () {
-                Models.init_requirement();
-                Models.dropify();
-                Models.dropify({
-                    error: {
-                        'minWidth': 'The image width is too small 50px min.',
-                        'maxWidth': 'The image width is too big 50px max.',
-                        'minHeight': 'The image height is too small 120px min).',
-                        'maxHeight': 'The image height is too big 120px max.',
-                    }
-                },".signature-dropify");
-                Models.dropify({
-                    messages: {
-                        'default': 'Upload',
-                        'replace': '',
-                        'remove':  'x',
-                        'error':   'Ooops'
-                    }
-                },".profile-dropify");
-                /// assign designation selector
-                let options = {
-                    type:"designation",
-                    onChange:function (value,instance) {
-                        let options = Models.get_list_from_selectize(instance);
-                        let option_info = Models.custom_filter(options,"value",value);
-                        if (option_info !== undefined){
-                            let tag_name = option_info.label;
-                            if (tag_name === "MPO"){
-                                $scope.$applyAsync(function () {
-                                    $scope.mpo_switch = 1;
-                                });
-                            }
-                            else{
-                                $scope.$applyAsync(function () {
-                                    $scope.mpo_switch = 0;
-                                });
-                            }
-                        }
-                    }
-                };
-                Models.tag_chooser($http,$scope,function (element) {
-
-                },options);
-
-                // assign blood group selector
-                options = {
-                    type:"blood_group",
-                    class_name:".blood-tag-chooser"
-
-                };
-                Models.tag_chooser($http,$scope,function (element) {
-
-                },options);
-
-                // assign department selector
-                options = {
-                    type:"department",
-                    class_name:".department-tag-chooser"
-
-                };
-                Models.tag_chooser($http,$scope,function (element) {
-
-                },options);
-
-                let weekly_calender = null;
-                let weekly_calender_init = null;
-                $(".login-schedule [data-switchery]").change(function () {
-                    let status = $(this).prop("checked");
-                    if (status){
-                        if (!weekly_calender){
-                            weekly_calender = Models.working_schedule_calendar_init();
-                        }
-                        if (!weekly_calender_init){
-                            let calender_option = {};
-                            weekly_calender_init = weekly_calender.init($(".scheduler").not(".jqs"),calender_option);
-                        }
-
-                        $(".schedule-container").removeClass("uk-hidden");
-                    }
-                    else{
-                        $(".schedule-container").addClass("uk-hidden");
-                    }
-
-                });
-
-
-            });
-            $scope.submit = function () {
-                let others = {
-                    form_name:".add-controller",
-                    data:{}
-                };
-                others.data.login_schedule_switch = 0;
-                others.data.login_schedule = "";
-                let login_schedule_switch = $(".login-schedule [data-switchery]").prop("checked");
-                if (login_schedule_switch){
-                    others.data.login_schedule_switch = 1;
-                    if ($(".scheduler:visible").length){
-                        let export_data = $(".scheduler").jqs('export');
-                        let json_data = JSON.parse(export_data);
-                        let readable_data = [];
-                        for (let item of json_data){
-                            let new_periods = [];
-                            for (let period of item.periods){
-                                let new_period = [period.start,period.end];
-                                new_periods.push(new_period);
-                            }
-                            let new_schedule = {
-                                day: item.day,
-                                periods: new_periods
+                            Models.init_requirement();
+                            Models.dropify();
+                            Models.dropify({
+                                error: {
+                                    'minWidth': 'The image width is too small 50px min.',
+                                    'maxWidth': 'The image width is too big 50px max.',
+                                    'minHeight': 'The image height is too small 120px min).',
+                                    'maxHeight': 'The image height is too big 120px max.',
+                                }
+                            },".signature-dropify");
+                            Models.dropify({
+                                messages: {
+                                    'default': 'Upload',
+                                    'replace': '',
+                                    'remove':  'x',
+                                    'error':   'Ooops'
+                                }
+                            },".profile-dropify");
+                            /// assign designation selector
+                            let options = {
+                                type:"designation",
+                                onChange:function (value,instance) {
+                                    let options = Models.get_list_from_selectize(instance);
+                                    let option_info = Models.custom_filter(options,"value",value);
+                                    if (option_info !== undefined){
+                                        let tag_name = option_info.label;
+                                        if (tag_name === "MPO"){
+                                            $scope.$applyAsync(function () {
+                                                $scope.mpo_switch = 1;
+                                            });
+                                        }
+                                        else{
+                                            $scope.$applyAsync(function () {
+                                                $scope.mpo_switch = 0;
+                                            });
+                                        }
+                                    }
+                                }
                             };
-                            readable_data.push(new_schedule);
-                        }
+                            Models.tag_chooser($http,$scope,function (element) {
 
-                        others.data.login_schedule = JSON.stringify(readable_data);
-                    }
+                            },options);
 
-                }
-                let tree = [];
-                if ($scope.controller_type === "admin"){
-                    tree = [
-                        {
-                            element_name:".tree-checkbox" ,
-                            selected_name:"menu_ids[]" ,
-                            active_name:"parent"
-                        },
-                        {
-                            element_name: ".access-permission-parts",
-                            selected_name: "permission_parts[]",
-                            active_name: "parent"
-                        },
+                            // assign blood group selector
+                            options = {
+                                type:"blood_group",
+                                class_name:".blood-tag-chooser"
 
-                    ];
-                    others.fancy_tree = tree;
-                }
-                else if ($scope.controller_type === "worker"){
-                    tree = [
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
 
-                    ];
-                    others.fancy_tree = tree;
-                }
-                if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
-                    // if multiple branch switch off . the branch selector hidden
-                    let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
-                    if(multiple_branch_setting){
-                        tree.push(
-                            {
-                                element_name:".access-permission-branches" ,
-                                selected_name:"permission_branches[]" ,
-                                active_name:"parent"
+                            },options);
+
+                            // assign department selector
+                            options = {
+                                type:"department",
+                                class_name:".department-tag-chooser"
+
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
+                            let weekly_calender = null;
+                            let weekly_calender_init = null;
+                            $(".login-schedule [data-switchery]").change(function () {
+                                let status = $(this).prop("checked");
+                                if (status){
+                                    if (!weekly_calender){
+                                        weekly_calender = Models.working_schedule_calendar_init();
+                                    }
+                                    if (!weekly_calender_init){
+                                        let calender_option = {};
+                                        weekly_calender_init = weekly_calender.init($(".scheduler").not(".jqs"),calender_option);
+                                    }
+
+                                    $(".schedule-container").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $(".schedule-container").addClass("uk-hidden");
+                                }
+
+                            });
+
+
+                        });
+                        $scope.submit = function () {
+                            let others = {
+                                form_name:".add-controller",
+                                data:{}
+                            };
+                            others.data.login_schedule_switch = 0;
+                            others.data.login_schedule = "";
+                            let login_schedule_switch = $(".login-schedule [data-switchery]").prop("checked");
+                            if (login_schedule_switch){
+                                others.data.login_schedule_switch = 1;
+                                if ($(".scheduler:visible").length){
+                                    let export_data = $(".scheduler").jqs('export');
+                                    let json_data = JSON.parse(export_data);
+                                    let readable_data = [];
+                                    for (let item of json_data){
+                                        let new_periods = [];
+                                        for (let period of item.periods){
+                                            let new_period = [period.start,period.end];
+                                            new_periods.push(new_period);
+                                        }
+                                        let new_schedule = {
+                                            day: item.day,
+                                            periods: new_periods
+                                        };
+                                        readable_data.push(new_schedule);
+                                    }
+
+                                    others.data.login_schedule = JSON.stringify(readable_data);
+                                }
+
                             }
-                        );
+                            let tree = [];
+                            if ($scope.controller_type === "admin"){
+                                tree = [
+                                    {
+                                        element_name:".tree-checkbox" ,
+                                        selected_name:"menu_ids[]" ,
+                                        active_name:"parent"
+                                    },
+                                    {
+                                        element_name: ".access-permission-parts",
+                                        selected_name: "permission_parts[]",
+                                        active_name: "parent"
+                                    },
+
+                                ];
+                                others.fancy_tree = tree;
+                            }
+                            else if ($scope.controller_type === "worker"){
+                                tree = [
+
+                                ];
+                                others.fancy_tree = tree;
+                            }
+                            if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
+                                // if multiple branch switch off . the branch selector hidden
+                                let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
+                                if(multiple_branch_setting){
+                                    tree.push(
+                                        {
+                                            element_name:".access-permission-branches" ,
+                                            selected_name:"permission_branches[]" ,
+                                            active_name:"parent"
+                                        }
+                                    );
+                                }
+                            }
+
+
+                            Models.request_sender($http,'post',"add_controller",function (data) {
+                                console.log(data);
+                                if (data.status){
+                                    if ($scope.controller_type === "system_designer"){
+                                        $location.path("/login-info-helper");
+                                        Models.add_action(data,$location);
+                                    }
+                                    else{
+                                        let url = "/profile/"+data.data.member_id;
+                                        Models.add_action(data,$location,url);
+                                    }
+
+                                }
+
+                            },["'"+$scope.controller_type+"'"],others)
+                        };
                     }
-                }
+                })
+            })
+        });
 
+    });
 
-                Models.request_sender($http,'post',"add_controller",function (data) {
-                    console.log(data);
-                    if (data.status){
-                        if ($scope.controller_type === "system_designer"){
-                            $location.path("/login-info-helper");
-                            Models.add_action(data,$location);
-                        }
-                        else{
-                            let url = "/profile/"+data.data.member_id;
-                            Models.add_action(data,$location,url);
-                        }
-
-                    }
-
-                },["'"+$scope.controller_type+"'"],others)
-            };
-        }
-    })
 
 
 

@@ -50,6 +50,7 @@ class SystemDesignerView extends SystemDesigner {
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
     public $type = "profiles.type";
+    public $password = "profiles.password";
 
     public function __construct()
     {
@@ -71,6 +72,7 @@ class SystemDesignerView extends SystemDesigner {
         $this->time = "system_designers.time";
         $this->image = "system_designers.image";
         $this->login_schedule = "system_designers.login_schedule";
+
     }
 }
 

@@ -23,6 +23,7 @@ class Vendor extends Profile
     public $time =  "";
     public $vendor_type_id = "";
     public $generated_password = "";
+    public $new_password = "";
     public $type = "";
     public function __construct($connection=null)
     {
@@ -54,6 +55,7 @@ class Vendor extends Profile
         unset($properties['assistant']);
         unset($properties['password']);
         unset($properties['generated_password']);
+        unset($properties['new_password']);
         return $properties;
     }
 
@@ -289,6 +291,7 @@ class Vendor extends Profile
         $default_password = $this->password;
         $default_active = $this->active;
         $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->new_password = $_REQUEST['password'] ?? '';
         $this->active = 0;
         if ($this->user_id){
             if ($this->user_id == $this->assistant->client->logged_user_id()){
@@ -315,7 +318,7 @@ class Vendor extends Profile
 
         $this->generated_password = $this->password;
         $this->password = md5($this->password);
-        if ($this->user_id and !$this->password){
+        if ($this->user_id and !$this->new_password){
             $this->password = $default_password;
         }
 

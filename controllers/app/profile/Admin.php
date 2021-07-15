@@ -31,6 +31,7 @@ class Admin extends Profile
     public $access_menus = array();
     public $access_branches = array();
     public $access_page_components = array();
+    public $new_password = "";
 
     public function __construct($connection=null)
     {
@@ -67,6 +68,7 @@ class Admin extends Profile
         unset($properties['model']);
         unset($properties['assistant']);
         unset($properties['password']);
+        unset($properties['new_password']);
 
         return $properties;
     }
@@ -426,6 +428,7 @@ class Admin extends Profile
         $default_password = $this->password;
         $default_active = $this->active;
         $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->new_password = $_REQUEST['password'] ?? '';
         $this->active = 0;
         if ($this->user_id){
             if ($this->user_id == $this->assistant->client->logged_user_id()){
@@ -454,7 +457,7 @@ class Admin extends Profile
 
         /// password encripted by md5
         $this->password = md5($this->password);
-        if ($this->user_id and !$this->password){
+        if ($this->user_id and !$this->new_password){
             $this->password = $default_password;
         }
 

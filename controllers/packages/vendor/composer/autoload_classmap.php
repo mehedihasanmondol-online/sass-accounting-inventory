@@ -12,6 +12,7 @@ return array(
     'AppRenderRequirement' => $baseDir . '/../system/AppRenderRequirement.php',
     'App\\Admin\\Model\\Admin' => $baseDir . '/../../models/app/profile/Admin.php',
     'App\\Admin\\Model\\AdminListView' => $baseDir . '/../../models/app/profile/Admin.php',
+    'App\\Admin\\Model\\AdminSelectView' => $baseDir . '/../../models/app/profile/Admin.php',
     'App\\Admin\\Model\\AdminView' => $baseDir . '/../../models/app/profile/Admin.php',
     'App\\Customer\\Model\\Customer' => $baseDir . '/../../models/app/profile/Customer.php',
     'App\\Customer\\Model\\CustomerListDataTableView' => $baseDir . '/../../models/app/profile/Customer.php',

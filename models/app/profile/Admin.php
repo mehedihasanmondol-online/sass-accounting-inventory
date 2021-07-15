@@ -47,6 +47,7 @@ class AdminView extends Admin {
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
     public $type = "profiles.type";
+    public $password = "profiles.password";
 
     public function __construct()
     {

@@ -40,7 +40,7 @@ class CustomerView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $sale_person_id = "customers.sale_person as sale_person_id";
-
+    public $password = "profiles.password";
     public function __construct()
     {
         $this->user_id = "customers.user_id";

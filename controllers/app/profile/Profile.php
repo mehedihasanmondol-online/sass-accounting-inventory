@@ -105,7 +105,7 @@ class Profile
         $sql = " where email = :email and active != :active ";
 
         $sql_data = array(
-            ":mobile" => $this->email,
+            ":email" => $this->email,
             ":active" => 2,
         );
         /// editable is true email will be with not self user id
@@ -116,7 +116,7 @@ class Profile
         if (!$this->email){
             return false;
         }
-        return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data,false);
+        return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data);
 
     }
 
