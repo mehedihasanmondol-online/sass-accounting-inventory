@@ -10,198 +10,118 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
     let page_name = Models.page_name($location);
     $scope.rootScope = $rootScope;
     Models.dropify_resource(function () {
-        Models.get_basic_info($http,$rootScope,function () {
-
-            if (page_name === "add-customer"){
-                $scope.page_title = "Add customer";
-                $scope.user_type = 'customer';
-            }
-            else if (page_name === "add-company"){
-                $scope.page_title = "Add company";
-                $scope.user_type = 'customer';
-            }
-
-            else if (page_name === "registration"){
-                $scope.page_title = "Registration";
-                $scope.user_type = 'customer';
-                $scope.registration = true;
-                $scope.referrer_field = true;
-                let referral_token_from_link = $routeParams.referral_token;
-                if(referral_token_from_link !== undefined){
-                    $scope.referrer = referral_token_from_link;
+        $scope.$applyAsync(function () {
+            Models.get_basic_info($http,$rootScope,function () {
+                if (page_name === "add-customer"){
+                    $scope.page_title = "Add customer";
+                    $scope.user_type = 'customer';
                 }
-            }
-            $scope.is_main_domain = Models.is_main_domain($rootScope);
-            $timeout(function () {
-                if ($scope.is_main_domain){
-                    // business category
-                    Models.custom_selectize(".business_category",{
-                        onInitialize:function () {
-                            let instance = this;
-                            Models.request_sender($http,"get","business_categories",function (business_categories) {
-                                if(business_categories.find_data !== undefined){
-                                    for (let item of business_categories.find_data){
-                                        item.label = item.name;
-                                        item.value = item.id;
-                                        instance.addOption(item);
-                                    }
+                else if (page_name === "add-company"){
+                    $scope.page_title = "Add company";
+                    $scope.user_type = 'customer';
+                }
 
-                                }
-                            });
-                        },
+                else if (page_name === "registration"){
+                    $scope.page_title = "Registration";
+                    $scope.user_type = 'customer';
+                    $scope.registration = true;
+                    $scope.referrer_field = true;
+                    let referral_token_from_link = $routeParams.referral_token;
+                    if(referral_token_from_link !== undefined){
+                        $scope.referrer = referral_token_from_link;
+                    }
+                }
+                $scope.is_main_domain = Models.is_main_domain($rootScope);
+
+
+                if (Models.is_main_domain($rootScope)){
+
+                }
+                else{
+                    if (page_name === "registration"){
+                        $location.path("/404");
+                    }
+                }
+
+                let vendor_other = {
+                    data:{}
+                };
+
+
+                /// let's work here for add information
+                $timeout(function () {
+                    Models.init_requirement();
+                    Models.dropify({
+                        messages: {
+                            'default': 'Upload',
+                            'replace': '',
+                            'remove':  'x',
+                            'error':   'Ooops'
+                        }
+                    },".profile-dropify");
+                    Models.dropify({});
+
+                    let options = {
+                        type:"customer_vendor_area",
+                    };
+                    Models.tag_chooser($http,$scope,function (element) {
+
+                    },options);
+
+                    options = {
+                        type:"ware_house_type",
+                        class_name:".ware-house-type",
+                    };
+                    Models.tag_chooser($http,$scope,function (element) {
+
+                    },options);
+
+                    Models.controller_finder($http,$rootScope,{
+                        element:".sales-person-selectize",
+                        controller_type:'admin'
                     });
-                }
-            });
-
-            if (Models.is_main_domain($rootScope)){
-
-            }
-            else{
-                if (page_name === "registration"){
-                    $location.path("/404");
-                }
-            }
-
-            let vendor_other = {
-                data:{}
-            };
+                    altair_uikit.reinitialize_grid_margin();
 
 
-            /// let's work here for add information
-            $timeout(function () {
-                Models.init_requirement();
-                Models.dropify({
-                    messages: {
-                        'default': 'Upload',
-                        'replace': '',
-                        'remove':  'x',
-                        'error':   'Ooops'
-                    }
-                },".profile-dropify");
-                Models.dropify({});
 
-                let options = {
-                    type:"customer_vendor_area",
-                };
-                Models.tag_chooser($http,$scope,function (element) {
-
-                },options);
-
-                options = {
-                    type:"ware_house_type",
-                    class_name:".ware-house-type",
-                };
-                Models.tag_chooser($http,$scope,function (element) {
-
-                },options);
-                Models.custom_selectize(".sales-person-selectize",{
-                    onInitialize:function () {
-                        let that = this;
-                        Models.get_save_admins($rootScope,function (data) {
-                            let items = data;
-                            for (let item_info of items){
-                                item_info.label = item_info.name;
-                                item_info.value = item_info.user_id;
-                                that.addOption(item_info);
-                            }
-                            if (!items.length){
-
-                                Models.request_sender($http,"get","estimate_admins",function (data) {
-                                    // console.log(data);
-                                    if (data.find_data !== undefined){
-                                        let items = data.find_data;
-
-                                        for (let item_info of items){
-                                            $rootScope.save_admins.push(item_info);
-                                            item_info.label = item_info.name;
-                                            item_info.value = item_info.user_id;
-                                            that.addOption(item_info);
-                                        }
-
-                                    }
-
-                                },["''"]);
-                            }
-                        });
-                    },
-                    onType:function (value) {
-                        let that = this;
-                        if (!that.currentResults.total){
-                            Models.request_sender($http,"get","estimate_admins",function (data) {
-                                // console.log(data);
-                                if (data.find_data !== undefined){
-                                    let items = data.find_data;
-
-                                    for (let item_info of items){
-                                        $rootScope.save_admins.push(item_info);
-                                        item_info.label = item_info.name;
-                                        item_info.value = item_info.item_id;
-                                        that.addOption(item_info);
-                                    }
-                                    that.refreshOptions();
-
-
+                });
+                if ($scope.sub_domain_generator){
+                    $("#page_content").on("change keyup blur input","[name='company_name']",function () {
+                        let this_value = $(this).val();
+                        this_value = this_value.toLowerCase();
+                        this_value = this_value.replace(/[^\w\s-]+/gi, '');
+                        this_value = this_value.replace(/[\s]+/gi,"-");
+                        let sub_domain_field = $("#sub_domain");
+                        sub_domain_field.val(this_value).keyup();
+                        altair_md.update_input(sub_domain_field);
+                    });
+                    $("#page_content").on("change keyup blur input","#sub_domain",function () {
+                        let value = $(this).val();
+                        Models.domain_validation(value);
+                    });
+                    $scope.domain_check = function (callback=function () {}) {
+                        let value = $("#sub_domain").val();
+                        let status = Models.domain_validation(value);
+                        if (status){
+                            Models.sub_domain_exist($http,value,function (status) {
+                                if (status){
+                                    callback(false);
                                 }
-
-                            },["'"+value+"'"]);
+                                else{
+                                    callback(true);
+                                }
+                            })
                         }
-
-                    },
-                    render: {
-                        option: function(data, escape) {
-                            return  '<div class="option">' +
-                                '' + escape(data.name) +
-                                '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                '</div>';
-                        },
-                        item: function(data, escape) {
-                            return '<div class="item">' +
-                                '' + escape(data.name) +
-                                '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                '</div>';
+                        else{
+                            callback(false);
                         }
-                    },
-                    onChange:function () {
-                        Models.selectize_height_reinitialized(this);
                     }
-                })
+                }
 
 
             });
-            if ($scope.sub_domain_generator){
-                $("#page_content").on("change keyup blur input","[name='company_name']",function () {
-                    let this_value = $(this).val();
-                    this_value = this_value.toLowerCase();
-                    this_value = this_value.replace(/[^\w\s-]+/gi, '');
-                    this_value = this_value.replace(/[\s]+/gi,"-");
-                    let sub_domain_field = $("#sub_domain");
-                    sub_domain_field.val(this_value).keyup();
-                    altair_md.update_input(sub_domain_field);
-                });
-                $("#page_content").on("change keyup blur input","#sub_domain",function () {
-                    let value = $(this).val();
-                    Models.domain_validation(value);
-                });
-                $scope.domain_check = function (callback=function () {}) {
-                    let value = $("#sub_domain").val();
-                    let status = Models.domain_validation(value);
-                    if (status){
-                        Models.sub_domain_exist($http,value,function (status) {
-                            if (status){
-                                callback(false);
-                            }
-                            else{
-                                callback(true);
-                            }
-                        })
-                    }
-                    else{
-                        callback(false);
-                    }
-                }
-            }
+        })
 
-        });
     });
 
 

@@ -92,7 +92,48 @@ class Admin extends Profile
         return $debugger;
 
     }
+    public function estimate_admins($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $user_ids = $_REQUEST['user_ids'] ?? '';
+        if (gettype($user_ids) != 'array'){
+            $user_ids = explode(",",$user_ids);
+        }
+        $user_ids = $array_instance->remove_empty_elements($user_ids);
 
+        $sql = " left join profiles on profiles.user_id = admins.user_id  
+                 where profiles.active = :active and 
+                (
+                admins.name like :name_keyword or 
+                profiles.mobile like :mobile_keyword or 
+                profiles.member_id like :member_keyword 
+                ) 
+                ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+            ":mobile_keyword" => "%".$search_keyword."%",
+            ":member_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and admins.user_id in($join_user_ids) ";
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminSelectView());
+        $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+
+        return $debugger;
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{

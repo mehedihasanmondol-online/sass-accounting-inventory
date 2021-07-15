@@ -82,3 +82,13 @@ class AdminListView extends Admin {
         $this->image = "admins.image";
     }
 }
+class AdminSelectView extends Admin {
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->name = "admins.name";
+    }
+}

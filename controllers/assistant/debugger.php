@@ -33,7 +33,9 @@ class Debugger
         $this->messages = array_merge($this->messages,$debugger_class->messages);
     }
 
-
+    function add_property($key,$value){
+        $this->$key = $value;
+    }
 
 
     function issue_found(){

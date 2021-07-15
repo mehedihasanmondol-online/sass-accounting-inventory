@@ -34,7 +34,7 @@ class Vendor
 }
 
 class VendorView extends Vendor {
-    public $designation_id = "vendor_type_tag.tag as vendor_type";
+    public $vendor_type_id = "vendors.vendor_type as vendor_type_id";
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
@@ -48,14 +48,14 @@ class VendorView extends Vendor {
         $this->contact_person = "vendors.contact_person";
         $this->second_contact = "vendors.second_contact";
         $this->active = "vendors.active";
-        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+        $this->vendor_type = "vendor_type_tag.tag as vendor_type";
         $this->image = "vendors.image";
 
     }
 }
 
 class VendorListView extends Vendor {
-    public $designation_id = "vendor_type_tag.tag as vendor_type";
+    public $vendor_type_id = "vendors.vendor_type as vendor_type_id";
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
@@ -66,12 +66,11 @@ class VendorListView extends Vendor {
         $this->company_name = "vendors.company_name";
         $this->contact_person = "vendors.contact_person";
         $this->active = "vendors.active";
-        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+        $this->vendor_type = "vendor_type_tag.tag as vendor_type";
 
     }
 }
 class VendorListDataTableView extends Vendor {
-    public $designation_id = "vendor_type_tag.tag as vendor_type";
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
 
@@ -82,6 +81,7 @@ class VendorListDataTableView extends Vendor {
         $this->contact_person = "vendors.contact_person";
         $this->active = "vendors.active";
         $this->time = "vendors.time";
+        $this->vendor_type = "vendor_type_tag.tag as vendor_type";
 
 
     }

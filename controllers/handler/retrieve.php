@@ -337,8 +337,19 @@
                 ),$limit,$skip)->conclusion();
             }
             elseif ($table_name == "vendors"){
-                $request_instance = new Vendor();
-                $result = $request_instance->data_table_format_list()->data;
+                if ($data_table_request){
+                    $request_instance = new Vendor();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+            elseif ($table_name == "customers"){
+                if ($data_table_request){
+                    $request_instance = new Customer();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
 
             }
 
@@ -348,6 +359,121 @@
             return $result;
         }
 
+        function estimate_tags($keyword,$type,$skip=0,$parent_ids=""){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            try{
+                $keyword = trim($keyword);
+                if (gettype($parent_ids) != 'array'){
+                    $parent_ids = explode(",",$parent_ids);
+                }
+                $join_parent_ids = $this->common->sql_in_maker($parent_ids);
+
+                $sql = " 
+                 where tags.active = :active and tags.type = :type and 
+                (
+                tags.tag like :keyword 
+                ) 
+                ";
+
+                $sql_data = array(
+                    ":active" => 1,
+                    ":type" => $type,
+                    ":keyword" => "%".$keyword."%",
+                );
+                if ($join_parent_ids){
+                    $sql .= " and tags.parent_id in($join_parent_ids) ";
+                }
+                if ($this->common->logged_user_type() == "seller"){
+                    $sql .= " and tags.user_id = :user_id ";
+                    $sql_data[':user_id'] = $this->common->logged_user_id();
+                }
+                $limit = 100;
+                $sql .= " order by tags.id desc limit $skip,$limit ";
+
+                $columns = "tags.*";
+                $tags = $this->common->retriever("tags",$columns,$sql,$sql_data,true);
+                $return_object['find_data'] = $tags;
+                $return_object['status'] = 1;
+                $return_object['limit'] = $limit;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+
+
+        }
+        function estimate_controllers($keyword,$skip=0,$controller_type=null){
+            $result = array();
+            if ($controller_type == "admin"){
+                $request_instance = new Admin();
+                $result = $request_instance->estimate_admins(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['controller_ids'] ?? ''
+                ),100,$skip)->conclusion();
+            }
+            return $result;
+
+        }
+        function estimate_customer_vendors($keyword,$skip=0,$user_type=null){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+            try{
+                $id_type = $this->common->id_type($user_type);
+                $sql = " 
+                     where customer_vendors.active = :active and 
+                    (
+                    customer_vendors.name like :name_keyword or 
+                    customer_vendors.mobile like :mobile_keyword 
+                    ) ";
+
+
+                $sql_data = array(
+                    ":active" => 1,
+                    ":name_keyword" => "%".$keyword."%",
+                    ":mobile_keyword" => "%".$keyword."%",
+                );
+                $sql .= " and customer_vendors.user_id like :user_id ";
+                $sql_data[':user_id'] = $id_type."%";
+
+
+                if (isset($_REQUEST['user_ids'])){
+                    if (gettype($_REQUEST['user_ids']) != 'array'){
+                        $_REQUEST['user_ids'] = explode(",",$_REQUEST['user_ids']);
+                    }
+                    $join_user_ids = $this->common->sql_in_maker($_REQUEST['user_ids']);
+                    $sql .= " and customer_vendors.user_id in($join_user_ids) ";
+                }
+
+                $limit = 100;
+                $sql .= " limit $skip,$limit ";
+
+
+                $columns = "customer_vendors.*";
+                $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
+                $i = 0;
+                foreach($customer_vendors as $user){
+                    $user_id = $user['user_id'];
+                    $id_type = $this->common->id_type_name($user_id);
+                    $customer_vendors[$i]["user_type"] = $id_type;
+                    $i++;
+                }
+                $return_object['find_data'] = $customer_vendors;
+
+                $return_object['status'] = 1;
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            return $return_object;
+
+
+        }
 
         function tags($type){
             $tag_instance = new Tag();
@@ -1298,124 +1424,7 @@
 
             return $return_object;
         }
-
-        function estimate_customer_vendors($user_type,$keyword,$limit=0){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                if ($user_type == "customer" or $user_type == "vendor"  or $user_type == "ware_house"){
-                    $id_type = $this->common->id_type($user_type);
-                    $branch_id = $this->common->logged_branch_id();
-                    $sql = " left join tags on tags.id = customer_vendors.area 
-                    left join controllers on controllers.user_id = customer_vendors.sales_person 
-                    left join tags as ware_house_info on ware_house_info.id = customer_vendors.ware_house_type 
-                     where customer_vendors.active = :active and 
-                    (
-                    customer_vendors.member_id like :member_keyword or 
-                    customer_vendors.name like :name_keyword or 
-                    customer_vendors.company_name like :company_keyword or 
-                    customer_vendors.alternate_name like :alternate_name_keyword or 
-                    customer_vendors.mobile like :mobile_keyword 
-                    ) ";
-
-
-                    $sql_data = array(
-                        ":active" => 1,
-                        ":member_keyword" => "%".$keyword."%",
-                        ":name_keyword" => "%".$keyword."%",
-                        ":mobile_keyword" => "%".$keyword."%",
-                        ":company_keyword" => "%".$keyword."%",
-                        ":alternate_name_keyword" => "%".$keyword."%",
-                    );
-                    if ($user_type != "ware_house"){
-                        $sql .= " and customer_vendors.user_id like :user_id ";
-                        $sql_data[':user_id'] = $id_type."%";
-                    }
-                    else{
-                        $sql .= " and customer_vendors.ware_house_type != :empty ";
-                        $sql_data[':empty'] = "";
-                    }
-
-                    $sales_person = "";
-                    if (isset($_REQUEST['sales_person'])){
-                        $sales_person = $_REQUEST['sales_person'];
-                    }
-
-                    if ($sales_person){
-                        $sql .= " and customer_vendors.sales_person = :sales_person ";
-                        $sql_data[':sales_person'] = $sales_person;
-                    }
-                    if(isset($_REQUEST['user_id'])){
-                        $sql .= " and customer_vendors.user_id = :user_id ";
-                        $sql_data[':user_id'] = $_REQUEST['user_id'];
-                    }
-
-                    if (!$limit){
-                        $sql .= " limit 100 ";
-                    }
-                    else{
-                        $sql .= " limit $limit ";
-                    }
-
-
-                    $columns = "customer_vendors.*,customer_vendors.ware_house_type as ware_house_type_id,tags.tag as area_name,ware_house_info.tag as ware_house_type,
-                    controllers.name as sales_person_name";
-                    $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
-                    $i = 0;
-                    foreach($customer_vendors as $user){
-                        $user_id = $user['user_id'];
-                        $id_type = $this->common->id_type_name($user_id);
-                        $customer_vendors[$i]["user_type"] = $id_type;
-                        $customer_vendors[$i]["user_wise_data"] = array(
-
-                        );
-                        $i++;
-                    }
-                    $return_object['find_data'] = $customer_vendors;
-                }
-                else{
-                    $id_type = $this->common->id_type($user_type);
-                    $branch_id = $this->common->logged_branch_id();
-                    $sql = " '  
-                     where controllers.active = :active and 
-                    (
-                    controllers.member_id like :member_keyword or 
-                    controllers.name like :name_keyword or 
-                    controllers.mobile like :mobile_keyword 
-                    ) and 
-                    last_updates.id is null and 
-                    controllers.user_id like :user_id limit 100";
-                    $sql_data = array(
-                        ":active" => 1,
-                        ":member_keyword" => "%".$keyword."%",
-                        ":name_keyword" => "%".$keyword."%",
-                        ":mobile_keyword" => "%".$keyword."%",
-                        ":user_id" => $id_type."%",
-                    );
-                    $columns = "controllers.*";
-                    $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-                    $i = 0;
-                    foreach($controllers as $user){
-                        $user_id = $user['user_id'];
-                        $id_type = $this->common->id_type_name($user_id);
-                        $controllers[$i]["user_type"] = $id_type;
-                        $i++;
-                    }
-                    $return_object['find_data'] = $controllers;
-                }
-
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
-
+        
         function find_customer_vendors($keyword,$skip=0,$user_type=null){
             $return_object = array(
                 "status" => 0,

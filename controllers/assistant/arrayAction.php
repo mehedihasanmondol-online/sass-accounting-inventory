@@ -130,4 +130,9 @@ class ArrayAction
         $object_data['messages'] = $messages;
         return $object_data;
     }
+    function remove_empty_elements($array){
+        return array_filter($array,function ($input){
+            return $input;
+        });
+    }
 }

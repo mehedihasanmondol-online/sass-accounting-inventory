@@ -21,7 +21,7 @@ class Customer implements \ModelInterface
     public $location =  "";
     public $second_contact =  "";
     public $active =  "";
-    public $sales_person =  "";
+    public $sale_person =  "";
     public $image =  "";
     public $time =  "";
 
@@ -36,33 +36,58 @@ class Customer implements \ModelInterface
 }
 
 class CustomerView extends Customer {
-    public $designation_id = "designation_tag.tag as designation";
-    public $blood_group_id = "blood_group_tag.tag as blood_group";
-
+    public $location_id = "customers.location as location_id";
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
-    public $email = "profiles.email";
-    public $type = "profiles.type";
+    public $sale_person_id = "customers.sale_person as sale_person_id";
 
     public function __construct()
     {
-        $this->user_id = "profiles.user_id";
-        $this->name = "system_designers.name";
-        $this->second_contact = "system_designers.second_contact";
-        $this->joining_date = "system_designers.joining_date";
-        $this->basic_salary = "system_designers.basic_salary";
-        $this->designation = "system_designers.designation as designation_id ";
-        $this->blood_group = "system_designers.blood_group as blood_group_id";
-        $this->address = "system_designers.address";
-        $this->active = "system_designers.active";
-        $this->maximum_device_allow = "system_designers.maximum_device_allow";
-        $this->nid = "system_designers.nid";
-        $this->signature = "system_designers.signature";
-        $this->login_schedule_switch = "system_designers.login_schedule_switch";
-        $this->signature_switch = "system_designers.signature_switch";
-        $this->signature_switch = "system_designers.signature_switch";
-        $this->time = "system_designers.time";
-        $this->image = "system_designers.image";
-        $this->login_schedule = "system_designers.login_schedule";
+        $this->user_id = "customers.user_id";
+        $this->company_name = "customers.company_name";
+        $this->company_bangla_name = "customers.company_bangla_name";
+        $this->address = "customers.address";
+        $this->contact_person = "customers.contact_person";
+        $this->second_contact = "customers.second_contact";
+        $this->active = "customers.active";
+        $this->image = "customers.image";
+        $this->location = 'location_tag.tag as location';
+        $this->sale_person = "sale_person_profile.name as sale_person";
+        $this->address_in_english = "customers.address_in_english";
+
+    }
+}
+
+class CustomerListView extends Customer {
+    public $designation_id = "vendor_type_tag.tag as vendor_type";
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $email = "profiles.email";
+
+    public function __construct()
+    {
+        $this->user_id = "vendors.user_id";
+        $this->company_name = "vendors.company_name";
+        $this->contact_person = "vendors.contact_person";
+        $this->active = "vendors.active";
+        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+
+    }
+}
+class CustomerListDataTableView extends Customer {
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+
+    public function __construct()
+    {
+        $this->user_id = "customers.user_id";
+        $this->company_name = "customers.company_name";
+        $this->company_bangla_name = "customers.company_bangla_name";
+        $this->contact_person = "customers.contact_person";
+        $this->active = "customers.active";
+        $this->time = "customers.time";
+        $this->location = 'location_tag.tag as location';
+        $this->sale_person = "sale_person_profile.name as sale_person";
+
     }
 }
