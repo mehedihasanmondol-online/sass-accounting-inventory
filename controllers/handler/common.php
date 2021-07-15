@@ -1998,7 +1998,7 @@
             $result = true;
             $default_images = $this->default_image("",true);
             foreach ($default_images as $image){
-                $image_name = project_root.$image;
+                $image_name = PROJECT_ROOT.$image;
                 if($file_name == $image_name){
                     return true;
                 }

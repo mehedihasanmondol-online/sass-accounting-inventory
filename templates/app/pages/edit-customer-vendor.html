@@ -58,7 +58,7 @@
                                         </div>
                                         <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
                                             <label>Address in english</label>
-                                            <input class="md-input" name="english_address" value="((user.english_address))">
+                                            <input class="md-input" name="english_address" value="((user.address_in_english))">
                                         </div>
 
                                         <div class="uk-width-medium-1-2">
@@ -124,7 +124,7 @@
 
                         <div class="uk-grid">
                             <div ng-if="user_type == 'customer'" class="uk-width-medium-1-1 uk-margin-large-bottom" data-uk-tooltip="" title="Sales person">
-                                <select class="sales-person-selectize" name="sales_person">
+                                <select class="sales-person-selectize" name="sales_person" data-default-value="((user.sale_person_id))">
                                     <option value="">Select sales person</option>
                                 </select>
                             </div>

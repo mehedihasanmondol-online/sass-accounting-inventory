@@ -23,6 +23,11 @@
                 $request_instance = new Vendor();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($user_type == "customer"){
+                $request_instance = new Customer();
+                $result = $request_instance->add()->conclusion();
+            }
+
             return $result;
         }
         function add_tag($type){

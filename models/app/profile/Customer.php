@@ -82,7 +82,6 @@ class CustomerListDataTableView extends Customer {
     {
         $this->user_id = "customers.user_id";
         $this->company_name = "customers.company_name";
-        $this->company_bangla_name = "customers.company_bangla_name";
         $this->contact_person = "customers.contact_person";
         $this->active = "customers.active";
         $this->time = "customers.time";

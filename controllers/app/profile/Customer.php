@@ -27,20 +27,21 @@ class Customer extends Profile
     public $sale_person_id = "";
     public $location_id = "";
     public $generated_password = "";
+    public $type = "";
 
     public function __construct($connection=null)
     {
         parent::__construct($connection);
-        $this->model = new App\Vendor\Model\Vendor();
+        $this->model = new App\Customer\Model\Customer();
         $this->assistant = new CommonAssistant($connection);
         $this->type = "customer";
     }
 
     public function update_properties($user_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\Vendor\Model\VendorView());
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerView());
         $sql = "left join profiles on customers.user_id = profiles.user_id 
         left join admins as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
-        left join tags as location_tag on location_tag.id = vendors.location  
+        left join tags as location_tag on location_tag.id = customers.location  
         where customers.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
             ":user_id" => $user_id
@@ -65,10 +66,9 @@ class Customer extends Profile
         $data_table = new DataTable("customers");
         try{
             $data_table->column_update("member_id","profiles.member_id");
-            $data_table->column_update("sales_person_name","sale_person_profile.name");
-            $data_table->column_update("area","location_tag.tag");
+            $data_table->column_update("sale_person","sale_person_profile.name");
+            $data_table->column_update("location","location_tag.tag");
             $data_table->column_update("mobile","profiles.mobile");
-            $data_table->column_update("name","customers.contact_person");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -92,7 +92,262 @@ class Customer extends Profile
         return $debugger;
 
     }
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                /// create profile
+                parent::create($this->type);
+
+                //save customer
+                $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
 
 
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update profile
+                parent::update();
+
+                //update vendor
+                $sql = "where user_id = :user_id ";
+                $this->assistant->crud->modifier("customers",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":user_id" => $this->user_id
+                    )
+                ));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->user_id){
+            $default_image_switch = 0;
+        }
+
+        //upload profile image
+        $upload_profile_image = $file_instance->image_uploader("image",$this->type."profile",$default_image_switch ? 'profile' : '');
+        if ($upload_profile_image->status){
+            $upload_data = $upload_profile_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_profile_image);
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
+    public function form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'company_name'                  => 'required',
+            'bangla_company_name'                  => 'required',
+//            'member_id'             => 'required',
+            'mobile'                => 'required|integer|min:10',
+            'area'           => 'required',
+            'address_line_1'           => 'required',
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+            "address_line_1" => "Address required",
+            "bangla_company_name" => "Company name bangla required",
+            "sales_person" => "Sales person required",
+            "area" => "Location required"
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $default_password = $this->password;
+        $default_active = $this->active;
+        $this->password = $_REQUEST['password'] ?? $this->password;
+        $this->active = 0;
+        if ($this->user_id){
+            if ($this->user_id == $this->assistant->client->logged_user_id()){
+                $this->active = $default_active;
+            }
+        }
+        $this->active = $_REQUEST['active'] ?? $this->active;
+
+        $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
+        $this->email = $_REQUEST['email'] ?? $this->email;
+        $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;
+        $this->address = $_REQUEST['address_line_1'] ?? $this->address;
+        $this->address_in_english =  $_REQUEST['english_address'] ?? $this->address_in_english;
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->company_name = $_REQUEST['company_name'] ?? $this->company_name;
+        $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->company_bangla_name;
+        $this->contact_person = $_REQUEST['name'] ?? $this->contact_person;
+        $this->sale_person = $_REQUEST['sales_person'] ?? $this->sale_person;
+        $this->location = $_REQUEST['area'] ?? $this->location;
+
+        /// password encripted by md5
+        if (!$this->user_id){
+            $string_instance = new StringAction();
+            $this->password = $string_instance->password_generator();
+        }
+
+        $this->generated_password = $this->password;
+        $this->password = md5($this->password);
+        if ($this->user_id and !$this->password){
+            $this->password = $default_password;
+        }
+
+        return true;
+    }
+    public function delete($user_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($user_id){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+
+                $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
 
 }

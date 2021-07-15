@@ -23,7 +23,7 @@ class Vendor extends Profile
     public $time =  "";
     public $vendor_type_id = "";
     public $generated_password = "";
-
+    public $type = "";
     public function __construct($connection=null)
     {
         parent::__construct($connection);
@@ -111,7 +111,6 @@ class Vendor extends Profile
     public function add(){
         $debugger_instance = new Debugger();
         try{
-            $this->type = "vendor";
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -304,8 +303,8 @@ class Vendor extends Profile
         $this->address = $_REQUEST['address_line_1'] ?? $this->address;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->vendor_type = $_REQUEST['ware_house_type'] ?? $this->vendor_type;
-        $this->company_name = $_REQUEST['company_name'] ?? $this->vendor_type;
-        $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->vendor_type;
+        $this->company_name = $_REQUEST['company_name'] ?? $this->company_name;
+        $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->company_bangla_name;
         $this->contact_person = $_REQUEST['name'] ?? $this->contact_person;
 
         /// password encripted by md5
@@ -321,5 +320,46 @@ class Vendor extends Profile
         }
 
         return true;
+    }
+
+    public function delete($user_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($user_id){
+
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+
+                $this->assistant->crud->modifier("vendors","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
     }
 }

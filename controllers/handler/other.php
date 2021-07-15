@@ -530,10 +530,10 @@ class other{
                     $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
                     $backup_url = "";
                     if ($common->is_online_host()){
-                        $backup_url = project_root.'initializer/royal-group-production.sql';
+                        $backup_url = PROJECT_ROOT.'initializer/accounting-inventory-production.sql';
                     }
                     else{
-                        $backup_url = project_root.'initializer/royal-group.sql';
+                        $backup_url = PROJECT_ROOT.'initializer/accounting-inventory.sql';
                     }
 
                     if (!$common->file_deleter($backup_url)){
@@ -1096,6 +1096,17 @@ class other{
                 $result = $request_instance->delete($id)->conclusion();
 
             }
+            elseif ($table_name == "customers"){
+                $request_instance = new Customer();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+            elseif ($table_name == "vendors"){
+                $request_instance = new Vendor();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+
 
 
             return $result;

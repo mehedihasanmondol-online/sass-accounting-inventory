@@ -129,11 +129,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             name:"Company name"
                         },
                         {
-                            label:"name",
+                            label:"contact_person",
                             name:"Contact person"
                         },
                         {
-                            label:"sales_person_name",
+                            label:"sale_person",
                             name:"Sales person"
                         },
 
@@ -146,7 +146,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             name:"Mobile"
                         },
                         {
-                            label:"area",
+                            label:"location",
                             name:"Location"
                         },
 
@@ -1867,6 +1867,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             let row = table.row( $(this).closest("tr") );
                             let data = row.data();
                             let id = data.id;
+                            let user_id_collection_names = ['customers','vendors'];
+                            if (user_id_collection_names.indexOf($scope.collection_name) !== -1){
+                                id = data.user_id;
+                            }
                             let table_name = $scope.collection_name;
                             let logged_user_type = Models.logged_user_type($rootScope);
                             if (logged_user_type !== "system_designer"){
@@ -1933,23 +1937,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             }
                             else{
                                 Models.confirm(function () {
+
                                     Models.request_sender($http,"other","deleter",function (data) {
                                         if (data.status){
                                             row.remove().draw(false);
-                                            Models.set_offline_connection($rootScope,function (connection) {
-                                                connection.remove({
-                                                    from:table_name,
-                                                    where:{
-                                                        id:Number(id)
-                                                    }
-                                                }).then(function (row_deleted) {
 
-                                                }).catch(function (error) {
-                                                    Models.notify(error.message)
-                                                });
-                                            });
                                         }
-                                    },["'"+table_name+"'",id]);
+                                    },["'"+table_name+"'","'"+id+"'"]);
                                 });
 
                             }

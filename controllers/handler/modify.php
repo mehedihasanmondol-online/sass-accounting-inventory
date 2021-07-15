@@ -63,7 +63,7 @@
             if ($user_id){
                 $controller_type = $id_information_instance->id_type_name($user_id);
                 if ($controller_type == "customer"){
-                    $request_instance = new Admin();
+                    $request_instance = new Customer();
                     $result = $request_instance->update()->conclusion();
                 }
                 elseif ($controller_type == "vendor"){

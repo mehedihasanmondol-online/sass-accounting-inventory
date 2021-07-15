@@ -152,6 +152,12 @@ class Profile
             $vendor_instance->update_properties($user_id);
             $user_info = $vendor_instance->get_vendor();
         }
+        elseif($this->type == "customer"){
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_properties($user_id);
+            $user_info = $customer_instance->get_customer();
+        }
+
 
         return $user_info;
     }

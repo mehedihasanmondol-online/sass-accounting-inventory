@@ -35,7 +35,7 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                     }, ".profile-dropify");
                     let options = {
                         type:"customer_vendor_area",
-                        default_value: $scope.user.area
+                        default_value: $scope.user.location_id
                     };
                     Models.tag_chooser($http,$scope,function (element) {
 
@@ -51,100 +51,11 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                     },options);
 
 
-                    if ($scope.business_category_switch){
-                        // business category
-                        Models.custom_selectize(".business_category",{
-                            onInitialize:function () {
-                                let instance = this;
-                                Models.request_sender($http,"get","business_categories",function (business_categories) {
-                                    if(business_categories.find_data !== undefined){
-                                        for (let item of business_categories.find_data){
-                                            item.label = item.name;
-                                            item.value = item.id;
-                                            instance.addOption(item);
-                                        }
-                                        instance.setValue(data.business_category);
-
-                                    }
-                                });
-                            },
-                        });
-                        // reinitialize uikit margin
-                        altair_uikit.reinitialize_grid_margin();
-                    }
-                    Models.custom_selectize(".sales-person-selectize",{
-                        onInitialize:function () {
-                            let that = this;
-                            Models.get_save_admins($rootScope,function (data) {
-                                let items = data;
-                                for (let item_info of items){
-                                    item_info.label = item_info.name;
-                                    item_info.value = item_info.user_id;
-                                    that.addOption(item_info);
-                                }
-                                that.setValue($scope.user.sales_person);
-                                if (!items.length){
-
-                                    Models.request_sender($http,"get","estimate_admins",function (data) {
-                                        // console.log(data);
-                                        if (data.find_data !== undefined){
-                                            let items = data.find_data;
-
-                                            for (let item_info of items){
-                                                $rootScope.save_admins.push(item_info);
-                                                item_info.label = item_info.name;
-                                                item_info.value = item_info.user_id;
-                                                that.addOption(item_info);
-                                            }
-                                            that.setValue($scope.user.sales_person);
-
-                                        }
-
-                                    },["''"]);
-                                }
-                            });
-                        },
-                        onType:function (value) {
-                            let that = this;
-                            if (!that.currentResults.total){
-                                Models.request_sender($http,"get","estimate_admins",function (data) {
-                                    // console.log(data);
-                                    if (data.find_data !== undefined){
-                                        let items = data.find_data;
-
-                                        for (let item_info of items){
-                                            $rootScope.save_admins.push(item_info);
-                                            item_info.label = item_info.name;
-                                            item_info.value = item_info.item_id;
-                                            that.addOption(item_info);
-                                        }
-                                        that.refreshOptions();
-                                        that.setValue($scope.user.sales_person);
-
-                                    }
-
-                                },["'"+value+"'"]);
-                            }
-
-                        },
-                        render: {
-                            option: function(data, escape) {
-                                return  '<div class="option">' +
-                                    '' + escape(data.name) +
-                                    '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                    '</div>';
-                            },
-                            item: function(data, escape) {
-                                return '<div class="item">' +
-                                    '' + escape(data.name) +
-                                    '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                    '</div>';
-                            }
-                        },
-                        onChange:function () {
-                            Models.selectize_height_reinitialized(this);
-                        }
-                    })
+                    Models.controller_finder($http,$rootScope,{
+                        element:".sales-person-selectize",
+                        controller_type:'admin'
+                    });
+                    altair_uikit.reinitialize_grid_margin();
                     setTimeout(function() {
                         // reinitialize uikit margin
                         altair_uikit.reinitialize_grid_margin();
