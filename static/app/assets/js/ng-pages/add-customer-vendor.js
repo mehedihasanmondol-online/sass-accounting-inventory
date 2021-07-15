@@ -216,8 +216,14 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
             // console.log(data);
             if (data.status){
                 let url = "/"+$scope.user_type+"/"+data.data.member_id;
+                if ($scope.user_type === "customer"){
+                    url = "/customers";
+                }
+                if ($scope.user_type === "vendor"){
+                    url = "/vendors";
+                }
+
                 Models.add_action(data,$location,url);
-                Models.insert_customer_data_by_response_in_offline(data,$rootScope);
             }
 
         },["'"+$scope.user_type+"'"],other_data,$scope)

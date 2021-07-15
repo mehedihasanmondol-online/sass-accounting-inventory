@@ -87,21 +87,27 @@ class Profile
         $mobile = substr($this->mobile,-10);
         $sql = " where mobile like :mobile and active != :active ";
 
+        $sql_data = array(
+            ":mobile" => "%".$mobile,
+            ":active" => 2,
+        );
+
         /// editable is true mobile number will be with not self user id
         if ($this->user_id){
             $sql .= " and user_id != :user_id";
             $sql_data[":user_id"] = $this->user_id;
         }
-        return $this->assistant->crud->retriever("controllers","user_id",$sql,array(
-            ":mobile" => "%".$mobile,
-            ":active" => 2,
-        ),false);
+        return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data,false);
 
     }
 
     public function is_email_exist(){
         $sql = " where email = :email and active != :active ";
 
+        $sql_data = array(
+            ":mobile" => $this->email,
+            ":active" => 2,
+        );
         /// editable is true email will be with not self user id
         if ($this->user_id){
             $sql .= " and user_id != :user_id";
@@ -110,10 +116,7 @@ class Profile
         if (!$this->email){
             return false;
         }
-        return $this->assistant->crud->retriever("controllers","user_id",$sql,array(
-            ":mobile" => $this->email,
-            ":active" => 2,
-        ),false);
+        return $this->assistant->crud->retriever("profiles","user_id",$sql,$sql_data,false);
 
     }
 
@@ -133,7 +136,6 @@ class Profile
     public function user_info($user_id){
         $user_info = array();
         $this->update_properties($user_id);
-
 
         if ($this->type == "admin"){
             $admin_instance = new Admin($this->assistant->crud->connection);

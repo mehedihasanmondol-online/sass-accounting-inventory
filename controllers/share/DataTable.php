@@ -11,6 +11,7 @@ class DataTable
     public $draw = 0;
     public $recordsTotal = 0;
     public $recordsFiltered = 0;
+    public $filtered_rows = array();
     public $search_fields = array();
     public $order_fields = array();
     public $skip = 0;
@@ -29,6 +30,7 @@ class DataTable
     public $assistant;
     public function __construct($table_name)
     {
+        $this->table_name = $table_name;
         $this->assistant = new CommonAssistant();
         $this->skip = $_REQUEST['start'] ?? $this->skip;
         $this->limit = $_REQUEST['length'] ?? $this->limit;
@@ -73,8 +75,12 @@ class DataTable
         else{
             throw new Exception($column_key." search key not found");
         }
-        if (isset($this->order_fields[$column_key]) and $direction){
+
+        if (isset($this->order_fields[$column_key])){
             $this->order_fields[$column_key]['column'] = $column;
+            if ($direction){
+                $this->order_fields[$column_key]['direction'] = $direction;
+            }
         }
 
 
@@ -87,23 +93,31 @@ class DataTable
             $or_binds[] = $field['column']." like ".$field['bind_key'];
             $this->sql_bind_data[$field['bind_key']] = "%".$this->search_keyword."%";
         }
-        $this->like_sql = join(" or ",$or_binds);
+        $this->like_sql = "(".join(" or ",$or_binds).")";
 
         foreach ($this->order_fields as $field){
             $order_binds[] = $field['column']." ".$field['direction'];
         }
-        $this->order_sql = " order by ".join(",",$order_binds);
+        if ($order_binds){
+            $this->order_sql = " order by ".join(",",$order_binds);
+        }
+
 
     }
 
     public function get_formatted_data($sql,$sql_bind_data,$columns){
         $this->recordsTotal = $this->assistant->crud->data_counter($this->table_name,$sql,$sql_bind_data);
+        $this->recordsTotal = intval($this->recordsTotal);
+        $this->recordsFiltered = intval($this->recordsTotal);
         $sql .= " limit $this->skip,$this->limit";
-        $this->recordsFiltered = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$sql_bind_data,true);
+
+        $this->filtered_rows = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$sql_bind_data,true);
+
         return array(
             'draw' => $this->draw,
             'recordsTotal' => $this->recordsTotal,
             'recordsFiltered' => $this->recordsFiltered,
+            'data' => $this->filtered_rows,
         );
     }
 }

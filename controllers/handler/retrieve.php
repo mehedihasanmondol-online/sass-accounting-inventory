@@ -321,26 +321,27 @@
             $query_data = json_decode($query_data,true);
             $data_table_request = $query_data['data_table'] ?? false;
             if ($data_table_request){
-                $table_format_data = array(
-                    "draw"=>intval($_REQUEST['draw']),
-                    "recordsTotal"=>0,
-                    "recordsFiltered"=>0,
-                    "data"=>array(),
-                );
-                return $table_format_data;
+                $table_name = $query_data['table_name'];
             }
+
             if ($table_name == "admins"){
-                $admin_instance = new Admin();
-                $result = $admin_instance->get_admins(array(
+                $request_instance = new Admin();
+                $result = $request_instance->get_admins(array(
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
             elseif ($table_name == "system_designers"){
-                $admin_instance = new SystemDesigner();
-                $result = $admin_instance->get_system_designers(array(
+                $request_instance = new SystemDesigner();
+                $result = $request_instance->get_system_designers(array(
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "vendors"){
+                $request_instance = new Vendor();
+                $result = $request_instance->data_table_format_list()->data;
+
+            }
+
 
 
 

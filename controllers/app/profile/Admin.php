@@ -37,6 +37,7 @@ class Admin extends Profile
         parent::__construct($connection);
         $this->model = new App\Admin\Model\Admin();
         $this->assistant = new CommonAssistant($connection);
+        $this->type = "admin";
     }
 
     public function update_properties($user_id){

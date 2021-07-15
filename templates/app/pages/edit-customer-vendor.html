@@ -50,11 +50,11 @@
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label>Company name (Bangla)</label>
-                                            <input class="md-input" type="text" name="bangla_company_name" value="((user.bangla_company_name))">
+                                            <input class="md-input" type="text" name="bangla_company_name" value="((user.company_bangla_name))">
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label>Address</label>
-                                            <input class="md-input" name="address_line_1" value="((user.address_line_1))">
+                                            <input class="md-input" name="address_line_1" value="((user.address))">
                                         </div>
                                         <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
                                             <label>Address in english</label>
@@ -63,7 +63,7 @@
 
                                         <div class="uk-width-medium-1-2">
                                             <label for="user_name">Contact person</label>
-                                            <input class="md-input" id="user_name" type="text" name="name" ng-model="name" required value="((user.name))">
+                                            <input class="md-input" id="user_name" type="text" name="name" ng-model="name" required value="((user.contact_person))">
                                         </div>
                                         <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
@@ -84,10 +84,7 @@
                                             <label>2nd contact</label>
                                             <input class="md-input" type="tel" name="second_contact" value="((user.second_contact))">
                                         </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label>Alternate name</label>
-                                            <input class="md-input" type="text" name="alternate_name" value="((user.alternate_name))">
-                                        </div>
+
 
 
 

@@ -44,12 +44,12 @@
                                             <div class="uk-width-medium-1-2">
                                                 <label><b>Company name (Bangla)</b></label>
                                                 <br>
-                                                ((user.bangla_company_name))
+                                                ((user.company_bangla_name))
                                             </div>
                                             <div class="uk-width-medium-1-2">
                                                 <label ><b>Address</b></label>
                                                 <br>
-                                                ((user.address_line_1))
+                                                ((user.address))
                                             </div>
                                             <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
                                                 <label><b>Address in english</b></label>
@@ -64,7 +64,7 @@
                                             <div class="uk-width-medium-1-2">
                                                 <label><b>Contact person</b></label>
                                                 <br>
-                                                ((user.name))
+                                                ((user.contact_person))
                                             </div>
 
                                             <div class="uk-width-medium-1-2">
@@ -85,7 +85,7 @@
                                             <div class="uk-width-medium-1-2" ng-if="user_type == 'vendor'">
                                                 <label><b>Vendor type</b></label>
                                                 <br>
-                                                ((user.ware_house_type_name))
+                                                ((user.vendor_type))
                                             </div>
 
                                         </div>

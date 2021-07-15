@@ -37,6 +37,7 @@ class SystemDesigner extends Profile
         parent::__construct($connection);
         $this->model = new App\SystemDesigner\Model\SystemDesigner();
         $this->assistant = new CommonAssistant($connection);
+        $this->type = "system_designer";
     }
 
     public function update_properties($user_id){

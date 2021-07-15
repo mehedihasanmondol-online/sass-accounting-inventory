@@ -29,6 +29,7 @@ class Vendor extends Profile
         parent::__construct($connection);
         $this->model = new App\Vendor\Model\Vendor();
         $this->assistant = new CommonAssistant($connection);
+        $this->type = "vendor";
     }
 
     public function update_properties($user_id){
@@ -77,6 +78,36 @@ class Vendor extends Profile
 
     }
 
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("vendors");
+        try{
+            $data_table->column_update("member_id","profiles.member_id");
+            $data_table->column_update("mobile","profiles.mobile");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Vendor\Model\VendorListDataTableView());
+
+        $sql = " left join profiles on profiles.user_id = vendors.user_id 
+        left join tags as vendor_type_tag on vendor_type_tag.id = vendors.vendor_type 
+         where  vendors.active != :delete and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -117,6 +148,73 @@ class Vendor extends Profile
 
                 //save vendor
                 $this->assistant->crud->creator("vendors",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update profile
+                parent::update();
+
+                //update vendor
+                $sql = "where user_id = :user_id ";
+                $this->assistant->crud->modifier("vendors",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":user_id" => $this->user_id
+                    )
+                ));
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
@@ -208,7 +306,7 @@ class Vendor extends Profile
         $this->vendor_type = $_REQUEST['ware_house_type'] ?? $this->vendor_type;
         $this->company_name = $_REQUEST['company_name'] ?? $this->vendor_type;
         $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->vendor_type;
-
+        $this->contact_person = $_REQUEST['name'] ?? $this->contact_person;
 
         /// password encripted by md5
         if (!$this->user_id){

@@ -54,14 +54,9 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 }
                 else if (page_name === "vendors"){
 
-                    $scope.query_data = {
-                        "sql":"where  customer_vendors.user_id like :user_type",
-                        "sql_data": {
-                            ":user_type": Models.id_type("vendor",$rootScope)+"%"
-                        },
-                    };
+                    $scope.query_data = {};
                     $scope.page_title = "Vendors";
-                    $scope.collection_name = "customer_vendors";
+                    $scope.collection_name = "vendors";
                     $scope.columnDefs = [
                         {
                             targets:-1,
@@ -83,7 +78,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             name:"Company name"
                         },
                         {
-                            label:"name",
+                            label:"contact_person",
                             name:"Contact person"
                         },
                         {
