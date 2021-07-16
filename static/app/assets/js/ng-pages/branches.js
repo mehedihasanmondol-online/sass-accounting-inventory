@@ -3,15 +3,36 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
     $scope.limit = '50';
     $scope.total = 0;
     $scope.skip = 0;
+    $scope.next_load = 1;
     $scope.query_data = {};
     $scope.collection_name = "branches";
     $scope.rows = [];
+    $scope.page_title = "Branches";
+    $scope.type = "branch";
+    if ($routeParams.type === "delivery_center"){
+        $scope.page_title = "Delivery centers";
+        $scope.type = $routeParams.type;
+    }
+    else if ($routeParams.type === "office"){
+        $scope.page_title = "Offices";
+        $scope.type = $routeParams.type;
+    }
+    else if ($routeParams.type === "showroom"){
+        $scope.page_title = "Showrooms";
+        $scope.type = $routeParams.type;
+    }
+    else if ($routeParams.type === "factory"){
+        $scope.page_title = "Factories";
+        $scope.type = $routeParams.type;
+    }
+    else if ($routeParams.type === "warehouse"){
+        $scope.page_title = "Warehouses";
+        $scope.type = $routeParams.type;
+    }
+    $scope.query_data.type = $scope.type;
+
     Models.get_basic_info($http,$rootScope,function (data) {
         // console.log(Models.id_types);
-        let sql = "";
-        let sql_data = {};
-        $scope.query_data.sql = sql;
-        $scope.query_data.sql_data = sql_data;
         $scope.contact_list_init = function(){
             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                 $timeout(function () {
@@ -44,27 +65,10 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
         let joining = 0;
         $scope.search = function () {
             if ($scope.search_value.length >= 0){
-                let search_sql = "";
-                let search_sql_data = {};
-                if (sql === ""){
-                    if (!joining){
-                        search_sql = "where branches.name like :name";
-                    }
-                    search_sql_data[":name"] = "%"+$scope.search_value+"%";
-                }
-                else{
-                    if (!joining){
-                        search_sql = " and branches.name like :name";
-                    }
-                    search_sql_data[":name"] = "%"+$scope.search_value+"%";
-                }
-                joining = 1;
-                sql = sql+search_sql;
-                Object.assign(sql_data,search_sql_data);
-                $scope.query_data.sql = sql;
-                $scope.query_data.sql_data = sql_data;
+                $scope.query_data.search_keyword = $scope.search_value;
                 $scope.rows = [];
                 $scope.skip = 0;
+                $scope.next_load = 1;
                 $scope.contact_list_load();
             }
 
@@ -81,21 +85,7 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
             })
 
         };
-        $scope.activate = function (user_id,$event) {
-            let target = $event.target;
-            let user_elem = $(target).closest(".md-card");
-            Models.request_sender($http,"other","activate_as_worker",function (data) {
-                if (data.status){
-                    let activate_worker = data.activate_worker;
-                    $rootScope.basic_info.activate_worker = activate_worker;
-                    Models.notify("Activated.");
-                    $("body").click();
-                    /// deactivate before user
-                    $(".active-worker").removeClass("active-worker");
-                    user_elem.addClass("active-worker");
-                }
-            },["'"+user_id+"'"]);
-        };
+
 
         $scope.export = function () {
             let prefix = $("#contact_list_filter li.uk-active a").text();

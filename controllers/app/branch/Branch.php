@@ -35,13 +35,13 @@ class Branch
     public function __construct($connection = null)
     {
 
-        $this->model = new System\LastUpdate\Model\LastUpdate();
+        $this->model = new App\Branch\Model\Branch();
         $this->assistant = new CommonAssistant($connection);
 
     }
 
     public function update_properties($branch_id){
-        $columns = $this->assistant->crud->columns_by_model(new System\Branch\Model\BranchView());
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
         $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
         where branches.branch_id = :branch_id";
         $data = array(
@@ -59,6 +59,26 @@ class Branch
         return true;
 
     }
+    public function update_properties_by_member_id($member_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
+        $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
+        where branches.member_id = :member_id";
+        $data = array(
+            ":member_id" => $member_id,
+        );
+
+        $result = $this->assistant->crud->retriever("branches",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if (!$result){
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+
+        return true;
+
+    }
+
 
     public function get_branch(){
         $properties = get_object_vars($this);
@@ -93,7 +113,7 @@ class Branch
                 $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
                 $sql .= " and branches.branch_id in($join_branch_ids) ";
             }
-            $columns = $this->assistant->crud->columns_by_model(new System\Branch\Model\BranchListView());
+            $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
 
             $debugger_instance->data = $branches;
@@ -105,4 +125,282 @@ class Branch
 
 
     }
+    public function get_branches($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $type = $requirement['type'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
+        $sql = " left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+         where  (branches.name like :name) and branches.active != :delete and type = :type";
+        $data = array(
+            ":name" => "%".$search_keyword."%",
+            ":delete" => 2,
+            ":type" => $type,
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("branches",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    public function is_name_exist(){
+        $sql = " where name = :name and active != :active ";
+
+        $sql_data = array(
+            ":name" => $this->name,
+            ":active" => 2,
+        );
+        /// editable is true name will be with not self user id
+        if ($this->branch_id){
+            $sql .= " and branch_id != :branch_id";
+            $sql_data[":branch_id"] = $this->branch_id;
+        }
+        return $this->assistant->crud->retriever("branches","branch_id",$sql,$sql_data);
+
+    }
+
+    public function add($type){
+        $debugger_instance = new Debugger();
+        try{
+            $this->type = $type;
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $name_exist = $this->is_name_exist();
+            if ($name_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+                $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+
+                /// make branch id
+                $id_maker_instance->create($this->type,$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+                $this->branch_id = $id_maker_instance->generated_id;
+
+                // make member id
+                $member_id_maker_instance->create($this->type,$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+                $this->member_id = $member_id_maker_instance->generated_id;
+
+
+                //save branch
+                $this->assistant->crud->creator("branches",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $email_exist = parent::is_email_exist();
+            if ($email_exist){
+                $debugger_instance->add_message("Email already used");
+            }
+
+            $mobile_exist = parent::is_mobile_exist();
+            if ($mobile_exist){
+                $debugger_instance->add_message("Mobile number already used");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update profile
+                parent::update();
+
+                //update vendor
+                $sql = "where user_id = :user_id ";
+                $this->assistant->crud->modifier("customers",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":user_id" => $this->user_id
+                    )
+                ));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->branch_id){
+            $default_image_switch = 0;
+        }
+
+        //upload logo image
+        $upload_logo_image = $file_instance->image_uploader("logo",$this->type."logo",$default_image_switch ? 'logo' : '');
+        if ($upload_logo_image->status){
+            $upload_data = $upload_logo_image->data;
+            $this->logo = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_logo_image);
+        }
+
+        //upload banner image
+        $upload_banner_image = $file_instance->image_uploader("banner",$this->type."banner",$default_image_switch ? 'long_banner' : '');
+        if ($upload_banner_image->status){
+            $upload_data = $upload_banner_image->data;
+            $this->banner = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_banner_image);
+        }
+        
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
+    public function form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'name'                  => 'required',
+            'address'           => 'required',
+            'incharge_person'           => 'required',
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->active = 0;
+        $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->name = $_REQUEST['name'] ?? $this->active;
+        $this->address = $_REQUEST['address'] ?? $this->active;
+        $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->active;
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        return true;
+    }
+    public function delete($user_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($user_id){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+
+                $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":user_id" => $user_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
 }

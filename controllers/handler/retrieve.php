@@ -336,6 +336,14 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "branches"){
+                $request_instance = new Branch();
+                $result = $request_instance->get_branches(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "type" => $query_data['type'] ?? '',
+                ),$limit,$skip)->conclusion();
+            }
+
             elseif ($table_name == "vendors"){
                 if ($data_table_request){
                     $request_instance = new Vendor();
@@ -352,6 +360,8 @@
 
 
             }
+
+
 
 
 
@@ -6220,27 +6230,18 @@
             return array();
         }
         function branch_info($branch_id,$member_id = false){
-            $sql = "left join tags as country_info on country_info.id=branches.country 
-              left join controllers on controllers.user_id = branches.incharge_person 
-              where branches.id > :id ";
-            $data = array(
-                ":id" => 0,
-            );
+            $request_instance = new Branch();
+            $result = array();
             if ($member_id){
-                $sql .= " and branches.member_id = :member_id";
-                $data[':member_id'] = $branch_id;
+                $request_instance->update_properties_by_member_id($branch_id);
+                $result = $request_instance->get_branch();
+
             }
             else{
-                $sql .= " and branches.branch_id = :branch_id";
-                $data[':branch_id'] = $branch_id;
+                $request_instance->update_properties($branch_id);
+                $result = $request_instance->get_branch();
             }
-            $columns = "branches.*,controllers.name as incharge_person_name,
-            country_info.tag as country_name";
-            $branch_info = $this->common->retriever("branches",$columns,$sql,$data);
-            if ($branch_info){
-                return $branch_info;
-            }
-            return array();
+            return $result;
         }
         function show_room_info($show_room_id,$member_id = false){
             $sql = "left join tags as country_info on country_info.id=show_rooms.country 
@@ -6487,50 +6488,6 @@
 
         }
 
-        function estimate_admins($keyword,$user_id=null){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-
-                $admin_digit = $this->common->id_type("admin");
-                $sql = " left join tags on tags.id = controllers.designation 
-                     where controllers.active != :active and controllers.user_id like :user_id and 
-                    (
-                    controllers.name like :name_keyword or 
-                    tags.tag like :designation_keyword or 
-                    controllers.member_id like :member_id_keyword or
-                    controllers.mobile like :mobile_keyword 
-                    )";
-
-                $sql_data = array(
-                    ":active" => 2,
-                    ":designation_keyword" => "%".$keyword."%",
-                    ":name_keyword" => "%".$keyword."%",
-                    ":member_id_keyword" => "%".$keyword."%",
-                    ":mobile_keyword" => "%".$keyword."%",
-                    ":user_id" => $admin_digit."%",
-                );
-
-                if ($user_id){
-                    $join_user_ids = $this->common->sql_in_maker(explode(",",$user_id));
-                    $sql .= " and controllers.user_id in($join_user_ids) ";
-                }
-                $sql .= " limit 100";
-                $columns = "controllers.*,tags.tag as designation";
-                $controllers = $this->common->retriever("controllers",$columns,$sql,$sql_data,true);
-                $return_object['find_data'] = $controllers;
-
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
 
         function estimate_show_room_admins($keyword){
             $return_object = array(

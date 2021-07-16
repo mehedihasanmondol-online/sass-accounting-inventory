@@ -72,10 +72,14 @@ class IdInformation
             "map_source" =>"016",
             "customer_vendor_item" =>"017",
             "recognition_slip" =>"018",
-            "show_room" =>"019",
             "customer_controller" =>"019",
             "courier" =>"020",
             "drug" =>"021",
+            "delivery_center" =>"022",
+            "showroom" =>"023",
+            "factory" =>"024",
+            "warehouse" =>"025",
+            "office" =>"026",
         );
         if ($type){
             if (isset($data[$type])){
@@ -184,6 +188,12 @@ class IdInformation
             "wallet_recharge" => "WR",
             "courier" => "CRR",
             "prescription" => "PRN",
+
+            "delivery_center" =>"D",
+            "showroom" =>"S",
+            "factory" =>"F",
+            "warehouse" =>"W",
+            "office" =>"O",
 
         );
 

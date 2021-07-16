@@ -6,7 +6,7 @@
  * Time: 11:00 AM
  */
 
-namespace System\Branch\Model;
+namespace App\Branch\Model;
 
 
 class Branch implements \ModelInterface
@@ -55,6 +55,7 @@ class BranchView extends Branch {
        $this->contact_number = "branches.contact_number";
        $this->banner = "branches.banner";
        $this->logo = "branches.logo";
+       $this->active = "branches.active";
        $this->incharge_person = "incharge_person_profile.name as incharge_person";
 
     }

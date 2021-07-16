@@ -646,7 +646,7 @@ class Menu
         }
 
 
-        //next 152
+        //next 156
         $array_instance->aasort($list,"menu_name");
 
         $branches_param = $client_instance->logged_user_type() == 'seller' ? "/".$client_instance->logged_user_id() : '';
@@ -956,7 +956,7 @@ class Menu
                 "id" => 36,
                 "menu_name" => "Delivery center",
                 "parent_id" => 100,
-                "link" => "branches",
+                "link" => "branches/delivery_center",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -965,6 +965,60 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 152,
+                "menu_name" => "Office",
+                "parent_id" => 100,
+                "link" => "branches/office",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 153,
+                "menu_name" => "Factory",
+                "parent_id" => 100,
+                "link" => "branches/factory",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 154,
+                "menu_name" => "Showroom",
+                "parent_id" => 100,
+                "link" => "branches/showroom",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 155,
+                "menu_name" => "Warehouse",
+                "parent_id" => 100,
+                "link" => "branches/warehouse",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
+
             array(
                 "id" => 103,
                 "menu_name" => "Showroom",
