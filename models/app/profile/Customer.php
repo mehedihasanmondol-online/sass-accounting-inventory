@@ -8,9 +8,7 @@
 
 namespace App\Customer\Model;
 
-
-class Customer implements \ModelInterface
-{
+trait CustomerTrait{
     public $id = "";
     public $user_id = "";
     public $company_name = "";
@@ -24,6 +22,13 @@ class Customer implements \ModelInterface
     public $sale_person =  "";
     public $image =  "";
     public $time =  "";
+}
+class Customer{
+    use CustomerTrait;
+}
+class CustomerSchema implements \ModelInterface
+{
+    use CustomerTrait;
 
     public function get_schema()
     {

@@ -13,20 +13,8 @@ class Device
     public $model;
     public $assistant;
 
-    public $id = "";
-    public $user_id = "";
-    public $ip = "";
-    public $device_info = "";
-    public $time = "";
-    public $active = "";
-    public $name = "";
-    public $brand_name = "";
-    public $model_number = "";
-    public $type = "";
-    public $version = "";
-    public $platform = "";
-    public $client_type = "";
-    public $client_name = "";
+    use \System\Device\Model\DeviceTrait;
+
     public $assigned = 0;
 
     public function __construct($connection = null)
@@ -100,11 +88,7 @@ class Device
     }
 
     public function get_last_update(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['assigned']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new System\Device\Model\DeviceView(),$this);
     }
 
     public function add(){

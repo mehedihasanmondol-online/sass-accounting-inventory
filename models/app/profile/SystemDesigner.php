@@ -8,11 +8,7 @@
 
 namespace App\SystemDesigner\Model;
 
-
-use App\Profile\Model\Profile;
-
-class SystemDesigner implements \ModelInterface
-{
+trait SystemDesignerTrait{
     public $id = "";
     public $user_id = "";
     public $name = "";
@@ -31,7 +27,14 @@ class SystemDesigner implements \ModelInterface
     public $time = "";
     public $image = "";
     public $login_schedule = "";
+}
+class SystemDesigner{
+    use SystemDesignerTrait;
+}
+class SystemDesignerSchema implements \ModelInterface
+{
 
+    use SystemDesignerTrait;
     public function get_schema()
     {
         // TODO: Implement get_schema() method.

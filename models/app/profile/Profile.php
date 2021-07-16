@@ -7,8 +7,8 @@
  */
 
 namespace App\Profile\Model;
-class Profile implements \ModelInterface
-{
+
+trait ProfileTrait{
     public $id = "";
     public $user_id = "";
     public $member_id = "";
@@ -17,6 +17,14 @@ class Profile implements \ModelInterface
     public $password = "";
     public $type = "";
     public $active = "";
+}
+
+class Profile{
+    use ProfileTrait;
+}
+class ProfileSchema implements \ModelInterface
+{
+    use ProfileTrait;
     public function get_schema()
     {
         // TODO: Implement get_schema() method.

@@ -8,9 +8,7 @@
 
 namespace App\Vendor\Model;
 
-
-class Vendor
-{
+trait VendorTrait{
     public $id = "";
     public $user_id = "";
     public $company_name = "";
@@ -22,6 +20,13 @@ class Vendor
     public $vendor_type =  "";
     public $image =  "";
     public $time =  "";
+}
+class Vendor{
+    use VendorTrait;
+}
+class VendorSchema
+{
+    use VendorTrait;
 
     public function get_schema()
     {

@@ -4,76 +4,92 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
     $scope.commission_switch = 0;
     $scope.labor_cost_switch = 0;
     $scope.rootScope = $rootScope;
-    Models.get_basic_info($http,$rootScope,function () {
-        Models.request_sender($http,"get","branches",function (response) {
-            if (response.find_data !== undefined){
-                $scope.permission_branches = response.find_data;
-                $timeout(function () {
-                    altair_tree.tree_a(".access-permission-branches");
+    Models.dropify_resource(function () {
+        Models.fancy_tree_resource(function () {
+            $scope.$applyAsync(function () {
+                Models.get_basic_info($http,$rootScope,function () {
+                    Models.request_sender($http,"get","branches",function (response) {
+                        if (response.data !== undefined){
+                            $scope.permission_branches = response.data;
+                            $timeout(function () {
+                                altair_tree.tree_a(".access-permission-branches");
+                            });
+                        }
+                    });
+
+
+                    let invoice_bill_options = Models.software_setting_by_key("invoice_bill_options",$rootScope);
+                    if (invoice_bill_options){
+                        if (invoice_bill_options.vat == 1){
+                            $scope.vat_switch = 1;
+                        }
+                        if (invoice_bill_options.commission == 1){
+                            $scope.commission_switch = 1;
+                        }
+                        if (invoice_bill_options.labor_cost == 1){
+                            $scope.labor_cost_switch = 1;
+                        }
+
+                    }
+                    $timeout(function () {
+                        Models.init_requirement();
+                        Models.dropify();
+
+                        altair_forms.dynamic_fields_2();
+
+                        setTimeout(function() {
+                            // reinitialize uikit margin
+                            altair_uikit.reinitialize_grid_margin();
+                        },290);
+                        let options = {
+                            type:"item_brand",
+                            class_name:".brand-chooser",
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"item_group",
+                            class_name:".group-chooser",
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"item_category",
+                            class_name:".category-chooser",
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+
+                        $(".notification-switch").on('ifChecked', function(event){
+                            $(".notification-amount-field").removeClass("uk-hidden");
+                        });
+                        $(".notification-switch").on('ifUnchecked', function(event){
+                            $(".notification-amount-field").addClass("uk-hidden");
+                        });
+                        $("#first_in_first_out").on('change', function(event){
+                            let status = $(this).prop("checked");
+                            if (!status){
+                                $(".average-price-day").removeClass("uk-hidden");
+                            }
+                            else{
+                                $(".average-price-day").addClass("uk-hidden");
+                            }
+                        });
+                        // Models.item_vat_adjustment($http,$rootScope);
+
+                    });
                 });
-            }
+            });
         });
 
-
-        let invoice_bill_options = Models.software_setting_by_key("invoice_bill_options",$rootScope);
-        if (invoice_bill_options){
-            if (invoice_bill_options.vat == 1){
-                $scope.vat_switch = 1;
-            }
-            if (invoice_bill_options.commission == 1){
-                $scope.commission_switch = 1;
-            }
-            if (invoice_bill_options.labor_cost == 1){
-                $scope.labor_cost_switch = 1;
-            }
-
-        }
-        $timeout(function () {
-            Models.init_requirement();
-            Models.dropify();
-
-            Models.category_manager($http,$rootScope,$scope,$timeout);
-            altair_forms.dynamic_fields_2();
-
-            setTimeout(function() {
-                // reinitialize uikit margin
-                altair_uikit.reinitialize_grid_margin();
-            },290);
-            let options = {
-                type:"item_brand",
-                class_name:".brand-chooser",
-            };
-            Models.tag_chooser($http,$scope,function (element) {
-
-            },options);
-
-            options = {
-                type:"item_group",
-                class_name:".group-chooser",
-            };
-            Models.tag_chooser($http,$scope,function (element) {
-
-            },options);
-
-            $(".notification-switch").on('ifChecked', function(event){
-                $(".notification-amount-field").removeClass("uk-hidden");
-            });
-            $(".notification-switch").on('ifUnchecked', function(event){
-                $(".notification-amount-field").addClass("uk-hidden");
-            });
-            $("#first_in_first_out").on('change', function(event){
-                let status = $(this).prop("checked");
-                if (!status){
-                    $(".average-price-day").removeClass("uk-hidden");
-                }
-                else{
-                    $(".average-price-day").addClass("uk-hidden");
-                }
-            });
-            Models.item_vat_adjustment($http,$rootScope);
-
-        });
     });
+
     $scope.submit = function () {
         let other = {
             form_name:".add-item"

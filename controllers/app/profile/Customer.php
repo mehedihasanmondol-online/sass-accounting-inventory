@@ -11,19 +11,8 @@ class Customer extends Profile
     public $model;
     public $assistant;
 
+    use \App\Customer\Model\CustomerTrait;
 
-    public $user_id = "";
-    public $company_name = "";
-    public $company_bangla_name= "";
-    public $address =  "";
-    public $address_in_english =  "";
-    public $contact_person =  "";
-    public $location =  "";
-    public $second_contact =  "";
-    public $active =  "";
-    public $sale_person =  "";
-    public $image =  "";
-    public $time =  "";
     public $sale_person_id = "";
     public $location_id = "";
     public $generated_password = "";
@@ -55,13 +44,7 @@ class Customer extends Profile
         return true;
     }
     public function get_customer(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['password']);
-        unset($properties['generated_password']);
-        unset($properties['new_password']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerView(),$this);
     }
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();

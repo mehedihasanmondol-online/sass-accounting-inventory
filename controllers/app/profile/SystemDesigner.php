@@ -11,23 +11,8 @@ class SystemDesigner extends Profile
     public $model;
     public $assistant;
 
-    public $user_id = "";
-    public $name = "";
-    public $second_contact = "";
-    public $joining_date = "";
-    public $basic_salary = "";
-    public $designation = "";
-    public $blood_group = "";
-    public $address = "";
-    public $active = "";
-    public $maximum_device_allow = "";
-    public $nid = "";
-    public $signature = "";
-    public $login_schedule_switch = "";
-    public $signature_switch = "";
-    public $time = "";
-    public $image = "";
-    public $login_schedule = "";
+    use \App\SystemDesigner\Model\SystemDesignerTrait;
+
     public $generated_password = "";
     public $new_password = "";
     public $designation_id = "";
@@ -59,13 +44,7 @@ class SystemDesigner extends Profile
     }
 
     public function get_system_designer(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['password']);
-        unset($properties['generated_password']);
-        unset($properties['new_password']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new App\SystemDesigner\Model\SystemDesignerView(),$this);
     }
 
     public function get_system_designers($requirement=array(),$limit=0,$skip=0){

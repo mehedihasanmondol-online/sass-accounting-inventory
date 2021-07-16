@@ -8,9 +8,7 @@
 
 namespace System\Device\Model;
 
-
-class Device
-{
+trait DeviceTrait{
     public $id = "";
     public $user_id = "";
     public $ip = "";
@@ -25,6 +23,13 @@ class Device
     public $platform = "";
     public $client_type = "";
     public $client_name = "";
+}
+class Device{
+    use DeviceTrait;
+}
+class DeviceSchema
+{
+    use DeviceTrait;
 
 
     public function get_schema()

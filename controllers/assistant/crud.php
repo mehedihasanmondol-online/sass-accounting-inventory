@@ -297,4 +297,16 @@ class Crud
         return $data;
     }
 
+    public function object_vars_by_model($model,$object){
+        $model_vars = get_object_vars($model);
+        $result = array();
+        foreach ($model_vars as $key => $value){
+            if ($value){
+                $result[$key] = $object->$key;
+            }
+        }
+        return $result;
+    }
+
+
 }

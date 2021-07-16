@@ -1,0 +1,99 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/16/2021
+ * Time: 10:48 AM
+ */
+
+namespace App\Item\Model;
+
+
+trait ItemTrait
+{
+    public $id = "";
+    public $item_id = "";
+    public $account_id = "";
+    public $name = "";
+    public $code = "";
+    public $category_id = "";
+    public $selling_price = "";
+    public $purchase_price = "";
+    public $offer_price = "";
+    public $barcode = "";
+    public $image = "";
+    public $notification_switch = "";
+    public $notification_amount = "";
+    public $vat_type = "";
+    public $vat_amount = "";
+    public $default_unit_id = "";
+    public $preview_unit_id = "";
+    public $active = "";
+    public $time = "";
+    public $for_sale = "";
+    public $for_purchase = "";
+    public $tax_account_id = "";
+    public $model_number = "";
+    public $brand_id = "";
+    public $group_id = "";
+    public $bangla_item_name = "";
+    public $promotion_status = "";
+    public $promotion_start_time = "";
+    public $promotion_end_time = "";
+    public $promotion_category = "";
+    public $member_id = "";
+
+}
+
+class Item{
+    use ItemTrait;
+}
+
+class ItemSchema implements \ModelInterface{
+    use ItemTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class ItemView {
+    use ItemTrait;
+    public $category = "category_tag.tag as category";
+    public $brand = "brand_tag.tag as brand";
+    public $group = "group_tag.tag as group";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->account_id = "items.account_id";
+        $this->name = "items.name";
+        $this->code = "items.code";
+        $this->category_id = "items.category_id";
+        $this->selling_price = "items.selling_price";
+        $this->purchase_price = "items.purchase_price";
+        $this->offer_price = "items.offer_price";
+        $this->barcode = "items.barcode";
+        $this->image = "items.image";
+        $this->notification_switch = "items.notification_switch";
+        $this->notification_amount = "items.notification_amount";
+        $this->vat_type = "items.vat_type";
+        $this->vat_amount = "items.vat_amount";
+        $this->default_unit_id = "items.default_unit_id";
+        $this->tax_account_id = "items.tax_account_id";
+        $this->model_number = "items.model_number";
+        $this->brand_id = "items.brand_id";
+        $this->group_id = "items.group_id";
+        $this->promotion_status = "items.promotion_status";
+        $this->promotion_category = "items.promotion_category";
+        $this->promotion_end_time = "items.promotion_end_time";
+        $this->promotion_start_time = "items.promotion_start_time";
+        $this->member_id = "items.member_id";
+
+    }
+}

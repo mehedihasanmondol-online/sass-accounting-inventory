@@ -5,11 +5,13 @@
  * Date: 7/6/2021
  * Time: 7:24 PM
  */
-use System\Setting\Model;
+
 class Setting
 {
     public $model;
     public $assistant;
+
+    use \System\Setting\Model\SettingTrait;
 
     public $title = "Erp from page71.org";
     public $currency = "$";
@@ -56,10 +58,7 @@ class Setting
     }
 
     function get_setting(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this);
     }
 
 }

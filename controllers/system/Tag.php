@@ -11,12 +11,9 @@ class Tag
     public $model;
     public $assistant;
 
-    public $tag = "";
-    public $type = "";
-    public $time = "";
-    public $active = 0;
+    use \System\Tag\Model\TagTrait;
+
     public $assigned = 0;
-    public $id = 0;
 
     public function __construct($connection = null)
     {
@@ -61,13 +58,8 @@ class Tag
 
     }
 
-
     public function get_tag(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['assigned']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new System\Tag\Model\TagView(),$this);
     }
 
     public function add(){

@@ -11,23 +11,10 @@ class Admin extends Profile
     public $model;
     public $assistant;
 
-    public $user_id = "";
-    public $name = "";
-    public $second_contact = "";
-    public $joining_date = "";
-    public $basic_salary = "";
-    public $designation = "";
-    public $blood_group = "";
-    public $address = "";
-    public $active = "";
-    public $maximum_device_allow = "";
-    public $nid = "";
-    public $signature = "";
-    public $login_schedule_switch = "";
-    public $signature_switch = "";
-    public $time = "";
-    public $image = "";
-    public $login_schedule = "";
+    use Model\AdminTrait;
+    public $designation_id = "";
+    public $blood_group_id = "";
+
     public $access_menus = array();
     public $access_branches = array();
     public $access_page_components = array();
@@ -64,13 +51,9 @@ class Admin extends Profile
     }
 
     public function get_admin(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['password']);
-        unset($properties['new_password']);
-
-        return $properties;
+        $schema_view = $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminView(),$this);
+        $property_view = $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);
+        return array_merge($schema_view,$property_view);
     }
 
     public function get_admins($requirement=array(),$limit=0,$skip=0){

@@ -8,9 +8,7 @@
 
 namespace App\Branch\Model;
 
-
-class Branch implements \ModelInterface
-{
+trait BranchTrait{
     public $id = "";
     public $branch_id = "";
     public $member_id = "";
@@ -32,7 +30,14 @@ class Branch implements \ModelInterface
     public $due_notification_cron_date = "";
     public $incharge_person = "";
     public $type="";
+}
 
+class Branch{
+    use BranchTrait;
+}
+class BranchSchema implements \ModelInterface
+{
+    use BranchTrait;
     public function get_schema(){
         /// to be continue when available time
 
@@ -44,6 +49,7 @@ class Branch implements \ModelInterface
         // TODO: Implement table_name() method.
     }
 }
+
 class BranchView extends Branch {
     public $incharge_person_id = "branches.incharge_person as incharge_person_id";
     public function __construct()

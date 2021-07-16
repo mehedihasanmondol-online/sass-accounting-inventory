@@ -11,16 +11,8 @@ class Vendor extends Profile
     public $model;
     public $assistant;
 
-    public $user_id = "";
-    public $company_name = "";
-    public $company_bangla_name= "";
-    public $address =  "";
-    public $contact_person =  "";
-    public $second_contact =  "";
-    public $active =  "";
-    public $vendor_type =  "";
-    public $image =  "";
-    public $time =  "";
+    use \App\Vendor\Model\VendorTrait;
+
     public $vendor_type_id = "";
     public $generated_password = "";
     public $new_password = "";
@@ -50,13 +42,7 @@ class Vendor extends Profile
     }
 
     public function get_vendor(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['password']);
-        unset($properties['generated_password']);
-        unset($properties['new_password']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new App\Vendor\Model\VendorView(),$this);
     }
 
     public function get_vendors($requirement=array(),$limit=0,$skip=0){

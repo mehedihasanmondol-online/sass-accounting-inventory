@@ -11,13 +11,7 @@ class Profile
     private $model;
     public $assistant;
 
-    public $user_id = "";
-    public $member_id = "";
-    public $mobile = "";
-    public $email = "";
-    public $password = "";
-    public $type = "";
-    public $active = 0;
+    use \App\Profile\Model\ProfileTrait;
 
     public function __construct($connection=null)
     {

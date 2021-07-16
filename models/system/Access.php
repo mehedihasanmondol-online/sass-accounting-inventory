@@ -8,16 +8,21 @@
 
 namespace System\Access\Model;
 
-
-class Access implements \ModelInterface
-{
-
+trait AccessTrait{
+    public $id = "";
     public $type = "";
     public $type_option = "";
     public $value = 0;
     public $user_id = "";
     public $time = "";
     public $active = 0;
+}
+class Access{
+    use AccessTrait;
+}
+class AccessSchema implements \ModelInterface
+{
+    use AccessTrait;
 
     public function get_schema()
     {

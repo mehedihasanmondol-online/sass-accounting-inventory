@@ -8,9 +8,7 @@
 
 namespace System\Setting\Model;
 
-
-class Setting implements \ModelInterface
-{
+trait SettingTrait{
     public $id = "";
     public $type = "";
     public $type_option = "";
@@ -18,6 +16,13 @@ class Setting implements \ModelInterface
     public $user_id = "";
     public $device = "";
     public $time = "";
+}
+class Setting{
+    use SettingTrait;
+}
+class SettingSchema implements \ModelInterface
+{
+    use SettingTrait;
 
     public function get_schema(){
         /// to be continue when available time
@@ -35,4 +40,19 @@ class SettingView
 {
     public $type = "settings.type";
     public $value = "settings.value";
+}
+class SettingPropertyView{
+    public $title = true;
+    public $currency = true;
+    public $time_zone = true;
+    public $time_format = true;
+    public $logo = true;
+    public $login_banner = true;
+    public $favicon = true;
+    public $email = true;
+    public $company_name = true;
+    public $construction_mode  =true;
+    public $https = true;
+    public $host_manager = true;
+    public $multiple_branch = true;
 }

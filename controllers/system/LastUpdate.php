@@ -11,13 +11,8 @@ class LastUpdate
     public $model;
     public $assistant;
 
-    public $type = "";
-    public $type_option = "";
-    public $value = 0;
-    public $user_id = "";
-    public $device = "";
-    public $source = "";
-    public $time = "";
+    use \System\LastUpdate\Model\LastUpdateTrait;
+
     public $assigned = 0;
 
     public function __construct($connection = null)
@@ -68,11 +63,7 @@ class LastUpdate
     }
 
     public function get_last_update(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        unset($properties['assigned']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new System\LastUpdate\Model\LastUpdateView(),$this);
     }
 
     public function add(){

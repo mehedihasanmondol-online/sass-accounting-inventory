@@ -11,27 +11,9 @@ class Branch
     public $model;
     public $assistant;
 
-    public $branch_id = "";
-    public $member_id = "";
-    public $name = "";
-    public $contact_number = "";
-    public $country = "";
-    public $post_code = "";
-    public $email = "";
-    public $web_address = "";
-    public $address = "";
-    public $since = "";
-    public $number_of_employee = "";
-    public $banner = "";
-    public $logo = "";
-    public $time = "";
-    public $active = "";
-    public $recurring_service_cron_date = "";
-    public $service_notification_cron_date = "";
-    public $due_notification_cron_date = "";
-    public $incharge_person = "";
-    public $type = "";
+    use \App\Branch\Model\BranchTrait;
 
+    public $incharge_person_id = "";
     public function __construct($connection = null)
     {
 
@@ -59,6 +41,7 @@ class Branch
         return true;
 
     }
+
     public function update_properties_by_member_id($member_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
         $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
@@ -71,9 +54,6 @@ class Branch
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
-        if (!$result){
-            $this->time = $this->assistant->time->current_time_stamp();
-        }
 
         return true;
 
@@ -81,10 +61,7 @@ class Branch
 
 
     public function get_branch(){
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        return $properties;
+        return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\BranchView(),$this);
     }
 
     function branches($type="branch"){

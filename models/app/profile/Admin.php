@@ -9,8 +9,7 @@
 namespace App\Admin\Model;
 
 
-class Admin implements \ModelInterface
-{
+trait AdminTrait{
     public $id = "";
     public $user_id = "";
     public $name = "";
@@ -29,7 +28,14 @@ class Admin implements \ModelInterface
     public $time = "";
     public $image = "";
     public $login_schedule = "";
+}
+class Admin{
+    use AdminTrait;
+}
+class AdminSchema implements \ModelInterface
+{
 
+    use AdminTrait;
     public function get_schema()
     {
         // TODO: Implement get_schema() method.
@@ -42,12 +48,6 @@ class Admin implements \ModelInterface
 class AdminView extends Admin {
     public $designation_id = "designation_tag.tag as designation";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
-
-    public $member_id = "profiles.member_id";
-    public $mobile = "profiles.mobile";
-    public $email = "profiles.email";
-    public $type = "profiles.type";
-    public $password = "profiles.password";
 
     public function __construct()
     {
@@ -69,27 +69,41 @@ class AdminView extends Admin {
         $this->time = "admins.time";
         $this->image = "admins.image";
         $this->login_schedule = "admins.login_schedule";
+
+        $this->member_id = "profiles.member_id";
+        $this->mobile = "profiles.mobile";
+        $this->email = "profiles.email";
+        $this->type = "profiles.type";
+        $this->password = "profiles.password";
     }
 }
+
+class AdminPropertyView{
+    public $access_menus = true;
+    public $access_branches = true;
+    public $access_page_components = true;
+}
+
 class AdminListView extends Admin {
-    public $member_id = "profiles.member_id";
-    public $mobile = "profiles.mobile";
-    public $email = "profiles.email";
 
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
         $this->name = "admins.name";
         $this->image = "admins.image";
+        $this->member_id = "profiles.member_id";
+        $this->mobile = "profiles.mobile";
+        $this->email = "profiles.email";
     }
 }
 class AdminSelectView extends Admin {
-    public $member_id = "profiles.member_id";
-    public $mobile = "profiles.mobile";
+
 
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
         $this->name = "admins.name";
+        $this->member_id = "profiles.member_id";
+        $this->mobile = "profiles.mobile";
     }
 }

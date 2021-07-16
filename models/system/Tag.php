@@ -8,13 +8,21 @@
 
 namespace System\Tag\Model;
 
-
-class Tag implements \ModelInterface
-{
+trait TagTrait{
+    public $id = "";
     public $tag = "";
     public $type = "";
     public $time = "";
     public $active = 0;
+}
+
+class Tag{
+    use TagTrait;
+}
+
+class TagSchema implements \ModelInterface
+{
+    use TagTrait;
 
     public function get_schema()
     {
@@ -34,7 +42,6 @@ class TagView extends Tag {
     }
 }
 class TagListView extends Tag {
-    public $id;
     public function __construct()
     {
         $this->tag = "tags.tag";

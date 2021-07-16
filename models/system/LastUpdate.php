@@ -8,9 +8,7 @@
 
 namespace System\LastUpdate\Model;
 
-
-class LastUpdate implements \ModelInterface
-{
+trait LastUpdateTrait{
     public $id = "";
     public $type = "";
     public $type_option = "";
@@ -18,6 +16,13 @@ class LastUpdate implements \ModelInterface
     public $user_id = "";
     public $device = "";
     public $time = "";
+}
+class LastUpdate{
+    use LastUpdateTrait;
+}
+class LastUpdateSchema implements \ModelInterface
+{
+    use LastUpdateTrait;
 
     public function get_schema()
     {

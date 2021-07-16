@@ -194,6 +194,7 @@ class IdInformation
             "factory" =>"F",
             "warehouse" =>"W",
             "office" =>"O",
+            "item" =>"I",
 
         );
 
