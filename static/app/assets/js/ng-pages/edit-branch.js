@@ -91,7 +91,7 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                                 Models.add_action(data,$location,url);
                             }
                             else{
-                                let url = "/branch/"+data.member_id;
+                                let url = "/branches/"+$scope.type;
                                 Models.add_action(data,$location,url);
                             }
                             Models.insert_branch_data_by_response_in_offline(data,$rootScope);

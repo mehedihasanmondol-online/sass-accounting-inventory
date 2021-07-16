@@ -80,7 +80,7 @@ let urls = {
     edit_branch:{"url":"/edit-branch/:branch_id","page":"edit-branch"},
     edit_show_room:{"url":"/edit-show-room/:show_room_id","page":"edit-show-room"},
     edit_my_company:{"url":"/edit-my-company/:branch_id","page":"edit-branch"},
-    branch:{"url":"/branch/:member_id","page":"branch"},
+    branch:{"url":"/branch/:type/:member_id","page":"branch"},
     show_room:{"url":"/show-room/:member_id","page":"show-room"},
     branches:{"url":"/branches/:type","page":"branches"},
     show_rooms:{"url":"/show-rooms","page":"show-rooms"},

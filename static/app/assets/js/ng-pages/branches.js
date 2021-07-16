@@ -76,7 +76,7 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
         $scope.delete = function (id) {
             Models.deleter($http,$rootScope,$scope.collection_name,id,function (data) {
                 if (data.status){
-                    let index = Models.index_number($scope.rows,"id",id);
+                    let index = Models.index_number($scope.rows,"branch_id",id);
                     if (index !==-1){
                         $scope.rows.splice(index, 1);
                     }

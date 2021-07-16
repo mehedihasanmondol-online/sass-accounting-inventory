@@ -1106,6 +1106,12 @@ class other{
                 $result = $request_instance->delete($id)->conclusion();
 
             }
+            elseif ($table_name == "branches"){
+                $request_instance = new Branch();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+
 
 
 

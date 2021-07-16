@@ -234,23 +234,19 @@ class Branch
                 return $debugger_instance;
             }
 
-            // যেহেতু edit request তাই Form data এর মধ্যে user_id field আছে
+            // যেহেতু edit request তাই Form data এর মধ্যে branch_id field আছে
             // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['user_id'] ?? $this->user_id);
+            $this->update_properties($_REQUEST['branch_id'] ?? $this->branch_id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-            /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $email_exist = parent::is_email_exist();
-            if ($email_exist){
-                $debugger_instance->add_message("Email already used");
+            /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
+            $name_exist = $this->is_name_exist();
+            if ($name_exist){
+                $debugger_instance->add_message("Name already used");
             }
 
-            $mobile_exist = parent::is_mobile_exist();
-            if ($mobile_exist){
-                $debugger_instance->add_message("Mobile number already used");
-            }
             $image_upload = $this->save_images();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -262,15 +258,13 @@ class Branch
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-                /// update profile
-                parent::update();
 
-                //update vendor
-                $sql = "where user_id = :user_id ";
-                $this->assistant->crud->modifier("customers",$sql,array(
+                //update branch
+                $sql = "where branch_id = :branch_id ";
+                $this->assistant->crud->modifier("branches",$sql,array(
                     "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
                     "condition_data" => array(
-                        ":user_id" => $this->user_id
+                        ":branch_id" => $this->branch_id
                     )
                 ));
 
@@ -363,26 +357,18 @@ class Branch
 
         return true;
     }
-    public function delete($user_id){
+    public function delete($branch_id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($user_id){
+            new MysqlTransaction(function ($transaction) use($branch_id){
                 $this->assistant->crud->connection = $transaction->connection;
-                $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
-                    "updates" => array(
-                        "active" => 2
-                    ),
-                    "condition_data" => array(
-                        ":user_id" => $user_id
-                    )
-                ));
 
-                $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
+                $this->assistant->crud->modifier("branches","where branch_id = :branch_id",array(
                     "updates" => array(
                         "active" => 2
                     ),
                     "condition_data" => array(
-                        ":user_id" => $user_id
+                        ":branch_id" => $branch_id
                     )
                 ));
                 $transaction->status = 1;

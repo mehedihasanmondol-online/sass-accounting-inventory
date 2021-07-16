@@ -30,9 +30,9 @@
                         <i class="md-icon material-icons">&#xE5D4;</i>
                         <div class="uk-dropdown uk-dropdown-small">
                             <ul class="uk-nav">
-                                <li><a href="branch/((branch.member_id))">View</a></li>
+                                <li><a href="branch/((branch.type))/((branch.member_id))">View</a></li>
                                 <li><a href="edit-branch/((branch.branch_id))">Edit</a></li>
-                                <li ng-if="logged_user_type=='system_designer'"><a href="#" data-ng-click="delete( ((branch.id)) )">Delete</a></li>
+                                <li ng-if="logged_user_type=='system_designer'"><a href="#" data-ng-click="delete( ((branch.branch_id)) )">Delete</a></li>
                             </ul>
                         </div>
                     </div>
