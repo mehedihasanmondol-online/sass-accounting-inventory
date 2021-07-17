@@ -307,6 +307,9 @@ class Crud
         }
         return $result;
     }
+    public function last_insert_id (){
+        return $this->connection->lastInsertId();
+    }
 
 
 }

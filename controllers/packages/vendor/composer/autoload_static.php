@@ -50,6 +50,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'DeviceDetector\\' => 15,
         ),
+        'A' => 
+        array (
+            'ArrayQuery\\' => 11,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -110,6 +114,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/piwik/device-detector',
         ),
+        'ArrayQuery\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/mauretto78/array-query/src',
+        ),
     );
 
     public static $prefixesPsr0 = array (
@@ -148,6 +156,11 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Admin\\Model\\AdminSelectView' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
         'App\\Admin\\Model\\AdminTrait' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
         'App\\Admin\\Model\\AdminView' => __DIR__ . '/../..' . '/../../models/app/profile/Admin.php',
+        'App\\BranchItem\\Model\\BranchItem' => __DIR__ . '/../..' . '/../../models/app/Item/BranchItem.php',
+        'App\\BranchItem\\Model\\BranchItemPropertyView' => __DIR__ . '/../..' . '/../../models/app/Item/BranchItem.php',
+        'App\\BranchItem\\Model\\BranchItemSchema' => __DIR__ . '/../..' . '/../../models/app/Item/BranchItem.php',
+        'App\\BranchItem\\Model\\BranchItemTrait' => __DIR__ . '/../..' . '/../../models/app/Item/BranchItem.php',
+        'App\\BranchItem\\Model\\BranchItemView' => __DIR__ . '/../..' . '/../../models/app/Item/BranchItem.php',
         'App\\Branch\\Model\\Branch' => __DIR__ . '/../..' . '/../../models/app/Branch/Branch.php',
         'App\\Branch\\Model\\BranchListView' => __DIR__ . '/../..' . '/../../models/app/Branch/Branch.php',
         'App\\Branch\\Model\\BranchSchema' => __DIR__ . '/../..' . '/../../models/app/Branch/Branch.php',
@@ -160,6 +173,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Customer\\Model\\CustomerTrait' => __DIR__ . '/../..' . '/../../models/app/profile/Customer.php',
         'App\\Customer\\Model\\CustomerView' => __DIR__ . '/../..' . '/../../models/app/profile/Customer.php',
         'App\\Item\\Model\\Item' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
+        'App\\Item\\Model\\ItemDataTableView' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
+        'App\\Item\\Model\\ItemPropertyView' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
         'App\\Item\\Model\\ItemSchema' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
         'App\\Item\\Model\\ItemTrait' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
         'App\\Item\\Model\\ItemView' => __DIR__ . '/../..' . '/../../models/app/Item/Item.php',
@@ -167,11 +182,19 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Profile\\Model\\ProfileSchema' => __DIR__ . '/../..' . '/../../models/app/profile/Profile.php',
         'App\\Profile\\Model\\ProfileTrait' => __DIR__ . '/../..' . '/../../models/app/profile/Profile.php',
         'App\\Profile\\Model\\ProfileView' => __DIR__ . '/../..' . '/../../models/app/profile/Profile.php',
+        'App\\PromotionRule\\Model\\PromotionRule' => __DIR__ . '/../..' . '/../../models/app/Item/PromotionRule.php',
+        'App\\PromotionRule\\Model\\PromotionRuleSchema' => __DIR__ . '/../..' . '/../../models/app/Item/PromotionRule.php',
+        'App\\PromotionRule\\Model\\PromotionRuleTrait' => __DIR__ . '/../..' . '/../../models/app/Item/PromotionRule.php',
+        'App\\PromotionRule\\Model\\PromotionRuleView' => __DIR__ . '/../..' . '/../../models/app/Item/PromotionRule.php',
         'App\\SystemDesigner\\Model\\SystemDesigner' => __DIR__ . '/../..' . '/../../models/app/profile/SystemDesigner.php',
         'App\\SystemDesigner\\Model\\SystemDesignerListView' => __DIR__ . '/../..' . '/../../models/app/profile/SystemDesigner.php',
         'App\\SystemDesigner\\Model\\SystemDesignerSchema' => __DIR__ . '/../..' . '/../../models/app/profile/SystemDesigner.php',
         'App\\SystemDesigner\\Model\\SystemDesignerTrait' => __DIR__ . '/../..' . '/../../models/app/profile/SystemDesigner.php',
         'App\\SystemDesigner\\Model\\SystemDesignerView' => __DIR__ . '/../..' . '/../../models/app/profile/SystemDesigner.php',
+        'App\\Unit\\Model\\Unit' => __DIR__ . '/../..' . '/../../models/app/Item/Unit.php',
+        'App\\Unit\\Model\\UnitSchema' => __DIR__ . '/../..' . '/../../models/app/Item/Unit.php',
+        'App\\Unit\\Model\\UnitTrait' => __DIR__ . '/../..' . '/../../models/app/Item/Unit.php',
+        'App\\Unit\\Model\\UnitView' => __DIR__ . '/../..' . '/../../models/app/Item/Unit.php',
         'App\\Vendor\\Model\\Vendor' => __DIR__ . '/../..' . '/../../models/app/profile/Vendor.php',
         'App\\Vendor\\Model\\VendorListDataTableView' => __DIR__ . '/../..' . '/../../models/app/profile/Vendor.php',
         'App\\Vendor\\Model\\VendorListView' => __DIR__ . '/../..' . '/../../models/app/profile/Vendor.php',
@@ -184,13 +207,14 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Base32' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/vendor/base32.php',
         'BaseSendGridClientInterface' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/BaseSendGridClientInterface.php',
         'Branch' => __DIR__ . '/../..' . '/../app/branch/Branch.php',
+        'BranchItem' => __DIR__ . '/../..' . '/../app/item/BranchItem.php',
         'Client' => __DIR__ . '/../..' . '/../assistant/client.php',
         'CommonAssistant' => __DIR__ . '/../..' . '/../share/commonAssistant.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Connection' => __DIR__ . '/../..' . '/../assistant/connection.php',
         'Crud' => __DIR__ . '/../..' . '/../assistant/crud.php',
         'CustomInteger' => __DIR__ . '/../..' . '/../middleware/validator.php',
-        'Customer' => __DIR__ . '/../..' . '/../app/profile/Customer.php',
+        'Customer' => __DIR__ . '/../..' . '/../app/customer/Customer.php',
         'DataTable' => __DIR__ . '/../..' . '/../share/DataTable.php',
         'DataValidator' => __DIR__ . '/../..' . '/../middleware/validator.php',
         'DbSchema' => __DIR__ . '/../..' . '/../assistant/dbSchema.php',
@@ -218,6 +242,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'PageComponent' => __DIR__ . '/../..' . '/../system/PageComponent.php',
         'PosPrintItem' => __DIR__ . '/../..' . '/../handler/pos-print-helper.php',
         'Profile' => __DIR__ . '/../..' . '/../app/profile/Profile.php',
+        'PromotionRule' => __DIR__ . '/../..' . '/../app/item/PromotionRule.php',
         'Route' => __DIR__ . '/../..' . '/../record/Route.php',
         'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
         'Server' => __DIR__ . '/../..' . '/../assistant/server.php',
@@ -258,7 +283,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'TestTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/TestTest.php',
         'Time' => __DIR__ . '/../..' . '/../assistant/time.php',
         'TwilioEmail' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/TwilioEmail.php',
-        'Vendor' => __DIR__ . '/../..' . '/../app/profile/Vendor.php',
+        'Unit' => __DIR__ . '/../..' . '/../app/item/Unit.php',
+        'Vendor' => __DIR__ . '/../..' . '/../app/vendor/Vendor.php',
         'assign_last_update' => __DIR__ . '/../..' . '/../handler/common.php',
         'common' => __DIR__ . '/../..' . '/../handler/common.php',
         'cpanelAPI' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/cpaneluapi.class.php',

@@ -51,9 +51,7 @@ class Admin extends Profile
     }
 
     public function get_admin(){
-        $schema_view = $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminView(),$this);
-        $property_view = $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);
-        return array_merge($schema_view,$property_view);
+        return $this->assistant->crud->object_vars_by_model(new App\Admin\Model\AdminPropertyView(),$this);
     }
 
     public function get_admins($requirement=array(),$limit=0,$skip=0){

@@ -20,4 +20,5 @@ return array(
     'Ifsnop\\' => array($vendorDir . '/ifsnop/mysqldump-php/src/Ifsnop'),
     'Ellumilel\\' => array($vendorDir . '/ellumilel/php-excel-writer/src'),
     'DeviceDetector\\' => array($vendorDir . '/piwik/device-detector'),
+    'ArrayQuery\\' => array($vendorDir . '/mauretto78/array-query/src'),
 );

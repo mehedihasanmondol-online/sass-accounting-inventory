@@ -102,6 +102,45 @@ class Branch
 
 
     }
+
+    function all_type_branches(){
+        $debugger_instance = new Debugger();
+        $client_instance = new Client();
+
+        try{
+            $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+                 where branches.active != :active";
+            $sql_data = array(
+                ":active" => 2,
+            );
+
+            $logged_user_type = $client_instance->logged_user_type();
+
+            if ($logged_user_type and $logged_user_type == "admin"){
+                $access_instance = new Access($this->assistant->crud->connection);
+                $user_id = $client_instance->logged_user_id();
+
+                $permission_branches = $access_instance->get_accesses($user_id,"permission_branch","admin");
+                $branch_ids = array();
+                foreach ($permission_branches as $branch){
+                    $branch_ids[] = $branch['value'];
+                }
+                $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+                $sql .= " and branches.branch_id in($join_branch_ids) ";
+            }
+            $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
+            $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
+
+            $debugger_instance->data = $branches;
+            $debugger_instance->status = 1;
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+        return $debugger_instance;
+
+
+    }
+
     public function get_branches($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $search_keyword = $requirement['search_keyword'] ?? '';

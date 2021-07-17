@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "68e4f346aa72e9991ab9d1ec2e257330",
+    "content-hash": "a997d1df2e4e1ff6c472fd8b2a977feb",
     "packages": [
         {
             "name": "codeguy/upload",
@@ -270,6 +270,58 @@
                 "relative"
             ],
             "time": "2019-02-05T23:41:09+00:00"
+        },
+        {
+            "name": "mauretto78/array-query",
+            "version": "v1.19",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/mauretto78/array-query.git",
+                "reference": "25fd8064c38bda132da83659614ba3b50acb56a6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/mauretto78/array-query/zipball/25fd8064c38bda132da83659614ba3b50acb56a6",
+                "reference": "25fd8064c38bda132da83659614ba3b50acb56a6",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^5.6 || ^7.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^2.3",
+                "phpunit/phpunit": "~5.7",
+                "satooshi/php-coveralls": "dev-master"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "ArrayQuery\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Mauro Cassani",
+                    "email": "assistenza@easy-grafica.com",
+                    "homepage": "https://github.com/mauretto78"
+                }
+            ],
+            "description": "Array Query",
+            "homepage": "https://github.com/mauretto78/array-query",
+            "keywords": [
+                "array",
+                "php",
+                "query"
+            ],
+            "support": {
+                "issues": "https://github.com/mauretto78/array-query/issues",
+                "source": "https://github.com/mauretto78/array-query/tree/v1.19"
+            },
+            "time": "2019-10-22T14:50:07+00:00"
         },
         {
             "name": "mike42/escpos-php",
@@ -956,5 +1008,6 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": [],
-    "platform-dev": []
+    "platform-dev": [],
+    "plugin-api-version": "2.1.0"
 }

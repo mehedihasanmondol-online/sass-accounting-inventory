@@ -76,31 +76,23 @@ Models.item_unit_manager = function ($http,$scope, options={}) {
                             Models.custom_selectize(".units",{
                                 onInitialize: function () {
                                     let instance = this;
-                                    Models.request_sender($http,"get","item_units",function (response) {
-                                        if (response.find_data !== undefined){
-                                            let i = 0;
-                                            for (let unit of response.find_data){
-                                                unit.label = unit.unit_name;
-                                                unit.value = unit.id;
+                                    let i = 0;
+                                    for (let unit of $scope.item.item_units){
+                                        unit.label = unit.unit_name;
+                                        unit.value = unit.id;
 
-                                                preview_units_selectize.addOption(unit);
+                                        preview_units_selectize.addOption(unit);
 
-                                                if (unit.id !== default_unit_id){
-                                                    instance.addOption(unit);
-                                                    if (i === 0){
-                                                        instance.setValue(unit.id,"silent");
-                                                    }
-                                                    i++;
-                                                }
-
+                                        if (unit.id !== default_unit_id){
+                                            instance.addOption(unit);
+                                            if (i === 0){
+                                                instance.setValue(unit.id,"silent");
                                             }
-                                            preview_units_selectize.setValue(preview_unit_id,"silent");
-                                        }
-                                        else{
-                                            Models.notify("Item units data not found");
+                                            i++;
                                         }
 
-                                    },["'"+that.item_id+"'"]);
+                                    }
+                                    preview_units_selectize.setValue(preview_unit_id,"silent");
                                 },
                                 onChange: function (value) {
                                     let options = Models.get_list_from_selectize(this);

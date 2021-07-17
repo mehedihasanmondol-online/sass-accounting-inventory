@@ -32,12 +32,7 @@ class IdMaker
 
         // Second part 33 digit
         $second_part_digit = 0;
-        if ($extra_option){
-            $second_part_digit = $id_information->id_type_option($extra_option);
-            if (!$second_part_digit){
-                throw new Exception("Type option unknown");
-            }
-        }
+
 
         if (strlen($extra_option) == 66){
             //get parent id of  extra option
@@ -45,6 +40,12 @@ class IdMaker
                 $second_part_digit = $id_information->id_info($extra_option,"self");
             }catch (Exception $exception){
                 throw new Exception($exception->getMessage());
+            }
+        }
+        elseif ($extra_option){
+            $second_part_digit = $id_information->id_type_option($extra_option);
+            if (!$second_part_digit){
+                throw new Exception("Type option unknown");
             }
         }
         elseif(strlen($extra_option) > 33){

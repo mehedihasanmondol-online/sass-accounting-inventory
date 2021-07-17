@@ -19,14 +19,22 @@
                                     <label>Item name (Bangla)</label>
                                     <input class="md-input" type="text" name="bangla_item_name" value="((item.bangla_item_name))">
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Item alternate name</label>
-                                    <input class="md-input" type="text" name="alternate_name" value="((item.alternate_name))">
-                                </div>
+
                                 <div class="uk-width-medium-1-1 parsley-row">
                                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                                         <select name="group_id">
                                             <option value="">Select group</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="uk-width-medium-1-1 parsley-row">
+                                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                        <select name="category_id">
+                                            <option value="">Select category</option>
                                         </select>
                                         <span class="uk-input-group-addon">
                                             <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
@@ -290,36 +298,7 @@
 
 
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <h3 class="uk-accordion-title">Categories</h3>
-                                    <div class="uk-grid">
-                                        <div class="uk-width-medium-1-2">
-                                            <div class="tree-radio fancytree-radio category-tree">
 
-                                            </div>
-                                        </div>
-                                        <div class="uk-width-medium-1-2 category-add-section">
-                                            <div class="uk-input-group">
-                                            <span class="uk-input-group-addon">
-                                                <i class="material-icons md-icon add-category" data-ng-click="add_category()" data-uk-tooltip="" title="Add category">add_circle_outline</i>
-                                                <i class="material-icons md-icon close uk-hidden" data-ng-click="category_form_dismiss()" data-uk-tooltip="" title="Close">close</i>
-                                            </span>
-                                                <div class="category-add-form uk-hidden">
-                                                    <div class="uk-input-group">
-                                                        <label>Category name</label>
-                                                        <input class="md-input" name="name">
-                                                        <span class="uk-input-group-addon">
-                                                            <i class="material-icons md-icon save" data-uk-tooltip="" title="Save" data-ng-click="save_category()">save</i>
-                                                        </span>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                </div>
                             </div>
 
                         </div>

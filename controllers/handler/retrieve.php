@@ -360,6 +360,15 @@
 
 
             }
+            elseif ($table_name == "items"){
+                if ($data_table_request){
+                    $request_instance = new Item();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
 
 
 
@@ -554,88 +563,16 @@
         }
 
         function item_info($item_id,$barcode=false,$enroll_info=false){
-            $sql = "left join categories on items.category=categories.id 
-            left join tags as brand_info on brand_info.id = items.brand 
-            left join tags as group_info on group_info.id = items.group_id 
-            left join item_units on items.default_unit_id = item_units.id 
-             where items.id > :id";
-            $sql_data = array(
-                ":id" => 0,
-            );
-            if ($barcode){
-                $sql .= " and items.barcode = :barcode";
-                $sql_data[':barcode'] = $item_id;
-            }
-            else{
-                $sql .= " and items.item_id = :item_id";
-                $sql_data[':item_id'] = $item_id;
-            }
-            $columns = "items.*,case when categories.name is null then 'Uncategorized' else categories.name end as category_name,
-            item_units.unit_name as default_unit_name,group_info.tag as group_name,brand_info.tag as brand_name";
-            $result = $this->common->retriever("items",$columns,$sql,$sql_data);
-            if ($result){
-                $barcode = $result['barcode'];
-                if ($barcode){
-                    $barcode_blob = $this->common->barcode_generator($barcode);
-                    $result['barcode_blob'] = $barcode_blob;
-                }
-                if ($enroll_info){
-                    $branches_data = array();
-                    $branches_data_info = $this->branches("branch_id,name");
-                    if (isset($branches_data_info['find_data'])){
-                        $branches_data = $branches_data_info['find_data'];
-                    }
-                    $result['permission_branches'] = $branches_data;
-                    //enrollment info
-                    $enroll_data = $this->common->retriever("branch_items","id,item_id,branch_id,branch_item_id,active","where item_id = :item_id and active != :delete",array(
-                        ":item_id" => $result['item_id'],
-                        ":delete" => 2,
-                    ),true);
-                    $result['assign_data'] = $enroll_data;
-                    $item_units = $this->common->retriever("item_units","*","where item_id = :item_id and active != :delete",array(
-                        ":item_id" => $item_id,
-                        ":delete" => 2
-                    ),true);
-                    $result['item_units'] = $item_units;
-                    $explode_start_time = explode(" ",$result['start_time']);
-                    $explode_end_time = explode(" ",$result['end_time']);
-                    $start_date = $explode_start_time[0];
-                    $start_hour = $explode_start_time[1];
-                    $explode_start_hour = explode(":",$start_hour);
-                    $start_hour = $explode_start_hour[0].":".$explode_start_hour[1];
-                    $result['start_date'] = $start_date;
-                    $result['start_hour'] = $start_hour;
-                    
-                    $explode_end_time = explode(" ",$result['end_time']);
-                    $explode_end_time = explode(" ",$result['end_time']);
-                    $end_date = $explode_end_time[0];
-                    $end_hour = $explode_end_time[1];
-                    $explode_end_hour = explode(":",$end_hour);
-                    $end_hour = $explode_end_hour[0].":".$explode_end_hour[1];
-                    $result['end_date'] = $end_date;
-                    $result['end_hour'] = $end_hour;
-
-                    /// promotion rules
-                    $promotion_rules = $this->common->retriever("item_promotion_rules","*","where item_id = :item_id and active != :delete",array(
-                        ":item_id" => $item_id,
-                        ":delete" => 2
-                    ),true);
-                    $result['promotion_rules'] = $promotion_rules;
-                    $current_time = $this->common->custom_time();
-                    $promotion_status = 0;
-                    if ($result['start_time'] <= $current_time and $result['end_time'] >= $current_time ){
-                        $promotion_status = 1;
-                    }
-                    $result['promotion_status'] = $promotion_status;
-                    
-                    
-                }
-                return $result;
-            }
-            return array();
+            $request_instance = new Item();
+            $request_instance->update_properties($item_id);
+            return $request_instance->get_item();
         }
 
         function stock_info($item_id,$branch_id){
+
+            $request_instance = new BranchItem();
+            $request_instance->update_properties($item_id,$branch_id);
+            return $request_instance->get_branch_item();
 
             $result = $this->common->retriever("branch_items","stock,average_rate,branch_id,item_id,branch_item_id","where item_id = :item_id and branch_id = :branch_id",array(
                 ":item_id" => $item_id,
@@ -6212,7 +6149,7 @@
         }
         function branches($columns="*",$connection_object=null){
             $branch_instance = new Branch();
-            return $branch_instance->branches()->conclusion();
+            return $branch_instance->all_type_branches()->conclusion();
 
 
         }

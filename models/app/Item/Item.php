@@ -67,12 +67,14 @@ class ItemView {
     use ItemTrait;
     public $category = "category_tag.tag as category";
     public $brand = "brand_tag.tag as brand";
-    public $group = "group_tag.tag as group";
+    public $group = "group_tag.tag as group_name";
+    public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public function __construct()
     {
         $this->item_id = "items.item_id";
         $this->account_id = "items.account_id";
         $this->name = "items.name";
+        $this->bangla_item_name = "items.bangla_item_name";
         $this->code = "items.code";
         $this->category_id = "items.category_id";
         $this->selling_price = "items.selling_price";
@@ -94,6 +96,29 @@ class ItemView {
         $this->promotion_end_time = "items.promotion_end_time";
         $this->promotion_start_time = "items.promotion_start_time";
         $this->member_id = "items.member_id";
+        $this->active = "items.active";
 
     }
+}
+
+class ItemDataTableView {
+    use ItemTrait;
+    public $brand = "brand_tag.tag as brand";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->time = "items.time";
+        $this->model_number = "items.model_number";
+
+    }
+}
+class ItemPropertyView extends ItemView {
+    public $item_units = true;
+    public $assigned_branches = true;
+    public $promotion_rules = true;
+    public $promotion_start_date = true;
+    public $promotion_start_hour = true;
+    public $promotion_end_date = true;
+    public $promotion_end_hour = true;
 }

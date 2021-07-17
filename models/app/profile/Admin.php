@@ -78,7 +78,7 @@ class AdminView extends Admin {
     }
 }
 
-class AdminPropertyView{
+class AdminPropertyView extends AdminView {
     public $access_menus = true;
     public $access_branches = true;
     public $access_page_components = true;

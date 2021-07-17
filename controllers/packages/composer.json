@@ -20,7 +20,8 @@
         "mike42/escpos-php": "^3.0",
         "ifsnop/mysqldump-php": "^2.8",
         "piwik/device-detector": "^3.12",
-        "nimmneun/onesheet": "^1.2"
+        "nimmneun/onesheet": "^1.2",
+        "mauretto78/array-query": "^1.19"
     },
     "autoload": {
         "classmap": [

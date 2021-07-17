@@ -89,7 +89,7 @@ class AppRenderRequirement
         $branch_instance->update_properties($this->logged_branch_id);
         $this->logged_branch = $branch_instance->get_branch();
 
-        $this->branches = $branch_instance->branches()->data;
+        $this->branches = $branch_instance->all_type_branches()->data;
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
