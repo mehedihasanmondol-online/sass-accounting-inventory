@@ -1111,6 +1111,18 @@ class other{
                 $result = $request_instance->delete($id)->conclusion();
 
             }
+            elseif ($table_name == "business_categories"){
+                $request_instance = new BusinessType();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+            elseif ($table_name == "items"){
+                $request_instance = new Item();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+
+
 
 
 

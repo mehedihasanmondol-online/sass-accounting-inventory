@@ -371,6 +371,14 @@
 
 
             }
+            elseif ($table_name == "business_categories"){
+                if ($data_table_request){
+                    $request_instance = new BusinessType();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
 
 
 
@@ -8260,26 +8268,9 @@
 
 
         function settings_business_category($id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array(),
-                "software_info" => array(),
-            );
-            $software_info = $this->software_info(true);
-            $sql = "where id = :id";
-            $sql_data = array(
-                ":id" => $id,
-            );
-            $business_category = $this->common->retriever("business_categories","*",$sql,$sql_data);
-            if ($business_category){
-                $software_info = array_merge($software_info,json_decode($business_category['settings'],true));
-                $return_object['software_info'] = $software_info;
-                $return_object['name'] = $business_category['name'];
-                $return_object['accounts_map'] = $business_category['accounts_map'];
-                $return_object['status'] = 1;
-            }
-            return $return_object;
+            $request_instance = new BusinessType();
+            $request_instance->update_properties($id);
+            return $request_instance->get_business_type();
         }
 
         function software_info_without_error($need = array(),$connection_object=null){

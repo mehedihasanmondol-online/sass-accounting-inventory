@@ -2791,65 +2791,13 @@
             return $return_object;
 
         }
+
+
+
+
         function edit_business_category(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $validation = $this->validator->business_category_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $string_settings = $_REQUEST['settings'];
-                $name = $_REQUEST['name'];
-                $accounts_map = $_REQUEST['accounts_map'];
-                $settings_decode = json_decode($string_settings,true);
-                $id = $_REQUEST['id'];
-                if (is_array($settings_decode)){
-                    $sql = "name=:name,accounts_map=:accounts_map,settings=:settings where id = :id";
-                    $data = array(
-                        ":name" => $name,
-                        ":id" => $id,
-                        ":settings" => $string_settings,
-                        ":accounts_map" => $accounts_map,
-                    );
-                    try{
-
-                        $send_data = $this->common->modifier("business_categories",$sql,$data);
-                        if ($send_data){
-                            $return_object['id'] = $id;
-                            $return_object['status'] = 1;
-
-                            /// record for activities this task
-                            try{
-                                $record = $this->common->add_activities("edit_business_category",$id);
-                                if (!$record){
-                                    $return_object['errors'][] = "Activity record failed";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                            }
-                        }
-                        else{
-                            $return_object['errors'][] = "Business category data update failed";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Settings data empty";
-                }
-
-            }
-
-            return $return_object;
+            $request_instance = new BusinessType();
+            return $request_instance->update()->conclusion();
 
         }
         function edit_accounts_map(){

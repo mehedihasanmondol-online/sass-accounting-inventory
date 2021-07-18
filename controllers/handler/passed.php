@@ -11093,67 +11093,8 @@
 
         }
         function add_business_category(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            $validation = $this->validator->business_category_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $string_settings = $_REQUEST['settings'];
-                $name = $_REQUEST['name'];
-                $accounts_map = $_REQUEST['accounts_map'];
-                $settings_decode = json_decode($string_settings,true);
-                if (is_array($settings_decode)){
-                    try{
-                        $columns = "name,accounts_map,settings,active,time";
-                        $values = ":name,:accounts_map,:settings,:active,:time";
-                        $data = array(
-                            ":name" => $name,
-                            ":accounts_map" => $accounts_map,
-                            ":settings" => $string_settings,
-                            ":active" => 1,
-                            ":time" => $common->custom_time()
-                        );
-                        $send = $common->creator("business_categories",$columns,$values,$data);
-                        if ($send){
-                            $return_object['status'] = 1;
-                            $return_object['messages'][] = "New business category added";
-                            $id = $this->common->connection->lastInsertId();
-                            $return_object['id'] = $id;
-                            /// record for activities this task
-                            try{
-                                $record = $this->common->add_activities("add_business_category",$id);
-                                if (!$record){
-                                    $return_object['errors'][] = "Activity record failed";
-                                }
-                            }catch (Exception $exception){
-                                $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                            }
-                        }
-                        else{
-                            $return_object['errors'][] = "Business category data not send";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Settings data empty";
-                }
-
-
-            }
-
-            return $return_object;
+            $request_instance = new BusinessType();
+            return $request_instance->add()->conclusion();
 
         }
 

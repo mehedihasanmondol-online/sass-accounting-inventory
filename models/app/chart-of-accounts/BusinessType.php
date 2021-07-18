@@ -1,0 +1,54 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/18/2021
+ * Time: 9:20 PM
+ */
+
+namespace App\BusinessType\Model;
+
+trait BusinessTypeTrait{
+    public $id = "";
+    public $name = "";
+    public $settings = "";
+    public $active = "";
+    public $time = "";
+
+}
+class BusinessType
+{
+    use BusinessTypeTrait;
+}
+
+class BusinessTypeSchema implements \ModelInterface {
+    use BusinessTypeTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class BusinessTypeView extends BusinessType {
+    public function __construct()
+    {
+        $this->name = "business_categories.name";
+        $this->settings = "business_categories.settings";
+    }
+}
+
+class BusinessTypeDataTableView extends BusinessType {
+    public function __construct()
+    {
+        $this->name = "business_categories.name";
+        $this->active = "business_categories.active";
+        $this->time = "business_categories.time";
+        $this->id = "business_categories.id";
+    }
+}

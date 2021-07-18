@@ -1871,6 +1871,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             if (user_id_collection_names.indexOf($scope.collection_name) !== -1){
                                 id = data.user_id;
                             }
+                            else if($scope.collection_name === "items"){
+                                id = data.item_id;
+                            }
+
                             let table_name = $scope.collection_name;
                             let logged_user_type = Models.logged_user_type($rootScope);
                             if (logged_user_type !== "system_designer"){

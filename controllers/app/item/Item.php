@@ -507,5 +507,35 @@ class Item
 
         return $debugger;
     }
+    public function delete($item_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($item_id){
+                $this->assistant->crud->connection = $transaction->connection;
 
+                $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":item_id" => $item_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
 }
