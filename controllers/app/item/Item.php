@@ -62,6 +62,14 @@ class Item
 
     }
 
+    public function default_unit_id($item_id){
+
+        $result = $this->assistant->crud->retriever("items","default_unit_id","where item_id = :item_id",array(
+            ":item_id" => $item_id
+        ));
+        return $result ? $result['default_unit_id'] : 0;
+    }
+
     public function promotion_rules_property_update(){
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
         $explode_start_time = explode(" ",$this->promotion_start_time);
@@ -89,6 +97,7 @@ class Item
         if ($this->promotion_start_time <= $current_time and $this->promotion_end_time >= $current_time ){
             $this->promotion_status = 1;
         }
+
 
     }
 
@@ -316,6 +325,22 @@ class Item
         }
         return true;
 
+    }
+
+    public function promotion_update($item_id,$status,$start_time="",$end_time="",$promotion_category=""){
+
+        return $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+            "updates" => array(
+                "promotion_status" => $status,
+                "promotion_start_time" => $start_time,
+                "promotion_end_time" => $end_time,
+                "promotion_category" => $promotion_category,
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id
+
+            )
+        ));
     }
 
     public function form_data_validation($update_rules=array()){
