@@ -1435,49 +1435,8 @@ class other{
         }
 
         function activate_branch($branch_id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            if ($branch_id){
-                $sql = "where branch_id=:branch_id and active=:active";
-                $sql_data = array(
-                    ":branch_id" => $branch_id,
-                    ":active" => 1
-                );
-                $branch_info = $this->common->retriever("branches","branch_id",$sql,$sql_data);
-                if ($branch_info){
-//                    $_SESSION['logged_branch_id'] = $branch_id;
-//                    $return_object['activate_data'] = $this->retriever->branch_info($branch_id);
-                    $return_object['status'] = 1;
-
-                    // change last update of branch
-                    try{
-
-                        $update = $this->common->change_last_update("activate_branch",$branch_id,$this->common->logged_user_id());
-                        if (!$update){
-                            $return_object['errors'][] = "Last activate branch update failed";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                    $basic_info = $this->retriever->basic_info();
-                    if (isset($basic_info['basic_info'])){
-                        $return_object['basic_info'] = $basic_info['basic_info'];
-                    }
-
-                }
-                else{
-                    $return_object['errors'][] = "Invalid branch id for activate";
-                }
-
-            }
-            else{
-                $return_object['errors'][] = "Activate branch id undefined";
-            }
-
-            return $return_object;
+            $request_instance = new Branch();
+            return $request_instance->activate_branch($branch_id)->conclusion();
         }
         function deactivate_branch(){
             $return_object = array(

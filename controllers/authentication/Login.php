@@ -146,8 +146,7 @@ class Login
                                 $_SESSION['device'] = $device_id;
                                 $app_render_requirement = new AppRenderRequirement();
                                 $app_render_requirement->update_properties();
-                                $get_basic_info = $app_render_requirement->get_requirement();
-                                $basic_info = $get_basic_info['basic_info'];
+                                $basic_info = $app_render_requirement->get_requirement();
                                 /// last routed page
                                 $excluded_pages = $this->assistant->crud->sql_in_maker(array("logout","login","login-info-helper","branch-error","switch-site"));
                                 $routed_page_sql = "where page not in ($excluded_pages) and page not like :edit_page and user_id  = :user_id order by id desc";
@@ -160,8 +159,10 @@ class Login
                                 if ($routed_page_info){
                                     $last_routed_page = $routed_page_info['page'];
                                 }
-                                $debugger_instance->data['last_routed_page'] = $last_routed_page;
-                                $debugger_instance->data['basic_info'] = $basic_info;
+
+                                $debugger_instance->add_property('last_routed_page',$last_routed_page);
+                                $debugger_instance->add_property('basic_info',$basic_info);
+
                                 $id_type_name = $id_generator->id_type_name($user_id);
                                 if ($id_type_name == "customer_controller"){
                                     if (isset($basic_info['logged_user']['customer_id'])){

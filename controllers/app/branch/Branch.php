@@ -404,5 +404,41 @@ class Branch
         }
         return $debugger;
     }
+    public function activate_branch($branch_id){
+        $debugger = new Debugger();
+        if (!$branch_id){
+            $debugger->add_message("Unknown ");
+        }
+        else{
+            $this->update_properties($branch_id);
+            if (!$this->branch_id){
+                $debugger->add_message("Not found");
+            }
+            elseif($this->active == 2){
+                $debugger->add_message("Deleted");
+            }
+            else{
+                try{
+                    $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+                    $last_update_instance->update_properties("activate_branch","",$this->assistant->client->logged_user_id(),$this->assistant->client->logged_user_device());
+
+                    $last_update_instance->value = $branch_id;
+                    $last_update_instance->assign();
+                    if (!$debugger->issue_found()){
+                        $app_requirement = new AppRenderRequirement($this->assistant->crud->connection);
+                        $app_requirement->update_properties();
+                        $debugger->add_property("basic_info",$app_requirement->get_requirement());
+                        $debugger->status = 1;
+                        $debugger->add_message("Activated");
+                    }
+                }catch (Exception $exception){
+                    $debugger->add_error($exception->getMessage());
+                }
+
+            }
+        }
+
+        return $debugger;
+    }
 
 }

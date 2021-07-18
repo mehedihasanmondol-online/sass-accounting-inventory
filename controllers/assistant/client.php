@@ -176,6 +176,34 @@ class Client
 
         return $return_object;
     }
+    function set_logged_branch($branch_id){
+        $_SESSION['logged_branch_id'] = $branch_id;
+    }
+    function set_logged_user($user_id){
+        $_SESSION['logged_user_id'] = $user_id;
+    }
+    function set_logged_device($device_id){
+        $_SESSION['device'] = $device_id;
+    }
+    function set_logged_user_row_id($row_id){
+        $_SESSION['logged_user_row_id'] = $row_id;
+    }
+    function unset_logged_branch(){
+        unset($_SESSION['logged_branch_id']);
+    }
+    function unset_logged_user(){
+        unset($_SESSION['logged_user_id']);
+    }
+    function unset_logged_device(){
+        unset($_SESSION['device']);
+    }
+    function unset_logged_user_row_id(){
+        unset($_SESSION['logged_user_row_id']);
+    }
+
+
+
+
     function logged_user_type(){
         $user_cookies = $this->user_cookies_data();
         $logged_user_id = $user_cookies['logged_user_id'];

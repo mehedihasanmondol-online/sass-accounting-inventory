@@ -43,29 +43,19 @@ class AppRenderRequirement
 
     public function __construct($connection=null)
     {
-        $this->model = new System\Setting\Model\AppRenderRequirement();
+        $this->model = new System\AppRenderRequirement\Model\AppRenderRequirement();
         $this->assistant = new CommonAssistant($connection);
 
     }
 
     function get_requirement(){
-        $return_object = array(
-            "status" => 1,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $properties = get_object_vars($this);
-        unset($properties['model']);
-        unset($properties['assistant']);
-        $return_object['basic_info'] = $properties;
-
-        return $return_object;
+        return $this->assistant->crud->object_vars_by_model(new System\AppRenderRequirement\Model\AppRenderRequirementPropertyView(),$this);
     }
 
     function update_properties(){
         $client_instance = new Client();
         $id_generate_instance = new IdInformation();
-        $setting_instance = new Setting();
+        $setting_instance = new Setting($this->assistant->crud->connection);
         $document_instance = new Document();
         $bank_cash_instance = new BankCash();
         $profile_instance = new Profile($this->assistant->crud->connection);
@@ -84,22 +74,30 @@ class AppRenderRequirement
         $this->document_types = $document_instance->document_types();
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
-        $this->logged_branch_id = $client_instance->logged_branch_id();
-
-        $branch_instance->update_properties($this->logged_branch_id);
-        $this->logged_branch = $branch_instance->get_branch();
 
         $this->branches = $branch_instance->all_type_branches()->data;
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
-        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id);
-        $all_info['last_activate_branch'] = $last_update_instance->value;
+        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
+
+        if ($last_update_instance->value){
+            $this->assistant->client->set_logged_branch($last_update_instance->value);
+        }
+        if (!$this->logged_user){
+            $this->assistant->client->unset_logged_branch();
+        }
+        $this->logged_branch_id = $this->assistant->client->logged_branch_id();
+
+        if ($this->logged_branch_id){
+            $branch_instance->update_properties($this->logged_branch_id);
+            $this->logged_branch = $branch_instance->get_branch();
+        }
 
 
+        $this->last_activate_branch = $this->logged_branch_id;
 
-
-
+        
         return true;
     }
 
