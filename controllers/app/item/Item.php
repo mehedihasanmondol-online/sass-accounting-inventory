@@ -276,7 +276,7 @@ class Item
         $unit_instance->unit_name = $this->unit_name;
         $unit_instance->item_id = $this->item_id;
         $unit_instance->unit_amount = 1;
-        $unit_instance->add();
+        $unit_instance->create();
         $this->default_unit_id = $unit_instance->id;
         return true;
     }
@@ -379,7 +379,7 @@ class Item
         if (!$this->code){
             return false;
         }
-        $sql = " where code like :code and active != :active ";
+        $sql = " where code = :code and active != :active ";
 
         $sql_data = array(
             ":code" => $this->code,
@@ -398,7 +398,7 @@ class Item
         if (!$this->model_number){
             return false;
         }
-        $sql = " where model_number like :model_number and active != :active ";
+        $sql = " where model_number = :model_number and active != :active ";
 
         $sql_data = array(
             ":model_number" => $this->model_number,
@@ -418,7 +418,7 @@ class Item
         if (!$this->barcode){
             return false;
         }
-        $sql = " where barcode like :barcode and active != :active ";
+        $sql = " where barcode = :barcode and active != :active ";
 
         $sql_data = array(
             ":barcode" => $this->barcode,

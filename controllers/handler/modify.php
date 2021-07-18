@@ -1713,51 +1713,8 @@
         }
 
         function edit_item_unit(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $validation = $this->validator->unit_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $data = $validation['data'];
-                if ($data){
-                    $sql = "unit_name=:unit_name,unit_amount=:unit_amount where id=:unit_id";
-                    try{
-                        $update = $this->common->modifier("item_units",$sql,$data);
-                        if ($update){
-                            $unit_info = $this->retriever->unit_info($data[":unit_id"]);
-                            $return_object['data'] = $unit_info;
-                            $return_object['status'] = 1;
-
-                            $software_info = $this->retriever->software_info();
-                            if ($software_info['offline']['active']){
-                                //// get item uni data for offline save
-                                $item_unit_data_for_offline = $this->other->item_unit_data_for_offline($data[":unit_id"]);
-                                $return_object = array_merge($return_object,$item_unit_data_for_offline);
-                            }
-
-                        }
-                        else{
-                            $return_object['errors'][] = "Unit data update failed";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Unit data empty";
-                }
-            }
-            return $return_object;
+            $request_instance = new Unit();
+            return $request_instance->update_request()->conclusion();
         }
 
         function update_preview_unit(){

@@ -148,7 +148,7 @@ Models.item_unit_manager = function ($http,$scope, options={}) {
                                             this_form.find("[name='unit_name'],[name='unit_amount']").val("");
                                             Models.update_inputs();
                                             Models.notify("New unit saved");
-                                            Models.insert_item_unit_data_by_response_in_offline(response,$rootScope);
+
 
                                         }
 

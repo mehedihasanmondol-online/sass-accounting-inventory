@@ -7896,52 +7896,8 @@
             return $return_object;
         }
         function add_item_unit(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            $validation = $this->validator->unit_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $data = $validation['data'];
-                if ($data){
-                    $columns = "item_id,unit_name,unit_amount,active,time";
-                    $values = ":item_id,:unit_name,:unit_amount,:active,:time";
-                    try{
-                        $send = $this->common->creator("item_units",$columns,$values,$data);
-                        if ($send){
-                            $last_id = $this->common->connection->lastInsertId();
-                            $unit_info = $this->retriever->unit_info($last_id);
-                            $return_object['data'] = $unit_info;
-                            $return_object['status'] = 1;
-
-                            $software_info = $this->retriever->settings_by_controller();
-                            if ($software_info['offline']['active']) {
-                                //// get item data for offline save
-                                $item_unit_data_for_offline = $this->other->item_unit_data_for_offline($last_id);
-                                $return_object = array_merge($return_object, $item_unit_data_for_offline);
-                            }
-                        }
-                        else{
-                            $return_object['errors'][] = "Unit data save failed";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Unit data empty";
-                }
-            }
-            return $return_object;
+            $request_instance = new Unit();
+            return $request_instance->add()->conclusion();
         }
         
         function add_branch($type="branch"){
