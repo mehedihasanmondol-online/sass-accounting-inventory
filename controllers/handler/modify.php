@@ -2904,118 +2904,18 @@
         }
 
         function edit_map_source(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $validation = $this->validator->map_source_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
+            $result = array();
+            $parent_id = $_REQUEST['parent_id'] ?? 0;
+            if ($parent_id == 0){
+                $request_instance = new PrimaryAccount();
+                $result = $request_instance->update()->conclusion();
             }
             else{
-                $sql = "name=:name,comment=:comment,source_icon=:icon,additional_name = :additional_name";
-                $data = $validation['data'];
-                $source_type = $_REQUEST['source_type'];
-                $sql .= " where id = :id ";
-                try{
-
-                    $send_data = $this->common->modifier("map_sources",$sql,$data);
-                    if ($send_data){
-                        $return_object['status'] = 1;
-                        $return_object['data'] = array(
-                            "id" => $data[':id'],
-                            "name" => $data[':name'],
-                            "comment" => $data[':comment'],
-                        );
-                        if ($source_type == "account"){
-                            //// find out dependency and also modify there
-                            $map_sources_by_dependency = $this->common->retriever("map_sources","*","where dependency = :dependency and source_type = :source_type",array(
-                                ":dependency" => $data[':id'],
-                                ":source_type" => "document",
-                            ),true);
-                            if ($map_sources_by_dependency){
-                                $modify_entries = array();
-                                foreach ($map_sources_by_dependency as $source){
-                                    $transaction_type = $source['transaction_type'];
-                                    $name = $data[':name'];
-                                    if ($transaction_type == "debit"){
-                                        $name .= " (negative)";
-                                    }
-                                    elseif ($transaction_type == "credit"){
-                                        $name .= " (positive)";
-                                    }
-                                    $modify_entries[] = array(
-                                        ":name" => $name,
-                                        ":id" => $source['id']
-                                    );
-
-                                }
-                                if ($modify_entries){
-                                    try{
-                                        $sql = "name = :name where id = :id";
-                                        $update_dependency = $this->common->modifier("map_sources",$sql,$modify_entries,true);
-                                        if (!$update_dependency){
-                                            $return_object['errors'][] = "Dependency sources not update";
-                                        }
-                                    }catch (Exception $exception){
-                                        $return_object['errors'][] = $exception->getMessage();
-                                    }
-                                }
-                            }
-
-                            //// edit bank cash also when parent name bank cash
-                            $sql = "
-                            inner join bank_cashes on bank_cashes.bank_id = map_sources.dependency 
-                            where map_sources.id = :id 
-                            ";
-                            $sql_data = array(
-                                ":id" => $data[':id']
-                            );
-                            $columns = "map_sources.*";
-                            $find_dependency_in_bank_cashes = $this->common->retriever("map_sources",$columns,$sql,$sql_data);
-                            if ($find_dependency_in_bank_cashes){
-                                $_REQUEST['description'] = $_REQUEST['comment'];
-                                $_REQUEST['bank_id'] = $find_dependency_in_bank_cashes['dependency'];
-                                if (!isset($_REQUEST['bank_cash_type'])){
-                                    $bank_info = $this->retriever->bank_cash_info($find_dependency_in_bank_cashes['dependency']);
-                                    $_REQUEST['bank_cash_type'] = $bank_info['type'];
-                                    $_REQUEST['account_number'] = $bank_info['account_number'];
-                                }
-                                $bank_cash_update = $this->edit_bank_cash();
-                                if (!$bank_cash_update['status']){
-                                    $return_object = $this->common->merge_return_objects($return_object,$bank_cash_update);
-                                }
-                            }
-
-                        }
-
-
-                        /// record for activities this task
-                        $activity = "edit_".$source_type."_source";
-                        try{
-                            $record = $this->common->add_activities($activity,$data[':id']);
-                            if (!$record){
-                                $return_object['errors'][] = "Activity record failed";
-                            }
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Record activities failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        $return_object['errors'][] = "Team member data update failed";
-                    }
-                }catch (Exception $exception){
-                    $return_object['errors'][] = $exception->getMessage();
-                }
-
+                $request_instance = new SecondaryAccount();
+                $result = $request_instance->update()->conclusion();
             }
 
-            return $return_object;
+            return $result;
 
         }
         function domain_adjustment(){

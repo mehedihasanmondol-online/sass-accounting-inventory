@@ -125,6 +125,7 @@ let urls = {
     trial_balance_report:{"url":"/trial-balance-report","page":"trial-balance-report"},
     cash_flow_report:{"url":"/cash-flow-report","page":"cash-flow-report"},
     chart_of_accounts:{"url":"/chart-of-accounts/:id?","page":"chart-of-accounts"},
+    chart_of_accounts_settings:{"url":"/chart-of-accounts/settings/:id?","page":"chart-of-accounts-settings"},
     domain_adjustment:{"url":"/domain-adjustment","page":"domain-adjustment"},
     balance_sheet_template_adjustment:{"url":"/balance-sheet-template-adjustment","page":"balance-sheet-template-adjustment"},
     cash_flow_template_adjustment:{"url":"/cash-flow-template-adjustment","page":"cash-flow-template-adjustment"},

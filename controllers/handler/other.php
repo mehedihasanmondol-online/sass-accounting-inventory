@@ -1121,6 +1121,18 @@ class other{
                 $result = $request_instance->delete($id)->conclusion();
 
             }
+            elseif ($table_name == "primary_accounts"){
+                $request_instance = new PrimaryAccount();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+            elseif ($table_name == "secondary_accounts"){
+                $request_instance = new SecondaryAccount();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+
+
 
 
 

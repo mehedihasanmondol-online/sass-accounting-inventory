@@ -1,17 +1,10 @@
 // map source manager for  mapping
 Models.get_map_source = function ($http,$rootScope,source_type,call_back,exclude_map=false,accounts_category=null,include_advance_type=true) {
-    if($rootScope.basic_info.map_sources !== undefined){
-        let sources = $rootScope.basic_info.map_sources;
-        call_back(sources);
-    }
-    else{
-        Models.request_sender($http,"get","map_sources",function (data) {
-            if (data.status){
-                let sources = data.find_data;
-                call_back(sources);
-            }
-        },["'"+source_type+"'",exclude_map,accounts_category,include_advance_type]);
-    }
+    Models.request_sender($http,"get","map_sources",function (data) {
+        if (data.status){
+            call_back(data);
+        }
+    },["'"+source_type+"'",exclude_map,accounts_category,include_advance_type]);
 };
 Models.map_source_maker = function (parent_id,main_sources,option={}){
     let default_option = {
@@ -27,9 +20,9 @@ Models.map_source_maker = function (parent_id,main_sources,option={}){
     }
     let source_list = [];
     let sources = Models.custom_filter(main_sources,"parent_id",parent_id,true);
-    for (let x in sources){
-        let item = sources[x];
+    for (let item of sources){
         let source_id = item.id;
+        item.unselectable = true;
         let delete_icon = "";
         if (default_option.delete){
             delete_icon = ' <i class="material-icons delete" data-uk-tooltip="" title="Delete">delete_forever</i>';
@@ -63,16 +56,16 @@ Models.map_source_tree_init = function ($http, $rootScope,call_back,option={}) {
         Models.notify("Source type undefined" +" in tree init");
         return false;
     }
+
     Models.get_basic_info($http,$rootScope,function () {
         Models.get_map_source($http,$rootScope,default_option.source_type,function (sources) {
             if (default_option.source_type==="document"){
                 // console.log(sources);
             }
 
-            let parent_sources = Models.custom_filter(sources,"parent_id",'0',true);
+            let parent_sources = sources.primary_accounts;
             let source_list = [];
-            for (let x in parent_sources){
-                let item = parent_sources[x];
+            for (let item of parent_sources){
                 let source_id = item.id;
                 let delete_icon = "";
                 if (default_option.delete){
@@ -83,12 +76,12 @@ Models.map_source_tree_init = function ($http, $rootScope,call_back,option={}) {
                 }
                 item['title'] = item.name + delete_icon;
                 item['key'] = item.id;
-                item['comment'] = item.comment;
+                item['parent_id'] = "0";
                 if (default_option.icon){
                     item['icon'] = item.source_icon;
                 }
 
-                let new_source = Models.map_source_maker(source_id,sources,default_option);
+                let new_source = Models.map_source_maker(source_id,sources.secondary_accounts,default_option);
                 // if(new_categories.length){
                 item['children'] = new_source;
                 source_list.push(item);
@@ -137,7 +130,8 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
 
     // Models.custom_selectize(".fixed-source");
     Models.map_source_tree_init($http,$rootScope,function (source_list) {
-        source_list.push({title: "None", key: "0",active:true,selected:true});
+
+        source_list.push({title: "None", key: "start",active:true,selected:true});
         $timeout(function () {
             let tree = altair_tree.tree_a(default_options.tree_element,{
                 source:source_list,
@@ -165,6 +159,15 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                     $("#page_content").on("click",".delete",function (event) {
                         let node = $.ui.fancytree.getNode(event);
                         let node_id = node.key;
+                        let parent_id = node.parent_id || false;
+                        let table_name = "secondary_accounts";
+                        if (parent_id == 0){
+                            table_name = "primary_accounts";
+                        }
+                        else if (!parent_id){
+                            table_name = "primary_accounts";
+                        }
+
                         if (node_id !== undefined){
                             Models.confirm(function () {
                                 let id = Number(node_id);
@@ -176,12 +179,12 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                                             if (node){
                                                 node.remove();
                                                 // set default node
-                                                let default_node = tree.getNodeByKey("0");
+                                                let default_node = tree.getNodeByKey("start");
                                                 default_node.setActive();
                                                 default_node.setSelected();
                                             }
                                         }
-                                    },["'map_sources'",id]);
+                                    },["'"+table_name+"'",id]);
                                 }
                             });
                         }
@@ -245,6 +248,7 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
         parent.find(".source-add-form").removeClass("uk-hidden");
         parent.find(".close").removeClass("uk-hidden");
     };
+
     $scope.save_source = function () {
         let name_field = parent.find("input[name='name']");
         let source_name = name_field.val();
@@ -255,7 +259,7 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
             let tree_element = $(default_options.tree_element);
             let tree = tree_element.fancytree("getTree");
             let node = tree.getActiveNode();
-            if (node){
+            if (node && node.isSelected()){
                 let key = node.key;
                 if (key ===""){
                     Models.notify("Select a source first");
@@ -268,7 +272,7 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                             comment:comment,
                             icon:icon,
                             transaction_type:transaction_type,
-                            accounts_category:default_options.accounts_category,
+                            business_type_id:default_options.accounts_category,
                         }
                     };
                     Models.request_sender($http,"post","add_map_source",function (data) {
@@ -278,7 +282,20 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                                 let rootNode = tree_element.fancytree("getRootNode");
                                 node = rootNode;
                             }
+
                             let node_data = data.data;
+
+                            node_data.unselectable = node_data.primary_account_id || false ;
+                            let delete_icon = "";
+                            if (default_options.delete){
+                                delete_icon = ' <i class="material-icons delete" data-uk-tooltip="" title="Delete">delete_forever</i>';
+                            }
+                            if (default_options.edit){
+                                delete_icon += '<i class="material-icons edit uk-margin-right" data-uk-tooltip="" title="Edit">create</i>';
+                            }
+                            node_data['title'] = node_data.name + delete_icon;
+                            node_data['key'] = node_data.id;
+
                             node.addChildren(node_data);
                             node.setExpanded();
                             $scope.source_form_dismiss();
@@ -288,7 +305,7 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                 }
             }
             else{
-                console.log("Node null");
+                Models.notify("Select properly");
             }
             // console.log(tree);
 
@@ -314,6 +331,8 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
             let tree_element = $(default_options.tree_element);
             let tree = tree_element.fancytree("getTree");
             let edit_node = tree.getNodeByKey(id.toString());
+
+
             if (edit_node){
                 let other = {
                     data:{
@@ -323,7 +342,7 @@ Models.map_source_manager = function($http,$rootScope,$scope,$timeout,options={}
                         id:id,
                         source_type:source_type,
                         fixed:fixed,
-                        accounts_category:default_options.accounts_category,
+                        business_type_id:default_options.accounts_category,
                         parent_id:map_info.parent_id,
                     }
                 };

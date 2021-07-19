@@ -11988,6 +11988,7 @@
             return $return_object;
 
         }
+
         function activate_branch($branch_id){
             $return_object = array(
                 "status" => 0,

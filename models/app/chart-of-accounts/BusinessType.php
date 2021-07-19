@@ -39,6 +39,7 @@ class BusinessTypeView extends BusinessType {
     public function __construct()
     {
         $this->name = "business_categories.name";
+        $this->id = "business_categories.id";
         $this->settings = "business_categories.settings";
     }
 }

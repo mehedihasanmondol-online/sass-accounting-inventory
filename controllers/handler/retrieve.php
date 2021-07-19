@@ -531,46 +531,15 @@
 
         function map_sources($source_type,$exclude_map=false,$accounts_category=null,$include_advance_type=true){
 
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            if (!$source_type){
-                $return_object['errors'][] = "Source type undefined";
-                return $return_object;
-            }
-            try{
-                $exclude_join = "";
-                $exclude_null = "";
-                if ($exclude_map){
-                    $exclude_join = "left join mapping on mapping.document_source=map_sources.id";
-                    $exclude_null = " and mapping.id is null";
-                }
-                $sql = "$exclude_join where map_sources.active=:active and map_sources.source_type=:source_type $exclude_null";
-                $sql_data = array(
-                    ":active" => 1,
-                    ":source_type" => $source_type,
-                );
-                if ($accounts_category){
-                    $sql .= " and map_sources.category_id = :category_id ";
-                    $sql_data[':category_id'] = $accounts_category;
-                }
-//                if ($source_type == "document"){
-                if (!$include_advance_type){
-                    $sql .= " and (map_sources.advance_type=:empty or map_sources.advance_type is null) ";
-                    $sql_data[':empty'] = "";
-                }
-
-                $columns = "map_sources.id,map_sources.name,map_sources.comment,map_sources.transaction_type,map_sources.source_type,
-                map_sources.parent_id,map_sources.source_icon,map_sources.advance_type,map_sources.additional_name";
-                $data = $this->common->retriever("map_sources",$columns,$sql,$sql_data,true);
-                $return_object['status'] = 1;
-                $return_object['find_data'] = $data;
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Map source data error for ".$exception->getMessage();
-            }
-            return $return_object;
+            $primary_account_instance = new PrimaryAccount();
+            $secondary_account_instance = new SecondaryAccount($primary_account_instance->assistant->crud->connection);
+            $primary_accounts = $primary_account_instance->get_primary_accounts($accounts_category)->data;
+            $secondary_accounts = $secondary_account_instance->get_secondary_accounts($accounts_category)->data;
+            $initial_accounts = new Debugger();
+            $initial_accounts->add_property("primary_accounts",$primary_accounts);
+            $initial_accounts->add_property("secondary_accounts",$secondary_accounts);
+            $initial_accounts->status = 1;
+            return $initial_accounts->conclusion();
         }
 
         function item_info($item_id,$barcode=false,$enroll_info=false){
