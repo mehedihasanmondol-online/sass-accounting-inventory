@@ -2375,6 +2375,7 @@
                             "label" => "cs_stock_item"
                         ),
 
+
                         array(
                             "name" => "CS actual total amount",
                             "label" => "cs_actual_total_amount"
@@ -2391,8 +2392,6 @@
                             "name" => "Self account collection",
                             "label" => "self_account_collection"
                         ),
-
-
                         array(
                             "name" => "Return net payable amount",
                             "label" => "return_net_payable_amount"
@@ -2410,7 +2409,6 @@
                             "name" => "Return fine",
                             "label" => "return_fine"
                         ),
-
                         array(
                             "name" => "Return payment",
                             "label" => "return_payment"

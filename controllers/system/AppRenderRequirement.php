@@ -71,7 +71,7 @@ class AppRenderRequirement
 
         $setting_instance->update_property();
         $this->software_info = $setting_instance->get_setting();
-        $this->document_types = $document_instance->document_types();
+        $this->document_types = $document_instance->document_types;
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
 
