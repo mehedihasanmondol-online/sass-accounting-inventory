@@ -509,6 +509,11 @@
             $tag_instance = new Tag();
             return $tag_instance->get_tags($type)->conclusion();
         }
+        function initial_accounts($business_type_id){
+            $request_instance = new InitialAccountHead();
+            return $request_instance->get($business_type_id)->conclusion();
+        }
+
         function categories(){
             $return_object = array(
                 "status" => 0,
@@ -7111,44 +7116,8 @@
 
         }
         function account_source_childes($parent_id,$extra_type=null){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $sub_sql = "(select accounts.time from accounts 
-                left join documents on documents.document_id = accounts.document_id and documents.active = '1' 
-                where accounts.account_source = map_sources.id order by accounts.id limit 1 )
-                ";
-                $sql = "
-                left join map_sources as parent_source on parent_source.id = map_sources.parent_id 
-                 where map_sources.active != :active and map_sources.source_type = :source_type and map_sources.parent_id = :parent_id 
-                 ";
-                $sql_data = array(
-                    ":active" => 2,
-                    ":parent_id" => $parent_id,
-                    ":source_type" => "account"
-                );
-                $columns = "map_sources.*,map_sources.comment as description,parent_source.name as parent_name,
-                case when $sub_sql is not null then $sub_sql else '0' end as last_transaction
-                ";
-                $accounts = $this->common->retriever("map_sources",$columns,$sql,$sql_data,true);
-                foreach ($accounts as $index => $account_info){
-                    if ($account_info['last_transaction']){
-                        $new_time = $this->common->text_date_time("F d,Y H:i A",$account_info['last_transaction']);
-                        $accounts[$index]['last_transaction'] = "Last transaction on ".$new_time;
-                    }
-                    else{
-                        $accounts[$index]['last_transaction'] = "Currently haven't any transaction";
-                    }
-                }
-                $return_object['find_data'] = $accounts;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
+            $request_instance = new AccountHead();
+            return $request_instance->get_accounts_heads($parent_id)->conclusion();
         }
         function account_source_info($id){
             $sql = "
@@ -8238,7 +8207,7 @@
 
         function settings_business_category($id){
             $request_instance = new BusinessType();
-            $request_instance->update_properties($id);
+            $request_instance->update_properties($id,true);
             return $request_instance->get_business_type();
         }
 

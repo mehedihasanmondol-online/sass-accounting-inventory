@@ -1,0 +1,61 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/20/2021
+ * Time: 8:39 AM
+ */
+
+namespace App\AccountHead\Model;
+
+trait AccountHeadTrait{
+    public $id = "";
+    public $name = "";
+    public $secondary_account_id = "";
+    public $business_type_id = "";
+    public $description = "";
+    public $icon = "";
+    public $active = "";
+    public $time = "";
+
+}
+
+class AccountHead
+{
+    use AccountHeadTrait;
+}
+
+class AccountHeadSchema implements \ModelInterface {
+    use AccountHeadTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class AccountHeadView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
+
+class AccountHeadListView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
+

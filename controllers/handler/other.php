@@ -1131,6 +1131,12 @@ class other{
                 $result = $request_instance->delete($id)->conclusion();
 
             }
+            elseif ($table_name == "accounts_heads"){
+                $request_instance = new AccountHead();
+                $result = $request_instance->delete($id)->conclusion();
+
+            }
+
 
 
 

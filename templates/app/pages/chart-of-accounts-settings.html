@@ -4,7 +4,7 @@
         <div class="md-card-content">
             <div class="uk-grid" data-uk-grid-margin="">
 
-                <div class="uk-width-1-1 uk-text-center" ng-if="!data.chart_of_accounts.secondary_accounts.length" >
+                <div class="uk-width-1-1 uk-text-center" ng-if="!data.secondary_accounts.length" >
                     <a href="account-source/((data.id))" class="md-btn md-btn-primary">Initial setup</a>
                 </div>
                 <div class="uk-width-1-1 chart-of-accounts-content">
@@ -16,7 +16,6 @@
     </div>
 
 </div>
-
 
 
 <script type="chart-of-account-template" class="chart-of-account-template">
@@ -41,73 +40,39 @@
     <div class="sub-category" data-sub-category-id="{{this.id}}">
         <h4 class="heading_c full_width_in_card"><span class="sub-category-name">{{this.name}}</span> <span data-uk-tooltip="" title="{{this.comment}}"><i class="material-icons">help</i> </span></h4>
         <div class="" data-id="{{this.id}}"></div>
-        {{#if this.add_new_option}}
-            <hr class="uk-grid-divider">
-            <div class="add-new-account-source">
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-1-10">
-                    </div>
-                    <div class="uk-width-medium-9-10">
-                        <a href="#" class="add-new-account-button">Add new account</a>
-                        <form class="new-account-source-form uk-hidden">
-                            <div class="uk-grid" data-uk-grid-margin="">
-                                {{#ifCond this.name '===' 'Bank and cash'}}
-                                <div class="uk-width-medium-1-1">
-                                    <h4>New {{this.name}} account</h4>
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <label>Account name</label>
-                                    <input type="text" class="md-input" name="name">
-                                </div>
-                                <div class="uk-width-medium-1-2  parsley-row" >
-                                    <select class="bank-cash-selectize"  name="bank_cash_type" required >
-                                        <option value="" >Select bank cash type</option>
-                                    </select>
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <label>Account number</label>
-                                    <input class="md-input" type="text" name="account_number" value="">
-                                </div>
-
-                                <div class="uk-width-medium-1-2">
-                                    <label>Description</label>
-                                    <input type="text" class="md-input" name="comment">
-                                </div>
-                                {{/ifCond}}
-
-                                {{#ifCond this.name '!==' 'Bank and cash'}}
-                                <div class="uk-width-medium-1-1">
-                                    <h4>New {{this.name}} account</h4>
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <label>Account name</label>
-                                    <input type="text" class="md-input" name="name">
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <label>Description</label>
-                                    <input type="text" class="md-input" name="comment">
-                                </div>
-                                {{#if this.additional_field_switch}}
-                                <div class="uk-width-medium-1-2">
-                                    <label>Vat xx.. or xx..%</label>
-                                    <input type="text" class="md-input" name="additional_name">
-                                </div>
-                                {{/if}}
-
-                                {{/ifCond}}
-
-                                <div class="uk-width-medium-1-1">
-                                    <button type="button" class="md-btn md-btn-flat cancel-button">Cancel</button>
-                                    <button class="md-btn md-btn-primary">Save</button>
-                                </div>
-
+        <hr class="uk-grid-divider">
+        <div class="add-new-account-source">
+            <div class="uk-grid" data-uk-grid-margin="">
+                <div class="uk-width-medium-1-10">
+                </div>
+                <div class="uk-width-medium-9-10">
+                    <a href="#" class="add-new-account-button">Add new account</a>
+                    <form class="new-account-source-form uk-hidden">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-1-1">
+                                <h4>New {{this.name}} account</h4>
                             </div>
-                        </form>
+                            <div class="uk-width-medium-1-2">
+                                <label>Account name</label>
+                                <input type="text" class="md-input" name="name">
+                            </div>
 
-                    </div>
+                            <div class="uk-width-medium-1-2">
+                                <label>Description</label>
+                                <input type="text" class="md-input" name="comment">
+                            </div>
+
+                            <div class="uk-width-medium-1-1">
+                                <button type="button" class="md-btn md-btn-flat cancel-button">Cancel</button>
+                                <button class="md-btn md-btn-primary">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+
                 </div>
             </div>
-        {{/if}}
+        </div>
 
     </div>
     {{/each}}
@@ -144,7 +109,16 @@
                         {{this.description}}
                     </div>
                     <div class="uk-width-medium-1-10">
-                        <i class="material-icons md-icon edit-c-account-source">create</i>
+                        <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                            <i class="material-icons md-icon">more_vert</i>
+                            <div class="uk-dropdown uk-dropdown-small">
+                                <ul class="uk-nav uk-nav-dropdown">
+                                    <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
+                                    <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
@@ -163,7 +137,7 @@
     <form class="edit-account-source-form">
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-1-1">
-                <h4>Edit ({{name}}) account</h4>
+                <h4>Edit account</h4>
             </div>
             <div class="uk-width-medium-1-2">
                 <label>Account name</label>

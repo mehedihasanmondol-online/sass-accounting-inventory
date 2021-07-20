@@ -2906,10 +2906,17 @@
         function edit_map_source(){
             $result = array();
             $parent_id = $_REQUEST['parent_id'] ?? 0;
-            if ($parent_id == 0){
+            $secondary_account_id = $_REQUEST['secondary_account_id'] ?? 0;
+
+            if ($secondary_account_id){
+                $request_instance = new AccountHead();
+                $result = $request_instance->update()->conclusion();
+            }
+            elseif ($parent_id == 0){
                 $request_instance = new PrimaryAccount();
                 $result = $request_instance->update()->conclusion();
             }
+
             else{
                 $request_instance = new SecondaryAccount();
                 $result = $request_instance->update()->conclusion();

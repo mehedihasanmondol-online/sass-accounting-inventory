@@ -13,13 +13,16 @@ class BusinessType
 
     use \App\BusinessType\Model\BusinessTypeTrait;
 
+    public $primary_accounts = array();
+    public $secondary_accounts = array();
+
     public function __construct($connection=null)
     {
         $this->model = new App\BusinessType\Model\BusinessType();
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($id){
+    public function update_properties($id,$other_properties = false){
         $columns = $this->assistant->crud->columns_by_model(new App\BusinessType\Model\BusinessTypeView());
         $sql = "
         where business_categories.id = :id ";
@@ -31,11 +34,20 @@ class BusinessType
             $this->$key = $value;
         }
 
+        if ($other_properties){
+            $initial_accounts_instance = new InitialAccountHead();
+            $initial_accounts_instance->get($this->id);
+            $this->primary_accounts = $initial_accounts_instance->primary_accounts;
+            $this->secondary_accounts = $initial_accounts_instance->secondary_accounts;
+        }
         return true;
     }
+
+
     public function get_business_type(){
-        return $this->assistant->crud->object_vars_by_model(new App\BusinessType\Model\BusinessTypeView(),$this);
+        return $this->assistant->crud->object_vars_by_model(new App\BusinessType\Model\BusinessTypePropertyView(),$this);
     }
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("business_categories");

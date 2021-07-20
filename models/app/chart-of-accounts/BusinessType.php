@@ -44,6 +44,11 @@ class BusinessTypeView extends BusinessType {
     }
 }
 
+class BusinessTypePropertyView extends BusinessTypeView {
+    public $primary_accounts = true;
+    public $secondary_accounts = true;
+}
+
 class BusinessTypeDataTableView extends BusinessType {
     public function __construct()
     {
