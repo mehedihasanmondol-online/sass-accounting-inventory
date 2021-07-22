@@ -61,7 +61,9 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                 let account_id = account.id;
                                                                 let child_element = $("[data-grand-child-id='"+account_id+"']");
 
+
                                                                 child_element.find(".account-info").data("account_info",account);
+
                                                             }
 
                                                         }
@@ -113,6 +115,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
                                                     parent_container.append(grand_child_output);
                                                     parent_container.find(".empty-message").remove();
+                                                    grand_child_output.find(".account-info").data("account_info",response.data);
 
 
                                                 }
@@ -130,7 +133,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                         item_area.addClass("active");
                                         let account_id = item_area.attr("data-grand-child-id");
 
-                                        let account_info = item_area.data("account_info");
+                                        let account_info = item_area.find(".account-info").data("account_info");
                                         let template = $(".account-type-edit-content").html();
                                         if (template !== undefined){
                                             let output = Models.compiler(template,account_info);

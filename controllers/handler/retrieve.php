@@ -7116,10 +7116,19 @@
 
         }
 
+
         function account_source_childes($parent_id,$extra_type=null){
             $request_instance = new AccountHead();
             return $request_instance->get_accounts_heads($parent_id)->conclusion();
         }
+        function get_document_element_maps($business_type_id){
+            $debugger = new Debugger();
+            $request_instance = new DocumentElementsInAccounts();
+            $debugger->data = $request_instance->get_document_element_maps($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
         function account_source_info($id){
             $sql = "
             left join map_sources as parent_source on parent_source.id = map_sources.parent_id 

@@ -705,6 +705,12 @@ class other{
             $debugger->data = (new Document())->get_type_options();
             return $debugger->conclusion();
         }
+    function document_types(){
+        $debugger = new Debugger();
+        $debugger->status = 1;
+        $debugger->data = (new Document())->document_types;
+        return $debugger->conclusion();
+    }
 
         function clear_documents_and_stock(){
             $return_object = array(

@@ -1,10 +1,16 @@
 <div id="page_content_inner" data-ng-controller="chart_of_accounts_settings">
-    <h3 class="heading_b uk-margin-bottom">Chart of accounts settings for ((data.name))
-        <a href="account-source/((data.id))" class="md-btn uk-float-right" ng-if="data.secondary_accounts.length">Accounts category setup</a>
+    <h3 class="heading_b uk-margin-bottom uk-text-center">
+        <a href="document-elements-in-accounts/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Document elements in accounts" ><i class="material-icons">settings_input_composite</i> </a>
+
+        Chart of accounts settings for ((data.name))
+
+        <a href="account-source/((data.id))" data-uk-tooltip="" title="Accounts category setup" class="md-btn uk-float-right" ng-if="data.secondary_accounts.length"><i class="material-icons">device_hub</i> </a>
+
     </h3>
 
     <div class="uk-grid document-tabs" data-uk-grid-margin="">
         <div class="uk-width-medium-2-10">
+
             <div class="md-card">
                 <div class="md-card-content">
                     <ul class="uk-tab uk-tab-left" id="document_tabs_menu">
@@ -15,6 +21,7 @@
 
         </div>
         <div class="uk-width-medium-8-10">
+
             <div class="md-card">
                 <div class="md-card-content">
                     <ul id="document_tabs" class="uk-switcher uk-margin-small-top">

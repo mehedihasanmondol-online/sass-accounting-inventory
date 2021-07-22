@@ -18,6 +18,7 @@ class SaleInvoiceOption implements DocumentMeta
         $this->add_document_option("collection",5);
         $this->add_document_option("round amount",6);
 
+
     }
 
     function set_document_meta($name, $id)

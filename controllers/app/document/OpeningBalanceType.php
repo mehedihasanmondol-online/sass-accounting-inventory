@@ -26,6 +26,6 @@ class OpeningBalanceType implements DocumentMeta
     function add_document_option($name, $id,$options=array())
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id);
+        $this->add_option($name,$id,$options);
     }
 }

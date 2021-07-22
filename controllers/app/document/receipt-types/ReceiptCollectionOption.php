@@ -13,6 +13,7 @@ class ReceiptCollectionOption implements DocumentMeta
     {
         $this->add_document_option("item",54);
         $this->add_document_option("collection",55);
+
     }
 
     function set_document_meta($name, $id)

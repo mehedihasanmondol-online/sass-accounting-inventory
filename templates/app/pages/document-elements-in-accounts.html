@@ -1,0 +1,82 @@
+<div id="page_content_inner" ng-controller="add_business_category">
+    <div class="md-card">
+        <div class="md-card-content">
+            <h5 class="heading_c uk-margin-bottom">Document elements in accounts</h5>
+            <form class="add-business-category settings" id="form" data-ng-submit="submit()">
+                <div ng-repeat="document_type in document_types">
+                    <div class="" ng-repeat="document_type_option in document_type.options">
+                        <h4 class="heading_a uk-text-primary uk-text-italic">((document_type.name)) -> ((document_type_option.name))</h4>
+                        <div class="uk-grid" data-element-id="((element.id))" data-uk-grid-margin="" ng-repeat="element in document_type_option.options">
+                            <div class="uk-width-medium-1-2 uk-text-right">((element.name))</div>
+                            <div class="uk-width-medium-1-2">
+                                <select class="account-head-selectize">
+                                    <option value="">Select Account</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr class="hr" ng-if="!$last">
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+<script type="settings-model" class="settings-template">
+    <h5>Default settings of this category:</h5>
+    {{#each this}}
+    {{#if @index}}
+        <hr class="hr">
+    {{/if}}
+
+    <div class="uk-grid uk-grid-divider setting-model-block" data-key = "{{this.key}}" data-type="{{this.structure.format}}" data-uk-grid-margin >
+        <div class="uk-width-medium-3-10 uk-text-right uk-text-left-small">
+               {{this.name}}
+        </div>
+        <div class="uk-width-medium-7-10">
+            <div class="uk-grid" data-uk-grid-margin>
+                {{#ifCond this.structure.format '==' 'json'}}
+                    {{#each this.structure.fields}}
+                        <div class="uk-width-medium-10-10 json-key-line parsley-row">
+                            <div class="uk-form-row" data-type='{{#ifCond @key '==' 'radios'}}radios{{/ifCond}}{{#ifCond @key '!==' 'radios' }}{{this}}{{/ifCond}}'>
+                                {{#ifCond @key '!==' 'radios'}}
+                                    {{#ifCond this '==' 'switch'}}
+                                        <input type="checkbox" {{#if (lookup ../../this.info @key)}}  checked {{/if}} data-switchery id="{{../../this.key}}{{@key}}" name="{{@key}}" value="1">
+                                        <label for="{{../../this.key}}{{@key}}" class="inline-label">{{@key}}</label>
+                                    {{/ifCond}}
+                                    {{#ifCond this '==' 'input'}}
+                                        <label>{{@key}}</label>
+                                        <input class="md-input" type="text" name="{{@key}}" required value="{{lookup ../../this.info @key}}">
+                                    {{/ifCond}}
+                                {{/ifCond}}
+
+                                {{#ifCond @key '==' 'radios'}}
+                                    {{#each this.fields}}
+                                        <span class="icheck-inline">
+                                            <input type="radio" {{#ifCond this '==' ../active}} checked {{/ifCond}} name="{{../../key}}" id="{{../../key}}_{{@key}}" data-md-icheck value="{{this}}" />
+                                            <label for="{{../../key}}_{{@key}}" class="inline-label">{{this}}</label>
+                                        </span>
+                                    {{/each}}
+                                {{/ifCond}}
+                            </div>
+                        </div>
+                    {{/each}}
+                {{/ifCond}}
+                {{#ifCond this.structure.fields '===' null}}
+                    {{#ifCond this.structure.format '==' 'switch'}}
+                        <div class="uk-width-medium-10-10 parsley-row">
+                            <div class="uk-form-row">
+                                <input type="checkbox" {{#if this.info}}  checked {{/if}} data-switchery id="{{this.key}}{{@key}}" name="{{this.key}}" value="1">
+                                <label for="{{this.key}}{{@key}}" class="inline-label">active</label>
+                            </div>
+                        </div>
+                    {{/ifCond}}
+                {{/ifCond}}
+
+            </div>
+        </div>
+    </div>
+
+    {{/each}}
+</script>

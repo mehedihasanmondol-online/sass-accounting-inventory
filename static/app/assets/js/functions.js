@@ -3362,6 +3362,24 @@ Models.number_conversion = function(number,type="e2b"){
 Models.bangla_switch = function () {
     return 0;
 };
+
+Models.get_document_types = function ($http,$rootScope,call_back) {
+    if ($rootScope.document_types !== undefined){
+        call_back($rootScope.document_types);
+    }
+    else{
+        Models.request_sender($http,"other","document_types",function (response) {
+            if (response.data !== undefined){
+                $rootScope.document_types = response.data;
+                call_back($rootScope.document_types);
+            }
+            else{
+                call_back([]);
+            }
+        });
+
+    }
+};
 Models.document_type_option_name = function (doc_type,doc_type_option,$rootScope) {
     let result = "";
     let basic_info = $rootScope.basic_info;
