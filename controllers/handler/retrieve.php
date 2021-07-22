@@ -8055,68 +8055,11 @@
 
         }
 
-        function accounts_types_data($with_quantity_accounts = true){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array(),
-            );
-
-            $accounts_map_info = $this->common->session_accounts_map_info();
-            $accounts_map = $accounts_map_info['accounts_map'];
-            if (!$accounts_map){
-                $return_object['errors'][] = "Accounts map not set";
-            }
-            else{
-                $sql = " left join map_sources as parent on parent.id = map_sources.parent_id and parent.active = :parent_active 
-                left join map_sources as grand_parent on grand_parent.id = parent.parent_id and grand_parent.active = :grand_parent_active 
-                left join accounts_categories on accounts_categories.id = map_sources.category_id 
-                left join accounts_maps on accounts_maps.accounts_category = accounts_categories.id 
-                where grand_parent.parent_id = :empty_parent and map_sources.active = :active and accounts_maps.id = :accounts_map and 
-                map_sources.source_type = :source_type 
-                ";
-                $sql_data = array(
-                    ":parent_active" => 1,
-                    ":grand_parent_active" => 1,
-                    ":active" => 1,
-                    ":empty_parent" => 0,
-                    ":accounts_map" => $accounts_map,
-                    ":source_type" => "account",
-                );
-
-                if(!$with_quantity_accounts){
-                    $sql .= " and map_sources.advance_type != :advance_type ";
-                    $sql_data[':advance_type'] = "branch_item";
-                }
-                $columns = "map_sources.*,parent.name as parent_name,grand_parent.name as grand_parent_name";
-                $accounts_data = $this->common->retriever("map_sources",$columns,$sql,$sql_data,true);
-                if (!$with_quantity_accounts){
-                    $customize_data = array();
-                    foreach ($accounts_data as $account){
-                        $grand_parent_name = $account['grand_parent_name'];
-                        $parent_name = $account['parent_name'];
-                        $possibility = 1;
-                        if (strtolower($grand_parent_name) == 'assets' and strtolower($parent_name) == 'stock'){
-                            $possibility = 0;
-                        }
-                        elseif (strtolower($grand_parent_name) == 'liabilities' and strtolower($parent_name) == 'sms'){
-                            $possibility = 0;
-                        }
-
-                        if ($possibility){
-                            $customize_data[] = $account;
-                        }
-
-                    }
-                    $accounts_data = $customize_data;
-                }
-                $return_object['find_data'] = $accounts_data;
-            }
-            if (!$this->common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
-            return $return_object;
-
+        function accounts_types_data($business_type_id){
+            $debugger = new Debugger();
+            $debugger->data = (new AccountHead())->accounts_types_data($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
         }
         function map_source_by_id($id){
             $sql = " left join map_sources as  parent on parent.id = map_sources.parent_id 

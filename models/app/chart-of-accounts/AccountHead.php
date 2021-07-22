@@ -58,4 +58,14 @@ class AccountHeadListView extends AccountHead {
     }
 }
 
+class AccountTypesView extends AccountHead {
+    public $parent_name = "parent.name as parent_name";
+    public $grand_parent_name = "grand_parent.name as grand_parent_name";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+    }
+}
+
 
