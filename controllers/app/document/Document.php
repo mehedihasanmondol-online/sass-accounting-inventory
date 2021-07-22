@@ -8,10 +8,27 @@
 use ArrayQuery\QueryBuilder;
 class Document
 {
+
     public $document_types = array();
+    public $document_type_options = array();
     public function __construct()
     {
-        $document_types[] = (new InvoiceType())->get_meta();
+        $this->document_types[] = (new InvoiceType())->get_meta();
+        $this->document_types[] = (new ReceiptType())->get_meta();
+        $this->document_types[] = (new OpeningBalanceType())->get_meta();
+        $this->document_types[] = (new ManufactureType())->get_meta();
+        $this->document_types[] = (new RequisitionType())->get_meta();
+        $this->document_types[] = (new BillType())->get_meta();
+    }
+
+    public function get_type_options(){
+        foreach ($this->document_types as $document_type){
+            foreach ($document_type['options'] as $type_option){
+                $name = $document_type['name']." ".$type_option['name'];
+                $this->document_type_options[] = (new DocumentMetaCreator($name,$type_option['id']))->get_meta();
+            }
+        }
+        return $this->document_type_options;
     }
 
 

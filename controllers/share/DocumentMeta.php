@@ -40,3 +40,11 @@ interface DocumentMeta{
     function set_document_meta($name,$id);
     function add_document_option($name,$id,$options=array());
 }
+
+class DocumentMetaCreator{
+    use DocumentMetaTrait;
+    public function __construct($name,$id,$options=array())
+    {
+        $this->set_meta($name,$id);
+    }
+}

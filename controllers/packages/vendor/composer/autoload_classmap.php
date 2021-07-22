@@ -110,6 +110,7 @@ return array(
     'Device' => $baseDir . '/../record/Device.php',
     'Document' => $baseDir . '/../app/document/Document.php',
     'DocumentMeta' => $baseDir . '/../share/DocumentMeta.php',
+    'DocumentMetaCreator' => $baseDir . '/../share/DocumentMeta.php',
     'DocumentMetaTrait' => $baseDir . '/../share/DocumentMeta.php',
     'FileAction' => $baseDir . '/../assistant/FileAction.php',
     'FinishedGoodsOption' => $baseDir . '/../app/document/manufacture-types/FinishedGoodsOption.php',

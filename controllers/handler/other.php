@@ -698,6 +698,14 @@ class other{
             }
             return $return_object;
         }
+
+        function document_type_options(){
+            $debugger = new Debugger();
+            $debugger->status = 1;
+            $debugger->data = (new Document())->get_type_options();
+            return $debugger->conclusion();
+        }
+
         function clear_documents_and_stock(){
             $return_object = array(
                 "status" => 0,

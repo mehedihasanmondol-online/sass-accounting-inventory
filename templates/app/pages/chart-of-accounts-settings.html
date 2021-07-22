@@ -1,22 +1,35 @@
 <div id="page_content_inner" data-ng-controller="chart_of_accounts_settings">
-    <h3 class="heading_b uk-margin-bottom">Chart of accounts settings for ((data.name))</h3>
-    <div class="md-card uk-margin-medium-bottom">
-        <div class="md-card-content">
-            <div class="uk-grid" data-uk-grid-margin="">
+    <h3 class="heading_b uk-margin-bottom">Chart of accounts settings for ((data.name))
+        <a href="account-source/((data.id))" class="md-btn uk-float-right" ng-if="data.secondary_accounts.length">Accounts category setup</a>
+    </h3>
 
-                <div class="uk-width-1-1 uk-text-center" ng-if="!data.secondary_accounts.length" >
-                    <a href="account-source/((data.id))" class="md-btn md-btn-primary">Initial setup</a>
+    <div class="uk-grid document-tabs" data-uk-grid-margin="">
+        <div class="uk-width-medium-2-10">
+            <div class="md-card">
+                <div class="md-card-content">
+                    <ul class="uk-tab uk-tab-left" id="document_tabs_menu">
+                        <li class="(($first | if : 'uk-active' ))" ng-repeat="item in document_types" data-document-type-id="((item.id))"><a href="#">((item.name))</a></li>
+                    </ul>
                 </div>
-                <div class="uk-width-1-1 chart-of-accounts-content">
-
-                </div>
-
             </div>
+
+        </div>
+        <div class="uk-width-medium-8-10">
+            <div class="md-card">
+                <div class="md-card-content">
+                    <ul id="document_tabs" class="uk-switcher uk-margin-small-top">
+                        <li ng-repeat="item in document_types" data-document-type-id="((item.id))">((item.id))</li>
+                    </ul>
+                </div>
+            </div>
+
         </div>
     </div>
 
 </div>
-
+<script type="empty-template" class="empty-template">
+    <a href="account-source/{{id}}" class="md-btn md-btn-primary">Initial setup</a>
+</script>
 
 <script type="chart-of-account-template" class="chart-of-account-template">
     <ul class="uk-tab" data-uk-tab="{connect:'#chart_of_accounts_content'}" id="chart_of_accounts_tabs">
@@ -94,39 +107,57 @@
     {{/ifCond}}
     {{#each this}}
     <div class="grand-child uk-margin-top" data-grand-child-id="{{this.id}}">
-        <div class="uk-grid" data-uk-grid-margin="">
-            <div class="uk-width-medium-1-10">
-            </div>
-            <div class="uk-width-medium-9-10 account-info">
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-3-10">
-                        <span class="account-name">{{this.name}}</span>
-                        <br>
-                        <span class="uk-text-muted uk-text-small">{{this.last_transaction}}</span>
 
-                    </div>
-                    <div class="uk-width-medium-6-10 account-comment">
-                        {{this.description}}
-                    </div>
-                    <div class="uk-width-medium-1-10">
-                        <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
-                            <i class="material-icons md-icon">more_vert</i>
-                            <div class="uk-dropdown uk-dropdown-small">
-                                <ul class="uk-nav uk-nav-dropdown">
-                                    <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
-                                    <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
-                                </ul>
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-2-10">
+                <ul class="uk-tab uk-tab-left" data-uk-tab="{connect:'#account_tab_{{this.id}}'}">
+                    <li class="uk-active"><a href="#">Account</a></li>
+                    <li class=""><a href="#">Map</a></li>
+                </ul>
+            </div>
+            <div class="uk-width-medium-8-10">
+                <ul id="account_tab_{{this.id}}" class="uk-switcher uk-margin">
+                    <li>
+                        <div class="uk-grid" data-uk-grid-margin="" style="min-height: 80px">
+                            <div class="uk-width-medium-1-10">
+                            </div>
+                            <div class="uk-width-medium-9-10 account-info">
+                                <div class="uk-grid" data-uk-grid-margin="">
+                                    <div class="uk-width-medium-3-10">
+                                        <span class="account-name">{{this.name}}</span>
+                                        <br>
+                                        <span class="uk-text-muted uk-text-small">{{this.last_transaction}}</span>
+
+                                    </div>
+                                    <div class="uk-width-medium-6-10 account-comment">
+                                        {{this.description}}
+                                    </div>
+                                    <div class="uk-width-medium-1-10">
+                                        <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                            <i class="material-icons md-icon">more_vert</i>
+                                            <div class="uk-dropdown uk-dropdown-small">
+                                                <ul class="uk-nav uk-nav-dropdown">
+                                                    <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
+                                                    <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="edit-content-area">
+
+                                </div>
                             </div>
                         </div>
 
-                    </div>
-                </div>
-
-                <div class="edit-content-area">
-
-                </div>
+                    </li>
+                    <li>Content 2</li>
+                </ul>
             </div>
         </div>
+
 
     </div>
     {{/each}}

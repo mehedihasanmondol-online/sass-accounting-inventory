@@ -249,6 +249,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Device' => __DIR__ . '/../..' . '/../record/Device.php',
         'Document' => __DIR__ . '/../..' . '/../app/document/Document.php',
         'DocumentMeta' => __DIR__ . '/../..' . '/../share/DocumentMeta.php',
+        'DocumentMetaCreator' => __DIR__ . '/../..' . '/../share/DocumentMeta.php',
         'DocumentMetaTrait' => __DIR__ . '/../..' . '/../share/DocumentMeta.php',
         'FileAction' => __DIR__ . '/../..' . '/../assistant/FileAction.php',
         'FinishedGoodsOption' => __DIR__ . '/../..' . '/../app/document/manufacture-types/FinishedGoodsOption.php',
