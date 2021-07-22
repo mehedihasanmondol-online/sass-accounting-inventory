@@ -10,7 +10,7 @@ namespace App\DocumentElementsInAccounts\Model;
 
 trait DocumentElementsInAccountsTrait{
     public $id = "";
-    public $document_type_id = "";
+    public $document_element_id = "";
     public $accounts_id = "";
     public $business_type_id = "";
 
@@ -38,7 +38,7 @@ class DocumentElementsInAccountsView extends DocumentElementsInAccounts {
     public function __construct()
     {
         $this->id = "document_elements_in_accounts.id";
-        $this->document_type_id = "document_elements_in_accounts.document_type_id";
+        $this->document_element_id = "document_elements_in_accounts.document_element_id";
         $this->accounts_id = "document_elements_in_accounts.accounts_id";
     }
 }

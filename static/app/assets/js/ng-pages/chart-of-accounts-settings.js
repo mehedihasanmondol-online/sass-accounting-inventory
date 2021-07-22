@@ -51,7 +51,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                 let parent_id = child.id;
 
                                                 Models.request_sender($http,"get","account_source_childes",function (response) {
-                                                    // console.log(response.data);
+                                                    console.log(response.data);
                                                     if (response.data !== undefined){
                                                         let grand_child_template = $(".grand-child-template").html();
                                                         if (grand_child_template !== undefined){

@@ -52,8 +52,9 @@ class AccountHead
     }
     public function get_accounts_heads($secondary_account_id){
         $debugger = new Debugger();
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListView());
-        $sql = " 
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
+        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        accounts_heads.business_type_id = document_element.business_type_id 
          where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
         $data = array(
             ":delete" => 2,

@@ -58,6 +58,17 @@ class AccountHeadListView extends AccountHead {
     }
 }
 
+class AccountHeadListMapView extends AccountHead {
+    public $document_element_assign = true;
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+        $this->document_element_assign = "case when document_element.id is null then 0 else document_element.document_element_id end as document_element_assign ";
+    }
+}
+
 class AccountTypesView extends AccountHead {
     public $parent_name = "parent.name as parent_name";
     public $grand_parent_name = "grand_parent.name as grand_parent_name";

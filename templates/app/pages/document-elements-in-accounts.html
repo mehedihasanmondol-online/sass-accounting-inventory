@@ -1,7 +1,9 @@
 <div id="page_content_inner" ng-controller="add_business_category">
     <div class="md-card">
         <div class="md-card-content">
-            <h5 class="heading_c uk-margin-bottom">Document elements in accounts</h5>
+            <h5 class="heading_c uk-margin-bottom">Document elements in accounts
+            <a class="uk-float-right" data-uk-tooltip="" title="Chart of accounts settings" href="chart-of-accounts/settings/((business_type_id))"><i class="material-icons md-icon">update</i> </a>
+            </h5>
             <form class="document-element-form" id="form" data-ng-submit="submit()">
                 <div ng-repeat="document_type in document_types" class="uk-margin-bottom">
                     <div class="" ng-repeat="document_type_option in document_type.options">

@@ -5,54 +5,55 @@ app.register.controller("add_business_category",['$scope','$http','$rootScope','
 
         // get settings model
         Models.request_sender($http,"get","get_document_element_maps",function (response) {
-
             Models.get_document_types($http,$rootScope,function (document_types) {
                 $scope.document_types = document_types;
-                if (response.status){
-                    for (let item of response.data){
-                        $("[data-element-id='"+item.document_type_id+"']").find(".account-head-selectize").attr("data-default-value",item.account_id);
-                    }
-                }
-
-                Models.request_sender($http,"get","accounts_types_data",function (accounts_response) {
-                    console.log(accounts_response);
-                    Models.custom_selectize(".account-head-selectize",{
-                        optgroupField:"grand_parent_name",
-                        searchField:["label","grand_parent_name"],
-                        options:[
-
-                        ],
-                        onInitialize:function () {
-                            let that = this;
-                            let default_account_id = $(that.$input).attr("data-default-value");
-                            let groups = [];
-                            for (let item_info of accounts_response.data){
-                                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
-                                let new_option = {
-                                    label:item_info.name,
-                                    value:item_info.id,
-                                    grand_parent_name:group_name,
-
-                                };
-                                that.addOption(new_option);
-                                groups.push(group_name);
-
-                            }
-
-                            groups = Models.unique_array(groups);
-                            for (let group_name of groups){
-                                that.addOptionGroup(group_name,{
-                                    value:group_name,
-                                    label:group_name,
-                                });
-                            }
-                            if (default_account_id !== undefined){
-                                that.setValue(default_account_id);
-                            }
+                $timeout(function () {
+                    if (response.status){
+                        for (let item of response.data){
+                            $("[data-element-id='"+item.document_element_id+"']").find("select.account-head-selectize").attr("data-default-value",item.accounts_id);
                         }
-                    });
+                    }
 
-                },[$scope.business_type_id]);
+                    Models.request_sender($http,"get","accounts_types_data",function (accounts_response) {
+                        Models.custom_selectize(".account-head-selectize",{
+                            optgroupField:"grand_parent_name",
+                            searchField:["label","grand_parent_name"],
+                            options:[
+
+                            ],
+                            onInitialize:function () {
+                                let that = this;
+                                let default_account_id = $(that.$input).attr("data-default-value");
+                                let groups = [];
+                                for (let item_info of accounts_response.data){
+                                    let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
+                                    let new_option = {
+                                        label:item_info.name,
+                                        value:item_info.id,
+                                        grand_parent_name:group_name,
+
+                                    };
+                                    that.addOption(new_option);
+                                    groups.push(group_name);
+
+                                }
+
+                                groups = Models.unique_array(groups);
+                                for (let group_name of groups){
+                                    that.addOptionGroup(group_name,{
+                                        value:group_name,
+                                        label:group_name,
+                                    });
+                                }
+                                if (default_account_id !== undefined){
+                                    that.setValue(default_account_id);
+                                }
+                            }
+                        });
+
+                    },[$scope.business_type_id]);
+
+                });
 
             });
 
@@ -67,10 +68,10 @@ app.register.controller("add_business_category",['$scope','$http','$rootScope','
                 form_name:".document-element-form"
             };
 
-            Models.request_sender($http,'post',"add_business_category",function (data) {
+            Models.request_sender($http,'update',"save_document_element_in_accounts",function (data) {
                 // console.log(data);
                 if (data.status){
-                    let url = "/business-categories";
+                    let url = "/chart-of-accounts/settings/"+$scope.business_type_id;
                     Models.add_action(data,$location,url);
                 }
 

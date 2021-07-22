@@ -55,7 +55,12 @@
             }
             return $result;
         }
+        function save_document_element_in_accounts($business_id){
+            $_REQUEST['business_type_id'] = $business_id;
 
+            $request_instance = new DocumentElementsInAccounts();
+            return $request_instance->update()->conclusion();
+        }
         function edit_customer_vendor(){
             $result = array();
             $id_information_instance = new IdInformation();

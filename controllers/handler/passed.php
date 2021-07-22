@@ -39,11 +39,7 @@
             return $request_instance->add_multiple($tags,$type)->conclusion();
 
         }
-        function save_document_element_in_accounts($business_id){
-            $_REQUEST['business_id'] = $business_id;
 
-            $request_instance = new DocumentElementsInAccounts();
-        }
         function add_category(){
             $return_object = array(
                 "status" => 0,
