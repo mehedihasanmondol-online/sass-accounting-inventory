@@ -16078,79 +16078,7 @@
                 "errors" => array(),
                 "messages" => array(),
             );
-            $common = $this->common;
-            $logged_branch_id = $common->logged_branch_id();
-            $_REQUEST['branch_id'] = $logged_branch_id;
-            //// get
-            $current_date = date("Y-m-d");
-            $blank_start_date = "0000-00-00";
-            $_REQUEST['start_date'] = $blank_start_date;
-            $_REQUEST['end_date'] = $current_date;
 
-            /// total sales amount
-            $sales_sql = "left join documents on invoice_bills.document_row_id = documents.id 
-            where documents.active != :delete and documents.type_option = :type_option  and 
-            date(documents.time) = :current_date";
-            $sales_columns = "invoice_bills.net_payable_amount as amount,time(invoice_bills.time) as date,invoice_bills.document_row_id";
-            $sales = $common->retriever("invoice_bills",$sales_columns,$sales_sql,array(
-                ":delete" => 2,
-                ":type_option" => "cash_sale",
-                ":current_date" => $current_date,
-            ),true);
-            $return_object['total_sale'] = $this->make_peity_visitor_data($sales);
-
-            /// total invoice quantity
-            $total_sales = array();
-            foreach ($sales as $sale){
-                $total_sales[] = array(
-                    "amount" => 1,
-                    "date" => $sale['date']
-                );
-            }
-            $return_object['total_invoice'] = $this->make_peity_visitor_data($total_sales);
-
-            /// total requisitions
-            $recognitions_sql = "left join documents on recognition_slips.document_row_id = documents.id 
-            where documents.active != :delete and 
-            date(documents.time) = :current_date";
-            $recognitions_columns = "time(recognition_slips.time) as date,recognition_slips.document_row_id";
-            $recognitions = $common->retriever("recognition_slips",$recognitions_columns,$recognitions_sql,array(
-                ":delete" => 2,
-                ":current_date" => $current_date,
-            ),true);
-            $total_recognitions = array();
-            foreach ($recognitions as $recognition){
-                $total_recognitions[] = array(
-                    "amount" => 1,
-                    "date" => $recognition['date']
-                );
-            }
-            $return_object['total_recognition'] = $this->make_peity_visitor_data($total_recognitions);
-
-            /// total local purchase
-            $bills_sql = "left join documents on invoice_bills.document_row_id = documents.id 
-            left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
-            left join tags on tags.id = customer_vendors.ware_house_type 
-            where documents.active != :delete and tags.tag = :local_purchase and 
-            date(documents.time)  = :current_date";
-            $bills_columns = "time(invoice_bills.time) as date,invoice_bills.document_row_id";
-            $bills = $common->retriever("invoice_bills",$bills_columns,$bills_sql,array(
-                ":delete" => 2,
-                ":local_purchase" => "local purchase",
-                ":current_date" => $current_date,
-            ),true);
-            $total_bills = array();
-            foreach ($bills as $recognition){
-                $total_bills[] = array(
-                    "amount" => 1,
-                    "date" => $recognition['date']
-                );
-            }
-            $return_object['total_bill'] = $this->make_peity_visitor_data($total_bills);
-
-            if (!$common->error_in_object($return_object)){
-                $return_object['status'] = 1;
-            }
 
             return $return_object;
         }
