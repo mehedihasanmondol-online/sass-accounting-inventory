@@ -8061,6 +8061,11 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+        function accounts_head_maps($account_ids,$document_type_id){
+            return (new AccountHeadMap())->get_accounts_head_maps($account_ids,$document_type_id)->conclusion();
+        }
+
         function map_source_by_id($id){
             $sql = " left join map_sources as  parent on parent.id = map_sources.parent_id 
             left join map_sources as grand_parent on grand_parent.id = parent.parent_id 

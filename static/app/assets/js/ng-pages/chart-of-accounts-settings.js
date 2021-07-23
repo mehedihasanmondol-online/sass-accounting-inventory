@@ -42,6 +42,8 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                                         $("#chart_of_accounts_tabs").on("change.uk.tab",function (event,active_item) {
                                             let parent_id = $(active_item).attr("data-id");
+                                            let document_type_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+
                                             let secondary_accounts = Models.filter_in_array($scope.data.secondary_accounts,{
                                                 parent_id: parent_id
                                             },true);
@@ -57,91 +59,121 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     Models.request_sender($http,"get","account_source_childes",function (response) {
 
                                                         if (response.data !== undefined){
-                                                            let grand_child_template = $(".grand-child-template").html();
-                                                            if (grand_child_template !== undefined){
-                                                                let grand_child_output = Models.compiler(grand_child_template,response.data);
-                                                                $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);
-                                                                for(let account of response.data){
-                                                                    let account_id = account.id;
-                                                                    let child_element = $("[data-grand-child-id='"+account_id+"']");
-
-
-                                                                    child_element.find(".account-info").data("account_info",account);
-
-                                                                }
-
+                                                            let account_ids = [];
+                                                            for(let account of response.data){
+                                                                account_ids.push(account.id);
                                                             }
 
-                                                            Models.custom_selectize(".transaction-method-selectize",{
-                                                                options:[
-                                                                    {
-                                                                        label:"Accural",
-                                                                        value:"accural"
-                                                                    },
-                                                                    {
-                                                                        label:"Cash equivalent",
-                                                                        value:"cash_equivalent"
-                                                                    },
-                                                                    {
-                                                                        label:"Cash",
-                                                                        value:"cash"
-                                                                    },
+                                                            Models.request_sender($http,"get","accounts_head_maps",function (map_response) {
+
+                                                                if (map_response.status){
+                                                                    let grand_child_template = $(".grand-child-template").html();
+                                                                    if (grand_child_template !== undefined){
+                                                                        for(let account of response.data){
+                                                                            let filter_map = Models.filter_in_array(map_response.data,{
+                                                                                account_id:account.id,
+                                                                                document_type_id:document_type_id
+                                                                            });
+
+                                                                            if (filter_map){
+                                                                                Object.assign(account,filter_map);
+                                                                            }
+
+                                                                        }
+
+                                                                        let grand_child_output = Models.compiler(grand_child_template,response.data);
+                                                                        $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);
+                                                                        for(let account of response.data){
+                                                                            let account_id = account.id;
+
+                                                                            let child_element = $("[data-grand-child-id='"+account_id+"']");
+                                                                            child_element.find(".account-info").data("account_info",account);
+
+                                                                        }
+
+                                                                    }
 
 
-                                                                ],
-                                                                onInitialize:function () {
-                                                                    this.setValue('accural');
+                                                                    Models.custom_selectize(".transaction-method-selectize",{
+                                                                        options:[
+                                                                            {
+                                                                                label:"Accural",
+                                                                                value:"accural"
+                                                                            },
+                                                                            {
+                                                                                label:"Cash equivalent",
+                                                                                value:"cash_equivalent"
+                                                                            },
+                                                                            {
+                                                                                label:"Cash",
+                                                                                value:"cash"
+                                                                            },
+
+
+                                                                        ],
+                                                                        onInitialize:function () {
+                                                                            this.setValue('accural');
+                                                                            this.setValue($(this.$input).attr("data-default-value"));
+                                                                        }
+                                                                    });
+
+                                                                    Models.custom_selectize(".account-head-selectize",{
+                                                                        optgroupField:"grand_parent_name",
+                                                                        searchField:["label","grand_parent_name"],
+                                                                        options:[
+
+                                                                        ],
+                                                                        onInitialize:function () {
+                                                                            let that = this;
+                                                                            let default_account_id = $(that.$input).attr("data-default-value");
+                                                                            let groups = [];
+                                                                            for (let item_info of accounts_response.data){
+                                                                                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
+                                                                                let new_option = {
+                                                                                    label:item_info.name,
+                                                                                    value:item_info.id,
+                                                                                    grand_parent_name:group_name,
+
+                                                                                };
+                                                                                that.addOption(new_option);
+                                                                                groups.push(group_name);
+
+                                                                            }
+
+                                                                            groups = Models.unique_array(groups);
+                                                                            for (let group_name of groups){
+                                                                                that.addOptionGroup(group_name,{
+                                                                                    value:group_name,
+                                                                                    label:group_name,
+                                                                                });
+                                                                            }
+                                                                            if (default_account_id !== undefined){
+                                                                                that.setValue(default_account_id);
+                                                                            }
+                                                                        }
+                                                                    });
+                                                                    Models.custom_selectize(".transaction-type-selectize",{
+                                                                        options:[
+                                                                            {
+                                                                                label:"Credit",
+                                                                                value:"credit"
+                                                                            },
+                                                                            {
+                                                                                label:"Debit",
+                                                                                value:"debit"
+                                                                            },
+
+                                                                        ],
+                                                                        onInitialize:function () {
+                                                                            this.setValue($(this.$input).attr("data-default-value"));
+                                                                        }
+                                                                    });
                                                                 }
-                                                            });
 
-                                                            Models.custom_selectize(".account-head-selectize",{
-                                                                optgroupField:"grand_parent_name",
-                                                                searchField:["label","grand_parent_name"],
-                                                                options:[
+                                                            },["'"+account_ids+"'",document_type_id]);
 
-                                                                ],
-                                                                onInitialize:function () {
-                                                                    let that = this;
-                                                                    let default_account_id = $(that.$input).attr("data-default-value");
-                                                                    let groups = [];
-                                                                    for (let item_info of accounts_response.data){
-                                                                        let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
-                                                                        let new_option = {
-                                                                            label:item_info.name,
-                                                                            value:item_info.id,
-                                                                            grand_parent_name:group_name,
 
-                                                                        };
-                                                                        that.addOption(new_option);
-                                                                        groups.push(group_name);
 
-                                                                    }
-
-                                                                    groups = Models.unique_array(groups);
-                                                                    for (let group_name of groups){
-                                                                        that.addOptionGroup(group_name,{
-                                                                            value:group_name,
-                                                                            label:group_name,
-                                                                        });
-                                                                    }
-                                                                    if (default_account_id !== undefined){
-                                                                        that.setValue(default_account_id);
-                                                                    }
-                                                                }
-                                                            });
-                                                            Models.custom_selectize(".transaction-type-selectize",{
-                                                                options:[
-                                                                    {
-                                                                        label:"Credit",
-                                                                        value:"credit"
-                                                                    },
-                                                                    {
-                                                                        label:"Debit",
-                                                                        value:"debit"
-                                                                    },
-
-                                                                ]
-                                                            });
 
                                                         }
                                                     },["'"+parent_id+"'"]);
@@ -209,6 +241,28 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                 }
                                             },["'"+$scope.business_type_id+"'"],other);
                                         });
+                                        $("#page_content").on('submit',".map-form",function (e) {
+                                            e.stopImmediatePropagation();
+                                            e.preventDefault();
+                                            let document_type_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+                                            let other = {
+                                                form_name:this,
+                                                data:{
+                                                    business_type_id: $scope.business_type_id,
+                                                    document_type_id: document_type_id
+                                                }
+                                            };
+                                            Models.request_sender($http,"post","accounts_head_map",function (response) {
+
+                                                if (response.status){
+                                                    Models.notify("Map saved");
+                                                    $(".map-cancel-button").click();
+
+
+                                                }
+                                            },[],other);
+                                        });
+
 
                                         $("#page_content").on("click",".edit",function (e) {
                                             e.preventDefault();

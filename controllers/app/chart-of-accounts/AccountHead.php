@@ -178,6 +178,8 @@ class AccountHead
 
         return $debugger_instance;
     }
+
+
     public function is_name_exist(){
         $sql = " where name = :name and active != :active ";
 
@@ -225,6 +227,8 @@ class AccountHead
 
         return true;
     }
+
+
 
     public function delete($id){
         $debugger = new Debugger();

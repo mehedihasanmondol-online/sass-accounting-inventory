@@ -163,10 +163,11 @@
 
                     </li>
                     <li>
-                        <form class="uk-margin-large-bottom uk-padding-left uk-padding-right">
+                        <form class="uk-margin-large-bottom uk-padding-left uk-padding-right map-form">
+                            <h4>Accounts entry map for {{name}}</h4>
                             <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
                                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Transaction method">
-                                    <select class="transaction-method-selectize">
+                                    <select class="transaction-method-selectize" name="transaction_method" data-default-value="{{this.transaction_method}}">
                                         <option value="">Transaction method</option>
                                     </select>
                                 </div>
@@ -176,12 +177,13 @@
 
                                     <h4>Left side</h4>
                                     <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
-                                        <select class="account-head-selectize" disabled="">
+                                        <select class="account-head-selectize" disabled="" data-default-value="{{this.id}}">
                                             <option value="">Select Accounts head</option>
                                         </select>
+                                        <input type="hidden" name="account_id" value="{{this.id}}">
                                     </div>
                                     <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
-                                        <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type">
+                                        <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type" name="transaction_type" data-default-value="{{this.transaction_type}}">
                                             <option value="">Select transaction type</option>
                                         </select>
                                     </div>
@@ -191,12 +193,12 @@
                                 <div class="uk-width-medium-1-2">
                                     <h4>Right side</h4>
                                     <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
-                                        <select class="account-head-selectize">
+                                        <select class="account-head-selectize" name="adjustment_account_id" data-default-value="{{this.adjustment_account_id}}">
                                             <option value="">Select Accounts head</option>
                                         </select>
                                     </div>
                                     <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
-                                        <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type">
+                                        <select class="transaction-type-selectize" name="adjustment_transaction_type" data-default-value="{{this.adjustment_transaction_type}}">
                                             <option value="">Select transaction type</option>
                                         </select>
                                     </div>
