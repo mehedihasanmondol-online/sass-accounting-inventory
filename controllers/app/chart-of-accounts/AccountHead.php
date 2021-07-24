@@ -50,11 +50,14 @@ class AccountHead
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountTypesView());
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
     }
+
     public function get_accounts_heads($secondary_account_id){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
         $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
         accounts_heads.business_type_id = document_element.business_type_id 
+        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
          where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
         $data = array(
             ":delete" => 2,
@@ -67,6 +70,28 @@ class AccountHead
         return $debugger;
 
     }
+
+     public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
+        $debugger = new Debugger();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
+        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        document_element.document_type_option_id  = '$document_type_option_id' 
+        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id' 
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
 
     public function add(){
         $debugger_instance = new Debugger();

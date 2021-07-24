@@ -8,11 +8,11 @@
 
 class ReceiptPaymentOption implements DocumentMeta
 {
-    use DocumentMetaTrait;
+    use DocumentElementMetaTrait;
     public function __construct()
     {
         $this->add_document_option("item",56);
-        $this->add_document_option("payment",57);
+        $this->add_document_option("payment",57,'secondary_account');
     }
 
     function set_document_meta($name, $id)
@@ -20,9 +20,9 @@ class ReceiptPaymentOption implements DocumentMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id);
     }
-    function add_document_option($name, $id,$options=array())
+    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$options);
+        $this->add_element($name,$id,$accounts_selection_type);
     }
 }

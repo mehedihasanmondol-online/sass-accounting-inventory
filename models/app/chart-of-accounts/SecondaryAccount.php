@@ -51,6 +51,7 @@ class SecondaryAccountView extends SecondaryAccount {
 
 class SecondaryAccountListView extends SecondaryAccount {
     public $parent_id = "secondary_accounts.primary_account_id as parent_id";
+    public $parent_name = "primary_accounts.name as parent_name";
     public function __construct()
     {
         $this->name = "secondary_accounts.name";

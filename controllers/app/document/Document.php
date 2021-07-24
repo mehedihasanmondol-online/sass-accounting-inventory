@@ -11,6 +11,7 @@ class Document
 
     public $document_types = array();
     public $document_type_options = array();
+    public $document_elements = array();
     public function __construct()
     {
         $this->document_types[] = (new InvoiceType())->get_meta();
@@ -25,11 +26,26 @@ class Document
         foreach ($this->document_types as $document_type){
             foreach ($document_type['options'] as $type_option){
                 $name = $document_type['name']." ".$type_option['name'];
-                $this->document_type_options[] = (new DocumentMetaCreator($name,$type_option['id']))->get_meta();
+                $this->document_type_options[] = (new DocumentTypeOptionMetaCreator($name,$type_option['id'],$document_type['id']))->get_meta();
             }
         }
         return $this->document_type_options;
     }
+
+    public function get_document_elements(){
+        foreach ($this->document_types as $document_type){
+            foreach ($document_type['options'] as $type_option){
+                $name = $document_type['name']." ".$type_option['name'];
+                foreach ($type_option['options'] as $element){
+                    $name = $document_type['name']." > ".$type_option['name']." > ".$element['name'];
+                    $this->document_elements[] = (new DocumentElementMetaCreator($name,$element['id'],$type_option['id'],$document_type['id']))->get_meta();
+                }
+
+            }
+        }
+        return $this->document_elements;
+    }
+
 
 
     function document_type_option_name($document_type,$type_option){

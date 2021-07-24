@@ -2011,3 +2011,8 @@ span.fancytree-title .uk-dropdown p {
 .different-adjustment-row .line-form {
 	border-color: transparent;
 }
+
+.grand-child.default-map {
+	border: 2px solid #cbbdd2;
+	padding-top: 15px;
+}

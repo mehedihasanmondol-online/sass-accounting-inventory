@@ -41,7 +41,7 @@ class SecondaryAccount
     public function get_secondary_accounts($business_type_id){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountListView());
-        $sql = " 
+        $sql = " left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
          where  secondary_accounts.active != :delete and secondary_accounts.business_type_id = :business_type_id";
         $data = array(
             ":delete" => 2,

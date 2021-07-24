@@ -37,6 +37,7 @@ class ArrayAction
     function index_number_in_list($array, $key){
         return $a = array_search($key, $array);
     }
+
     function filter_in_array($list,$filter_keys,$list_data=true,$negative=false,$original_index=false,$lower_string = false){
         $get_data = array_filter($list,function ($item) use($filter_keys,$list_data,$negative,$original_index,$lower_string){
             $key_count = count(array_keys($filter_keys));
@@ -119,6 +120,21 @@ class ArrayAction
             }
         }
         return $list;
+    }
+
+    function query_in_array($array,$query,$multiple = false){
+        ArrayQuery\Filters\CriterionFilter::$operatorsMap['='] = 'EqualFilter';
+        $qb = QueryBuilder::create($array);
+        foreach ($query as $key => $value){
+            $qb->addCriterion($key,$value,'=');
+
+        }
+        if ($multiple){
+            return $qb->getResults();
+        }
+        else{
+            return $qb->getFirstResult();
+        }
     }
     function merge_return_objects($object_data,$object_data_2){
         $status = $object_data['status'];

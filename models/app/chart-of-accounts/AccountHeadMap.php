@@ -12,7 +12,7 @@ trait AccountHeadMapTrait{
     public $id = "";
     public $business_type_id = "";
     public $account_id = ""; // as left side for map
-    public $document_type_id = "";
+    public $document_type_option_id = "";
     public $transaction_method = "";  ///left side and right side
     public $transaction_type = ""; //left side
     public $adjustment_account_id = ""; //right side
@@ -44,11 +44,28 @@ class AccountHeadMapView extends AccountHeadMap {
         $this->id = "accounts_head_map.id";
         $this->business_type_id = "accounts_head_map.business_type_id";
         $this->account_id = "accounts_head_map.account_id";
-        $this->document_type_id = "accounts_head_map.document_type_id";
+        $this->document_type_option_id = "accounts_head_map.document_type_option_id";
         $this->transaction_method = "accounts_head_map.transaction_method";
         $this->transaction_type = "accounts_head_map.transaction_type";
         $this->adjustment_account_id = "accounts_head_map.adjustment_account_id";
         $this->adjustment_transaction_type = "accounts_head_map.adjustment_transaction_type";
     }
 }
+
+class AccountHeadMapListView extends AccountHeadMap {
+    public $default_map = "accounts_default_map.accounts_head_map_id";
+    public function __construct()
+    {
+        $this->id = "accounts_head_map.id";
+        $this->business_type_id = "accounts_head_map.business_type_id";
+        $this->account_id = "accounts_head_map.account_id";
+        $this->document_type_option_id = "accounts_head_map.document_type_option_id";
+        $this->transaction_method = "accounts_head_map.transaction_method";
+        $this->transaction_type = "accounts_head_map.transaction_type";
+        $this->adjustment_account_id = "accounts_head_map.adjustment_account_id";
+        $this->adjustment_transaction_type = "accounts_head_map.adjustment_transaction_type";
+    }
+}
+
+
 

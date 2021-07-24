@@ -113,7 +113,7 @@
         </div>
     {{/ifCond}}
     {{#each this}}
-    <div class="grand-child uk-margin-top" data-grand-child-id="{{this.id}}">
+    <div class="grand-child uk-margin-top {{#if accounts_head_map_id}} default-map {{/if}}" data-grand-child-id="{{this.id}}">
 
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-2-10">
@@ -171,7 +171,12 @@
                                         <option value="">Transaction method</option>
                                     </select>
                                 </div>
-                                <div class="uk-width-medium-1-2"><i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">build</i> </div>
+                                <div class="uk-width-medium-1-2">
+                                    <a href="#" class="default-map-button">
+                                        <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">build</i>
+                                    </a>
+
+                                </div>
                                 <div class="uk-width-medium-1-1"></div>
                                 <div class="uk-width-medium-1-2">
 

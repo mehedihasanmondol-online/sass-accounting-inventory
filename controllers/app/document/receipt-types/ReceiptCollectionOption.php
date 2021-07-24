@@ -8,11 +8,11 @@
 
 class ReceiptCollectionOption implements DocumentMeta
 {
-    use DocumentMetaTrait;
+    use DocumentElementMetaTrait;
     public function __construct()
     {
         $this->add_document_option("item",54);
-        $this->add_document_option("collection",55);
+        $this->add_document_option("collection",55,'secondary_account');
 
     }
 
@@ -21,9 +21,9 @@ class ReceiptCollectionOption implements DocumentMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id);
     }
-    function add_document_option($name, $id,$options=array())
+    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$options);
+        $this->add_element($name,$id,$accounts_selection_type);
     }
 }

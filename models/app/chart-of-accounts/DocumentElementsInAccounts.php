@@ -11,6 +11,7 @@ namespace App\DocumentElementsInAccounts\Model;
 trait DocumentElementsInAccountsTrait{
     public $id = "";
     public $document_element_id = "";
+    public $document_type_option_id = "";
     public $accounts_id = "";
     public $business_type_id = "";
 

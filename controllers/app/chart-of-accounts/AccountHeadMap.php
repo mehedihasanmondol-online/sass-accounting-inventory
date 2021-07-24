@@ -21,12 +21,12 @@ class AccountHeadMap
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($document_type_id,$account_id){
+    public function update_properties($document_type_option_id,$account_id){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapView());
         $sql = "
-        where accounts_head_map.document_type_id = :document_type_id and accounts_head_map.account_id = :account_id ";
+        where accounts_head_map.document_type_option_id = :document_type_option_id and accounts_head_map.account_id = :account_id ";
         $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,array(
-            ":document_type_id" => $document_type_id,
+            ":document_type_option_id" => $document_type_option_id,
             ":account_id" => $account_id,
         ));
 
@@ -44,17 +44,18 @@ class AccountHeadMap
         return $this->assistant->crud->object_vars_by_model(new App\AccountHeadMap\Model\AccountHeadMapView(),$this);
     }
 
-    public function get_accounts_head_maps($account_ids,$document_type_id){
+    public function get_accounts_head_maps($account_ids,$document_type_option_id){
         $debugger = new Debugger();
         if (gettype($account_ids) != 'array'){
             $account_ids = explode(",",$account_ids);
         }
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapView());
-        $sql = " 
-         where  accounts_head_map.account_id in($join_account_ids) and accounts_head_map.document_type_id = :document_type_id ";
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapListView());
+        $sql = " left join accounts_default_map on accounts_default_map.document_type_option_id = accounts_head_map.document_type_option_id and 
+        accounts_default_map.accounts_head_map_id  = accounts_head_map.id 
+         where  accounts_head_map.account_id in($join_account_ids) and accounts_head_map.document_type_option_id = :document_type_option_id ";
         $data = array(
-            ":document_type_id" => $document_type_id,
+            ":document_type_option_id" => $document_type_option_id,
         );
 
         $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,$data,true);
@@ -121,7 +122,7 @@ class AccountHeadMap
 
             // যেহেতু edit request তাই Form data এর মধ্যে id field আছে
             // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['document_type_id'] ?? $this->document_type_id,$_REQUEST['account_id'] ?? $this->account_id);
+            $this->update_properties($_REQUEST['document_type_option_id'] ?? $this->document_type_option_id,$_REQUEST['account_id'] ?? $this->account_id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
@@ -189,7 +190,7 @@ class AccountHeadMap
 
     public function form_data_collection(){
 
-        $this->document_type_id = $_REQUEST['document_type_id'] ?? $this->document_type_id;
+        $this->document_type_option_id = $_REQUEST['document_type_option_id'] ?? $this->document_type_option_id;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->account_id = $_REQUEST['account_id'] ?? $this->account_id;
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;

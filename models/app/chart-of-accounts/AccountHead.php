@@ -65,7 +65,7 @@ class AccountHeadListMapView extends AccountHead {
         $this->name = "accounts_heads.name";
         $this->id = "accounts_heads.id";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
-        $this->document_element_assign = "case when document_element.id is null then 0 else document_element.document_element_id end as document_element_assign ";
+        $this->document_element_assign = "case when document_element.id is null and group_element.id is null then 0 else 1 end as document_element_assign ";
     }
 }
 

@@ -8,14 +8,14 @@
 
 class SaleReturnOption implements DocumentMeta
 {
-    use DocumentMetaTrait;
+    use DocumentElementMetaTrait;
 
     public function __construct()
     {
         $this->add_document_option("item",8);
         $this->add_document_option("stock item",9);
         $this->add_document_option("fine",10);
-        $this->add_document_option("payment",11);
+        $this->add_document_option("payment",11,'secondary_account');
         $this->add_document_option("round amount",12);
     }
 
@@ -24,9 +24,9 @@ class SaleReturnOption implements DocumentMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id);
     }
-    function add_document_option($name, $id,$options=array())
+    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$options);
+        $this->add_element($name,$id,$accounts_selection_type);
     }
 }

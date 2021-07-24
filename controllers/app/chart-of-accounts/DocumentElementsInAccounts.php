@@ -66,6 +66,7 @@ class DocumentElementsInAccounts
                 foreach ($this->request_list as $item){
                     $this->document_element_id = $item['element_id'];
                     $this->accounts_id = $item['account_id'];
+                    $this->document_type_option_id = $item['type_option_id'];
                     $this->create();
                 }
 
@@ -113,12 +114,18 @@ class DocumentElementsInAccounts
         $this->account_ids = $_REQUEST['account_ids'] ?? $this->account_ids;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
 
+        $document_elements = (new Document())->get_document_elements();
+        $array_instance = new ArrayAction();
         foreach ($this->element_ids as $index => $element_id){
             $account_id = $this->account_ids[$index] ?? 0;
             if ($account_id){
+                $filter = $array_instance->query_in_array($document_elements,array(
+                    "id" => $element_id
+                ));
                 $this->request_list[] = array(
                     "element_id" => $element_id,
-                    "account_id" => $account_id
+                    "account_id" => $account_id,
+                    "type_option_id" => $filter['parent_id'] ?? 0,
                 );
             }
 

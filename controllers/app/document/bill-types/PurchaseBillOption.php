@@ -8,7 +8,7 @@
 
 class PurchaseBillOption implements DocumentMeta
 {
-    use DocumentMetaTrait;
+    use DocumentElementMetaTrait;
     public function __construct()
     {
         $this->add_document_option("transport cost",23);
@@ -16,7 +16,7 @@ class PurchaseBillOption implements DocumentMeta
         $this->add_document_option("vat",25);
         $this->add_document_option("item",26);
         $this->add_document_option("stock item",27);
-        $this->add_document_option("Payment",28);
+        $this->add_document_option("Payment",28,'secondary_account');
         $this->add_document_option("round amount",29);
 
     }
@@ -26,9 +26,9 @@ class PurchaseBillOption implements DocumentMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id);
     }
-    function add_document_option($name, $id,$options=array())
+    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$options);
+        $this->add_element($name,$id,$accounts_selection_type);
     }
 }

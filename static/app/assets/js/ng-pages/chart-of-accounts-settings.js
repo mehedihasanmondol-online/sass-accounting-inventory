@@ -42,7 +42,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                                         $("#chart_of_accounts_tabs").on("change.uk.tab",function (event,active_item) {
                                             let parent_id = $(active_item).attr("data-id");
-                                            let document_type_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+                                            let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
 
                                             let secondary_accounts = Models.filter_in_array($scope.data.secondary_accounts,{
                                                 parent_id: parent_id
@@ -56,7 +56,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                 for (let child of secondary_accounts){
                                                     let parent_id = child.id;
 
-                                                    Models.request_sender($http,"get","account_source_childes",function (response) {
+                                                    Models.request_sender($http,"get","account_source_childes_with_elements",function (response) {
 
                                                         if (response.data !== undefined){
                                                             let account_ids = [];
@@ -72,12 +72,14 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                         for(let account of response.data){
                                                                             let filter_map = Models.filter_in_array(map_response.data,{
                                                                                 account_id:account.id,
-                                                                                document_type_id:document_type_id
+                                                                                document_type_option_id:document_type_option_id
                                                                             });
 
                                                                             if (filter_map){
                                                                                 Object.assign(account,filter_map);
+                                                                                account.id = filter_map.account_id;
                                                                             }
+
 
                                                                         }
 
@@ -170,13 +172,13 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                     });
                                                                 }
 
-                                                            },["'"+account_ids+"'",document_type_id]);
+                                                            },["'"+account_ids+"'",document_type_option_id]);
 
 
 
 
                                                         }
-                                                    },["'"+parent_id+"'"]);
+                                                    },["'"+parent_id+"'",document_type_option_id]);
                                                 }
 
                                             }
@@ -206,6 +208,31 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                             tab.click();
 
                                         });
+
+                                        $("#page_content").on("click",".default-map-button",function (e) {
+                                            let that = this;
+                                            e.preventDefault();
+                                            e.stopImmediatePropagation();
+                                            let grand_child_id = $(this).closest(".grand-child").attr('data-grand-child-id');
+                                            let secondary_account_id = $(this).closest(".sub-category").attr('data-sub-category-id');
+                                            let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+
+                                            Models.request_sender($http,"update","update_accounts_default_map",function (response) {
+                                                if (response.status){
+                                                    Models.add_action(response);
+                                                    let secondary_element = $(that).closest('.sub-category').find(".grand-child").removeClass('default-map');
+                                                    $(that).closest(".grand-child").addClass('default-map');
+                                                }
+                                            },[],{
+                                                data:{
+                                                    account_id:grand_child_id,
+                                                    secondary_account_id,
+                                                    document_type_option_id
+                                                }
+                                            });
+
+                                        });
+
 
 
 
@@ -244,12 +271,12 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                         $("#page_content").on('submit',".map-form",function (e) {
                                             e.stopImmediatePropagation();
                                             e.preventDefault();
-                                            let document_type_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+                                            let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
                                             let other = {
                                                 form_name:this,
                                                 data:{
                                                     business_type_id: $scope.business_type_id,
-                                                    document_type_id: document_type_id
+                                                    document_type_option_id: document_type_option_id
                                                 }
                                             };
                                             Models.request_sender($http,"post","accounts_head_map",function (response) {
