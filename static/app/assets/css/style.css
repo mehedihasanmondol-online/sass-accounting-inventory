@@ -2016,3 +2016,35 @@ span.fancytree-title .uk-dropdown p {
 	border: 2px solid #cbbdd2;
 	padding-top: 15px;
 }
+.add-new-buttons {
+	position: absolute;
+	right: 15px;
+	top: 10px;
+}
+
+#chart_of_accounts_tabs li .uk-button-dropdown {
+	position: absolute;
+	top: 2px;
+	right: -15px;
+}
+#chart_of_accounts_tabs li {
+	position: relative;
+}
+#chart_of_accounts_content > li {
+	min-height: 150px;
+}
+
+.uk-tab > li.uk-active > a::after {
+	position: absolute;
+	bottom: -2px;
+	left: 50%;
+	content: '';
+	display: block;
+	height: 0;
+	width: 0;
+	border: 7px solid transparent;
+	margin-left: -6px;
+	z-index: -1;
+	-webkit-transition: all 100ms ease-in 0ms;
+	transition: all 100ms ease-in 0ms;
+}

@@ -7125,6 +7125,11 @@
             $request_instance = new AccountHead();
             return $request_instance->get_accounts_heads_with_document_element_assign($parent_id,$document_type_id)->conclusion();
         }
+        function primary_account_info($id){
+            $request_instance = new PrimaryAccount();
+            $request_instance->update_properties($id);
+            return $request_instance->get_primary_account();
+        }
 
         function get_document_element_maps($business_type_id){
             $debugger = new Debugger();

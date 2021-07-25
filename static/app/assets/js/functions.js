@@ -353,7 +353,7 @@ Models.confirm_positive = function(content="Are you sure?", onconfirm, oncancel,
     ]).join(""), options);
 
     modal.element.find(".js-modal-confirm, .js-modal-confirm-cancel").on("click", function(){
-        UI.$(this).is('.js-modal-confirm') ? onconfirm() : oncancel();
+        UI.$(this).is('.js-modal-confirm') ? onconfirm(modal) : oncancel(modal);
         modal.hide();
     });
     modal.on('show.uk.modal', function(){

@@ -39,15 +39,30 @@
 </script>
 
 <script type="chart-of-account-template" class="chart-of-account-template">
+    <div class="add-new-buttons" data-uk-button-radio="{target:'.md-btn'}">
+        <button class="md-btn md-btn-wave" id="add_type">Add type</button>
+        <button class="md-btn md-btn-wave" id="add_group">Add group</button>
+    </div>
+
     <ul class="uk-tab" data-uk-tab="{connect:'#chart_of_accounts_content'}" id="chart_of_accounts_tabs">
         {{#each this}}
-            {{#if @index}}
-                <li data-id="{{this.id}}"><a href="#">{{this.name}}</a></li>
-            {{else}}
-                <li data-id="{{this.id}}" class="uk-active"><a href="#"> {{this.name}}</a></li>
-            {{/if}}
+        <li data-id="{{this.id}}" class=" {{#if @index}}  {{else}} uk-active {{/if}} type-tab">
+            <a href="#"> {{this.name}}</a>
+            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'bottom-{{#if @index}}right{{else}}left{{/if}}'}">
+                <i class="material-icons md-icon">more_vert</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav uk-nav-dropdown">
+                        <li><a href="#" class="edit type-action"><i class="material-icons">create</i> Edit</a></li>
+                        <li><a href="#" class='delete type-action'><i class="material-icons">delete_forever</i> Delete</a></li>
+                    </ul>
+                </div>
+            </div>
+        </li>
         {{/each}}
+
+
     </ul>
+
     <ul id="chart_of_accounts_content" class="uk-switcher uk-margin">
         {{#each this}}
             <li data-id="{{this.id}}"></li>
@@ -229,7 +244,7 @@
     {{/each}}
 </script>
 
-<script type="account-edit" class="account-type-edit-content">
+<script type="account-edit-template" class="account-type-edit-content">
     <hr class="uk-grid-divider">
     <form class="edit-account-source-form">
         <div class="uk-grid" data-uk-grid-margin="">
@@ -269,3 +284,23 @@
         </div>
     </form>
 </script>
+
+<script type="account-edit-template" class="add-type-form-template">
+    <form class="add-type-form">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-1-1">
+                <h4>Add type</h4>
+            </div>
+            <div class="uk-width-medium-1-2">
+                <label>Account name</label>
+                <input type="text" class="md-input" name="name" value="{{name}}">
+            </div>
+
+            <div class="uk-width-medium-1-2">
+                <label>Description</label>
+                <input type="text" class="md-input" name="comment" value="{{description}}">
+            </div>
+        </div>
+    </form>
+</script>
+

@@ -21,10 +21,228 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             $("#document_tabs li").empty();
                             $scope.render_accounts(content_elem);
                         });
-                        $("#document_tabs_menu li:nth-child(1)").click();
+                        $scope.first_document_option_tab_load();
                     });
                 });
-                
+                $scope.first_document_option_tab_load = function(){
+                    $("#document_tabs_menu li:nth-child(1)").click();
+                };
+
+
+                $("#page_content").on("click",".add-new-account-button",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    $(this).addClass("uk-hidden");
+                    let form = $(this).next(".new-account-source-form").removeClass("uk-hidden");
+                    altair_uikit.reinitialize_grid_margin();
+                    Models.init_requirement();
+
+                });
+                $("#page_content").on("click",".cancel-button",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let form = $(this).closest(".new-account-source-form").addClass("uk-hidden");
+                    $(form).prev(".add-new-account-button").removeClass("uk-hidden");
+                });
+                $("#page_content").on("click",".map-cancel-button",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let grand_child = $(this).closest(".grand-child");
+                    let tab = grand_child.find('.uk-tab').find("li").eq(0);
+                    tab.click();
+
+                });
+
+                $("#page_content").on("click",".default-map-button",function (e) {
+                    let that = this;
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let grand_child_id = $(this).closest(".grand-child").attr('data-grand-child-id');
+                    let secondary_account_id = $(this).closest(".sub-category").attr('data-sub-category-id');
+                    let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+
+                    Models.request_sender($http,"update","update_accounts_default_map",function (response) {
+                        if (response.status){
+                            Models.add_action(response);
+                            let secondary_element = $(that).closest('.sub-category').find(".grand-child").removeClass('default-map');
+                            $(that).closest(".grand-child").addClass('default-map');
+                        }
+                    },[],{
+                        data:{
+                            account_id:grand_child_id,
+                            secondary_account_id,
+                            document_type_option_id
+                        }
+                    });
+
+                });
+
+
+
+                $("#page_content").on('submit',".new-account-source-form",function (e) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    let parent_id = $(this).closest(".sub-category").attr("data-sub-category-id");
+                    let other = {
+                        form_name:this,
+                        data:{
+                            secondary_account_id: parent_id,
+                            business_type_id: $scope.business_type_id
+                        }
+                    };
+                    Models.request_sender($http,"post","accounts_type_add_from_chart_of_account",function (response) {
+
+                        if (response.status){
+                            Models.notify("New account saved");
+                            $(".cancel-button").click();
+
+                            let grand_child_template = $(".grand-child-template").html();
+                            if (grand_child_template !== undefined){
+                                let grand_child_output = Models.compiler(grand_child_template,[response.data]);
+                                let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
+                                parent_container.append(grand_child_output);
+                                parent_container.find(".empty-message").remove();
+                                $(grand_child_output).find(".account-info").data("account_info",response.data);
+
+
+                            }
+
+                        }
+                    },["'"+$scope.business_type_id+"'"],other);
+                });
+                $("#page_content").on('submit',".map-form",function (e) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
+                    let other = {
+                        form_name:this,
+                        data:{
+                            business_type_id: $scope.business_type_id,
+                            document_type_option_id: document_type_option_id
+                        }
+                    };
+                    Models.request_sender($http,"post","accounts_head_map",function (response) {
+
+                        if (response.status){
+                            Models.notify("Map saved");
+                            $(".map-cancel-button").click();
+
+
+                        }
+                    },[],other);
+                });
+
+
+                $("#page_content").on("click",".edit",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    $(".grand-child").removeClass("active").click();
+                    $(".grand-child .edit-content-area").empty();
+                    let item_area = $(this).closest(".grand-child");
+                    item_area.addClass("active");
+                    let account_id = item_area.attr("data-grand-child-id");
+
+                    let account_info = item_area.find(".account-info").data("account_info");
+                    let template = $(".account-type-edit-content").html();
+                    if (template !== undefined){
+                        let output = Models.compiler(template,account_info);
+                        item_area.find(".edit-content-area").html(output);
+
+                        Models.init_requirement();
+                        altair_uikit.reinitialize_grid_margin();
+                    }
+
+                });
+                $("#page_content").on("click",".delete",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let item_area = $(this).closest(".grand-child");
+                    let account_id = item_area.attr("data-grand-child-id");
+                    Models.deleter($http,$rootScope,"accounts_heads",account_id,function (response) {
+                        if (response.status){
+                            item_area.remove();
+                            Models.notify("Deleted");
+                        }
+
+                    });
+
+                });
+
+                $("#page_content").on("click",".edit-cancel-button",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let item_area = $(this).closest(".grand-child");
+                    item_area.removeClass("active");
+                    item_area.find(".edit-content-area").empty()
+                });
+
+
+                $("#page_content").on("click","#add_type",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let template = $(".add-type-form-template").html();
+                    if (template !== undefined){
+                        let output = Models.compiler(template,{});
+                        Models.confirm_positive(output,function (modal) {
+                            let other = {
+                                data:{
+                                    parent_id:'start',
+                                    business_type_id:$scope.business_type_id,
+                                },
+                                form_name:$(modal.dialog).find("form")
+                            };
+
+                            Models.request_sender($http,"post","add_map_source",function (data) {
+                                if (data.status){
+                                    $scope.first_document_option_tab_load();
+                                    Models.notify("New type added");
+
+                                }
+                            },["'account'"],other);
+                        },function () {
+
+                        },{
+                            onModalShow:function (modal) {
+                                $(modal.dialog).addClass('content-modal');
+                                Models.init_requirement();
+
+                                // console.log($scope.business_type_id);
+                            }
+                        });
+                    }
+                });
+
+                $("#page_content").on("submit",".edit-account-source-form",function (e) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    let item_area = $(this).closest(".grand-child");
+
+                    let before_data = item_area.find(".account-info").data("account_info");
+
+                    let id = before_data.id;
+                    let other = {
+                        form_name:$(this),
+                        data:{
+                            id:id,
+                            source_type:"account",
+                            secondary_account_id:before_data.secondary_account_id,
+                            business_type_id:$scope.business_type_id,
+                            icon:before_data.source_icon,
+                        }
+                    };
+                    Models.request_sender($http,"update","edit_map_source",function (response) {
+                        if (response.status){
+                            item_area.find(".account-info .account-name").html(response.data.name);
+                            item_area.find(".account-info").data("account_info",response.data);
+                            // item_area.find(".account-info .account-comment").html(response.data.comment);
+                            Models.notify("Changed has been saved");
+                            $(".edit-account-source-form .edit-cancel-button").click();
+
+
+                        }
+                    },[],other);
+                });
+
 
                 $scope.render_accounts = function(container_elem){
                     Models.request_sender($http,"get","settings_business_category",function (data) {
@@ -40,6 +258,62 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                         let output = Models.compiler(template,$scope.data.primary_accounts);
                                         $(container_elem).html("<div class='chart-of-accounts-content'>"+output+"</div>");
 
+
+                                        $("#chart_of_accounts_tabs li .uk-button-dropdown").click(function (e) {
+                                             e.stopPropagation();
+                                             e.preventDefault();
+                                             let target = $(e.target).hasClass('type-action') ? $(e.target) : $(e.target).closest("a.type-action").length ? $(e.target).closest("a.type-action") : null;
+                                             if (target && target.hasClass('edit')){
+                                                 let account_id = $(target).closest('li.type-tab').attr('data-id');
+
+                                                 Models.request_sender($http,"get",'primary_account_info',function (response) {
+
+                                                     if (response.id !== undefined){
+                                                         let template = $(".add-type-form-template").html();
+                                                         if (template !== undefined){
+                                                             let output = Models.compiler(template,response);
+                                                             Models.confirm_positive(output,function (modal) {
+                                                                 let other = {
+                                                                     data:{
+                                                                         parent_id:0,
+                                                                         id:account_id,
+                                                                         business_type_id:$scope.business_type_id,
+                                                                     },
+                                                                     form_name:$(modal.dialog).find("form")
+                                                                 };
+
+                                                                 Models.request_sender($http,"update","edit_map_source",function (data) {
+                                                                     if (data.status){
+                                                                         $scope.first_document_option_tab_load();
+                                                                         Models.notify("Type updated");
+
+                                                                     }
+                                                                 },["'account'"],other);
+                                                             },function () {
+
+                                                             },{
+                                                                 onModalShow:function (modal) {
+                                                                     $(modal.dialog).addClass('content-modal');
+                                                                     Models.init_requirement();
+
+                                                                 }
+                                                             });
+                                                         }
+                                                     }
+                                                 },[account_id]);
+
+                                             }
+                                             else if (target && target.hasClass('delete')){
+                                                 let account_id = $(target).closest('li.type-tab').attr('data-id');
+                                                 Models.deleter($http,$rootScope,'primary_accounts',account_id,function (response) {
+                                                     if (response.status){
+                                                         Models.add_action(response);
+                                                         $scope.first_document_option_tab_load();
+                                                     }
+                                                 })
+                                             }
+
+                                        });
                                         $("#chart_of_accounts_tabs").on("change.uk.tab",function (event,active_item) {
                                             let parent_id = $(active_item).attr("data-id");
                                             let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
@@ -182,186 +456,6 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                 }
 
                                             }
-                                        });
-
-
-                                        $("#page_content").on("click",".add-new-account-button",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            $(this).addClass("uk-hidden");
-                                            let form = $(this).next(".new-account-source-form").removeClass("uk-hidden");
-                                            altair_uikit.reinitialize_grid_margin();
-                                            Models.init_requirement();
-
-                                        });
-                                        $("#page_content").on("click",".cancel-button",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            let form = $(this).closest(".new-account-source-form").addClass("uk-hidden");
-                                            $(form).prev(".add-new-account-button").removeClass("uk-hidden");
-                                        });
-                                        $("#page_content").on("click",".map-cancel-button",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            let grand_child = $(this).closest(".grand-child");
-                                            let tab = grand_child.find('.uk-tab').find("li").eq(0);
-                                            tab.click();
-
-                                        });
-
-                                        $("#page_content").on("click",".default-map-button",function (e) {
-                                            let that = this;
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            let grand_child_id = $(this).closest(".grand-child").attr('data-grand-child-id');
-                                            let secondary_account_id = $(this).closest(".sub-category").attr('data-sub-category-id');
-                                            let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
-
-                                            Models.request_sender($http,"update","update_accounts_default_map",function (response) {
-                                                if (response.status){
-                                                    Models.add_action(response);
-                                                    let secondary_element = $(that).closest('.sub-category').find(".grand-child").removeClass('default-map');
-                                                    $(that).closest(".grand-child").addClass('default-map');
-                                                }
-                                            },[],{
-                                                data:{
-                                                    account_id:grand_child_id,
-                                                    secondary_account_id,
-                                                    document_type_option_id
-                                                }
-                                            });
-
-                                        });
-
-
-
-
-
-                                        $("#page_content").on('submit',".new-account-source-form",function (e) {
-                                            e.stopImmediatePropagation();
-                                            e.preventDefault();
-                                            let parent_id = $(this).closest(".sub-category").attr("data-sub-category-id");
-                                            let other = {
-                                                form_name:this,
-                                                data:{
-                                                    secondary_account_id: parent_id,
-                                                    business_type_id: $scope.business_type_id
-                                                }
-                                            };
-                                            Models.request_sender($http,"post","accounts_type_add_from_chart_of_account",function (response) {
-
-                                                if (response.status){
-                                                    Models.notify("New account saved");
-                                                    $(".cancel-button").click();
-
-                                                    let grand_child_template = $(".grand-child-template").html();
-                                                    if (grand_child_template !== undefined){
-                                                        let grand_child_output = Models.compiler(grand_child_template,[response.data]);
-                                                        let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
-                                                        parent_container.append(grand_child_output);
-                                                        parent_container.find(".empty-message").remove();
-                                                        grand_child_output.find(".account-info").data("account_info",response.data);
-
-
-                                                    }
-
-                                                }
-                                            },["'"+$scope.business_type_id+"'"],other);
-                                        });
-                                        $("#page_content").on('submit',".map-form",function (e) {
-                                            e.stopImmediatePropagation();
-                                            e.preventDefault();
-                                            let document_type_option_id = $("#document_tabs > li.uk-active").attr("data-document-type-id");
-                                            let other = {
-                                                form_name:this,
-                                                data:{
-                                                    business_type_id: $scope.business_type_id,
-                                                    document_type_option_id: document_type_option_id
-                                                }
-                                            };
-                                            Models.request_sender($http,"post","accounts_head_map",function (response) {
-
-                                                if (response.status){
-                                                    Models.notify("Map saved");
-                                                    $(".map-cancel-button").click();
-
-
-                                                }
-                                            },[],other);
-                                        });
-
-
-                                        $("#page_content").on("click",".edit",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            $(".grand-child").removeClass("active").click();
-                                            $(".grand-child .edit-content-area").empty();
-                                            let item_area = $(this).closest(".grand-child");
-                                            item_area.addClass("active");
-                                            let account_id = item_area.attr("data-grand-child-id");
-
-                                            let account_info = item_area.find(".account-info").data("account_info");
-                                            let template = $(".account-type-edit-content").html();
-                                            if (template !== undefined){
-                                                let output = Models.compiler(template,account_info);
-                                                item_area.find(".edit-content-area").html(output);
-
-                                                Models.init_requirement();
-                                                altair_uikit.reinitialize_grid_margin();
-                                            }
-
-                                        });
-                                        $("#page_content").on("click",".delete",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            let item_area = $(this).closest(".grand-child");
-                                            let account_id = item_area.attr("data-grand-child-id");
-                                            Models.deleter($http,$rootScope,"accounts_heads",account_id,function (response) {
-                                                if (response.status){
-                                                    item_area.remove();
-                                                    Models.notify("Deleted");
-                                                }
-
-                                            });
-
-                                        });
-
-                                        $("#page_content").on("click",".edit-cancel-button",function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                            let item_area = $(this).closest(".grand-child");
-                                            item_area.removeClass("active");
-                                            item_area.find(".edit-content-area").empty()
-                                        });
-                                        $("#page_content").on("submit",".edit-account-source-form",function (e) {
-                                            e.stopImmediatePropagation();
-                                            e.preventDefault();
-                                            let item_area = $(this).closest(".grand-child");
-
-                                            let before_data = item_area.find(".account-info").data("account_info");
-
-                                            let id = before_data.id;
-                                            let other = {
-                                                form_name:$(this),
-                                                data:{
-                                                    id:id,
-                                                    source_type:"account",
-                                                    secondary_account_id:before_data.secondary_account_id,
-                                                    business_type_id:$scope.business_type_id,
-                                                    icon:before_data.source_icon,
-                                                }
-                                            };
-                                            Models.request_sender($http,"update","edit_map_source",function (response) {
-                                                if (response.status){
-                                                    item_area.find(".account-info .account-name").html(response.data.name);
-                                                    item_area.find(".account-info").data("account_info",response.data);
-                                                    // item_area.find(".account-info .account-comment").html(response.data.comment);
-                                                    Models.notify("Changed has been saved");
-                                                    $(".edit-account-source-form .edit-cancel-button").click();
-
-
-                                                }
-                                            },[],other);
                                         });
 
 
