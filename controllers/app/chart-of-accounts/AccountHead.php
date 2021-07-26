@@ -206,10 +206,11 @@ class AccountHead
 
 
     public function is_name_exist(){
-        $sql = " where name = :name and active != :active ";
+        $sql = " where name = :name and secondary_account_id = :secondary_account_id and active != :active ";
 
         $sql_data = array(
             ":name" => $this->name,
+            ":secondary_account_id" => $this->secondary_account_id,
             ":active" => 2,
         );
 

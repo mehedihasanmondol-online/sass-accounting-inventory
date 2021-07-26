@@ -13,6 +13,7 @@ class SecondaryAccount
 
     use \App\SecondaryAccount\Model\SecondaryAccountTrait;
 
+    public $parent_id = "";
     public function __construct($connection=null)
     {
         $this->model = new App\SecondaryAccount\Model\SecondaryAccount();
@@ -29,6 +30,9 @@ class SecondaryAccount
 
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+        if ($result){
+            $this->parent_id = $result['primary_account_id'];
         }
 
         return true;
@@ -166,11 +170,12 @@ class SecondaryAccount
         return $debugger_instance;
     }
     public function is_name_exist(){
-        $sql = " where name = :name and business_type_id = :business_type_id and active != :active ";
+        $sql = " where name = :name and business_type_id = :business_type_id and primary_account_id = :primary_account_id and active != :active ";
 
         $sql_data = array(
             ":name" => $this->name,
             ":business_type_id" => $this->business_type_id,
+            ":primary_account_id" => $this->primary_account_id,
             ":active" => 2,
         );
 
@@ -207,6 +212,7 @@ class SecondaryAccount
         $this->id = $_REQUEST['id'] ?? $this->id;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->primary_account_id = $_REQUEST['parent_id'] ?? $this->primary_account_id;
+        $this->parent_id = $this->primary_account_id;
         $this->active = 1;
         $this->time = $this->assistant->time->current_time_stamp();
 

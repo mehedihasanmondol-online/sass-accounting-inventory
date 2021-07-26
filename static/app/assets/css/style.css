@@ -2048,3 +2048,6 @@ span.fancytree-title .uk-dropdown p {
 	-webkit-transition: all 100ms ease-in 0ms;
 	transition: all 100ms ease-in 0ms;
 }
+#chart_of_accounts_tabs {
+	min-height: 35px;
+}

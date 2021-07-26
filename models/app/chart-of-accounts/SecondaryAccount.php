@@ -43,6 +43,7 @@ class SecondaryAccountView extends SecondaryAccount {
     public function __construct()
     {
         $this->name = "secondary_accounts.name";
+        $this->id = "secondary_accounts.id";
         $this->business_type_id = "secondary_accounts.business_type_id";
         $this->primary_account_id = "secondary_accounts.primary_account_id";
 

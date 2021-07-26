@@ -34,8 +34,16 @@
     </div>
 
 </div>
-<script type="empty-template" class="empty-template">
-    <a href="account-source/{{id}}" class="md-btn md-btn-primary">Initial setup</a>
+<script type="empty-template" class="empty-type-template">
+    <button class="md-btn md-btn-primary"  id="add_type">Start setup from Type</button>
+
+</script>
+<script type="empty-template" class="empty-group-template">
+    <span class="uk-margin-top uk-display-block uk-margin-bottom">
+        You have't any group in this type.
+    </span>
+    <button class="md-btn md-btn-flat-primary"  id="add_group">Add a group</button>
+
 </script>
 
 <script type="chart-of-account-template" class="chart-of-account-template">
@@ -73,7 +81,17 @@
 <script type="sub-category-template" class="sub-category-template">
     {{#each this}}
     <div class="sub-category" data-sub-category-id="{{this.id}}">
-        <h4 class="heading_c full_width_in_card"><span class="sub-category-name">{{this.name}}</span> <span data-uk-tooltip="" title="{{this.comment}}"><i class="material-icons">help</i> </span></h4>
+        <h4 class="heading_c full_width_in_card"><span class="sub-category-name">{{this.name}}</span> <span data-uk-tooltip="" title="{{this.comment}}"><i class="material-icons">help</i> </span>
+            <div class="uk-button-dropdown uk-float-right" style="margin-top: -5px" data-uk-dropdown="{mode:'click',pos:'bottom-{{#if @index}}right{{else}}left{{/if}}'}">
+                <i class="material-icons md-icon">more_vert</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav uk-nav-dropdown">
+                        <li><a href="#" class="edit group-action"><i class="material-icons">create</i> Edit</a></li>
+                        <li><a href="#" class='delete group-action'><i class="material-icons">delete_forever</i> Delete</a></li>
+                    </ul>
+                </div>
+            </div>
+        </h4>
         <div class="" data-id="{{this.id}}"></div>
         <hr class="uk-grid-divider">
         <div class="add-new-account-source">
@@ -121,7 +139,7 @@
             </div>
             <div class="uk-width-medium-9-10">
                 <span class="uk-margin-top uk-display-block ">
-                    You have't any account in this category.
+                    You have't any account in this group.
                 </span>
 
             </div>
@@ -289,7 +307,7 @@
     <form class="add-type-form">
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-1-1">
-                <h4>Add type</h4>
+                <h4>{{heading}}</h4>
             </div>
             <div class="uk-width-medium-1-2">
                 <label>Account name</label>

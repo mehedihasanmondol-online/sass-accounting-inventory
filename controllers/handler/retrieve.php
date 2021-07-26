@@ -7130,6 +7130,12 @@
             $request_instance->update_properties($id);
             return $request_instance->get_primary_account();
         }
+        function secondary_account_info($id){
+            $request_instance = new SecondaryAccount();
+            $request_instance->update_properties($id);
+            return $request_instance->get_secondary_account();
+        }
+
 
         function get_document_element_maps($business_type_id){
             $debugger = new Debugger();
