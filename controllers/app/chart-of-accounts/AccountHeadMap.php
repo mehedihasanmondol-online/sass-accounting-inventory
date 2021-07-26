@@ -49,6 +49,7 @@ class AccountHeadMap
         if (gettype($account_ids) != 'array'){
             $account_ids = explode(",",$account_ids);
         }
+
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapListView());
         $sql = " left join accounts_default_map on accounts_default_map.document_type_option_id = accounts_head_map.document_type_option_id and 

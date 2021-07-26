@@ -72,6 +72,8 @@ class AccountHeadListMapView extends AccountHead {
 class AccountTypesView extends AccountHead {
     public $parent_name = "parent.name as parent_name";
     public $grand_parent_name = "grand_parent.name as grand_parent_name";
+    public $parent_exist = "case when parent.id is null then 0 else 1 end as parent_exist";
+    public $grand_parent_exist = "case when grand_parent.id is null then 0 else 1 end as grand_parent_exist";
     public function __construct()
     {
         $this->name = "accounts_heads.name";
