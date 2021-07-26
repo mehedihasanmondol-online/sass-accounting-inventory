@@ -178,7 +178,6 @@ class AccountsDefaultMap
             $result = $this->update();
         }
         else{
-            echo 'dkjdf';
             $result = $this->add();
         }
         return $result;
