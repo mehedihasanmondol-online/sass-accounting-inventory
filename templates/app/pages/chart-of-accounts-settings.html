@@ -80,7 +80,7 @@
 
 <script type="sub-category-template" class="sub-category-template">
     {{#each this}}
-    <div class="sub-category" data-sub-category-id="{{this.id}}">
+    <div class="sub-category" data-sub-category-id="{{this.id}}" data-map-exist = {{map_exist}}>
         <h4 class="heading_c full_width_in_card"><span class="sub-category-name">{{this.name}}</span> <span data-uk-tooltip="" title="{{this.comment}}"><i class="material-icons">help</i> </span>
             <div class="uk-button-dropdown uk-float-right" style="margin-top: -5px" data-uk-dropdown="{mode:'click',pos:'bottom-{{#if @index}}right{{else}}left{{/if}}'}">
                 <i class="material-icons md-icon">more_vert</i>
@@ -241,7 +241,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="uk-width-medium-1-1">
+                                <div class="uk-width-medium-1-1 uk-margin-large-bottom">
                                     <button type="button" class="md-btn map-cancel-button">Cancel</button>
                                     <button class="md-btn md-btn-primary">Save</button>
 

@@ -62,3 +62,17 @@ class SecondaryAccountListView extends SecondaryAccount {
         $this->id = "secondary_accounts.id";
     }
 }
+
+class SecondaryAccountListDefaultMapView extends SecondaryAccount {
+    public $parent_id = "secondary_accounts.primary_account_id as parent_id";
+    public $parent_name = "primary_accounts.name as parent_name";
+    public $parent_exist = "case when primary_accounts.id is null then 0 else 1 end as parent_exist";
+    public $map_exist = "case when accounts_default_map.id is null then 0 else 1 end as map_exist";
+    public function __construct()
+    {
+        $this->name = "secondary_accounts.name";
+        $this->business_type_id = "secondary_accounts.business_type_id";
+        $this->primary_account_id = "secondary_accounts.primary_account_id";
+        $this->id = "secondary_accounts.id";
+    }
+}

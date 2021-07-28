@@ -8179,11 +8179,14 @@
 
 
 
-        function settings_business_category($id){
+        function settings_business_category($id,$document_type_option_id=null){
             $request_instance = new BusinessType();
-            $request_instance->update_properties($id,true);
+            $request_instance->update_properties($id,true,array(
+                'document_type_option_id' => $document_type_option_id
+            ));
             return $request_instance->get_business_type();
         }
+
 
         function software_info_without_error($need = array(),$connection_object=null){
             $software_info = $this->software_info(false,false,$need,false,true,$connection_object);

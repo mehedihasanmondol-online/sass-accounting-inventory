@@ -19,7 +19,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             let id = active.attr("data-document-type-id");
                             let content_elem = $("#document_tabs [data-document-type-id='"+id+"']");
                             $("#document_tabs li").empty();
-                            $scope.render_accounts(content_elem);
+                            $scope.render_accounts(content_elem,id);
                         });
                         $scope.first_document_option_tab_load();
                     });
@@ -87,6 +87,9 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                     e.stopImmediatePropagation();
                     e.preventDefault();
                     let parent_id = $(this).closest(".sub-category").attr("data-sub-category-id");
+                    let map_exist = $(this).closest(".sub-category").attr("data-map-exist");
+                    let grand_parent_name = $("#chart_of_accounts_tabs > li.uk-active:visible > a").text().trim();
+                    let parent_name = $(this).closest(".sub-category").find('.sub-category-name').text().trim();
                     let other = {
                         form_name:this,
                         data:{
@@ -94,20 +97,26 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             business_type_id: $scope.business_type_id
                         }
                     };
+
                     Models.request_sender($http,"post","accounts_type_add_from_chart_of_account",function (response) {
 
                         if (response.status){
                             Models.notify("New account saved");
                             $(".cancel-button").click();
 
+                            response.data.grand_parent_name = grand_parent_name;
+                            response.data.parent_name = parent_name;
+
+                            $scope.accounts_types_data.push(response.data);
                             let grand_child_template = $(".grand-child-template").html();
                             if (grand_child_template !== undefined){
-                                response.data.document_element_assign = '0';
+                                response.data.document_element_assign = map_exist;
                                 let grand_child_output = Models.compiler(grand_child_template,[response.data]);
                                 let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
                                 parent_container.append(grand_child_output);
                                 parent_container.find(".empty-message").remove();
                                 $(grand_child_output).find(".account-info").data("account_info",response.data);
+                                $scope.map_selectize_initiate();
 
 
                             }
@@ -366,14 +375,91 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                     },[],other);
                 });
 
+                $scope.accounts_types_data = [];
 
-                $scope.render_accounts = function(container_elem){
+                $scope.map_selectize_initiate = function(){
+                    Models.custom_selectize(".transaction-method-selectize",{
+                        options:[
+                            {
+                                label:"Accural",
+                                value:"accural"
+                            },
+                            {
+                                label:"Cash equivalent",
+                                value:"cash_equivalent"
+                            },
+                            {
+                                label:"Cash",
+                                value:"cash"
+                            },
+                        ],
+                        onInitialize:function () {
+                            this.setValue('accural');
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+
+                    Models.custom_selectize(".account-head-selectize",{
+                        optgroupField:"grand_parent_name",
+                        searchField:["label","grand_parent_name"],
+                        options:[
+
+                        ],
+                        onInitialize:function () {
+                            let that = this;
+                            let default_account_id = $(that.$input).attr("data-default-value");
+                            let groups = [];
+                            for (let item_info of $scope.accounts_types_data){
+                                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
+                                let new_option = {
+                                    label:item_info.name,
+                                    value:item_info.id,
+                                    grand_parent_name:group_name,
+
+                                };
+                                that.addOption(new_option);
+                                groups.push(group_name);
+
+                            }
+
+                            groups = Models.unique_array(groups);
+                            for (let group_name of groups){
+                                that.addOptionGroup(group_name,{
+                                    value:group_name,
+                                    label:group_name,
+                                });
+                            }
+                            if (default_account_id !== undefined){
+                                that.setValue(default_account_id);
+                            }
+                        }
+                    });
+                    Models.custom_selectize(".transaction-type-selectize",{
+                        options:[
+                            {
+                                label:"Credit",
+                                value:"credit"
+                            },
+                            {
+                                label:"Debit",
+                                value:"debit"
+                            },
+
+                        ],
+                        onInitialize:function () {
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+                };
+
+                $scope.render_accounts = function(container_elem,document_type_option_id){
                     Models.request_sender($http,"get","settings_business_category",function (data) {
-                        // console.log(data);
+                        console.log(data);
                         $scope.data = data;
                         
 
                         Models.request_sender($http,"get","accounts_types_data",function (accounts_response) {
+                            $scope.accounts_types_data = accounts_response.data;
                             $timeout(function () {
                                 if ($scope.data.primary_accounts.length){
                                     let template = $(".chart-of-account-template").html();
@@ -493,81 +579,10 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                                                                     }
 
-
-                                                                    Models.custom_selectize(".transaction-method-selectize",{
-                                                                        options:[
-                                                                            {
-                                                                                label:"Accural",
-                                                                                value:"accural"
-                                                                            },
-                                                                            {
-                                                                                label:"Cash equivalent",
-                                                                                value:"cash_equivalent"
-                                                                            },
-                                                                            {
-                                                                                label:"Cash",
-                                                                                value:"cash"
-                                                                            },
+                                                                    $scope.map_selectize_initiate();
 
 
-                                                                        ],
-                                                                        onInitialize:function () {
-                                                                            this.setValue('accural');
-                                                                            this.setValue($(this.$input).attr("data-default-value"));
-                                                                        }
-                                                                    });
 
-                                                                    Models.custom_selectize(".account-head-selectize",{
-                                                                        optgroupField:"grand_parent_name",
-                                                                        searchField:["label","grand_parent_name"],
-                                                                        options:[
-
-                                                                        ],
-                                                                        onInitialize:function () {
-                                                                            let that = this;
-                                                                            let default_account_id = $(that.$input).attr("data-default-value");
-                                                                            let groups = [];
-                                                                            for (let item_info of accounts_response.data){
-                                                                                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
-                                                                                let new_option = {
-                                                                                    label:item_info.name,
-                                                                                    value:item_info.id,
-                                                                                    grand_parent_name:group_name,
-
-                                                                                };
-                                                                                that.addOption(new_option);
-                                                                                groups.push(group_name);
-
-                                                                            }
-
-                                                                            groups = Models.unique_array(groups);
-                                                                            for (let group_name of groups){
-                                                                                that.addOptionGroup(group_name,{
-                                                                                    value:group_name,
-                                                                                    label:group_name,
-                                                                                });
-                                                                            }
-                                                                            if (default_account_id !== undefined){
-                                                                                that.setValue(default_account_id);
-                                                                            }
-                                                                        }
-                                                                    });
-                                                                    Models.custom_selectize(".transaction-type-selectize",{
-                                                                        options:[
-                                                                            {
-                                                                                label:"Credit",
-                                                                                value:"credit"
-                                                                            },
-                                                                            {
-                                                                                label:"Debit",
-                                                                                value:"debit"
-                                                                            },
-
-                                                                        ],
-                                                                        onInitialize:function () {
-                                                                            this.setValue($(this.$input).attr("data-default-value"));
-                                                                        }
-                                                                    });
                                                                 }
 
                                                             },["'"+account_ids+"'",document_type_option_id]);
@@ -600,7 +615,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
 
 
-                    },["'"+$scope.business_type_id+"'"]);
+                    },["'"+$scope.business_type_id+"'",document_type_option_id]);
 
                 };
 

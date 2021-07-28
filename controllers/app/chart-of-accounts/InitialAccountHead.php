@@ -11,11 +11,16 @@ class InitialAccountHead
     public $primary_accounts = array();
     public $secondary_accounts = array();
 
-    function get($business_type_id){
+    function get($business_type_id,$document_type_option_id = null){
         $primary_account_instance = new PrimaryAccount();
         $secondary_account_instance = new SecondaryAccount($primary_account_instance->assistant->crud->connection);
         $this->primary_accounts = $primary_account_instance->get_primary_accounts($business_type_id)->data;
-        $this->secondary_accounts = $secondary_account_instance->get_secondary_accounts($business_type_id)->data;
+        if ($document_type_option_id){
+            $this->secondary_accounts = $secondary_account_instance->get_secondary_accounts_with_default_map($business_type_id,$document_type_option_id)->data;
+        }
+        else{
+            $this->secondary_accounts = $secondary_account_instance->get_secondary_accounts($business_type_id)->data;
+        }
 
         return true;
     }

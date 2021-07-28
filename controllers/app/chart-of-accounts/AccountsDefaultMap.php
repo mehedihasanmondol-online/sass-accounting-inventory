@@ -158,6 +158,16 @@ class AccountsDefaultMap
         return $debugger_instance;
     }
 
+    public function get_default_maps($secondary_account_id,$business_type_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountsDefaultMap\Model\AccountsDefaultMapsView());
+        $sql = "left join accounts_head_map on accounts_head_map.id = accounts_default_map.accounts_head_map_id 
+        where accounts_head_map.business_type_id = :business_type_id and accounts_default_map.secondary_account_id = :secondary_account_id ";
+        return $result = $this->assistant->crud->retriever("accounts_default_map",$columns,$sql,array(
+            ":business_type_id" => $business_type_id,
+            ":secondary_account_id" => $secondary_account_id,
+        ),true);
+    }
+
     public function form_data_collection(){
 
         $this->document_type_option_id = $_REQUEST['document_type_option_id'] ?? $this->document_type_option_id;

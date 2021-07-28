@@ -12,6 +12,7 @@ class AccountHead
     public $assistant;
 
     use \App\AccountHead\Model\AccountHeadTrait;
+    public $auto_map = false;
 
     public function __construct($connection=null)
     {
@@ -92,7 +93,26 @@ class AccountHead
 
     }
 
+    public function auto_map_assign(){
+        $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
 
+        $default_map_instance = new AccountsDefaultMap($this->assistant->crud->connection);
+        $default_maps = $default_map_instance->get_default_maps($this->secondary_account_id,$this->business_type_id);
+
+        foreach ($default_maps as $map){
+            $account_head_map_instance->business_type_id = $map['business_type_id'];
+            $account_head_map_instance->document_type_option_id = $map['document_type_option_id'];
+            $account_head_map_instance->account_id = $this->id;
+            $account_head_map_instance->transaction_type = $map['transaction_type'];
+            $account_head_map_instance->transaction_method = $map['transaction_method'];
+            $account_head_map_instance->adjustment_account_id = $map['adjustment_account_id'];
+            $account_head_map_instance->adjustment_transaction_type = $map['adjustment_transaction_type'];
+            $account_head_map_instance->create();
+
+        }
+
+        return true;
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -122,6 +142,9 @@ class AccountHead
 
                 $this->id = $this->assistant->crud->last_insert_id();
                 $debugger_instance->add_property("id",$this->id);
+                if ($this->auto_map){
+                    $this->auto_map_assign();
+                }
 
                 if (!$debugger_instance->issue_found()){
 
@@ -248,6 +271,7 @@ class AccountHead
         $this->id = $_REQUEST['id'] ?? $this->id;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
+        $this->auto_map = $_REQUEST['auto_map'] ?? $this->auto_map;
         $this->active = 1;
         $this->time = $this->assistant->time->current_time_stamp();
 

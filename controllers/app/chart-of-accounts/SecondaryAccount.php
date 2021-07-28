@@ -60,6 +60,27 @@ class SecondaryAccount
 
     }
 
+    public function get_secondary_accounts_with_default_map($business_type_id,$document_type_option_id){
+        $debugger = new Debugger();
+        $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountListDefaultMapView());
+        $sql = " left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id and primary_accounts.active = :primary_active 
+        left join accounts_default_map on accounts_default_map.secondary_account_id = secondary_accounts.id and accounts_default_map.document_type_option_id = '$document_type_option_id' 
+         where  secondary_accounts.active != :delete and secondary_accounts.business_type_id = :business_type_id having parent_exist > 0";
+        $data = array(
+            ":delete" => 2,
+            ":primary_active" => 1,
+            ":business_type_id" => $business_type_id,
+        );
+
+
+        $result = $this->assistant->crud->retriever("secondary_accounts",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
+
     public function add(){
         $debugger_instance = new Debugger();
         try{

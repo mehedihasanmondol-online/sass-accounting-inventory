@@ -22,7 +22,7 @@ class BusinessType
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($id,$other_properties = false){
+    public function update_properties($id,$other_properties = false,$other_option=array()){
         $columns = $this->assistant->crud->columns_by_model(new App\BusinessType\Model\BusinessTypeView());
         $sql = "
         where business_categories.id = :id ";
@@ -33,10 +33,11 @@ class BusinessType
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $document_type_option_id = $other_option['document_type_option_id'] ?? null;
 
         if ($other_properties){
             $initial_accounts_instance = new InitialAccountHead();
-            $initial_accounts_instance->get($this->id);
+            $initial_accounts_instance->get($this->id,$document_type_option_id);
             $this->primary_accounts = $initial_accounts_instance->primary_accounts;
             $this->secondary_accounts = $initial_accounts_instance->secondary_accounts;
         }

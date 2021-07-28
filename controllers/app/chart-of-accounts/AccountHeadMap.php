@@ -40,6 +40,8 @@ class AccountHeadMap
         return true;
     }
 
+
+
     public function get_accounts_head_map(){
         return $this->assistant->crud->object_vars_by_model(new App\AccountHeadMap\Model\AccountHeadMapView(),$this);
     }
@@ -66,6 +68,12 @@ class AccountHeadMap
 
     }
 
+    public function create(){
+        //save accounts head
+        $this->assistant->crud->creator("accounts_head_map",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        return true;
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -85,9 +93,7 @@ class AccountHeadMap
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                //save accounts head
-                $this->assistant->crud->creator("accounts_head_map",$this->assistant->crud->prepare_insert_data($this->model,$this));
-
+                $this->create();
                 $this->id = $this->assistant->crud->last_insert_id();
                 $debugger_instance->add_property("id",$this->id);
 
