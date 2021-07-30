@@ -52,6 +52,24 @@ class AccountHead
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
     }
 
+    public function get_accounts_parent_names($account_ids,$business_type_id){
+        $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+        $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id and parent.active = :parent_active 
+                left join primary_accounts as grand_parent on grand_parent.id = parent.primary_account_id and grand_parent.active = :grand_parent_active 
+                where accounts_heads.business_type_id = :business_type_id and accounts_heads.active = :active and accounts_heads.id in($join_account_ids)  
+                having parent_exist > 0 and grand_parent_exist > 0 
+                ";
+        $sql_data = array(
+            ":parent_active" => 1,
+            ":grand_parent_active" => 1,
+            ":active" => 1,
+            ":business_type_id" => $business_type_id,
+        );
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountTypesView());
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
+    }
+
+
     public function get_accounts_heads($secondary_account_id){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
@@ -99,6 +117,9 @@ class AccountHead
         $default_map_instance = new AccountsDefaultMap($this->assistant->crud->connection);
         $default_maps = $default_map_instance->get_default_maps($this->secondary_account_id,$this->business_type_id);
 
+        if (!$default_maps){
+            throw new Exception("Default map not found");
+        }
         foreach ($default_maps as $map){
             $account_head_map_instance->business_type_id = $map['business_type_id'];
             $account_head_map_instance->document_type_option_id = $map['document_type_option_id'];

@@ -1,0 +1,52 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/29/2021
+ * Time: 9:45 PM
+ */
+
+class AccountsRegistryMeta
+{
+    public $account_id = "";
+    public $source = "";
+    public $advance_source = "";
+    public $description = "";
+    public $amount = "";
+
+    public function __construct($account_id,$source,$amount,$description,$advance_source="")
+    {
+        $this->account_id = $account_id;
+        $this->source = $source;
+        $this->advance_source = $advance_source;
+        $this->amount = $amount;
+        $this->description = $description;
+    }
+    public function get_meta(){
+        return get_object_vars($this);
+    }
+}
+
+class AccountsMeta{
+    use \App\Accounts\Model\AccountsTrait;
+    public function __construct($account_id,$description,$amount,$branch_id,$source_id,$advance_source_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount)
+    {
+        $this->account_id = $account_id;
+        $this->description =  $account_id;
+        $this->amount =  $account_id;
+        $this->branch_id =  $account_id;
+        $this->source_id =  $account_id;
+        $this->advance_source_id =  $account_id;
+        $this->time =  $account_id;
+        $this->document_id =  $account_id;
+        $this->transaction_method =  $account_id;
+        $this->transaction_type =  $account_id;
+        $this->active =  $account_id;
+        $this->ending_balance_calculate =  $account_id;
+        $this->subjective_amount =  $account_id;
+
+    }
+    public function get_meta(){
+        return get_object_vars($this);
+    }
+}

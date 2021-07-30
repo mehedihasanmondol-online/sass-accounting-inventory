@@ -1,0 +1,220 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/29/2021
+ * Time: 9:09 PM
+ */
+
+class AccountsManager
+{
+    public $assistant;
+    public $registries = array();
+
+    public $business_type_id = "";
+    public $document_type_option_id = "";
+    public $branch_id = "";
+    public $document_id = "";
+
+    public $account_ids = array();
+    public $sources = array();
+    public $advance_sources = array();
+    public $transaction_methods = array();
+
+    public $accounts_entries = array();
+    public $time ;
+
+    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
+    {
+        $this->assistant = new CommonAssistant($connection);
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        $this->document_id = $document_id;
+        $this->branch_id = $branch_id;
+        $this->document_type_option_id  = $document_type_option_id;
+        $this->business_type_id = $business_type_id;
+    }
+
+    public function add_registry($account_id,$source,$amount,$description,$advance_source=""){
+        $this->registries[] = (new AccountsRegistryMeta($account_id,$source,$amount,$description,$advance_source))->get_meta();
+    }
+
+    public function get_process_helping_data(){
+        foreach ($this->registries as $registry){
+            $this->account_ids[] = $registry['account_id'];
+            $this->sources[] = $registry['source'];
+            $this->advance_sources[] = $registry['advance_source'];
+        }
+
+        $this->account_ids = array_unique($this->account_ids);
+        $this->sources = array_unique($this->sources);
+        $this->advance_sources = array_unique($this->advance_sources);
+
+        //for company/total account
+        $this->sources[] = "";
+
+    }
+
+    public function prepare_accounts_data(){
+        $array_instance = new ArrayAction();
+        $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
+        $maps = $account_head_map_instance->get_accounts_head_maps($this->account_ids,$this->document_type_option_id)->data;
+
+
+        foreach ($this->registries as $registry){
+            $map = $array_instance->query_in_array($maps,array(
+                "account_id" => $registry['account_id']
+            ));
+
+            if ($map){
+                //double entry formula of chart of accounts
+                //entry number 1
+                $this->accounts_entries[] = (new AccountsMeta(
+                    $registry['account_id'],
+                    $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
+                    $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
+                    $registry['transaction_type'],
+                    1,0,0
+                ))->get_meta();
+                //entry number 2
+                $this->accounts_entries[] = (new AccountsMeta(
+                    $map['adjustment_account_id'],
+                    $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
+                    $registry['advance_source'],$this->time,$this->document_id,
+                    $map['transaction_method'],$map['adjustment_transaction_type'],
+                    1,0,0
+                ))->get_meta();
+                $this->account_ids[] = $map['adjustment_account_id'];
+                $this->transaction_methods[] = $map['transaction_method'];
+
+            }
+
+
+        }
+        $this->account_ids = array_unique($this->account_ids);
+        $this->transaction_methods = array_unique($this->transaction_methods);
+    }
+
+    public function insert_accounts(){
+        $accounts_instance = new Accounts($this->assistant->crud->connection);
+        foreach ($this->accounts_entries as $entry){
+            $accounts_instance->document_id = $entry['document_id'];
+            $accounts_instance->branch_id = $entry['branch_id'];
+            $accounts_instance->time = $entry['time'];
+            $accounts_instance->subjective_amount = $entry['subjective_amount'];
+            $accounts_instance->ending_balance_calculate = $entry['ending_balance_calculate'];
+            $accounts_instance->active = $entry['active'];
+            $accounts_instance->transaction_type = $entry['transaction_type'];
+            $accounts_instance->transaction_method = $entry['transaction_method'];
+            $accounts_instance->source_id = $entry['source_id'];
+            $accounts_instance->advance_source_id = $entry['advance_source_id'];
+            $accounts_instance->amount = $entry['amount'];
+            $accounts_instance->account_id = $entry['account_id'];
+            $accounts_instance->description = $entry['description'];
+            $accounts_instance->create();
+        }
+    }
+
+    public function assign_accounts_last_updates(){
+        $array_instance = new ArrayAction();
+        $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
+        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources);
+        foreach ($this->account_ids as $account_id){
+            foreach ($this->sources as $source_id){
+
+                $accounts_last_update_instance->branch_id = $this->branch_id;
+                $accounts_last_update_instance->account_id = $account_id;
+                $accounts_last_update_instance->source_id = $source_id;
+
+                if (!$array_instance->query_in_array($last_updates,array(
+                    "branch_id" => $this->branch_id,
+                    "account_id" => $account_id,
+                    "source_id" => $source_id
+                ))){
+                    $accounts_last_update_instance->add();
+                }
+            }
+        }
+
+    }
+
+    public function change_accounts_last_updates(){
+        $array_instance = new ArrayAction();
+        $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
+        $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
+        $accounts_heads = $accounts_head_instance->get_accounts_parent_names($this->account_ids,$this->business_type_id);
+
+        $assets_names = array("assets","asset");
+        $expense_names = array("expenses","expense");
+
+        foreach ($this->account_ids as $account_id){
+            $account = $array_instance->query_in_array($accounts_heads,array(
+                "id" => $account_id
+            ));
+
+            if ($account){
+                foreach ($this->sources as $source){
+                    foreach ($this->transaction_methods as $transaction_method){
+                        $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+                            "account_id" => $account_id,
+                            "transaction_method" => $transaction_method,
+                            "source_id" => $source
+                        ),true);
+
+                        $total_debit = 0;
+                        $total_credit = 0;
+                        $balance = 0;
+
+                        if (
+                            $array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name'])) or
+                            $array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name']))
+                        ){
+                            foreach ($filter_entries as $entry){
+                                if ($entry['transaction_type'] == "debit"){
+                                    $total_debit += $entry['amount'];
+                                    $balance += $entry['amount'];
+                                }
+                                else{
+                                    $total_credit += $entry['amount'];
+                                    $balance -= $entry['amount'];
+                                }
+
+                            }
+                        }
+                        else{
+                            foreach ($filter_entries as $entry){
+                                if ($entry['transaction_type'] == "credit"){
+                                    $total_credit += $entry['amount'];
+                                    $balance += $entry['amount'];
+                                }
+                                else{
+                                    $total_debit += $entry['amount'];
+                                    $balance -= $entry['amount'];
+                                }
+
+                            }
+                        }
+
+
+
+
+
+
+
+                    }
+                }
+
+
+            }
+            else{
+                throw new Exception("Account head not found");
+            }
+
+        }
+
+    }
+
+
+
+}
+

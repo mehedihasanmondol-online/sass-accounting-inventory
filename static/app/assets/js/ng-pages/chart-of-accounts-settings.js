@@ -75,7 +75,8 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         data:{
                             account_id:grand_child_id,
                             secondary_account_id,
-                            document_type_option_id
+                            document_type_option_id,
+                            business_type_id:$scope.business_type_id
                         }
                     });
 
@@ -454,7 +455,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                 $scope.render_accounts = function(container_elem,document_type_option_id){
                     Models.request_sender($http,"get","settings_business_category",function (data) {
-                        console.log(data);
+                        // console.log(data);
                         $scope.data = data;
                         
 

@@ -173,6 +173,7 @@ class AccountsDefaultMap
         $this->document_type_option_id = $_REQUEST['document_type_option_id'] ?? $this->document_type_option_id;
         $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
         $this->accounts_head_map_id = $_REQUEST['account_id'] ?? $this->accounts_head_map_id;
+        $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
 
         $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
 

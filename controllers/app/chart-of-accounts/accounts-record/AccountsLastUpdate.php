@@ -1,0 +1,114 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/29/2021
+ * Time: 5:41 PM
+ */
+
+class AccountsLastUpdate
+{
+    public $model;
+    public $assistant;
+
+    use \App\AccountsLastUpdate\Model\AccountsLastUpdateTrait;
+
+    public $assigned = 0;
+
+    public function __construct($connection=null)
+    {
+        $this->model = new App\AccountsLastUpdate\Model\AccountsLastUpdate();
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($account_id,$branch_id,$source_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
+        $sql = "where account_id = :account_id  and branch_id = :branch_id and source_id = :source_id ";
+        $data = array(
+            ":account_id" => $account_id,
+            ":branch_id" => $branch_id,
+            ":source_id" => $source_id,
+        );
+        $result = $this->assistant->crud->retriever("accounts_last_updates",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+            $this->account_id = $account_id;
+            $this->branch_id = $branch_id;
+            $this->source_id = $source_id;
+        }
+        return true;
+
+    }
+
+    public function get_accounts_last_updates($account_ids,$branch_id,$source_ids){
+        $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+        $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
+        $sql = " 
+        where accounts_last_updates.account_id in($join_account_ids) and  accounts_last_updates.source_id in($join_source_ids) and branch_id = :branch_id
+        ";
+        $sql_data = array(
+            ":branch_id" => $branch_id,
+        );
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
+        return $this->assistant->crud->retriever("accounts_last_updates",$columns,$sql,$sql_data,true);
+    }
+
+    public function add(){
+        return $this->assistant->crud->creator("accounts_last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function update(){
+        $sql = "where branch_id = :branch_id and source_id = :source_id and account_id = :account_id ";
+        return $this->assistant->crud->modifier("accounts_last_updates",$sql,array(
+            "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+            "condition_data" => array(
+                ":branch_id" => $this->branch_id,
+                ":source_id" => $this->source_id,
+                ":account_id" => $this->account_id,
+            )
+        ));
+    }
+
+    public function increase_values($accural_balance,$cash_equivalent_balance,$cash_balance,$total_accural_balance_credit,$total_cash_equivalent_balance_credit,$total_cash_balance_credit,$total_accural_balance_debit,$total_cash_equivalent_balance_debit,$total_cash_balance_debit){
+        $sql = " 
+        accural_balance += :accural_balance,
+        cash_equivalent_balance += :cash_equivalent_balance,
+        cash_balance += :cash_balance,
+        total_accural_balance_credit += :total_accural_balance_credit,
+        total_cash_equivalent_balance_credit += :total_cash_equivalent_balance_credit,
+        total_cash_balance_credit += :total_cash_balance_credit,
+        total_accural_balance_debit += :total_accural_balance_debit,
+        total_cash_equivalent_balance_debit += :total_cash_equivalent_balance_debit,
+        total_cash_balance_debit += :total_cash_balance_debit 
+        where branch_id = :branch_id and source_id = :source_id and account_id = :account_id ";
+        return $this->assistant->crud->modifier("accounts_last_updates",$sql,array(
+            ":branch_id" => $this->branch_id,
+            ":source_id" => $this->source_id,
+            ":account_id" => $this->account_id,
+            ":accural_balance" => $accural_balance,
+            ":cash_equivalent_balance" => $cash_equivalent_balance,
+            ":cash_balance" => $cash_balance,
+            ":total_accural_balance_credit" => $total_accural_balance_credit,
+            ":total_cash_equivalent_balance_credit" => $total_cash_equivalent_balance_credit,
+        ));
+    }
+
+
+
+    public function assign(){
+        $result = false;
+        if ($this->assigned){
+            $result = $this->update();
+        }
+        else{
+            $result = $this->add();
+        }
+        return $result;
+    }
+}

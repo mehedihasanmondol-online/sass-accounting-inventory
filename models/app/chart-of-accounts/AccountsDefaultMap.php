@@ -13,6 +13,7 @@ trait AccountsDefaultMapTrait{
     public $secondary_account_id = "";
     public $document_type_option_id = "";
     public $accounts_head_map_id = "";
+    public $business_type_id = "";
 
 }
 
@@ -48,7 +49,6 @@ class AccountsDefaultMapView extends AccountsDefaultMap {
 
 
 class AccountsDefaultMapsView extends AccountsDefaultMap {
-    public $business_type_id = "accounts_head_map.business_type_id";
     public $transaction_method = "accounts_head_map.transaction_method";
     public $transaction_type = "accounts_head_map.transaction_type";
     public $adjustment_account_id = "accounts_head_map.adjustment_account_id";
@@ -57,6 +57,7 @@ class AccountsDefaultMapsView extends AccountsDefaultMap {
     {
         $this->secondary_account_id = "accounts_default_map.secondary_account_id";
         $this->document_type_option_id = "accounts_head_map.document_type_option_id";
+        $this->business_type_id = "accounts_default_map.business_type_id";
 
     }
 }
