@@ -46,7 +46,7 @@ class AccountsLastUpdate
 
     }
 
-    public function get_accounts_last_updates($account_ids,$branch_id,$source_ids){
+    public function get_accounts_last_updates($account_ids,$branch_id,$source_ids,$columns_model="half"){
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
         $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
         $sql = " 
@@ -55,9 +55,16 @@ class AccountsLastUpdate
         $sql_data = array(
             ":branch_id" => $branch_id,
         );
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
+        $columns = "";
+        if ($columns_model == "half"){
+            $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateListView());
+        }
         return $this->assistant->crud->retriever("accounts_last_updates",$columns,$sql,$sql_data,true);
     }
+
 
     public function add(){
         return $this->assistant->crud->creator("accounts_last_updates",$this->assistant->crud->prepare_insert_data($this->model,$this));

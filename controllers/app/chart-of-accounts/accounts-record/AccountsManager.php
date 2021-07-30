@@ -195,10 +195,15 @@ class AccountsManager
                             }
                         }
 
-
-
-
-
+                        if ($transaction_method == "accural"){
+                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+                        }
+                        elseif ($transaction_method == "cash_equivalent"){
+                            $accounts_last_update_instance->increase_values(0,$balance,0,0,$total_credit,0,0,$total_debit,0);
+                        }
+                        elseif ($transaction_method == "cash"){
+                            $accounts_last_update_instance->increase_values(0,0,$balance,0,0,$total_credit,0,0,$total_debit);
+                        }
 
 
                     }
@@ -214,7 +219,76 @@ class AccountsManager
 
     }
 
+    public function insert_accounts_ending_balances(){
+        $array_instance = new ArrayAction();
+        $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
+        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources,"full");
 
+        $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
+
+        foreach ($this->account_ids as $account_id){
+            foreach ($this->sources as $source_id){
+                foreach ($this->transaction_methods as $transaction_method){
+                    $last_update = $array_instance->query_in_array($last_updates,array(
+                        "account_id" => $account_id,
+                        "source_id" => $source_id,
+                        "branch_id" => $this->branch_id
+                    ));
+                    if ($last_update){
+                        $ending_balance_instance->branch_id = $this->branch_id;
+                        $ending_balance_instance->account_id = $account_id;
+                        $ending_balance_instance->source_id = $source_id;
+                        $ending_balance_instance->time = $this->time;
+
+                        if ($transaction_method == "accural"){
+                            $ending_balance_instance->transaction_method = "accural";
+                            $ending_balance_instance->amount = $last_update['accural_balance'];
+                            $ending_balance_instance->total_credit = $last_update['total_accural_balance_credit'];
+                            $ending_balance_instance->total_debit = $last_update['total_accural_balance_debit'];
+                            $ending_balance_instance->create();
+                        }
+                        elseif ($transaction_method == "cash_equivalent"){
+                            $ending_balance_instance->transaction_method = "cash_equivalent";
+                            $ending_balance_instance->amount = $last_update['cash_equivalent_balance'];
+                            $ending_balance_instance->total_credit = $last_update['total_cash_equivalent_balance_credit'];
+                            $ending_balance_instance->total_debit = $last_update['total_cash_equivalent_balance_debit'];
+                            $ending_balance_instance->create();
+                        }
+                        elseif ($transaction_method == "cash"){
+                            $ending_balance_instance->transaction_method = "cash";
+                            $ending_balance_instance->amount = $last_update['cash_balance'];
+                            $ending_balance_instance->total_credit = $last_update['total_cash_balance_credit'];
+                            $ending_balance_instance->total_debit = $last_update['total_cash_balance_debit'];
+                            $ending_balance_instance->create();
+                        }
+
+                    }
+                }
+            }
+        }
+
+    }
+
+    public function execute(){
+        $debugger = new Debugger();
+        $this->get_process_helping_data();
+        $this->prepare_accounts_data();
+        new MysqlTransaction(function ($transaction) use(&$debugger){
+            $this->insert_accounts();
+            $this->assign_accounts_last_updates();
+            $this->change_accounts_last_updates();
+            $this->insert_accounts_ending_balances();
+
+            /// if any exception not fire
+            $transaction->status = 1;
+            $debugger->status = 1;
+
+        },function ($transaction) use(&$debugger){
+            $debugger->add_error($transaction->error);
+        },$this->assistant->crud->connection);
+
+        return $debugger;
+    }
 
 }
 
