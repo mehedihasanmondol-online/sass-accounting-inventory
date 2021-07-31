@@ -1030,7 +1030,7 @@ altair_documents  = {
                                                 Models.custom_selectize(".document-return-service-unit");
                                             }
                                             else{
-                                                Models.notify("Document data not found");
+                                                Models.notify("DocumentType data not found");
                                             }
                                         },["'"+value+"'",true]);
                                     }
@@ -1092,7 +1092,7 @@ altair_documents  = {
 
                                             }
                                             else{
-                                                Models.notify("Document data not found");
+                                                Models.notify("DocumentType data not found");
                                             }
                                         },["'"+value+"'"]);
                                     }

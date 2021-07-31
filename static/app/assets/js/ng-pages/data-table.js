@@ -1295,7 +1295,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"member_id",
-                                    name:"Document id"
+                                    name:"DocumentType id"
                                 },
                                 {
                                     label:"type_option_name",

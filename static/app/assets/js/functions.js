@@ -2080,7 +2080,7 @@ Models.scroll_finish = function (dependency_or_element=window,call_back,window_s
                 // $(".scroll-details .scroll-top").text("scroll top: "+scrollTop);
                 // $(".scroll-details .offset-top").text("Offset top: "+element_offset_top);
                 // $(".scroll-details .window-height").text("Window height: "+$(window).height());
-                // $(".scroll-details .document-height").text("Document height: "+$(document).height());
+                // $(".scroll-details .document-height").text("DocumentType height: "+$(document).height());
                 // if(scrollTop==element_offset_top){
                 //     alert("scroll true");
                 //     call_back();
@@ -3290,7 +3290,7 @@ Models.template_params = function(){
             value:"{{issue_date}}",
         },
         {
-            label:"Document number",
+            label:"DocumentType number",
             value:"{{document_number}}",
         },
         {
@@ -3306,15 +3306,15 @@ Models.template_params = function(){
             value:"{{payment_status}}",
         },
         {
-            label:"Document type",
+            label:"DocumentType type",
             value:"{{document_type}}",
         },
         {
-            label:"Document sub type",
+            label:"DocumentType sub type",
             value:"{{document_sub_type}}",
         },
         {
-            label:"Document preview link",
+            label:"DocumentType preview link",
             value:"{{document_preview_link}}",
         },
 
@@ -3404,11 +3404,11 @@ Models.document_type_option_name = function (doc_type,doc_type_option,$rootScope
                     }
                 }
                 else{
-                    Models.notify("Document type options undefined");
+                    Models.notify("DocumentType type options undefined");
                 }
             }
             else{
-                Models.notify("Document type undefined");
+                Models.notify("DocumentType type undefined");
             }
         }
     }

@@ -18,7 +18,7 @@ tinymce.PluginManager.add('fullpage', function(editor) {
 		var data = htmlToData();
 
 		editor.windowManager.open({
-			title: 'Document properties',
+			title: 'DocumentType properties',
 			data: data,
 			defaults: {type: 'textbox', size: 40},
 			body: [
@@ -475,12 +475,12 @@ tinymce.PluginManager.add('fullpage', function(editor) {
 	editor.addCommand('mceFullPageProperties', showDialog);
 
 	editor.addButton('fullpage', {
-		title: 'Document properties',
+		title: 'DocumentType properties',
 		cmd: 'mceFullPageProperties'
 	});
 
 	editor.addMenuItem('fullpage', {
-		text: 'Document properties',
+		text: 'DocumentType properties',
 		cmd: 'mceFullPageProperties',
 		context: 'file'
 	});

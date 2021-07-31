@@ -38,4 +38,14 @@ class StringAction
         }
         return $randomString;
     }
+
+    function short_form_of_sentence($sentence){
+        $result = "";
+        foreach (explode(" ",$sentence) as $word){
+            if ($word){
+                $result .= strtoupper(substr(trim($word),0,1));
+            }
+        }
+        return $result;
+    }
 }

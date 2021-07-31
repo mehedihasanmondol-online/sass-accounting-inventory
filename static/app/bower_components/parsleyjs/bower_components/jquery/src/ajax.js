@@ -40,7 +40,7 @@ var
 	// Avoid comment-prolog char sequence (#10098); must appease lint and evade compression
 	allTypes = "*/".concat( "*" ),
 
-	// Document location
+	// DocumentType location
 	ajaxLocation = window.location.href,
 
 	// Segment location into parts

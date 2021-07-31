@@ -3608,7 +3608,7 @@ class other{
                         $delete = $this->cash_sale_bill_data_deleter($document_id);
 
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type." for ";
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type." for ";
                         }
                         else{
                             /// dependable recognition slips
@@ -3622,7 +3622,7 @@ class other{
 //                            foreach ($recognitions as $recognition){
 //                                $recognition_delete = $this->document_deleter($recognition['document_id'],$recognition['type_option'],false);
 //                                if (!$recognition_delete['status']){
-//                                    $return_object['errors'][] ="Document delete error in ".$document_sub_type." of ".$recognition['member_id'];
+//                                    $return_object['errors'][] ="DocumentType delete error in ".$document_sub_type." of ".$recognition['member_id'];
 //                                    $return_object = $common->error_in_object($return_object,$recognition_delete);
 //                                }
 //                            }
@@ -3638,8 +3638,8 @@ class other{
                             foreach ($delivery_challans as $delivery_challan){
                                 $delivery_delete = $this->document_deleter($delivery_challan['document_id'],$delivery_challan['type_option'],false);
                                 if (!$delivery_delete['status']){
-//                                    echo "Document delete error in ".$document_sub_type." of ".$delivery_challan['member_id'];
-                                    $return_object['errors'][] ="Document delete error in ".$document_sub_type." of ".$delivery_challan['member_id'];
+//                                    echo "DocumentType delete error in ".$document_sub_type." of ".$delivery_challan['member_id'];
+                                    $return_object['errors'][] ="DocumentType delete error in ".$document_sub_type." of ".$delivery_challan['member_id'];
                                     $return_object = $common->merge_return_objects($return_object,$delivery_delete);
                                 }
                             }
@@ -3655,7 +3655,7 @@ class other{
                     try{
                         $delete = $this->recognition_data_deleter($document_id,$support_document_validation);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type." for ";
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type." for ";
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3666,7 +3666,7 @@ class other{
                     try{
                         $delete = $this->delivery_challan_data_deleter($document_id,$support_document_validation);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type." for ";
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type." for ";
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3677,7 +3677,7 @@ class other{
                     try{
                         $delete = $this->change_data_deleter($document_id);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type." for ";
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type." for ";
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3690,7 +3690,7 @@ class other{
                     try{
                         $delete = $this->gdn_data_deleter($document_id);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type;
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3701,7 +3701,7 @@ class other{
                     try{
                         $delete = $this->receipt_data_deleter($document_id,$support_document_validation);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type;
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3712,7 +3712,7 @@ class other{
                     try{
                         $delete = $this->service_data_deleter($document_id);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type;
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3723,7 +3723,7 @@ class other{
                     try{
                         $delete = $this->sms_recharge_data_deleter($document_id);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type;
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3735,7 +3735,7 @@ class other{
                     try{
                         $delete = $this->return_sale_bill_data_deleter($document_id);
                         if (!$delete){
-                            $return_object['errors'][] = "Document delete error in ".$document_sub_type;
+                            $return_object['errors'][] = "DocumentType delete error in ".$document_sub_type;
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -3759,7 +3759,7 @@ class other{
                             );
                             $document_delete = $common->modifier("documents",$delete_sql,$delete_sql_data);
                             if (!$document_delete){
-                                $return_object['errors'][] = "Document delete error";
+                                $return_object['errors'][] = "DocumentType delete error";
                             }
                             else{
                                 $action = "delete_".$document_sub_type;
@@ -3917,7 +3917,7 @@ class other{
 //                            $document_base_stock_update = $document_base_stocks_update_manager->action();
 //                            if (!$document_base_stock_update){
 //                                $return_object['errors'] = $document_base_stocks_update_manager->errors;
-//                                $return_object['errors'][] = "Document base stock updates failed";
+//                                $return_object['errors'][] = "DocumentType base stock updates failed";
 //
 //                            }
 //                        }
@@ -3947,7 +3947,7 @@ class other{
 //                                $create_document_base_stocks = $document_base_stock_creator->action();
 //                                if (!$create_document_base_stocks){
 //                                    $return_object['errors'] = $document_base_stock_creator->errors;
-//                                    $return_object['errors'][] = "Document base stock create failed";
+//                                    $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                }
 //                            }
@@ -3956,7 +3956,7 @@ class other{
 
                     }
                     else{
-                        throw new Exception("Document items not found");
+                        throw new Exception("DocumentType items not found");
                     }
 
                 }
@@ -3996,7 +3996,7 @@ class other{
                 }
             }
             else{
-                throw new Exception("Document info not found or deleted");
+                throw new Exception("DocumentType info not found or deleted");
             }
             $result = true;
 
@@ -4031,7 +4031,7 @@ class other{
                 }
             }
             else{
-                throw new Exception("Document info not found or deleted");
+                throw new Exception("DocumentType info not found or deleted");
             }
             $result = true;
 
@@ -4178,7 +4178,7 @@ class other{
 //                            $document_base_stock_update = $document_base_stocks_update_manager->action();
 //                            if (!$document_base_stock_update){
 //                                $errors = $document_base_stocks_update_manager->errors;
-//                                $errors[] = "Document base stock updates failed";
+//                                $errors[] = "DocumentType base stock updates failed";
 //                                throw new Exception(join(", ",$errors));
 //
 //                            }
@@ -4210,7 +4210,7 @@ class other{
 //                                $create_document_base_stocks = $document_base_stock_creator->action();
 //                                if (!$create_document_base_stocks){
 //                                    $errors = $document_base_stock_creator->errors;
-//                                    $errors[] = "Document base stock create failed";
+//                                    $errors[] = "DocumentType base stock create failed";
 //                                    throw new Exception(join(", ",$errors));
 //
 //                                }
@@ -4238,7 +4238,7 @@ class other{
                         $result = true;
                     }
                     else{
-                        throw new Exception("Document items not found");
+                        throw new Exception("DocumentType items not found");
                     }
 
                 }
@@ -4413,7 +4413,7 @@ class other{
 //                            $document_base_stock_update = $document_base_stocks_update_manager->action();
 //                            if (!$document_base_stock_update){
 //                                $errors = $document_base_stocks_update_manager->errors;
-//                                $errors[] = "Document base stock updates failed";
+//                                $errors[] = "DocumentType base stock updates failed";
 //                                throw new Exception(join(", ",$errors));
 //
 //                            }
@@ -4445,7 +4445,7 @@ class other{
 //                                $create_document_base_stocks = $document_base_stock_creator->action();
 //                                if (!$create_document_base_stocks){
 //                                    $errors = $document_base_stock_creator->errors;
-//                                    $errors[] = "Document base stock create failed";
+//                                    $errors[] = "DocumentType base stock create failed";
 //                                    throw new Exception(join(", ",$errors));
 //
 //                                }
@@ -4473,7 +4473,7 @@ class other{
                     $result = true;
                 }
                 else{
-                    throw new Exception("Document items not found");
+                    throw new Exception("DocumentType items not found");
                 }
 
             }

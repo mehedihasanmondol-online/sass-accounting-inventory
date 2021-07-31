@@ -156,7 +156,7 @@ zip.generate({
 
 
 ```js
-//This example will Generate a Open Document Spreasheet, with the correct mime type
+DocumentType
 var zip = new JSZip();
 zip.file("mimetype", "application/vnd.oasis.opendocument.spreadsheet");
 var conf2 = zip.folder("Configurations2");

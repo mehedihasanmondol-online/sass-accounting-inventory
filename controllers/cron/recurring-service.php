@@ -169,7 +169,7 @@
                     $new_documents = $multiple_document_manager->action();
                     if (!$new_documents){
                         $return_object['errors'] = $multiple_document_manager->errors;
-                        $return_object['errors'][] = "Document ids not generated";
+                        $return_object['errors'][] = "DocumentType ids not generated";
                     }
                     else{
                         $new_services = array();
@@ -236,7 +236,7 @@
                                     $document_type_info = $common->initial_data->document_source("service");
                                     // bonus type option key for new referral item for this recurring service
                                     if (!$document_type_info){
-                                        $return_object['errors'][] = "Document type info not found";
+                                        $return_object['errors'][] = "DocumentType type info not found";
                                     }
                                     else{
                                         $type_options = $document_type_info['options'];

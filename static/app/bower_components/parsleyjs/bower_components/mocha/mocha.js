@@ -12390,7 +12390,7 @@ mocha.run = function(fn){
   if (query.invert) mocha.invert();
 
   return Mocha.prototype.run.call(mocha, function(err){
-    // The DOM Document is not available in Web Workers.
+    // The DOM DocumentType is not available in Web Workers.
     var document = global.document;
     if (document && document.getElementById('mocha') && options.noHighlighting !== true) {
       Mocha.utils.highlightTags('code');

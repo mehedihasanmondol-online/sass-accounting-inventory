@@ -1602,11 +1602,11 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                                             this.removeOption("return_bill_delete");
                                         }
                                         else{
-                                            Models.notify("Document type options undefined");
+                                            Models.notify("DocumentType type options undefined");
                                         }
                                     }
                                     // else{
-                                    //     Models.notify("Document type undefined");
+                                    //     Models.notify("DocumentType type undefined");
                                     // }
                                 }
                             }
@@ -2097,7 +2097,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                                 },
 
                                 {
-                                    label:"Document id",
+                                    label:"DocumentType id",
                                     value:"document_member_id"
                                 },
                                 {
@@ -2140,7 +2140,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                                 },
 
                                 {
-                                    label:"Document id",
+                                    label:"DocumentType id",
                                     value:"document_member_id"
                                 },
                                 {
@@ -2164,7 +2164,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                                     value:"date_search"
                                 },
                                 {
-                                    label:"Document id",
+                                    label:"DocumentType id",
                                     value:"document_member_id"
                                 },
                                 {
@@ -2731,7 +2731,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
 
                     }
                     else{
-                        Models.notify("Document sub type undefined");
+                        Models.notify("DocumentType sub type undefined");
                     }
                 });
 
@@ -3177,7 +3177,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
 
                     }
                     else{
-                        Models.notify("Document sub type undefined");
+                        Models.notify("DocumentType sub type undefined");
                     }
                 });
 
@@ -19718,7 +19718,7 @@ app.controller("data_table",['$scope','$http','$rootScope','service','$location'
             $scope.table_columns_format = [
                 {
                     label:"member_id",
-                    name:"Document id"
+                    name:"DocumentType id"
                 },
                 {
                     label:"type_option_name",

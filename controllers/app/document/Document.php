@@ -2,75 +2,78 @@
 /**
  * Created by PhpStorm.
  * User: bizca
- * Date: 7/7/2021
- * Time: 7:48 PM
+ * Date: 7/31/2021
+ * Time: 10:21 AM
  */
-use ArrayQuery\QueryBuilder;
+
 class Document
 {
+    public $model;
+    public $assistant;
 
-    public $document_types = array();
-    public $document_type_options = array();
-    public $document_elements = array();
-    public function __construct()
+    use \App\Document\Model\DocumentTrait;
+
+    public function __construct($connection=null)
     {
-        $this->document_types[] = (new InvoiceType())->get_meta();
-        $this->document_types[] = (new ReceiptType())->get_meta();
-        $this->document_types[] = (new OpeningBalanceType())->get_meta();
-        $this->document_types[] = (new ManufactureType())->get_meta();
-        $this->document_types[] = (new RequisitionType())->get_meta();
-        $this->document_types[] = (new BillType())->get_meta();
+        $this->model = new App\Document\Model\Document();
+        $this->assistant = new CommonAssistant($connection);
     }
 
-    public function get_type_options(){
-        foreach ($this->document_types as $document_type){
-            foreach ($document_type['options'] as $type_option){
-                $name = $document_type['name']." ".$type_option['name'];
-                $this->document_type_options[] = (new DocumentTypeOptionMetaCreator($name,$type_option['id'],$document_type['id']))->get_meta();
-            }
-        }
-        return $this->document_type_options;
+    public function create(){
+        //save document
+        $this->assistant->crud->creator("documents",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+        $this->id = $this->assistant->crud->last_insert_id();
     }
 
-    public function get_document_elements(){
-        foreach ($this->document_types as $document_type){
-            foreach ($document_type['options'] as $type_option){
-                $name = $document_type['name']." ".$type_option['name'];
-                foreach ($type_option['options'] as $element){
-                    $name = $document_type['name']." > ".$type_option['name']." > ".$element['name'];
-                    $this->document_elements[] = (new DocumentElementMetaCreator($name,$element['id'],$type_option['id'],$document_type['id']))->get_meta();
-                }
-
-            }
-        }
-        return $this->document_elements;
-    }
-
-
-
-    function document_type_option_name($document_type,$type_option){
-        $result = "";
+    public function create_document($document_type_id,$document_type_option_id){
         $array_instance = new ArrayAction();
-        $document_type_info = $this->document_types($document_type);
-        if ($document_type_info){
-            $options = $document_type_info['options'];
-            $keys = array(
-                "label"=> $type_option
-            );
-            $option_info = $array_instance->filter_in_array($options,$keys,false);
-            if ($option_info){
-                $result = $option_info['name'];
-            }
+        $string_instance = new StringAction();
+
+        $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+        $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+
+        $prefix = "";
+        $id_type_name = $document_type_id.$document_type_option_id;
+        $document_type_info = null;
+        if ($document_type_id == 1){
+            $document_type_info = (new InvoiceType())->get_meta();
         }
-        return $result;
-    }
-    function document_type_name($document_type){
-        $result = "";
-        $document_type_info = $this->document_types($document_type);
+        elseif($document_type_id == 2){
+            $document_type_info = (new BillType())->get_meta();
+        }
+        elseif($document_type_id == 3){
+            $document_type_info = (new RequisitionType())->get_meta();
+        }
+        elseif($document_type_id == 4){
+            $document_type_info = (new ManufactureType())->get_meta();
+        }
+        elseif($document_type_id == 5){
+            $document_type_info = (new ReceiptType())->get_meta();
+        }
+        elseif($document_type_id == 6){
+            $document_type_info = (new OpeningBalanceType())->get_meta();
+        }
+
+
         if ($document_type_info){
+
             $name = $document_type_info['name'];
-            $result = $name;
+            $type_option = $array_instance->query_in_array($document_type_info['options'],array(
+                'id' => $document_type_option_id
+            ));
+            if ($type_option){
+                $name .= $type_option['name'];
+            }
+            $prefix = $string_instance->short_form_of_sentence($name);
         }
-        return $result;
+
+        /// new member id prefix add dynamically
+        $member_id_maker_instance->member_id_prefix[$id_type_name] = $prefix;
+
+        $id_maker_instance->create("document",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_row_id(),$document_type_option_id);
+        $member_id_maker_instance->create($id_type_name,$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_row_id());
+        
+        return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
     }
 }

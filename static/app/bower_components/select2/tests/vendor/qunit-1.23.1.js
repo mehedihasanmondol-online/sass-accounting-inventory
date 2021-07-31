@@ -2046,7 +2046,7 @@ QUnit.dump = ( function() {
 			// This is the list of parsers, to modify them, use dump.setParser
 			parsers: {
 				window: "[Window]",
-				document: "[Document]",
+				document: "[DocumentType]",
 				error: function( error ) {
 					return "Error(\"" + error.message + "\")";
 				},

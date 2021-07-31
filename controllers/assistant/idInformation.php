@@ -95,6 +95,7 @@ class IdInformation
         /// option types maybe below
         //.. member_id,any user_id,
     }
+
     function id_type_option($type=''){
         //for ensure last update type is available
         $data=array(
@@ -135,9 +136,8 @@ class IdInformation
             "vendor" => "V",
             "customer" => "CR",
             "raw_item" => "R",
-            "cash_sale" => "CS",
-            "sale_return" => "SR",
-//                "collection" => "CL",
+
+
             "due_sale" => "DS",
             "gdn" => "GD",
             "cash_bill" => "CB",
@@ -176,19 +176,18 @@ class IdInformation
             "customer_vendor_stock_increment" => "CVSI",
             "recognition_slip" => "RNS",
             "sale_recognition" => "SRN",
-            "delivery_challan" => "DC",
+
             "stock_recognition" => "STRN",
             "stock_out_recognition" => "STORN",
             "damage_out" => "DO",
             "show_room" => "SOR",
-            "delivery_change" => "DCC",
-            "undelivered_cancel" => "UNC",
+
+
             "customer_controller" => "CC",
             "customer_order" => "CO",
             "wallet_recharge" => "WR",
             "courier" => "CRR",
             "prescription" => "PRN",
-
             "delivery_center" =>"D",
             "showroom" =>"S",
             "factory" =>"F",

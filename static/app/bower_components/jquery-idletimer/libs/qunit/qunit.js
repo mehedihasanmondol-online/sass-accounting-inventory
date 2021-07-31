@@ -1385,7 +1385,7 @@ QUnit.jsDump = (function() {
 		// This is the list of parsers, to modify them, use jsDump.setParser
 		parsers: {
 			window: '[Window]',
-			document: '[Document]',
+			document: '[DocumentType]',
 			error: '[ERROR]', //when no parser is found, shouldn't happen
 			unknown: '[Unknown]',
 			'null': 'null',

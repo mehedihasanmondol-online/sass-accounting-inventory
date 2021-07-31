@@ -1929,7 +1929,7 @@
                 "due_notification" => 0,
                 "service_notification_template" => "Service notification template",
                 "due_notification_template" => "Due notification template",
-                "document_created_template" => "Document created template",
+                "document_created_template" => "DocumentType created template",
                 "due_alert_template" => "Due alert template",
                 "payment_confirmation_template" => "Payment confirmation template",
                 "invoice_sms_template" => "Invoice sms template",
@@ -2442,7 +2442,7 @@
                 "messages" => array()
             );
             if (!$document_source_id){
-                $return_object['errors'][] = "Document source id undefined";
+                $return_object['errors'][] = "DocumentType source id undefined";
             }
             else{
                 try{
@@ -3073,13 +3073,13 @@
                 $document_type = $_REQUEST['document_type'];
             }
             else{
-                $return_object['errors'][] = "Document type undefined";
+                $return_object['errors'][] = "DocumentType type undefined";
             }
             if(isset($_REQUEST['type_option'])){
                 $type_option = $_REQUEST['type_option'];
             }
             else{
-                $return_object['errors'][] = "Document type option undefined";
+                $return_object['errors'][] = "DocumentType type option undefined";
             }
 
             //// search customization by keyword labels
@@ -7406,7 +7406,7 @@
                     $result = $total_info;
                 }
                 else{
-                    throw new Exception("Document info not found");
+                    throw new Exception("DocumentType info not found");
                 }
 
             }
@@ -11138,7 +11138,7 @@
 
                                     }
                                     else{
-                                        $return_object['errors'][] = "Document source info not found of $key";
+                                        $return_object['errors'][] = "DocumentType source info not found of $key";
                                     }
                                 }
                             }
@@ -11174,7 +11174,7 @@
                                         }
                                     }
                                     else{
-                                        $return_object['errors'][] = "Document source info not found";
+                                        $return_object['errors'][] = "DocumentType source info not found";
                                     }
                                 }
                             }
@@ -11227,7 +11227,7 @@
                                         }
                                     }
                                     else{
-                                        $return_object['errors'][] = "Document source info not found of $key";
+                                        $return_object['errors'][] = "DocumentType source info not found of $key";
                                     }
                                 }
                             }
@@ -13359,8 +13359,8 @@
                 }
                 if ($document_sub_type){
                     $document_type_option_name = $this->initial_data->document_type_option_name($document_type,$document_sub_type);
-                    $report_info .= "<p>Document type: ".$document_type_option_name;
-                    $report_info_array[] = "Document type: ".$document_type_option_name;
+                    $report_info .= "<p>DocumentType type: ".$document_type_option_name;
+                    $report_info_array[] = "DocumentType type: ".$document_type_option_name;
                 }
                 if ($document_sub_type){
                     $report_info .= "<p>Status type: ".$common->readable_text($status_type);

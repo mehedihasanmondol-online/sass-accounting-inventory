@@ -1466,7 +1466,7 @@
             else {
                 $invoice_bill_data = $validation['data'];
                 if (!$invoice_bill_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $invoice_bill_data['document_type'];
@@ -1790,7 +1790,7 @@
 //                                                    $create_document_base_stocks = $document_base_stock_creator->action();
 //                                                    if (!$create_document_base_stocks){
 //                                                        $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                        $return_object['errors'][] = "Document base stock create failed";
+//                                                        $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                                    }
 //
@@ -1808,7 +1808,7 @@
 //                                                    $update_document_base_stocks = $document_base_stock_update_manager->action();
 //                                                    if (!$update_document_base_stocks){
 //                                                        $return_object['errors'] = $document_base_stock_update_manager->errors;
-//                                                        $return_object['errors'][] = "Document base stock update failed";
+//                                                        $return_object['errors'][] = "DocumentType base stock update failed";
 //
 //                                                    }
 //                                                }
@@ -2248,7 +2248,7 @@
                             }
 
                         }catch (Exception $exception){
-                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                            $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                         }
                     }
                     else{
@@ -2297,7 +2297,7 @@
             else {
                 $invoice_bill_data = $validation['data'];
                 if (!$invoice_bill_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $invoice_bill_data['document_type'];
@@ -2592,7 +2592,7 @@
                             }
 
                         }catch (Exception $exception){
-                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                            $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                         }
                     }
                     else{
@@ -2880,7 +2880,7 @@
                         }
 
                     }catch (Exception $exception){
-                        $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                        $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                     }
                 }
             }
@@ -4035,7 +4035,7 @@
                                 }
                             }
                             else{
-                                $return_object['errors'][] = "Document create failed";
+                                $return_object['errors'][] = "DocumentType create failed";
                             }
                         }catch (Exception $exception){
                             $return_object['errors'][] = $exception->getMessage();
@@ -5095,7 +5095,7 @@
             else {
                 $manufacture_data = $validation['data'];
                 if (!$manufacture_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $manufacture_data['document_type'];
@@ -5231,7 +5231,7 @@
                                                     $create_document_base_stocks = $document_base_stock_creator->action();
                                                     if (!$create_document_base_stocks){
                                                         $return_object['errors'] = $document_base_stock_creator->errors;
-                                                        $return_object['errors'][] = "Document base stock create failed";
+                                                        $return_object['errors'][] = "DocumentType base stock create failed";
 
                                                     }
 
@@ -5246,7 +5246,7 @@
                                                     $update_document_base_stocks = $document_base_stock_update_manager->action();
                                                     if (!$update_document_base_stocks){
                                                         $return_object['errors'] = $document_base_stock_update_manager->errors;
-                                                        $return_object['errors'][] = "Document base stock update failed";
+                                                        $return_object['errors'][] = "DocumentType base stock update failed";
 
                                                     }
 
@@ -5468,7 +5468,7 @@
                                 }
 
                             }catch (Exception $exception){
-                                $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                                $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                             }
                         }
                         else{
@@ -5797,7 +5797,7 @@
             else {
                 $receipt_data = $validation['data'];
                 if (!$receipt_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $receipt_data['document_type'];
@@ -5970,7 +5970,7 @@
                             }
 
                         }catch (Exception $exception){
-                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                            $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                         }
 
                     }catch (Exception $exception){
@@ -6019,7 +6019,7 @@
             else {
                 $service_data = $validation['data'];
                 if (!$service_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $service_data['document_type'];
@@ -6229,7 +6229,7 @@
                             }
 
                         }catch (Exception $exception){
-                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                            $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                         }
 
                     }catch (Exception $exception){
@@ -6309,7 +6309,7 @@
             else {
                 $sms_data = $validation['data'];
                 if (!$sms_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $sms_data['document_type'];
@@ -6444,7 +6444,7 @@
                         }
 
                     }catch (Exception $exception){
-                        $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                        $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                     }
                 }
             }
@@ -6999,7 +6999,7 @@
                                                     $document_base_stock_update = $document_base_stocks_update_manager->action();
                                                     if (!$document_base_stock_update){
                                                         $return_object['errors'] = $document_base_stocks_update_manager->errors;
-                                                        $return_object['errors'][] = "Document base stock updates failed";
+                                                        $return_object['errors'][] = "DocumentType base stock updates failed";
 
                                                     }
                                                     /// create new document base stocks
@@ -7007,7 +7007,7 @@
                                                     $create_document_base_stocks = $document_base_stock_creator->action();
                                                     if (!$create_document_base_stocks){
                                                         $return_object['errors'] = $document_base_stock_creator->errors;
-                                                        $return_object['errors'][] = "Document base stock create failed";
+                                                        $return_object['errors'][] = "DocumentType base stock create failed";
 
                                                     }
 
@@ -7148,7 +7148,7 @@
                             }
                             else{
                                 $return_object['errors'] = $new_documents_manager->errors;
-                                $return_object['errors'][] = "Document ids not generated";
+                                $return_object['errors'][] = "DocumentType ids not generated";
                             }
                         }
                         else{
@@ -7648,7 +7648,7 @@
 //                                                                $create_document_base_stocks = $document_base_stock_creator->action();
 //                                                                if (!$create_document_base_stocks){
 //                                                                    $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                                    $return_object['errors'][] = "Document base stock create failed";
+//                                                                    $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                                                }
 
@@ -7663,7 +7663,7 @@
 //                                                                $update_document_base_stocks = $document_base_stock_update_manager->action();
 //                                                                if (!$update_document_base_stocks){
 //                                                                    $return_object['errors'] = $document_base_stock_update_manager->errors;
-//                                                                    $return_object['errors'][] = "Document base stock update failed";
+//                                                                    $return_object['errors'][] = "DocumentType base stock update failed";
 //
 //                                                                }
 
@@ -7792,7 +7792,7 @@
                                     }
                                     else{
                                         $return_object['errors'] = $new_documents_manager->errors;
-                                        $return_object['errors'][] = "Document ids not generated";
+                                        $return_object['errors'][] = "DocumentType ids not generated";
                                     }
                                 }
                                 else{
@@ -8045,7 +8045,7 @@
 //                                                            $document_base_stock_update = $document_base_stocks_update_manager->action();
 //                                                            if (!$document_base_stock_update){
 //                                                                $return_object['errors'] = $document_base_stocks_update_manager->errors;
-//                                                                $return_object['errors'][] = "Document base stock updates failed";
+//                                                                $return_object['errors'][] = "DocumentType base stock updates failed";
 //
 //                                                            }
 //
@@ -8063,7 +8063,7 @@
 //                                                            $create_document_base_stocks = $document_base_stock_creator->action();
 //                                                            if (!$create_document_base_stocks){
 //                                                                $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                                $return_object['errors'][] = "Document base stock create failed";
+//                                                                $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                                            }
 //                                                        }
@@ -8444,7 +8444,7 @@
                             }
                         }
                         else{
-                            $return_object['errors'][] = "Document update failed";
+                            $return_object['errors'][] = "DocumentType update failed";
                         }
                     }catch (Exception $exception){
                         $return_object['errors'][] = $exception->getMessage();
@@ -8657,13 +8657,13 @@
                 $document_type = $_REQUEST['document_type'];
             }
             else{
-                $return_object['errors'][] = "Document type undefined";
+                $return_object['errors'][] = "DocumentType type undefined";
             }
             if (isset($_REQUEST['document_sub_type'])){
                 $document_type_option = $_REQUEST['document_sub_type'];
             }
             else{
-                $return_object['errors'][] = "Document type option undefined";
+                $return_object['errors'][] = "DocumentType type option undefined";
             }
             if ($common->error_in_object($return_object)){
                 return $return_object;
@@ -8904,7 +8904,7 @@
                         }
                     }
                     else{
-                        $return_object['errors'][] = "Document info empty";
+                        $return_object['errors'][] = "DocumentType info empty";
                     }
                 }catch (Exception $exception){
                     $return_object['errors'][] = $exception->getMessage();
@@ -9771,7 +9771,7 @@
 //                                            $create_document_base_stocks = $document_base_stock_creator->action();
 //                                            if (!$create_document_base_stocks){
 //                                                $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                $return_object['errors'][] = "Document base stock create failed";
+//                                                $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                            }
 
@@ -9820,7 +9820,7 @@
 
                                         }
                                         else{
-                                            $return_object['errors'][] = "Document create fail";
+                                            $return_object['errors'][] = "DocumentType create fail";
                                         }
                                     }catch (Exception $exception){
                                         $return_object['errors'][] = $exception->getMessage();
@@ -10167,13 +10167,13 @@
 //                                            $create_document_base_stocks = $document_base_stock_creator->action();
 //                                            if (!$create_document_base_stocks){
 //                                                $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                $return_object['errors'][] = "Document base stock create failed";
+//                                                $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                            }
 
                                         }
                                         else{
-                                            $return_object['errors'][] = "Document create fail";
+                                            $return_object['errors'][] = "DocumentType create fail";
                                         }
                                     }catch (Exception $exception){
                                         $return_object['errors'][] = $exception->getMessage();
@@ -10391,7 +10391,7 @@
 //                                            $create_document_base_stocks = $document_base_stock_creator->action();
 //                                            if (!$create_document_base_stocks){
 //                                                $return_object['errors'] = $document_base_stock_creator->errors;
-//                                                $return_object['errors'][] = "Document base stock create failed";
+//                                                $return_object['errors'][] = "DocumentType base stock create failed";
 //
 //                                            }
 
@@ -10440,7 +10440,7 @@
 
                                         }
                                         else{
-                                            $return_object['errors'][] = "Document create fail";
+                                            $return_object['errors'][] = "DocumentType create fail";
                                         }
                                     }catch (Exception $exception){
                                         $return_object['errors'][] = $exception->getMessage();
@@ -11927,7 +11927,7 @@
                 );
                 $document_info = $this->retriever->get_document($document_id,$document_type_option,$document_type);
                 if (!$document_info){
-                    $return_object['errors'][] = "Document info not found";
+                    $return_object['errors'][] = "DocumentType info not found";
                 }
 
                 $template_maker = new Mustache_Engine(array(
@@ -11963,7 +11963,7 @@
                 try{
                     $send_mail = $common->mail_sender($from_info,$to_info,$subject,$message);
                     if (!$send_mail){
-                        $return_object['errors'][] = "Document mail send fail";
+                        $return_object['errors'][] = "DocumentType mail send fail";
                     }
                     else{
                         $return_object['status'] = 1;

@@ -6,9 +6,9 @@
  * Time: 12:23 AM
  */
 
-class OpeningBalanceType implements DocumentMeta
+class OpeningBalanceType implements DocumentTypeMeta
 {
-    use DocumentMetaTrait;
+    use DocumentTypeMetaTrait;
     public function __construct()
     {
         $this->set_document_meta("Opening balance",6);

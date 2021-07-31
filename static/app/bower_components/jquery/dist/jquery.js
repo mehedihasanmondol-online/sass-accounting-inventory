@@ -768,7 +768,7 @@ function Sizzle( selector, context, results, seed ) {
 				// ID selector
 				if ( (m = match[1]) ) {
 
-					// Document context
+					// DocumentType context
 					if ( nodeType === 9 ) {
 						if ( (elem = context.getElementById( m )) ) {
 
@@ -1301,7 +1301,7 @@ setDocument = Sizzle.setDocument = function( node ) {
 	/* Sorting
 	---------------------------------------------------------------------- */
 
-	// Document order sorting
+	// DocumentType order sorting
 	sortOrder = hasCompare ?
 	function( a, b ) {
 
@@ -1469,7 +1469,7 @@ Sizzle.error = function( msg ) {
 };
 
 /**
- * Document sorting and removing duplicates
+ * DocumentType sorting and removing duplicates
  * @param {ArrayLike} results
  */
 Sizzle.uniqueSort = function( results ) {
@@ -5586,7 +5586,7 @@ var iframe,
 /**
  * Retrieve the actual display of a element
  * @param {String} name nodeName of the element
- * @param {Object} doc Document object
+ * @param {Object} doc DocumentType object
  */
 
 // Called only from within defaultDisplay

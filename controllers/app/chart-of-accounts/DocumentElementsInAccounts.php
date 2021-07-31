@@ -114,7 +114,7 @@ class DocumentElementsInAccounts
         $this->account_ids = $_REQUEST['account_ids'] ?? $this->account_ids;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
 
-        $document_elements = (new Document())->get_document_elements();
+        $document_elements = (new DocumentType())->get_document_elements();
         $array_instance = new ArrayAction();
         foreach ($this->element_ids as $index => $element_id){
             $account_id = $this->account_ids[$index] ?? 0;

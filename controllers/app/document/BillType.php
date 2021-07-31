@@ -6,9 +6,9 @@
  * Time: 11:31 PM
  */
 
-class BillType implements DocumentMeta
+class BillType implements DocumentTypeMeta
 {
-    use DocumentMetaTrait;
+    use DocumentTypeMetaTrait;
     public function __construct()
     {
         $this->set_document_meta("Bill",2);

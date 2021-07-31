@@ -6,9 +6,9 @@
  * Time: 12:19 PM
  */
 
-class InvoiceType implements DocumentMeta
+class InvoiceType implements DocumentTypeMeta
 {
-    use DocumentMetaTrait;
+    use DocumentTypeMetaTrait;
     public function __construct()
     {
         $this->set_document_meta("Invoice",1);

@@ -6,9 +6,9 @@
  * Time: 12:02 AM
  */
 
-class ManufactureType implements DocumentMeta
+class ManufactureType implements DocumentTypeMeta
 {
-    use DocumentMetaTrait;
+    use DocumentTypeMetaTrait;
     public function __construct()
     {
         $this->set_document_meta("Manufacture",4);

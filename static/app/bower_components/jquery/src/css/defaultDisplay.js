@@ -16,7 +16,7 @@ var iframe,
 /**
  * Retrieve the actual display of a element
  * @param {String} name nodeName of the element
- * @param {Object} doc Document object
+ * @param {Object} doc DocumentType object
  */
 
 // Called only from within defaultDisplay

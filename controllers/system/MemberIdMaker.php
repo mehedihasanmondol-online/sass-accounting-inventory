@@ -10,19 +10,22 @@ class MemberIdMaker
 {
     public $generated_id = "";
     public $assistant;
+    public $member_id_prefix;
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
-    }
-    public function create($id_type_name,$user_row_id,$device,$extra_option=null){
+
         $id_information = new IdInformation();
+        $this->member_id_prefix = $id_information->member_id_prefix();
+    }
+    public function create($id_type_name,$user_row_id,$device){
+
         $last_update_instance = new LastUpdate($this->assistant->crud->connection);
         $last_update_instance->update_properties($id_type_name,"member_id",$user_row_id,$device);
         $next_amount = intval($last_update_instance->value) + 1;
         $last_update_instance->value = $next_amount;
 
-
-        $prefix = $id_information->member_id_prefix($id_type_name);
+        $prefix = $this->member_id_prefix[$id_type_name] ?? 0;
         if (!$prefix){
             throw new Exception("Member id prefix undefined");
         }

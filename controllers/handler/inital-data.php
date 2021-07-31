@@ -46,7 +46,7 @@
                 ),
                 array(
                     "id" => 17,
-                    "menu_name" => "Document source",
+                    "menu_name" => "DocumentType source",
                     "parent_id" => 1,
                     "link" => "document-source",
                     "icon" => "",
@@ -4367,19 +4367,19 @@
                     "icon" => "gavel",
                 ),
                 array(
-                    "name" => "Document authorize",
+                    "name" => "DocumentType authorize",
                     "label" => "document_authorize",
                     "icon" => "gavel",
                 ),
                 array(
-                    "name" => "Document check",
+                    "name" => "DocumentType check",
                     "label" => "document_check",
                     "icon" => "gavel",
                     "table" => "documents",
                     "column" => "id,document_id",
                 ),
                 array(
-                    "name" => "Document check update",
+                    "name" => "DocumentType check update",
                     "label" => "document_check_update",
                     "icon" => "create",
                     "table" => "documents",
@@ -4617,7 +4617,7 @@
                     "icon" => "share",
                 ),
                 array(
-                    "name" => "Document mail send",
+                    "name" => "DocumentType mail send",
                     "label" => "document_mail_send",
                     "icon" => "email",
                 ),

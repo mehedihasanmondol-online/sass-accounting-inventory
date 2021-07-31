@@ -2279,11 +2279,11 @@
                     );
                     $filter = $this->initial_data->filter_in_array($options,$filter_keys,false);
                     if (!$filter){
-                        throw new Exception("Document type option is invalid");
+                        throw new Exception("DocumentType type option is invalid");
                     }
                 }
                 else{
-                    throw new  Exception("Document type option undefined");
+                    throw new  Exception("DocumentType type option undefined");
                 }
 
             }
@@ -2295,11 +2295,11 @@
                     $result = $document_id;
                 }
                 else{
-                    throw new  Exception("Document id not generated");
+                    throw new  Exception("DocumentType id not generated");
                 }
 
             }catch (Exception $exception){
-                throw new Exception("Document id creator".$exception->getMessage());
+                throw new Exception("DocumentType id creator".$exception->getMessage());
             }
             return $result;
 
@@ -2328,11 +2328,11 @@
                     );
                     $filter = $this->initial_data->filter_in_array($options,$filter_keys,false);
                     if (!$filter){
-                        throw new Exception("Document type option is invalid");
+                        throw new Exception("DocumentType type option is invalid");
                     }
                 }
                 else{
-                    throw new  Exception("Document type option undefined");
+                    throw new  Exception("DocumentType type option undefined");
                 }
 
             }
@@ -2387,11 +2387,11 @@
                     );
                     $filter = $this->initial_data->filter_in_array($options,$filter_keys,false);
                     if (!$filter){
-                        throw new Exception("Document type option is invalid");
+                        throw new Exception("DocumentType type option is invalid");
                     }
                 }
                 else{
-                    throw new  Exception("Document type option undefined");
+                    throw new  Exception("DocumentType type option undefined");
                 }
 
             }
@@ -2481,11 +2481,11 @@
 
                 }
                 else{
-                    throw new  Exception("Document id not generated");
+                    throw new  Exception("DocumentType id not generated");
                 }
 
             }catch (Exception $exception){
-                throw new Exception("Document id creator".$exception->getMessage());
+                throw new Exception("DocumentType id creator".$exception->getMessage());
             }
 
             return $result;
@@ -2862,7 +2862,7 @@
 
                     }
                     else{
-                        throw new Exception("Document type name undefined");
+                        throw new Exception("DocumentType type name undefined");
                     }
 
                 }
@@ -3208,7 +3208,7 @@
                 $result = $map_sources;
             }
             else{
-                throw new Exception("Document type name undefined");
+                throw new Exception("DocumentType type name undefined");
             }
             return $result;
         }
@@ -3404,7 +3404,7 @@
                         }
                     }
                     else{
-                        throw new Exception("Document type name undefined");
+                        throw new Exception("DocumentType type name undefined");
                     }
 
                 }
@@ -3593,7 +3593,7 @@
 
                     }
                     else{
-                        throw new Exception("Document type name undefined");
+                        throw new Exception("DocumentType type name undefined");
                     }
 
                 }
@@ -4342,7 +4342,7 @@
                             $values = ":user_id,:document_type,:document_type_option,:type,:value,:active,:time";
                             $send = $this->creator("document_helpers",$columns,$values,$new_entries,true);
                             if (!$send){
-                                throw new Exception("Document helpers data not send");
+                                throw new Exception("DocumentType helpers data not send");
                             }
                             else{
                                 $result = true;
@@ -4447,7 +4447,7 @@
                 $document_info = $this->retriever("documents","*",$document_sql,$document_sql_data);
             }
             if (!$document_info){
-                throw new Exception("Document info not found of documents table");
+                throw new Exception("DocumentType info not found of documents table");
             }
             else{
                 $document_type = $document_info['type'];
@@ -4522,7 +4522,7 @@
                         try{
                             $change_status = $this->modifier("documents",$status_change_sql,$status_change_sql_data);
                             if (!$change_status){
-                                throw new Exception("Document payment status change failed");
+                                throw new Exception("DocumentType payment status change failed");
                             }
                         }catch (Exception $exception){
                             throw new Exception($exception->getMessage());
@@ -4545,7 +4545,7 @@
                 $document_info = $this->retriever("documents","*",$document_sql,$document_sql_data);
             }
             if (!$document_info){
-                throw new Exception("Document info not found of documents table");
+                throw new Exception("DocumentType info not found of documents table");
             }
             else{
                 $invoice_bill_items = $this->retriever("invoice_bill_items","*","where document_row_id = :document_row_id",array(
@@ -4595,7 +4595,7 @@
                     try{
                         $change_status = $this->modifier("documents",$status_change_sql,$status_change_sql_data);
                         if (!$change_status){
-                            throw new Exception("Document delivery status change failed");
+                            throw new Exception("DocumentType delivery status change failed");
                         }
                     }catch (Exception $exception){
                         throw new Exception($exception->getMessage());
@@ -4639,7 +4639,7 @@
                 $document_info = $this->retriever("documents","*",$document_sql,$document_sql_data);
             }
             if (!$document_info){
-                throw new Exception("Document info not found of documents table");
+                throw new Exception("DocumentType info not found of documents table");
             }
             else{
                 $recognition_slip_items = $this->retriever("recognition_slip_items","*","where document_row_id = :document_row_id",array(
@@ -4674,7 +4674,7 @@
                     try{
                         $change_status = $this->modifier("documents",$status_change_sql,$status_change_sql_data);
                         if (!$change_status){
-                            throw new Exception("Document delivery status change failed");
+                            throw new Exception("DocumentType delivery status change failed");
                         }
                     }catch (Exception $exception){
                         throw new Exception($exception->getMessage());
@@ -4930,7 +4930,7 @@
                                     }
                                 }
                                 else{
-                                    throw new Exception("Document info not found");
+                                    throw new Exception("DocumentType info not found");
                                 }
 
 
@@ -4959,7 +4959,7 @@
                                     }
                                 }
                                 else{
-                                    throw new Exception("Document info not found");
+                                    throw new Exception("DocumentType info not found");
                                 }
 
 
@@ -5263,7 +5263,7 @@
                                                         customer_vendors.email as user_email,customer_vendors.mobile as user_mobile";
                                                         $document_template_params_data = $this->retriever($table_name,$document_params_columns,$document_template_params_sql,$document_template_params_sql_data);
                                                         if (!$document_template_params_data){
-                                                            throw new Exception("Document params data not found");
+                                                            throw new Exception("DocumentType params data not found");
                                                         }
                                                         else{
                                                             $template_maker = new Mustache_Engine(array(
@@ -6905,17 +6905,17 @@
                 );
 
                 try{
-                    $last_document_amount = $last_amount_of_types['document'];
+                    $last_document_amount = $last_amount_of_types['DocumentType'];
                     $document_id = $common->document_id_maker($type,$type_option,$last_document_amount,$branch_id);
                     if ($document_id){
                         $document_entry[':document_id'] = $document_id;
                         $document_ids_for_join[] = "'".$document_id."'";
-                        $last_amount_of_types['document'] = $last_document_amount + 1;
+                        $last_amount_of_types['DocumentType'] = $last_document_amount + 1;
                     }
                     else{
                         $this->errors[] = "$sl no. document id not generated";
                     }
-                    $last_amount_of_types['document'] = $last_document_amount+1;
+                    $last_amount_of_types['DocumentType'] = $last_document_amount+1;
                 }catch (Exception $exception){
                     $this->errors[] = $exception->getMessage();
                 }
@@ -7942,7 +7942,7 @@
                 try{
                     $update = $common->modifier("document_base_stocks",$update_document_base_stocks_sql,$this->document_base_update_entries,true);
                     if (!$update){
-                        $this->errors[] = "Document base stock updates failed";
+                        $this->errors[] = "DocumentType base stock updates failed";
                     }
                     else{
                         $average_assign_manager = new multiple_branches_average_price_assign($this->average_price_assign_list,$common->connection);
@@ -7987,7 +7987,7 @@
             $common = new common($connection_object);
             $this->common = $common;
             if (!$list){
-                $this->errors[] = "Document base update entries list empty";
+                $this->errors[] = "DocumentType base update entries list empty";
             }
             else{
                 $document_base_update_entries = array();
@@ -8069,7 +8069,7 @@
         $common = new common($connection_object);
         $this->common = $common;
         if (!$list){
-            $this->errors[] = "Document base update entries list empty";
+            $this->errors[] = "DocumentType base update entries list empty";
         }
         else{
             $retriever = new retrieve($common->connection);
@@ -8348,7 +8348,7 @@
 
                                                 $filter_document_param = $common->filter_in_array($document_params,$document_param_filter_keys,false);
                                                 if (!$filter_document_param){
-                                                    $this->errors[] = "Document ($request_type) param ($request_type_option) not found for accounts manager";
+                                                    $this->errors[] = "DocumentType ($request_type) param ($request_type_option) not found for accounts manager";
                                                 }
                                                 else{
                                                     $account_model_key = $filter_document_param['account_model_key'];
@@ -8479,7 +8479,7 @@
                                                                         $payment_status = "";
                                                                         $document_filter_data = $common->filter_in_array($documents,$filter_keys,false);
                                                                         if (!$document_filter_data){
-                                                                            $this->errors[] = "Document filter data not found";
+                                                                            $this->errors[] = "DocumentType filter data not found";
                                                                         }
                                                                         else{
                                                                             try{
@@ -8512,7 +8512,7 @@
                                                                                 );
                                                                             }
                                                                             else{
-                                                                                $this->errors[] = "Document param not found";
+                                                                                $this->errors[] = "DocumentType param not found";
                                                                             }
 
 

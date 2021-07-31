@@ -56,7 +56,7 @@ class AppRenderRequirement
         $client_instance = new Client();
         $id_generate_instance = new IdInformation();
         $setting_instance = new Setting($this->assistant->crud->connection);
-        $document_instance = new Document();
+        $document_instance = new DocumentType();
         $bank_cash_instance = new BankCash();
         $profile_instance = new Profile($this->assistant->crud->connection);
         $branch_instance = new Branch($this->assistant->crud->connection);

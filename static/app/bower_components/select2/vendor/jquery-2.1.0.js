@@ -1263,7 +1263,7 @@
                 /* Sorting
                  ---------------------------------------------------------------------- */
 
-                // Document order sorting
+                // DocumentType order sorting
                 sortOrder = hasCompare ?
                     function( a, b ) {
 
@@ -1430,7 +1430,7 @@
             };
 
             /**
-             * Document sorting and removing duplicates
+             * DocumentType sorting and removing duplicates
              * @param {ArrayLike} results
              */
             Sizzle.uniqueSort = function( results ) {
@@ -5408,7 +5408,7 @@
     /**
      * Retrieve the actual display of a element
      * @param {String} name nodeName of the element
-     * @param {Object} doc Document object
+     * @param {Object} doc DocumentType object
      */
 // Called only from within defaultDisplay
     function actualDisplay( name, doc ) {
@@ -7452,7 +7452,7 @@
 
 
     var
-    // Document location
+    // DocumentType location
         ajaxLocParts,
         ajaxLocation,
 

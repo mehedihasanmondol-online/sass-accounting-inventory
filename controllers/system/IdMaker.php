@@ -43,10 +43,7 @@ class IdMaker
             }
         }
         elseif ($extra_option){
-            $second_part_digit = $id_information->id_type_option($extra_option);
-            if (!$second_part_digit){
-                throw new Exception("Type option unknown");
-            }
+            $second_part_digit = $extra_option;
         }
         elseif(strlen($extra_option) > 33){
             throw new Exception("Extra Ooption is too long.");

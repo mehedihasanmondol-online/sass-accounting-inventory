@@ -6,9 +6,9 @@
  * Time: 11:50 PM
  */
 
-class RequisitionType implements DocumentMeta
+class RequisitionType implements DocumentTypeMeta
 {
-    use DocumentMetaTrait;
+    use DocumentTypeMetaTrait;
     public function __construct()
     {
         $this->set_document_meta("Requisition",3);

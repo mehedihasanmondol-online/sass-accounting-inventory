@@ -52,7 +52,7 @@ class Menu
             ),
             array(
                 "id" => 17,
-                "menu_name" => "Document source",
+                "menu_name" => "DocumentType source",
                 "parent_id" => 1,
                 "link" => "document-source",
                 "icon" => "",

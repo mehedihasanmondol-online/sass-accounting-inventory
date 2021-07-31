@@ -996,7 +996,7 @@ Models.offline_request_handler = function(connection,form_data,call_back,$scope=
 
                                                 fns.multiple_insert(stock_updates,function (status) {
                                                     return_object.status = 1;
-                                                    return_object.messages.push("Document delete done");
+                                                    return_object.messages.push("DocumentType delete done");
                                                     call_back(return_object);
 
                                                 });
@@ -1026,7 +1026,7 @@ Models.offline_request_handler = function(connection,form_data,call_back,$scope=
                         });
                     }
                     else{
-                        return_object.errors.push("Document info not found");
+                        return_object.errors.push("DocumentType info not found");
                         call_back(return_object);
                     }
                 });
@@ -2399,7 +2399,7 @@ Models.offline_payment = function(connection,form_data,$scope,call_back){
                                                                                                     })
                                                                                                 }
                                                                                                 else{
-                                                                                                    return_object.error.push("Document info not found");
+                                                                                                    return_object.error.push("DocumentType info not found");
                                                                                                     call_back(return_object);
                                                                                                 }
                                                                                             }).catch(function (error) {
@@ -2408,7 +2408,7 @@ Models.offline_payment = function(connection,form_data,$scope,call_back){
                                                                                             });
                                                                                         }
                                                                                         else{
-                                                                                            return_object.error.push("Document info not updates");
+                                                                                            return_object.error.push("DocumentType info not updates");
                                                                                             call_back(return_object);
                                                                                         }
                                                                                     }).catch(function (error) {
@@ -2435,7 +2435,7 @@ Models.offline_payment = function(connection,form_data,$scope,call_back){
                                                                         });
                                                                     }
                                                                     else{
-                                                                        return_object.error.push("Document data not insert");
+                                                                        return_object.error.push("DocumentType data not insert");
                                                                         call_back(return_object);
                                                                     }
                                                                 }).catch(function (error) {
@@ -2484,13 +2484,13 @@ Models.offline_payment = function(connection,form_data,$scope,call_back){
 
                 }
                 else{
-                    return_object.errors.push("Document info not found");
+                    return_object.errors.push("DocumentType info not found");
                     call_back(return_object);
                 }
             });
         }
         else{
-            return_object.errors.push("Document row not found");
+            return_object.errors.push("DocumentType row not found");
             call_back(return_object);
         }
     }).catch(function (error) {
@@ -3140,7 +3140,7 @@ Models.offline_add_invoice_bill = function(connection,$scope,call_back,pos=false
                                                             })
                                                         }
                                                         else{
-                                                            return_object.errors.push("Document row not insert");
+                                                            return_object.errors.push("DocumentType row not insert");
                                                             call_back(return_object);
                                                         }
                                                     }).catch(function (error) {
@@ -3461,7 +3461,7 @@ Models.offline_get_document = function(connection,document_id,call_back){
 
                 }
                 else {
-                    return_object.messages.push("Document creator information not found");
+                    return_object.messages.push("DocumentType creator information not found");
                     call_back(return_object);
                 }
 
@@ -3473,7 +3473,7 @@ Models.offline_get_document = function(connection,document_id,call_back){
 
         }
         else{
-            return_object.messages.push("Document not found");
+            return_object.messages.push("DocumentType not found");
             call_back(return_object);
         }
 

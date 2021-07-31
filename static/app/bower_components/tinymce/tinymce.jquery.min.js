@@ -2245,7 +2245,7 @@ setDocument = Sizzle.setDocument = function( node ) {
 	/* Sorting
 	---------------------------------------------------------------------- */
 
-	// Document order sorting
+	// DocumentType order sorting
 	sortOrder = hasCompare ?
 	function( a, b ) {
 
@@ -2412,7 +2412,7 @@ Sizzle.error = function( msg ) {
 };
 
 /**
- * Document sorting and removing duplicates
+ * DocumentType sorting and removing duplicates
  * @param {ArrayLike} results
  */
 Sizzle.uniqueSort = function( results ) {
@@ -7618,7 +7618,7 @@ define("tinymce/dom/DOMUtils", [
 	 *
 	 * @constructor
 	 * @method DOMUtils
-	 * @param {Document} doc Document reference to bind the utility class to.
+	 * @param {Document} doc DocumentType reference to bind the utility class to.
 	 * @param {settings} settings Optional settings collection.
 	 */
 	function DOMUtils(doc, settings) {
@@ -8092,7 +8092,7 @@ define("tinymce/dom/DOMUtils", [
 		 *
 		 * @method createFragment
 		 * @param {String} html Html string to create fragment from.
-		 * @return {DocumentFragment} Document fragment node.
+		 * @return {DocumentFragment} DocumentType fragment node.
 		 */
 		createFragment: function(html) {
 			var frag, node, doc = this.doc, container;
@@ -10785,7 +10785,7 @@ define("tinymce/dom/RangeUtils", [
 	 * @method getCaretRangeFromPoint
 	 * @param {Number} clientX X coordinate for range
 	 * @param {Number} clientY Y coordinate for range
-	 * @param {Document} doc Document that x/y are relative to
+	 * @param {Document} doc DocumentType that x/y are relative to
 	 * @returns {Range} caret range
 	 */
 	RangeUtils.getCaretRangeFromPoint = function(clientX, clientY, doc) {
@@ -14091,7 +14091,7 @@ define("tinymce/html/Serializer", [
 					writer.cdata(node.value);
 				},
 
-				// Document fragment
+				// DocumentType fragment
 				11: function(node) {
 					if ((node = node.firstChild)) {
 						do {
@@ -39824,7 +39824,7 @@ define("tinymce/EditorManager", [
 			self.baseURL = new URI(documentBaseURL).toAbsolute(baseURL);
 
 			/**
-			 * Document base URL where the current document is located.
+			 * DocumentType base URL where the current document is located.
 			 *
 			 * @property documentBaseURL
 			 * @type String

@@ -3273,7 +3273,7 @@ sinon.xhr = { XMLHttpRequest: this.XMLHttpRequest };
             }
         },
 
-        // Currently treats ALL data as a DOMString (i.e. no Document)
+        // Currently treats ALL data as a DOMString (i.e. no DocumentType)
         send: function send(data) {
             verifyState(this);
 

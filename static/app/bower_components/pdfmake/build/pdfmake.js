@@ -2063,7 +2063,7 @@
 	 *
 	 * var docDefinition = {
 	 * 	info: {
-	 *		title: 'awesome Document',
+	 *		title: 'awesome DocumentType',
 	 *		author: 'john doe',
 	 *		subject: 'subject of document',
 	 *		keywords: 'keywords for document',

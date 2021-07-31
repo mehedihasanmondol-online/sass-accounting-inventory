@@ -1292,7 +1292,7 @@ setDocument = Sizzle.setDocument = function( node ) {
 	/* Sorting
 	---------------------------------------------------------------------- */
 
-	// Document order sorting
+	// DocumentType order sorting
 	sortOrder = hasCompare ?
 	function( a, b ) {
 
@@ -1459,7 +1459,7 @@ Sizzle.error = function( msg ) {
 };
 
 /**
- * Document sorting and removing duplicates
+ * DocumentType sorting and removing duplicates
  * @param {ArrayLike} results
  */
 Sizzle.uniqueSort = function( results ) {
@@ -5478,7 +5478,7 @@ var iframe,
 /**
  * Retrieve the actual display of a element
  * @param {String} name nodeName of the element
- * @param {Object} doc Document object
+ * @param {Object} doc DocumentType object
  */
 // Called only from within defaultDisplay
 function actualDisplay( name, doc ) {
@@ -7576,7 +7576,7 @@ var
 	// Avoid comment-prolog char sequence (#10098); must appease lint and evade compression
 	allTypes = "*/".concat( "*" ),
 
-	// Document location
+	// DocumentType location
 	ajaxLocation = window.location.href,
 
 	// Segment location into parts

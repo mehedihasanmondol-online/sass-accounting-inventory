@@ -419,7 +419,7 @@ class SimpleXLSX {
 	}
 
 	private function _parse() {
-		// Document data holders
+		// DocumentType data holders
 		$this->sharedstrings = [];
 		$this->sheets        = [];
 //		$this->styles = array();

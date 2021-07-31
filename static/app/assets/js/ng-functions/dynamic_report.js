@@ -38,11 +38,11 @@ Models.dynamic_columns = function(){
             value:"amount"
         },
         {
-            label:"Document type",
+            label:"DocumentType type",
             value:"document_type"
         },
         {
-            label:"Document type option",
+            label:"DocumentType type option",
             value:"document_type_option"
         },
         {

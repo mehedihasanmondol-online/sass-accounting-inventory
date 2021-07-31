@@ -323,7 +323,7 @@
 
                                                 }
                                                 else{
-                                                    $return_object['errors'][] = "Document create fail";
+                                                    $return_object['errors'][] = "DocumentType create fail";
                                                 }
                                             }
                                             else{
@@ -1515,7 +1515,7 @@
                     $document_row_id = $document_info['id'];
                 }
                 else{
-                    $return_object['errors'][] = "Document type option not found for request status change";
+                    $return_object['errors'][] = "DocumentType type option not found for request status change";
                     return $return_object;
                 }
                 /// get request info
@@ -3752,7 +3752,7 @@
 
                 $invoice_bill_data = $validation['data'];
                 if (!$invoice_bill_data){
-                    $return_object['errors'][] = "Document data not set";
+                    $return_object['errors'][] = "DocumentType data not set";
                 }
                 else{
                     $document_type = $invoice_bill_data['document_type'];
@@ -4064,7 +4064,7 @@
                             }
 
                         }catch (Exception $exception){
-                            $return_object['errors'][] = "Document creator error for ".$exception->getMessage();
+                            $return_object['errors'][] = "DocumentType creator error for ".$exception->getMessage();
                         }
                     }
                     else{
