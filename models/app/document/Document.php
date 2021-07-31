@@ -15,6 +15,8 @@ trait DocumentTrait{
     public $type = "";
     public $type_option = "";
     public $member_id = "";
+    public $receiver_id = "";
+    public $creator_id = "";
     public $authorization_status = "";
     public $payment_status = "";
     public $delivery_status = "";

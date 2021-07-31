@@ -26,7 +26,7 @@ class Document
         $this->id = $this->assistant->crud->last_insert_id();
     }
 
-    public function create_document($document_type_id,$document_type_option_id){
+    public function create_document($document_type_id,$document_type_option_id,$branch_id,$receiver_id){
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
 
@@ -73,7 +73,17 @@ class Document
 
         $id_maker_instance->create("document",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_row_id(),$document_type_option_id);
         $member_id_maker_instance->create($id_type_name,$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_row_id());
-        
+
+        /// prepare data for document
+        $this->branch_id = $branch_id;
+        $this->receiver_id = $receiver_id;
+        $this->creator_id = $this->assistant->client->logged_user_id();
+        $this->member_id = $member_id_maker_instance->generated_id;
+        $this->document_id = $id_maker_instance->generated_id;
+        $this->type = $document_type_id;
+        $this->type_option = $document_type_option_id;
+        $this->create();
+
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
     }
 }
