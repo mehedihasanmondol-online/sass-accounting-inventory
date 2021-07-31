@@ -6,7 +6,7 @@
  * Time: 12:19 AM
  */
 
-class ReceiptPaymentOption implements DocumentMeta
+class ReceiptPaymentOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

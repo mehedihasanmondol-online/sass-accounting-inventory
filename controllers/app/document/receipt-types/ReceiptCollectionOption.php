@@ -6,7 +6,7 @@
  * Time: 12:16 AM
  */
 
-class ReceiptCollectionOption implements DocumentMeta
+class ReceiptCollectionOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

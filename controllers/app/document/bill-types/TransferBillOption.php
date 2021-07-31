@@ -6,7 +6,7 @@
  * Time: 11:43 PM
  */
 
-class TransferBillOption implements DocumentMeta
+class TransferBillOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

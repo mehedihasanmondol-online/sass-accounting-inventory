@@ -6,7 +6,7 @@
  * Time: 11:26 PM
  */
 
-class DelivleryChallanOption implements DocumentMeta
+class DelivleryChallanOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
 

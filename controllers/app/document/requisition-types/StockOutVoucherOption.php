@@ -6,7 +6,7 @@
  * Time: 12:00 AM
  */
 
-class StockOutVoucherOption implements DocumentMeta
+class StockOutVoucherOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

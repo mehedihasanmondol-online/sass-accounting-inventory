@@ -6,7 +6,7 @@
  * Time: 11:48 PM
  */
 
-class DamageOutOption implements DocumentMeta
+class DamageOutOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

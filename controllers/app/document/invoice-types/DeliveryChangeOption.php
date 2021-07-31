@@ -6,7 +6,7 @@
  * Time: 11:10 PM
  */
 
-class DeliveryChangeOption implements DocumentMeta
+class DeliveryChangeOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

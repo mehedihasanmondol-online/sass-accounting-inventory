@@ -6,7 +6,7 @@
  * Time: 11:40 PM
  */
 
-class PurchaseReturnOption implements DocumentMeta
+class PurchaseReturnOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

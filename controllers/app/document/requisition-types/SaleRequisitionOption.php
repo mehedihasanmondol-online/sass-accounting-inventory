@@ -6,7 +6,7 @@
  * Time: 11:56 PM
  */
 
-class SaleRequisitionOption implements DocumentMeta
+class SaleRequisitionOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

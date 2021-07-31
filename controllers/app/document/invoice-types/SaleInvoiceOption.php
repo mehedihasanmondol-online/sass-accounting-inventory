@@ -6,7 +6,7 @@
  * Time: 2:53 PM
  */
 
-class SaleInvoiceOption implements DocumentMeta
+class SaleInvoiceOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

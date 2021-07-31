@@ -6,7 +6,7 @@
  * Time: 12:27 AM
  */
 
-class OpeningBalanceUserOption
+class OpeningBalanceUserOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

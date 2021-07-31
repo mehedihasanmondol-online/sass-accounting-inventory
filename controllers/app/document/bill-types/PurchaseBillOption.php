@@ -6,7 +6,7 @@
  * Time: 11:35 PM
  */
 
-class PurchaseBillOption implements DocumentMeta
+class PurchaseBillOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

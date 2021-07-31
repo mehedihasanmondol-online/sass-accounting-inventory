@@ -6,7 +6,7 @@
  * Time: 11:46 PM
  */
 
-class ReceiveBillOption implements DocumentMeta
+class ReceiveBillOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

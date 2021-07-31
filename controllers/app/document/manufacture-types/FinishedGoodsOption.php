@@ -6,7 +6,7 @@
  * Time: 12:05 AM
  */
 
-class FinishedGoodsOption implements DocumentMeta
+class FinishedGoodsOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

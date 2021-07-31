@@ -6,7 +6,7 @@
  * Time: 11:21 PM
  */
 
-class UndeliveredCancelOption implements DocumentMeta
+class UndeliveredCancelOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

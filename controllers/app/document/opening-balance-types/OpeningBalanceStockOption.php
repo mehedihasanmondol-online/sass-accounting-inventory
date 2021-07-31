@@ -6,7 +6,7 @@
  * Time: 12:26 AM
  */
 
-class OpeningBalanceStockOption implements DocumentMeta
+class OpeningBalanceStockOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

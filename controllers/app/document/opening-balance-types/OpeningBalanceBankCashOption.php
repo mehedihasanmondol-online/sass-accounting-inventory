@@ -6,7 +6,7 @@
  * Time: 12:30 AM
  */
 
-class OpeningBalanceBankCashOption
+class OpeningBalanceBankCashOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
     public function __construct()

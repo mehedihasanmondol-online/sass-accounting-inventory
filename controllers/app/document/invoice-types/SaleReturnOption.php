@@ -6,7 +6,7 @@
  * Time: 11:04 PM
  */
 
-class SaleReturnOption implements DocumentMeta
+class SaleReturnOption implements DocumentTypeMeta
 {
     use DocumentElementMetaTrait;
 
