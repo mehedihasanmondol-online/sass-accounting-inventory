@@ -29,7 +29,7 @@ class Page
         "index",
         "",
         "item-details",
-        "flash-sale",
+        "flash-sales",
         "service",
         "doctors",
         "doctor",

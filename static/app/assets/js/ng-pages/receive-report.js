@@ -102,7 +102,7 @@ app.register.controller("receive_report",['$scope','$http','$rootScope','service
 
                 });
 
-            },["'sale'"],other);
+            },["'sales'"],other);
         };
         $scope.export_as_excel = function(){
             let other = {

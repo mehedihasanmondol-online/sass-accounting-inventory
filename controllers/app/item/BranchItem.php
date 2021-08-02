@@ -50,9 +50,74 @@ class BranchItem
         return true;
 
     }
+
     public function get_branch_item(){
         return $this->assistant->crud->object_vars_by_model(new App\BranchItem\Model\BranchItemPropertyView(),$this);
     }
+    public function get_stocks($branch_item_ids){
+        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units on item_units.id = items.default_unit_id 
+        where branch_items.branch_item_id in($join_ids) ";
+        $data = array();
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data);;
+
+    }
+    public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $branch_item_ids = $requirement['branch_item_ids'] ?? '';
+        if (gettype($branch_item_ids) != 'array'){
+            $branch_item_ids = explode(",",$branch_item_ids);
+        }
+        $branch_item_ids = $array_instance->remove_empty_elements($branch_item_ids);
+
+        $sql = " left join items on items.item_id = branch_items.item_id  
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.group_id 
+         where items.active = :active and branch_items.active = :assign and 
+        (
+        items.name like :name_keyword or 
+        items.code like :code_keyword or 
+        items.barcode like :barcode_keyword or
+        brand_tag.tag like :brand_keyword or 
+        group_tag.tag like :group_keyword or 
+        category_tag.tag like :category_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":assign" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+            ":code_keyword" => "%".$search_keyword."%",
+            ":barcode_keyword" => "%".$search_keyword."%",
+            ":brand_keyword" => "%".$search_keyword."%",
+            ":group_keyword" => "%".$search_keyword."%",
+            ":category_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($branch_item_ids){
+            $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+            $sql .= " and branch_items.branch_item_id in($join_branch_item_ids) ";
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+
+        return $debugger;
+    }
+
     public function add(){
         $id_maker_instance = new IdMaker($this->assistant->crud->connection);
         $id_maker_instance->create("branch_item",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$this->item_id);

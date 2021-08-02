@@ -73,7 +73,7 @@ app.register.controller("report_generate",['$scope','$http','$rootScope','servic
                         // source_instance.updatePlaceholder(filter.source_tooltip);
                         // source_instance.refreshOptions();
                         // source_instance.refreshItems();
-                        if (report_type === "sale" || report_type == "bill"){
+                        if (report_type === "sales" || report_type == "bill"){
                             let user_type = "customer";
                             if (report_type === "bill"){
                                 user_type = "vendor";
@@ -94,7 +94,7 @@ app.register.controller("report_generate",['$scope','$http','$rootScope','servic
 
                         source_instance.on("type",function (value) {
                             let that = this;
-                            if (report_type === "sale" || report_type === "bill")
+                            if (report_type === "sales" || report_type === "bill")
                                 if (!that.currentResults.total){
                                     let user_type = "customer";
                                     if (report_type === "bill"){

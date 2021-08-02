@@ -2836,9 +2836,9 @@ Models.unique_array = function (a) {
 
 
 Models.document_helper_suggester = function (type,input_field,$scope,$http,document_type=false,document_sub_type=false) {
-    $(input_field).suggest([],{
-
-    });
+    // $(input_field).suggest([],{
+    //
+    // });
 };
 
 
@@ -4948,10 +4948,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             $(that.$wrapper).on("keyup","input",function (e) {
                 let keyCode = e.keyCode || e.which;
                 if ($(this).val() !== ''){
-                    if (e.altKey && e.ctrlKey && keyCode === 78) {
+                    if (e.ctrlKey && keyCode === 32) {
                         e.preventDefault();
                         search(that,$(this).val());
-                        // Ctrl+Alt+n pressed
+                        // Ctrl+Space pressed
                         return false;
                     }
                 }
@@ -4989,7 +4989,6 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             skip:[]
         };
     }
-
     function search(that,keyword,call_back=function () {},default_user_id=null){
         let skip = 0;
         let key_data = $rootScope[default_options.key_name];
@@ -5021,7 +5020,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                 key_data.items = key_data.items.concat(response.data);
 
                 for (let item of response.data){
-                    item.label = item.name;
+                    item.label = item.company_name;
                     item.value = item.user_id;
                     that.addOption(item);
                 }
@@ -5044,6 +5043,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
     }
     Models.custom_selectize(default_options.element,{
         create: create,
+        searchField:["label","name",'company_name','mobile','member_id'],
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -5065,7 +5065,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             }
             else{
                 for (let item of items){
-                    item.label = item.name;
+                    item.label = item.company_name;
                     item.value = item.user_id;
                     that.addOption(item);
                     if (item.user_id === default_value){
@@ -5078,10 +5078,10 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             $(that.$wrapper).on("keyup","input",function (e) {
                 let keyCode = e.keyCode || e.which;
                 if ($(this).val() !== ''){
-                    if (e.altKey && e.ctrlKey && keyCode === 78) {
+                    if (e.ctrlKey && keyCode === 32) {
                         e.preventDefault();
                         search(that,$(this).val());
-                        // Ctrl+Alt+n pressed
+                        // Ctrl+Space pressed
                         return false;
                     }
                 }

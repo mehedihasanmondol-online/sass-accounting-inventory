@@ -3903,7 +3903,7 @@ class other{
                     }
                     $return_sale_bill_items = $retriever->return_invoice_bill_return_items($document_row_id,false,$need_stock);
 
-                    // check item stock for sale return
+                    // check item stock for sales return
                     $join_stock_errors = "";
                     if ($document_type_option == "sale_return"){
                         $stock_errors = array();
@@ -4123,7 +4123,7 @@ class other{
                     ":branch_id" => $branch_id,
                 ),true);
 
-                // check item stock for sale return
+                // check item stock for sales return
                 $join_stock_errors = "";
                 $stock_errors = array();
                 foreach ($delivery_change_items as $item){

@@ -508,9 +508,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
             other.data.purchase_labor_cost_amount = 0;
         }
 
-        // sale labor cost type
+        // sales labor cost type
         let sale_labor_cost_type = "flat";
-        let sale_labor_cost_data_type = $(".sale-labor-cost-type .uk-active").attr("data-type");
+        let sale_labor_cost_data_type = $(".sales-labor-cost-type .uk-active").attr("data-type");
         if (sale_labor_cost_data_type){
             if (sale_labor_cost_data_type === "percent"){
                 sale_labor_cost_type = "percent";
@@ -530,9 +530,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
         other.data.purchase_labor_cost_type = purchase_labor_cost_type;
 
-        // sale commission type
+        // sales commission type
         let sale_commission_type = "flat";
-        let sale_commission_data_type = $(".sale-commission-type .uk-active").attr("data-type");
+        let sale_commission_data_type = $(".sales-commission-type .uk-active").attr("data-type");
         if (sale_commission_data_type){
             if (sale_commission_data_type === "percent"){
                 sale_commission_type = "percent";

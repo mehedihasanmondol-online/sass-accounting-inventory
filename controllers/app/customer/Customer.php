@@ -46,6 +46,52 @@ class Customer extends Profile
     public function get_customer(){
         return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerView(),$this);
     }
+    public function estimate_customers($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $user_ids = $requirement['user_ids'] ?? '';
+        if (gettype($user_ids) != 'array'){
+            $user_ids = explode(",",$user_ids);
+        }
+        $user_ids = $array_instance->remove_empty_elements($user_ids);
+
+        $sql = " left join profiles on profiles.user_id = customers.user_id  
+        left join tags as location_tag on location_tag.id = customers.location  
+        left join admins as sale_person_info on sale_person_info.user_id = customers.sale_person   
+         where profiles.active = :active and 
+        (
+            customers.contact_person like :contact_person_keyword or 
+            customers.company_name like :company_name_keyword or 
+            profiles.mobile like :mobile_keyword or 
+            profiles.member_id like :member_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":contact_person_keyword" => "%".$search_keyword."%",
+            ":company_name_keyword" => "%".$search_keyword."%",
+            ":mobile_keyword" => "%".$search_keyword."%",
+            ":member_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and customers.user_id in($join_user_ids) ";
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerListSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+
+        return $debugger;
+    }
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("customers");

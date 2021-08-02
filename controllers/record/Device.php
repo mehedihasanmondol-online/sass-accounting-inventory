@@ -13,14 +13,14 @@ class Device
     public $model;
     public $assistant;
 
-    use \System\Device\Model\DeviceTrait;
+    use \Record\Device\Model\DeviceTrait;
 
     public $assigned = 0;
 
     public function __construct($connection = null)
     {
 
-        $this->model = new System\Device\Model\Device();
+        $this->model = new Record\Device\Model\Device();
         $this->assistant = new CommonAssistant($connection);
 
     }
@@ -53,7 +53,7 @@ class Device
         }
         $this->time = $this->assistant->time->current_time_stamp();
 
-        $columns = $this->assistant->crud->columns_by_model(new System\Device\Model\DeviceView());
+        $columns = $this->assistant->crud->columns_by_model(new Record\Device\Model\DeviceView());
         $sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
                         type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
                         active != :delete";
@@ -87,8 +87,8 @@ class Device
 
     }
 
-    public function get_last_update(){
-        return $this->assistant->crud->object_vars_by_model(new System\Device\Model\DeviceView(),$this);
+    public function get_device(){
+        return $this->assistant->crud->object_vars_by_model(new Record\Device\Model\DeviceView(),$this);
     }
 
     public function add(){

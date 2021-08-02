@@ -334,7 +334,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                 };
                 $scope.sales_list_maker(function () {});
                 /// document delete
-                $("#page_content").on("click",".sale-delete",function () {
+                $("#page_content").on("click",".sales-delete",function () {
                     let document_id = $(this).attr("data-id");
                     $scope.document_sub_type = "cash_sale";
                     let other = {};
@@ -929,7 +929,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $scope.document_sub_type = "cash_sale";
                             Models.get_document($http,$scope,document_id,function (document) {
                                 if (document.document_row_id !== undefined){
-                                    let template = $(".sale-info-template").html();
+                                    let template = $(".sales-info-template").html();
                                     if (template !== undefined){
                                         let compile = Models.compiler(template,document);
                                         element.find(".md-card-list-item-content").html(compile);

@@ -6,7 +6,7 @@
  * Time: 1:44 PM
  */
 
-namespace System\Device\Model;
+namespace Record\Device\Model;
 
 trait DeviceTrait{
     public $id = "";

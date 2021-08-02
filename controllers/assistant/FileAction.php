@@ -130,11 +130,7 @@ class FileAction
         return $debugger_instance;
     }
     function multiple_image_uploader($input_name,$prefix,$default=''){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
+        $debugger = new Debugger();
         $list_of_files = array();
         /// if expected file missing or empty
         if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
@@ -145,16 +141,16 @@ class FileAction
                 );
                 $list_of_files[] = $data;
             }
-            return $return_object;
+
         }
         else{
             $directory = "media/images/".date("Y/m/d");
-            $date_root = project_root.$directory;
+            $date_root = PROJECT_ROOT.$directory;
             if (!file_exists($date_root)){
                 $status = mkdir($date_root,0777,true);
                 if (!$status){
-                    $return_object['errors'][] = "Folder not created";
-                    return $return_object;
+                    $debugger->add_error("Folder not created");
+                    return $debugger;
                 }
             }
 
@@ -191,10 +187,10 @@ class FileAction
                             "file_path" => $file_path,
                             "index" => $index,
                         );
-                        $this->compress_image(project_root.$file_path,project_root.$file_path);
+                        $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
                     }
                     else{
-                        $return_object['errors'][] = $sl. " file upload failed";
+                        $debugger->add_error( $sl. " file upload failed");
                     }
                 }
 
@@ -202,13 +198,12 @@ class FileAction
             }
 
         }
-
-        $return_object['upload_data'] = $list_of_files;
-        if (!$this->error_in_object($return_object)){
-            $return_object['status'] = 1;
+        $debugger->data = $list_of_files;
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
         }
 
-        return $return_object;
+        return $debugger;
     }
     function file_deleter($file_name){
         $result = true;

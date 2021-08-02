@@ -1,4 +1,4 @@
-// sale recognition report
+// sales recognition report
 app.register.controller("sale_recognition_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -101,7 +101,7 @@ app.register.controller("sale_recognition_report",['$scope','$http','$rootScope'
 
                 });
 
-            },["'sale'"],other);
+            },["'sales'"],other);
         };
         $scope.export_as_excel = function(){
             let other = {
@@ -113,7 +113,7 @@ app.register.controller("sale_recognition_report",['$scope','$http','$rootScope'
 
                     })
                 }
-            },["'sale'",true],other);
+            },["'sales'",true],other);
 
         };
         Models.init_requirement();

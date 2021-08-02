@@ -448,60 +448,26 @@
             return $result;
 
         }
+
         function estimate_customer_vendors($keyword,$skip=0,$user_type=null){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $id_type = $this->common->id_type($user_type);
-                $sql = " 
-                     where customer_vendors.active = :active and 
-                    (
-                    customer_vendors.name like :name_keyword or 
-                    customer_vendors.mobile like :mobile_keyword 
-                    ) ";
-
-
-                $sql_data = array(
-                    ":active" => 1,
-                    ":name_keyword" => "%".$keyword."%",
-                    ":mobile_keyword" => "%".$keyword."%",
-                );
-                $sql .= " and customer_vendors.user_id like :user_id ";
-                $sql_data[':user_id'] = $id_type."%";
-
-
-                if (isset($_REQUEST['user_ids'])){
-                    if (gettype($_REQUEST['user_ids']) != 'array'){
-                        $_REQUEST['user_ids'] = explode(",",$_REQUEST['user_ids']);
-                    }
-                    $join_user_ids = $this->common->sql_in_maker($_REQUEST['user_ids']);
-                    $sql .= " and customer_vendors.user_id in($join_user_ids) ";
-                }
-
-                $limit = 100;
-                $sql .= " limit $skip,$limit ";
-
-
-                $columns = "customer_vendors.*";
-                $customer_vendors = $this->common->retriever("customer_vendors",$columns,$sql,$sql_data,true);
-                $i = 0;
-                foreach($customer_vendors as $user){
-                    $user_id = $user['user_id'];
-                    $id_type = $this->common->id_type_name($user_id);
-                    $customer_vendors[$i]["user_type"] = $id_type;
-                    $i++;
-                }
-                $return_object['find_data'] = $customer_vendors;
-
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
+            $result = array();
+            if ($user_type == "customer"){
+                $request_instance = new Customer();
+                $result = $request_instance->estimate_customers(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['user_ids'] ?? ''
+                ),100,$skip)->conclusion();
             }
-            return $return_object;
+            return $result;
+        }
 
+        function estimate_branch_items($keyword,$skip){
+
+            $request_instance = new BranchItem();
+            return $request_instance->estimate_branch_items(array(
+                "search_keyword" => $keyword,
+                "branch_item_ids" => $_REQUEST['branch_item_ids'] ?? ''
+            ),100,$skip)->conclusion();
 
         }
 
@@ -1515,6 +1481,7 @@
             }
             return $return_object;
         }
+
         function find_branch_items($keyword,$skip = 0,$stock_required=false){
             $return_object = array(
                 "status" => 0,
@@ -1724,556 +1691,6 @@
                 "errors" => array(),
                 "messages" => array()
             );
-            $common = $this->common;
-            $start_time = $common->custom_time();
-            $document_type = "";
-            $type_option = "";
-            $customer_payments = false;
-            $from_main_db = false;
-            $sub_domain_info = array();
-            $sub_domain = "";
-            $original_connection = $common->connection;
-            if (isset($_REQUEST['customer_payments']) or isset($_REQUEST['from_main_db'])){
-                if (isset($_REQUEST['customer_payments'])){
-                    $customer_payments = true;
-                }
-
-                $from_main_db = true;
-                $sub_domain = $common->sub_domain();
-                if ($sub_domain){
-                    $common->connection = $common->main_domain_connection;
-                }
-            }
-            $keyword_labels = array(
-                "receiver_name" => false,
-                "company_name" => false,
-                "bangla_company_name" => false,
-                "sales_person_name" => false,
-                "delivery_member_id" => false,
-                "return_member_id" => false,
-                "change_member_id" => false,
-                "recognition_member_id" => false,
-                "cancel_member_id" => false,
-                "memo_number" => false,
-                "date_search" => false,
-                "document_member_id" => false,
-                "audit_status" => false,
-                "creator_name" => false,
-                "issue_date_search" => false,
-            );
-
-
-
-            if(isset($_REQUEST['document_type'])){
-                $document_type = $_REQUEST['document_type'];
-            }
-            else{
-                $return_object['errors'][] = "DocumentType type undefined";
-            }
-            if(isset($_REQUEST['type_option'])){
-                $type_option = $_REQUEST['type_option'];
-            }
-            else{
-                $return_object['errors'][] = "DocumentType type option undefined";
-            }
-
-            //// search customization by keyword labels
-            if (isset($_REQUEST['keyword_labels'])){
-                $request_keyword_labels = explode(",",$_REQUEST['keyword_labels']);
-                if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "sale_recognition" or $type_option == "stock_recognition"){
-                    foreach ($request_keyword_labels as $value){
-                        $keyword_labels[$value] = true;
-                    }
-                }
-
-
-            }
-            else{
-                $_REQUEST['keyword_labels'] = "";
-            }
-
-            $keyword = "";
-            if (isset($_REQUEST['keyword'])) {
-                $keyword = $_REQUEST['keyword'];
-                $keyword = trim($keyword);
-                if ($type_option == "undelivered_cash_sale" or $type_option == "cash_sale") {
-                    $keyword = str_replace("UD", "", $keyword);
-                }
-            }
-
-            if (!$common->error_in_object($return_object)){
-                $sql = " ";
-                $memo = false;
-                $memo_types = array("cash_memo","bill_memo","return_cash_memo","return_bill_memo","distributed_bill_memo","transferred_bill_memo","receipt_memo","service_memo","sms_memo");
-                $index_of_memo = $common->index_number_in_list($memo_types,$type_option);
-                if (strlen($index_of_memo)){
-                    $memo = 1;
-                }
-                if ($type_option == "cash_sale" or $type_option == "cash_bill"){
-                    $sql .= "  inner join invoice_bills on invoice_bills.document_row_id=documents.id ";
-                    $sql .= " left join customer_vendors on  customer_vendors.user_id = invoice_bills.receiver_id ";
-                    $sql .= " left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id";
-                    $sql .= " left join controllers on controllers.user_id = user_sales_records.user_id 
-                    ";
-
-                    if ($keyword){
-                        $sql .= "left join invoice_bill_returns on invoice_bill_returns.document_row_id_of = invoice_bills.document_row_id ";
-                        $sql .= "left join documents as return_info on return_info.id = invoice_bill_returns.document_row_id ";
-
-                        if ($type_option == "cash_sale"){
-                            $sql .= " left join delivery_challans on delivery_challans.document_row_id_of = invoice_bills.document_row_id ";
-                            $sql .= "left join documents as delivery_info on delivery_info.id = delivery_challans.document_row_id ";
-                            $sql .= "left join delivery_changes on delivery_changes.document_row_id_of = delivery_challans.document_row_id ";
-                            $sql .= "left join documents as change_info on change_info.id = delivery_changes.document_row_id ";
-
-                            $sql .= "left join recognition_slips on recognition_slips.document_row_id_of = invoice_bills.document_row_id ";
-                            $sql .= "left join documents as recognition_info on recognition_info.id = recognition_slips.document_row_id ";
-
-                            $sql .= "left join undelivered_cancel_records on undelivered_cancel_records.document_row_id_of = invoice_bills.document_row_id ";
-                            $sql .= "left join documents as cancel_info on cancel_info.id = undelivered_cancel_records.document_row_id ";
-                        }
-
-                    }
-                }
-                elseif ($type_option == "delivery_challan"){
-                    $sql .= "  inner join delivery_challans on delivery_challans.document_row_id=documents.id 
-                    left join invoice_bills on invoice_bills.document_row_id = delivery_challans.document_row_id_of 
-                    left join documents as root_document on root_document.id = invoice_bills.document_row_id 
-                    left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
-                    left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
-                    left join controllers on controllers.user_id = user_sales_records.user_id 
-                    
-                    ";
-                }
-                elseif ($type_option == "cash_sale_draft"){
-                    $sql .= "  inner join draft_invoice_bills on draft_invoice_bills.document_row_id=documents.id ";
-                    $sql .= " left join customer_vendors on  customer_vendors.user_id = draft_invoice_bills.receiver_id ";
-                    $sql .= " left join user_sales_records on user_sales_records.document_row_id = draft_invoice_bills.document_row_id";
-                    $sql .= " left join controllers on controllers.user_id = user_sales_records.user_id 
-                    ";
-                }
-
-                elseif ($type_option == "undelivered_cash_sale"){
-                    $sql .= "  inner join invoice_bills on invoice_bills.document_row_id = documents.id  
-                    left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id 
-                    left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
-                    left join controllers on controllers.user_id = user_sales_records.user_id 
-                    
-                    ";
-                }
-
-                elseif ($type_option == "sale_return"){
-                    $sql .= "  inner join invoice_bill_returns on invoice_bill_returns.document_row_id=documents.id
-                    left join documents as root_document on root_document.id = invoice_bill_returns.document_row_id_of
-                    left join invoice_bills on invoice_bills.document_row_id = invoice_bill_returns.document_row_id_of
-                    left join customer_vendors on customer_vendors.user_id = invoice_bills.receiver_id
-                    left join user_sales_records on user_sales_records.document_row_id = invoice_bills.document_row_id
-                    left join controllers on controllers.user_id = user_sales_records.user_id 
-                    ";
-                }
-
-
-                elseif ($type_option == "gdn"){
-                    $sql .= " inner join gdns on gdns.document_row_id = documents.id ";
-                }
-                elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
-                    $sql .= " inner join recognition_slips on recognition_slips.document_row_id = documents.id 
-                    left join controllers on controllers.user_id = recognition_slips.creator ";
-                }
-                elseif ($type_option == "stock_recognition_draft"){
-                    $sql .= " inner join draft_recognition_slips on draft_recognition_slips.document_row_id = documents.id 
-                    left join controllers on controllers.user_id = draft_recognition_slips.creator ";
-                }
-                
-
-                elseif ($memo){
-                    $sql .= " inner join payments on payments.document_row_id = documents.id 
-                    inner join payment_requests on payment_requests.id = payments.request_row_id 
-                    inner join documents as root_document on root_document.id = payment_requests.document_row_id ";
-                }
-                elseif ($document_type == "service"){
-                    $sql .= " inner join services on services.document_row_id = documents.id ";
-                }
-
-
-                $logged_branch_id = $common->logged_branch_id();
-                $sql .= " left join checked_documents on checked_documents.document_row_id = documents.id 
-                where documents.type=:type and documents.type_option=:type_option  ";
-                $sql_data = array(
-                    ":type" => $document_type,
-                    ":type_option" => $type_option,
-                    ":active" => 2,
-                );
-                $with_delete = 0;
-                if (isset($_REQUEST['with_delete'])){
-                    $with_delete = 1;
-                }
-                if ($with_delete){
-                    $sql .= "and documents.active=:active";
-                }
-                else{
-                    $sql .= "and documents.active!=:active";
-                }
-
-                if ($type_option == "undelivered_cash_sale"){
-                    $sql .= " and invoice_bills.deliverable = :deliverable_status ";
-                    $sql_data[':type_option'] = "cash_sale";
-                    $sql_data[':deliverable_status'] = 1;
-                }
-                if ($memo){
-                    $sql .= " and root_document.active != :root_active ";
-                    $sql_data[':root_active'] = 2;
-                }
-
-                if (isset($_REQUEST['document_id'])){
-                    $sql .= " and documents.document_id = :document_id ";
-                    $sql_data[':document_id'] = $_REQUEST['document_id'];
-
-                }
-
-                if ($customer_payments){
-                    $customer_id = "";
-                    if (isset($sub_domain_info['customer_id'])){
-                        $customer_id = $sub_domain_info['customer_id'];
-                    }
-
-                    $sql .= "  and services.receiver_id = :customer_id ";
-                    $sql_data[':customer_id']= $customer_id;
-                }
-                else{
-                    $sql .= " and documents.branch_id = :branch_id ";
-                    $sql_data[':branch_id']= $logged_branch_id;
-                }
-
-                if ($keyword){
-                    $like_plus = "";
-                    $like_lines = array();
-//                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "delivery_challan" or $type_option == "undelivered_cash_sale"){
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill"){
-
-
-                        if ($keyword_labels['return_member_id']) {
-                            $like_lines[] = " return_info.member_id like :return_member_id  ";
-                            $sql_data[":return_member_id"] = "%" . $keyword . "%";
-                        }
-                        if ($keyword_labels['company_name']){
-                            $like_lines[] = " customer_vendors.company_name like :company_name  ";
-                            $sql_data[":company_name"] = "%".$keyword."%";
-                        }
-
-                        if ($keyword_labels['bangla_company_name']) {
-                            $like_lines[] = " customer_vendors.bangla_company_name like :bangla_company_name  ";
-                            $sql_data[":bangla_company_name"] = "%" . $keyword . "%";
-                        }
-
-                        if ($type_option == "cash_sale"){
-                            if ($keyword_labels['receiver_name']){
-                                $like_lines[]= " customer_vendors.name like :receiver_name  ";
-                                $sql_data[":receiver_name"] = "%".$keyword."%";
-                            }
-
-                            if ($keyword_labels['sales_person_name']) {
-                                $like_lines[] = " controllers.name like :sales_person_name  ";
-                                $sql_data[":sales_person_name"] = "%" . $keyword . "%";
-                            }
-
-                            if ($keyword_labels['delivery_member_id']) {
-                                $like_lines[] = " delivery_info.member_id like :delivery_member_id  ";
-                                $sql_data[":delivery_member_id"] = "%" . $keyword . "%";
-                            }
-
-
-
-                            if ($keyword_labels['change_member_id']) {
-                                $like_lines[] = " change_info.member_id like :change_member_id  ";
-                                $sql_data[":change_member_id"] = "%" . $keyword . "%";
-                            }
-
-                            if ($keyword_labels['recognition_member_id']) {
-                                $like_lines[] = " recognition_info.member_id like :recognition_member_id  ";
-                                $sql_data[":recognition_member_id"] = "%" . $keyword . "%";
-                            }
-
-                            if ($keyword_labels['cancel_member_id']) {
-                                $like_lines[] = " cancel_info.member_id like :cancel_member_id  ";
-                                $sql_data[":cancel_member_id"] = "%" . $keyword . "%";
-                            }
-                        }
-
-                        if ($keyword_labels['audit_status']) {
-                            if (strtolower($keyword) == "doubtful"){
-                                $sql .= " and checked_documents.status != :verified and checked_documents.id is not null ";
-                                $sql_data[':verified'] = "verified";
-                            }
-                            else{
-                                $like_lines[] = " checked_documents.status like :audit_status  ";
-                                $sql_data[":audit_status"] = "%" . $keyword . "%";
-
-                            }
-                        }
-
-
-
-                    }
-                    elseif ($type_option == "sale_return"){
-                        $like_plus .= " or customer_vendors.name like :receiver_name  ";
-                        $like_plus .= " or customer_vendors.company_name like :company_name  ";
-                        $like_plus .= " or customer_vendors.bangla_company_name like :bangla_company_name  ";
-                        $like_plus .= " or root_document.member_id like :root_member_id  ";
-                        $like_plus .= " or controllers.name like :sales_person_name  ";
-                        $sql_data[":receiver_name"] = "%".$keyword."%";
-                        $sql_data[":company_name"] = "%".$keyword."%";
-                        $sql_data[":bangla_company_name"] = "%".$keyword."%";
-                        $sql_data[":root_member_id"] = "%".$keyword."%";
-                        $sql_data[":sales_person_name"] = "%".$keyword."%";
-                    }
-                    elseif ($type_option == "cash_sale_draft"){
-                        $like_plus .= " or customer_vendors.name like :receiver_name  ";
-                        $like_plus .= " or customer_vendors.company_name like :company_name  ";
-                        $like_plus .= " or customer_vendors.bangla_company_name like :bangla_company_name  ";
-                        $like_plus .= " or controllers.name like :sales_person_name  ";
-                        $like_plus .= " or draft_invoice_bills.memo_number like :memo_number  ";
-                        $sql_data[":receiver_name"] = "%".$keyword."%";
-                        $sql_data[":company_name"] = "%".$keyword."%";
-                        $sql_data[":bangla_company_name"] = "%".$keyword."%";
-                        $sql_data[":sales_person_name"] = "%".$keyword."%";
-                        $sql_data[":memo_number"] = "%".$keyword."%";
-                    }
-
-                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
-                        if ($keyword_labels['memo_number']) {
-                            $like_lines[] = " recognition_slips.memo_number like :memo_number  ";
-                            $sql_data[":memo_number"] = "%" . $keyword . "%";
-                        }
-                        if ($keyword_labels['creator_name']) {
-                            $like_lines[] = " controllers.name like :creator_name  ";
-                            $sql_data[":creator_name"] = "%" . $keyword . "%";
-                        }
-
-                    }
-                    elseif ($type_option == "stock_recognition_draft"){
-                        $like_plus .= " or draft_recognition_slips.memo_number like :memo_number  ";
-                        $like_plus .= " or controllers.name like :creator_name  ";
-                        $sql_data[":memo_number"] = "%".$keyword."%";
-                        $sql_data[":creator_name"] = "%".$keyword."%";
-                    }
-
-                    /// not join above condition
-                    if ($type_option == "delivery_challan"){
-                        $like_plus .= " or root_document.member_id like :root_member_id  ";
-                        $sql_data[":root_member_id"] = "%".$keyword."%";
-
-                    }
-
-
-                    elseif ($type_option == "cash_sale" or $type_option == "cash_bill"){
-                        if ($keyword_labels['memo_number']) {
-                            $like_lines[] = " invoice_bills.memo_number like :memo_number  ";
-                            $sql_data[":memo_number"] = "%" . $keyword . "%";
-                        }
-
-                    }
-
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill") {
-                        if ($keyword_labels['date_search']) {
-                            $like_lines[] = " documents.time like :date_search  ";
-                            $sql_data[":date_search"] = "%" . $keyword . "%";
-                        }
-                        if ($keyword_labels['issue_date_search']) {
-                            $like_lines[] = " invoice_bills.issue_date like :issue_date_search  ";
-                            $sql_data[":issue_date_search"] = "%" . $keyword . "%";
-                        }
-
-                    }
-                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition") {
-                        if ($keyword_labels['date_search']) {
-                            $like_lines[] = " documents.time like :date_search  ";
-                            $sql_data[":date_search"] = "%" . $keyword . "%";
-                        }
-                        if ($keyword_labels['issue_date_search']) {
-                            $like_lines[] = " recognition_slips.issue_date like :issue_date_search  ";
-                            $sql_data[":issue_date_search"] = "%" . $keyword . "%";
-                        }
-                    }
-
-                    else{
-                        $like_plus .= " or documents.time like :date_search  ";
-                        $sql_data[":date_search"] = "%" . $keyword . "%";
-                    }
-
-
-
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "sale_recognition" or $type_option == "stock_recognition") {
-                        if ($keyword_labels['document_member_id']) {
-                            $like_lines[] = " documents.member_id like :document_member_id  ";
-                            $sql_data[":document_member_id"] = "%" . $keyword . "%";
-                        }
-
-                        if ($like_lines){
-                            $like_plus = join(" or ",$like_lines);
-                            $sql .= " and ( $like_plus ) ";
-                        }
-
-
-                    }
-                    else{
-                        $sql .= " and ( 
-                        documents.member_id like :document_member_id $like_plus 
-                         ) ";
-                        $sql_data[":document_member_id"] = "%" . $keyword . "%";
-                    }
-
-
-                }
-
-                if ($initial_data_only){
-                    if (isset($_REQUEST['check_next_query_date'])){
-                        $initial_data = array();
-                        if (isset($_REQUEST['current_search_date'])){
-                            $sql = " where documents.type = :type and documents.type_option = :type_option and documents.branch_id = :branch_id and date(documents.time) < :current_date
-                            and documents.active != :delete ";
-                            $sql_data = array(
-                                ":type_option" => $type_option,
-                                ":delete" => 2,
-                                ":type" => $document_type,
-                                ":current_date" => $_REQUEST['current_search_date'],
-                                ":branch_id" => $logged_branch_id
-                            );
-                            $join_query = "";
-                            if ($type_option == "undelivered_cash_sale"){
-                                $join_query .= " left join invoice_bills on invoice_bills.document_row_id = documents.id ";
-                                $sql .= " and invoice_bills.deliverable = :deliverable_status ";
-                                $sql_data[':type_option'] = "cash_sale";
-                                $sql_data[':deliverable_status'] = 1;
-                            }
-
-                            $sql .= " order by documents.time desc ";
-                            $next_data = $common->retriever("documents","date(documents.time) as date,documents.id",$join_query.$sql,$sql_data);
-                            if ($next_data){
-                                $initial_data['next_query_date'] = $next_data['date'];
-
-                            }
-                            $initial_data['execution_time'] = $common->date_difference($start_time,$common->custom_time());
-                            $initial_data['current_search_date'] = $_REQUEST['current_search_date'];
-                        }
-
-
-                        return $initial_data;
-                    }
-                    else{
-                        $sql = " where documents.type = :type and documents.type_option = :type_option and documents.branch_id = :branch_id and documents.active != :delete ";
-                        $sql_data = array(
-                            ":delete" => 2,
-                            ":type_option" => $type_option,
-                            ":type" => $document_type,
-                            ":branch_id" => $logged_branch_id
-                        );
-                        $join_query = "";
-                        if ($type_option == "undelivered_cash_sale"){
-                            $join_query .= " left join invoice_bills on invoice_bills.document_row_id = documents.id ";
-                            $sql .= " and invoice_bills.deliverable = :deliverable_status ";
-                            $sql_data[':type_option'] = "cash_sale";
-                            $sql_data[':deliverable_status'] = 1;
-                        }
-                        $first_data = $common->retriever("documents","date(documents.time) as date,documents.id",$join_query.$sql,$sql_data);
-                        $first_execution_time = $common->date_difference($start_time,$common->custom_time());
-                        $sql .= " order by documents.time desc ";
-                        $last_data = $common->retriever("documents","date(documents.time) as date,documents.id",$join_query.$sql,$sql_data);
-                        $last_execution_time = $common->date_difference($start_time,$common->custom_time());
-                        $initial_data = array();
-                        if ($first_data){
-                            $initial_data['first_execution_time'] = $first_execution_time;
-                            $initial_data['first_date'] = $first_data['date'];
-                        }
-                        if($last_data){
-                            $first_data['last_execution_time'] = $last_execution_time;
-                            $initial_data['last_date'] = $last_data['date'];
-                        }
-
-                        return $initial_data;
-                    }
-
-                }
-                else{
-                    if (isset($_REQUEST['current_search_date']) and !$keyword){
-                        $sql .= " and date(documents.time) = :date ";
-                        $sql_data[':date'] = $_REQUEST['current_search_date'];
-                    }
-
-                    $sql .= " order by documents.time desc";
-
-                    if (!$count){
-                        $sql .= " limit $skip,$limit";
-                    }
-
-                    $columns = "documents.*,
-                    concat(extract(day from documents.time),' ',MONTHNAME(documents.time)) as doc_time,
-                    documents.authorization_status as authorized,checked_documents.status as check_status_text
-                    ";
-                    if ($type_option == "cash_sale" or $type_option == "cash_bill" or $type_option == "undelivered_cash_sale"){
-                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image,invoice_bills.distribution_status,invoice_bills.memo_number,
-                        concat(extract(day from invoice_bills.issue_date),' ',MONTHNAME(invoice_bills.issue_date)) as issue_time";
-                    }
-                    elseif ($type_option == "cash_sale_draft"){
-                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image,draft_invoice_bills.distribution_status,draft_invoice_bills.memo_number";
-                    }
-
-                    elseif ($type_option == "sale_return"){
-                        $columns .= ",customer_vendors.company_name as receiver_name,controllers.name as flag,customer_vendors.image as receiver_image";
-                    }
-                    elseif ($type_option == "sale_recognition" or $type_option == "stock_recognition" or $type_option == "stock_out_recognition"){
-                        $columns .= ",controllers.name as receiver_name,recognition_slips.memo_number as flag,concat(extract(day from recognition_slips.issue_date),' ',MONTHNAME(recognition_slips.issue_date)) as issue_time";
-                    }
-                    elseif ($type_option == "stock_recognition_draft"){
-                        $columns .= ",controllers.name as receiver_name,draft_recognition_slips.memo_number as flag";
-                    }
-
-
-
-//                echo $columns." <br> ".$columns."<br><br>";
-//                echo $columns." <br> ".$sql."<br><br><pre>";
-//                print_r($sql_data);
-                    if ($count){
-                        try{
-                            $count_data = $common->data_counter("documents",$columns,$sql,$sql_data);
-                            $return_object['total'] = $count_data;
-                            $return_object['sql'] = $sql;
-                            $return_object['sql_data'] = $sql_data;
-                            $return_object['status'] = 1;
-                            $return_object['labels'] = $_REQUEST['keyword_labels'];
-                            $return_object['keyword_data'] = $keyword_labels;
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Data count failed for ".$exception->getMessage();
-                        }
-                    }
-                    else{
-                        try{
-                            $find = $common->retriever("documents",$columns,$sql,$sql_data,true);
-                            if ($type_option == "undelivered_cash_sale"){
-                                $new_find_data = array();
-                                foreach ($find as $item){
-                                    $item['member_id'] = "UD".$item['member_id'];
-                                    $item['type_option'] = "undelivered_cash_sale";
-                                    $new_find_data[] = $item;
-                                }
-                                $find = $new_find_data;
-                            }
-                            $return_object['find_data'] = $find;
-                            $return_object['status'] = 1;
-                            $return_object['sql'] = $sql;
-                            $return_object['sql_data'] = $sql_data;
-                            $return_object['labels'] = $_REQUEST['keyword_labels'];
-                        }catch (Exception $exception){
-                            $return_object['errors'][] = "Data find failed for ".$exception->getMessage();
-                        }
-                    }
-                }
-//
-
-                $common->connection = $original_connection;
-
-            }
-
             return $return_object;
         }
 
@@ -3835,7 +3252,7 @@
 
 
                 $valid_actions = array(
-                    "sale","purchase","edit_cash_sale","edit_undelivered_cancel", "edit_sale_return","edit_bill_return",
+                    "sales","purchase","edit_cash_sale","edit_undelivered_cancel", "edit_sale_return","edit_bill_return",
                     "edit_delivery_change","edit_cash_bill","delete_delivery_change","delete_sale_return","delete_delivery_challan",
                     "document_check","document_check_update","sale_return","add_delivery_change","cancel_undelivered",
                     "invoice_adjustment","delivery_challan"
@@ -6000,7 +5417,7 @@
             $result = false;
             if ($sale_return_data){
                 $document_row_id = $sale_return_data[':document_row_id_of'];
-                // get document information for this return sale invoice
+                // get document information for this return sales invoice
                 $document_sql = "where id=:document_row_id";
                 $document_sql_data = array(
                     ":document_row_id" => $document_row_id
@@ -6018,7 +5435,7 @@
                     $items =$sale_return_data['items'];
                     $root_document_total_paid = $cash_sale_info['total_paid_amount'];
                     $i = 1;
-                    /// check all item quantity less than or equal sale quantity
+                    /// check all item quantity less than or equal sales quantity
                     foreach ($items as $item){
                         $item_id = $item[":item_id"];
                         $return_quantity = $item[":quantity"];
@@ -6033,13 +5450,13 @@
                             $before_rate = $item_in_document['rate'];
                             $unit_name = $item_in_document['unit_name'];
 
-                            /// check too much quantity over the sale
+                            /// check too much quantity over the sales
                             if ($return_quantity > $before_quantity){
 
                                 throw new Exception($i." no. item quantity less than $before_quantity $unit_name");
 
                             }
-                            /// check rate as sale
+                            /// check rate as sales
                             ///
                             if ($return_rate != $before_rate){
 
@@ -6507,170 +5924,7 @@
             return $return_object;
         }
 
-        function estimate_branch_items($keyword,$item_ids = array(),$limit = 0){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            if (isset($_REQUEST['keyword'])){
-                $keyword = $_REQUEST['keyword'];
-            }
-            $return_object['keyword'] = $keyword;
 
-
-            try{
-                $with_item_ids = "";
-                if ($item_ids){
-                    if (gettype($item_ids) != 'array'){
-                        $item_ids = explode(",",$item_ids);
-                    }
-                }
-
-                if ($item_ids){
-                    $item_ids_for_join = array();
-                    foreach ($item_ids as $item_id){
-                        $item_ids_for_join[] = "'".$item_id."'";
-                    }
-                    $join_item_ids = join(",",$item_ids_for_join);
-                    $with_item_ids = " and branch_items.item_id in ($join_item_ids) ";
-                }
-                $stock_check_sql = "";
-                if (isset($_REQUEST['document_type'])){
-                    if ($_REQUEST['document_type_option'] == "transfer_bill"){
-                        $stock_check_sql = " and branch_items.stock > :greater_than ";
-                    }
-                }
-
-                $branch_id = $this->common->logged_branch_id();
-//                $for_keyword = "items.for_sale";
-//                if (isset($_REQUEST['document_type'])){
-//                    if ($_REQUEST['document_type'] == "bill"){
-//                        $for_keyword = "items.for_purchase";
-//                    }
-//                }
-//                $for_sale_bill = " and $for_keyword = :for_keyword ";
-                $sql = " left join items on items.item_id = branch_items.item_id 
-                left join tags as brand_info on brand_info.id = items.brand 
-                left join tags as group_info on group_info.id = items.group_id 
-                left join categories as category_info on category_info.id = items.category  
-                
-                 where branch_items.active = :active and branch_items.branch_id = :branch_id and 
-                 items.active = :item_active $stock_check_sql and 
-                (
-                items.code like :item_code_keyword or 
-                items.name like :name_keyword or 
-                group_info.tag like :group_keyword or 
-                brand_info.tag like :brand_keyword or 
-                items.alternate_name like :alternate_name_keyword or 
-                items.bangla_item_name like :bangla_item_name_keyword or 
-                items.model_number like :model_number_keyword or 
-                category_info.name like :category_keyword or 
-                items.barcode like :bar_code_keyword 
-                ) $with_item_ids 
-                ";
-                if($limit){
-                    $sql .= " limit $limit ";
-                }
-                else{
-                    $sql .= " limit 100 ";
-                }
-                $sql_data = array(
-                    ":active" => 1,
-                    ":item_active" => 1,
-                    ":item_code_keyword" => "%".$keyword."%",
-                    ":group_keyword" => "%".$keyword."%",
-                    ":brand_keyword" => "%".$keyword."%",
-                    ":alternate_name_keyword" => "%".$keyword."%",
-                    ":model_number_keyword" => "%".$keyword."%",
-                    ":name_keyword" => "%".$keyword."%",
-                    ":bar_code_keyword" => "%".$keyword."%",
-                    ":bangla_item_name_keyword" => "%".$keyword."%",
-                    ":category_keyword" => "%".$keyword."%",
-                    ":branch_id" => $branch_id,
-//                    ":for_keyword" => 1,
-                );
-                if (isset($_REQUEST['document_type'])){
-                    if ($_REQUEST['document_type_option'] == "transfer_bill"){
-                        $sql_data[":greater_than"] = 0;
-                    }
-                }
-
-                $columns = "items.name,branch_items.stock,items.default_unit_id,branch_items.average_rate,
-                group_info.tag as group_name,brand_info.tag as brand_name,items.model_number,items.code as item_code,
-                items.alternate_name,items.item_id,items.category,items.selling_price,items.purchase_price,items.offer_price,
-                items.vat_type,items.vat_amount,items.sale_labor_cost_type,items.sale_labor_cost_amount,items.purchase_labor_cost_type,
-                items.purchase_labor_cost_amount,items.sale_commission_type,items.sale_commission_amount,items.purchase_commission_type,
-                items.purchase_commission_amount,items.tax_account_id,items.bangla_item_name,category_info.name as category_name";
-                $items = $this->common->retriever("branch_items",$columns,$sql,$sql_data,true);
-                $user_wise_data = array();
-                if ($items){
-                    $items_ids = array();
-                    foreach ($items as $item){
-                        $item_id = $item['item_id'];
-                        $items_ids[] = $item_id;
-
-                    }
-                    $join_item_ids = array();
-                    foreach($items_ids as $item_id){
-                        $join_item_ids[] = "'".$item_id."'";
-                    }
-                    $text_join_ids = join(",",$join_item_ids);
-                    $unit_sql = "where item_id in($text_join_ids) and active != :active";
-                    $unit_sql_data = array(
-                        ":active" => 2
-                    );
-                    $unit_data = $this->common->retriever("item_units","*",$unit_sql,$unit_sql_data,true);
-                    $b_i = 0;
-                    foreach($items_ids as $item_id){
-                        $filter_keys = array(
-                            "item_id" => $item_id
-                        );
-                        $filter = $this->common->filter_in_array($unit_data,$filter_keys);
-                        $items[$b_i]["units"] = $filter;
-                        $b_i++;
-                    }
-                    if (isset($_REQUEST['document_type'])){
-                        $user_id = $_REQUEST['user_id'];
-                        $document_type = $_REQUEST['document_type'];
-                        $user_wise_type = "invoice_user_wise_item";
-                        if ($document_type == "bill"){
-                            $user_wise_type = "bill_user_wise_item";
-                        }
-                        $user_wise_sql = "where type = :type and type_option in ($text_join_ids) and source=:source";
-                        $user_wise_sql_data = array(
-                            ":type" => $user_wise_type,
-                            ":source" => $user_id
-                        );
-                        $user_wise_data = $this->common->retriever("last_updates","*",$user_wise_sql,$user_wise_sql_data,true);
-                        if ($user_wise_data){
-                            $u_i = 0;
-                            foreach ($user_wise_data as $item){
-                                $item_id = $item['type_option'];
-                                $json_object = json_decode($item['value'],true);
-                                $data_object = array(
-                                    "user_id" => $user_id,
-                                    "item_id" => $item_id,
-                                    "item_info" => $json_object
-                                );
-                                $user_wise_data[$u_i] = $data_object;
-                                $u_i++;
-                            }
-
-                        }
-                    }
-
-                }
-                $return_object['user_wise_data'] = $user_wise_data;
-                $return_object['find_data'] = $items;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
-
-
-        }
         function estimate_customer_vendor_items($keyword,$item_ids = array()){
             $return_object = array(
                 "status" => 0,
@@ -7404,7 +6658,7 @@
                         $accounts_sql_data[':start_date'] = $start_date;
                         $accounts_sql_data[':end_date'] = $end_date;
 
-                        if ($report_type == "sale" or $report_type == "bill"){
+                        if ($report_type == "sales" or $report_type == "bill"){
                             $collection_map_source_label = "collection";
                             $map_source_label = "cs_net_payable_amount";
                             $document_type = "invoice";
@@ -11695,7 +10949,7 @@
                 if ($type == "out"){
                     $sales_sql_data[':type_option'] = "stock_out_recognition";
                 }
-                elseif ($type == "sale"){
+                elseif ($type == "sales"){
                     $sales_sql_data[':type_option'] = "sale_recognition";
                 }
 
@@ -11800,7 +11054,7 @@
                     $excel_rows = array();
                     if ($sales_data){
                         $report_title = "Stock in";
-                        if ($type == "sale"){
+                        if ($type == "sales"){
                             $report_title = "Sale requisition";
                         }
                         else if ($type == "out"){
@@ -13062,7 +12316,7 @@
                         }
 
                         $excel_rows[] = array("general_row" => array(
-                            "Invoice","Change out","Return","Cancel","Change in","Bonus","Total sale"
+                            "Invoice","Change out","Return","Cancel","Change in","Bonus","Total sales"
                         ));
                         $excel_rows[] = array("general_row" => array(
                             $invoice_total,$change_out_total,$return_total,$cancel_total,$change_in_total,$bonus_total,$return_object['total']
@@ -13500,7 +12754,7 @@
                 if ($export){
                     $excel_rows = array();
                     if ($sales_data){
-                        $excel_rows[] = array("simple_row" => "Average sale report");
+                        $excel_rows[] = array("simple_row" => "Average sales report");
                         foreach ($report_info_array as $line){
                             $excel_rows[] = array("simple_row" => $line);
                         }
@@ -13981,7 +13235,7 @@
 
 
                         try{
-                            $result = $common->excel_file_maker_by_group($excel_rows,"sale return report");
+                            $result = $common->excel_file_maker_by_group($excel_rows,"sales return report");
                             $return_object['status'] = 1;
                             $return_object = array_merge($return_object,$result);
                         }catch (Exception $exception){

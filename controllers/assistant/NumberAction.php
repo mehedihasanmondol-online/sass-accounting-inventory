@@ -21,6 +21,16 @@ class NumberAction
         }
         return $data;
     }
+
+    function percent_or_flat_amount($percent,$total,$type="flat"){
+        if ($type == "flat"){
+            return $percent;
+        }
+        else{
+            return $this->amount(($total*$percent)/100);
+        }
+
+    }
     function get_int($string){
         return preg_replace('/\D/', '', $string);
     }
@@ -64,13 +74,13 @@ class NumberAction
         return $data;
     }
     function round($amount){
-        $round = floor($amount);
-        $round_amount = $this->amount($amount - $round);
-        $round_info = array(
-            "amount" => $this->amount($round),
-            "round_amount" => $round_amount,
+        $result = array(
+            "amount" => 0,
+            "round_amount" => 0
         );
-        return $round_info;
+        $result['amount'] = floor($amount);
+        $result['round_amount'] = $this->amount($amount - floor($amount));;
+        return $result;
     }
     function convertNumberToWordEn($num = false)
     {

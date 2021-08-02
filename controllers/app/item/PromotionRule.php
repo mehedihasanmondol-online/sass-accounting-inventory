@@ -49,6 +49,19 @@ class PromotionRule
 
     }
 
+    public function get_multiple_item_promotion_rules($item_ids){
+        $join_ids = $this->assistant->crud->sql_in_maker($item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\PromotionRule\Model\PromotionRuleView());
+        $sql = "where item_id in($join_ids) and active = :active  ";
+        $data = array(
+            ":active" => 1,
+        );
+
+        return $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
+
+    }
+
+
     public function delete_rules($item_id){
         return $this->assistant->crud->modifier("item_promotion_rules","where item_id = :item_id",array(
             "updates" => array(

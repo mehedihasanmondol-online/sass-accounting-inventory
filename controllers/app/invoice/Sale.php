@@ -1,0 +1,365 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/31/2021
+ * Time: 12:44 PM
+ */
+
+class Sale
+{
+    public $model;
+    public $assistant;
+
+    use \App\Sale\Model\SaleTrait;
+
+    public $items = array();
+    public $branch_item_ids = array();
+    public $branch_items = array();
+    public $item_ids = array();
+    public $item_units = array();
+    public $promotion_rules = array();
+    public $receiver_id = "";
+    public $sales_coordinator_ids = array();
+
+    public function __construct($connection = null)
+    {
+        $this->model = new App\Sale\Model\Sale();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleView());
+        $sql = "
+        where invoice_sales.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
+    public function get_sale(){
+        return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
+    }
+
+    public function get_basic($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = documents.receiver_id 
+        left join admins sale_person_info on sale_person_info.user_id = customers.sale_person 
+        where invoice_sales.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        return $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data);
+
+    }
+
+
+    public function create(){
+        //save invoice sale
+        $this->assistant->crud->creator("invoice_sales",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'issue_date' => 'required|date',
+            'receiver_id' => 'required',
+            'type_option' => 'required',
+            'document_type' => 'required',
+            'due_day' => 'integer|positive_number',
+            'discount' => 'numeric|positive_number',
+            'transport_cost' => 'numeric|positive_number',
+            'labor_cost' => 'numeric|positive_number',
+
+            //// sale items
+            'item_id' => 'array|required',
+            "item_id.*" => "required",
+            "rate" => "array",
+            "rate.*" => "required|numeric|positive_number",
+            "quantity" => "array",
+            "quantity.*" => "required|numeric|positive_number",
+
+            "item_unit" => "array",
+            "item_unit.*" => "required",
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function duplication_remove_of_request_items(){
+        $array_instance = new ArrayAction();
+
+        /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
+
+        $merge_data = array();
+        foreach ($_REQUEST['item_id'] as $index => $item_id){
+            $quantity = $_REQUEST['quantity'][$index];
+            if (isset($merge_data[$item_id])){
+                $merge_data[$item_id]['quantity'] += $quantity;
+                $merge_data[$item_id]['time_of_item'] += 1;
+            }
+            else{
+                $merge_data[$item_id] = array(
+                    "quantity" => $quantity,
+                    "time_of_item" => 1
+                );
+            }
+        }
+
+        $_REQUEST['item_id'] = array_unique($_REQUEST['item_id']);
+
+        foreach ($merge_data as $item_id => $item){
+            if ($item['time_of_item'] > 1){
+                $index_of_item = $array_instance->index_number_in_list($_REQUEST['item_id'],$item_id);
+                if (strlen($index_of_item)){
+                    $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public function form_item_data_collection(){
+        $id_information_instance = new IdInformation();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+
+        $item_quantities = $_REQUEST['quantity'] ?? array();
+        $item_units = $_REQUEST['item_unit'] ?? array();
+        $item_rates = $_REQUEST['rate'] ?? array();
+
+        foreach ($this->branch_item_ids as $index => $branch_item_id){
+            $this->items[] = array(
+                "branch_item_id" => $branch_item_id,
+                "quantity" => $item_quantities[$index],
+                "rate" => $item_rates[$index],
+                "unit_id" => $item_units[$index],
+                "item_id" =>$id_information_instance->id_info($branch_item_id,"option")
+            ); /// flat quantity,line total,grand total,offer total etc added in calculation function
+
+            $this->item_ids[] = $id_information_instance->id_info($branch_item_id,"option");
+        }
+
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+        $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
+        $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
+    }
+    public function calculation(){
+        $number_instance = new NumberAction();
+        $calculated_data = array(
+            "grand_total" => 0,
+            "actual_total" => 0,
+            "total_purchase_price" => 0,
+            "total_vat" => 0,
+            "discount" => 0,
+            "net_payable_amount" => 0,
+            "total_bonus_amount" => 0,
+            "round_amount" => 0,
+        );
+
+        foreach ($this->items as $index => $item){
+            $line_calculation = $this->line_calculation($item);
+            $calculated_data['actual_total'] += $line_calculation['line_total'];
+
+
+            ///update item fields
+            $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->items[$index]['line_total'] = $line_calculation['line_total'];
+            $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
+        }
+
+        $this->grand_total = $calculated_data['grand_total'];
+        $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
+        $this->net_payable_amount = $this->grand_total - $this->flat_discount;
+        $round_figure = $number_instance->round($this->net_payable_amount);
+        $this->round_amount = $round_figure['round_amount'];
+        $this->net_payable_amount = $round_figure['amount'];
+
+
+        return $calculated_data;
+    }
+
+    public function line_calculation($item){
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
+        $number_action = new NumberAction();
+        $line_total_data = array(
+            "line_total" => 0,
+            "rate" => 0,
+            "quantity" => 0,
+            "flat_quantity" => 0,
+            "labor_cost" => 0,
+            "commission" => 0,
+            "vat" => 0,
+            "grand_total" => 0,
+            "discount" => 0,
+            "name" => 0,
+            "bonus_quantity" => 0,
+            "bonus_amount" => 0,
+            "bonus_id" => 0,
+        );
+
+        $line_total_data['rate'] = $item['rate'];
+        $line_total_data['quantity'] = $item['quantity'];
+        $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
+            $array_instance->query_in_array($this->item_units,array(
+                "item_id" => $item['item_id']
+            ),true),
+            $item['default_unit_id']
+            );
+        $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
+        $line_total_data['grand_total'] = $line_total_data['line_total'];
+
+        return $line_total_data;
+    }
+
+    public function form_data_collection(){
+        $this->duplication_remove_of_request_items();
+        $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+        $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
+        $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->discount = $_REQUEST['discount'] ?? $this->discount;
+        $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
+
+
+        return true;
+    }
+
+    public function save_sale_items(){
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        foreach ($this->items as $item){
+            $sale_item_instance->branch_item_id = $item['branch_item_id'];
+            $sale_item_instance->quantity = $item['quantity'];
+            $sale_item_instance->flat_quantity = $item['flat_quantity'];
+            $sale_item_instance->rate = $item['rate'];
+            $sale_item_instance->line_total = $item['line_total'];
+            $sale_item_instance->grand_line_total = $item['grand_total'];
+            $sale_item_instance->unit_id = $item['unit_id'];
+            $sale_item_instance->document_id = $this->document_id;
+
+            $sale_item_instance->create();
+        }
+        return true;
+    }
+    public function save_coordinators(){
+        $coordinator_instance = new Coordinator($this->assistant->crud->connection);
+        foreach ($this->sales_coordinator_ids as $coordinator_id){
+            $coordinator_instance->document_id = $this->document_id;
+            $coordinator_instance->coordinator = $coordinator_id;
+            $coordinator_instance->create();
+        }
+    }
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+        $support_image_instance = new SupportImage($this->assistant->crud->connection);
+
+        //upload document proof image
+        $upload_image = $file_instance->multiple_image_uploader("image","document proof");
+        if ($upload_image->status){
+            $upload_data = $upload_image->data;
+            foreach ($upload_data as $image){
+                $support_image_instance->image = $image['file_path'];
+                $support_image_instance->support_id = $this->document_id;
+                $support_image_instance->create();
+            }
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_image);
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+            $this->form_item_data_collection();
+
+            $this->calculation();
+
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_info = $document_instance->create_document(1,1,$this->assistant->client->logged_branch_id(),$this->receiver_id);
+                $this->document_id = $document_info->document_id;
+
+                /// save invoice sale information
+                $this->create();
+
+                //save invoice items information
+                $this->save_sale_items();
+
+                $debugger_instance->add_property("document_id",$this->document_id);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        if ($debugger_instance->status){
+            $debugger_instance->data = $this->get_basic($this->document_id);
+        }
+
+        return $debugger_instance;
+    }
+}

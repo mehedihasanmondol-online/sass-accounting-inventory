@@ -135,16 +135,16 @@ let urls = {
     edit_dynamic_page:{"url":"/edit-dynamic-page/:id","page":"edit-dynamic-page"},
     add_new_video:{"url":"/add-new-video","page":"add-new-video"},
     edit_video:{"url":"/edit-video/:id","page":"edit-video"},
-    sale_report:{"url":"/sale-report","page":"sale-report"},
-    sale_delete_report:{"url":"/sale-delete-report","page":"sale-delete-report"},
+    sale_report:{"url":"/sales-report","page":"sales-report"},
+    sale_delete_report:{"url":"/sales-delete-report","page":"sales-delete-report"},
     customer_report:{"url":"/customer-report","page":"customer-report"},
     vendor_report:{"url":"/vendor-report","page":"vendor-report"},
     transfer_report:{"url":"/transfer-report","page":"transfer-report"},
     receive_report:{"url":"/receive-report","page":"receive-report"},
     damage_out_report:{"url":"/damage-out-report","page":"damage-out-report"},
-    sale_return_report:{"url":"/sale-return-report","page":"sale-return-report"},
+    sale_return_report:{"url":"/sales-return-report","page":"sales-return-report"},
     undelivered_report:{"url":"/undelivered-report","page":"undelivered-report"},
-    average_sale_report:{"url":"/average-sale-report","page":"average-sale-report"},
+    average_sale_report:{"url":"/average-sales-report","page":"average-sales-report"},
     delete_report:{"url":"/delete-report","page":"delete-report"},
     route_history_report:{"url":"/route-history-report","page":"route-history-report"},
     delivered_report:{"url":"/delivered-report","page":"delivered-report"},
@@ -155,7 +155,7 @@ let urls = {
     stock_in_delete_report:{"url":"/stock-in-delete-report","page":"stock-in-delete-report"},
     delivered_delete_report:{"url":"/delivered-delete-report","page":"delivered-delete-report"},
     stock_out_report:{"url":"/stock-out-report","page":"stock-out-report"},
-    sale_recognition_report:{"url":"/sale-recognition-report","page":"sale-recognition-report"},
+    sale_recognition_report:{"url":"/sales-recognition-report","page":"sales-recognition-report"},
     stock_report:{"url":"/stock-report","page":"stock-report"},
     item_report:{"url":"/item-report","page":"item-report"},
     local_purchase_report:{"url":"/local-purchase-report","page":"local-purchase-report"},
@@ -2321,7 +2321,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                     // console.log($scope.document_sub_type);
 
                     if ($scope.document_sub_type){
-                        /// add cash sale invoice
+                        /// add cash sales invoice
                         if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
                             let logged_user_type = Models.logged_user_type($rootScope);
                             let worker_id = null;
@@ -2440,7 +2440,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
 
                         }
 
-                        /// end cash sale condition
+                        /// end cash sales condition
 
                         /// add recognition
                         else if ($scope.document_sub_type === "stock_recognition" || $scope.document_sub_type === "stock_out_recognition"){
@@ -2602,7 +2602,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                         }
                         /// end manufacture condition
 
-                        // add sale return
+                        // add sales return
                         else if($scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"){
                             let other = {
                                 form_name:$(this).closest("form"),
@@ -2619,7 +2619,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
 
                         }
 
-                        // end sale return condition
+                        // end sales return condition
                         else if($scope.document_sub_type === "distribution_bill"){
                             let other = {
                                 form_name:$(this).closest("form"),
@@ -2771,7 +2771,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                             },[],other);
                         }
 
-                        /// edit cash sale draft
+                        /// edit cash sales draft
                         else if ($scope.document_sub_type === "cash_sale_draft"){
                             let edit_data = $('#document_edit_form').data();
                             let document_id = edit_data.document_id;
@@ -2932,7 +2932,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                             }
                         }
 
-                        /// edit cash sale invoice
+                        /// edit cash sales invoice
                         else if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
                             let document_info = $("#document_edit_form").data();
                             let other = {
@@ -2957,7 +2957,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                             },[],other,$scope);
 
                         }
-                        /// end cash sale condition
+                        /// end cash sales condition
 
                         /// edit undelivered cancel
                         else if ($scope.document_sub_type === "undelivered_cancel"){
@@ -3012,7 +3012,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                             },[],other,$scope);
 
                         }
-                        /// end cash sale condition
+                        /// end cash sales condition
 
 
                         /// edit recognition
@@ -3040,7 +3040,7 @@ app.controller("document",['$scope','$http','$rootScope','service','$location','
                             },[],other,$scope);
 
                         }
-                        /// end cash sale condition
+                        /// end cash sales condition
 
                         /// edit transfer
                         else if ($scope.document_sub_type === "transfer_bill"){
@@ -5621,9 +5621,9 @@ app.controller("add_item",['$scope','$http','$rootScope','service','$location','
             other.data.sale_labor_cost_amount = 0;
             other.data.purchase_labor_cost_amount = 0;
         }
-        // sale labor cost type
+        // sales labor cost type
         let sale_labor_cost_type = "flat";
-        let sale_labor_cost_data_type = $(".sale-labor-cost-type .uk-active").attr("data-type");
+        let sale_labor_cost_data_type = $(".sales-labor-cost-type .uk-active").attr("data-type");
         if (sale_labor_cost_data_type){
             if (sale_labor_cost_data_type === "percent"){
                 sale_labor_cost_type = "percent";
@@ -5642,9 +5642,9 @@ app.controller("add_item",['$scope','$http','$rootScope','service','$location','
 
         other.data.purchase_labor_cost_type = purchase_labor_cost_type;
 
-        // sale commission type
+        // sales commission type
         let sale_commission_type = "flat";
-        let sale_commission_data_type = $(".sale-commission-type .uk-active").attr("data-type");
+        let sale_commission_data_type = $(".sales-commission-type .uk-active").attr("data-type");
         if (sale_commission_data_type){
             if (sale_commission_data_type === "percent"){
                 sale_commission_type = "percent";
@@ -6158,9 +6158,9 @@ app.controller("edit_item",['$scope','$http','$rootScope','service','$location',
             other.data.purchase_labor_cost_amount = 0;
         }
 
-        // sale labor cost type
+        // sales labor cost type
         let sale_labor_cost_type = "flat";
-        let sale_labor_cost_data_type = $(".sale-labor-cost-type .uk-active").attr("data-type");
+        let sale_labor_cost_data_type = $(".sales-labor-cost-type .uk-active").attr("data-type");
         if (sale_labor_cost_data_type){
             if (sale_labor_cost_data_type === "percent"){
                 sale_labor_cost_type = "percent";
@@ -6180,9 +6180,9 @@ app.controller("edit_item",['$scope','$http','$rootScope','service','$location',
 
         other.data.purchase_labor_cost_type = purchase_labor_cost_type;
 
-        // sale commission type
+        // sales commission type
         let sale_commission_type = "flat";
-        let sale_commission_data_type = $(".sale-commission-type .uk-active").attr("data-type");
+        let sale_commission_data_type = $(".sales-commission-type .uk-active").attr("data-type");
         if (sale_commission_data_type){
             if (sale_commission_data_type === "percent"){
                 sale_commission_type = "percent";
@@ -9093,7 +9093,7 @@ app.controller("report_generate",['$scope','$http','$rootScope','service','$loca
                         // source_instance.updatePlaceholder(filter.source_tooltip);
                         // source_instance.refreshOptions();
                         // source_instance.refreshItems();
-                        if (report_type === "sale" || report_type == "bill"){
+                        if (report_type === "sales" || report_type == "bill"){
                             let user_type = "customer";
                             if (report_type === "bill"){
                                 user_type = "vendor";
@@ -9114,7 +9114,7 @@ app.controller("report_generate",['$scope','$http','$rootScope','service','$loca
 
                         source_instance.on("type",function (value) {
                             let that = this;
-                            if (report_type === "sale" || report_type === "bill")
+                            if (report_type === "sales" || report_type === "bill")
                             if (!that.currentResults.total){
                                 let user_type = "customer";
                                 if (report_type === "bill"){
@@ -10373,7 +10373,7 @@ app.controller("income_expense_by_user_report",['$scope','$http','$rootScope','s
 }]);
 
 
-// sale report
+// sales report
 app.controller("sale_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -10633,7 +10633,7 @@ app.controller("sale_report",['$scope','$http','$rootScope','service','$location
 
     });
 }]);
-// sale delete report
+// sales delete report
 app.controller("sale_delete_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -11240,7 +11240,7 @@ app.controller("vendor_report",['$scope','$http','$rootScope','service','$locati
     });
 }]);
 
-// sale return report
+// sales return report
 app.controller("sale_return_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -12182,7 +12182,7 @@ app.controller("undelivered_report",['$scope','$http','$rootScope','service','$l
 
     });
 }]);
-// average sale report
+// average sales report
 app.controller("average_sale_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -14096,7 +14096,7 @@ app.controller("audit_report",['$scope','$http','$rootScope','service','$locatio
     });
 }]);
 
-// sale recognition report
+// sales recognition report
 app.controller("sale_recognition_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
@@ -14199,7 +14199,7 @@ app.controller("sale_recognition_report",['$scope','$http','$rootScope','service
 
                 });
 
-            },["'sale'"],other);
+            },["'sales'"],other);
         };
         $scope.export_as_excel = function(){
             let other = {
@@ -14211,7 +14211,7 @@ app.controller("sale_recognition_report",['$scope','$http','$rootScope','service
 
                     })
                 }
-            },["'sale'",true],other);
+            },["'sales'",true],other);
 
         };
         Models.init_requirement();
@@ -14554,7 +14554,7 @@ app.controller("receive_report",['$scope','$http','$rootScope','service','$locat
 
                 });
 
-            },["'sale'"],other);
+            },["'sales'"],other);
         };
         $scope.export_as_excel = function(){
             let other = {
@@ -21304,7 +21304,7 @@ app.controller("pos",['$scope','$http','$rootScope','service','$location','$rout
                 };
                 $scope.sales_list_maker(function () {});
                 /// document delete
-                $("#page_content").on("click",".sale-delete",function () {
+                $("#page_content").on("click",".sales-delete",function () {
                     let document_id = $(this).attr("data-id");
                     $scope.document_sub_type = "cash_sale";
                     let other = {};
@@ -21899,7 +21899,7 @@ app.controller("pos",['$scope','$http','$rootScope','service','$location','$rout
                             $scope.document_sub_type = "cash_sale";
                             Models.get_document($http,$scope,document_id,function (document) {
                                 if (document.document_row_id !== undefined){
-                                    let template = $(".sale-info-template").html();
+                                    let template = $(".sales-info-template").html();
                                     if (template !== undefined){
                                         let compile = Models.compiler(template,document);
                                         element.find(".md-card-list-item-content").html(compile);

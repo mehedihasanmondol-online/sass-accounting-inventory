@@ -3396,7 +3396,7 @@ Models.offline_get_document = function(connection,document_id,call_back){
                                     let customer_info = expected_result.customer_vendors;
 
                                     document_info.document_type = "Invoice";
-                                    document_info.type_option_name = "Cash sale";
+                                    document_info.type_option_name = "Cash sales";
                                     document_info.invoice_time = document_raw_info.time;
                                     document_info.receiver_name = customer_info.name;
                                     document_info.receiver_mobile = customer_info.mobile;

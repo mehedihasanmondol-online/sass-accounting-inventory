@@ -1,4 +1,4 @@
-// sale delete report
+// sales delete report
 app.register.controller("sale_delete_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);

@@ -80,7 +80,7 @@ class Admin extends Profile
         $array_instance = new ArrayAction();
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
-        $user_ids = $_REQUEST['user_ids'] ?? '';
+        $user_ids = $requirement['user_ids'] ?? '';
         if (gettype($user_ids) != 'array'){
             $user_ids = explode(",",$user_ids);
         }

@@ -1066,7 +1066,7 @@
                     "id" => 130,
                     "menu_name" => "Sale requisition",
                     "parent_id" => 105,
-                    "link" => "sale-recognition-report",
+                    "link" => "sales-recognition-report",
                     "icon" => "<i class='material-icons'>timeline</i>",
                     "active" => 1,
                     "menu_type" => "single",
@@ -1190,7 +1190,7 @@
                     "id" => 106,
                     "menu_name" => "Sales",
                     "parent_id" => 105,
-                    "link" => "sale-report",
+                    "link" => "sales-report",
                     "icon" => "<i class='material-icons'>timeline</i>",
                     "active" => 1,
                     "menu_type" => "single",
@@ -1203,7 +1203,7 @@
                     "id" => 141,
                     "menu_name" => "Sales delete",
                     "parent_id" => 105,
-                    "link" => "sale-delete-report",
+                    "link" => "sales-delete-report",
                     "icon" => "<i class='material-icons'>timeline</i>",
                     "active" => 1,
                     "menu_type" => "single",
@@ -1216,7 +1216,7 @@
                     "id" => 145,
                     "menu_name" => "Sales insight",
                     "parent_id" => 105,
-                    "link" => "average-sale-report",
+                    "link" => "average-sales-report",
                     "icon" => "<i class='material-icons'>timeline</i>",
                     "active" => 1,
                     "menu_type" => "single",
@@ -1230,7 +1230,7 @@
                     "id" => 125,
                     "menu_name" => "Sales return",
                     "parent_id" => 105,
-                    "link" => "sale-return-report",
+                    "link" => "sales-return-report",
                     "icon" => "<i class='material-icons'>timeline</i>",
                     "active" => 1,
                     "menu_type" => "single",
@@ -3300,7 +3300,7 @@
             $data = array(
                 array(
                     "name" => "Sales invoice add",
-                    "label" => "sale",
+                    "label" => "sales",
                     "icon" => "payment",
                     "table" => "documents",
                     "column" => "id,document_id",
@@ -3443,7 +3443,7 @@
                     "column" => "id,document_id",
                 ),
                 array(
-                    "name" => "Edit sale recognition",
+                    "name" => "Edit sales recognition",
                     "label" => "edit_sale_recognition",
                     "icon" => "create",
                     "table" => "documents",
@@ -4108,7 +4108,7 @@
                     "icon" => "delete_forever",
                 ),
                 array(
-                    "name" => "Delete a cash sale document",
+                    "name" => "Delete a cash sales document",
                     "label" => "delete_cash_sale",
                     "icon" => "delete_forever",
                     "table" => "documents",
@@ -4123,7 +4123,7 @@
                 ),
 
                 array(
-                    "name" => "Delete a cash sale draft document",
+                    "name" => "Delete a cash sales draft document",
                     "label" => "delete_cash_sale_draft",
                     "icon" => "delete_forever",
                     "table" => "documents",
@@ -4189,7 +4189,7 @@
                     "column" => "id,document_id",
                 ),
                 array(
-                    "name" => "Delete sale return",
+                    "name" => "Delete sales return",
                     "label" => "delete_sale_return",
                     "icon" => "delete_forever",
                     "table" => "documents",
@@ -4225,7 +4225,7 @@
                 ),
 
                 array(
-                    "name" => "Delete sale recognition",
+                    "name" => "Delete sales recognition",
                     "label" => "delete_sale_recognition",
                     "icon" => "delete_forever",
                     "table" => "documents",
@@ -4899,7 +4899,7 @@
             $list = array(
                 array(
                     "value" => "sale_report",
-                    "report_type" => "sale",
+                    "report_type" => "sales",
                     "name" => "Sale report",
                     "branch_switch" => 1,
                     "date_rage_switch" => 1,

@@ -48,8 +48,173 @@ class Unit
             ":item_id" => $item_id,
         );
         return $this->assistant->crud->retriever("item_units",$columns,$sql,$data,true);
+    }
+
+    public function get_multiple_item_units($item_ids){
+        $join_ids = $this->assistant->crud->sql_in_maker($item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\Unit\Model\UnitView());
+        $sql = "where item_id in($join_ids) and active = :active ";
+        $data = array(
+            ":active" => 1,
+        );
+        return $this->assistant->crud->retriever("item_units",$columns,$sql,$data,true);
+    }
+
+    function item_unit_quantity($quantity,$input_unit_id,$output_unit_id="default",$units=array(),$default_unit_id = 0,$unit_name_print=false){
+        $array_instance = new ArrayAction();
+        $output_unit_name = "";
+        $default_unit_amount = $output_unit_amount = $input_unit_amount = 0;
+
+        if (!$units){
+            throw new Exception("Units undefined");
+        }
+
+        if (!$default_unit_id){
+            throw new Exception("Default unit id undefined");
+        }
+
+        $default_unit_info = $array_instance->query_in_array($units,array(
+            "id" => $default_unit_id
+        ));
+
+        if ($default_unit_info){
+            $default_unit_amount = $default_unit_info['unit_amount'];
+        }
+        else{
+            throw new Exception("Default unit info not found");
+        }
+
+        if($output_unit_id=="default"){
+            $output_unit_id=$default_unit_id;
+        }
+        if($input_unit_id=="default"){
+            $input_unit_id=$default_unit_id;
+        }
+
+        $output_unit_info = $array_instance->query_in_array($units,array(
+            "id" => $output_unit_id
+        ));
+
+        if ($output_unit_info){
+            $output_unit_amount = $output_unit_info['unit_amount'];
+            $output_unit_name = $output_unit_info['unit_name'];
+        }
+        else{
+            throw new Exception("Output unit info not found");
+        }
+
+        $input_unit_info = $array_instance->query_in_array($units,array(
+            "id" => $input_unit_id
+        ));
+
+        if ($input_unit_info){
+            $input_unit_amount = $input_unit_info['unit_amount'];
+        }
+        else{
+            throw new Exception("Input unit info not found");
+        }
+
+        $item_unit_qnt=($default_unit_amount/$input_unit_amount)*$quantity*$output_unit_amount;
+
+        if($unit_name_print){
+            $item_unit_qnt=$item_unit_qnt." ".$output_unit_name;
+        }
+        return $item_unit_qnt;
 
     }
+
+    function item_unit_price($price,$input_unit_id,$item_id="",$output_unit_id="default",$units=false,$default_unit_id = false,$unit_name=false,$bangla=false){
+        $result = false;
+        $item_units = array();
+        $output_unit_name = "";
+        $default_unit_amount = $output_unit_amount = $input_unit_amount = 0;
+
+        if ($units){
+            $item_units = $units;
+        }
+        else{
+            try{
+                $sql = "where item_units.item_id=:item_id";
+                $sql_data = array(
+                    ":item_id" => $item_id
+                );
+                $columns = '*';
+                $item_units = $this->retriever("item_units",$columns,$sql,$sql_data,true);
+            }catch (Exception $exception){
+                throw new Exception($exception->getMessage());
+            }
+        }
+        if (!$default_unit_id){
+            try{
+                $default_unit_sql = "where items.item_id=:item_id";
+                $default_unit_sql_data = array(
+                    ":item_id" => $item_id
+                );
+                $default_unit_columns = 'items.default_unit_id';
+                $default_unit_info = $this->retriever("items",$default_unit_columns,$default_unit_sql,$default_unit_sql_data);
+
+                if ($default_unit_info){
+                    $default_unit_id = $default_unit_info['default_unit_id'];
+                }
+            }catch (Exception $exception){
+                throw new Exception($exception->getMessage());
+            }
+        }
+
+
+        $default_unit_filter_keys = array(
+            "id" => $default_unit_id
+        );
+        $default_unit_info = $this->filter_in_array($item_units,$default_unit_filter_keys,false);
+        if ($default_unit_info){
+            $default_unit_amount = $default_unit_info['unit_amount'];
+        }
+        else{
+            throw new Exception("Default unit info not found");
+        }
+
+        if($output_unit_id=="default"){
+            $output_unit_id=$default_unit_id;
+        }
+        if($input_unit_id=="default"){
+            $input_unit_id=$default_unit_id;
+        }
+        $output_unit_filter_keys = array(
+            "id" => $output_unit_id
+        );
+        $output_unit_info = $this->filter_in_array($item_units,$output_unit_filter_keys,false);
+        if ($output_unit_info){
+            $output_unit_amount = $output_unit_info['unit_amount'];
+            $output_unit_name = $output_unit_info['unit_name'];
+        }
+        else{
+            throw new Exception("Output unit info not found");
+        }
+        $input_unit_filter_keys = array(
+            "id" => $input_unit_id
+        );
+        $input_unit_info = $this->filter_in_array($item_units,$input_unit_filter_keys,false);
+        if ($input_unit_info){
+            $input_unit_amount = $input_unit_info['unit_amount'];
+        }
+        else{
+            throw new Exception("Input unit info not found");
+        }
+
+        $item_unit_qnt=($default_unit_amount/$output_unit_amount)*$price*$input_unit_amount;
+
+//            $item_unit_qnt = $this->amount($item_unit_qnt);
+        if($unit_name){
+//                if ($bangla){
+//                    $item_unit_qnt = $this->number_conversion($item_unit_qnt);
+//                }
+            $item_unit_qnt=$item_unit_qnt." ".$output_unit_name;
+        }
+        $result = $item_unit_qnt;
+        return $result;
+
+    }
+
 
     public function create(){
         $this->time = $this->assistant->time->current_time_stamp();

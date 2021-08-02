@@ -2220,7 +2220,7 @@
 
                                                 /// record for activities this task
                                                 try{
-                                                    $activity_action = "sale";
+                                                    $activity_action = "sales";
                                                     if ($document_type == "bill"){
                                                         $activity_action = "purchase";
                                                     }
@@ -7942,7 +7942,7 @@
                                 if ($document_creator){
                                     $document_row_id = $document_creator["row_id"];
                                     $document_id = $document_creator["document_id"];
-                                    // push document row id in sale return data
+                                    // push document row id in sales return data
                                     $sale_return_data[':document_row_id'] = $document_row_id;
                                     /// save data
                                     $columns = "user_id,document_row_id,document_row_id_of,net_payable_amount,policy_reduce,
@@ -8242,7 +8242,7 @@
                                                     }
                                                 }
                                             }
-                                            // get sale data
+                                            // get sales data
                                             $sql = " where documents.id=:document_row_id";
 
                                             $columns = "documents.*,
@@ -10547,7 +10547,7 @@
                             $sale_labor_cost = $sale_labor_cost_amount_info['amount'];
                             $sale_labor_cost_error = $sale_labor_cost_amount_info['error'];
                             if ($sale_labor_cost_error){
-                                $return_object['messages'][] = $sale_labor_cost_error ." in $sl no. row of sale labor cost";
+                                $return_object['messages'][] = $sale_labor_cost_error ." in $sl no. row of sales labor cost";
                             }
 
                             $row_purchase_labor_cost = $row[$columns['purchase_labor_cost']];
@@ -10565,7 +10565,7 @@
                             $sale_commission = $sale_commission_amount_info['amount'];
                             $sale_commission_error = $sale_commission_amount_info['error'];
                             if ($sale_commission_error){
-                                $return_object['messages'][] = $sale_commission_error ." in $sl no. row of sale commission";
+                                $return_object['messages'][] = $sale_commission_error ." in $sl no. row of sales commission";
                             }
 
                             $row_purchase_commission = $row[$columns['purchase_commission']];
@@ -11657,7 +11657,7 @@
                     $source_sql = "";
                     $source_sql_data = array();
                     $source_columns = "";
-                    if ($report_type == "sale" or $report_type == "bill" ){
+                    if ($report_type == "sales" or $report_type == "bill" ){
                         $table_name_with_join = "customer_vendors";
                         $source_columns = "name";
                         $source_sql = "where user_id = :user_id";

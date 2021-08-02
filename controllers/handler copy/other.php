@@ -2056,6 +2056,7 @@ class other{
             $line_total_data['bonus_quantity'] = $bonus_quantity;
             $line_total_data['bonus_amount'] = $bonus_amount;
             $line_total_data['bonus_id'] = $bonus_id;
+
             //labor cost
             $labor_cost_amount = $item_info['labor_cost_amount'];
             $labor_cost_type = $item_info['labor_cost_type'];
@@ -2223,6 +2224,7 @@ class other{
                         $invoice_bill_item_list['tax_account_id'] = $item_tax_account_ids[$i];
                     }
                 }
+
                 ///first get all item for real information
                 $item_id_join = join(",",$item_id_list);
                 $item_sql = "left join items on items.item_id = branch_items.item_id  
@@ -4073,7 +4075,7 @@ class other{
                     }
                     $return_sale_bill_items = $retriever->return_invoice_bill_return_items($document_row_id,false,$need_stock);
 
-                    // check item stock for sale return
+                    // check item stock for sales return
                     $join_stock_errors = "";
                     if ($document_type_option == "sale_return"){
                         $stock_errors = array();
@@ -4293,7 +4295,7 @@ class other{
                     ":branch_id" => $branch_id,
                 ),true);
 
-                // check item stock for sale return
+                // check item stock for sales return
                 $join_stock_errors = "";
                 $stock_errors = array();
                 foreach ($delivery_change_items as $item){

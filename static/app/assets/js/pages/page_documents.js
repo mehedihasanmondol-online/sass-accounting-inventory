@@ -1804,6 +1804,7 @@ altair_documents  = {
         Models.customer_vendor_finder($http,$scope.root,{
             key_name:key_name,
             user_type:user_type,
+            element:".user-selector",
             ware_house_types:ware_house_types,
             create:selectize_create,
             shortcut_tooltip:false,
@@ -1914,83 +1915,10 @@ altair_documents  = {
             }
         });
         let $rootScope = $scope.root;
-        Models.custom_selectize(".sales-person-selectize",{
-            plugins: {
-                'remove_button': {
-                    label: ''
-                }
-            },
-            onInitialize:function () {
-                let that = this;
-                Models.get_save_admins($rootScope,function (data) {
-                    let items = data;
-                    for (let item_info of items){
-                        item_info.label = item_info.name;
-                        item_info.value = item_info.user_id;
-                        that.addOption(item_info);
-                    }
-                    if (!items.length){
-
-                        Models.request_sender($http,"get","estimate_admins",function (data) {
-                            // console.log(data);
-                            if (data.find_data !== undefined){
-                                let items = data.find_data;
-
-                                for (let item_info of items){
-                                    $rootScope.save_admins.push(item_info);
-                                    item_info.label = item_info.name;
-                                    item_info.value = item_info.user_id;
-                                    that.addOption(item_info);
-                                }
-
-                            }
-
-                        },["''"]);
-                    }
-                });
-            },
-            onType:function (value) {
-                let that = this;
-                if (!that.currentResults.total){
-                    Models.request_sender($http,"get","estimate_admins",function (data) {
-                        // console.log(data);
-                        if (data.find_data !== undefined){
-                            let items = data.find_data;
-
-                            for (let item_info of items){
-                                $rootScope.save_admins.push(item_info);
-                                item_info.label = item_info.name;
-                                item_info.value = item_info.item_id;
-                                that.addOption(item_info);
-                            }
-                            that.refreshOptions();
-
-
-                        }
-
-                    },["'"+value+"'"]);
-                }
-
-            },
-            render: {
-                option: function(data, escape) {
-                    return  '<div class="option">' +
-                        '' + escape(data.name) +
-                        '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                        '</div>';
-                },
-                item: function(data, escape) {
-                    return '<div class="item">' +
-                        '' + escape(data.name) +
-                        '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                        '</div>';
-                }
-            },
-            onChange:function () {
-                Models.selectize_height_reinitialized(this);
-            }
-        })
-
+        Models.controller_finder($http,$rootScope,{
+            element:".sales-person-selectize",
+            controller_type:'admin'
+        });
 
         let item_value_set = false;
         // append services to invoice form
@@ -3235,7 +3163,7 @@ altair_documents  = {
 
 
 
-                // if document sub type cash sale
+                // if document sub type cash sales
                 if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" ||
                     $scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"  ||
                     $scope.document_sub_type === "distributed_bill"|| $scope.document_sub_type === "transferred_bill" ||

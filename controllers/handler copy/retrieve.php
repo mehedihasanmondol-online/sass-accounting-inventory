@@ -5140,7 +5140,7 @@
 
 
                 $valid_actions = array(
-                    "sale","purchase","edit_cash_sale","edit_undelivered_cancel", "edit_sale_return","edit_bill_return",
+                    "sales","purchase","edit_cash_sale","edit_undelivered_cancel", "edit_sale_return","edit_bill_return",
                     "edit_delivery_change","edit_cash_bill","delete_delivery_change","delete_sale_return","delete_delivery_challan",
                     "document_check","document_check_update","sale_return","add_delivery_change","cancel_undelivered",
                     "invoice_adjustment","delivery_challan"
@@ -7305,7 +7305,7 @@
             $result = false;
             if ($sale_return_data){
                 $document_row_id = $sale_return_data[':document_row_id_of'];
-                // get document information for this return sale invoice
+                // get document information for this return sales invoice
                 $document_sql = "where id=:document_row_id";
                 $document_sql_data = array(
                     ":document_row_id" => $document_row_id
@@ -7323,7 +7323,7 @@
                     $items =$sale_return_data['items'];
                     $root_document_total_paid = $cash_sale_info['total_paid_amount'];
                     $i = 1;
-                    /// check all item quantity less than or equal sale quantity
+                    /// check all item quantity less than or equal sales quantity
                     foreach ($items as $item){
                         $item_id = $item[":item_id"];
                         $return_quantity = $item[":quantity"];
@@ -7338,13 +7338,13 @@
                             $before_rate = $item_in_document['rate'];
                             $unit_name = $item_in_document['unit_name'];
 
-                            /// check too much quantity over the sale
+                            /// check too much quantity over the sales
                             if ($return_quantity > $before_quantity){
 
                                 throw new Exception($i." no. item quantity less than $before_quantity $unit_name");
 
                             }
-                            /// check rate as sale
+                            /// check rate as sales
                             ///
                             if ($return_rate != $before_rate){
 
@@ -8787,7 +8787,7 @@
                         $accounts_sql_data[':start_date'] = $start_date;
                         $accounts_sql_data[':end_date'] = $end_date;
 
-                        if ($report_type == "sale" or $report_type == "bill"){
+                        if ($report_type == "sales" or $report_type == "bill"){
                             $collection_map_source_label = "collection";
                             $map_source_label = "cs_net_payable_amount";
                             $document_type = "invoice";
@@ -13144,7 +13144,7 @@
                 if ($type == "out"){
                     $sales_sql_data[':type_option'] = "stock_out_recognition";
                 }
-                elseif ($type == "sale"){
+                elseif ($type == "sales"){
                     $sales_sql_data[':type_option'] = "sale_recognition";
                 }
 
@@ -13249,7 +13249,7 @@
                     $excel_rows = array();
                     if ($sales_data){
                         $report_title = "Stock in";
-                        if ($type == "sale"){
+                        if ($type == "sales"){
                             $report_title = "Sale requisition";
                         }
                         else if ($type == "out"){
@@ -14511,7 +14511,7 @@
                         }
 
                         $excel_rows[] = array("general_row" => array(
-                            "Invoice","Change out","Return","Cancel","Change in","Bonus","Total sale"
+                            "Invoice","Change out","Return","Cancel","Change in","Bonus","Total sales"
                         ));
                         $excel_rows[] = array("general_row" => array(
                             $invoice_total,$change_out_total,$return_total,$cancel_total,$change_in_total,$bonus_total,$return_object['total']
@@ -14949,7 +14949,7 @@
                 if ($export){
                     $excel_rows = array();
                     if ($sales_data){
-                        $excel_rows[] = array("simple_row" => "Average sale report");
+                        $excel_rows[] = array("simple_row" => "Average sales report");
                         foreach ($report_info_array as $line){
                             $excel_rows[] = array("simple_row" => $line);
                         }
@@ -15430,7 +15430,7 @@
 
 
                         try{
-                            $result = $common->excel_file_maker_by_group($excel_rows,"sale return report");
+                            $result = $common->excel_file_maker_by_group($excel_rows,"sales return report");
                             $return_object['status'] = 1;
                             $return_object = array_merge($return_object,$result);
                         }catch (Exception $exception){

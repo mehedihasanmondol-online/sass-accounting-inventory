@@ -64,21 +64,36 @@ class CustomerView extends Customer {
 }
 
 class CustomerListView extends Customer {
-    public $designation_id = "vendor_type_tag.tag as vendor_type";
+//    public $designation_id = "vendor_type_tag.tag as vendor_type";
+//    public $member_id = "profiles.member_id";
+//    public $mobile = "profiles.mobile";
+//    public $email = "profiles.email";
+//
+//    public function __construct()
+//    {
+//        $this->user_id = "vendors.user_id";
+//        $this->company_name = "vendors.company_name";
+//        $this->contact_person = "vendors.contact_person";
+//        $this->active = "vendors.active";
+//        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+//
+//    }
+}
+class CustomerListSelectizeView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
-    public $email = "profiles.email";
 
     public function __construct()
     {
-        $this->user_id = "vendors.user_id";
-        $this->company_name = "vendors.company_name";
-        $this->contact_person = "vendors.contact_person";
-        $this->active = "vendors.active";
-        $this->vendor_type = "vendors.vendor_type as vendor_type_id";
+        $this->user_id = "customers.user_id";
+        $this->company_name = "customers.company_name";
+        $this->contact_person = "customers.contact_person";
+        $this->location = "location_tag.tag as location";
+        $this->sale_person = "sale_person_info.name as sale_person_name";
 
     }
 }
+
 class CustomerListDataTableView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
