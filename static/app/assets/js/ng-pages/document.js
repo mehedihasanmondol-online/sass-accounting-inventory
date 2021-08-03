@@ -504,130 +504,34 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 $scope.other = {
                                     data:{}
                                 };
-                                $scope.function_name = "documents";
+                                $scope.query_data = {};
+                                $scope.collection_name = "documents";
                                 $scope.limit = 50;
                                 $scope.skip = 0;
                                 $scope.rows = [];
                                 $scope.total = 0;
-                                $scope.initial_current_date = moment().format("YYYY-MM-DD");
+                                $scope.next_load = 1;
 
                                 // initiate common function
-                                $scope.load_data = function(call_back=function () {},finish_call_back=function () {},search_by_date=true){
-
+                                $scope.load_data = function(call_back=function () {}){
                                     let keyword_input = $("#invoice-filtering");
                                     if(keyword_input.length){
-                                        $scope.other.data.keyword = keyword_input.val();
-
-                                        if ($scope.other.data.keyword.length){
-                                            search_by_date = false;
-                                        }
+                                        $scope.query_data.keyword = keyword_input.val();
                                     }
-
-
-                                    Models.load_data_with_limit($http,$scope,$timeout,function (data) {
+                                    Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                         call_back(data);
-                                        if (search_by_date){
-                                            $scope.left_date_data_load();
-                                        }
-
-                                    },function () {
-                                        finish_call_back();
+                                        console.log(data)
                                     });
 
                                 };
-                                $scope.left_date_data_load = function(by_scroll=false){
-
-                                    let keyword_available = false;
-                                    let keyword_input = $("#invoice-filtering");
-                                    if(keyword_input.length){
-                                        if (keyword_input.val().length){
-                                            keyword_available = true;
-                                        }
-
-                                    }
-
-                                    if (!by_scroll && !keyword_available){
-                                        if ((!$scope.total && $scope.rows.length < 50) || ($scope.skip === $scope.total && $scope.rows.length < 50)){
-                                            let current_search_date = $scope.other.data.current_search_date;
-                                            // $scope.other.data.current_search_date = moment(current_search_date, "YYYY-MM-DD").subtract('days', 1).format("YYYY-MM-DD");
-                                            Models.request_sender($http,"get","documents",function (data) {
-                                                if (data.next_query_date !== undefined){
-                                                    $scope.other.data.current_search_date = data.next_query_date;
-                                                    $scope.document_list_maker(function () {
-
-                                                    });
-
-                                                }
-
-                                            },[0,0,false,true],{
-                                                data:{
-                                                    document_type:$scope.doc_type,
-                                                    check_next_query_date:true,
-                                                    current_search_date:current_search_date,
-                                                    type_option:$scope.document_sub_type
-                                                }
-                                            });
-
-
-                                        }
-                                    }
-                                    else{
-                                        if($scope.rows.length > 50 && $scope.skip === $scope.total){
-                                            let current_search_date = $scope.other.data.current_search_date;
-                                            // $scope.other.data.current_search_date = moment(current_search_date, "YYYY-MM-DD").subtract('days', 1).format("YYYY-MM-DD");
-                                            Models.request_sender($http,"get","documents",function (data) {
-                                                if (data.next_query_date !== undefined){
-                                                    $scope.other.data.current_search_date = data.next_query_date;
-                                                    $scope.document_list_maker(function () {
-
-                                                    });
-
-                                                }
-
-                                            },[0,0,false,true],{
-                                                data:{
-                                                    document_type:$scope.doc_type,
-                                                    check_next_query_date:true,
-                                                    current_search_date:current_search_date,
-                                                    type_option:$scope.document_sub_type
-                                                }
-                                            });
-                                        }
-                                    }
-
-
-
-
-                                };
-                                $scope.document_list_maker = function(call_back,empty_call_back=function () {},search_by_date=true){
-                                    let keyword_input = $("#invoice-filtering");
-                                    if(keyword_input.length){
-                                        $scope.other.data.keyword = keyword_input.val();
-                                    }
+                                $scope.document_list_maker = function(call_back){
                                     $scope.total = 0;
                                     $scope.skip = 0;
-                                    Models.load_data_with_limit_total_counter($http,$scope,function (data) {
-                                        let total = data.total;
-                                        $scope.total = total;
-                                        if (total){
-                                            $scope.load_data(function (data) {
-                                                call_back(data);
-                                            },function () {
-
-                                            },search_by_date)
-                                        }
-                                        else{
-                                            if (search_by_date){
-                                                $scope.left_date_data_load();
-                                            }
-
-                                            empty_call_back();
-                                        }
-
-
-                                    });
-
-
+                                    $scope.rows = [];
+                                    $scope.next_load = 1;
+                                    $scope.load_data(function () {
+                                        call_back();
+                                    })
                                 };
 
                                 $scope.default_actions = function(){
@@ -635,11 +539,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     altair_md.card_single();
                                     altair_md.list_outside(function () {
                                         if ($scope.rows.length){
-                                            $scope.load_data(function (data) {
+                                            $scope.load_data(function () {
 
-                                            },function () {
-                                                $scope.left_date_data_load(true);
-                                            });
+                                            })
                                         }
 
                                     });
@@ -669,11 +571,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.$apply(function () {
                                                 $scope.rows = [];
                                                 $scope.skip = 0;
-                                                $scope.total = 1;
-                                                $scope.other.data.keyword = val;
-                                                $scope.other.data.current_search_date = $scope.initial_current_date;
-                                                let search_labels = $(".search-label").eq(0).val();
-                                                $scope.other.data.keyword_labels = search_labels;
+                                                $scope.total = 0;
+                                                $scope.next_load = 1;
+                                                $scope.query_data.keyword = val;
+                                                $scope.query_data.keyword_labels = $(".search-label").eq(0).val();
                                             });
 
                                             input.attr("readonly","");
@@ -696,6 +597,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 $scope.templates_init = function () {
                                     document_sub_type = $scope.document_sub_type;
                                     document_save_process = 0;
+
                                     $timeout(function () {
                                         let labels = [];
                                         if ($scope.document_sub_type === "cash_sale"){
@@ -892,69 +794,27 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         if ($routeParams.document_id === undefined){
-                                            Models.request_sender($http,"get","documents",function (data) {
-                                                if (data.first_date !== undefined && data.last_date !== undefined){
+                                            $scope.query_data.document_type = $scope.doc_type;
+                                            $scope.query_data.type_option = document_sub_type;
 
-                                                    let authorization_settings = Models.software_setting_by_key("document_authorization",$rootScope);
-                                                    if (authorization_settings){
-                                                        let authorize_switch = authorization_settings[document_sub_type];
-                                                        if (authorize_switch !== undefined && authorize_switch == 1){
-                                                            $scope.autorization_flag = 1;
-                                                        }
-                                                        else{
-                                                            $scope.autorization_flag = 0;
-                                                        }
-                                                    }
-                                                    $scope.rows = [];
-                                                    $scope.total = 0;
-                                                    $scope.skip = 0;
-                                                    $scope.other.data = {
-                                                        document_type:$scope.doc_type,
-                                                        type_option: document_sub_type
-                                                    };
-                                                    if ($scope.customer_payments){
-                                                        $scope.other.data.customer_payments = true;
-                                                    }
-                                                    if ($scope.from_main_db){
-                                                        $scope.other.data.from_main_db = true;
-                                                    }
+                                            // if ($scope.customer_payments){
+                                            //     $scope.other.data.customer_payments = true;
+                                            // }
+                                            // if ($scope.from_main_db){
+                                            //     $scope.other.data.from_main_db = true;
+                                            // }
 
-                                                    $scope.other.data.last_search_date = data.first_date;
-                                                    $scope.other.data.current_search_date = data.last_date;
+                                            $scope.document_list_maker(function (data) {
+                                                // console.log(data);
+                                                //if data available
+                                                $timeout(function () {
+                                                    altair_documents.init($http,$scope);
+                                                });
 
-                                                    $scope.initial_current_date = data.last_date;
-
-                                                    $scope.document_list_maker(function (data) {
-                                                        // console.log(data);
-                                                        //if data available
-                                                        $timeout(function () {
-                                                            altair_documents.init($http,$scope);
-                                                        });
-
-                                                    },function () {
-                                                        // if data not available
-                                                        $timeout(function () {
-                                                            altair_documents.init($http,$scope);
-                                                        });
-                                                    });
-                                                }
-                                                else{
-                                                    $timeout(function () {
-                                                        altair_documents.init($http,$scope);
-                                                    });
-                                                }
-
-
-                                            },[0,0,false,true],{
-                                                data:{
-                                                    document_type:$scope.doc_type,
-                                                    type_option:$scope.document_sub_type
-                                                }
                                             });
                                         }
                                         else{
                                             $timeout(function () {
-                                                console.log('dfkdf')
                                                 altair_documents.init($http,$scope);
                                                 $(".md-list-outside-search,#document_add").addClass("uk-hidden");
                                                 $("#documents_list .document-sub-types").addClass("disabled");

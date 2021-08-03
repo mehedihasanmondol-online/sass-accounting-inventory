@@ -3222,26 +3222,26 @@ altair_documents  = {
                 }
                 let document_payment = 1;
                 let document_authorize = 0;
-                let authorization_switches = Models.software_setting_by_key("document_authorization",$scope.root);
-                let this_document_authorization = authorization_switches[$scope.document_sub_type];
-                if(this_document_authorization !== undefined && this_document_authorization === 1){
-                    if (!data.authorized){
-                        document_payment = 0;
-                        document_authorize = 1;
-                    }
-                    else{
-                        document_payment = 1;
-                    }
-                }
+                // let authorization_switches = Models.software_setting_by_key("document_authorization",$scope.root);
+                // let this_document_authorization = authorization_switches[$scope.document_sub_type];
+                // if(this_document_authorization !== undefined && this_document_authorization === 1){
+                //     if (!data.authorized){
+                //         document_payment = 0;
+                //         document_authorize = 1;
+                //     }
+                //     else{
+                //         document_payment = 1;
+                //     }
+                // }
 
-                if (document_authorize){
-                    total_drop_down_list++;
-                    data.invoice_authorized = 1;
-                }
-                else{
-                    // remove unauthorize text
-                    data.authorized = 1;
-                }
+                // if (document_authorize){
+                //     total_drop_down_list++;
+                //     data.invoice_authorized = 1;
+                // }
+                // else{
+                //     // remove unauthorize text
+                //     data.authorized = 1;
+                // }
                 if (document_payment){
                     data.invoice_payment = 1;
                 }

@@ -50,17 +50,37 @@ class Sale
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
     }
 
-    public function get_basic($document_id){
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
+
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
+
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
         left join customers on customers.user_id = documents.receiver_id 
         left join admins sale_person_info on sale_person_info.user_id = customers.sale_person 
-        where invoice_sales.document_id = :document_id";
+        where documents.active != :delete ";
         $data = array(
-            ":document_id" => $document_id,
+            ":delete" => 2
         );
+        if ($document_id){
+            $sql .= ' and invoice_sales.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
 
-        return $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data);
+        if ($limit and !$document_id){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,$multiple_result);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+        }
+        $debugger->status = 1;
+        return $debugger;
 
     }
 
