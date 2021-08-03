@@ -167,7 +167,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                     this_unit_selecter.clearOptions();
                     if (item_info !== undefined){
                         let units = item_info.units;
-                        if (units !== undefined){
+                        Models.item_units($http,item_info,function (units) {
                             let i=0;
                             for (let item of units){
                                 item.label = item.unit_name;
@@ -179,34 +179,34 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                                 i++;
                             }
 
-                        }
+                            Models.put_data_in_service($scope,item_info,this_service,function () {
+                                setTimeout(function () {
+                                    if (value !== ""){
+                                        this_service.find("[name='quantity[]']").focus().select();
+                                    }
+
+                                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                        if (true){
+                                            setTimeout(function () {
+                                                invoice_calculation.calculation();
+                                            },500);
+                                        }
+
+                                    }
+
+                                },200);
+
+                            });
+                        });
+
                     }
 
                     // put basic info
                     if (item_info === undefined){
                         item_info = Models.demo_item();
                     }
-                    Models.put_data_in_service($scope,item_info,this_service,function () {
-                        setTimeout(function () {
-                            if (value !== ""){
-                                this_service.find("[name='quantity[]']").focus().select();
-                            }
-
-                            if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                if (true){
-                                    setTimeout(function () {
-                                        invoice_calculation.calculation();
-                                    },500);
-                                }
-
-                            }
-
-                        },200);
 
 
-
-
-                    });
 
                 }
                 Models.selectize_height_reinitialized(this);
@@ -329,7 +329,19 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
     return default_options;
 };
-
+Models.item_units = function($http,item_info,call_back){
+    if (item_info.units !== undefined){
+        call_back(item_info.units);
+    }
+    else{
+        Models.request_sender($http,"get","item_units",function (response) {
+            if (response.data !== undefined){
+                item_info.units = response.data;
+                call_back(response.data);
+            }
+        },["'"+item_info.item_id+"'"]);
+    }
+};
 Models.get_receipt_sources = function ($http,$rootScope,call_back) {
     if ($rootScope.receipt_sources !== undefined){
         call_back($rootScope.receipt_sources);
@@ -394,73 +406,78 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     let vat_input = $(service).find("[name='vat[]']");
 
     let selected_user_id = $(".user-selector").val();
-    if(Models.connection){
-        if (selected_user_id !== ""){
-            Models.get_document_save_users($scope.root,function (users) {
-                let selected_user = Models.filter_in_array(users,{user_id:selected_user_id});
-                if (selected_user){
-                    let user_wise_data = selected_user.user_wise_data;
-                    let item = Models.filter_in_array(user_wise_data,{item_id:item_id});
-                    if (item){
-                        let item_info = item.item_info;
-                        let user_wise_rate = item_info.rate;
-                        let user_wise_commission = item_info.commission;
-                        let user_wise_quantity = item_info.quantity;
-                        let user_wise_unit_id = item_info.unit_id;
-                        if (bangla_switch){
-                            user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
-                            user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
-                            user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
-                        }
-                        if (!offer_price){
-                            rate = user_wise_rate;
-                        }
-                        commission = user_wise_commission;
-
-                        let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
-                        unit_selectize.setValue(user_wise_unit_id);
-                        quantity_input.val(user_wise_quantity);
-
-                    }
-                    else{
-                        Models.request_sender($scope.http,"get","user_wise_item",function (response) {
-
-                            if (response.item_id !== undefined){
-                                let item_info = response.item_info;
-                                let user_wise_rate = item_info.rate;
-                                let user_wise_commission = item_info.commission;
-                                let user_wise_quantity = item_info.quantity;
-                                let user_wise_unit_id = item_info.unit_id;
-                                if (bangla_switch){
-                                    user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
-                                    user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
-                                    user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
-                                }
-                                if (!offer_price){
-                                    rate = user_wise_rate;
-                                }
-                                commission = user_wise_commission;
-
-                                let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
-                                unit_selectize.setValue(user_wise_unit_id);
-                                // quantity_input.val(user_wise_quantity);
-
-                                commission_input.val(user_wise_commission);
-                                rate_input.val(rate);
-                                // append new item info
-                                let index_of_user = Models.index_number(users,"user_id",selected_user_id);
-                                if (index_of_user !== -1){
-                                    $scope.root.document_save_users[index_of_user].user_wise_data.push(response);
-
-                                }
-
-                            }
-                        },["'"+selected_user_id+"'","'"+item_id+"'","'"+$scope.doc_type+"'"]);
-                    }
-                }
-            })
-        }
-    }
+    // if(Models.connection){
+    //     if (selected_user_id !== ""){
+    //         Models.get_document_save_users($scope.root,function (users) {
+    //             console.log('lsdkfjd');
+    //             let selected_user = Models.filter_in_array(users,{user_id:selected_user_id});
+    //             if (selected_user){
+    //                 let user_wise_data = selected_user.user_wise_data;
+    //                 let item = Models.filter_in_array(user_wise_data,{item_id:item_id});
+    //                 if (item){
+    //
+    //                     let item_info = item.item_info;
+    //                     let user_wise_rate = item_info.rate;
+    //                     let user_wise_commission = item_info.commission;
+    //                     let user_wise_quantity = item_info.quantity;
+    //                     let user_wise_unit_id = item_info.unit_id;
+    //                     if (bangla_switch){
+    //                         user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
+    //                         user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
+    //                         user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+    //                     }
+    //                     if (!offer_price){
+    //                         rate = user_wise_rate;
+    //                     }
+    //                     commission = user_wise_commission;
+    //
+    //                     let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
+    //                     unit_selectize.setValue(user_wise_unit_id);
+    //                     rate_input.val(rate);
+    //
+    //                 }
+    //                 else{
+    //                     Models.request_sender($scope.http,"get","user_wise_item",function (response) {
+    //
+    //                         if (response.item_id !== undefined){
+    //                             let item_info = response.item_info;
+    //                             let user_wise_rate = item_info.rate;
+    //                             let user_wise_commission = item_info.commission;
+    //                             let user_wise_quantity = item_info.quantity;
+    //                             let user_wise_unit_id = item_info.unit_id;
+    //                             if (bangla_switch){
+    //                                 user_wise_rate = Models.number_conversion(user_wise_rate,"e2b");
+    //                                 user_wise_quantity = Models.number_conversion(user_wise_quantity,"e2b");
+    //                                 user_wise_commission = Models.number_conversion(user_wise_commission,"e2b");
+    //                             }
+    //
+    //                             if (!offer_price){
+    //                                 rate = user_wise_rate;
+    //                             }
+    //
+    //                             commission = user_wise_commission;
+    //
+    //                             let unit_selectize = $(service).find(".document-service-unit").get(0).selectize;
+    //                             unit_selectize.setValue(user_wise_unit_id);
+    //                             // quantity_input.val(user_wise_quantity);
+    //
+    //                             commission_input.val(user_wise_commission);
+    //                             rate_input.val(rate);
+    //
+    //                             // append new item info
+    //                             let index_of_user = Models.index_number(users,"user_id",selected_user_id);
+    //                             if (index_of_user !== -1){
+    //                                 $scope.root.document_save_users[index_of_user].user_wise_data.push(response);
+    //
+    //                             }
+    //
+    //                         }
+    //                     },["'"+selected_user_id+"'","'"+item_id+"'","'"+$scope.doc_type+"'"]);
+    //                 }
+    //             }
+    //         })
+    //     }
+    // }
 
     rate_input.val(rate);
     commission_input.val(commission);
@@ -598,6 +615,131 @@ Models.labor_cost_calculation = function(){
     };
     return calculate_object;
 };
+Models.item_unit_quantity = function(quantity,input_unit_id,item_info,output_unit_id="default",unit_name=false,bangla=false){
+    let result = 0;
+    let item_units = item_info.units;
+
+    let default_unit_id = item_info.default_unit_id;
+    let output_unit_name = "";
+    let default_unit_amount,output_unit_amount,input_unit_amount = 0;
+    let item_name = item_info.name;
+    if (item_units === undefined){
+        Models.notify("Item units undefined of "+item_name);
+    }
+    else if(!item_units.length){
+        Models.notify("Item units empty of "+item_name);
+    }
+
+    if (!default_unit_id){
+        Models.notify("Item default unit id undefined");
+    }
+
+    let default_unit_info = Models.filter_in_array(item_units,{id:default_unit_id});
+    if (default_unit_info){
+        default_unit_amount = default_unit_info['unit_amount'];
+    }
+    else{
+        Models.notify("Default unit info not found");
+    }
+
+    if(output_unit_id==="default"){
+        output_unit_id=default_unit_id;
+    }
+    if(input_unit_id==="default"){
+        input_unit_id=default_unit_id;
+    }
+
+    let output_unit_info = Models.filter_in_array(item_units,{id:output_unit_id});
+    if (output_unit_info){
+        output_unit_amount = output_unit_info['unit_amount'];
+        output_unit_name = output_unit_info['unit_name'];
+    }
+    else{
+        Models.notify("Output unit info not found");
+    }
+    let input_unit_info = Models.filter_in_array(item_units,{id:input_unit_id});
+    if (input_unit_info){
+        input_unit_amount = input_unit_info['unit_amount'];
+    }
+    else{
+        Models.notify("Input unit info not found");
+    }
+
+    let item_unit_qnt=(default_unit_amount/input_unit_amount)*quantity*output_unit_amount;
+//            item_unit_qnt = this->amount(item_unit_qnt);
+    if(unit_name){
+//                if (bangla){
+//                    item_unit_qnt = this->number_conversion(item_unit_qnt);
+//                }
+        item_unit_qnt=item_unit_qnt+" "+output_unit_name;
+    }
+    result = item_unit_qnt;
+    return result;
+
+};
+
+Models.item_unit_price = function(price,input_unit_id,item_info,output_unit_id="default",unit_name=false,bangla=false){
+    let result = false;
+    let item_units = item_info.units;
+    let default_unit_id = item_info.default_unit_id;
+    let output_unit_name = "";
+    let default_unit_amount,output_unit_amount,input_unit_amount = 0;
+    let item_name = item_info.name;
+    if (item_units === undefined){
+        Models.notify("Item units undefined of "+item_name);
+    }
+    else if(!item_units.length){
+        Models.notify("Item units empty of "+item_name);
+    }
+
+    if (!default_unit_id){
+        Models.notify("Item default unit id undefined");
+    }
+
+    let default_unit_info = Models.filter_in_array(item_units,{id:default_unit_id});
+    if (default_unit_info){
+        default_unit_amount = default_unit_info['unit_amount'];
+    }
+    else{
+        Models.notify("Default unit info not found");
+    }
+
+    if(output_unit_id==="default"){
+        output_unit_id=default_unit_id;
+    }
+    if(input_unit_id==="default"){
+        input_unit_id=default_unit_id;
+    }
+
+    let output_unit_info = Models.filter_in_array(item_units,{id:output_unit_id});
+    if (output_unit_info){
+        output_unit_amount = output_unit_info['unit_amount'];
+        output_unit_name = output_unit_info['unit_name'];
+    }
+    else{
+        Models.notify("Output unit info not found");
+    }
+    let input_unit_info = Models.filter_in_array(item_units,{id:input_unit_id});
+    if (input_unit_info){
+        input_unit_amount = input_unit_info['unit_amount'];
+    }
+    else{
+        Models.notify("Input unit info not found");
+    }
+
+    let item_unit_qnt=(default_unit_amount/output_unit_amount)*price*input_unit_amount;
+//            item_unit_qnt = this->amount(item_unit_qnt);
+    if(unit_name){
+//                if (bangla){
+//                    item_unit_qnt = this->number_conversion(item_unit_qnt);
+//                }
+        item_unit_qnt=item_unit_qnt+" "+output_unit_name;
+    }
+    result = item_unit_qnt;
+    return result;
+
+};
+
 Models.item_line_total_calculation = function(item_info,$scope=null,service_item=null,with_offer_price=true){
     let return_object = {
         line_total: 0,
@@ -640,7 +782,6 @@ Models.item_line_total_calculation = function(item_info,$scope=null,service_item
 
             unit_id = service_item.find("[name='item_unit[]']").val();
             return_object.unit_id = unit_id;
-
             return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
             rate = service_item.find("[name='rate[]']").val();
             rate = Models.number_conversion(rate,"b2e");

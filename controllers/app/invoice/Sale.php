@@ -85,8 +85,8 @@ class Sale
             'labor_cost' => 'numeric|positive_number',
 
             //// sale items
-            'item_id' => 'array|required',
-            "item_id.*" => "required",
+            'branch_item_id' => 'array|required',
+            "branch_item_id.*" => "required",
             "rate" => "array",
             "rate.*" => "required|numeric|positive_number",
             "quantity" => "array",
@@ -115,25 +115,25 @@ class Sale
         /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
 
         $merge_data = array();
-        foreach ($_REQUEST['item_id'] as $index => $item_id){
+        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
             $quantity = $_REQUEST['quantity'][$index];
-            if (isset($merge_data[$item_id])){
-                $merge_data[$item_id]['quantity'] += $quantity;
-                $merge_data[$item_id]['time_of_item'] += 1;
+            if (isset($merge_data[$branch_item_id])){
+                $merge_data[$branch_item_id]['quantity'] += $quantity;
+                $merge_data[$branch_item_id]['time_of_item'] += 1;
             }
             else{
-                $merge_data[$item_id] = array(
+                $merge_data[$branch_item_id] = array(
                     "quantity" => $quantity,
                     "time_of_item" => 1
                 );
             }
         }
 
-        $_REQUEST['item_id'] = array_unique($_REQUEST['item_id']);
+        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
 
-        foreach ($merge_data as $item_id => $item){
+        foreach ($merge_data as $branch_item_id => $item){
             if ($item['time_of_item'] > 1){
-                $index_of_item = $array_instance->index_number_in_list($_REQUEST['item_id'],$item_id);
+                $index_of_item = $array_instance->index_number_in_list($_REQUEST['branch_item_id'],$branch_item_id);
                 if (strlen($index_of_item)){
                     $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
                 }
@@ -145,6 +145,7 @@ class Sale
 
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
+        $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
@@ -154,24 +155,37 @@ class Sale
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
 
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+
         foreach ($this->branch_item_ids as $index => $branch_item_id){
+            //filter branch item
+            $filter = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$filter){
+                throw new Exception("Branch item not found");
+            }
+
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
-                "item_id" =>$id_information_instance->id_info($branch_item_id,"option")
+                "default_unit_id" => $filter['default_unit_id'],
+                "name" => $filter['name'],
+                "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
-            $this->item_ids[] = $id_information_instance->id_info($branch_item_id,"option");
+            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
 
-        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
     }
     public function calculation(){
         $number_instance = new NumberAction();
+
         $calculated_data = array(
             "grand_total" => 0,
             "actual_total" => 0,
@@ -186,16 +200,21 @@ class Sale
         foreach ($this->items as $index => $item){
             $line_calculation = $this->line_calculation($item);
             $calculated_data['actual_total'] += $line_calculation['line_total'];
+            $calculated_data['grand_total'] += $line_calculation['grand_total'];
 
 
             ///update item fields
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
+
+
         }
 
         $this->grand_total = $calculated_data['grand_total'];
+        $this->actual_total_price = $calculated_data['actual_total'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
+
         $this->net_payable_amount = $this->grand_total - $this->flat_discount;
         $round_figure = $number_instance->round($this->net_payable_amount);
         $this->round_amount = $round_figure['round_amount'];
@@ -224,7 +243,6 @@ class Sale
             "bonus_amount" => 0,
             "bonus_id" => 0,
         );
-
         $line_total_data['rate'] = $item['rate'];
         $line_total_data['quantity'] = $item['quantity'];
         $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
@@ -233,6 +251,7 @@ class Sale
             ),true),
             $item['default_unit_id']
             );
+
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
         $line_total_data['grand_total'] = $line_total_data['line_total'];
 
@@ -243,8 +262,10 @@ class Sale
         $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
+        $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
+        $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;

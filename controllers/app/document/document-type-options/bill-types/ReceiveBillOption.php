@@ -6,25 +6,15 @@
  * Time: 11:46 PM
  */
 
-class ReceiveBillOption implements DocumentTypeMeta
+class ReceiveBillOption
 {
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_document_option("item",39);
-        $this->add_document_option("stock item",40);
-        $this->add_document_option("round amount",41);
+        $this->add_element("item",39);
+        $this->add_element("stock item",40);
+        $this->add_element("round amount",41);
 
     }
 
-    function set_document_meta($name, $id)
-    {
-        // TODO: Implement set_document_meta() method.
-        $this->set_meta($name,$id);
-    }
-    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
-    {
-        // TODO: Implement add_document_option() method.
-        $this->add_element($name,$id,$accounts_selection_type);
-    }
 }

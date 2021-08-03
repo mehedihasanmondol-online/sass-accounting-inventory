@@ -2110,24 +2110,24 @@
                 "errors" => array(),
                 "messages" => array()
             );
-            $sql = "left join documents on documents.id=invoice_bills.document_row_id 
-            where documents.active !=:active and invoice_bills.receiver_id=:user_id  
-           
-            ";
-            $sql_data = array(
-                ":active" => 2,
-                ":user_id" => $user_id,
-            );
-
-            $sql .= " order by documents.time desc";
-            $columns = "documents.*";
-            try{
-                $find = $this->common->retriever("invoice_bills",$columns,$sql,$sql_data,true);
-                $return_object['find_data'] = $find;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
+//            $sql = "left join documents on documents.id=invoice_bills.document_row_id 
+//            where documents.active !=:active and invoice_bills.receiver_id=:user_id  
+//           
+//            ";
+//            $sql_data = array(
+//                ":active" => 2,
+//                ":user_id" => $user_id,
+//            );
+//
+//            $sql .= " order by documents.time desc";
+//            $columns = "documents.*";
+//            try{
+//                $find = $this->common->retriever("invoice_bills",$columns,$sql,$sql_data,true);
+//                $return_object['find_data'] = $find;
+//                $return_object['status'] = 1;
+//            }catch (Exception $exception){
+//                $return_object['errors'][] = $exception->getMessage();
+//            }
 
             return $return_object;
         }
@@ -5528,24 +5528,11 @@
             return $result;
         }
         function item_units($item_id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            try{
-                $sql = " where item_id=:item_id";
-                $sql_data = array(
-                    ":item_id" => $item_id
-                );
-                $columns = '*';
-                $territories = $this->common->retriever("item_units",$columns,$sql,$sql_data,true);
-                $return_object['find_data'] = $territories;
-                $return_object['status'] = 1;
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            return $return_object;
+            $debugger = new Debugger();
+            $request_instance = new Unit();
+            $debugger->data = $request_instance->get_multiple_item_units($item_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
 
 
         }

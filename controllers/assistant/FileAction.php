@@ -155,46 +155,46 @@ class FileAction
             }
 
             foreach ($_FILES[$input_name]['name'] as $index => $name){
-                $sl = $index + 1;
-                $before_file = "";
-                if (isset($_REQUEST['default_file'][$index])){
-                    $before_file = $_REQUEST['default_file'][$index];
-                }
-                if ($before_file and !$name){
-                    $list_of_files[] = array(
-                        "file_path" => $before_file,
-                        "index" => $index,
-                        "before_file" => true,
-                    );
-                }
-                else{
-                    $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
-                    // Optionally you can rename the file on upload
-                    $new_filename = uniqid();
-                    $name_split = explode(".",$name);
-                    if ($name_split){
-                        $extension = $name_split[count($name_split)-1];
-                        $name = ".".$extension;
+                if ($name){
+                    $sl = $index + 1;
+                    $before_file = "";
+                    if (isset($_REQUEST['default_file'][$index])){
+                        $before_file = $_REQUEST['default_file'][$index];
                     }
-
-                    $total_file_name = $prefix.$new_filename."_".$name;
-
-                    $total_file_name = preg_replace("/\s+/","_",$total_file_name);
-                    $file_path = $directory."/".$total_file_name;
-                    $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
-                    if ($file_move){
+                    if ($before_file and !$name){
                         $list_of_files[] = array(
-                            "file_path" => $file_path,
+                            "file_path" => $before_file,
                             "index" => $index,
+                            "before_file" => true,
                         );
-                        $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
                     }
                     else{
-                        $debugger->add_error( $sl. " file upload failed");
+                        $tmp_file = $_FILES[$input_name]['tmp_name'][$index];
+                        // Optionally you can rename the file on upload
+                        $new_filename = uniqid();
+                        $name_split = explode(".",$name);
+                        if ($name_split){
+                            $extension = $name_split[count($name_split)-1];
+                            $name = ".".$extension;
+                        }
+
+                        $total_file_name = $prefix.$new_filename."_".$name;
+
+                        $total_file_name = preg_replace("/\s+/","_",$total_file_name);
+                        $file_path = $directory."/".$total_file_name;
+                        $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
+                        if ($file_move){
+                            $list_of_files[] = array(
+                                "file_path" => $file_path,
+                                "index" => $index,
+                            );
+                            $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
+                        }
+                        else{
+                            $debugger->add_error( $sl. " file upload failed");
+                        }
                     }
                 }
-
-
             }
 
         }

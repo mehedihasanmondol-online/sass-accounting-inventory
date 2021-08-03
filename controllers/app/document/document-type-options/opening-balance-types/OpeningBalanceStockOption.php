@@ -6,23 +6,14 @@
  * Time: 12:26 AM
  */
 
-class OpeningBalanceStockOption implements DocumentTypeMeta
+class OpeningBalanceStockOption
 {
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_document_option("item",58);
-        $this->add_document_option("stock",59);
+        $this->add_element("item",58);
+        $this->add_element("stock",59);
     }
 
-    function set_document_meta($name, $id)
-    {
-        // TODO: Implement set_document_meta() method.
-        $this->set_meta($name,$id);
-    }
-    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
-    {
-        // TODO: Implement add_document_option() method.
-        $this->add_element($name,$id,$accounts_selection_type);
-    }
+   
 }

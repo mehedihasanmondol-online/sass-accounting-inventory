@@ -57,6 +57,7 @@ class BranchItemStockView {
     use BranchItemTrait;
     public $unit_name = "default_unit_info.unit_name";
     public $name = "items.name";
+    public $default_unit_id = "items.default_unit_id";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

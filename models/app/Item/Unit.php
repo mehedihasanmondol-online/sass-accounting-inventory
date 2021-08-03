@@ -50,3 +50,17 @@ class UnitView {
 
     }
 }
+
+class UnitListView {
+    use UnitTrait;
+
+    public function __construct()
+    {
+        $this->id = "item_units.id";
+        $this->item_id = "item_units.item_id";
+        $this->unit_name = "item_units.unit_name";
+        $this->unit_amount = "item_units.unit_amount";
+
+    }
+}
+

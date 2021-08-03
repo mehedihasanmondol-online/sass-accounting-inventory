@@ -37,6 +37,9 @@ class IdInformation
             throw new Exception("Id info not found");
         }
     }
+    function number_to_id($number){
+        return str_pad($number,66,0,STR_PAD_RIGHT);
+    }
     function type_name($type){
         $data=array_flip($this->id_type());
         return $data[$type];

@@ -9,20 +9,23 @@
 trait DocumentTypeMetaTrait
 {
     public $name = "";
+    public $label = "";
     public $id = 0;
     public $options = array();
 
-    public function set_meta($name,$id)
+    public function set_meta($name,$id,$label)
     {
         $this->name = $name;
         $this->id = $id;
+        $this->label = $label;
     }
 
-    public function add_option($name,$id,$options=array()){
+    public function add_option($name,$id,$label,$options=array()){
 
          $option = array(
             "name" => $name,
             "id" => $id,
+            "label" => $label,
             "options" => $options,
          );
 
@@ -35,9 +38,9 @@ trait DocumentTypeMetaTrait
 }
 trait DocumentElementMetaTrait{
     use DocumentTypeMetaTrait;
-    public $account_selection_type = "single";
+    public $account_selection_type = "accounts_head";
 
-    public function add_element($name,$id,$accounts_selection_type){
+    public function add_element($name,$id,$accounts_selection_type="accounts_head"){
 
         $option = array(
             "name" => $name,
@@ -55,9 +58,16 @@ trait DocumentElementMetaTrait{
 interface DocumentTypeMeta{
     public function __construct();
 
-    function set_document_meta($name,$id);
-    function add_document_option($name,$id,$options=array());
+    function set_document_meta($name,$id,$label);
+    function add_document_option($name,$id,$label,$options=array());
 }
+
+interface DocumentElementMeta{
+    public function __construct();
+    function set_document_meta($name,$id);
+    function add_document_option($name,$id);
+}
+
 
 class DocumentTypeOptionMetaCreator{
     public $id = "";

@@ -51,8 +51,11 @@ class Unit
     }
 
     public function get_multiple_item_units($item_ids){
+        if (gettype($item_ids) != 'array'){
+            $item_ids = explode(",",$item_ids);
+        }
         $join_ids = $this->assistant->crud->sql_in_maker($item_ids);
-        $columns = $this->assistant->crud->columns_by_model(new App\Unit\Model\UnitView());
+        $columns = $this->assistant->crud->columns_by_model(new App\Unit\Model\UnitListView());
         $sql = "where item_id in($join_ids) and active = :active ";
         $data = array(
             ":active" => 1,

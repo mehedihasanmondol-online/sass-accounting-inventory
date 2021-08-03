@@ -6,23 +6,13 @@
  * Time: 12:00 AM
  */
 
-class StockOutVoucherOption implements DocumentTypeMeta
+class StockOutVoucherOption
 {
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_document_option("item",48);
-        $this->add_document_option("stock item",49);
+        $this->add_element("item",48);
+        $this->add_element("stock item",49);
     }
-
-    function set_document_meta($name, $id)
-    {
-        // TODO: Implement set_document_meta() method.
-        $this->set_meta($name,$id);
-    }
-    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
-    {
-        // TODO: Implement add_document_option() method.
-        $this->add_element($name,$id,$accounts_selection_type);
-    }
+    
 }

@@ -2,6 +2,7 @@
 app.register.controller("document",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.timeout = $timeout;
     $rootScope.document_switch = 1;
+    $scope.document_resource_url = 'templates/app/pages/parts/loading.html';
     Models.multiple_script_loader([
         "static/app/assets/js/pages/page_documents.js",
         "static/app/assets/js/ng-functions/document.js",
@@ -60,46 +61,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 }
 
                                 ///model for  documents
-                                $scope.document_manager = {
-                                    cash_sale:0,
-                                    cash_bill:0,
-                                    gdn:0,
-                                    due_sale:0,
-                                    cash_memo:0,
-                                    bill_memo:0,
-                                    sale_return:0,
-                                    bill_return:0,
-                                    sale_delete:0,
-                                    bill_delete:0,
-                                    return_cash_memo:0,
-                                    return_bill_memo:0,
-                                    distribution_bill:0,
-                                    distributed_bill:0,
-                                    distribution_bill_memo:0,
-                                    transfer_bill:0,
-                                    transferred_bill:0,
-                                    transferred_bill_memo:0,
-                                    collection:0,
-                                    payment:0,
-                                    receipt_memo:0,
-                                    one_time_service:0,
-                                    recurring_service:0,
-                                    service_memo:0,
-                                    sms_recharge:0,
-                                    sms_memo:0,
-                                    tax_payment:0,
-                                    materials_and_finished_goods:0,
-                                    sale_recognition:0,
-                                    delivery_challan:0,
-                                    stock_recognition:0,
-                                    stock_out_recognition:0,
-                                    damage_out:0,
-                                    undelivered_cash_sale:0,
-                                    delivery_change:0,
-                                    undelivered_cancel:0,
-                                    cash_sale_draft:0,
-                                    stock_recognition_draft:0,
-                                };
+                                $scope.document_resource = [
+                                    {
+                                        type: "invoice",
+                                        option:"sale",
+                                        resource_url:'templates/app/pages/parts/sale-bill.html'
+                                    },
+                                ];
                                 $scope.document_add_permission = 0;
                                 if (logged_user_type === "system_designer"){
                                     $scope.default_document_sub_type = "cash_sale";
@@ -166,11 +134,17 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     }
                                 }
 
-                                $scope.document_switch_on = function(type){
-                                    for (let x in $scope.document_manager){
-                                        $scope.document_manager[x] = 0;
+                                $scope.document_switch_on = function(type,option){
+                                    let filter = Models.filter_in_array($scope.document_resource,{
+                                        type:type,
+                                        option:option
+                                    });
+                                    if (filter){
+                                        $scope.document_resource_url = filter.resource_url;
                                     }
-                                    $scope.document_manager[type] = 1;
+                                    else{
+                                        Models.notify("resource url not found");
+                                    }
                                 };
                                 let without_add = [
                                     "cash_memo",
@@ -308,7 +282,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                             if (filter !== undefined){
                                                 $scope.$apply(function () {
-                                                    $scope.document_switch_on(value);
+                                                    $scope.document_switch_on($scope.doc_type,value);
                                                     $scope.document_add_permission_checker(value);
                                                     $scope.document_type_option_name = filter.label;
                                                     $(".md-list-outside-search").each(function () {
@@ -672,7 +646,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     altair_secondary_sidebar.init();
                                     $sidebar_secondary_toggle.attr("sidebar-active",true);
 
-                                    $scope.document_switch_on($scope.default_document_sub_type);
+                                    $scope.document_switch_on($scope.doc_type,$scope.default_document_sub_type);
                                     $scope.document_sub_type = $scope.default_document_sub_type;
 
                                 };
@@ -980,6 +954,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                         else{
                                             $timeout(function () {
+                                                console.log('dfkdf')
                                                 altair_documents.init($http,$scope);
                                                 $(".md-list-outside-search,#document_add").addClass("uk-hidden");
                                                 $("#documents_list .document-sub-types").addClass("disabled");
@@ -1001,7 +976,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.document_sub_type){
                                         /// add cash sales invoice
-                                        if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved
@@ -1039,15 +1014,15 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     document_type:$scope.doc_type
                                                 }
                                             };
-                                            let special_items_form_data = Models.special_items_form_data($scope);
+                                            // let special_items_form_data = Models.special_items_form_data($scope);
 
                                             if (!$("[name='discount']").length){
                                                 other.data.discount = 0;
                                             }
 
-                                            if (special_items_form_data.length){
-                                                other.data_list = special_items_form_data;
-                                            }
+                                            // if (special_items_form_data.length){
+                                            //     other.data_list = special_items_form_data;
+                                            // }
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
@@ -1087,11 +1062,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 if (user_wise_data !== undefined){
                                                                     let receiver_id = data.receiver_id;
                                                                     if (receiver_id !== undefined){
-                                                                        Models.update_user_wise_data($rootScope,receiver_id,user_wise_data,function () {
-                                                                            Models.get_document_save_users($scope.root,function (users) {
-                                                                                // console.log(users);
-                                                                            })
-                                                                        })
+                                                                        // Models.update_user_wise_data($rootScope,receiver_id,user_wise_data,function () {
+                                                                        //     Models.get_document_save_users($scope.root,function (users) {
+                                                                        //         // console.log(users);
+                                                                        //     })
+                                                                        // })
                                                                     }
                                                                     else{
                                                                         Models.notify("Receiver id undefined");
@@ -1103,7 +1078,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 }
                                                             }
 
-                                                            Models.insert_invoice_bill_data_by_response_in_offline(data,$rootScope);
 
                                                         }
                                                         else{

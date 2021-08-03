@@ -111,7 +111,7 @@ altair_documents  = {
                     if (Models.bangla_switch()){
                         default_due_day = Models.number_conversion(default_due_day);
                     }
-                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" ){
+                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" ){
 
                         context = {
                             currency:$scope.root.currency,
@@ -267,7 +267,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                if ($scope.document_sub_type === "cash_sale" ||$scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "stock_recognition" || $scope.document_sub_type === "stock_out_recognition"){
+                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "stock_recognition" || $scope.document_sub_type === "stock_out_recognition"){
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
@@ -881,7 +881,7 @@ altair_documents  = {
                 e.preventDefault();
                 altair_md.card_show_hide($document_card,insert_form,function () {
                     show_form(function () {
-                        if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
+                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"){
 
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -1748,7 +1748,7 @@ altair_documents  = {
                     });
                 },undefined);
 
-                if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"){
                     /// invoice/bill calculation
                     invoice_calculation = Models.invoice_bill_calculation($scope);
                 }
@@ -2552,7 +2552,7 @@ altair_documents  = {
                 if ($scope.document_sub_type === "delivery_challan"){
                     document_data.coordinators = [];
                 }
-                else if ($scope.document_sub_type === "cash_sale_draft" || $scope.document_sub_type === "stock_recognition_draft"){
+                else if ($scope.document_sub_type === "sale_draft" || $scope.document_sub_type === "stock_recognition_draft"){
                     document_data.issue_date = moment(document_data.issue_date).format("YYYY-MM-DD");
                 }
                 altair_md.card_show_hide($document_card, insert_form, function () {
@@ -2694,7 +2694,7 @@ altair_documents  = {
 
                             change_calculator.calculation();
                         }
-                        else if($scope.document_sub_type === "cash_sale_draft"){
+                        else if($scope.document_sub_type === "sale_draft"){
                             altair_documents.invoice_bill_form_requirement($scope,$http,true);
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -2984,7 +2984,7 @@ altair_documents  = {
                     show_form(function () {
 
 
-                        if ($scope.document_sub_type === 'cash_sale'){
+                        if ($scope.document_sub_type === 'sale'){
                             let calculator = Models.return_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {
                                 let total_status = 0;
@@ -3026,7 +3026,7 @@ altair_documents  = {
                 }, document_data);
 
                 $("[data-button-name='save_and_new']").addClass("uk-hidden");
-            },{remove_bonus_item:true},"undelivered_cash_sale");
+            },{remove_bonus_item:true},"undelivered_sale");
 
 
 
@@ -3104,7 +3104,7 @@ altair_documents  = {
                 // if ($scope.public_view){
                 //     data.mail_sender = 0;
                 // }
-                // else if($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "one_time_service"){
+                // else if($scope.document_sub_type === "sale" || $scope.document_sub_type === "one_time_service"){
                 //     data.mail_sender = 1;
                 // }
 
@@ -3164,7 +3164,7 @@ altair_documents  = {
 
 
                 // if document sub type cash sales
-                if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" ||
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" ||
                     $scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"  ||
                     $scope.document_sub_type === "distributed_bill"|| $scope.document_sub_type === "transferred_bill" ||
                     $scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" ||
@@ -3251,11 +3251,11 @@ altair_documents  = {
                     total_drop_down_list = 0;
                     let before_invoice_payment = data.invoice_payment;
                     data.invoice_payment = false;
-                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "one_time_service" ){
+                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "one_time_service" ){
                         data.invoice_payment = before_invoice_payment;
                     }
                 }
-                if (software_info.pos && $scope.document_sub_type === "cash_sale"){
+                if (software_info.pos && $scope.document_sub_type === "sale"){
                     total_drop_down_list++;
                 }
 
@@ -3280,7 +3280,7 @@ altair_documents  = {
                     data.total_drop_down_list--;
                 }
 
-                if ($scope.document_sub_type === 'undelivered_cash_sale' || $scope.document_sub_type === 'delivery_challan'  || $scope.document_sub_type === 'undelivered_cancel' ){
+                if ($scope.document_sub_type === 'undelivered_sale' || $scope.document_sub_type === 'delivery_challan'  || $scope.document_sub_type === 'undelivered_cancel' ){
                     data.delete = 0;
                     data.total_drop_down_list--;
                 }
@@ -3304,7 +3304,7 @@ altair_documents  = {
 
                 }
 
-                if($scope.document_sub_type === 'transferred_bill' || $scope.document_sub_type === 'undelivered_cash_sale'){
+                if($scope.document_sub_type === 'transferred_bill' || $scope.document_sub_type === 'undelivered_sale'){
                     data.total_drop_down_list = 0;
                 }
 
@@ -3376,7 +3376,7 @@ altair_documents  = {
 
                 }
 
-                if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" ){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" ){
                     $(window).resize(function () {
                         info_helper_width();
                     });

@@ -6,23 +6,14 @@
  * Time: 12:19 AM
  */
 
-class ReceiptPaymentOption implements DocumentTypeMeta
+class ReceiptPaymentOption
 {
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_document_option("item",56);
-        $this->add_document_option("payment",57,'secondary_account');
+        $this->add_element("item",56);
+        $this->add_element("payment",57,'secondary_account');
     }
 
-    function set_document_meta($name, $id)
-    {
-        // TODO: Implement set_document_meta() method.
-        $this->set_meta($name,$id);
-    }
-    function add_document_option($name, $id,$accounts_selection_type="accounts_head")
-    {
-        // TODO: Implement add_document_option() method.
-        $this->add_element($name,$id,$accounts_selection_type);
-    }
+   
 }

@@ -668,7 +668,7 @@ class Menu
                 "id" => 96,
                 "menu_name" => "Sales invoice",
                 "parent_id" => 95,
-                "link" => "invoice/cash_sale",
+                "link" => "invoice/sale",
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
                 "active" => 1,
                 "menu_type" => "single",

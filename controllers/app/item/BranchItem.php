@@ -58,10 +58,10 @@ class BranchItem
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
         $sql = "left join items on items.item_id = branch_items.item_id 
-        left join item_units on item_units.id = items.default_unit_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         where branch_items.branch_item_id in($join_ids) ";
         $data = array();
-        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data);;
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
     }
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
