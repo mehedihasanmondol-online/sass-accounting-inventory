@@ -46,6 +46,19 @@ class Customer extends Profile
     public function get_customer(){
         return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerView(),$this);
     }
+    public function update_config_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerConfigView());
+        $sql = "where customers.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+    }
     public function estimate_customers($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

@@ -34,6 +34,7 @@ class CoordinatorSchema implements \ModelInterface {
 }
 
 class CoordinatorView extends Coordinator {
+    public $name = "coordinator_profile.name as coordinator_name";
     public function __construct()
     {
         $this->coordinator = "document_coordinators.coordinator";

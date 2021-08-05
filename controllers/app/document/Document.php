@@ -26,22 +26,6 @@ class Document
         $this->id = $this->assistant->crud->last_insert_id();
     }
 
-    public function get_document_basic($document_id){
-        $id_information_instance = new IdInformation();
-        $document_type_option_id = str_replace('0','',$id_information_instance->id_info($document_id,"option"));
-
-        if ($document_type_option_id == 1){
-            $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleView());
-            $sql = " left join sale_invoices on sale_invoices
-            where invoice_sales.document_id = :document_id";
-            $data = array(
-                ":document_id" => $document_id,
-            );
-        }
-
-
-        $result = $this->assistant->crud->retriever("documents",$columns,$sql,$data);
-    }
 
     public function create_document($document_type_id,$document_type_option_id,$branch_id,$receiver_id){
         $array_instance = new ArrayAction();
@@ -99,6 +83,7 @@ class Document
         $this->document_id = $id_maker_instance->generated_id;
         $this->type = $document_type_id;
         $this->type_option = $document_type_option_id;
+        $this->time = $this->assistant->time->current_time_stamp();
         $this->create();
 
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);

@@ -5236,107 +5236,12 @@
 
 
         function get_document($document_id,$document_type_option,$document_type=""){
-            $document_info = array();
-//            $customer_payments = false;
-//            $from_main_domain = false;
-//            $sub_domain_info = array();
-//            $sub_domain = "";
-//            $retriever = $this;
-//            if (isset($_REQUEST['customer_payments'])){
-//                $customer_payments = true;
-//            }
-//            if (isset($_REQUEST['from_main_db'])){
-//                $from_main_domain = true;
-//            }
-//            $original_connection = $this->common->connection;
-//            if ($customer_payments or $from_main_domain){
-//                $this->common->connection = $this->common->main_domain_connection;
-//
-//            }
-//
-//            if ($document_type_option == "cash_sale" or $document_type_option == "cash_bill" ){
-//                $document_info = $retriever->invoice_bill_info($document_id,true,true,true,true);
-//            }
-//            elseif($document_type_option == "gdn"){
-//                $document_info = $retriever->gdn_info($document_id);
-//            }
-//            elseif($document_type_option == "cash_sale_draft"){
-//                $document_info = $retriever->invoice_bill_draft_info($document_id);
-//            }
-//
-//            elseif($document_type_option == "delivery_challan"){
-//                $document_info = $retriever->delivery_challan_info($document_id);
-//            }
-//            elseif($document_type_option == "undelivered_cash_sale"){
-//                $remove_bonus_item = false;
-//                if (isset($_REQUEST['remove_bonus_item'])){
-//                    $remove_bonus_item = true;
-//                }
-//                $document_info = $retriever->undelivered_info($document_id,$remove_bonus_item);
-//
-//            }
-//            elseif($document_type_option == "undelivered_cancel"){
-//                $document_info = $retriever->undelivered_cancel_info($document_id);
-//            }
-//
-//            elseif($document_type_option == "delivery_change"){
-//                $document_info = $retriever->delivery_change_info($document_id);
-//            }
-//
-//
-//
-//            elseif($document_type_option == "cash_memo" or $document_type_option == "bill_memo" or $document_type_option == "return_cash_memo" or
-//                $document_type_option == "return_bill_memo" or $document_type_option == "distributed_bill_memo" or
-//                $document_type_option == "transferred_bill_memo" or $document_type_option == "receipt_memo" or $document_type_option == "service_memo"){
-//                $document_info = $retriever->memo_info($document_id);
-//            }
-//            elseif($document_type_option == "sale_return" or $document_type_option == "bill_return" ){
-//                $document_info = $retriever->invoice_bill_return_info($document_id);
-//
-//            }
-//            elseif($document_type_option == "sale_delete" or $document_type_option == "bill_delete" ){
-//                $document_info = $retriever->deleted_invoice_bill_info($document_id);
-//            }
-//            elseif($document_type_option == "distribution_bill" ){
-//                $document_info = $retriever->distribution_bill_info($document_id);
-//            }
-//            elseif($document_type_option == "distributed_bill" ){
-//                $document_info = $retriever->distributed_bill_info($document_id);
-//            }
-//            elseif($document_type_option == "transfer_bill" ){
-//                $document_info = $retriever->transfer_bill_info($document_id);
-//            }
-//            elseif($document_type_option == "materials_and_finished_goods" ){
-//                $document_info = $retriever->manufacture_info($document_id);
-//            }
-//            elseif($document_type_option == "damage_out" ){
-//                $document_info = $retriever->damage_out_info($document_id);
-//            }
-//
-//            elseif($document_type_option == "sale_recognition" or $document_type_option == "stock_recognition"  or $document_type_option == "stock_out_recognition" ){
-//                $document_info = $retriever->recognition_slip_info($document_id,true  );
-//            }
-//            elseif($document_type_option == "stock_recognition_draft"){
-//                $document_info = $retriever->recognition_slip_draft_info($document_id  );
-//            }
-//
-//
-//
-//            elseif($document_type_option == "transferred_bill" ){
-//                $document_info = $retriever->transferred_bill_info($document_id);
-//            }
-//            elseif($document_type_option == "payment" or $document_type_option == "collection" or $document_type_option == "tax_payment"){
-//                $document_info = $retriever->receipt_info($document_id);
-//            }
-//            elseif($document_type_option == "one_time_service" or $document_type_option == "recurring_service"){
-//                $document_info = $retriever->service_info($document_id);
-//            }
-//            elseif($document_type_option == "sms_recharge"){
-//                $document_info = $retriever->sms_recharge_info($document_id);
-//            }
-//            $this->common->connection = $original_connection;
-//
-            return $document_info;
+            $result = array();
+            if ($document_type_option == "sale" and $document_type == "invoice"){
+                $request_instance = new Sale();
+                $result = $request_instance->get_sale_document($document_id);
+            }
+            return $result;
         }
         function bank_cashes($branch_id=""){
             $return_object = array(

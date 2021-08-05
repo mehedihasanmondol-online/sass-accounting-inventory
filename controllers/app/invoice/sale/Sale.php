@@ -49,6 +49,74 @@ class Sale
     public function get_sale(){
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
     }
+    public function get_sale_document($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_sales.document_id 
+        
+        left join customers on customers.user_id = documents.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
+        
+        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
+        
+        left join checked_documents on checked_documents.document_id = invoice_sales.document_id 
+        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
+        where invoice_sales.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $sale_document = new \App\Sale\Model\SaleDocumentView();
+
+        foreach ($this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data) as $key => $value){
+            $sale_document->$key = $value;
+        }
+
+
+        $sale_document_custom_property_view = new \App\Sale\Model\SaleDocumentCustomPropertyView();
+        $array_instance = new ArrayAction();
+        $string_instance = new StringAction();
+        $number_instance = new NumberAction();
+        $invoice_instance = new InvoiceType();
+        $coordinator_instance = new Coordinator($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $support_image_instance = new SupportImage($this->assistant->crud->connection);
+        $filter = $array_instance->query_in_array($invoice_instance->options,array(
+            "id" => 1 /// 1 = sale
+        ));
+
+        if ($filter){
+            $sale_document_custom_property_view->document_type_option_name = $filter['name'];
+        }
+        if ($sale_document->document_id){
+            $sale_document_custom_property_view->different_date = 0;
+            $sale_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->time);
+            if ($this->assistant->time->text_date_time("Y-m-d",$sale_document->time) != $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date)){
+                $sale_document_custom_property_view->different_date = 1;
+            }
+            $sale_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $sale_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->issue_date);
+            if ($sale_document->check_status_text){
+                $sale_document->check_status_text = $string_instance->readable_text($sale_document->check_status_text);
+            }
+
+            $sale_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id);
+            $sale_document_custom_property_view->items = $sale_item_instance->get_sale_items($document_id);
+            $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
+            $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+            if ($sale_document_custom_property_view->support_images){
+                $sale_document_custom_property_view->support_image_available = 1;
+            }
+        }
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view));
+
+
+    }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -73,17 +141,26 @@ class Sale
         }
 
         if ($limit and !$document_id){
-            $sql .= " limit $skip,$limit ";
+            $sql .= " order by invoice_sales.id desc limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,$multiple_result);
-        foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            }
         }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+        }
+
         $debugger->status = 1;
         return $debugger;
 
     }
-
+    public function get_basic($document_id){
+        return $this->get_list(array("document_id" => $document_id),1)->data;
+    }
 
     public function create(){
         //save invoice sale
@@ -294,6 +371,17 @@ class Sale
 
         return true;
     }
+    public function sale_person_record(){
+        $customer_instance = new Customer($this->assistant->crud->connection);
+        $customer_instance->update_config_properties($this->receiver_id);
+        if ($customer_instance->sale_person){
+            $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+            $sale_record_instance->user_id = $customer_instance->sale_person;
+            $sale_record_instance->document_id = $this->document_id;
+            $sale_record_instance->create();
+        }
+        return true;
+    }
 
     public function save_sale_items(){
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
@@ -360,11 +448,6 @@ class Sale
 
             $this->calculation();
 
-            $image_upload = $this->save_images();
-            if (!$image_upload->status){
-                $debugger_instance->merge_issues_from_other($image_upload);
-            }
-
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -383,6 +466,18 @@ class Sale
                 //save invoice items information
                 $this->save_sale_items();
 
+                /// sale person  record
+                $this->sale_person_record();
+
+                // save document profs
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
+                // save coordinators record
+                $this->save_coordinators();
+
+
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -398,6 +493,7 @@ class Sale
         }
 
         if ($debugger_instance->status){
+
             $debugger_instance->data = $this->get_basic($this->document_id);
         }
 

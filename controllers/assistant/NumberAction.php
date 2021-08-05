@@ -85,8 +85,9 @@ class NumberAction
     function convertNumberToWordEn($num = false)
     {
         $num = str_replace(array(',', ' '), '' , trim($num));
+
         if(! $num) {
-            return false;
+            return "Zero";
         }
         $num = (int) $num;
         $words = array();

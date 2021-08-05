@@ -23,4 +23,13 @@ class SupportImage
         $this->assistant->crud->creator("support_images",$this->assistant->crud->prepare_insert_data($this->model,$this));
         return true;
     }
+    public function get_images($support_id){
+        $columns = $this->assistant->crud->columns_by_model(new Record\SupportImage\Model\SupportImageView());
+        $sql = "where support_images.support_id = :support_id";
+        $data = array(
+            ":support_id" => $support_id,
+        );
+
+        return $this->assistant->crud->retriever("support_images",$columns,$sql,$data,true);
+    }
 }
