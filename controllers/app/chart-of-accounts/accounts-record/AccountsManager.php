@@ -22,6 +22,7 @@ class AccountsManager
     public $transaction_methods = array();
 
     public $accounts_entries = array();
+    public $user_and_stock_balance_update_list = array();
     public $time ;
 
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
@@ -40,10 +41,13 @@ class AccountsManager
     }
 
     public function get_process_helping_data(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         foreach ($this->registries as $registry){
             $this->account_ids[] = $registry['account_id'];
             $this->sources[] = $registry['source'];
             $this->advance_sources[] = $registry['advance_source'];
+
         }
 
         $this->account_ids = array_unique($this->account_ids);
@@ -139,6 +143,20 @@ class AccountsManager
                     $accounts_last_update_instance->add();
                 }
             }
+
+            //// all branches account value
+            $accounts_last_update_instance->branch_id = '';
+            $accounts_last_update_instance->account_id = $account_id;
+            $accounts_last_update_instance->source_id = '';
+
+            if (!$array_instance->query_in_array($last_updates,array(
+                "branch_id" => '',
+                "account_id" => $account_id,
+                "source_id" => ''
+            ))){
+                $accounts_last_update_instance->add();
+            }
+
         }
 
     }
@@ -199,6 +217,24 @@ class AccountsManager
 
                             }
                         }
+                        $accounts_last_update_instance->branch_id = $this->branch_id;
+                        $accounts_last_update_instance->source_id = $source;
+                        $accounts_last_update_instance->account_id = $account_id;
+
+                        if ($transaction_method == "accural"){
+                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+                        }
+                        elseif ($transaction_method == "cash_equivalent"){
+                            $accounts_last_update_instance->increase_values(0,$balance,0,0,$total_credit,0,0,$total_debit,0);
+                        }
+                        elseif ($transaction_method == "cash"){
+                            $accounts_last_update_instance->increase_values(0,0,$balance,0,0,$total_credit,0,0,$total_debit);
+                        }
+
+                        // all branches account value
+                        $accounts_last_update_instance->branch_id = '';
+                        $accounts_last_update_instance->source_id = '';
+                        $accounts_last_update_instance->account_id = $account_id;
 
                         if ($transaction_method == "accural"){
                             $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
