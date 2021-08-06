@@ -83,27 +83,42 @@ class AccountsLastUpdate
     }
 
     public function increase_values($accural_balance,$cash_equivalent_balance,$cash_balance,$total_accural_balance_credit,$total_cash_equivalent_balance_credit,$total_cash_balance_credit,$total_accural_balance_debit,$total_cash_equivalent_balance_debit,$total_cash_balance_debit){
-        $sql = " 
-        accural_balance += :accural_balance,
-        cash_equivalent_balance += :cash_equivalent_balance,
-        cash_balance += :cash_balance,
-        total_accural_balance_credit += :total_accural_balance_credit,
-        total_cash_equivalent_balance_credit += :total_cash_equivalent_balance_credit,
-        total_cash_balance_credit += :total_cash_balance_credit,
-        total_accural_balance_debit += :total_accural_balance_debit,
-        total_cash_equivalent_balance_debit += :total_cash_equivalent_balance_debit,
-        total_cash_balance_debit += :total_cash_balance_debit 
-        where branch_id = :branch_id and source_id = :source_id and account_id = :account_id ";
-        return $this->assistant->crud->modifier("accounts_last_updates",$sql,array(
+
+        $columns = array(
+            "accural_balance" => $accural_balance,
+            "cash_equivalent_balance" => $cash_equivalent_balance,
+            "cash_balance" => $cash_balance,
+            "total_accural_balance_credit" => $total_accural_balance_credit,
+            "total_cash_equivalent_balance_credit" => $total_cash_equivalent_balance_credit,
+            "total_cash_balance_credit" => $total_cash_balance_credit,
+            "total_accural_balance_debit" => $total_accural_balance_debit,
+            "total_cash_equivalent_balance_debit" => $total_cash_equivalent_balance_debit,
+            "total_cash_balance_debit" => $total_cash_balance_debit
+        );
+
+        $sql_data = array(
             ":branch_id" => $this->branch_id,
             ":source_id" => $this->source_id,
             ":account_id" => $this->account_id,
-            ":accural_balance" => $accural_balance,
-            ":cash_equivalent_balance" => $cash_equivalent_balance,
-            ":cash_balance" => $cash_balance,
-            ":total_accural_balance_credit" => $total_accural_balance_credit,
-            ":total_cash_equivalent_balance_credit" => $total_cash_equivalent_balance_credit,
-        ));
+        );
+
+        $update_list = array();
+        foreach ($columns as $column => $value){
+            if ($value){
+                $update_list[] = $column." = ".$column." + :".$column;
+                $sql_data[':'.$column] = $value;
+            }
+        }
+
+
+        $join_update_columns = join(", ",$update_list);
+        $sql = " $join_update_columns
+        where branch_id = :branch_id and source_id = :source_id and account_id = :account_id ";
+        if (!$update_list){
+            return true;
+        }
+
+        return $this->assistant->crud->modifier("accounts_last_updates",$sql,$sql_data);
     }
 
 

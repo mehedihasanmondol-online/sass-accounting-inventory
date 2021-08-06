@@ -322,6 +322,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentElementMetaTrait' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentElementsInAccounts' => __DIR__ . '/../..' . '/../app/chart-of-accounts/DocumentElementsInAccounts.php',
         'DocumentMeta' => __DIR__ . '/../..' . '/../interface/DocumentMeta.php',
+        'DocumentStatusDefinition' => __DIR__ . '/../..' . '/../app/document/DocumentStatusDefinition.php',
         'DocumentType' => __DIR__ . '/../..' . '/../app/document/DocumentType.php',
         'DocumentTypeMeta' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentTypeMetaTrait' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',

@@ -13,6 +13,9 @@ class Sale
 
     use \App\Sale\Model\SaleTrait;
 
+    public $document_type_option_id = 1;
+    public $document_type_id = 1;
+
     public $items = array();
     public $branch_item_ids = array();
     public $branch_items = array();
@@ -111,7 +114,20 @@ class Sale
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
+            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 1))){
+                $sale_document_custom_property_view->stock_customization = 1;
+            }
+
+            if ($array_instance->query_in_array($this->items,array("return_possibility" => 1))){
+                $sale_document_custom_property_view->return_adjustment = 1;
+            }
+            if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
+                $sale_document_custom_property_view->customization = 1;
+            }
+
+
         }
+
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view));
 
@@ -304,6 +320,7 @@ class Sale
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
+            $this->items[$index]['vat'] = $line_calculation['vat'];
 
 
         }
@@ -367,6 +384,11 @@ class Sale
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
+        $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
+        $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
+        $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
+        $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
+
 
 
         return true;
@@ -381,6 +403,31 @@ class Sale
             $sale_record_instance->create();
         }
         return true;
+    }
+    public function generate_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),1);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
+
+        $item_account_id = $element_map_instance->get_element_account_id(4,$elements_map);
+        $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
+        $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
+        $discount_account_id = $element_map_instance->get_element_account_id(2,$elements_map);
+        $vat_account_id = $element_map_instance->get_element_account_id(3,$elements_map);
+        $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
+
+        foreach ($this->items as $item){
+            $accounts_manager_instance->add_registry($item_account_id,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($vat_account_id,$this->receiver_id,$item['vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
+        }
+        $accounts_manager_instance->add_registry($labor_cost_account_id,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry($transport_cost_account_id,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry($round_amount_account_id,$this->receiver_id,$this->round_amount,"Round amount ");
+        $accounts_manager_instance->add_registry($discount_account_id,$this->receiver_id,$this->flat_discount,"Sale discount ");
+
+        return $accounts_manager_instance->execute();
     }
 
     public function save_sale_items(){
@@ -457,7 +504,7 @@ class Sale
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $document_instance = new Document($this->assistant->crud->connection);
-                $document_info = $document_instance->create_document(1,1,$this->assistant->client->logged_branch_id(),$this->receiver_id);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
                 /// save invoice sale information
@@ -477,6 +524,11 @@ class Sale
                 // save coordinators record
                 $this->save_coordinators();
 
+                /// save accounts entries
+                $generate_accounts = $this->generate_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

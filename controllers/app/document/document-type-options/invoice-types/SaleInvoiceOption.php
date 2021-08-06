@@ -17,6 +17,7 @@ class SaleInvoiceOption
         $this->add_element("item",4);
         $this->add_element("collection",5,'secondary_account');
         $this->add_element("round amount",6);
+        $this->add_element("labor cost",62);
 
 
     }

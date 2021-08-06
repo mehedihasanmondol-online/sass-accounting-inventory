@@ -77,6 +77,7 @@ class BranchListView extends Branch {
        $this->name = "branches.name";
        $this->logo = "branches.logo";
        $this->type = "branches.type";
+       $this->address = "branches.address";
        $this->incharge_person = "incharge_person_profile.name as incharge_person";
 
     }

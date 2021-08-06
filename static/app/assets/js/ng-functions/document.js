@@ -356,6 +356,29 @@ Models.get_receipt_sources = function ($http,$rootScope,call_back) {
     }
 
 };
+
+Models.get_branch_item = function ($http,$rootScope,branch_item_id,call_back) {
+    Models.get_stock_required_branch_items($rootScope,function (items) {
+        items = Models.filter_in_array(items, {stock: "0"}, true, true);
+        let item_info = Models.filter_in_array(items, {branch_branch_item_id: branch_item_id});
+        if (item_info) {
+            call_back(item_info);
+        }
+        else{
+            Models.request_sender($http,"get","estimate_branch_items",function (response) {
+                if (response.data !== undefined){
+                    call_back(response.data[0] || null);
+                }
+            },["''",0],{
+                data:{
+                    branch_item_ids: branch_item_id
+                }
+            });
+        }
+    });
+
+};
+
 Models.get_service_sources = function ($http,$rootScope,call_back) {
     if ($rootScope.service_sources !== undefined){
         call_back($rootScope.service_sources);
@@ -1840,6 +1863,26 @@ Models.delivery_status_class = function(status_label){
 
     return result;
 };
+Models.get_document_status_list = function ($rootScope) {
+    let result = [];
+
+    if ($rootScope.basic_info !== undefined){
+        if ($rootScope.basic_info.document_status_list !== undefined){
+            result = $rootScope.basic_info.document_status_list;
+        }
+    }
+    return result;
+};
+
+Models.get_payment_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    return list.payment[status_code] || '';
+};
+Models.get_delivery_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    return list.delivery[status_code] || '';
+};
+
 
 Models.remove_badge_class = function(element){
     $(element).removeClass("uk-badge-danger uk-badge-warning uk-badge-success");

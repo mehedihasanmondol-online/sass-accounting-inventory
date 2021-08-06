@@ -3381,39 +3381,32 @@ altair_documents  = {
                         info_helper_width();
                     });
 
+                    let logged_branch_id = Models.logged_branch_id($scope.root);
+
                     function customization_checker(){
                         let document_info = $document_preview.data();
                         let delivery_items = 0;
                         let recognition_items = 0;
                         $(".stock-out-row").each(function () {
-                            let center_selector = $(this).find(".center-selectize");
-                            if (center_selector.length && center_selector.get(0) !== undefined){
-                                let center_elem = center_selector.get(0);
-                                if (center_elem.selectize !== undefined){
-                                    let instance = center_elem.selectize;
-                                    let value = instance.getValue();
-
-                                    if (value.indexOf("delivery_center") !== -1){
-                                        delivery_items++;
-                                        $(instance.$wrapper).closest(".details-view-line").removeClass("for-stock for-recognition").addClass("for-stock");
-                                        let options = Models.get_list_from_selectize(instance);
-                                        for (let option of options){
-                                            if (option.value !== "delivery_center"){
-                                                instance.removeOption(option.value);
-                                            }
+                            let instance = Models.get_selectize_instance($(this).find(".center-selectize"));
+                            if (instance){
+                                let value = instance.getValue();
+                                if (value.indexOf(logged_branch_id) !== -1){
+                                    delivery_items++;
+                                    $(instance.$wrapper).closest(".details-view-line").removeClass("for-stock for-recognition").addClass("for-stock");
+                                    let options = Models.get_list_from_selectize(instance);
+                                    for (let option of options){
+                                        if (option.value !== logged_branch_id){
+                                            instance.removeOption(option.value);
                                         }
-                                        $(instance.$wrapper).addClass("disabled");
                                     }
-                                    else{
-                                        recognition_items++;
-                                        $(instance.$wrapper).closest(".details-view-line").removeClass("for-stock for-recognition").addClass("for-recognition");
-                                    }
-
-
+                                    $(instance.$wrapper).addClass("disabled");
                                 }
-
+                                else{
+                                    recognition_items++;
+                                    $(instance.$wrapper).closest(".details-view-line").removeClass("for-stock for-recognition").addClass("for-recognition");
+                                }
                             }
-
 
                         });
 
@@ -3458,13 +3451,8 @@ altair_documents  = {
                             let document_data = $document_preview.data();
                             let items = document_data.items;
                             let sale_item = Models.filter_in_array(items,{item_id:item_id});
-                            let flat_quantity = sale_item.flat_quantity;
-                            let return_quantity = sale_item.return_quantity;
-                            let bonus_quantity = sale_item.bonus_quantity;
-                            flat_quantity = Number(flat_quantity) + Number(bonus_quantity);
 
-                            let delivered_quantity = Number(sale_item.delivered_quantity) + Number(sale_item.canceled_quantity);
-                            let adjustable_quantity = flat_quantity - (Number(delivered_quantity));
+                            let adjustable_quantity = Number(sale_item.adjustable_quantity);
                             $(instance.$input).data("adjustable_quantity",adjustable_quantity);
                             let instance_options = Models.get_list_from_selectize(instance);
                             let adjusted_quantity = 0;
@@ -3536,185 +3524,56 @@ altair_documents  = {
                             },200);
                         }
                     });
-                    Models.custom_selectize(".center-selectize",{
-                        plugins: {
-                            'remove_button': {
-                                label: ''
-                            }
-                        },
-                        onInitialize:function () {
-                            let logged_branch_id = Models.logged_branch_id($scope.root);
-                            let instance = this;
+
+
+                    Models.branch_finder($http,$scope.root,{
+                        element:'.center-selectize',
+                        type:'warehouse',
+                        multiple:true,
+                        onInitialize:function (instance) {
                             let that = instance;
-                            let item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
+                            let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
 
-                            Models.get_branches($http,$scope.root,function (branches) {
-                                let filter_branch = Models.filter_in_array(branches,{branch_id:logged_branch_id});
-                                if (filter_branch){
-                                    Models.get_stock_required_branch_items($scope.root,function (items) {
-                                        items = Models.filter_in_array(items,{stock:"0"},true,true);
-                                        let item_info = Models.filter_in_array(items,{item_id:item_id});
-                                        if (item_info){
-                                            let delivery_center_option = {
-                                                label: "Delivery center",
-                                                value:"delivery_center",
-                                                stock:item_info.stock,
-                                                address_line_1:filter_branch.address,
-                                                address_line_2:"",
-                                            };
-                                            if (item_info.stock > 0){
-                                                instance.addOption(delivery_center_option);
-                                                instance.addItem("delivery_center");
-                                            }
+                            Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
+                                if (item_info){
+                                    let logged_branch = Models.logged_branch($scope.root);
+                                    if (logged_branch){
+                                        instance.addOption({
+                                            branch_id:logged_branch.branch_id,
+                                            value:logged_branch.branch_id,
+                                            name:logged_branch.name,
+                                            label:logged_branch.name,
+                                            address:logged_branch.address,
+                                            stock:item_info.stock,
+                                        });
+                                        instance.addItem(logged_branch.branch_id);
 
+                                    }
 
-                                            customization_checker();
+                                    customization_checker();
 
-                                        }
-                                        else{
-                                            let other_option = {
-                                                data:{
-                                                    document_type:$scope.doc_type,
-                                                    document_type_option:$scope.document_sub_type,
-                                                    user_id: ''
-                                                }
-                                            };
-                                            Models.request_sender($http,"get","estimate_branch_items",function (data) {
-
-                                                if (data.find_data !== undefined){
-                                                    let items = data.find_data;
-                                                    items = Models.filter_in_array(items,{stock:"0"},true,true);
-                                                    let item_info = Models.filter_in_array(items,{item_id:item_id});
-
-                                                    if (item_info){
-                                                        $scope.root['branch_item_stock_required'].items.push(item_info);
-
-                                                        if (item_info.stock > 0){
-                                                            let delivery_center_option = {
-                                                                label: "Delivery center",
-                                                                value:"delivery_center",
-                                                                stock:item_info.stock,
-                                                                address_line_1:filter_branch.address,
-                                                                address_line_2:"",
-                                                            };
-                                                            that.addOption(delivery_center_option);
-                                                            instance.addItem("delivery_center");
-                                                        }
-
-
-                                                        customization_checker();
-                                                    }
-                                                    else{
-                                                        customization_checker();
-                                                    }
-                                                }
-                                                else{
-                                                    customization_checker();
-                                                }
-
-                                            },["''","'"+item_id+"'"],other_option);
-
-
-                                        }
-
-
-                                    });
-
-                                }
-                                else{
-                                    Models.notify("Delivery center info not found");
                                 }
                             });
                             customization_checker();
 
-
-                            Models.get_document_save_warehouses($scope.root,function (items) {
-                                // items = Models.filter_in_array(items,{stock:"0"},true,true);
-                                for (let item of items){
-                                    instance.addOption({
-                                        label:item.company_name,
-                                        value:item.user_id,
-                                        address_line_1:item.address_line_1,
-                                        address_line_2:item.address_line_2,
-                                    });
-                                }
-
-                                if (!items.length){
-                                    let that = instance;
-                                    let user_id = "";
-                                    let other_option = {
-                                        data:{
-                                            document_type:$scope.doc_type,
-                                            document_type_option:$scope.document_sub_type,
-                                            user_id: user_id
-                                        }
-                                    };
-                                    Models.request_sender($http,"get","ware_houses",function (data) {
-                                        // console.log(data);
-                                        if (data.find_data !== undefined){
-                                            let items = data.find_data;
-                                            // items = Models.filter_in_array(items,{stock:"0"},true,true);
-                                            for (let item_info of items){
-                                                $scope.root.document_save_warehouses.push(item_info);
-                                                that.addOption({
-                                                    label:item_info.company_name,
-                                                    value:item_info.user_id,
-                                                    address_line_1:item_info.address_line_1,
-                                                    address_line_2:item_info.address_line_2,
-                                                });
-                                            }
-                                        }
-
-                                    });
-
-                                }
-
-                            });
                         },
-                        render: {
-                            option: function(data, escape) {
-                                let element = "";
-                                element += '<div class="option">' + escape(data.label);
-                                if (data.address_line_1 !== undefined){
-                                    let address = data.address_line_1 + "\n" + data.address_line_2;
-                                    element += '<span class="uk-display-block ware-house-address">' + escape(address) + '</span>';
-                                }
-                                element += '</div>';
-                                return element;
-                            },
-                            item: function(data, escape) {
-                                let element = "";
-                                element += '<div class="option">' + escape(data.label);
-                                if (data.address_line_1 !== undefined){
-                                    let address = data.address_line_1 + "\n" + data.address_line_2;
-                                    element += '<span class="uk-display-block ware-house-address">' + escape(address) + '</span>';
-                                }
-                                element += '</div>';
-                                return element;
-                            }
-                        },
+                        onChange:function (values,instance) {
+                            let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
+                            let tag_maker = $(instance.$input).closest(".line-form .stock-out-row").find(".quantity-field");
 
-                        onChange:function (values) {
-                            let instance = this;
-
-                            let item_id = $(this.$input).closest(".line-form").attr("data-item-id");
-                            let tag_maker = $(this.$input).closest(".line-form .stock-out-row").find(".quantity-field");
                             if (tag_maker.get(0) !== undefined){
 
                                 let document_data = $document_preview.data();
                                 let items = document_data.items;
-                                let sale_item = Models.filter_in_array(items,{item_id:item_id});
-                                let flat_quantity = sale_item.flat_quantity;
-                                let bonus_quantity = sale_item.bonus_quantity;
-                                flat_quantity = Number(flat_quantity) + Number(bonus_quantity);
-                                let return_quantity = sale_item.return_quantity;
-                                let delivered_quantity = Number(sale_item.delivered_quantity) + Number(sale_item.canceled_quantity);
-                                let adjustable_quantity = flat_quantity - (Number(delivered_quantity));
+                                let sale_item = Models.filter_in_array(items,{branch_item_id:branch_item_id});
+
+                                let adjustable_quantity = (Number(sale_item.adjustable_quantity));
                                 tag_maker = tag_maker.get(0).selectize;
                                 tag_maker.clearOptions();
                                 let instance_options = Models.get_list_from_selectize(instance);
                                 let net_adjustable_quantity = adjustable_quantity;
                                 $(tag_maker.$input).data("adjustable_quantity",adjustable_quantity);
+
                                 if (values){
                                     for (let value of values){
                                         if (net_adjustable_quantity){
@@ -3760,8 +3619,9 @@ altair_documents  = {
 
                             Models.selectize_height_reinitialized(instance);
                         },
-
                     });
+
+
 
                     $(".changed-view-type button").click(function (e) {
                         function all_close() {

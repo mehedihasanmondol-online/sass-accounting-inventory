@@ -183,6 +183,7 @@ return array(
     'DocumentElementMetaTrait' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentElementsInAccounts' => $baseDir . '/../app/chart-of-accounts/DocumentElementsInAccounts.php',
     'DocumentMeta' => $baseDir . '/../interface/DocumentMeta.php',
+    'DocumentStatusDefinition' => $baseDir . '/../app/document/DocumentStatusDefinition.php',
     'DocumentType' => $baseDir . '/../app/document/DocumentType.php',
     'DocumentTypeMeta' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentTypeMetaTrait' => $baseDir . '/../interface/DocumentTypeMeta.php',

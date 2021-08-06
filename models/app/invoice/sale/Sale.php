@@ -88,6 +88,7 @@ class SaleDocumentView extends SaleView {
     public $time = "documents.time";
     public $payment_status = "documents.payment_status";
     public $delivery_status = "documents.delivery_status";
+    public $check_status = "documents.check_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
     public $receiver_company_name = "customers.company_name as receiver_company_name";
@@ -126,7 +127,10 @@ class SaleDocumentCustomPropertyView{
     public $items = array();
     public $amount_as_words = "";
     public $support_images = "";
-    public $support_image_available = "";
+    public $support_image_available = 0;
+    public $stock_customization = 0;
+    public $return_adjustment = 0;
+    public $customization = 0;
 }
 
 class SaleBasicView extends Sale {

@@ -147,12 +147,16 @@ class Branch
         $type = $requirement['type'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
         $sql = " left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-         where  (branches.name like :name) and branches.active != :delete and type = :type";
+         where  branches.active != :delete and type = :type ";
         $data = array(
-            ":name" => "%".$search_keyword."%",
             ":delete" => 2,
             ":type" => $type,
         );
+
+        if ($search_keyword){
+            $sql .= " and (branches.name like :name) ";
+            $data[':name'] = "%".$search_keyword."%";
+        }
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

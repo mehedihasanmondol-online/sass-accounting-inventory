@@ -466,6 +466,17 @@
             return $result;
         }
 
+        function estimate_branches($keyword,$skip=0,$type=null){
+            $request_instance = new Branch();
+            return $request_instance->get_branches(array(
+                "search_keyword" => $keyword,
+                "type" => $type,
+                "branch_ids" => $_REQUEST['branch_ids'] ?? ''
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function estimate_branch_items($keyword,$skip){
 
             $request_instance = new BranchItem();
@@ -5922,24 +5933,12 @@
 
         }
 
+
         function ware_houses(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $sql = "left join tags on tags.id = customer_vendors.ware_house_type 
-            where customer_vendors.active != :active and tags.id is not null ";
-            $data = array(
-                ":active" => 2,
-            );
-            $columns = "customer_vendors.*,tags.tag as center_type";
-            $ware_house_info = $this->common->retriever("customer_vendors",$columns,$sql,$data,true);
-            if ($ware_house_info){
-                $return_object['find_data'] = $ware_house_info;
-                $return_object['status'] = 1;
-            }
-            return $return_object;
+            $request_instance = new Branch();
+            return $request_instance->get_branches(array(
+                "type" => "warehouse"
+            ))->conclusion();
         }
 
         function estimate_special_items($keyword){

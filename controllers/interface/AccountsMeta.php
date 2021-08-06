@@ -32,18 +32,18 @@ class AccountsMeta{
     public function __construct($account_id,$description,$amount,$branch_id,$source_id,$advance_source_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount)
     {
         $this->account_id = $account_id;
-        $this->description =  $account_id;
-        $this->amount =  $account_id;
-        $this->branch_id =  $account_id;
-        $this->source_id =  $account_id;
-        $this->advance_source_id =  $account_id;
-        $this->time =  $account_id;
-        $this->document_id =  $account_id;
-        $this->transaction_method =  $account_id;
-        $this->transaction_type =  $account_id;
-        $this->active =  $account_id;
-        $this->ending_balance_calculate =  $account_id;
-        $this->subjective_amount =  $account_id;
+        $this->description =  $description;
+        $this->amount =  $amount;
+        $this->branch_id =  $branch_id;
+        $this->source_id =  $source_id;
+        $this->advance_source_id =  $advance_source_id;
+        $this->time =  $time;
+        $this->document_id =  $document_id;
+        $this->transaction_method =  $transaction_method;
+        $this->transaction_type =  $transaction_type;
+        $this->active =  $active;
+        $this->ending_balance_calculate =  $ending_balance_calculate;
+        $this->subjective_amount =  $subjective_amount;
 
     }
     public function get_meta(){

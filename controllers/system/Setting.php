@@ -26,6 +26,7 @@ class Setting
     public $https = 0;
     public $host_manager = 'vesta';
     public $multiple_branch = 1;
+    public $business_type_id = 9;
 
     function __construct($connection=null)
     {

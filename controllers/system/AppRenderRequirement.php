@@ -40,6 +40,7 @@ class AppRenderRequirement
     public $last_activate_branch;
     public $logged_branch;
     public $status = 0;
+    public $document_status_list = array();
 
     public function __construct($connection=null)
     {
@@ -84,6 +85,7 @@ class AppRenderRequirement
         if ($last_update_instance->value){
             $this->assistant->client->set_logged_branch($last_update_instance->value);
         }
+
         if (!$this->logged_user){
             $this->assistant->client->unset_logged_branch();
         }
@@ -96,6 +98,7 @@ class AppRenderRequirement
 
 
         $this->last_activate_branch = $this->logged_branch_id;
+        $this->document_status_list = (new DocumentStatusDefinition())->get_status_list();
 
         
         return true;

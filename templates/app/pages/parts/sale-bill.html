@@ -154,12 +154,8 @@
                 </div>
                 {{/ifCond}}
 
-
-
-                <!--<div class="" ng-if="document_sub_type == 'due_sale'">-->
-                    <!--<span  class="uk-text-muted uk-text-small uk-text-italic">Due Date:</span> <span class=" ((invoice.overdue | if : 'uk-text-danger uk-text-bold' ))">((invoice.invoice_due_date))</span>-->
-                <!--</div>-->
             </div>
+
             <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
                 <!--Check status here-->
                 <div class="check-status-content uk-display-inline-block">
@@ -169,14 +165,14 @@
 
                 {{#ifCond document_type '==' '1'}}
                 <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
-                    {{#ifCond delivery_status '==' 'undelivered'}}
+                    {{#ifCond delivery_status '==' 0}}
                     <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
                     {{/ifCond}}
-                    {{#ifCond delivery_status '==' 'partial_delivered'}}
+                    {{#ifCond delivery_status '==' 2}}
                     <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
 
-                    {{#ifCond delivery_status '==' 'delivered'}}
+                    {{#ifCond delivery_status '==' 1}}
                     <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
                     {{/ifCond}}
 
@@ -214,7 +210,7 @@
             </div>
             <div class="uk-width-medium-2-10 info-buttons uk-text-center">
                 <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
-                    <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type}}</button>
+                    <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
 
                     {{#if stock_customization}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
@@ -371,7 +367,7 @@
                                 </div>
 
                             </td>
-                            {{#if stock_line_action}}
+                            {{#if adjustable_quantity}}
                             <td class="uk-text-center stock-adjust-view">
                                 <p class="uk-margin-top-30">
                                     <input type="checkbox" name="{{branch_item_id}}_stock_out_select" id="item_{{branch_item_id}}" data-md-icheck />
@@ -381,7 +377,7 @@
                             </td>
                             {{/if}}
 
-                            {{#if return_line_action}}
+                            {{#if return_possibility}}
                             <td class="uk-text-center return-adjust-view">
                                 <p>
                                     <input class="return-checkbox" type="checkbox" name="{{branch_item_id}}_return_select" id="item_{{branch_item_id}}" data-md-icheck />

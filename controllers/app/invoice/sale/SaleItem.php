@@ -35,8 +35,25 @@ class SaleItem
         $data = array(
             ":document_id" => $document_id,
         );
+        $result = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['return_possibility'] = 0;
+            $result[$index]['line_action'] = 0;
+            $result[$index]['adjustable_quantity'] = $item['flat_quantity'] + $item['bonus_quantity'] - ( $item['delivered_quantity'] + $item['canceled_quantity'] );
+            if ($item['delivered_quantity'] + $item['canceled_quantity'] and $item['return_quantity'] < $item['delivered_quantity'] + $item['canceled_quantity']){
+                $result[$index]['return_possibility'] = 1;
+            }
 
-        return $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
+            if ($result[$index]['adjustable_quantity'] <= 0 ){
+                $result[$index]['adjustable_quantity'] = 0;
+            }
+
+            if ($result[$index]['adjustable_quantity'] or $result[$index]['return_possibility']){
+                $result[$index]['line_action'] = 1;
+            }
+
+        }
+        return $result;
 
     }
 

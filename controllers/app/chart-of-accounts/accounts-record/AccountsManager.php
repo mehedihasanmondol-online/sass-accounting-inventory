@@ -73,9 +73,10 @@ class AccountsManager
                     $registry['account_id'],
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
-                    $registry['transaction_type'],
+                    $map['transaction_type'],
                     1,0,0
                 ))->get_meta();
+
                 //entry number 2
                 $this->accounts_entries[] = (new AccountsMeta(
                     $map['adjustment_account_id'],
@@ -96,22 +97,26 @@ class AccountsManager
     }
 
     public function insert_accounts(){
+        $number_instance = new NumberAction();
         $accounts_instance = new Accounts($this->assistant->crud->connection);
         foreach ($this->accounts_entries as $entry){
-            $accounts_instance->document_id = $entry['document_id'];
-            $accounts_instance->branch_id = $entry['branch_id'];
-            $accounts_instance->time = $entry['time'];
-            $accounts_instance->subjective_amount = $entry['subjective_amount'];
-            $accounts_instance->ending_balance_calculate = $entry['ending_balance_calculate'];
-            $accounts_instance->active = $entry['active'];
-            $accounts_instance->transaction_type = $entry['transaction_type'];
-            $accounts_instance->transaction_method = $entry['transaction_method'];
-            $accounts_instance->source_id = $entry['source_id'];
-            $accounts_instance->advance_source_id = $entry['advance_source_id'];
-            $accounts_instance->amount = $entry['amount'];
-            $accounts_instance->account_id = $entry['account_id'];
-            $accounts_instance->description = $entry['description'];
-            $accounts_instance->create();
+            if ($number_instance->number($entry['amount'])){
+                $accounts_instance->document_id = $entry['document_id'];
+                $accounts_instance->branch_id = $entry['branch_id'];
+                $accounts_instance->time = $entry['time'];
+                $accounts_instance->subjective_amount = $entry['subjective_amount'];
+                $accounts_instance->ending_balance_calculate = $entry['ending_balance_calculate'];
+                $accounts_instance->active = $entry['active'];
+                $accounts_instance->transaction_type = $entry['transaction_type'];
+                $accounts_instance->transaction_method = $entry['transaction_method'];
+                $accounts_instance->source_id = $entry['source_id'];
+                $accounts_instance->advance_source_id = $entry['advance_source_id'];
+                $accounts_instance->amount = $entry['amount'];
+                $accounts_instance->account_id = $entry['account_id'];
+                $accounts_instance->description = $entry['description'];
+                $accounts_instance->create();
+            }
+
         }
     }
 

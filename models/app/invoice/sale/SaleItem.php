@@ -69,9 +69,16 @@ class SaleItemDocumentView extends SaleItem {
     public function __construct()
     {
         $this->quantity = "invoice_sale_items.quantity";
+        $this->branch_item_id = "invoice_sale_items.branch_item_id";
+        $this->flat_quantity = "invoice_sale_items.flat_quantity";
         $this->rate = "invoice_sale_items.rate";
         $this->line_total = "invoice_sale_items.line_total";
         $this->vat = "invoice_sale_items.vat";
         $this->grand_line_total = "invoice_sale_items.grand_line_total";
+        $this->bonus_quantity = "invoice_sale_items.bonus_quantity";
+        $this->changed_quantity = "invoice_sale_items.changed_quantity";
+        $this->canceled_quantity = "invoice_sale_items.canceled_quantity";
+        $this->delivered_quantity = "invoice_sale_items.delivered_quantity";
+        $this->delivered_bonus_quantity = "invoice_sale_items.delivered_bonus_quantity";
     }
 }
