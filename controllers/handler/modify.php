@@ -62,6 +62,14 @@
             return $request_instance->update()->conclusion();
         }
 
+        function save_accounts_mask($business_id){
+            $_REQUEST['business_type_id'] = $business_id;
+
+            $request_instance = new AccountsMask();
+            return $request_instance->update()->conclusion();
+        }
+
+
         function edit_customer_vendor(){
             $result = array();
             $id_information_instance = new IdInformation();

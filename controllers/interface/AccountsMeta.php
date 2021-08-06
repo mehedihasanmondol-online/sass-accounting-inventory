@@ -50,3 +50,21 @@ class AccountsMeta{
         return get_object_vars($this);
     }
 }
+
+class AccountsMaskMeta{
+    public $mask = "";
+    public $name = "";
+    public $accounts_selection_type = "";
+    public function __construct($mask,$accounts_selection_type="accounts_head")
+    {
+        $string_instance = new StringAction();
+        $this->mask = $mask;
+        $this->accounts_selection_type = $accounts_selection_type;
+        $this->name = $string_instance->readable_text($this->mask);
+    }
+
+
+    public function get_meta(){
+        return get_object_vars($this);
+    }
+}

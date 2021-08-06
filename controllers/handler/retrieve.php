@@ -6290,6 +6290,23 @@
             return $debugger->conclusion();
         }
 
+        function get_accounts_mask_types($business_type_id){
+            $debugger = new Debugger();
+            $request_instance = new AccountsMask();
+            $debugger->data = $request_instance->mask_list();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+        function get_accounts_mask_list($business_type_id){
+            $debugger = new Debugger();
+            $request_instance = new AccountsMask();
+            $debugger->data = $request_instance->get_accounts_mask_list($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
+
         function account_source_info($id){
             $sql = "
             left join map_sources as parent_source on parent_source.id = map_sources.parent_id 
