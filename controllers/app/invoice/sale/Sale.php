@@ -412,6 +412,7 @@ class Sale
         $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
 
         $item_account_id = $element_map_instance->get_element_account_id(4,$elements_map);
+
         $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
         $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
         $discount_account_id = $element_map_instance->get_element_account_id(2,$elements_map);

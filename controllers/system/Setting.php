@@ -27,7 +27,7 @@ class Setting
     public $host_manager = 'vesta';
     public $multiple_branch = 1;
     public $business_type_id = 9;
-    public $stock_business_type_id = 9;
+    public $stock_business_type_id = 11;
     public $assigned = 0;
 
     function __construct($connection=null)

@@ -54,6 +54,18 @@ class BranchItem
     public function get_branch_item(){
         return $this->assistant->crud->object_vars_by_model(new App\BranchItem\Model\BranchItemPropertyView(),$this);
     }
+    public function update_stock($branch_item_id,$stock){
+        $this->assistant->crud->modifier("branch_items","where branch_item_id = :branch_item_id",array(
+            "updates" => array(
+                "stock" => $stock
+            ),
+            "condition_data" => array(
+                ":branch_item_id" => $branch_item_id
+            )
+        ));
+        return true;
+    }
+    
     public function get_stocks($branch_item_ids){
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());

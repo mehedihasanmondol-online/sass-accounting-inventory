@@ -77,7 +77,7 @@ class AccountHead
         accounts_heads.business_type_id = document_element.business_type_id 
         left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
         left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
-         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
         $data = array(
             ":delete" => 2,
             ":secondary_account_id" => $secondary_account_id,
@@ -98,7 +98,7 @@ class AccountHead
         document_element.document_type_option_id  = '$document_type_option_id' 
         left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
         left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id' 
-         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
         $data = array(
             ":delete" => 2,
             ":secondary_account_id" => $secondary_account_id,

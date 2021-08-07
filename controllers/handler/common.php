@@ -28,6 +28,7 @@
                 $this->name_of_db = $local_db_info->db_name;
                 $this->name_of_db_user = $local_db_info->db_user_name;
                 $this->password_of_user = $local_db_info->db_password;
+                
             }
             elseif (isset($_SERVER['HTTP_HOST'])){
                 if ($_SERVER['HTTP_HOST'] == "digitcare.xyz" and $this->is_online_host()){
@@ -52,33 +53,12 @@
                 $this->connection_status = 0;
 //                die("connection off");
             }
-            $sub_domain = $this->sub_domain();
-            if ($sub_domain){
-                $sub_domain_info = $this->sub_domain_info($sub_domain);
-                if ($sub_domain_info){
-                    try {
-                        $sub_domain_host = $sub_domain_info['db_host'];
-                        $sub_domain_db_name = $sub_domain_info['db_name'];
-                        $sub_domain_db_user_name = $sub_domain_info['db_user_name'];
-                        $sub_domain_db_password = $sub_domain_info['db_password'];
-                        $sub_domain_pdo = new PDO("mysql:host=$sub_domain_host;dbname=$sub_domain_db_name", $sub_domain_db_user_name, $sub_domain_db_password);
-                        //                $pdo->exec("set names utf8");
-                        //                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                        $this->sub_domain_connection = $sub_domain_pdo;
-                        $this->connection = $this->sub_domain_connection;
-                    } catch (PDOException $e) {
-                        //                die("connection off");
-                    }
-                }
-                else{
-                    die("Sub domain info undefined");
-                }
 
-            }
 
             if ($connection_object){
                 $this->connection = $connection_object;
             }
+
 
 
         }

@@ -723,22 +723,33 @@ class other{
             $clear_tables = array("authorized_documents","branch_item_increments","checked_documents","damage_outs","damage_out_items",
                 "deleted_invoice_bills","delivery_challans","delivery_challan_items","delivery_changes","delivery_change_items","delivery_change_new_items",
                 "distribute_bills","distribute_bill_items","documents","document_base_stocks","document_coordinators","gdns",
-                "gdn_items","invoice_bills","invoice_bill_items","invoice_bill_item_adjustments","invoice_bill_returns",
+                "gdn_items","invoice_bill_item_adjustments","invoice_bill_returns",
                 "invoice_bill_return_items","invoice_bill_transports","manufactures","manufacture_items","payments","payment_requests",
                 "receipts","receipt_items","recognition_slips","recognition_slip_items","recognition_slip_item_adjustments",
                 "services","service_items","sms_recharges","support_images","transfer_bills","transfer_bill_items","transfer_bill_transports",
-                "user_sales_records","accounts","accounts_ending_balances","draft_invoice_bills","draft_invoice_bill_items"
+                "user_sales_records","accounts","accounts_ending_balances","draft_invoice_bills","draft_invoice_bill_items","accounts_last_updates",
+                "invoice_sales","invoice_sale_items"
                 );
             foreach ($clear_tables as $table_name){
                 $truncate_tables[] = "TRUNCATE `".$table_name."`";
             }
             $truncate_sql = join(";",$truncate_tables);
+
             try{
+
                 $common->connection->exec($truncate_sql);
                 //// back cashes balance empty
                 $bank_balance_empty = $common->modifier("branch_items","stock = :stock",array(
                     ":stock" => 0
                 ));
+                $bank_balance_empty = $common->modifier("customers","balance = :balance",array(
+                    ":balance" => 0
+                ));
+                $bank_balance_empty = $common->modifier("vendors","balance = :balance",array(
+                    ":balance" => 0
+                ));
+
+
                 if (!$bank_balance_empty){
                     $return_object['errors'][] = "Branch items not update";
                 }

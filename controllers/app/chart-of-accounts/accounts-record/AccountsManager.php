@@ -135,51 +135,55 @@ class AccountsManager
         $array_instance = new ArrayAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources);
+
         foreach ($this->account_ids as $account_id){
-            foreach ($this->sources as $source_id){
+            if ($account_id){
+                foreach ($this->sources as $source_id){
 
-                $accounts_last_update_instance->branch_id = $this->branch_id;
-                $accounts_last_update_instance->account_id = $account_id;
-                $accounts_last_update_instance->source_id = $source_id;
-
-                if (!$array_instance->query_in_array($last_updates,array(
-                    "branch_id" => $this->branch_id,
-                    "account_id" => $account_id,
-                    "source_id" => $source_id
-                ))){
-                    $accounts_last_update_instance->add();
-                }
-
-                if ($source_id){
-                    /// source by all branches
-                    $accounts_last_update_instance->branch_id = '';
+                    $accounts_last_update_instance->branch_id = $this->branch_id;
                     $accounts_last_update_instance->account_id = $account_id;
                     $accounts_last_update_instance->source_id = $source_id;
 
                     if (!$array_instance->query_in_array($last_updates,array(
-                        "branch_id" => '',
+                        "branch_id" => $this->branch_id,
                         "account_id" => $account_id,
                         "source_id" => $source_id
                     ))){
                         $accounts_last_update_instance->add();
                     }
+
+                    if ($source_id){
+                        /// source by all branches
+                        $accounts_last_update_instance->branch_id = '';
+                        $accounts_last_update_instance->account_id = $account_id;
+                        $accounts_last_update_instance->source_id = $source_id;
+
+                        if (!$array_instance->query_in_array($last_updates,array(
+                            "branch_id" => '',
+                            "account_id" => $account_id,
+                            "source_id" => $source_id
+                        ))){
+                            $accounts_last_update_instance->add();
+                        }
+                    }
+
+
                 }
 
+                //// all branches account value
+                $accounts_last_update_instance->branch_id = '';
+                $accounts_last_update_instance->account_id = $account_id;
+                $accounts_last_update_instance->source_id = '';
 
+                if (!$array_instance->query_in_array($last_updates,array(
+                    "branch_id" => '',
+                    "account_id" => $account_id,
+                    "source_id" => ''
+                ))){
+                    $accounts_last_update_instance->add();
+                }
             }
 
-            //// all branches account value
-            $accounts_last_update_instance->branch_id = '';
-            $accounts_last_update_instance->account_id = $account_id;
-            $accounts_last_update_instance->source_id = '';
-
-            if (!$array_instance->query_in_array($last_updates,array(
-                "branch_id" => '',
-                "account_id" => $account_id,
-                "source_id" => ''
-            ))){
-                $accounts_last_update_instance->add();
-            }
 
         }
 
@@ -214,8 +218,8 @@ class AccountsManager
                         $balance = 0;
 
                         if (
-                            $array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name'])) or
-                            $array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name']))
+                            strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
+                            strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
                         ){
                             foreach ($filter_entries as $entry){
                                 if ($entry['transaction_type'] == "debit"){
@@ -306,7 +310,7 @@ class AccountsManager
 
             }
             else{
-                throw new Exception("Account head not found");
+//                throw new Exception("Account head not found");
             }
 
         }
@@ -371,6 +375,8 @@ class AccountsManager
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
 
+
+        //user financial balance update
         if ($this->user_sources and ($this->business_type_id != $setting_instance->stock_business_type_id)){
             $accounts_receivable_account = $accounts_mask_instance->get_mask_account_id("accounts_receivable",$get_mask_list);
             $accounts_payable_account = $accounts_mask_instance->get_mask_account_id("accounts_payable",$get_mask_list);
@@ -380,18 +386,22 @@ class AccountsManager
             $vendor_instance = new Vendor($this->assistant->crud->connection);
             $id_information_instance = new IdInformation();
             foreach ($this->user_sources as $user_source){
-                $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
-                    "accounts_id" => $accounts_receivable_account,
-                    "source_id" => $user_source
-                ));
 
                 if ($id_information_instance->id_type_name($user_source) == "customer"){
+                    $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
+                        "account_id" => $accounts_receivable_account,
+                        "source_id" => $user_source
+                    ));
                     if ($filter_account_balance){
                         //// account receivable (-) figure is equal to positive number for customer
                         $customer_instance->update_balance($user_source,$number_instance->negative_number($filter_account_balance['accural_balance']));
                     }
                 }
                 elseif ($id_information_instance->id_type_name($user_source) == "vendor"){
+                    $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
+                        "account_id" => $accounts_payable_account,
+                        "source_id" => $user_source
+                    ));
                     if ($filter_account_balance){
                         $vendor_instance->update_balance($user_source,$filter_account_balance['accural_balance']);
                     }
@@ -401,9 +411,25 @@ class AccountsManager
         }
 
 
+        /// item stock update
 
         if ($this->branch_item_sources and ($this->business_type_id == $setting_instance->stock_business_type_id)){
+            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
+            $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+            $id_information_instance = new IdInformation();
             foreach ($this->branch_item_sources as $branch_item_source){
+                $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                    "account_id" => $stock_account,
+                    "source_id" => $branch_item_source
+                ));
+
+                if ($id_information_instance->id_type_name($branch_item_source) == "branch_item"){
+                    if ($filter_account_balance){
+                        $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
+                    }
+                }
+
 
             }
         }
@@ -419,6 +445,7 @@ class AccountsManager
             $this->assign_accounts_last_updates();
             $this->change_accounts_last_updates();
             $this->insert_accounts_ending_balances();
+            $this->user_and_stock_balance_update();
 
             /// if any exception not fire
             $transaction->status = 1;

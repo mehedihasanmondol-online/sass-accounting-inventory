@@ -47,13 +47,14 @@ class AccountsLastUpdate
     }
 
     public function get_accounts_last_updates($account_ids,$branch_id,$source_ids,$columns_model="half"){
+        $source_ids[] = "";
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
         $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
+        $join_branch_ids = $this->assistant->crud->sql_in_maker(array($branch_id,""));
         $sql = " 
-        where accounts_last_updates.account_id in($join_account_ids) and  accounts_last_updates.source_id in($join_source_ids) and branch_id = :branch_id
+        where accounts_last_updates.account_id in($join_account_ids) and  accounts_last_updates.source_id in($join_source_ids) and branch_id in($join_branch_ids) 
         ";
         $sql_data = array(
-            ":branch_id" => $branch_id,
         );
         $columns = "";
         if ($columns_model == "half"){
