@@ -165,10 +165,11 @@ class PrimaryAccount
         return $debugger_instance;
     }
     public function is_name_exist(){
-        $sql = " where name = :name and active != :active ";
+        $sql = " where name = :name and active != :active and business_type_id = :business_type_id ";
 
         $sql_data = array(
             ":name" => $this->name,
+            ":business_type_id" => $this->business_type_id,
             ":active" => 2,
         );
 
