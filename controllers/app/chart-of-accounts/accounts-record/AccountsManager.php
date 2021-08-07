@@ -153,37 +153,8 @@ class AccountsManager
                         }
                     }
 
-
-//                    if ($source_id){
-//                        /// source by all branches
-//                        $accounts_last_update_instance->branch_id = '';
-//                        $accounts_last_update_instance->account_id = $account_id;
-//                        $accounts_last_update_instance->source_id = $source_id;
-//
-//                        if (!$array_instance->query_in_array($last_updates,array(
-//                            "branch_id" => '',
-//                            "account_id" => $account_id,
-//                            "source_id" => $source_id
-//                        ))){
-//                            $accounts_last_update_instance->add();
-//                        }
-//                    }
-
-
                 }
 
-                //// all branches account value
-//                $accounts_last_update_instance->branch_id = '';
-//                $accounts_last_update_instance->account_id = $account_id;
-//                $accounts_last_update_instance->source_id = '';
-//
-//                if (!$array_instance->query_in_array($last_updates,array(
-//                    "branch_id" => '',
-//                    "account_id" => $account_id,
-//                    "source_id" => ''
-//                ))){
-//                    $accounts_last_update_instance->add();
-//                }
             }
 
 
@@ -249,7 +220,7 @@ class AccountsManager
 
                                 }
                             }
-                            
+
                             $accounts_last_update_instance->branch_id = $branch_id;
                             $accounts_last_update_instance->source_id = $source;
                             $accounts_last_update_instance->account_id = $account_id;
@@ -266,47 +237,6 @@ class AccountsManager
                                 /// cash equivalent will be updated positively
                                 $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
                             }
-
-//                        if ($source){
-//                            //// source by all branches
-//                            $accounts_last_update_instance->branch_id = '';
-//                            $accounts_last_update_instance->source_id = $source;
-//                            $accounts_last_update_instance->account_id = $account_id;
-//
-//                            if ($transaction_method == "accural"){
-//                                $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
-//                            }
-//                            elseif ($transaction_method == "cash_equivalent"){
-//                                //// accural balance will be updated by oposite amount figure
-//                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
-//                            }
-//                            elseif ($transaction_method == "cash"){
-//                                //// accural balance will be updated by oposite amount figure
-//                                /// cash equivalent will be updated positively
-//                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
-//                            }
-//                        }
-
-
-
-                            // all branches account value
-//                        $accounts_last_update_instance->branch_id = '';
-//                        $accounts_last_update_instance->source_id = '';
-//                        $accounts_last_update_instance->account_id = $account_id;
-//
-//                        if ($transaction_method == "accural"){
-//                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
-//                        }
-//                        elseif ($transaction_method == "cash_equivalent"){
-//                            //// accural balance will be updated by oposite amount figure
-//                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
-//                        }
-//                        elseif ($transaction_method == "cash"){
-//                            //// accural balance will be updated by oposite amount figure
-//                            /// cash equivalent will be updated positively
-//                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
-//                        }
-
 
                         }
                     }
