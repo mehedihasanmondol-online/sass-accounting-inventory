@@ -6291,6 +6291,7 @@
         }
 
         function get_accounts_mask_types($business_type_id){
+            $_REQUEST['business_type_id'] = $business_type_id;
             $debugger = new Debugger();
             $request_instance = new AccountsMask();
             $debugger->data = $request_instance->mask_list();

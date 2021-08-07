@@ -105,11 +105,22 @@ class AccountsMask
         return $debugger_instance;
     }
     public function mask_list(){
-        return array(
-            (new AccountsMaskMeta("cost_of_goods_sold"))->get_meta(),
-            (new AccountsMaskMeta("accounts_receivable"))->get_meta(),
-            (new AccountsMaskMeta("accounts_payable"))->get_meta(),
-        );
+        $business_type_id = $_REQUEST['business_type_id'] ?? null;
+        $business_type_instance = new BusinessType($this->assistant->crud->connection);
+        $business_type_instance->update_properties($business_type_id);
+        if ($business_type_instance->stock_category){
+            return array(
+                (new AccountsMaskMeta("stock"))->get_meta(),
+            );
+        }
+        else{
+            return array(
+                (new AccountsMaskMeta("cost_of_goods_sold"))->get_meta(),
+                (new AccountsMaskMeta("accounts_receivable"))->get_meta(),
+                (new AccountsMaskMeta("accounts_payable"))->get_meta(),
+            );
+        }
+
     }
 
     public function form_data_collection(){
