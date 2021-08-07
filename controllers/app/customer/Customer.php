@@ -59,6 +59,17 @@ class Customer extends Profile
 
         return true;
     }
+    public function update_balance($user_id,$balance){
+        $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
+            "updates" => array(
+                "balance" => $balance
+            ),
+            "condition_data" => array(
+                ":user_id" => $user_id
+            )
+        ));
+        return true;
+    }
     public function estimate_customers($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

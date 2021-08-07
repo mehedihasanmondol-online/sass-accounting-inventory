@@ -34,6 +34,7 @@ app.register.controller("accounts_mask",['$scope','$http','$rootScope','service'
                                     if (accounts_selection_type === 'secondary_account'){
                                         option_list = business_type_response.secondary_accounts;
                                     }
+
                                     for (let item_info of option_list){
                                         let group_name =  "";
                                         if (accounts_selection_type === 'accounts_head'){

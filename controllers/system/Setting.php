@@ -28,6 +28,7 @@ class Setting
     public $multiple_branch = 1;
     public $business_type_id = 9;
     public $stock_business_type_id = 9;
+    public $assigned = 0;
 
     function __construct($connection=null)
     {
@@ -61,6 +62,66 @@ class Setting
 
     function get_setting(){
         return $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this);
+    }
+
+    public function create(){
+        return $this->assistant->crud->creator("settings",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function update(){
+        $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
+        return $this->assistant->crud->modifier("settings",$sql,array(
+            'updates' => array(
+                "value" => $this->value
+            ),
+            "condition_data" => array(
+                ":type" => $this->type,
+                ":type_option" => $this->type_option,
+                ":user_id" => $this->user_id,
+                ":device" => $this->device,
+            )
+        ));
+    }
+
+    public function update_properties($type,$type_option,$user_id,$device){
+        $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView());
+        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id and device = :device ";
+        $data = array(
+            ":type" => $type,
+            ":type_option" => $type_option,
+            ":user_id" => $user_id,
+            ":device" => $device
+        );
+
+        $result = $this->assistant->crud->retriever("settings",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+            $this->type = $type;
+            $this->type_option = $type_option;
+            $this->user_id = $user_id;
+            $this->device = $device;
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+        return true;
+
+    }
+
+    public function assign(){
+        $result = false;
+        if ($this->assigned){
+            $result = $this->update();
+        }
+        else{
+            $result = $this->create();
+        }
+        return $result;
     }
 
 }

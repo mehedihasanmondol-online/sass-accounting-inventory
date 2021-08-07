@@ -14,6 +14,24 @@ class DocumentType
     public $document_elements = array();
     public function __construct()
     {
+        //// financial business type এ stock document element লাগবেনা।
+        /// stock business type এ stock document element লাগবে। তাই business type এর উপর ভিত্তি করে document element এর তথ্য দিতে হবে।
+
+
+        $business_type_id = $_REQUEST['business_type_id'] ?? null;
+
+        $_SESSION['document_elements_type'] = "financial";
+
+        if ($business_type_id){
+            $business_type_instance = new BusinessType();
+            $business_type_instance->update_properties($business_type_id);
+            if ($business_type_instance->stock_category){
+                $_SESSION['document_elements_type'] = "stock";
+            }
+            else{
+                $_SESSION['document_elements_type'] = "financial";
+            }
+        }
         $this->document_types[] = (new InvoiceType())->get_meta();
         $this->document_types[] = (new ReceiptType())->get_meta();
         $this->document_types[] = (new OpeningBalanceType())->get_meta();

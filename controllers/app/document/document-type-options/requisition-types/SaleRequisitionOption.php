@@ -11,8 +11,15 @@ class SaleRequisitionOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",44);
-        $this->add_element("stock item",45);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("item",44);
+        }
+        else{
+            $this->add_element("stock item",45);
+        }
+
+
     }
     
 }

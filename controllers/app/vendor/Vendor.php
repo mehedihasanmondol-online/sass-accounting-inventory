@@ -45,6 +45,18 @@ class Vendor extends Profile
         return $this->assistant->crud->object_vars_by_model(new App\Vendor\Model\VendorView(),$this);
     }
 
+    public function update_balance($user_id,$balance){
+        $this->assistant->crud->modifier("vendors","where user_id = :user_id",array(
+            "updates" => array(
+                "balance" => $balance
+            ),
+            "condition_data" => array(
+                ":user_id" => $user_id
+            )
+        ));
+        return true;
+    }
+
     public function get_vendors($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $search_keyword = $requirement['search_keyword'] ?? '';

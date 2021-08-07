@@ -11,8 +11,13 @@ class DamageOutOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",42);
-        $this->add_element("stock item",43);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("item",42);
+        }
+        else{
+            $this->add_element("stock item",43);
+        }
 
     }
 }

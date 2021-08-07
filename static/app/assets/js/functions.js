@@ -3362,23 +3362,40 @@ Models.number_conversion = function(number,type="e2b"){
 Models.bangla_switch = function () {
     return 0;
 };
+Models.get_document_types_data = function ($http,$rootScope,call_back,business_type_id=null) {
+    Models.request_sender($http,"other","document_types",function (response) {
+        if (response.data !== undefined){
+            call_back(response.data);
+        }
+        else{
+            call_back([]);
+        }
+    },[],{
+        data:{
+            business_type_id
+        }
+    });
+};
 
-Models.get_document_types = function ($http,$rootScope,call_back) {
-    if ($rootScope.document_types !== undefined){
-        call_back($rootScope.document_types);
+Models.get_document_types = function ($http,$rootScope,call_back,business_type_id=null,from_live=false) {
+    if (from_live){
+        Models.get_document_types_data($http,$rootScope,function (response) {
+            call_back(response);
+        },business_type_id);
     }
     else{
-        Models.request_sender($http,"other","document_types",function (response) {
-            if (response.data !== undefined){
+        if ($rootScope.document_types !== undefined){
+            call_back($rootScope.document_types);
+        }
+        else{
+            Models.get_document_types_data($http,$rootScope,function (response) {
                 $rootScope.document_types = response.data;
-                call_back($rootScope.document_types);
-            }
-            else{
-                call_back([]);
-            }
-        });
+                call_back(response);
+            },business_type_id)
 
+        }
     }
+
 };
 
 

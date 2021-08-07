@@ -11,8 +11,15 @@ class OpeningBalanceStockOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",58);
-        $this->add_element("stock",59);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("item",58);
+        }
+        else{
+            $this->add_element("stock",59);
+        }
+
+
     }
 
    

@@ -72,7 +72,7 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
 
                     });
 
-                });
+                },$scope.business_type_id,true);
             },[$scope.business_type_id]);
 
 

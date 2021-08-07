@@ -15,7 +15,7 @@ class InvoiceType implements DocumentTypeMeta
 
         $this->add_document_option("Sales invoice",1,"sale",( new SaleInvoiceOption())->options);
         $this->add_document_option("Sales return",2,"return",(new SaleReturnOption())->options);
-        $this->add_document_option("Delivery challan",3,"challan",(new DeliveryChangeOption())->options);
+        $this->add_document_option("Delivery challan",3,"challan",(new DelivleryChallanOption())->options);
         $this->add_document_option("Change",4,"change",(new DeliveryChangeOption())->options);
         $this->add_document_option("Undelivered cancel",5,"cancel",(new UndeliveredCancelOption())->options);
     }

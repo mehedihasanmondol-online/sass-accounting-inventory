@@ -12,10 +12,16 @@ class SaleReturnOption
 
     public function __construct()
     {
-        $this->add_element("item",8);
-        $this->add_element("stock item",9);
-        $this->add_element("fine",10);
-        $this->add_element("payment",11,'secondary_account');
-        $this->add_element("round amount",12);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("item",8);
+            $this->add_element("fine",10);
+            $this->add_element("payment",11,'secondary_account');
+            $this->add_element("round amount",12);
+        }
+        else{
+            $this->add_element("stock item",9);
+        }
+
     }
 }

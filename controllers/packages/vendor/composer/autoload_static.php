@@ -391,6 +391,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
         'Server' => __DIR__ . '/../..' . '/../assistant/server.php',
         'ServerManagement' => __DIR__ . '/../..' . '/../assistant/serverManagement.php',
+        'SessionManager' => __DIR__ . '/../..' . '/../assistant/SessionManager.php',
         'Setting' => __DIR__ . '/../..' . '/../system/Setting.php',
         'SimpleXLSX' => __DIR__ . '/..' . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
         'StockInVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',

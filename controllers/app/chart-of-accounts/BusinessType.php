@@ -210,17 +210,24 @@ class BusinessType
 
         return $debugger_instance;
     }
+    public function update_stock_chart_of_accounts(){
 
+    }
     public function form_data_collection(){
 
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->id = $_REQUEST['id'] ?? $this->id;
         $this->settings = $_REQUEST['settings'] ?? $this->settings;
         $this->active = 1;
+
+        $this->stock_category = 0;
+        $this->stock_category = $_REQUEST['stock_category'] ?? $this->stock_category;
+
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;
     }
+
 
     public function delete($id){
         $debugger = new Debugger();

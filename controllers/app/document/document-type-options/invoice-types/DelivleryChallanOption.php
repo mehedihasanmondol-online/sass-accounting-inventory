@@ -12,7 +12,14 @@ class DelivleryChallanOption
 
     public function __construct()
     {
-        $this->add_element("stock item",7);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+
+        }
+        else{
+            $this->add_element("stock item",7);
+        }
+
     }
 
     

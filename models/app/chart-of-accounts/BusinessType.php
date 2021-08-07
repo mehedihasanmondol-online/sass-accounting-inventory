@@ -14,6 +14,7 @@ trait BusinessTypeTrait{
     public $settings = "";
     public $active = "";
     public $time = "";
+    public $stock_category = "";
 
 }
 class BusinessType
@@ -40,6 +41,7 @@ class BusinessTypeView extends BusinessType {
     {
         $this->name = "business_categories.name";
         $this->id = "business_categories.id";
+        $this->stock_category = "business_categories.stock_category";
         $this->settings = "business_categories.settings";
     }
 }

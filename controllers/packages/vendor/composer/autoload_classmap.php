@@ -252,6 +252,7 @@ return array(
     'SendGrid' => $vendorDir . '/sendgrid/sendgrid/lib/SendGrid.php',
     'Server' => $baseDir . '/../assistant/server.php',
     'ServerManagement' => $baseDir . '/../assistant/serverManagement.php',
+    'SessionManager' => $baseDir . '/../assistant/SessionManager.php',
     'Setting' => $baseDir . '/../system/Setting.php',
     'SimpleXLSX' => $vendorDir . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
     'StockInVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',

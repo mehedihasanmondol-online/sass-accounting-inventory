@@ -18,11 +18,12 @@ class AccountsManager
 
     public $account_ids = array();
     public $sources = array();
+    public $user_sources = array();
+    public $branch_item_sources = array();
     public $advance_sources = array();
     public $transaction_methods = array();
 
     public $accounts_entries = array();
-    public $user_and_stock_balance_update_list = array();
     public $time ;
 
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
@@ -41,20 +42,26 @@ class AccountsManager
     }
 
     public function get_process_helping_data(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $id_information = new IdInformation();
         foreach ($this->registries as $registry){
             $this->account_ids[] = $registry['account_id'];
             $this->sources[] = $registry['source'];
             $this->advance_sources[] = $registry['advance_source'];
+            if ($id_information->id_type_name($registry['source']) == "customer" or $id_information->id_type_name($registry['source']) == "vendor"){
+                $this->user_sources[] = $registry['source'];
+            }
+            elseif ($id_information->id_type_name($registry['source']) == "branch_item"){
+                $this->branch_item_sources[] = $registry['source'];
+            }
+
 
         }
-
         $this->account_ids = array_unique($this->account_ids);
         $this->sources = array_unique($this->sources);
         $this->advance_sources = array_unique($this->advance_sources);
+        $this->user_sources = array_unique($this->user_sources);
+        $this->branch_item_sources = array_unique($this->branch_item_sources);
 
-        //for company/total account
         $this->sources[] = "";
 
     }
@@ -142,6 +149,23 @@ class AccountsManager
                 ))){
                     $accounts_last_update_instance->add();
                 }
+
+                if ($source_id){
+                    /// source by all branches
+                    $accounts_last_update_instance->branch_id = '';
+                    $accounts_last_update_instance->account_id = $account_id;
+                    $accounts_last_update_instance->source_id = $source_id;
+
+                    if (!$array_instance->query_in_array($last_updates,array(
+                        "branch_id" => '',
+                        "account_id" => $account_id,
+                        "source_id" => $source_id
+                    ))){
+                        $accounts_last_update_instance->add();
+                    }
+                }
+
+
             }
 
             //// all branches account value
@@ -163,6 +187,7 @@ class AccountsManager
 
     public function change_accounts_last_updates(){
         $array_instance = new ArrayAction();
+        $number_instance = new NumberAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
         $accounts_heads = $accounts_head_instance->get_accounts_parent_names($this->account_ids,$this->business_type_id);
@@ -225,11 +250,36 @@ class AccountsManager
                             $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
                         }
                         elseif ($transaction_method == "cash_equivalent"){
-                            $accounts_last_update_instance->increase_values(0,$balance,0,0,$total_credit,0,0,$total_debit,0);
+                            //// accural balance will be updated by oposite amount figure
+                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
                         }
                         elseif ($transaction_method == "cash"){
-                            $accounts_last_update_instance->increase_values(0,0,$balance,0,0,$total_credit,0,0,$total_debit);
+                            //// accural balance will be updated by oposite amount figure
+                            /// cash equivalent will be updated positively
+                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
                         }
+
+                        if ($source){
+                            //// source by all branches
+                            $accounts_last_update_instance->branch_id = '';
+                            $accounts_last_update_instance->source_id = $source;
+                            $accounts_last_update_instance->account_id = $account_id;
+
+                            if ($transaction_method == "accural"){
+                                $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+                            }
+                            elseif ($transaction_method == "cash_equivalent"){
+                                //// accural balance will be updated by oposite amount figure
+                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
+                            }
+                            elseif ($transaction_method == "cash"){
+                                //// accural balance will be updated by oposite amount figure
+                                /// cash equivalent will be updated positively
+                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
+                            }
+                        }
+
+
 
                         // all branches account value
                         $accounts_last_update_instance->branch_id = '';
@@ -240,10 +290,13 @@ class AccountsManager
                             $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
                         }
                         elseif ($transaction_method == "cash_equivalent"){
-                            $accounts_last_update_instance->increase_values(0,$balance,0,0,$total_credit,0,0,$total_debit,0);
+                            //// accural balance will be updated by oposite amount figure
+                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
                         }
                         elseif ($transaction_method == "cash"){
-                            $accounts_last_update_instance->increase_values(0,0,$balance,0,0,$total_credit,0,0,$total_debit);
+                            //// accural balance will be updated by oposite amount figure
+                            /// cash equivalent will be updated positively
+                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
                         }
 
 
@@ -309,7 +362,54 @@ class AccountsManager
         }
 
     }
+    public function user_and_stock_balance_update(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $array_instance = new ArrayAction();
+        $number_instance = new NumberAction();
+        $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
 
+        if ($this->user_sources and ($this->business_type_id != $setting_instance->stock_business_type_id)){
+            $accounts_receivable_account = $accounts_mask_instance->get_mask_account_id("accounts_receivable",$get_mask_list);
+            $accounts_payable_account = $accounts_mask_instance->get_mask_account_id("accounts_payable",$get_mask_list);
+
+            $user_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($accounts_receivable_account,$accounts_payable_account),'',$this->sources,"full");
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $vendor_instance = new Vendor($this->assistant->crud->connection);
+            $id_information_instance = new IdInformation();
+            foreach ($this->user_sources as $user_source){
+                $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
+                    "accounts_id" => $accounts_receivable_account,
+                    "source_id" => $user_source
+                ));
+
+                if ($id_information_instance->id_type_name($user_source) == "customer"){
+                    if ($filter_account_balance){
+                        //// account receivable (-) figure is equal to positive number for customer
+                        $customer_instance->update_balance($user_source,$number_instance->negative_number($filter_account_balance['accural_balance']));
+                    }
+                }
+                elseif ($id_information_instance->id_type_name($user_source) == "vendor"){
+                    if ($filter_account_balance){
+                        $vendor_instance->update_balance($user_source,$filter_account_balance['accural_balance']);
+                    }
+                }
+
+            }
+        }
+
+
+
+        if ($this->branch_item_sources and ($this->business_type_id == $setting_instance->stock_business_type_id)){
+            foreach ($this->branch_item_sources as $branch_item_source){
+
+            }
+        }
+
+
+    }
     public function execute(){
         $debugger = new Debugger();
         $this->get_process_helping_data();
