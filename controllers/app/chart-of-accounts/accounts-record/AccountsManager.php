@@ -139,27 +139,13 @@ class AccountsManager
         foreach ($this->account_ids as $account_id){
             if ($account_id){
                 foreach ($this->sources as $source_id){
-
-                    $accounts_last_update_instance->branch_id = $this->branch_id;
-                    $accounts_last_update_instance->account_id = $account_id;
-                    $accounts_last_update_instance->source_id = $source_id;
-
-                    if (!$array_instance->query_in_array($last_updates,array(
-                        "branch_id" => $this->branch_id,
-                        "account_id" => $account_id,
-                        "source_id" => $source_id
-                    ))){
-                        $accounts_last_update_instance->add();
-                    }
-
-                    if ($source_id){
-                        /// source by all branches
-                        $accounts_last_update_instance->branch_id = '';
+                    foreach (array($this->branch_id,"") as $branch_id){
+                        $accounts_last_update_instance->branch_id = $branch_id;
                         $accounts_last_update_instance->account_id = $account_id;
                         $accounts_last_update_instance->source_id = $source_id;
 
                         if (!$array_instance->query_in_array($last_updates,array(
-                            "branch_id" => '',
+                            "branch_id" => $branch_id,
                             "account_id" => $account_id,
                             "source_id" => $source_id
                         ))){
@@ -168,20 +154,36 @@ class AccountsManager
                     }
 
 
+//                    if ($source_id){
+//                        /// source by all branches
+//                        $accounts_last_update_instance->branch_id = '';
+//                        $accounts_last_update_instance->account_id = $account_id;
+//                        $accounts_last_update_instance->source_id = $source_id;
+//
+//                        if (!$array_instance->query_in_array($last_updates,array(
+//                            "branch_id" => '',
+//                            "account_id" => $account_id,
+//                            "source_id" => $source_id
+//                        ))){
+//                            $accounts_last_update_instance->add();
+//                        }
+//                    }
+
+
                 }
 
                 //// all branches account value
-                $accounts_last_update_instance->branch_id = '';
-                $accounts_last_update_instance->account_id = $account_id;
-                $accounts_last_update_instance->source_id = '';
-
-                if (!$array_instance->query_in_array($last_updates,array(
-                    "branch_id" => '',
-                    "account_id" => $account_id,
-                    "source_id" => ''
-                ))){
-                    $accounts_last_update_instance->add();
-                }
+//                $accounts_last_update_instance->branch_id = '';
+//                $accounts_last_update_instance->account_id = $account_id;
+//                $accounts_last_update_instance->source_id = '';
+//
+//                if (!$array_instance->query_in_array($last_updates,array(
+//                    "branch_id" => '',
+//                    "account_id" => $account_id,
+//                    "source_id" => ''
+//                ))){
+//                    $accounts_last_update_instance->add();
+//                }
             }
 
 
@@ -206,66 +208,49 @@ class AccountsManager
 
             if ($account){
                 foreach ($this->sources as $source){
-                    foreach ($this->transaction_methods as $transaction_method){
-                        $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
-                            "account_id" => $account_id,
-                            "transaction_method" => $transaction_method,
-                            "source_id" => $source
-                        ),true);
+                    foreach (array($this->branch_id,"") as $branch_id){
+                        foreach ($this->transaction_methods as $transaction_method){
+                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+                                "account_id" => $account_id,
+                                "transaction_method" => $transaction_method,
+                                "source_id" => $source
+                            ),true);
 
-                        $total_debit = 0;
-                        $total_credit = 0;
-                        $balance = 0;
+                            $total_debit = 0;
+                            $total_credit = 0;
+                            $balance = 0;
 
-                        if (
-                            strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                            strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                        ){
-                            foreach ($filter_entries as $entry){
-                                if ($entry['transaction_type'] == "debit"){
-                                    $total_debit += $entry['amount'];
-                                    $balance += $entry['amount'];
+                            if (
+                                strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
+                                strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
+                            ){
+                                foreach ($filter_entries as $entry){
+                                    if ($entry['transaction_type'] == "debit"){
+                                        $total_debit += $entry['amount'];
+                                        $balance += $entry['amount'];
+                                    }
+                                    else{
+                                        $total_credit += $entry['amount'];
+                                        $balance -= $entry['amount'];
+                                    }
+
                                 }
-                                else{
-                                    $total_credit += $entry['amount'];
-                                    $balance -= $entry['amount'];
-                                }
-
                             }
-                        }
-                        else{
-                            foreach ($filter_entries as $entry){
-                                if ($entry['transaction_type'] == "credit"){
-                                    $total_credit += $entry['amount'];
-                                    $balance += $entry['amount'];
-                                }
-                                else{
-                                    $total_debit += $entry['amount'];
-                                    $balance -= $entry['amount'];
-                                }
+                            else{
+                                foreach ($filter_entries as $entry){
+                                    if ($entry['transaction_type'] == "credit"){
+                                        $total_credit += $entry['amount'];
+                                        $balance += $entry['amount'];
+                                    }
+                                    else{
+                                        $total_debit += $entry['amount'];
+                                        $balance -= $entry['amount'];
+                                    }
 
+                                }
                             }
-                        }
-                        $accounts_last_update_instance->branch_id = $this->branch_id;
-                        $accounts_last_update_instance->source_id = $source;
-                        $accounts_last_update_instance->account_id = $account_id;
-
-                        if ($transaction_method == "accural"){
-                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
-                        }
-                        elseif ($transaction_method == "cash_equivalent"){
-                            //// accural balance will be updated by oposite amount figure
-                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
-                        }
-                        elseif ($transaction_method == "cash"){
-                            //// accural balance will be updated by oposite amount figure
-                            /// cash equivalent will be updated positively
-                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
-                        }
-
-                        if ($source){
-                            //// source by all branches
-                            $accounts_last_update_instance->branch_id = '';
+                            
+                            $accounts_last_update_instance->branch_id = $branch_id;
                             $accounts_last_update_instance->source_id = $source;
                             $accounts_last_update_instance->account_id = $account_id;
 
@@ -281,30 +266,51 @@ class AccountsManager
                                 /// cash equivalent will be updated positively
                                 $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
                             }
+
+//                        if ($source){
+//                            //// source by all branches
+//                            $accounts_last_update_instance->branch_id = '';
+//                            $accounts_last_update_instance->source_id = $source;
+//                            $accounts_last_update_instance->account_id = $account_id;
+//
+//                            if ($transaction_method == "accural"){
+//                                $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+//                            }
+//                            elseif ($transaction_method == "cash_equivalent"){
+//                                //// accural balance will be updated by oposite amount figure
+//                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
+//                            }
+//                            elseif ($transaction_method == "cash"){
+//                                //// accural balance will be updated by oposite amount figure
+//                                /// cash equivalent will be updated positively
+//                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
+//                            }
+//                        }
+
+
+
+                            // all branches account value
+//                        $accounts_last_update_instance->branch_id = '';
+//                        $accounts_last_update_instance->source_id = '';
+//                        $accounts_last_update_instance->account_id = $account_id;
+//
+//                        if ($transaction_method == "accural"){
+//                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+//                        }
+//                        elseif ($transaction_method == "cash_equivalent"){
+//                            //// accural balance will be updated by oposite amount figure
+//                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
+//                        }
+//                        elseif ($transaction_method == "cash"){
+//                            //// accural balance will be updated by oposite amount figure
+//                            /// cash equivalent will be updated positively
+//                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
+//                        }
+
+
                         }
-
-
-
-                        // all branches account value
-                        $accounts_last_update_instance->branch_id = '';
-                        $accounts_last_update_instance->source_id = '';
-                        $accounts_last_update_instance->account_id = $account_id;
-
-                        if ($transaction_method == "accural"){
-                            $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
-                        }
-                        elseif ($transaction_method == "cash_equivalent"){
-                            //// accural balance will be updated by oposite amount figure
-                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
-                        }
-                        elseif ($transaction_method == "cash"){
-                            //// accural balance will be updated by oposite amount figure
-                            /// cash equivalent will be updated positively
-                            $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
-                        }
-
-
                     }
+
                 }
 
 
