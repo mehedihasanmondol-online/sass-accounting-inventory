@@ -100,13 +100,14 @@ class BranchItem
         brand_tag.tag like :brand_keyword or 
         group_tag.tag like :group_keyword or 
         category_tag.tag like :category_keyword 
-        ) 
+        ) and branch_items.branch_id = :branch_id 
         ";
 
 
         $sql_data = array(
             ":active" => 1,
             ":assign" => 1,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
             ":name_keyword" => "%".$search_keyword."%",
             ":code_keyword" => "%".$search_keyword."%",
             ":barcode_keyword" => "%".$search_keyword."%",

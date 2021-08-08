@@ -122,11 +122,11 @@ class ArrayAction
         return $list;
     }
 
-    function query_in_array($array,$query,$multiple = false){
+    function query_in_array($array,$query,$multiple = false,$operator="="){
         ArrayQuery\Filters\CriterionFilter::$operatorsMap['='] = 'EqualFilter';
         $qb = QueryBuilder::create($array);
         foreach ($query as $key => $value){
-            $qb->addCriterion($key,$value,'=');
+            $qb->addCriterion($key,$value,$operator);
 
         }
         if ($multiple){

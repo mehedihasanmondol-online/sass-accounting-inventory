@@ -3860,12 +3860,12 @@ altair_documents  = {
                     function customization(item_id=null){
                         stock_form_fix();
                         let document_info = $document_preview.data();
-                        let document_row_id = document_info.document_row_id;
+                        let document_id = document_info.document_id;
 
                         let other = {
                             form_name:'.save-all-form',
                             data:{
-                                document_row_id:document_row_id,
+                                document_id:document_id,
                             }
                         };
 

@@ -49,5 +49,8 @@ class DocumentView extends Document {
     public function __construct()
     {
         $this->document_id = "documents.document_id";
+        $this->branch_id = "documents.branch_id";
+        $this->creator_id = "documents.creator_id";
+        $this->receiver_id = "documents.receiver_id";
     }
 }

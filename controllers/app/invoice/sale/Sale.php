@@ -114,7 +114,7 @@ class Sale
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
-            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 1))){
+            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 1),false,">")){
                 $sale_document_custom_property_view->stock_customization = 1;
             }
 

@@ -21,8 +21,7 @@ class SaleItem
     }
 
     public function create(){
-        $this->assistant->crud->creator("invoice_sale_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
-        return true;
+        return $this->assistant->crud->creator("invoice_sale_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
     public function get_sale_items($document_id){
@@ -57,4 +56,12 @@ class SaleItem
 
     }
 
+    public function item_delivered_increment($flat_quantity,$branch_item_id,$document_id){
+        return $this->assistant->crud->modifier("invoice_sale_items","delivered_quantity = delivered_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":document_id" => $document_id
+        ));
+
+    }
 }

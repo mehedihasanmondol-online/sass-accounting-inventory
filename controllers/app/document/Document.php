@@ -18,6 +18,22 @@ class Document
         $this->model = new App\Document\Model\Document();
         $this->assistant = new CommonAssistant($connection);
     }
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentView());
+        $sql = "
+        where documents.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("documents",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
 
     public function create(){
         //save document
