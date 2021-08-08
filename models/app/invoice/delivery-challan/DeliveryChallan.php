@@ -65,3 +65,18 @@ class DeliveryChallanDocumentView extends DeliveryChallanView {
     }
 }
 
+class DeliveryChallanBasicView extends DeliveryChallan {
+    public $company_name = "customers.company_name as receiver_name";
+    public $sale_person_name = "sale_person_info.name as flag";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $check_status = "documents.check_status";
+    public $delivery_status = "documents.delivery_status";
+    public $payment_status = "documents.payment_status";
+    public $type_option = "documents.type_option";
+    public function __construct()
+    {
+        $this->document_id = "invoice_sales.document_id";
+    }
+}
+

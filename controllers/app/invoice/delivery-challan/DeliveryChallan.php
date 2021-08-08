@@ -54,6 +54,55 @@ class DeliveryChallan
         return $this->assistant->crud->object_vars_by_model(new App\DeliveryChallan\Model\DeliveryChallanView(),$this);
     }
 
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
+
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanBasicView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_row_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = invoice_document.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        
+        where documents.active != :delete ";
+        $data = array(
+            ":delete" => 2
+        );
+        if ($document_id){
+            $sql .= ' and invoice_delivery_challans.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
+
+        if ($limit and !$document_id){
+            $sql .= " order by invoice_delivery_challans.id desc limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data,$multiple_result);
+
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            }
+        }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    public function get_basic($document_id){
+        return $this->get_list(array("document_id" => $document_id),1)->data;
+    }
+
     public function create(){
         //save delivery challan
         $this->assistant->crud->creator("invoice_delivery_challans",$this->assistant->crud->prepare_insert_data($this->model,$this));

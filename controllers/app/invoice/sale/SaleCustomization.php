@@ -54,47 +54,32 @@ class SaleCustomization
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
+            $this->form_item_data_collection();
 
-//            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-//
-//                $this->assistant->crud->connection = $transaction->connection;
-//
-//                $document_instance = new Document($this->assistant->crud->connection);
-//                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
-//                $this->document_id = $document_info->document_id;
-//
-//                /// save invoice sale information
-//                $this->create();
-//
-//                //save invoice items information
-//                $this->save_sale_items();
-//
-//                /// sale person  record
-//                $this->sale_person_record();
-//
-//                // save document profs
-//                $image_upload = $this->save_images();
-//                if (!$image_upload->status){
-//                    $debugger_instance->merge_issues_from_other($image_upload);
-//                }
-//                // save coordinators record
-//                $this->save_coordinators();
-//
-//                /// save accounts entries
-//                $generate_accounts = $this->generate_accounts();
-//                if (!$generate_accounts->status){
-//                    $debugger_instance->merge_issues_from_other($generate_accounts);
-//                }
-//
-//                $debugger_instance->add_property("document_id",$this->document_id);
-//                if (!$debugger_instance->issue_found()){
-//                    $debugger_instance->status = 1;
-//                    $transaction->status = 1;
-//                }
-//
-//            },function ($transaction) use(&$debugger_instance){/// on error call back
-//                $debugger_instance->add_error($transaction->error);
-//            });
+            $validate_item_quantity = $this->validate_quantity_of_items();
+            if (!$validate_item_quantity->status){
+                $debugger_instance->merge_issues_from_other($validate_item_quantity);
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$sale_data){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $delivery_challan_instance = new DeliveryChallan($this->assistant->crud->connection,$this->document_id,$this->delivery_items);
+                $delivered = $delivery_challan_instance->add();
+                if ($delivered->status){
+                    $debugger_instance->add_property("document_id",$this->document_id);
+                    if (!$debugger_instance->issue_found()){
+                        $debugger_instance->status = 1;
+                        $transaction->status = 1;
+                    }
+                }
+                else{
+                    $debugger_instance->merge_issues_from_other($delivered);
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
 
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
@@ -109,7 +94,7 @@ class SaleCustomization
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'document_row_id' => 'required',
+            'document_id' => 'required',
             'branch_item_id' => 'array|required',
             'branch_item_id.*' => 'required',
         ];
@@ -180,7 +165,7 @@ class SaleCustomization
                                 "flat_quantity" => $flat_quantity
                             );
 
-                            if ($sale_item['stock'] < $flat_quantity){
+                            if ($stock_item['stock'] < $flat_quantity){
                                 throw new Exception("Stock out of ".$sale_item['name']);
                             }
                             if ($flat_quantity > $sale_item['adjustable_quantity']){

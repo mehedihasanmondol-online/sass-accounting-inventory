@@ -65,9 +65,11 @@ class SaleItemView extends SaleItem {
 class SaleItemDocumentView extends SaleItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
+    public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $item_name = "items.name";
     public function __construct()
     {
+        $this->unit_id = "invoice_sale_items.unit_id";
         $this->quantity = "invoice_sale_items.quantity";
         $this->branch_item_id = "invoice_sale_items.branch_item_id";
         $this->flat_quantity = "invoice_sale_items.flat_quantity";

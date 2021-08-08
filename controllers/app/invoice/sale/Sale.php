@@ -146,7 +146,8 @@ class Sale
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
         left join customers on customers.user_id = documents.receiver_id 
-        left join admins sale_person_info on sale_person_info.user_id = customers.sale_person 
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
         where documents.active != :delete ";
         $data = array(
             ":delete" => 2

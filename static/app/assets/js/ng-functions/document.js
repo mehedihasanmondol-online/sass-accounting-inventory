@@ -359,7 +359,6 @@ Models.get_receipt_sources = function ($http,$rootScope,call_back) {
 
 Models.get_branch_item = function ($http,$rootScope,branch_item_id,call_back) {
     Models.get_stock_required_branch_items($rootScope,function (items) {
-        items = Models.filter_in_array(items, {stock: "0"}, true, true);
         let item_info = Models.filter_in_array(items, {branch_branch_item_id: branch_item_id});
         if (item_info) {
             call_back(item_info);

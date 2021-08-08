@@ -3096,6 +3096,7 @@ altair_documents  = {
             }
 
             Models.get_document($http,$scope,invoice_id,function (data) {
+
                 let software_info = Models.software_info($scope.root);
                 if (software_info){
                     data.software_info = software_info;
@@ -3535,7 +3536,8 @@ altair_documents  = {
                             let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
 
                             Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
-                                if (item_info){
+                                // console.log(item_info);
+                                if (item_info && item_info.stock > 0){
                                     let logged_branch = Models.logged_branch($scope.root);
                                     if (logged_branch){
                                         instance.addOption({
@@ -3561,6 +3563,7 @@ altair_documents  = {
                             let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
                             let tag_maker = $(instance.$input).closest(".line-form .stock-out-row").find(".quantity-field");
 
+                            let logged_branch_id = Models.logged_branch_id($scope.root);
                             if (tag_maker.get(0) !== undefined){
 
                                 let document_data = $document_preview.data();
@@ -3578,7 +3581,7 @@ altair_documents  = {
                                     for (let value of values){
                                         if (net_adjustable_quantity){
                                             let option_info = Models.filter_in_array(instance_options,{value:value});
-                                            if (option_info.value === 'delivery_center'){
+                                            if (option_info.value === logged_branch_id){
                                                 let line_adjust_quantity = 0;
                                                 if (option_info.stock >= net_adjustable_quantity){
                                                     line_adjust_quantity = net_adjustable_quantity;
@@ -3658,7 +3661,7 @@ altair_documents  = {
                     $(".report-view-type button").click(function (e) {
                         let type = $(this).attr("data-type");
                         function all_close() {
-                            $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field").addClass("uk-hidden");
+                            $(".item-row,.details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view,.stock-adjust-view,.return-adjust-view,.for-recognition,.for-stock,.details-view-content,.issue-date-field,.requisition-view").addClass("uk-hidden");
                         }
                         function common_show() {
                             $(".details-view").removeClass("uk-hidden");
@@ -3706,8 +3709,8 @@ altair_documents  = {
                             Models.init_requirement();
                         }
                         else if (type === "recognition"){
-                            form_common_show();
-                            disabled_save_button();
+
+
                             $(".stock-adjust-view,.for-recognition").removeClass("uk-hidden");
                             $(this).closest("#document_preview").find(".stock-out-row select.center-selectize").each(function () {
                                 let get_elem = $(this).get(0);
@@ -3719,6 +3722,9 @@ altair_documents  = {
                             $(".for-recognition").each(function () {
                                 $(this).prev(".item-row").removeClass("uk-hidden");
                             });
+
+                            $(".all-save-buttons,.stock-adjust-view").addClass("uk-hidden");
+                            $(".requisition-view").removeClass("uk-hidden");
 
                             Models.init_requirement();
                         }

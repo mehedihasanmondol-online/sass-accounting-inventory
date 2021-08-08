@@ -214,7 +214,7 @@
 
                     {{#if stock_customization}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
-                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Requisition</button>
+                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Short</button>
                     {{/if}}
                     {{#ifCond document_type '==' 'bill'}}
                     {{#if return_adjustment}}
@@ -326,6 +326,13 @@
                                             </td>
 
                                         </tr>
+                                        <tr class="requisition-view">
+                                            <td colspan="2">
+                                                {{adjustable_quantity}} {{default_unit_name}}
+                                            </td>
+
+                                        </tr>
+
                                         {{/ifCond}}
 
 

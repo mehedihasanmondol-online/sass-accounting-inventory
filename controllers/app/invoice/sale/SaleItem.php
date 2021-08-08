@@ -30,6 +30,7 @@ class SaleItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = invoice_sale_items.unit_id  
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         where invoice_sale_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
