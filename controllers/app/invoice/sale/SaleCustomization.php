@@ -54,7 +54,6 @@ class SaleCustomization
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
-            $this->form_item_data_collection();
 
             $validate_item_quantity = $this->validate_quantity_of_items();
             if (!$validate_item_quantity->status){
@@ -135,7 +134,6 @@ class SaleCustomization
         $sale_items = $sale_item_instance->get_sale_items($this->document_id);
         $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
         $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
-
         foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
             $sale_item = $array_instance->query_in_array($sale_items,array(
                 "branch_item_id" => $branch_item_id
@@ -161,6 +159,7 @@ class SaleCustomization
                                 "quantity" => $quantity,
                                 "unit_id" => $sale_item['unit_id'],
                                 "rate" => $sale_item['rate'],
+                                "name" => $sale_item['name'],
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity
                             );

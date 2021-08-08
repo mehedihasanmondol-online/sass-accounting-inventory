@@ -27,6 +27,7 @@ class DeliveryChallan
         $this->model = new App\DeliveryChallan\Model\DeliveryChallan();
         $this->assistant = new CommonAssistant($connection);
         $this->sale_document_id = $sale_document_id;
+        $this->document_id_of = $this->sale_document_id;
         $this->items = $items;
 
         $this->sale_document_info = new Document($this->assistant->crud->connection);
@@ -116,6 +117,7 @@ class DeliveryChallan
             $challan_item_instance->document_id = $this->document_id;
             $challan_item_instance->branch_item_id = $item['branch_item_id'];
             $challan_item_instance->quantity = $item['quantity'];
+            $challan_item_instance->unit_id = $item['unit_id'];
             $challan_item_instance->flat_quantity = $item['flat_quantity'];
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];

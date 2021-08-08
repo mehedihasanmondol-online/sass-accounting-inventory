@@ -98,8 +98,11 @@ class Sale
         if ($sale_document->document_id){
             $sale_document_custom_property_view->different_date = 0;
             $sale_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->time);
+            $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date);
             if ($this->assistant->time->text_date_time("Y-m-d",$sale_document->time) != $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date)){
                 $sale_document_custom_property_view->different_date = 1;
+                $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->time);
+
             }
             $sale_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $sale_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->issue_date);
