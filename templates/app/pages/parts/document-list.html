@@ -49,17 +49,13 @@
                     <!--                                        <span ng-if="document.payment_status == 'partial_paid'" class="uk-badge uk-badge-warning payment-status">Partial paid</span>-->
                     <!--                                    </div>-->
 
-                    <div class="uk-display-inline" ng-if="document.type_option === '1' || document.type_option === 'undelivered_cash_sale'">
-                        <span ng-if="document.delivery_status == '0'" class="uk-badge uk-badge-danger payment-status">Undelivered</span>
-                        <span ng-if="document.delivery_status == '1'" class="uk-badge uk-badge-success payment-status">Delivered</span>
-                        <span ng-if="document.delivery_status == '2'" class="uk-badge uk-badge-warning payment-status">Partial delivered</span>
-                        <span ng-if="document.delivery_status == '3'" class="uk-badge uk-badge-info payment-status">Canceled</span>
+                    <div class="uk-display-inline" ng-if="document.delivery_status_switch">
+                        <span ng-if="document.delivery_status == '0'" class="uk-badge uk-badge-danger delivery-status">Undelivered</span>
+                        <span ng-if="document.delivery_status == '1'" class="uk-badge uk-badge-success delivery-status">Delivered</span>
+                        <span ng-if="document.delivery_status == '2'" class="uk-badge uk-badge-warning delivery-status">Partial delivered</span>
+                        <span ng-if="document.delivery_status == '3'" class="uk-badge uk-badge-info delivery-status">Canceled</span>
                     </div>
-                    <div class="uk-display-inline" ng-if="document.type_option === 'sale_recognition' || document.type_option === 'stock_recognition'">
-                        <span ng-if="document.recognition_status == 'pending'" class="uk-badge uk-badge-danger payment-status">Pending</span>
-                        <span ng-if="document.recognition_status == 'done'" class="uk-badge uk-badge-success payment-status">Done</span>
-                        <span ng-if="document.recognition_status == 'canceled'" class="uk-badge uk-badge-warning payment-status">canceled</span>
-                    </div>
+
 
                 </a>
             </li>

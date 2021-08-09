@@ -12,7 +12,7 @@ class DocumentStatusDefinition
         "Unpaid","Paid","Partial paid"
     );
     public $delivery_status = array(
-        "Undelivered","Delivered","Partial delivered"
+        "Undelivered","Delivered","Partial delivered","Canceled"
     );
 
     function get_status_list(){

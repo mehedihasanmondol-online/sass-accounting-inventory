@@ -67,6 +67,7 @@ class SaleCustomization
                 $delivered = $delivery_challan_instance->add();
                 if ($delivered->status){
                     $debugger_instance->add_property("document_id",$this->document_id);
+                    $debugger_instance->add_property("delivery_status",$delivered->delivery_status);
                     if (!$debugger_instance->issue_found()){
                         $debugger_instance->status = 1;
                         $transaction->status = 1;

@@ -62,6 +62,24 @@ class Item
 
     }
 
+    public function update_config_properties($item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemConfigView());
+        $sql = "
+        where items.item_id = :item_id";
+        $data = array(
+            ":item_id" => $item_id,
+        );
+
+        $result = $this->assistant->crud->retriever("items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
+
     public function default_unit_id($item_id){
 
         $result = $this->assistant->crud->retriever("items","default_unit_id","where item_id = :item_id",array(
@@ -284,6 +302,7 @@ class Item
         $unit_instance =  new Unit($this->assistant->crud->connection);
         $unit_instance->id = $this->default_unit_id;
         $unit_instance->unit_name = $this->unit_name;
+        $unit_instance->unit_amount = 1;
         //update unit
         $unit_instance->update();
         return true;
@@ -326,6 +345,8 @@ class Item
         return true;
 
     }
+
+
 
     public function promotion_update($item_id,$status,$start_time="",$end_time="",$promotion_category=""){
 

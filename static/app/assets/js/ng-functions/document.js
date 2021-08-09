@@ -1848,23 +1848,23 @@ Models.recognition_status_class = function(status_label){
     return result;
 };
 
-Models.delivery_status_class = function(status_label){
+Models.delivery_status_class = function(status_code){
     let result = "uk-badge-danger";
-    if (status_label === "delivered"){
+    if (status_code == 1){
         result = "uk-badge-success";
     }
-    else if(status_label === "partial_delivered"){
+    else if(status_code == 2){
         result = "uk-badge-warning";
     }
-    else if(status_label === "canceled"){
+    else if(status_code == 3){
         result = "uk-badge-info";
     }
 
     return result;
 };
 Models.get_document_status_list = function ($rootScope) {
-    let result = [];
-
+    let result = {};
+    console.log($rootScope.basic_info);
     if ($rootScope.basic_info !== undefined){
         if ($rootScope.basic_info.document_status_list !== undefined){
             result = $rootScope.basic_info.document_status_list;
@@ -1875,11 +1875,13 @@ Models.get_document_status_list = function ($rootScope) {
 
 Models.get_payment_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
-    return list.payment[status_code] || '';
+    list = list.payment || [];
+    return list[status_code] || '';
 };
 Models.get_delivery_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
-    return list.delivery[status_code] || '';
+    list = list.delivery || [];
+    return list[status_code] || '';
 };
 
 

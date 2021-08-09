@@ -104,4 +104,15 @@ class Document
 
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
     }
+
+    public function update_delivery_status($document_id,$status){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "delivery_status" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
 }

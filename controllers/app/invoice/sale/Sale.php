@@ -168,10 +168,12 @@ class Sale
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+                $debugger->data[$index]['delivery_status_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+            $debugger->data['delivery_status_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -411,7 +413,7 @@ class Sale
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
-        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),1);
+        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
 

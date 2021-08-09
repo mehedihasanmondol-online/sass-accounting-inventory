@@ -16,6 +16,17 @@ class BranchItem
     public $assigned = false;
     public $increment_string = '';
 
+    public $document_id = '';
+
+    public $quantity = 0;
+    public $flat_quantity = 0;
+    public $unit_id = 0;
+    public $rate = 0;
+    public $item_name = "";
+
+    public $document_type_id = 6;
+    public $document_type_option_id = 17;
+
     public function __construct($connection = null)
     {
         $this->model = new App\BranchItem\Model\BranchItem();
@@ -76,6 +87,7 @@ class BranchItem
         return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
     }
+
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
@@ -202,6 +214,122 @@ class BranchItem
             $result = $this->add();
         }
         return $result;
+    }
+
+
+    public function increment_form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'quantity' => 'required|numeric|positive_number',
+            'item_unit' => 'required',
+            'date' => 'required|date',
+            'price' => 'required|numeric|positive_number',
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function increment_form_data_collection(){
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->unit_id = $_REQUEST['item_unit'] ?? $this->unit_id;
+        $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
+        $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->rate = $_REQUEST['price'] ?? $this->rate;
+        $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
+
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $item_instance = new Item($this->assistant->crud->connection);
+        $item_instance->update_config_properties($this->item_id);
+        $this->flat_quantity = $unit_instance->item_unit_quantity($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
+        $this->item_name = $item_instance->name;
+        return true;
+    }
+
+    public function save_increment_data(){
+        $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+        $increment_instance->branch_item_id = $this->branch_item_id;
+        $increment_instance->unit_id = $this->unit_id;
+        $increment_instance->rate = $this->rate;
+        $increment_instance->time = $this->time;
+        $increment_instance->quantity = $this->quantity;
+        $increment_instance->flat_quantity = $this->flat_quantity;
+        $increment_instance->create();
+    }
+
+
+
+    public function generate_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
+
+        $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
+
+        $accounts_manager_instance->add_registry($stock_item_account_id,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id);
+
+        return $accounts_manager_instance->execute();
+    }
+
+    public function stock_increment(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->increment_form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->increment_form_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            $this->update_properties($this->item_id,$this->branch_id);
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assign();
+
+                /// for accounts entry
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,'');
+                $this->document_id = $document_info->document_id;
+
+                $this->generate_accounts();
+                $this->save_increment_data();
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
     }
 
 }

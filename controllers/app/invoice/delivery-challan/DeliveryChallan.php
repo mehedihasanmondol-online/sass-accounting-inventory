@@ -32,6 +32,7 @@ class DeliveryChallan
 
         $this->sale_document_info = new Document($this->assistant->crud->connection);
         $this->sale_document_info->update_properties($sale_document_id);
+        $this->branch_id = $this->sale_document_info->branch_id;
 
     }
     public function update_properties($document_id){
@@ -164,18 +165,59 @@ class DeliveryChallan
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
-        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,3);
+        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(7,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($stock_item_account_id,$this->sale_document_info->receiver_id,$item['flat_quantity'],"Delivery item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$item['name'],$item['branch_item_id']);
         }
 
         return $accounts_manager_instance->execute();
     }
+
+    public function assign_delivered_status(){
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
+
+        $total_item = count($sale_items);
+        $total_adjusted = 0;
+        $total_canceled = 0;
+
+        foreach ($sale_items as $item){
+            if (!$item['adjustable_quantity']){
+                $total_adjusted++;
+            }
+            if ($item['flat_quantity'] == $item['canceled_quantity']){
+                $total_canceled++;
+            }
+        }
+        $status = 0;
+        if ($total_adjusted < $total_item){
+            if ($total_adjusted){
+                $status = 2;
+            }
+        }
+        elseif ($total_adjusted == $total_item){
+            $status = 1;
+        }
+
+        if ($total_canceled == $total_item){
+            $status = 3;
+        }
+
+//        echo "<pre>";
+//        print_r($sale_items);
+//        echo $status;
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_delivery_status($this->sale_document_id,$status);
+        return $status;
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
 
@@ -192,7 +234,7 @@ class DeliveryChallan
             $this->assistant->crud->connection = $transaction->connection;
 
             $document_instance = new Document($this->assistant->crud->connection);
-            $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->sale_document_info->branch_id,$this->sale_document_info->receiver_id);
+            $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->sale_document_info->receiver_id);
             $this->document_id = $document_info->document_id;
 
             /// save challan information
@@ -206,6 +248,8 @@ class DeliveryChallan
             if (!$generate_accounts->status){
                 $debugger_instance->merge_issues_from_other($generate_accounts);
             }
+
+            $debugger_instance->add_property('delivery_status',$this->assign_delivered_status());
 
             $debugger_instance->add_property("document_id",$this->document_id);
             if (!$debugger_instance->issue_found()){

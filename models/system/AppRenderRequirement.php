@@ -48,4 +48,5 @@ class AppRenderRequirementPropertyView{
     public $last_activate_branch = true;
     public $logged_branch = true;
     public $status = true;
+    public $document_status_list = true;
 }

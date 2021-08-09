@@ -3896,10 +3896,9 @@ altair_documents  = {
                                 Models.small_loading(target_elem, 0, '<i class="material-icons md-icon line-form-save-button">save</i>');
                                 altair_documents.open_document($http,$scope,document_info.document_id);
 
-                                let delivery_status = response.delivery_status;
-                                let color_class = Models.delivery_status_class(delivery_status);
-                                let status_name = Models.delivery_status_name(delivery_status);
-                                let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
+                                let status_name = Models.get_delivery_status($scope.root,response.delivery_status);
+                                let color_class = Models.delivery_status_class(response.delivery_status);
+                                let status_element = $("[data-document-id="+document_id+"]").find(".delivery-status");
                                 Models.remove_badge_class(status_element);
                                 status_element.addClass(color_class).text(status_name);
 

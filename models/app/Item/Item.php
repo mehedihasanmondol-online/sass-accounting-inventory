@@ -113,6 +113,19 @@ class ItemDataTableView {
 
     }
 }
+
+class ItemConfigView {
+    use ItemTrait;
+    public function __construct()
+    {
+        $this->name = "items.name";
+        $this->default_unit_id = "items.default_unit_id";
+        $this->notification_switch = "items.notification_switch";
+        $this->promotion_status = "items.promotion_status";
+
+    }
+}
+
 class ItemPropertyView extends ItemView {
     public $item_units = true;
     public $assigned_branches = true;
