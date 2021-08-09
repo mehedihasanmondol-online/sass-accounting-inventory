@@ -65,8 +65,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     {
                                         type: "invoice",
                                         option:"sale",
-                                        resource_url:'templates/app/pages/parts/sale-bill.html'
+                                        resource_url:'templates/app/pages/parts/sale-bill.html',
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"challan",
+                                        resource_url:'templates/app/pages/parts/delivery-challan.html'
+                                    },
+
                                 ];
                                 $scope.document_add_permission = 0;
                                 if (logged_user_type === "system_designer"){
@@ -157,7 +163,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     "receipt_memo",
                                     "sms_recharge",
                                     "sms_memo",
-                                    "delivery_challan",
+                                    "challan",
                                     "sale_return",
                                     "bill_return",
                                     "sale_recognition",

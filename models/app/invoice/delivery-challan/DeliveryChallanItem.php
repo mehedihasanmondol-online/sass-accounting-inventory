@@ -61,6 +61,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $item_name = "items.name";
+    public $bangla_item_name = "items.bangla_item_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";

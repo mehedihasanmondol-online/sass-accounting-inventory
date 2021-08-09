@@ -1864,7 +1864,6 @@ Models.delivery_status_class = function(status_code){
 };
 Models.get_document_status_list = function ($rootScope) {
     let result = {};
-    console.log($rootScope.basic_info);
     if ($rootScope.basic_info !== undefined){
         if ($rootScope.basic_info.document_status_list !== undefined){
             result = $rootScope.basic_info.document_status_list;

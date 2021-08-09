@@ -341,6 +341,11 @@
                     $request_instance = new Sale();
                     $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "invoice" and $document_type_option == "challan"){
+                    $request_instance = new DeliveryChallan();
+                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                }
+
             }
 
             elseif ($table_name == "system_designers"){
@@ -5252,6 +5257,11 @@
                 $request_instance = new Sale();
                 $result = $request_instance->get_sale_document($document_id);
             }
+            elseif ($document_type_option == "challan" and $document_type == "invoice"){
+                $request_instance = new DeliveryChallan();
+                $result = $request_instance->get_challan_document($document_id);
+            }
+
             return $result;
         }
         function bank_cashes($branch_id=""){

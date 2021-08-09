@@ -56,6 +56,84 @@ class DeliveryChallan
         return $this->assistant->crud->object_vars_by_model(new App\DeliveryChallan\Model\DeliveryChallanView(),$this);
     }
 
+    public function get_challan_document($document_id){
+
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_delivery_challans.document_id 
+        left join branches on branches.branch_id = documents.branch_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = invoice_document.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = invoice_document.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
+        
+        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
+        
+        left join checked_documents on checked_documents.document_id = invoice_delivery_challans.document_id 
+        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
+        where invoice_delivery_challans.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $challan_document = new \App\DeliveryChallan\Model\DeliveryChallanDocumentView();
+
+
+        foreach ($this->assistant->crud->retriever("invoice_delivery_challans",$columns,$sql,$data) as $key => $value){
+            $challan_document->$key = $value;
+        }
+
+
+        $challan_document_custom_property_view = new \App\DeliveryChallan\Model\DeliveryChallanCustomPropertyView();
+        $array_instance = new ArrayAction();
+        $string_instance = new StringAction();
+        $number_instance = new NumberAction();
+        $invoice_instance = new InvoiceType();
+        $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
+        $filter = $array_instance->query_in_array($invoice_instance->options,array(
+            "id" => $challan_document->document_type_option
+        ));
+
+        if ($filter){
+            $challan_document_custom_property_view->document_type_option_name = $filter['name'];
+        }
+        if ($challan_document->document_id){
+            $challan_document_custom_property_view->different_date = 0;
+            $challan_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$challan_document->time);
+            $challan_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$challan_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$challan_document->time) != $this->assistant->time->text_date_time("Y-m-d",$challan_document->issue_date)){
+                $challan_document_custom_property_view->different_date = 1;
+                $challan_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$challan_document->time);
+
+            }
+            $challan_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $challan_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$challan_document->issue_date);
+            
+            $challan_document_custom_property_view->items = $challan_item_instance->get_delivery_challan_items($document_id);
+
+            if ($array_instance->query_in_array($challan_document_custom_property_view->items,array("adjustable_quantity" => 1),false,">")){
+                $challan_document_custom_property_view->stock_customization = 1;
+            }
+
+            if ($array_instance->query_in_array($this->items,array("return_possibility" => 1))){
+                $challan_document_custom_property_view->return_adjustment = 1;
+            }
+            if ($challan_document_custom_property_view->stock_customization or $challan_document_custom_property_view->return_adjustment){
+                $challan_document_custom_property_view->customization = 1;
+            }
+            
+        }
+
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallan\Model\DeliveryChallanDocumentView(),$challan_document),get_object_vars($challan_document_custom_property_view));
+
+
+    }
+
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
@@ -66,8 +144,8 @@ class DeliveryChallan
         }
 
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallan\Model\DeliveryChallanBasicView());
-        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
-        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_row_id_of 
+        $sql = "left join documents on documents.document_id = invoice_delivery_challans.document_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
         left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
         left join customers on customers.user_id = invoice_document.receiver_id 
         

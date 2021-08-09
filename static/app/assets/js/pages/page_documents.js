@@ -254,7 +254,6 @@ altair_documents  = {
                     // console.log(context);
 
 
-
                     document_form_template_content = Handlebars.compile(document_form_template_content)(context);
                 // remove "uk-active" class form invoices list
                 $(document_list_class).find('.md-list-item-active').removeClass('md-list-item-active');
@@ -3448,10 +3447,10 @@ altair_documents  = {
                         persist: false,
                         create: function(input) {
                             let instance = this;
-                            let item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
+                            let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
                             let document_data = $document_preview.data();
                             let items = document_data.items;
-                            let sale_item = Models.filter_in_array(items,{item_id:item_id});
+                            let sale_item = Models.filter_in_array(items,{branch_item_id:branch_item_id});
 
                             let adjustable_quantity = Number(sale_item.adjustable_quantity);
                             $(instance.$input).data("adjustable_quantity",adjustable_quantity);

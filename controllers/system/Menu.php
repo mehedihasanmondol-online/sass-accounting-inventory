@@ -695,7 +695,7 @@ class Menu
                 "id" => 97,
                 "menu_name" => "Delivery challan",
                 "parent_id" => 95,
-                "link" => "invoice/delivery_challan",
+                "link" => "invoice/challan",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
