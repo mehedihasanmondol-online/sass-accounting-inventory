@@ -67,6 +67,7 @@ class SaleItemDocumentView extends SaleItem {
     public $unit_name = "item_units.unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $item_name = "items.name";
+    public $document_member_id = "documents.member_id as document_member_id";
     public function __construct()
     {
         $this->unit_id = "invoice_sale_items.unit_id";

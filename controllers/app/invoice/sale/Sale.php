@@ -132,7 +132,8 @@ class Sale
         }
 
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view));
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id));
 
 
     }
@@ -184,6 +185,24 @@ class Sale
     }
     public function get_basic($document_id){
         return $this->get_list(array("document_id" => $document_id),1)->data;
+    }
+
+    public function document_change_view_data($document_id){
+
+        $change_view = new SaleChangeViewMeta();
+
+        $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $change_view->delivery_items = $delivery_challan_instance->get_delivery_challan_items($document_id);
+        $change_view->undelivered_items = $sale_item_instance->get_undelivered_sale_items($document_id);
+        if ($change_view->undelivered_items){
+            $change_view->undelivered_available = 1;
+        }
+        if ($change_view->delivery_items or $change_view->undelivered_items){
+            $change_view->all_change_available = 1;
+        }
+
+        return get_object_vars($change_view);
     }
 
     public function create(){

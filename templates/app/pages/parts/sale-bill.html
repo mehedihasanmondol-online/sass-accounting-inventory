@@ -839,10 +839,10 @@
                                         {{#ifCond undelivered_quantity '>' 0}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{member_id}}</a></td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            <td>{{brand_name}}</td>
-                                            <td>{{actual_quantity}} {{#ifCond undelivered_bonus_quantity '!==' '0'}} + {{undelivered_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                                            <td>{{brand}}</td>
+                                            <td>{{undelivered_quantity}} {{#ifCond undelivered_bonus_quantity '!==' '0'}} + {{undelivered_bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
                                         </tr>
                                         {{/ifCond}}
                                         {{/each}}

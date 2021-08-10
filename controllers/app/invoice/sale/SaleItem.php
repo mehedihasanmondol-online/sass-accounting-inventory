@@ -31,6 +31,7 @@ class SaleItem
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = invoice_sale_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join documents on documents.document_id = invoice_sale_items.document_id 
         where invoice_sale_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -57,6 +58,22 @@ class SaleItem
         }
         return $result;
 
+    }
+    public function get_undelivered_sale_items($document_id){
+        $items = array();
+
+        foreach ($this->get_sale_items($document_id) as $item){
+            if ($item['adjustable_quantity']){
+                $items[] = array(
+                    "undelivered_quantity" => $item['adjustable_quantity'],
+                    "name" => $item['name'],
+                    "brand" => $item['brand'],
+                    "default_unit_name" => $item['default_unit_name'],
+                    "document_member_id" => $item['document_member_id'],
+                );
+            }
+        }
+        return $items;
     }
 
     public function item_delivered_increment($flat_quantity,$branch_item_id,$document_id){
