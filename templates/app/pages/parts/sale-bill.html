@@ -22,18 +22,13 @@
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
                     <ul class="uk-nav">
-                        {{#if invoice_authorized}}
-                            {{#ifCond authorized '==' 0}}
-                                <li><a href="#" class="uk-text-info document-authorize not-allow-offline" data-id={{document_row_id}}><i class="material-icons">done_outline</i> Authorize</a></li>
-                            {{/ifCond}}
-                        {{/if}}
 
                         {{#if edit}}
                         <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Edit</a></li>
                         {{/if}}
                         {{#ifCond document_type '==' '1'}}
                         {{#if clone}}
-                        <li><a href="#" class="uk-text-info document-clone not-allow-offline" data-id={{document_row_id}}><i class="material-icons">content_copy</i> Clone as draft</a></li>
+                        <li><a href="#" class="uk-text-info document-clone not-allow-offline" data-id={{document_id}}><i class="material-icons">content_copy</i> Clone as draft</a></li>
                         {{/if}}
                         {{/ifCond}}
 
@@ -48,7 +43,7 @@
                         {{/if}}
 
                         {{#if check}}
-                        <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_row_id}}><i class="material-icons">done_all</i> Check</a></li>
+                        <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_id}}><i class="material-icons">done_all</i> Check</a></li>
                         {{/if}}
 
                         {{#ifCond document_type '==' '1'}}

@@ -104,7 +104,7 @@ class SaleDocumentView extends SaleView {
     public $check_user_name = "case when checked_profile.id is null then '' else checked_profile.name end as check_user_name";
     public $check_user_signature = "case when checked_profile.id is null then '' else checked_profile.signature end as check_user_signature";
     public $check_user_signature_switch = "case when checked_profile.id is null then 0 else checked_profile.signature_switch end as check_user_signature_switch";
-    public $check_status_text = "case when checked_profile.id is null then 0 else checked_documents.status end as check_status_text";
+    public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
     public $creator_user_name = "case when creator_profile.id is null then '' else creator_profile.name end as creator_user_name";
     public $creator_user_signature = "case when creator_profile.id is null then '' else creator_profile.signature end as creator_user_signature";

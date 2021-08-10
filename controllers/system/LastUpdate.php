@@ -22,6 +22,7 @@ class LastUpdate
         $this->assistant = new CommonAssistant($connection);
 
     }
+
     public function update_properties($type,$type_option="",$user_id="",$device=""){
         $columns = $this->assistant->crud->columns_by_model(new System\LastUpdate\Model\LastUpdateView());
         $sql = "where type = :type ";

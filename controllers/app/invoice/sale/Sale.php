@@ -169,11 +169,13 @@ class Sale
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['delivery_status_switch'] = 1;
+                $debugger->data[$index]['document_check_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['delivery_status_switch'] = 1;
+            $debugger->data['document_check_switch'] = 1;
         }
 
         $debugger->status = 1;

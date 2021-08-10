@@ -1,0 +1,170 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/10/2021
+ * Time: 2:02 PM
+ */
+
+class CheckDocument
+{
+    public $model;
+    public $assistant;
+
+    use \App\CheckDocument\Model\CheckDocumentTrait;
+
+    public $status_type = "";
+    public $other_status = 0;
+
+    public $assigned = 0;
+    public function __construct($connection = null)
+    {
+
+        $this->model = new App\CheckDocument\Model\CheckDocument();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\CheckDocument\Model\CheckDocumentView());
+        $sql = "where document_id = :document_id ";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("checked_documents",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+            $this->document_id = $document_id;
+        }
+        return true;
+
+    }
+
+    public function get_last_update(){
+        return $this->assistant->crud->object_vars_by_model(new App\CheckDocument\Model\CheckDocumentView(),$this);
+    }
+
+    public function create(){
+        return $this->assistant->crud->creator("checked_documents",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function update(){
+        $sql = "where document_id = :document_id";
+        return $this->assistant->crud->modifier("checked_documents",$sql,array(
+            'updates' => array(
+                "status" => $this->status,
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id,
+            )
+        ));
+    }
+
+    public function assign(){
+        $result = false;
+        if ($this->assigned){
+            $result = $this->update();
+
+        }
+        else{
+            $result = $this->create();
+        }
+        return $result;
+    }
+
+    public function set_document_check_status(){
+        $status_digit = 0;
+        if ($this->status == 'verified'){
+            $status_digit = 1;
+        }
+        elseif($this->status){
+            $status_digit = 2;
+        }
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_check_status($this->document_id,$status_digit);
+    }
+
+    public function assign_status(){
+        $debugger = new Debugger();
+        try{
+            $validation = $this->form_data_validator();
+            if (!$validation->status){
+                $debugger->merge_issues_from_other($validation);
+                return $debugger;
+            }
+            $this->update_properties($_REQUEST['document_id'] ?? $this->document_id);
+            $this->form_data_collection();
+
+
+            new MysqlTransaction(function ($transaction) use(&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assign();
+                $this->set_document_check_status();
+
+                $debugger->add_property('check_status',$this->status == 'verified' ? 'Verified' : 'Doubtful');
+                if (!$debugger->issue_found()){
+
+                    $debugger->add_message('checked');
+                    $debugger->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger){/// on error call back
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+            
+
+
+        }catch (Exception $exception){
+            $debugger->add_message($exception->getMessage());
+        }
+        return $debugger;
+    }
+
+    public function form_data_validator(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'status_type' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->other_status = $_REQUEST['other_status'] ?? $this->other_status;
+        $this->status_type = $_REQUEST['status_type'] ?? $this->status_type;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->user_id = $this->assistant->client->logged_user_id();
+        $this->status = $this->status_type;
+        if ($this->status == "other"){
+            $this->status = $this->other_status;
+            if (!$this->other_status){
+                throw new Exception("Reason required");
+            }
+        }
+
+        return true;
+    }
+
+
+}

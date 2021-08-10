@@ -115,4 +115,26 @@ class Document
             )
         ));
     }
+    public function update_check_status($document_id,$status){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "check_status" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+    public function update_payment_status($document_id,$status){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "payment_status" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+
 }

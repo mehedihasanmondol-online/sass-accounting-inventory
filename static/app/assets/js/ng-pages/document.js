@@ -1854,9 +1854,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 /// document checked
                                 $("#page_content").on("click",".document-check",function () {
-                                    let document_row_id = $(this).attr("data-id");
-                                    let preview_element = $("#document_preview");
-                                    let document_id = preview_element.data().document_id;
+                                    let document_id = $(this).attr("data-id");
                                     let other = {
                                         data:{
                                             logged_user_id:logged_user_id
@@ -1868,19 +1866,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         Models.confirm_positive(template,function () {
                                             Models.request_sender($http,"post","document_check",function (data) {
                                                 if (data.status){
+                                                    console.log(data);
                                                     altair_documents.open_document($http,$scope,document_id);
-                                                    let document_element = $("#documents_list").find("[data-document-row-id='"+document_row_id+"']");
+                                                    let document_element = $("#documents_list").find("[data-document-id='"+document_id+"']");
                                                     let status_class = "uk-badge-danger";
-                                                    if (data.check_digit === 1){
+                                                    if (data.check_status === 'Verified'){
                                                         status_class = "uk-badge-info";
                                                     }
-                                                    else if (data.check_digit === 3){
+                                                    else{
                                                         status_class = "uk-badge-warning";
                                                     }
 
-                                                    document_element.find(".check-status").removeClass("uk-badge-danger uk-badge-warning uk-badge-info").addClass(status_class).text(data.check_text);
+                                                    document_element.find(".check-status").removeClass("uk-badge-danger uk-badge-warning uk-badge-info").addClass(status_class).text(data.check_status);
                                                 }
-                                            },["'"+document_row_id+"'"],other);
+                                            },["'"+document_id+"'"],other);
                                         },function () {
                                             /// on cancel action
                                         },{
