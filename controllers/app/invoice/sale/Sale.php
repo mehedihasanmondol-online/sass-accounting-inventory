@@ -193,7 +193,7 @@ class Sale
 
         $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
-        $change_view->delivery_items = $delivery_challan_instance->get_delivery_challan_items($document_id);
+        $change_view->delivery_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
         $change_view->undelivered_items = $sale_item_instance->get_undelivered_sale_items($document_id);
         if ($change_view->undelivered_items){
             $change_view->undelivered_available = 1;
@@ -295,7 +295,7 @@ class Sale
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
 
-        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             //filter branch item
@@ -313,6 +313,8 @@ class Sale
                 "unit_id" => $item_units[$index],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
+                "promotion_status" => $filter['promotion_status'],
+                "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
@@ -341,6 +343,7 @@ class Sale
             $line_calculation = $this->line_calculation($item);
             $calculated_data['actual_total'] += $line_calculation['line_total'];
             $calculated_data['grand_total'] += $line_calculation['grand_total'];
+            $calculated_data['total_bonus_amount'] += $line_calculation['bonus_amount'];
 
 
             ///update item fields
@@ -348,12 +351,16 @@ class Sale
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
             $this->items[$index]['vat'] = $line_calculation['vat'];
+            $this->items[$index]['bonus_id'] = $line_calculation['bonus_id'];
+            $this->items[$index]['bonus_amount'] = $line_calculation['bonus_amount'];
+            $this->items[$index]['bonus_quantity'] = $line_calculation['bonus_quantity'];
 
 
         }
 
-        $this->grand_total = $calculated_data['grand_total'];
+        $this->grand_total = ($calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost) - $calculated_data['total_bonus_amount'];
         $this->actual_total_price = $calculated_data['actual_total'];
+        $this->bonus_total = $calculated_data['total_bonus_amount'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
 
         $this->net_payable_amount = $this->grand_total - $this->flat_discount;
@@ -372,6 +379,7 @@ class Sale
         $line_total_data = array(
             "line_total" => 0,
             "rate" => 0,
+            "flat_rate" => 0,
             "quantity" => 0,
             "flat_quantity" => 0,
             "labor_cost" => 0,
@@ -393,10 +401,104 @@ class Sale
             $item['default_unit_id']
             );
 
+        $line_total_data['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
+            $array_instance->query_in_array($this->item_units,array(
+                "item_id" => $item['item_id']
+            ),true),
+            $item['default_unit_id']
+            );
+
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
+
+
+        $bonus_calculation = $this->item_bonus_calculation(array_merge($item,array(
+            "flat_quantity" => $line_total_data['flat_quantity'],
+            "flat_rate" => $line_total_data['flat_rate'],
+            "rate" => $line_total_data['rate']
+        )));
+
+        $line_total_data['bonus_id'] = $bonus_calculation['bonus_id'];
+        $line_total_data['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
+        $line_total_data['bonus_amount'] = $bonus_calculation['bonus_amount'];
+        if ($bonus_calculation['bonus_quantity']){
+            $line_total_data['line_total'] += $bonus_calculation['bonus_amount'];
+        }
+
         $line_total_data['grand_total'] = $line_total_data['line_total'];
 
+
+
         return $line_total_data;
+    }
+
+    public function item_bonus_calculation($item){
+        $result = array(
+            'bonus_id' => 0,
+            'bonus_quantity' => 0,
+            'bonus_amount' => 0,
+        );
+        $array_instance = new ArrayAction();
+        $number_instance = new NumberAction();
+        /// bonus calculation
+        if ($item['promotion_status']){
+            $rule_of_bonus = array();
+
+            $item_bonus_rules = $array_instance->query_in_array($this->promotion_rules,array(
+                "item_id" => $item['item_id']
+            ),true);
+
+            if ($item_bonus_rules){
+                if ($item['promotion_category'] == "manual"){
+                    $item_bonus_rules = $array_instance->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
+
+                    foreach ($item_bonus_rules as $rule){
+                        if ($rule['sale_quantity'] <= $item['flat_quantity']){
+                            $rule_of_bonus = $rule;
+                            break;
+                        }
+                    }
+                }
+                else{
+                    $rule_of_bonus = $item_bonus_rules[0];
+                }
+            }
+            if ($rule_of_bonus){
+                $result['bonus_id'] = $rule_of_bonus['id'];
+
+                if ($rule_of_bonus['bonus_category'] == "ratio"){
+                    $number_of_stage = 0;
+                    $depend_on_amount = $rule_of_bonus['sale_quantity'];
+                    $bonus_type = $rule_of_bonus['bonus_type'];
+
+                    if ($number_instance->is_divisional($item['flat_quantity'],$depend_on_amount)){
+                        $number_of_stage = floor($item['flat_quantity'] / $depend_on_amount);
+                    }
+
+                    if ($bonus_type == "quantity"){
+
+                        $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
+                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
+                    }
+                    else{
+                        $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
+                    }
+
+                }
+                else{
+                    $bonus_type = $rule_of_bonus['bonus_type'];
+
+                    if ($bonus_type == "quantity"){
+                        $result['bonus_quantity'] = $rule_of_bonus['amount'];
+                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
+                    }
+                    else{
+                        $result['bonus_amount'] = $rule_of_bonus['amount'];
+                    }
+                }
+            }
+
+        }
+        return $result;
     }
 
     public function form_data_collection(){
@@ -467,6 +569,9 @@ class Sale
             $sale_item_instance->rate = $item['rate'];
             $sale_item_instance->line_total = $item['line_total'];
             $sale_item_instance->grand_line_total = $item['grand_total'];
+            $sale_item_instance->bonus_id = $item['bonus_id'];
+            $sale_item_instance->bonus_amount = $item['bonus_amount'];
+            $sale_item_instance->bonus_quantity = $item['bonus_quantity'];
             $sale_item_instance->unit_id = $item['unit_id'];
             $sale_item_instance->document_id = $this->document_id;
 

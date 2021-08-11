@@ -54,6 +54,7 @@ class SaleItem
             if ($result[$index]['adjustable_quantity'] or $result[$index]['return_possibility']){
                 $result[$index]['line_action'] = 1;
             }
+            $result[$index]['undelivered_bonus_quantity'] = $item['bonus_quantity'] - $item['delivered_bonus_quantity'];
 
         }
         return $result;
@@ -65,11 +66,12 @@ class SaleItem
         foreach ($this->get_sale_items($document_id) as $item){
             if ($item['adjustable_quantity']){
                 $items[] = array(
-                    "undelivered_quantity" => $item['adjustable_quantity'],
+                    "undelivered_quantity" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']),
                     "name" => $item['name'],
                     "brand" => $item['brand'],
                     "default_unit_name" => $item['default_unit_name'],
                     "document_member_id" => $item['document_member_id'],
+                    "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
                 );
             }
         }

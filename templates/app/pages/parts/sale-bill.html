@@ -734,10 +734,10 @@
                                         {{#each delivery_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/delivery_challan/{{document_id}}">{{member_id}}</a></td>
-                                            <td>{{item_name}}</td>
-                                            <td>{{brand_name}}</td>
-                                            <td>{{quantity}} {{#ifCond bonus_quantity '!==' '0'}} + {{bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/delivery_challan/{{document_id}}">{{document_member_id}}</a></td>
+                                            <td>{{name}}</td>
+                                            <td>{{brand}}</td>
+                                            <td>{{flat_quantity}} {{#ifCond bonus_quantity '!==' '0'}} + {{bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
                                         </tr>
                                         {{/each}}
 

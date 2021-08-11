@@ -77,9 +77,14 @@ class BranchItem
         return true;
     }
     
-    public function get_stocks($branch_item_ids){
+    public function get_stocks($branch_item_ids,$sale_stock=false){
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
-        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
+        if ($sale_stock){
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockSaleView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
+        }
         $sql = "left join items on items.item_id = branch_items.item_id 
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         where branch_items.branch_item_id in($join_ids) ";

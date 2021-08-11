@@ -69,9 +69,28 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->document_id = "invoice_delivery_challan_items.document_id";
         $this->flat_quantity = "invoice_delivery_challan_items.flat_quantity";
+        $this->bonus_quantity = "invoice_delivery_challan_items.bonus_quantity";
         $this->return_quantity = "invoice_delivery_challan_items.return_quantity";
         $this->change_in_quantity = "invoice_delivery_challan_items.change_in_quantity";
         $this->change_out_quantity = "invoice_delivery_challan_items.change_out_quantity";
         $this->invoice_bonus_quantity_avilable = "invoice_delivery_challan_items.invoice_bonus_quantity_avilable";
     }
 }
+
+class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
+    public $brand = "brand_tag.tag as brand";
+    public $unit_name = "item_units.unit_name";
+    public $item_name = "items.name";
+    public $bangla_item_name = "items.bangla_item_name";
+    public $document_member_id = "documents.member_id as document_member_id";
+    public $document_time = "documents.time";
+    public function __construct()
+    {
+        $this->quantity = "invoice_delivery_challan_items.quantity";
+        $this->unit_id = "invoice_delivery_challan_items.unit_id";
+        $this->document_id = "invoice_delivery_challan_items.document_id";
+        $this->flat_quantity = "invoice_delivery_challan_items.flat_quantity";
+        $this->bonus_quantity = "invoice_delivery_challan_items.bonus_quantity";
+    }
+}
+

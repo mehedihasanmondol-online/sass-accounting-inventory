@@ -43,6 +43,7 @@ class PromotionRuleView {
     public function __construct()
     {
         $this->item_id = "item_promotion_rules.item_id";
+        $this->id = "item_promotion_rules.id";
         $this->unit_id = "item_promotion_rules.unit_id";
         $this->unit_id = "item_promotion_rules.unit_id";
         $this->bonus_category = "item_promotion_rules.bonus_category";

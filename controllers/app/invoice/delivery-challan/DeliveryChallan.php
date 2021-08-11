@@ -90,8 +90,6 @@ class DeliveryChallan
 
         $challan_document_custom_property_view = new \App\DeliveryChallan\Model\DeliveryChallanCustomPropertyView();
         $array_instance = new ArrayAction();
-        $string_instance = new StringAction();
-        $number_instance = new NumberAction();
         $invoice_instance = new InvoiceType();
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
@@ -260,17 +258,14 @@ class DeliveryChallan
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
 
-        $total_item = count($sale_items);
+        $total_item = 0;
         $total_adjusted = 0;
         $total_canceled = 0;
 
         foreach ($sale_items as $item){
-            if (!$item['adjustable_quantity']){
-                $total_adjusted++;
-            }
-            if ($item['flat_quantity'] == $item['canceled_quantity']){
-                $total_canceled++;
-            }
+            $total_item += $item['flat_quantity'];
+            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
+            $total_canceled += $item['canceled_quantity'];
         }
         $status = 0;
         if ($total_adjusted < $total_item){
@@ -286,9 +281,6 @@ class DeliveryChallan
             $status = 3;
         }
 
-//        echo "<pre>";
-//        print_r($sale_items);
-//        echo $status;
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_delivery_status($this->sale_document_id,$status);
