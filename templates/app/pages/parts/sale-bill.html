@@ -820,37 +820,39 @@
                                 </div>
                                 {{/ifCond}}
                                 <!--undelivered items-->
-                                {{#ifCond document_type '==' '1'}}
-                                <div class="undelivered-items-table uk-hidden">
-                                    <table class="uk-table">
-                                        <thead>
-                                        <tr>
-                                            <th>Date</th>
-                                            <th>Doc ID</th>
-                                            <th>Item</th>
-                                            <th>Brand</th>
-                                            <th>QTY+Bonus</th>
-                                        </tr>
+                                {{#if undelivered_available}}
+                                    {{#ifCond document_type '==' '1'}}
+                                    <div class="undelivered-items-table uk-hidden">
+                                        <table class="uk-table">
+                                            <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Doc ID</th>
+                                                <th>Item</th>
+                                                <th>Brand</th>
+                                                <th>QTY+Bonus</th>
+                                            </tr>
 
-                                        </thead>
-                                        <tbody>
+                                            </thead>
+                                            <tbody>
 
-                                        {{#each undelivered_items}}
-                                        {{#ifCond undelivered_quantity '>' 0}}
-                                        <tr>
-                                            <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{document_member_id}}</a></td>
-                                            <td>{{name}}</td>
-                                            <td>{{brand}}</td>
-                                            <td>{{undelivered_quantity}} {{#ifCond undelivered_bonus_quantity '!==' '0'}} + {{undelivered_bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
-                                        </tr>
-                                        {{/ifCond}}
-                                        {{/each}}
+                                            {{#each undelivered_items}}
 
-                                        </tbody>
-                                    </table>
-                                </div>
-                                {{/ifCond}}
+                                            <tr>
+                                                <td>{{time}}</td>
+                                                <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{document_member_id}}</a></td>
+                                                <td>{{name}}</td>
+                                                <td>{{brand}}</td>
+                                                <td>{{undelivered_quantity}} {{#ifCond undelivered_bonus_quantity '!==' '0'}} + {{undelivered_bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
+                                            </tr>
+
+                                            {{/each}}
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {{/ifCond}}
+                                {{/if}}
 
                                 <!--undelivered cancel items-->
                                 {{#ifCond document_type '==' '1'}}

@@ -20,6 +20,9 @@ class DeliveryChallan
     public $branch_id = "";
 
     public $items = array();
+    public $items_units = array();
+    public $item_ids = array();
+
     public $sale_document_info;
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
@@ -29,10 +32,15 @@ class DeliveryChallan
         $this->sale_document_id = $sale_document_id;
         $this->document_id_of = $this->sale_document_id;
         $this->items = $items;
+        foreach ($this->items as $item){
+            $this->item_ids[] = $item['item_id'];
+        }
 
         $this->sale_document_info = new Document($this->assistant->crud->connection);
         $this->sale_document_info->update_properties($sale_document_id);
         $this->branch_id = $this->sale_document_info->branch_id;
+
+
 
     }
     public function update_properties($document_id){
@@ -188,9 +196,22 @@ class DeliveryChallan
     }
 
     public function save_challan_items(){
+        $array_instance = new ArrayAction();
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
-        foreach ($this->items as $item){
+        $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
+
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+        foreach ($this->items as $index => $item){
+            $sale_item = $array_instance->query_in_array($sale_items,array(
+                "branch_item_id" => $item['branch_item_id']
+            ));
+            if (!$sale_item){
+                throw new Exception("Sale item not found or ".$item['name']);
+            }
+
             $challan_item_instance->document_id = $this->document_id;
             $challan_item_instance->branch_item_id = $item['branch_item_id'];
             $challan_item_instance->quantity = $item['quantity'];
@@ -199,12 +220,43 @@ class DeliveryChallan
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];
             $challan_item_instance->invoice_bonus_quantity_avilable = $item['invoice_bonus_available'];
+
+
+            $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];
+            $net_deliverable_quantity = $sale_item['flat_quantity'] - $sale_item['delivered_quantity'];
+            $current_bonus_quantity = 0;
+            if ($current_total_delivered > $sale_item['flat_quantity']){
+                $current_bonus_quantity = $item['flat_quantity'] - $net_deliverable_quantity;
+                $challan_item_instance->flat_quantity = $net_deliverable_quantity;
+                $challan_item_instance->quantity = $unit_instance->item_unit_quantity($challan_item_instance->flat_quantity,$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                    ),true
+                ),$item['default_unit_id']);
+
+            }
+
+
+            $challan_item_instance->bonus_quantity = $current_bonus_quantity;
+
+            $this->items[$index]['bonus_quantity'] = $challan_item_instance->bonus_quantity;
+            $this->items[$index]['flat_quantity'] = $challan_item_instance->flat_quantity;
+
             $challan_item_instance->create();
 
             /// sale item delivered quantity update
-            $sale_item_instance->item_delivered_increment($item['flat_quantity'],$item['branch_item_id'],$this->sale_document_id);
+            $sale_item_instance->item_delivered_increment($challan_item_instance->flat_quantity,$item['branch_item_id'],$this->sale_document_id);
+
+            /// sale item bonus delivered quantity update
+            if ($challan_item_instance->bonus_quantity){
+                $sale_item_instance->item_bonus_delivered_increment($challan_item_instance->bonus_quantity,$item['branch_item_id'],$this->sale_document_id);
+            }
+
         }
+
+
+
     }
+
 
     public function calculation(){
         $this->total_amount = 0;
@@ -246,9 +298,13 @@ class DeliveryChallan
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(7,$elements_map);
+        $bonus_stock_item_account_id = $element_map_instance->get_element_account_id(63,$elements_map);
 
         foreach ($this->items as $item){
             $accounts_manager_instance->add_registry($stock_item_account_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$item['name'],$item['branch_item_id']);
+            if ($item['bonus_quantity']){
+                $accounts_manager_instance->add_registry($bonus_stock_item_account_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$item['name'],$item['branch_item_id']);
+            }
         }
 
         return $accounts_manager_instance->execute();

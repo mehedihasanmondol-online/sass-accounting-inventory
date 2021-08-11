@@ -117,11 +117,11 @@ class Sale
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
-            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 1),false,">")){
+            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 0),false,">")){
                 $sale_document_custom_property_view->stock_customization = 1;
             }
 
-            if ($array_instance->query_in_array($this->items,array("return_possibility" => 1))){
+            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
                 $sale_document_custom_property_view->return_adjustment = 1;
             }
             if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){

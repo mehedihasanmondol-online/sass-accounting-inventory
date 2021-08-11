@@ -18,6 +18,7 @@ class DelivleryChallanOption
         }
         else{
             $this->add_element("stock item",7);
+            $this->add_element("bonus stock item",63);
         }
 
     }

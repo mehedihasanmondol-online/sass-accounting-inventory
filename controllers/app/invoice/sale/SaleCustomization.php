@@ -156,13 +156,16 @@ class SaleCustomization
                             )),$stock_item['default_unit_id']);
                             $this->delivery_items[] = array(
                                 "branch_item_id" => $branch_item_id,
+                                "item_id" => $this->item_ids[$branch_item_index],
                                 "branch_id" => $center_id,
                                 "quantity" => $quantity,
                                 "unit_id" => $sale_item['unit_id'],
                                 "rate" => $sale_item['rate'],
+                                "default_unit_id" => $stock_item['default_unit_id'],
                                 "name" => $sale_item['name'],
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
-                                "flat_quantity" => $flat_quantity
+                                "flat_quantity" => $flat_quantity,
+                                "bonus_quantity" => 0,
                             );
 
                             if ($stock_item['stock'] < $flat_quantity){

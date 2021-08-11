@@ -42,8 +42,8 @@ class SaleItem
             $result[$index]['return_possibility'] = 0;
             $result[$index]['line_action'] = 0;
 
-            $result[$index]['adjustable_quantity'] = $item['flat_quantity'] + $item['bonus_quantity'] - ( $item['delivered_quantity'] + $item['canceled_quantity'] );
-            if ($item['delivered_quantity'] + $item['canceled_quantity'] and $item['return_quantity'] < $item['delivered_quantity'] + $item['canceled_quantity']){
+            $result[$index]['adjustable_quantity'] = $item['flat_quantity'] + $item['bonus_quantity'] - ( $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity'] );
+            if ($item['delivered_quantity'] + $item['canceled_quantity'] and $item['return_quantity'] < $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity']){
                 $result[$index]['return_possibility'] = 1;
             }
 
@@ -86,4 +86,14 @@ class SaleItem
         ));
 
     }
+
+    public function item_bonus_delivered_increment($flat_quantity,$branch_item_id,$document_id){
+        return $this->assistant->crud->modifier("invoice_sale_items","delivered_bonus_quantity = delivered_bonus_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":document_id" => $document_id
+        ));
+
+    }
+
 }
