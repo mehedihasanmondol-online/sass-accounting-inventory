@@ -37,7 +37,21 @@ class DeliveryChallanItem
             ":document_id" => $document_id,
         );
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
+        $item_ids = array();
+
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+        }
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
+
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
+
         foreach ($result as $index => $item){
+            $result[$index]['challan_unit_bonus_quantity'] = $unit_instance->item_unit_quantity($item['bonus_quantity'],$item['default_unit_id'],"default",$array_instance->query_in_array($items_units,array(
+                "item_id" => $item['item_id']
+            ),true),$item['default_unit_id']);
+
             $result[$index]['return_possibility'] = 0;
             $result[$index]['line_action'] = 0;
             $result[$index]['adjustable_quantity'] = $item['flat_quantity'] - ($item['change_in_quantity'] + $item['return_quantity']);

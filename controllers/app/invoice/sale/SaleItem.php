@@ -25,6 +25,8 @@ class SaleItem
     }
 
     public function get_sale_items($document_id){
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleItemDocumentView());
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
@@ -38,10 +40,20 @@ class SaleItem
         );
         $result = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
 
+        $item_ids = array();
+
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+        }
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
+
         foreach ($result as $index => $item){
             $result[$index]['return_possibility'] = 0;
             $result[$index]['line_action'] = 0;
 
+            $result[$index]['sale_unit_bonus_quantity'] = $unit_instance->item_unit_quantity($item['bonus_quantity'],$item['default_unit_id'],"default",$array_instance->query_in_array($items_units,array(
+                "item_id" => $item['item_id']
+            ),true),$item['default_unit_id']);
             $result[$index]['adjustable_quantity'] = $item['flat_quantity'] + $item['bonus_quantity'] - ( $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity'] );
             if ($item['delivered_quantity'] + $item['canceled_quantity'] and $item['return_quantity'] < $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity']){
                 $result[$index]['return_possibility'] = 1;

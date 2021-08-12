@@ -284,7 +284,7 @@
 
                             <td>{{brand}} </td>
                             <td>{{rate}} </td>
-                            <td>{{quantity}} {{#ifCond bonus_quantity '!==' '0'}} + {{bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                            <td>{{quantity}} {{#ifCond sale_unit_bonus_quantity '!==' '0'}} + {{sale_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
                             {{#ifCond ../software_info.invoice_bill_options.vat '==' 1}}
                             <td>{{vat}}</td>
                             {{/ifCond}}
