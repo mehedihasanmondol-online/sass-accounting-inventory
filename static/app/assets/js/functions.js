@@ -4729,11 +4729,27 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         controller_type:null,
         designation:null,
         set_first:false,
+        multiple:false,
         onChange:function () {
 
         },
         onInitialize:function () {
 
+        },
+        setDefaultValue:function (instance) {
+            let default_value_string = $(instance.$input).attr("data-default-value") || '';
+            let default_values = default_value_string.split(',').filter(function (item) {
+                return item.length;
+            });
+
+            if (default_values.length > 1){
+                for(let df_value of default_values){
+                    instance.addItem(df_value);
+                }
+            }
+            else{
+                instance.setValue(default_value_string);
+            }
         }
     };
     Object.assign(default_options,options);
@@ -4790,16 +4806,18 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
         },["'"+keyword+"'",skip,"'"+default_options.controller_type+"'"],other);
     }
-
-    Models.custom_selectize(default_options.element,{
-        create: function(input) {
-            return {
-                value: 'new',
-                label: input,
-                name: input,
-                speciality: "",
+    let create = false;
+    let plugins = {};
+    if (default_options.multiple){
+        plugins = {
+            'remove_button': {
+                label: ''
             }
-        },
+        };
+    }
+    Models.custom_selectize(default_options.element,{
+
+        plugins,
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -4807,11 +4825,13 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         onInitialize:function () {
             let that = this;
             let default_value = $(that.$input).attr("data-default-value");
+
             let items  = $rootScope[default_options.key_name].items;
             if (!items.length){
                 if (default_value !== undefined){
                     search(that,"",function () {
-                        that.setValue(default_value);
+                        default_options.setDefaultValue(that);
+
                         default_options.onInitialize();
                     },default_value);
                 }
@@ -4826,15 +4846,36 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
             }
             else{
+                let user_ids = [];
+                let default_values = (default_value || '').split(',').filter(function (item) {
+                    return item.length;
+                });
+
                 for (let item of items){
                     item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
-                    if (item.user_id === default_value){
-                        that.setValue(item.user_id);
-
-                    }
+                    user_ids.push(item.user_id);
                 }
+
+                let default_item_available = user_ids.filter(function (value) {
+                    let status = false;
+                    if (default_values.indexOf(value) !== -1){
+                        status = true;
+                    }
+                    return status;
+                });
+
+                if (default_item_available.length === default_values){
+                    default_options.setDefaultValue(that);
+                }
+                else{
+                    search(that,"",function () {
+                        default_options.setDefaultValue(that);
+                        default_options.onInitialize();
+                    },default_value);
+                }
+
 
                 if (default_options.set_first){
                     that.setValue(items[0].user_id);

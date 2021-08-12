@@ -1916,7 +1916,8 @@ altair_documents  = {
         let $rootScope = $scope.root;
         Models.controller_finder($http,$rootScope,{
             element:".sales-person-selectize",
-            controller_type:'admin'
+            controller_type:'admin',
+            multiple:true
         });
 
         let item_value_set = false;
@@ -2418,6 +2419,10 @@ altair_documents  = {
         return services;
 
     },
+    get_preview_data:function($http,$scope,document_id,call_back){
+        call_back($document_preview.data());
+        return true;
+    },
     edit: function($http,$scope) {
         $rootScope = $scope.root;
         invoice_calculation = Models.invoice_bill_calculation($scope);
@@ -2545,7 +2550,9 @@ altair_documents  = {
             let document_id = $(this).attr('data-id');
             $(this).closest('li').siblings('li').removeClass('md-list-item-active').end().addClass('md-list-item-active');
             altair_documents.document_disable();
-            Models.get_document($http,$scope,document_id,function (document_data) {
+
+
+            altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
 
                 document_data.software_info = Models.software_info($scope.root);
                 if ($scope.document_sub_type === "delivery_challan"){
@@ -2559,109 +2566,18 @@ altair_documents  = {
                         altair_documents.document_enable();
                         if ($scope.document_sub_type !== "transferred_bill"){
                             Models.multiple_image_uploader().init();
-                            let $rootScope = $scope.root;
-                            Models.custom_selectize(".sales-person-selectize",{
-                                plugins: {
-                                    'remove_button': {
-                                        label: ''
-                                    }
-                                },
-                                onInitialize:function () {
-                                    let that = this;
-                                    let coordinator_ids = [];
-
-                                    for (let item of document_data.coordinators){
-                                        coordinator_ids.push(item.coordinator);
-                                    }
-                                    let not_found_coordinator_ids = [];
-                                    function set_selected_user(){
-                                        if (not_found_coordinator_ids.length){
-                                            Models.request_sender($http,"get","estimate_admins",function (data) {
-                                                // console.log(data);
-                                                if (data.find_data !== undefined){
-                                                    let items = data.find_data;
-
-                                                    for (let item_info of items){
-                                                        $rootScope.save_admins.push(item_info);
-                                                        item_info.label = item_info.name;
-                                                        item_info.value = item_info.user_id;
-                                                        that.addOption(item_info);
-                                                    }
-                                                    for (let item of document_data.coordinators){
-                                                        that.addItem(item.coordinator);
-                                                    }
-
-                                                }
-
-                                            },["''","'"+not_found_coordinator_ids+"'"]);
-                                        }
-
-                                    }
-
-                                    Models.get_save_admins($rootScope,function (data) {
-                                        let items = data;
-                                        for (let item_info of items){
-                                            item_info.label = item_info.name;
-                                            item_info.value = item_info.user_id;
-                                            that.addOption(item_info);
-                                        }
-                                        for (let coordinator_id of coordinator_ids){
-                                            let check_exist = Models.filter_in_array(items,{user_id:coordinator_id});
-                                            if (check_exist){
-                                                that.addItem(coordinator_id);
-                                            }
-                                            else{
-                                                not_found_coordinator_ids.push(coordinator_id);
-                                            }
-                                        }
-                                        set_selected_user();
-
-                                    });
-                                },
-                                onType:function (value) {
-                                    let that = this;
-                                    if (!that.currentResults.total){
-                                        Models.request_sender($http,"get","estimate_admins",function (data) {
-                                            // console.log(data);
-                                            if (data.find_data !== undefined){
-                                                let items = data.find_data;
-
-                                                for (let item_info of items){
-                                                    $rootScope.save_admins.push(item_info);
-                                                    item_info.label = item_info.name;
-                                                    item_info.value = item_info.user_id;
-                                                    that.addOption(item_info);
-                                                }
-                                                that.refreshOptions();
-
-
-                                            }
-
-                                        },["'"+value+"'"]);
-                                    }
-
-                                },
-                                render: {
-                                    option: function(data, escape) {
-                                        return  '<div class="option">' +
-                                            '' + escape(data.name) +
-                                            '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                            '</div>';
-                                    },
-                                    item: function(data, escape) {
-                                        return '<div class="item">' +
-                                            '' + escape(data.name) +
-                                            '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                            '</div>';
-                                    }
-                                },
-                                onChange:function () {
-                                    Models.selectize_height_reinitialized(this);
-                                }
-                            });
 
                         }
-                        //// dont joint above condition
+                        //// don't joint above condition
+
+                        if ($scope.document_sub_type == 'sale'){
+                            let $rootScope = $scope.root;
+                            Models.controller_finder($http,$rootScope,{
+                                element:".sales-person-selectize",
+                                controller_type:'admin',
+                                multiple:true
+                            });
+                        }
                         if ($scope.document_sub_type === 'delivery_challan'){
                             let change_calculator = Models.change_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {

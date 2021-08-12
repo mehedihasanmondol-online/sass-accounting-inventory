@@ -80,6 +80,8 @@ class SaleView extends Sale {
         $this->round_amount = "invoice_sales.round_amount";
         $this->total_vat = "invoice_sales.total_vat";
         $this->total_paid_amount = "invoice_sales.total_paid_amount";
+        $this->total_labor_cost = "invoice_sales.total_labor_cost";
+        $this->total_transport_cost = "invoice_sales.total_transport_cost";
     }
 }
 
@@ -124,6 +126,7 @@ class SaleDocumentCustomPropertyView{
     public $different_date = "";
     public $issue_date = "";
     public $coordinator_names = "";
+    public $coordinator_ids = "";
     public $items = array();
     public $amount_as_words = "";
     public $support_images = "";

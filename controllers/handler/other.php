@@ -1198,39 +1198,8 @@ class other{
         }
 
         function support_document_deleter($id){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-
-            try{
-                $info = $this->common->retriever("support_images","*","where id = :id",array(
-                    ":id" => $id
-                ));
-                if ($info){
-                    $sql = "where id=:id";
-                    $data = array(
-                        ":id" => $id,
-                    );
-                    $delete = $this->common->deleter("support_images",$sql,$data);
-                    if ($delete){
-                        $return_object['status'] = 1;
-                        $this->common->file_deleter($info['image']);
-                    }
-                    else{
-                        $return_object['errors'][] = "Delete failed!";
-                    }
-                }
-                else{
-                    $return_object['errors'][] = "Data not found or delete";
-                }
-
-            }catch (Exception $exception){
-                $return_object['errors'][] = "Delete fail for ".$exception->getMessage();
-            }
-
-            return $return_object;
+            $request_instance = new SupportImage();
+            return $request_instance->delete($id)->conclusion();
         }
         function device_reset($user_id){
             $return_object = array(

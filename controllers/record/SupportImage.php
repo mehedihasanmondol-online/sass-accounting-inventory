@@ -18,6 +18,22 @@ class SupportImage
         $this->model = new Record\SupportImage\Model\SupportImage();
         $this->assistant = new CommonAssistant($connection);
     }
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new Record\SupportImage\Model\SupportImageView());
+        $sql = "
+        where support_images.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("support_images",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
 
     public function create(){
         $this->assistant->crud->creator("support_images",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -31,5 +47,27 @@ class SupportImage
         );
 
         return $this->assistant->crud->retriever("support_images",$columns,$sql,$data,true);
+    }
+    public function delete($id){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+        $this->update_properties($id);
+
+        try{
+            $this->assistant->crud->deleter("support_images","where id = :id",array(
+                ":id" => $id
+            ));
+            $file_instance->file_deleter($this->image);
+
+
+        }catch (Exception $exception){
+            $debugger->add_message($exception->getMessage());
+        }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message('Delete success');
+        }
+
+        return $debugger;
     }
 }

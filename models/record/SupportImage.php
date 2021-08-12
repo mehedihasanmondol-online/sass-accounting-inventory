@@ -36,5 +36,6 @@ class SupportImageView extends SupportImage {
     public function __construct()
     {
         $this->image = "support_images.image";
+        $this->id = "support_images.id";
     }
 }

@@ -35,11 +35,33 @@ class Coordinator
         return $this->assistant->crud->retriever("document_coordinators",$columns,$sql,$data,true);
     }
 
-    public function get_coordinator_names($document_id){
+    public function get_coordinator_names($document_id,$coordinators=array()){
         $coordinator_names = array();
-        foreach ($this->get_coordinators($document_id) as $coordinator){
+        if (!$coordinators){
+            $coordinators = $this->get_coordinators($document_id);
+        }
+
+        foreach ($coordinators as $coordinator){
             $coordinator_names[] = $coordinator['coordinator_name'];
         }
         return join(", ",$coordinator_names);
     }
+
+    public function get_coordinator_ids($document_id,$coordinators=array()){
+        $coordinator_ids = array();
+        if (!$coordinators){
+            $coordinators = $this->get_coordinators($document_id);
+        }
+
+        foreach ($coordinators as $coordinator){
+            $coordinator_ids[] = $coordinator['coordinator'];
+        }
+        return join(",",$coordinator_ids);
+    }
+    public function remove_coordinators($document_id){
+        return $this->assistant->crud->deleter("document_coordinators","where document_id = :document_id",array(
+            ":document_id" => $document_id
+        ));
+    }
+
 }
