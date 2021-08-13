@@ -737,7 +737,7 @@
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/delivery_challan/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
                                             <td>{{brand}}</td>
-                                            <td>{{flat_quantity}} {{#ifCond bonus_quantity '!==' '0'}} + {{bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
+                                            <td>{{selected_unit_flat_quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
                                         </tr>
                                         {{/each}}
 
@@ -843,7 +843,7 @@
                                                 <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{document_member_id}}</a></td>
                                                 <td>{{name}}</td>
                                                 <td>{{brand}}</td>
-                                                <td>{{undelivered_quantity}} {{#ifCond undelivered_bonus_quantity '!==' '0'}} + {{undelivered_bonus_quantity}} {{/ifCond}} {{default_unit_name}}</td>
+                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
                                             </tr>
 
                                             {{/each}}

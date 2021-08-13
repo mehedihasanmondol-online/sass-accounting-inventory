@@ -57,6 +57,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
 
         Models.request_sender($http,"get","estimate_branch_items",function (response) {
+            console.log(response);
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
 

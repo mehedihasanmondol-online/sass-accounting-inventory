@@ -60,6 +60,9 @@ class Unit
         $data = array(
             ":active" => 1,
         );
+        if (!$item_ids){
+            return array();
+        }
         return $this->assistant->crud->retriever("item_units",$columns,$sql,$data,true);
     }
 

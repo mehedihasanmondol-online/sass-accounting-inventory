@@ -130,7 +130,7 @@ class ArrayAction
 
         }
         if ($multiple){
-            return $qb->getResults();
+            return array_values($qb->getResults());
         }
         else{
             return $qb->getFirstResult();

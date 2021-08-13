@@ -80,8 +80,31 @@ class DeliveryChallanItem
             ":document_id" => $sale_document_id,
         );
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
+
+        $item_ids = array();
+
+        foreach ($result as $item){
+            $item_ids[] = $item['item_id'];
+        }
+
+        $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
         foreach ($result as $index => $item){
             $result[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            //// flat quantities value will be an copy by selected unit
+            $result[$index]['selected_unit_flat_quantity'] = $unit_instance->item_unit_quantity($result[$index]['flat_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
+                $items_units,array(
+                "item_id" => $item['item_id']
+            ),true
+            ),$item['default_unit_id']);
+
+            $result[$index]['selected_unit_bonus_quantity'] = $unit_instance->item_unit_quantity($result[$index]['bonus_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
+                $items_units,array(
+                "item_id" => $item['item_id']
+            ),true
+            ),$item['default_unit_id']);
+
 
         }
         return $result;
