@@ -139,6 +139,19 @@ class Sale
 
 
     }
+    public function undelivered_sale_document($document_id){
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties($document_id);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $undelivered_custom_property_view = new \App\Sale\Model\UndeliveredCustomPropertyView();
+
+        $undelivered_custom_property_view->member_id = "UN".$document_instance->member_id;
+        $undelivered_custom_property_view->document_type_option_name = "Undelivered sale";
+        $undelivered_custom_property_view->items = $sale_item_instance->get_undelivered_sale_items($document_id);
+
+        return get_object_vars($undelivered_custom_property_view);
+
+    }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

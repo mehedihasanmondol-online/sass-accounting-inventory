@@ -3368,7 +3368,7 @@ altair_documents  = {
                             let items = document_data.items;
                             let sale_item = Models.filter_in_array(items,{branch_item_id:branch_item_id});
 
-                            let adjustable_quantity = Number(sale_item.adjustable_quantity);
+                            let adjustable_quantity = Number(sale_item.selected_unit_adjustable_quantity);
                             $(instance.$input).data("adjustable_quantity",adjustable_quantity);
                             let instance_options = Models.get_list_from_selectize(instance);
                             let adjusted_quantity = 0;
@@ -3462,6 +3462,7 @@ altair_documents  = {
                                             label:logged_branch.name,
                                             address:logged_branch.address,
                                             stock:item_info.stock,
+                                            item_info
                                         });
                                         instance.addItem(logged_branch.branch_id);
 
@@ -3485,7 +3486,7 @@ altair_documents  = {
                                 let items = document_data.items;
                                 let sale_item = Models.filter_in_array(items,{branch_item_id:branch_item_id});
 
-                                let adjustable_quantity = (Number(sale_item.adjustable_quantity));
+                                let adjustable_quantity = (Number(sale_item.selected_unit_adjustable_quantity));
                                 tag_maker = tag_maker.get(0).selectize;
                                 tag_maker.clearOptions();
                                 let instance_options = Models.get_list_from_selectize(instance);
@@ -3496,14 +3497,16 @@ altair_documents  = {
                                     for (let value of values){
                                         if (net_adjustable_quantity){
                                             let option_info = Models.filter_in_array(instance_options,{value:value});
+                                            console.log(option_info);
+                                            let selected_unit_stock = Models.item_unit_quantity(option_info.stock,option_info.item_info.default_unit_id,option_info.item_info,sale_item.unit_id);
                                             if (option_info.value === logged_branch_id){
                                                 let line_adjust_quantity = 0;
-                                                if (option_info.stock >= net_adjustable_quantity){
+                                                if (selected_unit_stock >= net_adjustable_quantity){
                                                     line_adjust_quantity = net_adjustable_quantity;
                                                     net_adjustable_quantity = 0;
                                                 }
                                                 else{
-                                                    line_adjust_quantity = option_info.stock;
+                                                    line_adjust_quantity = selected_unit_stock;
                                                     net_adjustable_quantity = net_adjustable_quantity - line_adjust_quantity;
                                                 }
 

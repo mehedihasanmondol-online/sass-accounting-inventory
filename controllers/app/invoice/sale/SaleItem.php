@@ -68,6 +68,14 @@ class SaleItem
             }
             $result[$index]['undelivered_bonus_quantity'] = $item['bonus_quantity'] - $item['delivered_bonus_quantity'];
 
+
+            //// flat quantities value will be an copy by selected unit
+            $result[$index]['selected_unit_adjustable_quantity'] = $unit_instance->item_unit_quantity($result[$index]['adjustable_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
+                $items_units,array(
+                    "item_id" => $item['item_id']
+            ),true
+            ),$item['default_unit_id']);
+
         }
         return $result;
 
@@ -80,10 +88,12 @@ class SaleItem
                 $items[] = array(
                     "undelivered_quantity" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']),
                     "name" => $item['name'],
+                    "rate" => $item['rate'],
                     "brand" => $item['brand'],
                     "default_unit_name" => $item['default_unit_name'],
                     "document_member_id" => $item['document_member_id'],
                     "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
+                    "line_action" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']) ? 1 : 0
                 );
             }
         }

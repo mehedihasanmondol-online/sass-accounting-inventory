@@ -85,6 +85,8 @@ class SaleView extends Sale {
     }
 }
 
+
+
 class SaleDocumentView extends SaleView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
@@ -135,6 +137,12 @@ class SaleDocumentCustomPropertyView{
     public $return_adjustment = 0;
     public $customization = 0;
     public $date_format_issue_date = "";
+}
+
+class UndeliveredCustomPropertyView extends Sale {
+    public $document_type_option_name = "";
+    public $member_id = "";
+    public $items = array();
 }
 
 class SaleBasicView extends Sale {

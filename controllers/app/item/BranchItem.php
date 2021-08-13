@@ -142,6 +142,17 @@ class BranchItem
 
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$sql_data,true);
+        $item_ids = array();
+        foreach ($debugger->data as $item){
+            $item_ids[] = $item['item_id'];
+        }
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
+        foreach ($item_ids as $index => $item_id){
+            $debugger->data[$index]['units'] = $array_instance->query_in_array($items_units,array(
+                "item_id" => $item_id
+            ),true);
+        }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
 
