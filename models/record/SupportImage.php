@@ -12,6 +12,8 @@ trait SupportImageTrait{
     public $id = "";
     public $support_id = "";
     public $image = "";
+    public $time = "";
+    public $active = "";
 }
 
 class SupportImage

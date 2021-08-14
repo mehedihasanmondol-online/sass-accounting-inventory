@@ -5262,7 +5262,7 @@
                 $result = $request_instance->get_challan_document($document_id);
             }
             elseif ($document_type_option == "undelivered_sale" and $document_type == "invoice"){
-                $request_instance = new Sale();
+                $request_instance = new SaleUndelivered();
                 $result = $request_instance->undelivered_sale_document($document_id);
             }
 

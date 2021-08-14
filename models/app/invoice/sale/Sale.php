@@ -142,6 +142,7 @@ class SaleDocumentCustomPropertyView{
 class UndeliveredCustomPropertyView extends Sale {
     public $document_type_option_name = "";
     public $member_id = "";
+    public $document_id = "";
     public $items = array();
 }
 

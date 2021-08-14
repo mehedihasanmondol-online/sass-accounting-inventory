@@ -889,6 +889,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             // if (special_items_form_data.length){
                                             //     other.data_list = special_items_form_data;
                                             // }
+
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
@@ -1261,14 +1262,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let button_name = $(this).attr("data-button-name");
 
                                     if ($scope.document_sub_type){
-                                        if($scope.document_sub_type === "cash_sale" && button_name === 'undelivered_cancel'){
+                                        if($scope.document_sub_type === "sale" && button_name === 'undelivered_cancel'){
                                             let edit_data = $('#document_edit_form').data();
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type,
-                                                    document_row_id:edit_data.document_row_id,
+                                                    document_id:edit_data.document_id,
                                                 }
                                             };
                                             Models.request_sender($http,"post","add_undelivered_cancel",function (data) {

@@ -57,7 +57,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
 
         Models.request_sender($http,"get","estimate_branch_items",function (response) {
-            console.log(response);
+
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
 
@@ -163,44 +163,49 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                     // filter this item info
                     let item_info = Models.custom_filter(list,"branch_item_id",value);
                     let this_service = $(this.$input).closest(".service-item");
-                    let unit_element = this_service.find(".document-service-unit");
-                    let this_unit_selecter = unit_element.get(0).selectize;
-                    this_unit_selecter.clearOptions();
-                    if (item_info !== undefined){
-                        let units = item_info.units;
-                        Models.item_units($http,item_info,function (units) {
-                            let i=0;
-                            for (let item of units){
-                                item.label = item.unit_name;
-                                item.value = item.id;
-                                this_unit_selecter.addOption(item);
-                                if (i===0){
-                                    this_unit_selecter.setValue(item.id,"silent");
-                                }
-                                i++;
-                            }
+                    let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                    if (this_unit_selecter){
+                        if (item_info !== undefined){
+                            let units = item_info.units;
+                            Models.item_units($http,item_info,function (units) {
+                                //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                this_unit_selecter.clearOptions();
+                                this_unit_selecter.clearOptions();
 
-                            Models.put_data_in_service($scope,item_info,this_service,function () {
-                                setTimeout(function () {
-                                    if (value !== ""){
-                                        this_service.find("[name='quantity[]']").focus().select();
+                                let i=0;
+                                for (let item of units){
+                                    item.label = item.unit_name;
+                                    item.value = item.id;
+                                    this_unit_selecter.addOption(item);
+                                    if (i===0){
+                                        this_unit_selecter.setValue(item.id,"silent");
                                     }
+                                    i++;
+                                }
 
-                                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                        if (true){
-                                            setTimeout(function () {
-                                                invoice_calculation.calculation();
-                                            },500);
+                                Models.put_data_in_service($scope,item_info,this_service,function () {
+                                    setTimeout(function () {
+                                        if (value !== ""){
+                                            this_service.find("[name='quantity[]']").focus().select();
                                         }
 
-                                    }
+                                        if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                            if (true){
+                                                setTimeout(function () {
+                                                    invoice_calculation.calculation();
+                                                },500);
+                                            }
 
-                                },200);
+                                        }
 
+                                    },200);
+
+                                });
                             });
-                        });
 
+                        }
                     }
+
 
                     // put basic info
                     if (item_info === undefined){
@@ -1963,9 +1968,9 @@ Models.return_calculation = function ($scope,items=[],full_data=false) {
             $(".decision-row").each(function () {
                 let service_item = $(this);
                 let checkbox = service_item.find("[type='checkbox']");
-                let item_id = checkbox.attr("data-item-id");
+                let branch_item_id = checkbox.attr("data-item-id");
                 let check_status = checkbox.prop("checked");
-                let item_info = Models.filter_in_array(items,{item_id:item_id});
+                let item_info = Models.filter_in_array(items,{branch_item_id:branch_item_id});
                 if (item_info && check_status){
                     let next_change_row = service_item.next(".change-row");
                     let rate = item_info.rate;
@@ -2022,15 +2027,17 @@ Models.return_calculation = function ($scope,items=[],full_data=false) {
     });
 
     $("#page_content").on("keyup paste","[name='quantity[]']",function () {
+
         if (document_info.items !== undefined) {
             let items = document_info.items;
             let row_elem = $(this).closest(".change-row");
             let prev_row= row_elem.prev("tr");
             let checkbox = prev_row.find("[type='checkbox']");
-            let item_id = checkbox.attr("data-item-id");
-            let item_info = Models.filter_in_array(items,{item_id:item_id});
+            let branch_item_id = checkbox.attr("data-item-id");
+            let item_info = Models.filter_in_array(items,{branch_item_id:branch_item_id});
+
             if (item_info){
-                let before_quantity = item_info.adjustable_quantity;
+                let before_quantity = item_info.selected_unit_undelivered_quantity || item_info.selected_unit_returnable_quantity;
                 let current_quantity = $(this).val();
                 if (current_quantity > before_quantity){
                     Models.notify("Not more thant "+before_quantity +" of "+item_info.name);

@@ -34,12 +34,27 @@ class NumberAction
     function get_int($string){
         return preg_replace('/\D/', '', $string);
     }
-    function amount($amount, $separator=""){
+
+    function amount($amount,$decimal_digit=0, $separator=""){
+
         if (!$amount){
             $amount = 0;
         }
-        return number_format($amount,2,".",$separator);
+
+        $v = number_format($amount,10,'.','');
+        $explode = explode(".",$v);
+        $amount = $explode[0];
+        $decimal = $explode[1] ?? 0;
+        if (intval($decimal)){
+            $amount .= ".".$decimal;
+        }
+
+        if ($decimal_digit){
+            $amount = number_format($amount,$decimal_digit,".",$separator);
+        }
+        return $amount;
     }
+
     function number($amount){
         $number = floatval($amount);
         return $number;

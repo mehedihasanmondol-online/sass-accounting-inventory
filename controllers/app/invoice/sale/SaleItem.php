@@ -82,49 +82,7 @@ class SaleItem
         return $result;
 
     }
-    public function get_undelivered_sale_items($document_id){
-        $items = array();
-        $sale_items = $this->get_sale_items($document_id);
-        $item_ids = array();
-        foreach ($sale_items as $item){
-            $item_ids[] = $item['item_id'];
-        }
-        $array_instance = new ArrayAction();
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $items_units = $unit_instance->get_multiple_item_units($item_ids);
-        foreach ($sale_items as $item){
-            if ($item['adjustable_quantity']){
-                $new_item = array(
-                    "undelivered_quantity" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']),
-                    "name" => $item['name'],
-                    "rate" => $item['rate'],
-                    "brand" => $item['brand'],
-                    "default_unit_name" => $item['default_unit_name'],
-                    "document_member_id" => $item['document_member_id'],
-                    "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
-                    "line_action" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']) ? 1 : 0
-                );
-                $new_item['line_action'] = $new_item['undelivered_quantity'] ? 1 : 0;
 
-                //// flat quantities value will be an copy by selected unit
-                $new_item['selected_unit_undelivered_quantity'] = $unit_instance->item_unit_quantity($new_item['undelivered_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
-                    $items_units,array(
-                    "item_id" => $item['item_id']
-                ),true
-                ),$item['default_unit_id']);
-
-                $new_item['selected_unit_undelivered_bonus_quantity'] = $unit_instance->item_unit_quantity($new_item['undelivered_bonus_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
-                    $items_units,array(
-                    "item_id" => $item['item_id']
-                ),true
-                ),$item['default_unit_id']);
-
-
-                $items[] = $new_item;
-            }
-        }
-        return $items;
-    }
 
     public function item_delivered_increment($flat_quantity,$branch_item_id,$document_id){
         return $this->assistant->crud->modifier("invoice_sale_items","delivered_quantity = delivered_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
@@ -143,5 +101,16 @@ class SaleItem
         ));
 
     }
+
+    public function item_canceled_increment($flat_quantity,$branch_item_id,$document_id){
+        echo $flat_quantity;
+        return $this->assistant->crud->modifier("invoice_sale_items","canceled_quantity = canceled_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":document_id" => $document_id
+        ));
+
+    }
+
 
 }

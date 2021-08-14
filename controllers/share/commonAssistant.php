@@ -18,5 +18,13 @@ class CommonAssistant
         $this->time = new Time();
         $this->client = new Client();
     }
+    function print_line($value){
+        print_r("<br>".$value);
+    }
+    function print_array($value){
+        echo "<pre>";
+        print_r($value);
+    }
+
 
 }

@@ -1984,7 +1984,8 @@ altair_documents  = {
 
 
 
-                    }
+                    },
+
                 });
 
 
@@ -2891,7 +2892,7 @@ altair_documents  = {
                 let j = 0;
                 if (document_data.items !== undefined && document_data.items.length){
                     for(let item of document_data.items){
-                        document_data.items[j].line_total = item.rate * item.undelivered_quantity;
+                        document_data.items[j].line_total = item.rate * item.selected_unit_undelivered_quantity;
                         j++;
                     }
                 }
@@ -3497,7 +3498,6 @@ altair_documents  = {
                                     for (let value of values){
                                         if (net_adjustable_quantity){
                                             let option_info = Models.filter_in_array(instance_options,{value:value});
-                                            console.log(option_info);
                                             let selected_unit_stock = Models.item_unit_quantity(option_info.stock,option_info.item_info.default_unit_id,option_info.item_info,sale_item.unit_id);
                                             if (option_info.value === logged_branch_id){
                                                 let line_adjust_quantity = 0;

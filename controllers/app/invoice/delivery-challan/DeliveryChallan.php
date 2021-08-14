@@ -287,6 +287,7 @@ class DeliveryChallan
 
     public function form_data_collection(){
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+
         return true;
     }
 
@@ -347,45 +348,51 @@ class DeliveryChallan
     public function add(){
         $debugger_instance = new Debugger();
 
-        $this->calculation();
-        $validation = $this->form_data_validation();
-        if (!$validation->status){
-            $debugger_instance->merge_issues_from_other($validation);
-            return $debugger_instance;
+        try{
+            $this->calculation();
+            $validation = $this->form_data_validation();
+            if (!$validation->status){
+                $debugger_instance->merge_issues_from_other($validation);
+                return $debugger_instance;
+            }
+            $this->form_data_collection();
+
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->sale_document_info->receiver_id);
+                $this->document_id = $document_info->document_id;
+
+                /// save challan information
+                $this->create();
+
+                //save challan items information
+                $this->save_challan_items();
+
+                /// save accounts entries
+                $generate_accounts = $this->generate_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
+
+                $debugger_instance->add_property('delivery_status',$this->assign_delivered_status());
+
+                $debugger_instance->add_property("document_id",$this->document_id);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            });
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
         }
-        $this->form_data_collection();
 
-        new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-
-            $this->assistant->crud->connection = $transaction->connection;
-
-            $document_instance = new Document($this->assistant->crud->connection);
-            $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->sale_document_info->receiver_id);
-            $this->document_id = $document_info->document_id;
-
-            /// save challan information
-            $this->create();
-
-            //save challan items information
-            $this->save_challan_items();
-
-            /// save accounts entries
-            $generate_accounts = $this->generate_accounts();
-            if (!$generate_accounts->status){
-                $debugger_instance->merge_issues_from_other($generate_accounts);
-            }
-
-            $debugger_instance->add_property('delivery_status',$this->assign_delivered_status());
-
-            $debugger_instance->add_property("document_id",$this->document_id);
-            if (!$debugger_instance->issue_found()){
-                $debugger_instance->status = 1;
-                $transaction->status = 1;
-            }
-
-        },function ($transaction) use(&$debugger_instance){/// on error call back
-            $debugger_instance->add_error($transaction->error);
-        });
 
         return $debugger_instance;
     }

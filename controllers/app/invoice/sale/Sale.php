@@ -12,6 +12,7 @@ class Sale
     public $assistant;
 
     use \App\Sale\Model\SaleTrait;
+    use SupportImageActionTrait;
 
     public $document_type_option_id = 1;
     public $document_type_id = 1;
@@ -139,19 +140,7 @@ class Sale
 
 
     }
-    public function undelivered_sale_document($document_id){
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_properties($document_id);
-        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
-        $undelivered_custom_property_view = new \App\Sale\Model\UndeliveredCustomPropertyView();
 
-        $undelivered_custom_property_view->member_id = "UN".$document_instance->member_id;
-        $undelivered_custom_property_view->document_type_option_name = "Undelivered sale";
-        $undelivered_custom_property_view->items = $sale_item_instance->get_undelivered_sale_items($document_id);
-
-        return get_object_vars($undelivered_custom_property_view);
-
-    }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -207,9 +196,9 @@ class Sale
         $change_view = new SaleChangeViewMeta();
 
         $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
-        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
         $change_view->delivery_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
-        $change_view->undelivered_items = $sale_item_instance->get_undelivered_sale_items($document_id);
+        $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
         if ($change_view->undelivered_items){
             $change_view->undelivered_available = 1;
         }
@@ -602,32 +591,7 @@ class Sale
             $coordinator_instance->create();
         }
     }
-    public function save_images(){
-        $debugger = new Debugger();
-        $file_instance = new FileAction();
-        $support_image_instance = new SupportImage($this->assistant->crud->connection);
 
-        //upload document proof image
-        $upload_image = $file_instance->multiple_image_uploader("image","document proof");
-        if ($upload_image->status){
-            $upload_data = $upload_image->data;
-            foreach ($upload_data as $image){
-                $support_image_instance->image = $image['file_path'];
-                $support_image_instance->support_id = $this->document_id;
-                $support_image_instance->create();
-            }
-        }
-        else{
-            $debugger->merge_issues_from_other($upload_image);
-        }
-
-
-        if (!$debugger->issue_found()){
-            $debugger->status = 1;
-        }
-
-        return $debugger;
-    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
