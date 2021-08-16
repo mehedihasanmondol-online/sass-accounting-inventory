@@ -24,7 +24,7 @@ trait DeliveryChallanItemTrait{
     public $change_balance = "";
     public $change_in_quantity = "";
     public $change_out_quantity = "";
-    public $invoice_bonus_quantity_avilable = "";
+    public $invoice_bonus_quantity_available = "";
 
 }
 
@@ -60,7 +60,7 @@ class DeliveryChallanItemView extends DeliveryChallanItem {
 class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
-    public $item_name = "items.name";
+    public $name = "items.name";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
@@ -75,15 +75,23 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
         $this->return_quantity = "invoice_delivery_challan_items.return_quantity";
         $this->change_in_quantity = "invoice_delivery_challan_items.change_in_quantity";
         $this->change_out_quantity = "invoice_delivery_challan_items.change_out_quantity";
-        $this->invoice_bonus_quantity_avilable = "invoice_delivery_challan_items.invoice_bonus_quantity_avilable";
+        $this->invoice_bonus_quantity_available = "invoice_delivery_challan_items.invoice_bonus_quantity_available";
     }
+}
+
+class DeliveryChallanDocumentItemCustomPropertyView{
+    public $selected_unit_bonus_quantity = "";
+    public $return_possibility = "";
+    public $line_action = "";
+    public $adjustable_quantity = "";
+    public $invoice_bonus_quantity_available = "";
 }
 
 class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $default_unit_id = "items.default_unit_id";
-    public $item_name = "items.name";
+    public $name = "items.name";
     public $bangla_item_name = "items.bangla_item_name";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";

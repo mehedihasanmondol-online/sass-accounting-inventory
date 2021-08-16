@@ -48,35 +48,54 @@ class SaleItem
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
         foreach ($result as $index => $item){
-            $result[$index]['return_possibility'] = 0;
-            $result[$index]['line_action'] = 0;
+            $sale_document_item = new \App\SaleItem\Model\SaleItemDocumentView();
+            foreach ($item as $key => $value){
+                $sale_document_item->$key = $value;
+            }
+            $sale_document_item->delivered_quantity = $this->assistant->number->amount($sale_document_item->delivered_quantity);
+            $sale_document_item->bonus_quantity = $this->assistant->number->amount($sale_document_item->bonus_quantity);
+            $sale_document_item->return_quantity = $this->assistant->number->amount($sale_document_item->return_quantity);
+            $sale_document_item->canceled_quantity = $this->assistant->number->amount($sale_document_item->canceled_quantity);
+            $sale_document_item->flat_quantity = $this->assistant->number->amount($sale_document_item->flat_quantity);
+            $sale_document_item->quantity = $this->assistant->number->amount($sale_document_item->quantity);
+            $sale_document_item->delivered_bonus_quantity = $this->assistant->number->amount($sale_document_item->delivered_bonus_quantity);
+
+            $sale_document_item->rate = $this->assistant->number->amount($sale_document_item->rate,2);
+            $sale_document_item->line_total = $this->assistant->number->amount($sale_document_item->line_total,2);
+            $sale_document_item->vat = $this->assistant->number->amount($sale_document_item->vat,2);
+            $sale_document_item->grand_line_total = $this->assistant->number->amount($sale_document_item->grand_line_total,2);
 
 
-            $result[$index]['adjustable_quantity'] = $item['flat_quantity'] + $item['bonus_quantity'] - ( $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity'] );
-            if ($item['delivered_quantity'] + $item['canceled_quantity'] and $item['return_quantity'] < $item['delivered_quantity'] + $item['canceled_quantity'] + $item['delivered_bonus_quantity']){
-                $result[$index]['return_possibility'] = 1;
+            $sale_document_item_custom_view = new \App\SaleItem\Model\SaleItemDocumentCustomPropertyView();
+
+            $sale_document_item_custom_view->adjustable_quantity = $this->assistant->number->amount($sale_document_item->flat_quantity + $sale_document_item->bonus_quantity - ( $sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity + $sale_document_item->delivered_bonus_quantity ));
+            if ($sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity and $sale_document_item->return_quantity < $sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity + $sale_document_item->delivered_bonus_quantity){
+                $sale_document_item_custom_view->return_possibility = 1;
             }
 
-            if ($result[$index]['adjustable_quantity'] <= 0 ){
-                $result[$index]['adjustable_quantity'] = 0;
+            if ($sale_document_item_custom_view->adjustable_quantity <= 0 ){
+                $sale_document_item_custom_view->adjustable_quantity = 0;
             }
 
-            if ($result[$index]['adjustable_quantity'] or $result[$index]['return_possibility']){
-                $result[$index]['line_action'] = 1;
+            if ($sale_document_item_custom_view->adjustable_quantity or $sale_document_item_custom_view->return_possibility){
+                $sale_document_item_custom_view->line_action = 1;
             }
-            $result[$index]['undelivered_bonus_quantity'] = $item['bonus_quantity'] - $item['delivered_bonus_quantity'];
+            $sale_document_item_custom_view->undelivered_bonus_quantity = $this->assistant->number->amount($sale_document_item->bonus_quantity - $sale_document_item->delivered_bonus_quantity);
 
 
             //// flat quantities value will be an copy by selected unit
-            $result[$index]['selected_unit_adjustable_quantity'] = $unit_instance->item_unit_quantity($result[$index]['adjustable_quantity'],$item['default_unit_id'],$item['unit_id'],$array_instance->query_in_array(
+            $sale_document_item_custom_view->selected_unit_adjustable_quantity = $unit_instance->item_unit_quantity($sale_document_item_custom_view->adjustable_quantity,$sale_document_item->default_unit_id,$sale_document_item->unit_id,$array_instance->query_in_array(
                 $items_units,array(
-                    "item_id" => $item['item_id']
+                    "item_id" => $sale_document_item->item_id
             ),true
-            ),$item['default_unit_id']);
+            ),$sale_document_item->default_unit_id);
 
-            $result[$index]['sale_unit_bonus_quantity'] = $unit_instance->item_unit_quantity($item['bonus_quantity'],$item['default_unit_id'],"default",$array_instance->query_in_array($items_units,array(
-                "item_id" => $item['item_id']
-            ),true),$item['default_unit_id']);
+            $sale_document_item_custom_view->selected_unit_bonus_quantity = $unit_instance->item_unit_quantity($sale_document_item->bonus_quantity,$sale_document_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(
+                "item_id" => $sale_document_item->item_id
+            ),true),$sale_document_item->default_unit_id);
+
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleItem\Model\SaleItemDocumentView(),$sale_document_item),get_object_vars($sale_document_item_custom_view));
 
         }
         return $result;
@@ -103,7 +122,6 @@ class SaleItem
     }
 
     public function item_canceled_increment($flat_quantity,$branch_item_id,$document_id){
-        echo $flat_quantity;
         return $this->assistant->crud->modifier("invoice_sale_items","canceled_quantity = canceled_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,

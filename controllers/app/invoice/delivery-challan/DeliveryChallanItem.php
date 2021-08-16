@@ -39,6 +39,7 @@ class DeliveryChallanItem
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
         $item_ids = array();
 
+
         foreach ($result as $item){
             $item_ids[] = $item['item_id'];
         }
@@ -48,20 +49,35 @@ class DeliveryChallanItem
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
         foreach ($result as $index => $item){
-            $result[$index]['challan_unit_bonus_quantity'] = $unit_instance->item_unit_quantity($item['bonus_quantity'],$item['default_unit_id'],"default",$array_instance->query_in_array($items_units,array(
-                "item_id" => $item['item_id']
-            ),true),$item['default_unit_id']);
-
-            $result[$index]['return_possibility'] = 0;
-            $result[$index]['line_action'] = 0;
-            $result[$index]['adjustable_quantity'] = $item['flat_quantity'] - ($item['change_in_quantity'] + $item['return_quantity']);
-
-            if ($result[$index]['adjustable_quantity']){
-                $result[$index]['line_action'] = 1;
+            $delivery_challan_document_item = new \App\DeliveryChallanItem\Model\DeliveryChallanItemDocumentView();
+            foreach ($item as $key => $value){
+                $delivery_challan_document_item->$key = $value;
             }
-            if ($result[$index]['invoice_bonus_quantity_avilable']){
-                $result[$index]['line_action'] = 0;
+            $delivery_challan_document_item->flat_quantity = $this->assistant->number->amount($delivery_challan_document_item->flat_quantity);
+            $delivery_challan_document_item->quantity = $this->assistant->number->amount($delivery_challan_document_item->quantity);
+            $delivery_challan_document_item->bonus_quantity = $this->assistant->number->amount($delivery_challan_document_item->bonus_quantity);
+            $delivery_challan_document_item->change_in_quantity = $this->assistant->number->amount($delivery_challan_document_item->change_in_quantity);
+            $delivery_challan_document_item->return_quantity = $this->assistant->number->amount($delivery_challan_document_item->return_quantity);
+
+            $delivery_challan_document_item_custom_property_view = new \App\DeliveryChallanItem\Model\DeliveryChallanDocumentItemCustomPropertyView();
+
+            $delivery_challan_document_item_custom_property_view->selected_unit_bonus_quantity = $unit_instance->item_unit_quantity($delivery_challan_document_item->bonus_quantity,$delivery_challan_document_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(
+                "item_id" => $delivery_challan_document_item->item_id
+            ),true),$delivery_challan_document_item->default_unit_id);
+
+            $delivery_challan_document_item_custom_property_view->adjustable_quantity = $delivery_challan_document_item->flat_quantity - ($delivery_challan_document_item->change_in_quantity + $delivery_challan_document_item->return_quantity);
+
+            if ($delivery_challan_document_item->invoice_bonus_quantity_available){
+                $delivery_challan_document_item_custom_property_view->adjustable_quantity = 0;
             }
+
+            if ($delivery_challan_document_item_custom_property_view->adjustable_quantity){
+                $delivery_challan_document_item_custom_property_view->line_action = 1;
+            }
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallanItem\Model\DeliveryChallanItemDocumentView(),$delivery_challan_document_item),get_object_vars($delivery_challan_document_item_custom_property_view));
+
+
         }
         return $result;
 

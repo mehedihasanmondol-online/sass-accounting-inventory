@@ -16,13 +16,10 @@
                         {{/if}}
 
                         {{#if customization}}
-                            {{#if change}}
                             <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Change</a></li>
-                            {{/if}}
 
-                            {{#if return}}
                             <li><a href="#" class="uk-text-danger document-return not-allow-offline" data-id={{document_id}}><i class="material-icons">fast_rewind</i> Return</a></li>
-                            {{/if}}
+
                         {{/if}}
 
                     </ul>
@@ -135,7 +132,7 @@
                             {{brand}}
                         </td>
 
-                        <td class="uk-text-bold">{{quantity}} {{#ifCond challan_unit_bonus_quantity '!==' '0'}} + {{challan_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                        <td class="uk-text-bold">{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
 
                     </tr>
                     {{/each}}

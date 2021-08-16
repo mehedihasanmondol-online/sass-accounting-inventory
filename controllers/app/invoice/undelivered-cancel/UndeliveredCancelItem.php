@@ -26,8 +26,8 @@ class UndeliveredCancelItem
         return true;
     }
 
-    public function get_delivery_challan_items($document_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallanItem\Model\DeliveryChallanItemDocumentView());
+    public function get_cancel_items($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemDocumentView());
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_undelivered_cancel_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
@@ -38,6 +38,20 @@ class UndeliveredCancelItem
         );
         $result = $this->assistant->crud->retriever("invoice_undelivered_cancel_items",$columns,$sql,$data,true);
 
+        foreach ($result as $index => $item){
+            $cancel_document_item = new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemDocumentView();
+            foreach ($item as $key => $value){
+                $cancel_document_item->$key = $value;
+            }
+            $cancel_document_item->line_total = $this->assistant->number->amount($cancel_document_item->line_total,2);
+            $cancel_document_item->rate = $this->assistant->number->amount($cancel_document_item->rate,2);
+
+            $cancel_document_item->quantity = $this->assistant->number->amount($cancel_document_item->quantity);
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemDocumentView(),$cancel_document_item));
+
+        }
+        
         return $result;
 
     }

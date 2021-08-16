@@ -80,6 +80,17 @@ class Sale
         foreach ($this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data) as $key => $value){
             $sale_document->$key = $value;
         }
+        $sale_document->net_payable_amount = $this->assistant->number->amount($sale_document->net_payable_amount);
+
+
+        $sale_document->total_paid_amount = $this->assistant->number->amount($sale_document->total_paid_amount,2);
+        $sale_document->grand_total = $this->assistant->number->amount($sale_document->grand_total,2);
+        $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
+        $sale_document->flat_discount= $this->assistant->number->amount($sale_document->flat_discount,2);
+        $sale_document->actual_total_price= $this->assistant->number->amount($sale_document->actual_total_price,2);
+        $sale_document->total_vat= $this->assistant->number->amount($sale_document->total_vat,2);
+        $sale_document->total_transport_cost= $this->assistant->number->amount($sale_document->total_transport_cost,2);
+        $sale_document->total_labor_cost= $this->assistant->number->amount($sale_document->total_labor_cost,2);
 
 
         $sale_document_custom_property_view = new \App\Sale\Model\SaleDocumentCustomPropertyView();
@@ -825,6 +836,40 @@ class Sale
         }
 
         return $debugger_instance;
+    }
+
+    public function assign_delivered_status($document_id){
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_sale_items($document_id);
+
+        $total_item = 0;
+        $total_adjusted = 0;
+        $total_canceled = 0;
+
+        foreach ($sale_items as $item){
+            $total_item += $item['flat_quantity'];
+            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
+            $total_canceled += $item['canceled_quantity'];
+        }
+        $status = 0;
+        if ($total_adjusted < $total_item){
+            if ($total_adjusted){
+                $status = 2;
+            }
+        }
+        elseif ($total_adjusted == $total_item){
+            $status = 1;
+        }
+
+        if ($total_canceled == $total_item){
+            $status = 3;
+        }
+
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_delivery_status($document_id,$status);
+        return $status;
+
     }
 
 }

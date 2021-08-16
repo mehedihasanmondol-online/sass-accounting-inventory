@@ -43,10 +43,11 @@ class SaleUndelivered
         $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
+        $number_instance = new NumberAction();
         foreach ($sale_items as $item){
             if ($item['adjustable_quantity']){
                 $new_item = array(
-                    "undelivered_quantity" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']),
+                    "undelivered_quantity" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])),
                     "name" => $item['name'],
                     "unit_id" => $item['unit_id'],
                     "default_unit_id" => $item['default_unit_id'],
@@ -57,7 +58,7 @@ class SaleUndelivered
                     "default_unit_name" => $item['default_unit_name'],
                     "document_member_id" => $item['document_member_id'],
                     "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
-                    "line_action" => $item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity']) ? 1 : 0
+                    "line_action" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])) ? 1 : 0
                 );
                 $new_item['line_action'] = $new_item['undelivered_quantity'] ? 1 : 0;
 

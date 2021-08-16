@@ -121,11 +121,11 @@ class DeliveryChallan
             
             $challan_document_custom_property_view->items = $challan_item_instance->get_delivery_challan_items($document_id);
 
-            if ($array_instance->query_in_array($challan_document_custom_property_view->items,array("adjustable_quantity" => 1),false,">")){
+            if ($array_instance->query_in_array($challan_document_custom_property_view->items,array("line_action" => 0),false,">")){
                 $challan_document_custom_property_view->stock_customization = 1;
             }
 
-            if ($array_instance->query_in_array($this->items,array("return_possibility" => 1))){
+            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
                 $challan_document_custom_property_view->return_adjustment = 1;
             }
             if ($challan_document_custom_property_view->stock_customization or $challan_document_custom_property_view->return_adjustment){
@@ -219,7 +219,7 @@ class DeliveryChallan
             $challan_item_instance->flat_quantity = $item['flat_quantity'];
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];
-            $challan_item_instance->invoice_bonus_quantity_avilable = $item['invoice_bonus_available'];
+            $challan_item_instance->invoice_bonus_quantity_available = $item['invoice_bonus_available'];
 
 
             $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];
@@ -311,39 +311,7 @@ class DeliveryChallan
         return $accounts_manager_instance->execute();
     }
 
-    public function assign_delivered_status(){
-        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
-        $sale_items = $sale_item_instance->get_sale_items($this->sale_document_id);
 
-        $total_item = 0;
-        $total_adjusted = 0;
-        $total_canceled = 0;
-
-        foreach ($sale_items as $item){
-            $total_item += $item['flat_quantity'];
-            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
-            $total_canceled += $item['canceled_quantity'];
-        }
-        $status = 0;
-        if ($total_adjusted < $total_item){
-            if ($total_adjusted){
-                $status = 2;
-            }
-        }
-        elseif ($total_adjusted == $total_item){
-            $status = 1;
-        }
-
-        if ($total_canceled == $total_item){
-            $status = 3;
-        }
-
-
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_delivery_status($this->sale_document_id,$status);
-        return $status;
-
-    }
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -378,7 +346,8 @@ class DeliveryChallan
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
-                $debugger_instance->add_property('delivery_status',$this->assign_delivered_status());
+                $sale_instance = new Sale($this->assistant->crud->connection);
+                $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

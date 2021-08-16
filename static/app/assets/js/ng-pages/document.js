@@ -72,6 +72,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"challan",
                                         resource_url:'templates/app/pages/parts/delivery-challan.html'
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"cancel",
+                                        resource_url:'templates/app/pages/parts/undelivered-cancel.html'
+                                    },
+
 
                                 ];
                                 $scope.document_add_permission = 0;

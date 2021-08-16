@@ -108,21 +108,20 @@ class AccountsManager
     }
 
     public function insert_accounts(){
-        $number_instance = new NumberAction();
         $accounts_instance = new Accounts($this->assistant->crud->connection);
         foreach ($this->accounts_entries as $entry){
-            if ($number_instance->number($entry['amount'])){
+            if ($this->assistant->number->amount($entry['amount'])){
                 $accounts_instance->document_id = $entry['document_id'];
                 $accounts_instance->branch_id = $entry['branch_id'];
                 $accounts_instance->time = $entry['time'];
-                $accounts_instance->subjective_amount = $entry['subjective_amount'];
-                $accounts_instance->ending_balance_calculate = $entry['ending_balance_calculate'];
+                $accounts_instance->subjective_amount = $this->assistant->number->amount($entry['subjective_amount']);
+                $accounts_instance->ending_balance_calculate = $this->assistant->number->amount($entry['ending_balance_calculate']);
                 $accounts_instance->active = $entry['active'];
                 $accounts_instance->transaction_type = $entry['transaction_type'];
                 $accounts_instance->transaction_method = $entry['transaction_method'];
                 $accounts_instance->source_id = $entry['source_id'];
                 $accounts_instance->advance_source_id = $entry['advance_source_id'];
-                $accounts_instance->amount = $entry['amount'];
+                $accounts_instance->amount = $this->assistant->number->amount($entry['amount']);
                 $accounts_instance->account_id = $entry['account_id'];
                 $accounts_instance->description = $entry['description'];
                 $accounts_instance->create();
@@ -164,7 +163,6 @@ class AccountsManager
 
     public function change_accounts_last_updates(){
         $array_instance = new ArrayAction();
-        $number_instance = new NumberAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
         $accounts_heads = $accounts_head_instance->get_accounts_parent_names($this->account_ids,$this->business_type_id);
@@ -226,16 +224,16 @@ class AccountsManager
                             $accounts_last_update_instance->account_id = $account_id;
 
                             if ($transaction_method == "accural"){
-                                $accounts_last_update_instance->increase_values($balance,0,0,$total_credit,0,0,$total_debit,0,0);
+                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$total_credit,0,0,$this->assistant->number->amount($total_debit),0,0);
                             }
                             elseif ($transaction_method == "cash_equivalent"){
                                 //// accural balance will be updated by oposite amount figure
-                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,0,$number_instance->negative_number($total_credit),$total_credit,0,$number_instance->negative_number($total_debit),$total_debit,0);
+                                $accounts_last_update_instance->increase_values($this->assistant->number->negative_number($this->assistant->number->amount($balance)),$this->assistant->number->amount($balance),0,$this->assistant->number->negative_number($this->assistant->number->amount($total_credit)),$this->assistant->number->amount($total_credit),0,$this->assistant->number->negative_number($this->assistant->number->amount($total_debit)),$this->assistant->number->amount($total_debit),0);
                             }
                             elseif ($transaction_method == "cash"){
                                 //// accural balance will be updated by oposite amount figure
                                 /// cash equivalent will be updated positively
-                                $accounts_last_update_instance->increase_values($number_instance->negative_number($balance),$balance,$balance,$number_instance->negative_number($total_credit),$total_credit,$total_credit,$number_instance->negative_number($total_debit),$total_debit,$total_debit);
+                                $accounts_last_update_instance->increase_values($this->assistant->number->negative_number($this->assistant->number->amount($balance)),$this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->negative_number($this->assistant->number->amount($total_credit)),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->negative_number($this->assistant->number->amount($total_debit)),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit));
                             }
 
                         }
@@ -276,23 +274,23 @@ class AccountsManager
 
                         if ($transaction_method == "accural"){
                             $ending_balance_instance->transaction_method = "accural";
-                            $ending_balance_instance->amount = $last_update['accural_balance'];
-                            $ending_balance_instance->total_credit = $last_update['total_accural_balance_credit'];
-                            $ending_balance_instance->total_debit = $last_update['total_accural_balance_debit'];
+                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['accural_balance']);
+                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_accural_balance_credit']);
+                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_accural_balance_debit']);
                             $ending_balance_instance->create();
                         }
                         elseif ($transaction_method == "cash_equivalent"){
                             $ending_balance_instance->transaction_method = "cash_equivalent";
-                            $ending_balance_instance->amount = $last_update['cash_equivalent_balance'];
-                            $ending_balance_instance->total_credit = $last_update['total_cash_equivalent_balance_credit'];
-                            $ending_balance_instance->total_debit = $last_update['total_cash_equivalent_balance_debit'];
+                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_equivalent_balance']);
+                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_credit']);
+                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_debit']);
                             $ending_balance_instance->create();
                         }
                         elseif ($transaction_method == "cash"){
                             $ending_balance_instance->transaction_method = "cash";
-                            $ending_balance_instance->amount = $last_update['cash_balance'];
-                            $ending_balance_instance->total_credit = $last_update['total_cash_balance_credit'];
-                            $ending_balance_instance->total_debit = $last_update['total_cash_balance_debit'];
+                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_balance']);
+                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_balance_credit']);
+                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_balance_debit']);
                             $ending_balance_instance->create();
                         }
 

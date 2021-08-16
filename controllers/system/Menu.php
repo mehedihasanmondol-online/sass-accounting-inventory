@@ -719,9 +719,9 @@ class Menu
             ),
             array(
                 "id" => 126,
-                "menu_name" => "Undelivered cancel",
+                "menu_name" => "Undelivered Cancel",
                 "parent_id" => 95,
-                "link" => "invoice/undelivered_cancel",
+                "link" => "invoice/cancel",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",

@@ -35,7 +35,7 @@ class NumberAction
         return preg_replace('/\D/', '', $string);
     }
 
-    function amount($amount,$decimal_digit=0, $separator=""){
+    function amount($amount,$decimal_digit=0,$separator=""){
 
         if (!$amount){
             $amount = 0;

@@ -66,7 +66,7 @@ class SaleItemDocumentView extends SaleItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
-    public $item_name = "items.name";
+    public $name = "items.name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";
@@ -87,4 +87,13 @@ class SaleItemDocumentView extends SaleItem {
         $this->delivered_quantity = "invoice_sale_items.delivered_quantity";
         $this->delivered_bonus_quantity = "invoice_sale_items.delivered_bonus_quantity";
     }
+}
+
+class SaleItemDocumentCustomPropertyView{
+    public $return_possibility = 0;
+    public $line_action = 0;
+    public $adjustable_quantity = 0;
+    public $undelivered_bonus_quantity = 0;
+    public $selected_unit_adjustable_quantity = 0;
+    public $selected_unit_bonus_quantity = 0;
 }

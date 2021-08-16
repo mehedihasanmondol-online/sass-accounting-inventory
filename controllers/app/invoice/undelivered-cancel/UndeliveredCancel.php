@@ -34,6 +34,114 @@ class UndeliveredCancel
         $this->assistant = new CommonAssistant($connection);
 
     }
+
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
+
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelBasicView());
+        $sql = "left join documents on documents.document_id = invoice_undelivered_cancel_records.document_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_undelivered_cancel_records.document_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = invoice_document.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        
+        where documents.active != :delete ";
+        $data = array(
+            ":delete" => 2
+        );
+        if ($document_id){
+            $sql .= ' and invoice_undelivered_cancel_records.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
+
+        if ($limit and !$document_id){
+            $sql .= " order by invoice_undelivered_cancel_records.id desc limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_undelivered_cancel_records",$columns,$sql,$data,$multiple_result);
+
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            }
+        }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function get_cancel_document($document_id){
+
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_undelivered_cancel_records.document_id 
+        left join branches on branches.branch_id = documents.branch_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_undelivered_cancel_records.document_id_of 
+        left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = invoice_document.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = invoice_document.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
+        
+        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
+        
+        left join checked_documents on checked_documents.document_id = invoice_undelivered_cancel_records.document_id 
+        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
+        where invoice_undelivered_cancel_records.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $cancel_document = new \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelDocumentView();
+
+
+        foreach ($this->assistant->crud->retriever("invoice_undelivered_cancel_records",$columns,$sql,$data) as $key => $value){
+            $cancel_document->$key = $value;
+        }
+        if ($cancel_document->document_id){
+            $cancel_document->total_amount = $this->assistant->number->amount($cancel_document->total_amount,2);
+        }
+
+
+        $cancel_document_custom_property_view = new \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelCustomPropertyView();
+        $array_instance = new ArrayAction();
+        $invoice_instance = new InvoiceType();
+        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+        $filter = $array_instance->query_in_array($invoice_instance->options,array(
+            "id" => $cancel_document->document_type_option
+        ));
+
+        if ($filter){
+            $cancel_document_custom_property_view->document_type_option_name = $filter['name'];
+        }
+        if ($cancel_document->document_id){
+            $cancel_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$cancel_document->time);
+
+            $cancel_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $cancel_document_custom_property_view->items = $cancel_item_instance->get_cancel_items($document_id);
+        }
+
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelDocumentView(),$cancel_document),get_object_vars($cancel_document_custom_property_view));
+
+
+    }
+
+
+
     public function create(){
         //save undelivered cancel
         $this->assistant->crud->creator("invoice_undelivered_cancel_records",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -90,7 +198,6 @@ class UndeliveredCancel
         $undelivered_items = $undelivered_instance->get_undelivered_sale_items($this->sale_document_id);
         $quantities = $_REQUEST['quantity'] ?? array();
         $remarks = $_REQUEST['remarks'] ?? array();
-        $this->assistant->print_array($quantities);
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             $process = $_REQUEST["undelivered_select_".$branch_item_id] ?? false;
             $sale_item = $array_instance->query_in_array($undelivered_items,array(
@@ -110,17 +217,6 @@ class UndeliveredCancel
                     "item_id" => $sale_item['item_id'],
                     "line_total" => $quantity * $sale_item['rate'],
                 );
-                $this->assistant->print_line($quantity);
-                $this->assistant->print_line($sale_item['selected_unit_undelivered_quantity']);
-                $number_action = new NumberAction();
-                var_dump($quantity);
-                echo gettype($sale_item['selected_unit_undelivered_quantity']);
-                if ($number_action->number($quantity) > $sale_item['selected_unit_undelivered_quantity']){
-                    throw new Exception("bit");
-                }
-                else{
-                    throw new Exception("small");
-                }
 
                 if ($quantity > $sale_item['selected_unit_undelivered_quantity']){
                     throw new Exception("Too more cancel not allow in ".$sale_item['name']);
@@ -128,15 +224,18 @@ class UndeliveredCancel
             }
         }
     }
+
     public function calculation(){
+        $number_instance = new NumberAction();
         $this->total_amount = 0;
         foreach ($this->items as $index => $item){
-            $this->total_amount += $item['rate'] * $item['quantity'];
+            $this->total_amount += $number_instance->amount($item['rate'] * $item['quantity']);
         }
     }
 
     public function save_cancel_items(){
         $array_instance = new ArrayAction();
+        $number_instance = new NumberAction();
         $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
         $unit_instance = new Unit($this->assistant->crud->connection);
         $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
@@ -159,7 +258,7 @@ class UndeliveredCancel
             $cancel_item_instance->create();
 
             /// sale item canceled quantity update
-            $sale_item_instance->item_canceled_increment($cancel_item_instance->flat_quantity,$item['branch_item_id'],$this->sale_document_id);
+            $sale_item_instance->item_canceled_increment($number_instance->amount($cancel_item_instance->flat_quantity),$item['branch_item_id'],$this->sale_document_id);
 
         }
 
@@ -199,7 +298,7 @@ class UndeliveredCancel
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 
                 $this->assistant->crud->connection = $transaction->connection;
-                $delivery_challan_instance = new DeliveryChallan($this->assistant->crud->connection);
+                $sale_instance = new Sale($this->assistant->crud->connection);
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
                 $this->document_id = $document_info->document_id;
@@ -221,7 +320,7 @@ class UndeliveredCancel
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
-                $debugger_instance->add_property('delivery_status',$delivery_challan_instance->assign_delivered_status());
+                $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
