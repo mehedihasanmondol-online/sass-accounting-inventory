@@ -3018,6 +3018,7 @@ altair_documents  = {
                     data.software_info = software_info;
                 }
                 data.mail_sender = 0;
+
                 // if ($scope.public_view){
                 //     data.mail_sender = 0;
                 // }

@@ -17,19 +17,113 @@ class SaleUndelivered
 
     }
 
-    public function undelivered_sale_document($document_id){
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
 
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_properties($document_id);
-        $undelivered_custom_property_view = new \App\Sale\Model\UndeliveredCustomPropertyView();
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
 
-        $undelivered_custom_property_view->member_id = $document_instance->member_id;
-        $undelivered_custom_property_view->document_id = $document_instance->document_id;
-        $undelivered_custom_property_view->document_type_option_name = "Undelivered sale";
-        $undelivered_custom_property_view->items = $this->get_undelivered_sale_items($document_id);
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        left join customers on customers.user_id = documents.receiver_id 
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        where documents.active != :delete  and invoice_sales.deliverable = :deliverable_status ";
+        $data = array(
+            ":delete" => 2,
+            ":deliverable_status" => 1,
+        );
+        if ($document_id){
+            $sql .= ' and invoice_sales.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
 
-        return get_object_vars($undelivered_custom_property_view);
+        if ($limit and !$document_id){
+            $sql .= " order by invoice_sales.id desc limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,$multiple_result);
 
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+                $debugger->data[$index]['delivery_status_switch'] = 0;
+                $debugger->data[$index]['document_check_switch'] = 0;
+            }
+        }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+            $debugger->data['delivery_status_switch'] = 0;
+            $debugger->data['document_check_switch'] = 0;
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function get_undelivered_sale_document($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\UndeliveredSaleDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_sales.document_id 
+        
+        left join customers on customers.user_id = documents.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
+        
+        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
+        
+        where invoice_sales.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $sale_document = new \App\Sale\Model\UndeliveredSaleDocumentView();
+
+        foreach ($this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data) as $key => $value){
+            $sale_document->$key = $value;
+        }
+
+        $sale_document_custom_property_view = new \App\Sale\Model\UndeliveredSaleDocumentCustomPropertyView();
+        $array_instance = new ArrayAction();
+        $invoice_instance = new InvoiceType();
+        $coordinator_instance = new Coordinator($this->assistant->crud->connection);
+        $filter = $array_instance->query_in_array($invoice_instance->options,array(
+            "id" => 20 /// 1 = sale
+        ));
+
+        if ($filter){
+            $sale_document_custom_property_view->document_type_option_name = $filter['name'];
+        }
+
+        if ($sale_document->document_id){
+            $sale_document_custom_property_view->different_date = 0;
+            $sale_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->time);
+            $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$sale_document->time) != $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date)){
+                $sale_document_custom_property_view->different_date = 1;
+                $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->time);
+
+            }
+            $sale_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $sale_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->issue_date);
+
+            $coordinators = $coordinator_instance->get_coordinators($document_id);
+            $sale_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id,$coordinators);
+            $sale_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
+            $sale_document_custom_property_view->items = $this->get_undelivered_sale_items($document_id);
+            $sale_document_custom_property_view->sale_member_id = $sale_document->member_id;
+            $sale_document->member_id = "U".$sale_document->member_id;
+
+        }
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\UndeliveredSaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view));
     }
 
     public function get_undelivered_sale_items($document_id){
@@ -49,6 +143,7 @@ class SaleUndelivered
                 $new_item = array(
                     "undelivered_quantity" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])),
                     "name" => $item['name'],
+                    "bangla_item_name" => $item['bangla_item_name'],
                     "unit_id" => $item['unit_id'],
                     "default_unit_id" => $item['default_unit_id'],
                     "rate" => $item['rate'],
@@ -56,6 +151,7 @@ class SaleUndelivered
                     "item_id" => $item['item_id'],
                     "brand" => $item['brand'],
                     "default_unit_name" => $item['default_unit_name'],
+                    "unit_name" => $item['unit_name'],
                     "document_member_id" => $item['document_member_id'],
                     "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
                     "line_action" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])) ? 1 : 0

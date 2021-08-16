@@ -708,7 +708,7 @@ class Menu
                 "id" => 119,
                 "menu_name" => "Undelivered sales",
                 "parent_id" => 95,
-                "link" => "invoice/undelivered_cash_sale",
+                "link" => "invoice/undelivered",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",

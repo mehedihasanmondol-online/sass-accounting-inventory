@@ -145,11 +145,7 @@ class Sale
 
         }
 
-
-
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id));
-
-
     }
 
 
@@ -532,7 +528,7 @@ class Sale
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
-
+        $this->deliverable = 1;
 
 
         return true;
@@ -851,6 +847,7 @@ class Sale
             $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
             $total_canceled += $item['canceled_quantity'];
         }
+
         $status = 0;
         if ($total_adjusted < $total_item){
             if ($total_adjusted){
@@ -868,8 +865,24 @@ class Sale
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_delivery_status($document_id,$status);
+
+
+        if ($status == 3 or $status == 1){
+            $this->update_deliverable_status($document_id,0);
+        }
         return $status;
 
+    }
+
+    public function update_deliverable_status($document_id,$status){
+        return $this->assistant->crud->modifier("invoice_sales","where document_id = :document_id",array(
+            "updates" => array(
+                "deliverable" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
     }
 
 }

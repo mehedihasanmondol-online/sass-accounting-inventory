@@ -67,6 +67,7 @@ class SaleItemDocumentView extends SaleItem {
     public $unit_name = "item_units.unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
+    public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";

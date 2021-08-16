@@ -18,7 +18,7 @@
             {{/if}}
         </div>
         <h3 class="md-card-toolbar-heading-text large" id="document_name">
-            {{type_option_name}} UD{{member_id}}
+            {{document_type_option_name}} UD{{member_id}}
         </h3>
     </div>
     <div class="md-card-content invoice_content print_bg">
@@ -31,17 +31,17 @@
             <div class="uk-width-small-2-5">
                 <div class="uk-margin-medium-bottom">
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_bangla_company_name}}</span>
+                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_company_bangla_name}}</span>
                     </div>
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_name}}
+                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_contact_person}}
                     </div>
 
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_address_line_1}} <br> {{receiver_address_line_2}}
+                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_address_in_english}}
                     </div>
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_mobile}}</span>
+                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_mobile_number}}</span>
                     </div>
 
                 </div>
@@ -49,7 +49,7 @@
             <div class="uk-width-small-1-5 uk-padding-remove">
                 <h3 class="document-type-heading uk-text-center uk-margin-remove">
                     <span class="">
-                        {{type_option_name}}
+                        {{document_type_option_name}}
                     </span>
 
                 </h3>
@@ -59,13 +59,13 @@
                     <span class="uk-text-muted  uk-text-bold">Print time:</span> {{print_date}}
                 </div>
                 <div>
-                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{delivery_date}}
+                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
                 </div>
                 <div>
-                    <span class="uk-text-muted uk-text-bold">Undelivered sales:</span> <span class="uk-text-bold">UD{{member_id}}</span>
+                    <span class="uk-text-muted uk-text-bold">Undelivered:</span> <span class="uk-text-bold">{{member_id}}</span>
                 </div>
                 <div>
-                    <span class="uk-text-muted uk-text-bold">Sales invoice:</span> <span class="uk-text-bold">{{member_id}}</span>
+                    <span class="uk-text-muted uk-text-bold">Sale:</span> <span class="uk-text-bold">{{sale_member_id}}</span>
                 </div>
                 {{#ifCond memo_number '!==' ''}}
                 <div class="">
@@ -74,11 +74,11 @@
                 {{/ifCond}}
 
                 <div>
-                    <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}
+                    <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sale_person_name}}
 
                 </div>
                 <div>
-                    <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}
+                    <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sale_person_mobile}}
                 </div>
 
             </div>
@@ -98,12 +98,12 @@
                     {{#each items}}
                     {{#ifCond undelivered_quantity '>' 0}}
                     <tr class="uk-table-middle">
-                        <td>{{sl}}. </td>
+                        <td>{{calc @index '+' 1}}. </td>
                         <td>
                             <span class="uk-text-bold">{{bangla_item_name}}</span>
                         </td>
                         <td>
-                            {{brand_name}}
+                            {{brand}}
                         </td>
 
                         <td class="uk-text-bold">{{undelivered_quantity}} {{unit_name}}</td>
@@ -116,23 +116,7 @@
             </div>
             <div class="uk-width-medium-1-1 uk-margin-top">
 
-                {{#ifCond note '!==' '' }}
-                <p class="document-note">
-                    <span class="uk-text-muted uk-display-block uk-text-small">Note:</span>
-                    <span class="content">
-                        {{note}}
-                        </span>
-                </p>
-                {{/ifCond}}
 
-                {{#ifCond remarks '!==' '' }}
-                <p>
-                    <span class="uk-text-muted uk-display-block uk-text-small">Remarks:</span>
-                    <span>
-                        {{remarks}}
-                    </span>
-                </p>
-                {{/ifCond}}
 
             </div>
 
@@ -183,7 +167,7 @@
             <div class="md-card-toolbar-actions">
                 <i class="md-icon material-icons">&#xE161;</i>
             </div>
-            <h4 class="document-heading">{{document_type_option_name}}</h4>
+            <h4 class="document-heading">{{document_document_type_option_name}}</h4>
         </div>
         <div class="md-card-content large-padding">
             <div class="uk-grid" data-uk-grid-margin>

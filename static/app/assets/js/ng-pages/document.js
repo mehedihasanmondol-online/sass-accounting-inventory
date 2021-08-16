@@ -77,6 +77,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"cancel",
                                         resource_url:'templates/app/pages/parts/undelivered-cancel.html'
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"undelivered",
+                                        resource_url:'templates/app/pages/parts/undelivery-challan.html'
+                                    },
+
 
 
                                 ];
@@ -158,6 +164,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         Models.notify("resource url not found");
                                     }
                                 };
+
                                 let without_add = [
                                     "cash_memo",
                                     "distributed_bill",
@@ -173,11 +180,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     "sale_return",
                                     "bill_return",
                                     "sale_recognition",
-                                    "undelivered_cash_sale",
                                     "delivery_change",
                                     "undelivered_cancel",
                                     "cash_sale_draft",
                                     "stock_recognition_draft",
+                                    "cancel",
+                                    "undelivered",
                                 ];
                                 $scope.document_add_permission_checker = function(document_sub_type){
                                     let index = without_add.indexOf(document_sub_type);

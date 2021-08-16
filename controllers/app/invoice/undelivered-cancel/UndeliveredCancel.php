@@ -148,8 +148,6 @@ class UndeliveredCancel
 
     }
 
-
-
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
