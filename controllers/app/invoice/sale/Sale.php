@@ -585,6 +585,7 @@ class Sale
             $sale_item_instance->bonus_quantity = $item['bonus_quantity'];
             $sale_item_instance->unit_id = $item['unit_id'];
             $sale_item_instance->document_id = $this->document_id;
+            $sale_item_instance->vat_type = 'flat';
 
             $sale_item_instance->create();
         }

@@ -19,6 +19,7 @@ class InvoiceType implements DocumentTypeMeta
         $this->add_document_option("Change",4,"change",(new DeliveryChangeOption())->options);
         $this->add_document_option("Undelivered cancel",5,"cancel",(new UndeliveredCancelOption())->options);
         $this->add_document_option("Undelivered sale",20,"undelivered",(new UndeliveredSaleOption())->options);
+        $this->add_document_option("Sale draft",21,"draft",(new UndeliveredSaleOption())->options);
     }
 
     function set_document_meta($name, $id,$label)

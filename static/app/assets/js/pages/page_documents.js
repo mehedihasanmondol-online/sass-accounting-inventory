@@ -2421,7 +2421,16 @@ altair_documents  = {
 
     },
     get_preview_data:function($http,$scope,document_id,call_back){
-        call_back($document_preview.data());
+        let preview_data = $document_preview.data();
+
+        if (preview_data.document_id !== undefined){
+            call_back(preview_data);
+        }
+        else{
+            Models.get_document($http,$scope,document_id,function (response) {
+                call_back(response);
+            })
+        }
         return true;
     },
     edit: function($http,$scope) {
@@ -2554,12 +2563,13 @@ altair_documents  = {
 
 
             altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
+                console.log(document_data);
 
                 document_data.software_info = Models.software_info($scope.root);
                 if ($scope.document_sub_type === "delivery_challan"){
                     document_data.coordinators = [];
                 }
-                else if ($scope.document_sub_type === "sale_draft" || $scope.document_sub_type === "stock_recognition_draft"){
+                else if ($scope.document_sub_type === "draft" || $scope.document_sub_type === "stock_recognition_draft"){
                     document_data.issue_date = moment(document_data.issue_date).format("YYYY-MM-DD");
                 }
                 altair_md.card_show_hide($document_card, insert_form, function () {
@@ -2610,7 +2620,7 @@ altair_documents  = {
 
                             change_calculator.calculation();
                         }
-                        else if($scope.document_sub_type === "sale_draft"){
+                        else if($scope.document_sub_type === "draft"){
                             altair_documents.invoice_bill_form_requirement($scope,$http,true);
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();

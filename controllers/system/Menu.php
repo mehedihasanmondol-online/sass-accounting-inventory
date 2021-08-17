@@ -679,9 +679,9 @@ class Menu
             ),
             array(
                 "id" => 142,
-                "menu_name" => "Draft sales invoice",
+                "menu_name" => "Draft sale",
                 "parent_id" => 95,
-                "link" => "invoice/cash_sale_draft",
+                "link" => "invoice/draft",
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
                 "active" => 1,
                 "menu_type" => "single",

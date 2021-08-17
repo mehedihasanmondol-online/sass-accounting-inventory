@@ -82,6 +82,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"undelivered",
                                         resource_url:'templates/app/pages/parts/undelivery-challan.html'
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"draft",
+                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html'
+                                    },
+
 
 
 
@@ -182,7 +188,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     "sale_recognition",
                                     "delivery_change",
                                     "undelivered_cancel",
-                                    "cash_sale_draft",
+                                    "draft",
                                     "stock_recognition_draft",
                                     "cancel",
                                     "undelivered",
@@ -1306,7 +1312,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit cash sales draft
-                                        else if ($scope.document_sub_type === "cash_sale_draft"){
+                                        else if ($scope.document_sub_type === "draft"){
                                             let edit_data = $('#document_edit_form').data();
                                             let document_id = edit_data.document_id;
                                             let logged_user_type = Models.logged_user_type($rootScope);
@@ -1348,15 +1354,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     document_id:edit_data.document_id,
                                                 }
                                             };
-                                            let special_items_form_data = Models.special_items_form_data($scope);
 
                                             if (!$("[name='discount']").length){
                                                 other.data.discount = 0;
                                             }
 
-                                            if (special_items_form_data.length){
-                                                other.data_list = special_items_form_data;
-                                            }
+
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
@@ -1921,14 +1924,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 });
                                 /// document clone
                                 $("#page_content").on("click",".document-clone",function () {
-                                    let document_row_id = $(this).attr("data-id");
+                                    let document_id = $(this).attr("data-id");
                                     let other = {
                                         data:{
-                                            document_row_id:document_row_id
+                                            document_id:document_id
                                         },
                                     };
                                     let function_name = "";
-                                    if ($scope.document_sub_type === "cash_sale"){
+                                    if ($scope.document_sub_type === "sale"){
                                         function_name = "add_invoice_clone";
                                     }
                                     else if ($scope.document_sub_type === "stock_recognition"){

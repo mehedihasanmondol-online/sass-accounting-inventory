@@ -82,6 +82,7 @@ class SaleView extends Sale {
         $this->total_paid_amount = "invoice_sales.total_paid_amount";
         $this->total_labor_cost = "invoice_sales.total_labor_cost";
         $this->total_transport_cost = "invoice_sales.total_transport_cost";
+        $this->due_day = "invoice_sales.due_day";
     }
 }
 

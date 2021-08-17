@@ -52,6 +52,18 @@ class SaleItemSchema implements \ModelInterface {
     }
 }
 
+class SaleItemCopyView extends SaleItem {
+    public function __construct()
+    {
+        $this->quantity = "invoice_sale_items.quantity";
+        $this->branch_item_id = "invoice_sale_items.branch_item_id";
+        $this->unit_id = "invoice_sale_items.unit_id";
+        $this->rate = "invoice_sale_items.rate";
+        $this->vat_amount = "invoice_sale_items.vat_amount";
+        $this->vat_type = "invoice_sale_items.vat_type";
+    }
+}
+
 class SaleItemView extends SaleItem {
     public function __construct()
     {
@@ -62,6 +74,7 @@ class SaleItemView extends SaleItem {
         $this->grand_line_total = "invoice_sale_items.grand_line_total";
     }
 }
+
 class SaleItemDocumentView extends SaleItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";

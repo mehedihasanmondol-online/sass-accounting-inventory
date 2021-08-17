@@ -852,7 +852,7 @@
                             <div class="uk-width-medium-9-10">
                                 <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                                     <div class="uk-width-medium-3-10" >
-                                        <select type="text" class="document-service-name branch-item-finder" name="item_id[]" data-default-value="{{item_id}}">
+                                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
                                             <option value="">Item</option>
 
                                         </select>
@@ -996,12 +996,12 @@
 
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
-                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
-                    <select class="sales-person-selectize" name="coordinator[]" multiple>
+
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator" >
+                    <select class="sales-person-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                         <option value="">Coordinator</option>
                     </select>
                 </div>
-
 
             </div>
             <div class="uk-grid" data-uk-grid-margin>
@@ -1049,7 +1049,7 @@
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-3-10" >
-                    <select type="text" class="document-service-name branch-item-finder" name="item_id[]" >
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
                         <option value="">Item</option>
 
                     </select>
@@ -1134,7 +1134,7 @@
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-3-10" >
-                    <select type="text" class="document-special-service-name" name="special_item_id[]" >
+                    <select type="text" class="document-special-service-name" name="special_branch_item_id[]" >
                         <option value="">Select item</option>
 
                     </select>
@@ -1235,7 +1235,7 @@
 <script id="item_specifications_template" type="text/x-handlebars-template">
     <div class="uk-grid" data-uk-grid-margin="">
         {{#each specifications}}
-        <div class="uk-width-medium-2-10 service-item-specification" data-id="{{item_id}}" data-uk-tooltip="" title="">
+        <div class="uk-width-medium-2-10 service-item-specification" data-id="{{branch_item_id}}" data-uk-tooltip="" title="">
             <label>{{name}}</label>
             <input type="text" class="md-input" name="sp_item_quantity[]"/>
         </div>
@@ -1288,10 +1288,10 @@
                         {{#if line_action}}
                         <tr class="uk-table-middle decision-row">
                             <td>
-                                <input type="hidden" name="item_id[]" value="{{item_id}}">
+                                <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
                                 <p class="uk-margin-remove">
-                                    <input type="checkbox" data-item-id="{{item_id}}" name="undelivered_select_{{item_id}}" id="item_{{item_id}}" data-md-icheck />
-                                    <label for="item_{{item_id}}" class="inline-label"></label>
+                                    <input type="checkbox" data-item-id="{{branch_item_id}}" name="undelivered_select_{{branch_item_id}}" id="item_{{branch_item_id}}" data-md-icheck />
+                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
                                 </p>
                             </td>
                             <td>

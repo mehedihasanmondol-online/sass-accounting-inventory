@@ -353,6 +353,11 @@
                     $request_instance = new SaleUndelivered();
                     $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "invoice" and $document_type_option == "draft"){
+                    $request_instance = new SaleDraft();
+                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                }
+
 
 
 
@@ -5283,6 +5288,11 @@
                 $request_instance = new SaleUndelivered();
                 $result = $request_instance->get_undelivered_sale_document($document_id);
             }
+            elseif ($document_type_option == "draft" and $document_type == "invoice"){
+                $request_instance = new SaleDraft();
+                $result = $request_instance->get_draft_document($document_id);
+            }
+
 
 
 

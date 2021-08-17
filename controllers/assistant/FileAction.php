@@ -205,6 +205,40 @@ class FileAction
 
         return $debugger;
     }
+
+    function file_copier($file_name,$prefix=''){
+        if (!$file_name){
+            throw new Exception('file name empty');
+        }
+
+        $directory = "media/images/".date("Y/m/d");
+        $date_root = PROJECT_ROOT.$directory;
+        if (!file_exists($date_root)){
+            $status = mkdir($date_root,0777,true);
+            if (!$status){
+                throw new Exception("Folder not created");
+            }
+        }
+
+        $explode_path_name = explode("/",$file_name);
+        $just_file_name = $explode_path_name[count($explode_path_name) - 1] ?? '';
+        $explode_name = explode(".",$just_file_name);
+
+        $name_array = array();
+        $extension = $explode_name[count($explode_name) - 1];
+//        for($i = 0 ; $i <= count($explode_name) - 2 ; $i++){
+//            $name_array[] = $explode_name[$i];
+//        }
+        $name_array[] = uniqid();
+        $name_array[] = ".";
+        $name_array[] = $extension;
+        $new_name = join("",$name_array);
+        $destination = $directory."/".$new_name;
+        if (!copy(PROJECT_ROOT.$file_name,PROJECT_ROOT.$destination)){
+            throw new Exception('Copy failed');
+        }
+        return $destination;
+    }
     function file_deleter($file_name){
         $result = true;
         $default_images = $this->default_image("",true);
