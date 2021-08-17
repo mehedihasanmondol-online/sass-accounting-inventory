@@ -136,5 +136,16 @@ class Document
         ));
     }
 
+    public function delete($document_id){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "active" => 2
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
 
 }

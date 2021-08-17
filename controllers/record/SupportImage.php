@@ -70,4 +70,16 @@ class SupportImage
 
         return $debugger;
     }
+
+    public function change_support_id($old_id,$new_id){
+        $this->assistant->crud->modifier("support_images","where support_id = :old_support_id",array(
+            "updates" => array(
+                "support_id" => $new_id
+            ),
+            "condition_data" => array(
+                ":old_support_id" => $old_id
+            )
+        ));
+    }
+
 }

@@ -2791,54 +2791,8 @@
             return $return_object;
         }
         function draft_to_invoice(){
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-            $common = $this->common;
-            $validation = $this->validator->draft_to_invoice_info_validator();
-            if (!$validation['status']){
-                $messages = $validation['messages'];
-                $errors = $validation['errors'];
-                $return_object['errors'] = $errors;
-                $return_object['messages'] = $messages;
-
-            }
-            else{
-                $draft_document_id = $_REQUEST['document_row_id'];
-                $draft_info = $this->common->retriever("documents","document_id","where id = :id and active != :delete",array(
-                    ":delete" => 2,
-                    ":id" => $draft_document_id,
-                ));
-                if (!$draft_info){
-                    $return_object['messages'][] = "No more available";
-                    return $return_object;
-                }
-                $_REQUEST['document_type'] = "invoice";
-                $_REQUEST['type_option'] = "cash_sale";
-                $add_invoice = $this->add_invoice_bill();
-                if (!$add_invoice['status']){
-                    $return_object = $common->merge_return_objects($return_object,$add_invoice);
-                }
-                else{
-                    $return_object['status'] = 1;
-                    $invoice_document_row_id = $add_invoice['data']['id'];
-                    /// draft support document as invoice support document
-                    try{
-
-                        $update = $common->modifier("support_images","support_id = :invoice_document_row_id where support_id = :draft_document_row_id",array(
-                            ":invoice_document_row_id" => $invoice_document_row_id,
-                            ":draft_document_row_id" => $draft_document_id,
-                        ));
-                        $document_deleter = $this->other->document_deleter($draft_info['document_id'],"cash_sale_draft");
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-
-                }
-            }
-            return $return_object;
+            $request_instance = new SaleDraft();
+            return $request_instance->draft_to_sale()->conclusion();
         }
 
         function item_promotion_adjustment(){

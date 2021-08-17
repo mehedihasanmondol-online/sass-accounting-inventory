@@ -53,5 +53,6 @@ class DocumentView extends Document {
         $this->creator_id = "documents.creator_id";
         $this->receiver_id = "documents.receiver_id";
         $this->member_id = "documents.member_id";
+        $this->active = "documents.active";
     }
 }

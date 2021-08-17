@@ -4815,6 +4815,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
         };
     }
+
     Models.custom_selectize(default_options.element,{
 
         plugins,
