@@ -279,28 +279,30 @@
                 <i class="md-icon material-icons">&#xE161;</i>
             </div>
             <h4 class="document-heading">{{document_type_option_name}}</h4>
-        </div>
-        <div class="md-card-content large-padding">
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-7-10"></div>
-                <div class="uk-width-medium-3-10">
-                    <span class="uk-text-muted uk-text-small uk-text-italic">Total:</span>
-                    <p class="heading_b uk-text-success grand_total"><span></span> {{currency}}</p>
-                    <p class="uk-text-small uk-text-muted total_policy_reduce">Policy reduce: <span></span> {{currency}}</p>
-                    <p class="uk-text-small uk-text-muted net_payable_amount">Net payable amount: <span></span> {{currency}}</p>
+            <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
 
-                </div>
+        </div>
+        <div class="md-card-content large-padding" id="return-form-content">
+            <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
                 <div class="uk-width-medium-7-10">
-                    <label class="uk-form-label">{{document_name}}:</label>
                     <div class="uk-input-group">
-                        <span class="uk-input-group-addon"><i class="uk-input-group-icon material-icons">add_to_queue</i></span>
-                        <select name="invoice" class="invoice-chooser">
-                            <option value="">Choose {{document_name}}</option>
-                        </select>
+                        <span class="uk-input-group-addon">To:</span>
+                        <div>
+                            <select class="user-selector" name="receiver_id">
+                                {{#ifCond document_type '==' 'invoice'}}
+                                <option value="">Customer</option>
+                                {{/ifCond}}
+
+                                {{#ifCond document_type '==' 'bill'}}
+                                <option value="">Vendor</option>
+                                {{/ifCond}}
+
+                            </select>
+                        </div>
+                        <div class="user-info"></div>
                     </div>
                 </div>
                 <div class="uk-width-medium-3-10">
-                    <label class="uk-form-label">Issue date:</label>
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
                         <label>Select date</label>
@@ -311,23 +313,32 @@
             <div class="uk-grid uk-margin-large-top" data-uk-grid-margin>
                 <div class="uk-width-1-1">
                     <div id="form_document_services"></div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
                 </div>
             </div>
             <div class="uk-grid uk-margin-large-top" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
+                    <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
+
                 <div class="uk-width-medium-1-2">
-                    <label>Policy reduce (%)</label>
-                    <input name="policy_reduce" class="md-input" value="0">
-                </div>
-            </div>
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-2">
-                    <label>Note</label>
-                    <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
+                    <div>
+                        <label>Policy reduce (%)</label>
+                        <input name="policy_reduce" class="md-input" value="0">
+                    </div>
+                    <div class="uk-margin-top">
+                        <label>Note</label>
+                        <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
+                    </div>
+
 
                 </div>
             </div>
+
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="reset" class="md-btn md-btn-info">Cancel</button>
@@ -399,41 +410,99 @@
 
 <!-----------------------------------------services---------------------------------------------------------->
 <script id="document_form_template_services" type="document-template">
-    {{#each items}}
-        {{#ifCond @index '!==' 0}}<hr class="md-hr"> {{/ifCond}}
-        <div class="service-item" data-service-number="{{service_id}}">
+    {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{service_id}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
+            <p class="uk-text-large">{{service_id}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <input type="hidden" name="rate[]">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-1-10 uk-text-right">
-                    {{#calc @index '+' 1}}{{/calc}}.
+                <div class="uk-width-medium-3-10" >
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                        <option value="">Item</option>
+
+                    </select>
                 </div>
-                <div class="uk-width-medium-2-10">
-                    {{name}}
-                </div>
-                <div class="uk-width-medium-1-10">
-                    <label>quantity</label>
-                    <input type="text" class="md-input" name="before_quantity[]" value="{{quantity}}" readonly>
-                </div>
-                <div class="uk-width-medium-2-10">
-                    <label>Return QNT</label>
-                    <input type="text" class="md-input return-quantity"  name="quantity[]">
-                </div>
-                <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Item unit">
-                    <select class="document-return-service-unit" disabled >
-                        <option value="">Select unit</option>
-                        <option value="{{unit_id}}" selected>{{unit_name}}</option>
+                <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Challan id">
+                    <select name="challan_id[]" class="challan-id-selectize">
+                        <option value="">Challan id</option>
                     </select>
                 </div>
 
+
                 <div class="uk-width-medium-2-10">
-                    <label>Total</label>
-                    <input type="text" class="md-input" name="total[]" value="{{line_total}}" readonly>
+                    <label>Quantity</label>
+                    <input type="tel" class="md-input" name="quantity[]" >
+                    <span class="uk-text-small uk-text-muted">Returnable quantity : </span>
+                    <span class="uk-text-small uk-text-muted returnable-quantity">0</span>
                 </div>
 
-                <input type="hidden" name="item_id[]" value="{{item_id}}">
-                <input type="hidden" name="item_unit[]" value="{{unit_id}}">
-                <input type="hidden" name="rate[]" value="{{rate}}">
+
+                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit disabled" name="item_unit[]">
+                        <option value="">Unit</option>
+                    </select>
+                </div>
+
+                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
+                <div class="uk-width-medium-2-10">
+                    <label>Vat</label>
+                    <input type="text" class="md-input" name="vat[]" readonly>
+                </div>
+                {{/ifCond}}
+
+                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
+                <input type="hidden" name="vat[]" readonly>
+                {{/ifCond}}
+
+                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
+                <div class="uk-width-medium-3-10">
+                    <label>Commission</label>
+                    <input type="text" class="md-input" name="commission[]">
+                </div>
+                {{/ifCond}}
+                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
+                <input type="hidden" name="commission[]">
+                {{/ifCond}}
+
+                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
+                <div class="uk-width-medium-2-10">
+                    <label>Total vat</label>
+                    <input type="text" class="md-input" name="total_vat[]" readonly/>
+                </div>
+                {{/ifCond}}
+                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
+                <input type="hidden" name="total_vat[]" readonly/>
+                {{/ifCond}}
+
+                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
+                <div class="uk-width-medium-3-10">
+                    <label>Total commission</label>
+                    <input type="text" class="md-input" name="total_commission[]" readonly/>
+                </div>
+                {{/ifCond}}
+                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
+                <input type="hidden"  name="total_commission[]" readonly/>
+                {{/ifCond}}
+
+                <div class="uk-width-medium-2-10">
+                    <label>Total</label>
+                    <input type="text" class="md-input" name="total[]" readonly/>
+                </div>
+
+
             </div>
         </div>
-    {{/each}}
+    </div>
 </script>
 
+<script type="user-template" class="user-template">
+    <div class="uk-text-small">{{name}}</div>
+    <div class="uk-text-small">{{address_line_1}}</div>
+    <div class="uk-text-small">{{address_line_2}}</div>
+    <p class="uk-text-small uk-margin-bottom-remove">Location: {{area_name}}</p>
+    <div class="uk-text-small">Sales person: {{sales_person_name}}</div>
+    <div class="uk-text-small">Mobile: {{mobile}}</div>
+</script>

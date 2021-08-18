@@ -127,4 +127,63 @@ class DeliveryChallanItem
 
     }
 
+    public function get_returnable_items($receiver_id,$branch_item_id){
+
+        $exclude_document_ids = $_REQUEST['exclude_document_ids'] ?? '';
+        if (gettype($exclude_document_ids) != 'array'){
+            $exclude_document_ids = explode(",",$exclude_document_ids);
+        }
+        $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView());
+        $sql = " left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_challan_items.document_id 
+        left join documents as sale_document on sale_document.document_id = invoice_delivery_challans.document_id_of 
+        left join documents on documents.document_id = invoice_delivery_challan_items.document_id 
+        left join branch_items on branch_items.branch_item_id = invoice_delivery_challan_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
+        where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id = :branch_item_id and documents.branch_id = :branch_id 
+        
+        ";
+        $data = array(
+            ":receiver_id" => $receiver_id,
+            ":branch_item_id" => $branch_item_id,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+        );
+        if ($exclude_document_ids){
+            $join_document_ids = $this->assistant->crud->sql_in_maker($exclude_document_ids);
+            $sql .= " and invoice_delivery_challan_items.document_id not in($join_document_ids) ";
+        }
+        $sql .= ' having adjustable_quantity > 0 order by documents.time desc ';
+        $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
+        $item_ids = array();
+        $array_instance = new ArrayAction();
+        $unit_instance = new Unit($this->assistant->crud->connection);
+
+        foreach ($result as $index => $item){
+            $item_ids[] = $item['item_id'];
+        }
+
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
+
+        foreach ($result as $index => $item){
+            $delivery_challan_returnable_item = new \App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView();
+            foreach ($item as $key => $value){
+                $delivery_challan_returnable_item->$key = $value;
+            }
+            $delivery_challan_returnable_item->adjustable_quantity = $this->assistant->number->amount($delivery_challan_returnable_item->adjustable_quantity);
+            $delivery_challan_returnable_item->rate = $this->assistant->number->amount($delivery_challan_returnable_item->rate);
+            $delivery_challan_returnable_item->time = $this->assistant->time->text_date_time(TIME_FORMAT,$delivery_challan_returnable_item->time);
+
+            $delivery_challan_returnable_item_custom_property_view = new \App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableCustomPropertyView();
+
+            $delivery_challan_returnable_item_custom_property_view->selected_unit_adjustable_quantity = $unit_instance->item_unit_quantity($delivery_challan_returnable_item->adjustable_quantity,$delivery_challan_returnable_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(
+                "item_id" => $delivery_challan_returnable_item->item_id
+            ),true),$delivery_challan_returnable_item->default_unit_id);
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView(),$delivery_challan_returnable_item),get_object_vars($delivery_challan_returnable_item_custom_property_view));
+
+
+        }
+        return $result;
+    }
+
 }

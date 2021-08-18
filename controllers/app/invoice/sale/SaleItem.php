@@ -79,7 +79,7 @@ class SaleItem
             $sale_document_item_custom_view = new \App\SaleItem\Model\SaleItemDocumentCustomPropertyView();
 
             $sale_document_item_custom_view->adjustable_quantity = $this->assistant->number->amount($sale_document_item->flat_quantity + $sale_document_item->bonus_quantity - ( $sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity + $sale_document_item->delivered_bonus_quantity ));
-            if ($sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity and $sale_document_item->return_quantity < $sale_document_item->delivered_quantity + $sale_document_item->canceled_quantity + $sale_document_item->delivered_bonus_quantity){
+            if ($sale_document_item->delivered_quantity and $sale_document_item->return_quantity < $sale_document_item->delivered_quantity  + $sale_document_item->delivered_bonus_quantity){
                 $sale_document_item_custom_view->return_possibility = 1;
             }
 

@@ -87,6 +87,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"draft",
                                         resource_url:'templates/app/pages/parts/draft-sale-bill.html'
                                     },
+                                    {
+                                        type: "invoice",
+                                        option:"return",
+                                        resource_url:'templates/app/pages/parts/sale-bill-return.html'
+                                    },
+
 
 
 
@@ -1140,10 +1146,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
 
                                         }
+
                                         /// end manufacture condition
 
                                         // add sales return
-                                        else if($scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"){
+                                        else if($scope.doc_type === "invoice" && $scope.document_sub_type === "return"){
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                             };

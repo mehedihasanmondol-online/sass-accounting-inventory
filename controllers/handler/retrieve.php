@@ -5300,6 +5300,16 @@
 
             return $result;
         }
+
+        function returnable_items($receiver_id,$branch_item_id){
+            $debugger = new Debugger();
+            $request_instance = new DeliveryChallanItem();
+            $debugger->data = $request_instance->get_returnable_items($receiver_id,$branch_item_id);
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
         function bank_cashes($branch_id=""){
             $return_object = array(
                 "status" => 0,

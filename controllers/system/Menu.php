@@ -733,9 +733,9 @@ class Menu
 
             array(
                 "id" => 98,
-                "menu_name" => "Sales return",
+                "menu_name" => "Return",
                 "parent_id" => 95,
-                "link" => "invoice/sale_return",
+                "link" => "invoice/return",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
