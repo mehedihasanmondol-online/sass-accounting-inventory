@@ -107,6 +107,7 @@ class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
 }
 class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
     public $member_id = "documents.member_id";
+    public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
     public $item_id = "items.item_id";
     public $time = "documents.time";
     public $default_unit_id = "items.default_unit_id";

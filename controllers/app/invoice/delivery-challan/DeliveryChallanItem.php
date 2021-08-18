@@ -127,12 +127,18 @@ class DeliveryChallanItem
 
     }
 
-    public function get_returnable_items($receiver_id,$branch_item_id){
+    public function get_returnable_items($receiver_id,$branch_item_ids,$document_ids=array()){
 
         $exclude_document_ids = $_REQUEST['exclude_document_ids'] ?? '';
         if (gettype($exclude_document_ids) != 'array'){
             $exclude_document_ids = explode(",",$exclude_document_ids);
         }
+
+        if (gettype($branch_item_ids) != 'array'){
+            $branch_item_ids = explode(",",$branch_item_ids);
+        }
+        $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView());
         $sql = " left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_challan_items.document_id 
         left join documents as sale_document on sale_document.document_id = invoice_delivery_challans.document_id_of 
@@ -140,18 +146,23 @@ class DeliveryChallanItem
         left join branch_items on branch_items.branch_item_id = invoice_delivery_challan_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
-        where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id = :branch_item_id and documents.branch_id = :branch_id 
+        where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and documents.branch_id = :branch_id 
         
         ";
         $data = array(
             ":receiver_id" => $receiver_id,
-            ":branch_item_id" => $branch_item_id,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($exclude_document_ids){
             $join_document_ids = $this->assistant->crud->sql_in_maker($exclude_document_ids);
             $sql .= " and invoice_delivery_challan_items.document_id not in($join_document_ids) ";
         }
+
+        if ($document_ids){
+            $join_document_ids = $this->assistant->crud->sql_in_maker($document_ids);
+            $sql .= " and invoice_delivery_challan_items.document_id in($join_document_ids) ";
+        }
+
+        
         $sql .= ' having adjustable_quantity > 0 order by documents.time desc ';
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
         $item_ids = array();
@@ -184,6 +195,15 @@ class DeliveryChallanItem
 
         }
         return $result;
+    }
+
+    public function item_return_increment($flat_quantity,$branch_item_id,$document_id){
+        return $this->assistant->crud->modifier("invoice_delivery_challan_items","return_quantity = return_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":document_id" => $document_id
+        ));
+
     }
 
 }

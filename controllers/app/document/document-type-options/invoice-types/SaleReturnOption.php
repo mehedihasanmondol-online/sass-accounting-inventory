@@ -15,7 +15,7 @@ class SaleReturnOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("item",8);
-            $this->add_element("fine",10);
+            $this->add_element("policy reduce",10);
             $this->add_element("payment",11,'secondary_account');
             $this->add_element("round amount",12);
         }
