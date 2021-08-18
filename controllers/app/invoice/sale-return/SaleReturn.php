@@ -35,11 +35,131 @@ class SaleReturn
 
     }
 
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
+
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnBasicView());
+        $sql = "left join documents on documents.document_id = invoice_sale_returns.document_id 
+        left join customers on customers.user_id = documents.receiver_id 
+        
+        where documents.active != :delete ";
+        $data = array(
+            ":delete" => 2
+        );
+        if ($document_id){
+            $sql .= ' and invoice_sale_returns.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
+
+        if ($limit and !$document_id){
+            $sql .= " order by invoice_sale_returns.id desc limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_sale_returns",$columns,$sql,$data,$multiple_result);
+
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            }
+        }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    public function get_basic($document_id){
+        return $this->get_list(array("document_id" => $document_id),1)->data;
+    }
+
+    public function get_return_document($document_id){
+
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_sale_returns.document_id 
+        left join branches on branches.branch_id = documents.branch_id 
+       
+        left join customers on customers.user_id = documents.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
+        
+        left join checked_documents on checked_documents.document_id = invoice_sale_returns.document_id 
+        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
+        where invoice_sale_returns.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $return_document = new \App\SaleReturn\Model\SaleReturnDocumentView();
+
+
+        foreach ($this->assistant->crud->retriever("invoice_sale_returns",$columns,$sql,$data) as $key => $value){
+            $return_document->$key = $value;
+        }
+
+
+        $return_document_custom_property_view = new \App\SaleReturn\Model\SaleReturnCustomPropertyView();
+        $array_instance = new ArrayAction();
+        $invoice_instance = new InvoiceType();
+        $support_image_instance = new SupportImage($this->assistant->crud->connection);
+        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+        $filter = $array_instance->query_in_array($invoice_instance->options,array(
+            "id" => $return_document->document_type_option
+        ));
+
+        if ($filter){
+            $return_document_custom_property_view->document_type_option_name = $filter['name'];
+        }
+        if ($return_document->document_id){
+            $return_document->round_amount = $this->assistant->number->amount($return_document->round_amount,2);
+            $return_document->grand_total = $this->assistant->number->amount($return_document->grand_total,2);
+            $return_document->net_payable_amount = $this->assistant->number->amount($return_document->net_payable_amount);
+            $return_document->total_policy_reduce = $this->assistant->number->amount($return_document->total_policy_reduce,2);
+            $return_document->policy_reduce = $this->assistant->number->amount($return_document->policy_reduce);
+
+            $return_document_custom_property_view->different_date = 0;
+            $return_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$return_document->time);
+            $return_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$return_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$return_document->time) != $this->assistant->time->text_date_time("Y-m-d",$return_document->issue_date)){
+                $return_document_custom_property_view->different_date = 1;
+                $return_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$return_document->time);
+
+            }
+
+            $return_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $return_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$return_document->issue_date);
+
+            $return_document_custom_property_view->items = $return_item_instance->get_return_items($document_id);
+            $return_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+            if ($return_document_custom_property_view->support_images){
+                $return_document_custom_property_view->support_image_available = 1;
+            }
+
+
+
+        }
+
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view));
+
+
+    }
+
+
     public function create(){
         //save return
         $this->assistant->crud->creator("invoice_sale_returns",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
+
 
     public function form_data_validation(){
         $debugger_instance = new Debugger();
@@ -105,7 +225,7 @@ class SaleReturn
         $line_total_data['rate'] = $item['rate'];
         $line_total_data['quantity'] = $item['quantity'];
         $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->item_units,array(
+            $array_instance->query_in_array($this->items_units,array(
                 "item_id" => $item['item_id']
             ),true),
             $item['default_unit_id']
@@ -232,6 +352,7 @@ class SaleReturn
             $sale_return_item_instance->flat_quantity = $item['flat_quantity'];
             $sale_return_item_instance->unit_id = $item['unit_id'];
             $sale_return_item_instance->line_total = $item['line_total'];
+            $sale_return_item_instance->challan_id = $item['challan_id'];
             $sale_return_item_instance->create();
 
             /// return quantity increment in sale items,challan item
@@ -319,7 +440,12 @@ class SaleReturn
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
-                
+                // save document profs
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
+
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -331,6 +457,10 @@ class SaleReturn
             });
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
+        }
+
+        if ($debugger_instance->status){
+            $debugger_instance->data = $this->get_basic($this->document_id);
         }
 
 

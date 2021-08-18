@@ -151,6 +151,7 @@ class DeliveryChallanItem
         ";
         $data = array(
             ":receiver_id" => $receiver_id,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($exclude_document_ids){
             $join_document_ids = $this->assistant->crud->sql_in_maker($exclude_document_ids);

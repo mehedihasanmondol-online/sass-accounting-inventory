@@ -11,7 +11,6 @@ namespace App\SaleReturn\Model;
 trait SaleReturnTrait{
     public $id = "";
     public $document_id = "";
-    public $document_id_of = "";
     public $issue_date = "";
     public $net_payable_amount = "";
     public $round_amount = "";
@@ -61,8 +60,6 @@ class SaleReturnView extends SaleReturn {
 
 class SaleReturnDocumentView extends SaleReturnView {
     public $member_id = "documents.member_id";
-    public $sale_member_id = "challan_document.member_id as challan_member_id";
-    public $memo_number = "invoice_sales.memo_number";
     public $branch_name = "branches.name as branch_name";
     public $time = "documents.time";
     public $document_type = "documents.type as document_type";
@@ -74,8 +71,6 @@ class SaleReturnDocumentView extends SaleReturnView {
     public $receiver_address = "customers.address as receiver_address";
     public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
 
-    public $sale_person_name = "sale_person_info.name as sale_person_name";
-    public $sale_person_mobile = "sale_person_profile.mobile as sale_person_mobile";
 
     public $creator_user_name = "case when creator_profile.id is null then '' else creator_profile.name end as creator_user_name";
     public $creator_user_signature = "case when creator_profile.id is null then '' else creator_profile.signature end as creator_user_signature";
@@ -83,7 +78,7 @@ class SaleReturnDocumentView extends SaleReturnView {
 
 }
 
-class DeliveryChallanCustomPropertyView{
+class SaleReturnCustomPropertyView{
     public $document_type_option_name = "";
     public $print_date = "";
     public $document_time = "";
@@ -94,4 +89,18 @@ class DeliveryChallanCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $date_format_issue_date = "";
+}
+
+
+class SaleReturnBasicView extends SaleReturn {
+    public $company_name = "customers.company_name as receiver_name";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $check_status = "documents.check_status";
+    public $payment_status = "documents.payment_status";
+    public $type_option = "documents.type_option";
+    public function __construct()
+    {
+        $this->document_id = "invoice_sale_returns.document_id";
+    }
 }

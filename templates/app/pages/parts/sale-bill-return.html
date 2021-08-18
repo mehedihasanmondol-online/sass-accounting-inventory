@@ -28,7 +28,7 @@
 
         </div>
         <h3 class="md-card-toolbar-heading-text large" id="document_name">
-            {{type_option_name}} {{member_id}}
+            {{document_type_option_name}} {{member_id}}
         </h3>
     </div>
     <div class="md-card-content invoice_content print_bg">
@@ -37,18 +37,17 @@
                 <div class="uk-margin-medium-bottom">
 
                     <address>
-                        <p><strong>{{receiver_bangla_company_name}}</strong></p>
-                        <p>{{receiver_name}}</p>
-                        <p>{{receiver_address_line_1}}</p>
-                        <p>{{receiver_address_line_2}}</p>
-                        <p>{{receiver_mobile}}</p>
+                        <p><strong>{{receiver_company_bangla_name}}</strong></p>
+                        <p>{{receiver_contact_person}}</p>
+                        <p>{{receiver_address_in_english}}</p>
+                        <p>{{receiver_mobile_number}}</p>
                     </address>
                 </div>
             </div>
             <div class="uk-width-small-1-5 uk-padding-remove">
                 <h3 class="document-type-heading uk-text-center uk-margin-remove">
                     <span class="">
-                        {{type_option_name}}
+                        {{document_type_option_name}}
                     </span>
                     <br>
                     {{#ifCond authorized '==' 0}}
@@ -75,38 +74,23 @@
                 <div class="uk-hidden visible-print">
                     <span class="uk-text-muted uk-text-bold">Print time:</span> {{print_date}}
                 </div>
+                {{#if different_date}}
                 <div>
-                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_date}}
+                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
                 </div>
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Issue date:</span> {{issue_date}}
+                </div>
+                {{else}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
+                </div>
+                {{/if}}
+
                 <div class="uk-text-bold">
-                    <span class="uk-text-muted ">{{type_option_name}}:</span> {{member_id}}
+                    <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
                 </div>
-                <div class="">
-                    <span class="uk-text-muted uk-text-bold">Sales invoice:</span> {{invoice_number}}
-                </div>
-                {{#ifCond memo_number '!==' ''}}
-                <div class="">
-                    <span class="uk-text-muted uk-text-bold">Memo number:</span> {{memo_number}}
-                </div>
-                {{/ifCond}}
 
-
-
-                {{#ifCond current_document_type '==' 'invoice'}}
-                <div>
-                    <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sales_person_name}}
-
-                </div>
-                <div>
-                    <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sales_person_mobile}}
-                </div>
-                {{/ifCond}}
-
-                {{#ifCond coordinator_names '!==' ''}}
-                <div>
-                    <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}
-                </div>
-                {{/ifCond}}
 
             </div>
             <div class="uk-width-medium-1-1 hidden-print uk-margin-top-remove uk-text-center">
@@ -124,6 +108,7 @@
                             <th>Sl</th>
                             <th>Item name</th>
                             <th>Brand</th>
+                            <th class="">Challan</th>
                             <th class="">Return Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
@@ -132,17 +117,13 @@
                     <tbody>
                     {{#each items}}
                     <tr class="uk-table-middle">
-                        <td>{{sl}}. </td>
+                        <td>{{calc @index '+' 1}}. </td>
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
-                            {{#ifCond remarks '!==' ''}}
-                                <p class="uk-margin-top-remove uk-margin-bottom-remove">
-                                    Remarks:  {{remarks}}
-                                </p>
-                            {{/ifCond}}
                         </td>
 
-                        <td>{{brand_name}}</td>
+                        <td>{{brand}}</td>
+                        <td>{{challan_member_id}}</td>
                         <td>{{quantity}} {{unit_name}}</td>
                         <td>{{rate}} </td>
                         <td class="uk-text-right">{{line_total}} </td>
@@ -193,7 +174,7 @@
                     {{#ifCond total_policy_reduce '>' 0}}
                     <tr>
                         <td>Policy reduce:</td>
-                        <td class="uk-text-right">{{policy_reduce}}</td>
+                        <td class="uk-text-right">{{policy_reduce}}%</td>
                     </tr>
                     <tr>
                         <td>Total policy reduce:</td>
@@ -278,7 +259,7 @@
             <div class="md-card-toolbar-actions">
                 <i class="md-icon material-icons">&#xE161;</i>
             </div>
-            <h4 class="document-heading">{{document_type_option_name}}</h4>
+            <h4 class="document-heading">{{document_document_type_option_name}}</h4>
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
 
         </div>
@@ -355,7 +336,7 @@
             <div class="md-card-toolbar-actions">
                 <i class="md-icon material-icons">&#xE161;</i>
             </div>
-            <h4 class="document-heading">Edit {{type_option_name}} {{member_id}}</h4>
+            <h4 class="document-heading">Edit {{document_type_option_name}} {{member_id}}</h4>
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
 
         </div>
