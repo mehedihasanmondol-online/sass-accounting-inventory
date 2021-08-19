@@ -48,9 +48,10 @@ class SaleReturn
         $sql = "left join documents on documents.document_id = invoice_sale_returns.document_id 
         left join customers on customers.user_id = documents.receiver_id 
         
-        where documents.active != :delete ";
+        where documents.active != :delete and documents.branch_id = :branch_id";
         $data = array(
-            ":delete" => 2
+            ":delete" => 2,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_sale_returns.document_id = :document_id ';

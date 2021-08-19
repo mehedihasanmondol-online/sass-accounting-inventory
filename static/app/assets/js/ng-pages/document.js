@@ -968,7 +968,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                                 }
                                                                 else{
-                                                                    Models.notify("User wise data undefined");
+                                                                    // Models.notify("User wise data undefined");
                                                                 }
                                                             }
 

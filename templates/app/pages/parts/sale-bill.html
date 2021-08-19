@@ -695,7 +695,7 @@
                             </div>
                             <div class="uk-width-medium-2-10 info-buttons uk-text-center">
                                 <div class="md-btn-group uk-margin-small-top changed-view-type" data-uk-button-radio="{target:'.md-btn'}">
-                                    {{#if delivery_items.length}}
+                                    {{#if delivered_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="delivered">Delivered</button>
                                     {{/if}}
                                     {{#if undelivered_items.length}}
@@ -704,10 +704,14 @@
                                     {{#if return_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="returned">Returned</button>
                                     {{/if}}
-                                    {{#if delivery_change_new_items.length}}
-                                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="changed">Changed</button>
+                                    {{#if change_in_items.length}}
+                                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="change_in">Change in</button>
                                     {{/if}}
-                                    {{#if undelivered_cancel_items.length}}
+                                    {{#if change_out_items.length}}
+                                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="change_out">Change out</button>
+                                    {{/if}}
+
+                                    {{#if cancel_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="undelivered_cancel">Canceled</button>
                                     {{/if}}
 
@@ -735,13 +739,13 @@
                                         </thead>
                                         <tbody>
 
-                                        {{#each delivery_items}}
+                                        {{#each delivered_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/delivery_challan/{{document_id}}">{{document_member_id}}</a></td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/challan/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
                                             <td>{{brand}}</td>
-                                            <td>{{selected_unit_flat_quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
                                         </tr>
                                         {{/each}}
 
@@ -760,7 +764,7 @@
                                             <th>Item</th>
                                             <th>Brand</th>
                                             <th>Qnt</th>
-                                            <th>Remarks</th>
+                                            <!--<th>Remarks</th>-->
                                         </tr>
 
                                         </thead>
@@ -769,11 +773,11 @@
                                         {{#each return_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/sale_return/{{document_id}}">{{member_id}}</a></td>
-                                            <td>{{item_name}}</td>
-                                            <td>{{brand_name}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/return/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{name}}</td>
+                                            <td>{{brand}}</td>
                                             <td>{{quantity}} {{unit_name}}</td>
-                                            <td>{{remarks}}</td>
+                                            <!--<td>{{remarks}}</td>-->
                                         </tr>
                                         {{/each}}
                                         {{/ifCond}}
@@ -794,9 +798,9 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <!--changed items-->
+                                <!--change in items-->
                                 {{#ifCond document_type '==' '1'}}
-                                <div class="changed-items-table uk-hidden">
+                                <div class="change-in-items-table uk-hidden">
                                     <table class="uk-table">
                                         <thead>
                                         <tr>
@@ -810,12 +814,12 @@
                                         </thead>
                                         <tbody>
 
-                                        {{#each delivery_change_new_items}}
+                                        {{#each change_in_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/delivery_change/{{document_id}}">{{member_id}}</a></td>
-                                            <td>{{item_name}}</td>
-                                            <td>{{brand_name}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{item}}</td>
+                                            <td>{{brand}}</td>
                                             <td>{{quantity}} {{unit_name}}</td>
                                         </tr>
                                         {{/each}}
@@ -823,6 +827,37 @@
                                     </table>
                                 </div>
                                 {{/ifCond}}
+
+                                <!--change out items-->
+                                {{#ifCond document_type '==' '1'}}
+                                <div class="change-out-items-table uk-hidden">
+                                    <table class="uk-table">
+                                        <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Doc ID</th>
+                                            <th>Item</th>
+                                            <th>Brand</th>
+                                            <th>Qnt</th>
+                                        </tr>
+
+                                        </thead>
+                                        <tbody>
+
+                                        {{#each change_out_items}}
+                                        <tr>
+                                            <td>{{time}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{item}}</td>
+                                            <td>{{brand}}</td>
+                                            <td>{{quantity}} {{unit_name}}</td>
+                                        </tr>
+                                        {{/each}}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                {{/ifCond}}
+
                                 <!--undelivered items-->
                                 {{#if undelivered_available}}
                                     {{#ifCond document_type '==' '1'}}
@@ -844,7 +879,7 @@
 
                                             <tr>
                                                 <td>{{time}}</td>
-                                                <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cash_sale/{{document_id}}">{{document_member_id}}</a></td>
+                                                <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered/{{document_id}}">{{document_member_id}}</a></td>
                                                 <td>{{name}}</td>
                                                 <td>{{brand}}</td>
                                                 <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
@@ -874,12 +909,12 @@
                                         </thead>
                                         <tbody>
 
-                                        {{#each undelivered_cancel_items}}
+                                        {{#each cancel_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered_cancel/{{document_id}}">{{member_id}}</a></td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/cancel/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            <td>{{brand_name}}</td>
+                                            <td>{{brand}}</td>
                                             <td>{{quantity}} {{unit_name}}</td>
                                         </tr>
                                         {{/each}}
@@ -909,7 +944,7 @@
                     {{/if}}
                     <div class="uk-width-medium-7-10 hidden-print">
 
-                        <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
+                        <!--<h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>-->
                         <div class="">
                             <ul class="md-list md-list-addon">
                                 {{#each activities}}

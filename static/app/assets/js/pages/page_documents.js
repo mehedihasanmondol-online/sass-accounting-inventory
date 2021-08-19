@@ -3665,7 +3665,7 @@ altair_documents  = {
 
                     $(".changed-view-type button").click(function (e) {
                         function all_close() {
-                            $(".delivered-items-table,.returned-items-table,.changed-items-table,.undelivered-items-table,.undelivered-cancel-items-table").addClass("uk-hidden");
+                            $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table").addClass("uk-hidden");
                         }
                         let type = $(this).attr("data-type");
                         if (type === 'delivered'){
@@ -3676,10 +3676,15 @@ altair_documents  = {
                             all_close();
                             $(".returned-items-table").removeClass("uk-hidden");
                         }
-                        else if (type === 'changed'){
+                        else if (type === 'change_in'){
                             all_close();
-                            $(".changed-items-table").removeClass("uk-hidden");
+                            $(".change-in-items-table").removeClass("uk-hidden");
                         }
+                        else if (type === 'change_out'){
+                            all_close();
+                            $(".change-out-items-table").removeClass("uk-hidden");
+                        }
+
                         else if (type === 'undelivered'){
                             all_close();
                             $(".undelivered-items-table").removeClass("uk-hidden");

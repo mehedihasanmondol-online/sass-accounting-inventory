@@ -55,4 +55,41 @@ class UndeliveredCancelItem
         return $result;
 
     }
+
+    public function get_sale_cancel_items($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemSaleDocumentView());
+        $sql = " left join branch_items on branch_items.branch_item_id = invoice_undelivered_cancel_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join item_units on item_units.id = invoice_undelivered_cancel_items.unit_id  
+        
+        left join invoice_undelivered_cancel_records on invoice_undelivered_cancel_records.document_id = invoice_undelivered_cancel_items.document_id 
+        left join invoice_sales on invoice_undelivered_cancel_records.document_id_of = invoice_sales.document_id  
+        
+        left join documents on documents.document_id = invoice_undelivered_cancel_items.document_id 
+        where invoice_sales.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+        $result = $this->assistant->crud->retriever("invoice_undelivered_cancel_items",$columns,$sql,$data,true);
+
+        foreach ($result as $index => $item){
+            $cancel_document_item = new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemSaleDocumentView();
+            foreach ($item as $key => $value){
+                $cancel_document_item->$key = $value;
+            }
+            $cancel_document_item->time = $this->assistant->time->text_date_time(TIME_FORMAT,$cancel_document_item->time);
+            $cancel_document_item->line_total = $this->assistant->number->amount($cancel_document_item->line_total,2);
+            $cancel_document_item->rate = $this->assistant->number->amount($cancel_document_item->rate,2);
+
+            $cancel_document_item->quantity = $this->assistant->number->amount($cancel_document_item->quantity);
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleUndeliveredCancelItem\Model\SaleUndeliveredCancelItemSaleDocumentView(),$cancel_document_item));
+
+        }
+
+        return $result;
+
+    }
+
 }

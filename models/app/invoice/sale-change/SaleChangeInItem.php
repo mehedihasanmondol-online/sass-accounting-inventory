@@ -71,3 +71,7 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
 
     }
 }
+class SaleChangeInItemSaleDocumentView extends SaleChangeInItemDocumentView {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+}

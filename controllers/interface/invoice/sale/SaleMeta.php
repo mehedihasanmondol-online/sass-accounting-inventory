@@ -13,9 +13,15 @@ class SaleMeta
 
 class SaleChangeViewMeta
 {
-    public $delivery_items = array();
+    public $delivered_items = array();
+    public $undelivered_items = array();
+    public $cancel_items = array();
+    public $return_items = array();
+    public $change_in_items = array();
+    public $change_out_items = array();
+
     public $undelivered_available = array();
     public $all_change_available = array();
-    public $undelivered_items = array();
+
 }
 

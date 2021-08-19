@@ -57,6 +57,8 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
     public $unit_name = "item_units.unit_name";
     public $name = "items.name";
     public $item_id = "items.item_id";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
     public $challan_member_id = "challan_document.member_id as challan_member_id";
@@ -72,4 +74,9 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
         $this->challan_id = "invoice_delivery_change_out_items.challan_id";
 
     }
+}
+
+class SaleChangeOutItemSaleDocumentView extends SaleChangeOutItemDocumentView {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
 }

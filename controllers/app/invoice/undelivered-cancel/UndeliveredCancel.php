@@ -53,9 +53,10 @@ class UndeliveredCancel
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
         left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
         
-        where documents.active != :delete ";
+        where documents.active != :delete and documents.branch_id = :branch_id";
         $data = array(
-            ":delete" => 2
+            ":delete" => 2,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_undelivered_cancel_records.document_id = :document_id ';

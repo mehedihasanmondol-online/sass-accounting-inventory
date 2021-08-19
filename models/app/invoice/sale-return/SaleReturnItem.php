@@ -54,6 +54,8 @@ class SaleReturnItemView extends SaleReturnItem {
 class SaleReturnItemDocumentView extends SaleReturnItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
     public $name = "items.name";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
@@ -71,5 +73,10 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
         $this->challan_id = "invoice_sale_return_items.challan_id";
 
     }
+}
+class SaleReturnItemSaleDocumentView extends SaleReturnItemDocumentView {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+
 }
 

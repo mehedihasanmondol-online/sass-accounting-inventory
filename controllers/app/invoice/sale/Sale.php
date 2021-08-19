@@ -163,9 +163,10 @@ class Sale
         left join customers on customers.user_id = documents.receiver_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
         left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
-        where documents.active != :delete ";
+        where documents.active != :delete and documents.branch_id = :branch_id ";
         $data = array(
-            ":delete" => 2
+            ":delete" => 2,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_sales.document_id = :document_id ';
@@ -204,12 +205,20 @@ class Sale
 
         $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
-        $change_view->delivery_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
+        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+        $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
+        $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
+        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+        $change_view->delivered_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
         $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
+        $change_view->return_items = $return_item_instance->get_sale_return_items($document_id);
+        $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
+        $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
+        $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
         if ($change_view->undelivered_items){
             $change_view->undelivered_available = 1;
         }
-        if ($change_view->delivery_items or $change_view->undelivered_items){
+        if ($change_view->delivered_items or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items){
             $change_view->all_change_available = 1;
         }
 
