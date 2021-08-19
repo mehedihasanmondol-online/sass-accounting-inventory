@@ -1550,14 +1550,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end undelivered cancel condition
 
                                         /// edit return
-                                        else if ($scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"){
+                                        else if ($scope.document_sub_type === "return" || $scope.document_sub_type === "bill_return"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type,
-                                                    document_row_id:document_info.document_row_id,
+                                                    document_id:document_info.document_id,
                                                 }
                                             };
 
@@ -1576,6 +1576,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                         /// end cash sales condition
 
+                                        /// edit delivery change
+                                        else if ($scope.document_sub_type === "change"){
+                                            let document_info = $("#document_edit_form").data();
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type,
+                                                    document_id:document_info.document_id,
+                                                }
+                                            };
+
+                                            $scope.rootScope = $rootScope;
+                                            Models.request_sender($http,"update","edit_delivery_change",function (data) {
+                                                if (data.status){
+                                                    $timeout(function () {
+                                                        altair_documents.open_document($http,$scope,document_info.document_id);
+                                                    });
+
+                                                }
+                                                // console.log(data);
+
+                                            },[],other,$scope);
+
+                                        }
+                                        /// end delivery change condition
 
                                         /// edit recognition
                                         else if ($scope.document_sub_type === "sale_recognition" || $scope.document_sub_type === "stock_recognition" || $scope.document_sub_type === "stock_out_recognition"){
@@ -1658,32 +1684,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                         /// end damage out condition
 
-                                        /// edit delivery change
-                                        else if ($scope.document_sub_type === "delivery_change"){
-                                            let document_info = $("#document_edit_form").data();
-                                            let other = {
-                                                form_name:$(this).closest("form"),
-                                                data:{
-                                                    type_option:$scope.document_sub_type,
-                                                    document_type:$scope.doc_type,
-                                                    document_row_id:document_info.document_row_id,
-                                                }
-                                            };
 
-                                            $scope.rootScope = $rootScope;
-                                            Models.request_sender($http,"update","edit_delivery_change",function (data) {
-                                                if (data.status){
-                                                    $timeout(function () {
-                                                        altair_documents.open_document($http,$scope,document_info.document_id);
-                                                    });
-
-                                                }
-                                                // console.log(data);
-
-                                            },[],other,$scope);
-
-                                        }
-                                        /// end delivery change condition
 
 
                                         // delivery change add condition

@@ -675,8 +675,6 @@ class Sale
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'document_type' => 'required',
-            'type_option' => 'required',
             'document_id' => 'required',
             'labor_cost' => 'numeric|positive_number',
             'transport_cost' => 'numeric|positive_number',
