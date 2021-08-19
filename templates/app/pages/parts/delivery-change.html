@@ -8,18 +8,13 @@
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
                     <ul class="uk-nav">
-                        {{#if invoice_authorized}}
-                            {{#ifCond authorized '==' 0}}
-                                <li><a href="#" class="uk-text-info document-authorize" data-id={{document_row_id}}><i class="material-icons">done_outline</i> Authorize</a></li>
-                            {{/ifCond}}
-                        {{/if}}
                         <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Edit</a></li>
 
 
                         {{#if delete}}
                             <li><a href="#" class="uk-text-danger document-delete" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
-                        <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_row_id}}><i class="material-icons">done_all</i> Check</a></li>
+                        <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_id}}><i class="material-icons">done_all</i> Check</a></li>
 
                     </ul>
                 </div>

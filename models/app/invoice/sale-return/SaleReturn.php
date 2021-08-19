@@ -62,6 +62,7 @@ class SaleReturnDocumentView extends SaleReturnView {
     public $member_id = "documents.member_id";
     public $branch_name = "branches.name as branch_name";
     public $time = "documents.time";
+    public $check_status = "documents.check_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
     public $receiver_company_name = "customers.company_name as receiver_company_name";
@@ -70,6 +71,11 @@ class SaleReturnDocumentView extends SaleReturnView {
     public $receiver_mobile_number = "customer_profile.mobile as receiver_mobile_number";
     public $receiver_address = "customers.address as receiver_address";
     public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
+
+    public $check_user_name = "case when checked_profile.id is null then '' else checked_profile.name end as check_user_name";
+    public $check_user_signature = "case when checked_profile.id is null then '' else checked_profile.signature end as check_user_signature";
+    public $check_user_signature_switch = "case when checked_profile.id is null then 0 else checked_profile.signature_switch end as check_user_signature_switch";
+    public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
 
     public $creator_user_name = "case when creator_profile.id is null then '' else creator_profile.name end as creator_user_name";
