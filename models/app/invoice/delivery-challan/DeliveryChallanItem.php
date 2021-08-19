@@ -127,4 +127,27 @@ class DeliveryChallanItemReturnableCustomPropertyView {
     public $selected_unit_adjustable_quantity = 0;
 }
 
+class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
+    public $member_id = "documents.member_id";
+    public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
+    public $item_id = "items.item_id";
+    public $time = "documents.time";
+    public $default_unit_id = "items.default_unit_id";
+    public $unit_name = "item_units.unit_name";
+    public $adjustable_quantity = "(invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity) - invoice_delivery_challan_items.change_in_quantity  as adjustable_quantity";
+    public function __construct()
+    {
+        $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";
+        $this->document_id = "invoice_delivery_challan_items.document_id";
+        $this->quantity = "invoice_delivery_challan_items.quantity";
+        $this->unit_id = "invoice_delivery_challan_items.unit_id";
+        $this->rate = "invoice_delivery_challan_items.rate";
+    }
+}
+
+class DeliveryChallanItemChangeableCustomPropertyView {
+    public $selected_unit_adjustable_quantity = 0;
+}
+
+
 

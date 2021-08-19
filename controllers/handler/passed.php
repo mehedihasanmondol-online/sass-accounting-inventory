@@ -4856,6 +4856,12 @@
             return $request_instance->add()->conclusion();
         }
 
+        function add_invoice_bill_change(){
+            $request_instance = new SaleChange();
+            return $request_instance->add()->conclusion();
+        }
+
+
         function document_authorize($document_row_id){
             $return_object = array(
                 "status" => 0,

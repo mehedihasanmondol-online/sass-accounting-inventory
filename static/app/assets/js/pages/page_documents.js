@@ -325,6 +325,21 @@ altair_documents  = {
                         };
 
                     }
+
+                    else if($scope.document_sub_type === "change" ){
+                        let document_type_name = "Change";
+                        context = {
+                            currency:$scope.root.currency,
+                            current_date:$scope.current_date,
+                            document_type_option_name:$scope.document_type_option_name,
+                            logged_user_type:$scope.root.logged_user_type,
+                            document_type_name:document_type_name,
+                            document_name:document_type_name,
+                            document_type: $scope.doc_type,
+                        };
+
+                    }
+
                     else if($scope.document_sub_type === "distribution_bill"){
                         let document_type_name = "Bill";
                         context = {
@@ -412,6 +427,12 @@ altair_documents  = {
                     altair_documents.return_form_requirement($scope,$http);
 
                 }
+                else if ($scope.document_sub_type === "change"){
+                    // user
+                    altair_documents.change_form_requirement($scope,$http);
+
+                }
+
 
                 else if ($scope.document_sub_type === "damage_out"){
 
@@ -1134,6 +1155,20 @@ altair_documents  = {
                             Models.multiple_image_uploader().init();
 
                         }
+                        else if($scope.document_sub_type === "change"){
+                            $("#change-form-content").on("scroll",function () {
+                                let scrollTop=$(this).scrollTop();
+                                if (scrollTop > 150){
+                                    $(".document-fixed-total-amount").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $(".document-fixed-total-amount").addClass("uk-hidden");
+                                }
+                            });
+                            Models.multiple_image_uploader().init();
+
+                        }
+
                         else if($scope.document_sub_type === "distribution_bill"){
                             Models.custom_selectize(".bill-chooser",{
 
@@ -2529,6 +2564,228 @@ altair_documents  = {
 
         });
     },
+    change_form_requirement:function($scope,$http){
+        let change_calculation = Models.change_calculation($scope);
+
+        altair_documents.user_selectize($http,$scope);
+
+        let append_service = function() {
+            let $invoice_services = $document_form.find('#form_document_services');
+            let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
+
+            let context = {
+                service_id
+            };
+            let $document_form_template_services = $('#document_form_template_services');
+            let template = $document_form_template_services.html();
+            template = Handlebars.compile(template)(context);
+            let services = $invoice_services.append(template);
+            // invoice md inputs
+            if (!Models.fast_sale_mode()){
+                altair_md.inputs();
+                // invoice textarea autosize
+                altair_forms.textarea_autosize();
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+            }
+
+
+            if ($scope.doc_type === 'invoice' || $scope.doc_type === 'bill'  || $scope.doc_type === 'recognition' ){
+                let dropDownAnimation = true;
+                if (Models.fast_sale_mode()){
+                    dropDownAnimation = false;
+                }
+
+                Models.custom_selectize("#form_document_services .change-out-document-service-unit",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+                        if (value !== ""){
+                            change_calculation.calculation();
+                        }
+                    },
+
+                });
+
+                Models.custom_selectize("#form_document_services .change-in-document-service-unit",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+                        if (value !== ""){
+                            change_calculation.calculation();
+                        }
+                    },
+
+                });
+
+
+                Models.custom_selectize("#form_document_services .challan-id-selectize",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+                        let options = Models.get_list_from_selectize(this);
+                        let total_adjustable_quantity = 0;
+                        let unit_name = '';
+                        let unit_id = 0;
+                        let rate = 0;
+                        let document = Models.filter_in_array(options,{
+                            document_id:value
+                        });
+                        if (document){
+                            total_adjustable_quantity = document.selected_unit_adjustable_quantity;
+                            unit_name = document.unit_name;
+                            unit_id = document.unit_id;
+                            rate = document.rate;
+                        }
+
+                        $(this.$input).closest(".service-item").find(".changeable-quantity").text(total_adjustable_quantity+unit_name);
+                        $(this.$input).closest(".service-item").find("[name='change_in_rate[]']").val(rate);
+                        let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
+                        if (unit_selectize){
+                            unit_selectize.clearOptions();
+                            unit_selectize.addOption({
+                                label:unit_name,
+                                value:unit_id
+                            });
+                            unit_selectize.setValue(unit_id);
+                        }
+
+                    },
+                    sortField:false,
+                    render: {
+                        option: function(data, escape) {
+                            return  '<div class="option">' +
+                                '' + escape(data.label) +
+                                '<span class="uk-display-block item-brand-name">(' + escape(data.time) + ')</span>' +
+                                '</div>';
+                        },
+                        item: function(data, escape) {
+                            return '<div class="item">' +
+                                '' + escape(data.label) +
+                                '<span class="uk-display-block item-brand-name">(' + escape(data.time) + ')</span>' +
+                                '</div>';
+                        }
+                    },
+
+                });
+
+
+                let key_name = "branch_item";
+                $scope.http = $http;
+                Models.branch_item_finder($http,$scope.root,{
+                    key_name:key_name,
+                    element:".change-in-branch-item-finder",
+                    document_type:$scope.doc_type,
+                    dropDownAnimation:dropDownAnimation,
+                    shortcut_tooltip:false,
+                    onChange:function (value,instance) {
+                        let user_selectize = Models.get_selectize_instance(".user-selector");
+                        if (user_selectize){
+                            let user_id = user_selectize.getValue();
+                            if (user_id === ""){
+                                Models.notify("Select receiver first");
+                                Models.scroll_by_document_service('.user-selector');
+                                user_selectize.focus();
+                                instance.setValue("",'silent');
+                            }
+                            else{
+
+                                let service_item = $(instance.$input).closest(".service-item");
+                                let challan_selectize = Models.get_selectize_instance(service_item.find(".challan-id-selectize"));
+                                if (challan_selectize) {
+                                    challan_selectize.clearOptions();
+                                    if (value !== ""){
+                                        let exclude_document_ids = [];
+                                        for (let line_element of $(".service-item")){
+                                            let line_branch_item_id = $(line_element).find("select.change-in-document-service-name").val();
+                                            if (line_branch_item_id === value){
+                                                exclude_document_ids.push($(line_element).find("select.challan-id-selectize").val());
+                                            }
+                                        }
+                                        Models.request_sender($http,"get","changeable_items",function (response) {
+                                            if (response.status){
+
+                                                for(let item of response.data){
+                                                    item.label = item.member_id;
+                                                    item.value = item.document_id;
+                                                    challan_selectize.addOption(item);
+                                                }
+                                                if (response.data.length){
+                                                    challan_selectize.addItem(response.data[0].document_id);
+                                                }
+                                            }
+
+                                        },["'"+user_id+"'","'"+value+"'"],{
+                                            data:{
+                                                exclude_document_ids:exclude_document_ids
+                                            }
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },$scope);
+
+                Models.branch_item_finder($http,$scope.root,{
+                    key_name:key_name,
+                    element:".change-out-branch-item-finder",
+                    document_type:$scope.doc_type,
+                    dropDownAnimation:dropDownAnimation,
+                    shortcut_tooltip:false,
+                    stock_required:true,
+                    onChange:function (value,instance) {
+                        let list = Models.get_list_from_selectize(instance);
+                        // filter this item info
+                        let item_info = Models.custom_filter(list,"branch_item_id",value);
+                        let this_service = $(instance.$input).closest(".service-item");
+                        let this_unit_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-unit"));
+                        if (this_unit_selecter){
+                            if (item_info !== undefined){
+                                Models.item_units($http,item_info,function (units) {
+                                    //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                    this_unit_selecter.clearOptions();
+                                    this_unit_selecter.clearOptions();
+
+                                    let i=0;
+                                    for (let item of units){
+                                        item.label = item.unit_name;
+                                        item.value = item.id;
+                                        this_unit_selecter.addOption(item);
+                                        if (i===0){
+                                            this_unit_selecter.setValue(item.id,"silent");
+                                        }
+                                        i++;
+                                    }
+
+                                    setTimeout(function () {
+                                        if (value !== ""){
+                                            this_service.find("[name='change_out_quantity[]']").focus().select();
+                                        }
+                                        change_calculation.calculation();
+                                    },200);
+                                });
+
+                            }
+                        }
+                    }
+                },$scope);
+
+
+
+            }
+
+            return services;
+        };
+        append_service();
+        $('#document_form_append_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to invoice form
+            let service = append_service();
+            let new_service = service.find(".service-item:nth-last-of-type(1)");
+            let item_element = new_service.find(".document-service-name");
+
+        });
+    },
+
     append_required_stock_service: function($http,$scope,edit=false) {
         $rootScope = $scope.root;
         let $invoice_services = $document_form.find('#form_document_services');

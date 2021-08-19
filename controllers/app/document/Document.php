@@ -80,7 +80,7 @@ class Document
                 'id' => $document_type_option_id
             ));
             if ($type_option){
-                $name .= $type_option['name'];
+                $name .= " ".$type_option['name'];
             }
             $prefix = $string_instance->short_form_of_sentence($name);
         }

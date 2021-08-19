@@ -1194,116 +1194,6 @@ Models.transfer_bill_calculation = function ($scope,items=[],full_data=false) {
     return return_object;
 };
 
-Models.change_calculation = function ($scope,items=[],full_data=false) {
-    let return_object = {};
-    let document_info = $('#document_edit_form').data();
-    return_object.calculation = function () {
-        let total_transport_cost = 0;
-        let grand_total = 0;
-        let delivered_total = 0;
-        let net_payable_amount = 0;
-        let round_amount = 0;
-        let actual_total_price = 0;
-        $(".service-item").each(function () {
-            let service_item = $(this);
-            let item_info = service_item.data();
-            if (item_info.item_id !== "demo_item"){
-                let line_total_calculation = Models.transfer_item_line_total_calculation(item_info,$scope,service_item);
-                actual_total_price += line_total_calculation.line_total;
-            }
-        });
-
-        if (document_info.items !== undefined){
-            let items = document_info.items;
-
-            $(".decision-row").each(function () {
-                let service_item = $(this);
-                let checkbox = service_item.find("[type='checkbox']");
-                let item_id = checkbox.attr("data-item-id");
-                let check_status = checkbox.prop("checked");
-                let item_info = Models.filter_in_array(items,{item_id:item_id});
-                if (item_info && check_status){
-                    let next_change_row = service_item.next(".change-row");
-                    let rate = item_info.rate;
-                    let quantity = next_change_row.find("[name='change_quantity[]']").val();
-                    let line_total = rate * quantity;
-                    delivered_total += line_total;
-                    next_change_row.find("[name='total']").val(line_total);
-                }
-            });
-        }
-        else{
-            Models.notify("Items data undefined in preview element");
-        }
-
-
-        // total transport cost
-        let transport_cost_calculation = Models.transport_cost_calculation();
-        total_transport_cost = transport_cost_calculation.total;
-
-        // grand total
-        grand_total = actual_total_price - delivered_total;
-        grand_total = Models.amount(grand_total);
-
-        /// action for round figure of net payable amount
-        let round_info = Models.round(grand_total);
-        round_amount = round_info.round_amount;
-        net_payable_amount = round_info.amount;
-        let calculate_object = {
-            delivered_total:delivered_total,
-            changed_total:actual_total_price,
-            grand_total:grand_total,
-            net_payable_amount:net_payable_amount,
-            round_amount:round_amount,
-            due_day:0,
-            note:"",
-        };
-
-        $(".changed_total span").html(Models.number_conversion(calculate_object.changed_total,"e2b"));
-        $(".delivered_total span").html(Models.number_conversion(calculate_object.delivered_total,"e2b"));
-        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
-        $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
-
-        Models.update_inputs();
-        return calculate_object;
-    };
-
-    $("#page_content").on("keyup paste","#document_edit_form input",function (e) {
-        let selectize_parent = $(this).closest(".selectize-control");
-        if (!selectize_parent.length){
-            return_object.calculation();
-        }
-    });
-
-    $("#page_content").on("keyup paste","[name='change_quantity[]']",function () {
-        if (document_info.items !== undefined) {
-            let items = document_info.items;
-            let row_elem = $(this).closest(".change-row");
-            let prev_row= row_elem.prev("tr");
-            let checkbox = prev_row.find("[type='checkbox']");
-            let item_id = checkbox.attr("data-item-id");
-            let item_info = Models.filter_in_array(items,{item_id:item_id});
-            if (item_info){
-                let before_quantity = item_info.adjustable_quantity;
-                let current_quantity = $(this).val();
-                if (current_quantity > before_quantity){
-                    Models.notify("Not more thant "+before_quantity +" of "+item_info.name);
-                    $(this).val(before_quantity);
-                }
-                else if (current_quantity < 1 && current_quantity !== ''){
-                    Models.notify("Minimum 1"+" of "+item_info.name);
-                    $(this).val(1);
-                }
-
-            }
-        }
-
-
-    });
-
-    return return_object;
-};
-
 
 Models.receipt_calculation = function ($scope) {
     let return_object = {};
@@ -1914,7 +1804,7 @@ Models.return_calculation = function ($scope,items=[],full_data=false) {
                 let document = Models.filter_in_array(options,{document_id:challan_selectize.getValue()});
                 if (document){
                     let rate = document.rate;
-                    let quantity = service_item.find("[name='quantity[]']").val();
+                    let quantity = Number(service_item.find("[name='quantity[]']").val());
                     if (quantity > document.selected_unit_adjustable_quantity){
                         Models.notify("Too more adjustment");
                         service_item.find("[name='quantity[]']").val(0);
@@ -1978,6 +1868,92 @@ Models.return_calculation = function ($scope,items=[],full_data=false) {
 
     return return_object;
 };
+Models.change_calculation = function ($scope,items=[],full_data=false) {
+    let return_object = {};
+    let document_info = $('#document_edit_form').data();
+
+    return_object.calculation = function () {
+        let grand_total = 0;
+        let net_payable_amount = 0;
+        let round_amount = 0;
+        let change_in_actual_total_price = 0;
+        let change_out_actual_total_price = 0;
+
+        $(".service-item").each(function () {
+            let service_item = $(this);
+            let challan_selectize = Models.get_selectize_instance(service_item.find(".challan-id-selectize"));
+            if (challan_selectize){
+                let options = Models.get_list_from_selectize(challan_selectize);
+                let document = Models.filter_in_array(options,{document_id:challan_selectize.getValue()});
+                if (document){
+                    let change_in_rate = document.rate;
+                    let change_in_quantity = Number(service_item.find("[name='change_in_quantity[]']").val());
+                    if (change_in_quantity > document.selected_unit_adjustable_quantity){
+                        Models.notify("Too more adjustment");
+                        service_item.find("[name='change_in_quantity[]']").val(0);
+                        service_item.find("[name='change_in_quantity[]']").keyup();
+                        change_in_quantity = 0;
+                    }
+
+                    let change_in_line_total = change_in_rate * change_in_quantity;
+                    console.log(change_in_line_total);
+                    console.log(change_in_rate);
+                    console.log(change_in_quantity);
+                    change_in_actual_total_price += change_in_line_total;
+                    service_item.find("[name='change_in_total[]']").val(change_in_line_total);
+
+                    let change_out_rate = service_item.find("[name='change_out_rate[]']").val();
+                    let change_out_quantity = service_item.find("[name='change_out_quantity[]']").val();
+
+                    let change_out_line_total = change_out_rate * change_out_quantity;
+                    change_out_actual_total_price += change_out_line_total;
+                    service_item.find("[name='change_out_total[]']").val(change_out_line_total);
+
+
+                }
+
+            }
+
+        });
+
+
+        // grand total
+        grand_total = change_in_actual_total_price - change_out_actual_total_price;
+        grand_total = Models.amount(grand_total);
+
+        /// action for round figure of net payable amount
+        let round_info = Models.round(grand_total);
+        round_amount = round_info.round_amount;
+        net_payable_amount = round_info.amount;
+        let calculate_object = {
+            change_in_total:change_in_actual_total_price,
+            change_out_total:change_out_actual_total_price,
+            grand_total:grand_total,
+            net_payable_amount:net_payable_amount,
+            round_amount:round_amount,
+        };
+
+        $(".net_payable_amount span").html(Models.number_conversion(calculate_object.net_payable_amount,"e2b"));
+        $(".round_amount span").html(Models.number_conversion(calculate_object.round_amount,"e2b"));
+
+        Models.update_inputs();
+        return calculate_object;
+    };
+
+    $("#page_content").on("keyup paste","#document_edit_form input",function (e) {
+        let selectize_parent = $(this).closest(".selectize-control");
+        if (!selectize_parent.length){
+            return_object.calculation();
+        }
+    });
+
+    $("#page_content").on("keyup paste","[name='change_in_quantity[]'],[name='change_out_quantity[]'],[name='change_out_rate[]']",function () {
+        return_object.calculation();
+    });
+
+    return return_object;
+};
+
 Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_back=function () {}) {
     Models.get_document_save_users($rootScope,function (users) {
 

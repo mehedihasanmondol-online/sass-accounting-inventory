@@ -13,16 +13,16 @@ class DeliveryChangeOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("change item",13);
-            $this->add_element("change new item",15);
+            $this->add_element("change in item",13);
+            $this->add_element("change out item",15);
             $this->add_element("payment",17,'secondary_account');
             $this->add_element("collection",18,'secondary_account');
-            $this->add_element("customer round amount",19);
-            $this->add_element("company round amount",20);
+            $this->add_element("payment round amount",19);
+            $this->add_element("collection round amount",20);
         }
         else{
-            $this->add_element("change stock item",14);
-            $this->add_element("change stock new item",16);
+            $this->add_element("change in stock item",14);
+            $this->add_element("change out stock item",16);
         }
 
     }

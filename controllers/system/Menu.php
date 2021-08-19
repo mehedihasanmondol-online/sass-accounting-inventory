@@ -749,7 +749,7 @@ class Menu
                 "id" => 120,
                 "menu_name" => "Changes memo",
                 "parent_id" => 95,
-                "link" => "invoice/delivery_change",
+                "link" => "invoice/change",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",

@@ -148,6 +148,15 @@ class SaleItem
         ));
 
     }
+    public function item_change_increment($flat_quantity,$branch_item_id,$document_id){
+        return $this->assistant->crud->modifier("invoice_sale_items","changed_quantity = changed_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
+            ":flat_quantity" => $flat_quantity,
+            ":branch_item_id" => $branch_item_id,
+            ":document_id" => $document_id
+        ));
+
+    }
+
 
 
 }

@@ -1,0 +1,75 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/19/2021
+ * Time: 8:58 AM
+ */
+
+namespace App\SaleChangeOutItem\Model;
+
+
+trait SaleChangeOutItemTrait{
+    public $id = "";
+    public $document_id = "";
+    public $challan_id = "";
+    public $branch_item_id = "";
+    public $unit_id = "";
+    public $quantity = "";
+    public $flat_quantity = "";
+    public $rate = "";
+    public $line_total = "";
+
+}
+
+
+class SaleChangeOutItem
+{
+    use SaleChangeOutItemTrait;
+}
+
+class SaleChangeOutItemSchema implements \ModelInterface {
+    use SaleChangeOutItemTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class SaleChangeOutItemView extends SaleChangeOutItem {
+    public function __construct()
+    {
+        $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
+        $this->quantity = "invoice_delivery_change_out_items.quantity";
+        $this->unit_id = "invoice_delivery_change_out_items.unit_id";
+        $this->document_id = "invoice_delivery_change_out_items.document_id";
+    }
+}
+
+class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
+    public $brand = "brand_tag.tag as brand";
+    public $unit_name = "item_units.unit_name";
+    public $name = "items.name";
+    public $item_id = "items.item_id";
+    public $default_unit_id = "items.default_unit_id";
+    public $bangla_item_name = "items.bangla_item_name";
+    public $challan_member_id = "challan_document.member_id as challan_member_id";
+    public function __construct()
+    {
+        $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
+        $this->quantity = "invoice_delivery_change_out_items.quantity";
+        $this->unit_id = "invoice_delivery_change_out_items.unit_id";
+        $this->document_id = "invoice_delivery_change_out_items.document_id";
+        $this->flat_quantity = "invoice_delivery_change_out_items.flat_quantity";
+        $this->line_total = "invoice_delivery_change_out_items.line_total";
+        $this->rate = "invoice_delivery_change_out_items.rate";
+        $this->challan_id = "invoice_delivery_change_out_items.challan_id";
+
+    }
+}

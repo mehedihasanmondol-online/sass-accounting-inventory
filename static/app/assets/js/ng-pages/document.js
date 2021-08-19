@@ -92,10 +92,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"return",
                                         resource_url:'templates/app/pages/parts/sale-bill-return.html'
                                     },
-
-
-
-
+                                    {
+                                        type: "invoice",
+                                        option:"change",
+                                        resource_url:'templates/app/pages/parts/delivery-change.html'
+                                    },
 
                                 ];
                                 $scope.document_add_permission = 0;
@@ -1165,6 +1166,23 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             },[],other);
 
                                         }
+                                        // add change
+                                        else if($scope.doc_type === "invoice" && $scope.document_sub_type === "change"){
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                            };
+                                            Models.request_sender($http,"post","add_invoice_bill_change",function (data) {
+                                                if (data.status) {
+                                                    let new_document_data = data.data;
+                                                    $scope.rows.unshift(new_document_data);
+                                                    $timeout(function () {
+                                                        altair_documents.open_document($http, $scope);
+                                                    });
+                                                }
+                                            },[],other);
+
+                                        }
+
 
                                         // end sales return condition
                                         else if($scope.document_sub_type === "distribution_bill"){
