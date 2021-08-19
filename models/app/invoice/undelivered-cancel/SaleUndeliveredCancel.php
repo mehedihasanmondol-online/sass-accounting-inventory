@@ -65,6 +65,7 @@ class SaleUndeliveredCancelDocumentView extends SaleUndeliveredCancelView {
     public $memo_number = "invoice_sales.memo_number";
     public $branch_name = "branches.name as branch_name";
     public $time = "documents.time";
+    public $check_status = "documents.check_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
     public $receiver_company_name = "customers.company_name as receiver_company_name";
@@ -76,6 +77,12 @@ class SaleUndeliveredCancelDocumentView extends SaleUndeliveredCancelView {
 
     public $sale_person_name = "sale_person_info.name as sale_person_name";
     public $sale_person_mobile = "sale_person_profile.mobile as sale_person_mobile";
+
+    public $check_user_name = "case when checked_profile.id is null then '' else checked_profile.name end as check_user_name";
+    public $check_user_signature = "case when checked_profile.id is null then '' else checked_profile.signature end as check_user_signature";
+    public $check_user_signature_switch = "case when checked_profile.id is null then 0 else checked_profile.signature_switch end as check_user_signature_switch";
+    public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
+
 
     public $creator_user_name = "case when creator_profile.id is null then '' else creator_profile.name end as creator_user_name";
     public $creator_user_signature = "case when creator_profile.id is null then '' else creator_profile.signature end as creator_user_signature";

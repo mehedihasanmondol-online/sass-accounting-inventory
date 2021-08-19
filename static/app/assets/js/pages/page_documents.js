@@ -3019,7 +3019,7 @@ altair_documents  = {
 
 
                         if ($scope.document_sub_type === 'sale'){
-                            let calculator = Models.return_calculation($scope);
+                            let calculator = Models.cancel_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {
                                 let total_status = 0;
                                 $(".decision-row [type='checkbox']").each(function () {
@@ -3060,7 +3060,7 @@ altair_documents  = {
                 }, document_data);
 
                 $("[data-button-name='save_and_new']").addClass("uk-hidden");
-            },{remove_bonus_item:true},"undelivered_sale");
+            },{remove_bonus_item:true},"undelivered");
 
 
 
