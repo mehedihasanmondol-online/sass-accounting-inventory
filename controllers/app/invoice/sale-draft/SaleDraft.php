@@ -325,7 +325,7 @@ class SaleDraft
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $document_instance = new Document($this->assistant->crud->connection);
-                $document_instance->delete($this->document_id);
+                $document_instance->delete($document_id);
                 $transaction->status = 1;
 
 

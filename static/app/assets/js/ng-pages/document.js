@@ -1746,9 +1746,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 /// document delete
                                 $("#page_content").on("click",".document-delete",function () {
-                                    let document_id = $(this).attr("data-id");
+                                    let document_data = $('#document_edit_form').data();
+                                    let document_id = document_data.document_id;
                                     let other = {};
-                                    let document_data = $("#document_preview").data();
                                     if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
                                         if (document_data.sale_return){
                                             Models.notify("Delete not possible. Because return is available");
@@ -1831,9 +1831,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     else {
                                                         Models.notify("Delete row item not found");
                                                     }
-                                                    Models.document_delete_in_offline_by_response(Number(data.document_row_id), $rootScope);
                                                 }
-                                            }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'"]);
+                                            }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'","'" + $scope.doc_type + "'"]);
                                         });
 
                                     }

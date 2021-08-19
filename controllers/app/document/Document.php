@@ -100,6 +100,7 @@ class Document
         $this->type = $document_type_id;
         $this->type_option = $document_type_option_id;
         $this->time = $this->assistant->time->current_time_stamp();
+        $this->active = 1;
         $this->create();
 
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
