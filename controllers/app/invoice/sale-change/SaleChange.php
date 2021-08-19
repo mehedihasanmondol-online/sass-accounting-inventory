@@ -82,8 +82,8 @@ class SaleChange
 
     public function get_change_document($document_id){
 
-        $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnDocumentView());
-        $sql = " left join documents on documents.document_id = invoice_sale_returns.document_id 
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleChange\Model\SaleChangeDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_delivery_changes.document_id 
         left join branches on branches.branch_id = documents.branch_id 
        
         left join customers on customers.user_id = documents.receiver_id 
@@ -91,57 +91,59 @@ class SaleChange
         
         left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
         
-        left join checked_documents on checked_documents.document_id = invoice_sale_returns.document_id 
+        left join checked_documents on checked_documents.document_id = invoice_delivery_changes.document_id 
         left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
-        where invoice_sale_returns.document_id = :document_id";
+        where invoice_delivery_changes.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
 
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
-        $return_document = new \App\SaleReturn\Model\SaleReturnDocumentView();
+        $change_document = new \App\SaleChange\Model\SaleChangeDocumentView();
 
 
-        foreach ($this->assistant->crud->retriever("invoice_sale_returns",$columns,$sql,$data) as $key => $value){
-            $return_document->$key = $value;
+        foreach ($this->assistant->crud->retriever("invoice_delivery_changes",$columns,$sql,$data) as $key => $value){
+            $change_document->$key = $value;
         }
 
 
-        $return_document_custom_property_view = new \App\SaleReturn\Model\SaleReturnCustomPropertyView();
+        $change_document_custom_property_view = new \App\SaleChange\Model\SaleChangeCustomPropertyView();
         $array_instance = new ArrayAction();
         $invoice_instance = new InvoiceType();
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
-        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+        $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
+        $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
-            "id" => $return_document->document_type_option
+            "id" => $change_document->document_type_option
         ));
 
         if ($filter){
-            $return_document_custom_property_view->document_type_option_name = $filter['name'];
+            $change_document_custom_property_view->document_type_option_name = $filter['name'];
         }
-        if ($return_document->document_id){
-            $return_document->round_amount = $this->assistant->number->amount($return_document->round_amount,2);
-            $return_document->grand_total = $this->assistant->number->amount($return_document->grand_total,2);
-            $return_document->net_payable_amount = $this->assistant->number->amount($return_document->net_payable_amount);
-            $return_document->total_policy_reduce = $this->assistant->number->amount($return_document->total_policy_reduce,2);
-            $return_document->policy_reduce = $this->assistant->number->amount($return_document->policy_reduce);
+        if ($change_document->document_id){
+            $change_document->round_amount = $this->assistant->number->amount($change_document->round_amount,2);
+            $change_document->grand_total = $this->assistant->number->amount($change_document->grand_total,2);
+            $change_document->change_out_total = $this->assistant->number->amount($change_document->change_out_total,2);
+            $change_document->change_in_total = $this->assistant->number->amount($change_document->change_in_total,2);
+            $change_document->net_payable_amount = $this->assistant->number->amount($change_document->net_payable_amount);
 
-            $return_document_custom_property_view->different_date = 0;
-            $return_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$return_document->time);
-            $return_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$return_document->issue_date);
-            if ($this->assistant->time->text_date_time("Y-m-d",$return_document->time) != $this->assistant->time->text_date_time("Y-m-d",$return_document->issue_date)){
-                $return_document_custom_property_view->different_date = 1;
-                $return_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$return_document->time);
+            $change_document_custom_property_view->different_date = 0;
+            $change_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$change_document->time);
+            $change_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$change_document->issue_date);
+            if ($this->assistant->time->text_date_time("Y-m-d",$change_document->time) != $this->assistant->time->text_date_time("Y-m-d",$change_document->issue_date)){
+                $change_document_custom_property_view->different_date = 1;
+                $change_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$change_document->time);
 
             }
 
-            $return_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
-            $return_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$return_document->issue_date);
+            $change_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
+            $change_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$change_document->issue_date);
 
-            $return_document_custom_property_view->items = $return_item_instance->get_return_items($document_id);
-            $return_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
-            if ($return_document_custom_property_view->support_images){
-                $return_document_custom_property_view->support_image_available = 1;
+            $change_document_custom_property_view->change_in_items = $change_in_item_instance->get_change_in_items($document_id);
+            $change_document_custom_property_view->change_out_items = $change_out_item_instance->get_change_out_items($document_id);
+            $change_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+            if ($change_document_custom_property_view->support_images){
+                $change_document_custom_property_view->support_image_available = 1;
             }
 
 
@@ -149,7 +151,7 @@ class SaleChange
         }
 
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view));
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChange\Model\SaleChangeDocumentView(),$change_document),get_object_vars($change_document_custom_property_view));
 
 
     }

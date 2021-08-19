@@ -361,6 +361,11 @@
                     $request_instance = new SaleReturn();
                     $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "invoice" and $document_type_option == "change"){
+                    $request_instance = new SaleChange();
+                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                }
+
 
 
 
@@ -5298,6 +5303,11 @@
                 $request_instance = new SaleReturn();
                 $result = $request_instance->get_return_document($document_id);
             }
+            elseif ($document_type_option == "change" and $document_type == "invoice"){
+                $request_instance = new SaleChange();
+                $result = $request_instance->get_change_document($document_id);
+            }
+
 
 
 

@@ -102,6 +102,7 @@
         </div>
         <div class="uk-grid uk-margin-large-bottom">
             <div class="uk-width-medium-1-1">
+                <span>Change in </span>
                 <table class="uk-table">
                     <thead>
                         <tr class="uk-text-upper uk-text-bold">
@@ -109,13 +110,13 @@
                             <th>Item name</th>
                             <th>Brand</th>
                             <th class="">Challan</th>
-                            <th class="">Return Quantity</th>
+                            <th class="">Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
                         </tr>
                     </thead>
                     <tbody>
-                    {{#each items}}
+                    {{#each change_in_items}}
                     <tr class="uk-table-middle">
                         <td>{{calc @index '+' 1}}. </td>
                         <td>
@@ -132,10 +133,40 @@
                     {{/each}}
                     </tbody>
                 </table>
+                <span>Change out </span>
+                <table class="uk-table">
+                    <thead>
+                        <tr class="uk-text-upper uk-text-bold">
+                            <th>Sl</th>
+                            <th>Item name</th>
+                            <th>Brand</th>
+                            <th class="">Quantity</th>
+                            <th class="">Rate</th>
+                            <th class="uk-text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {{#each change_out_items}}
+                    <tr class="uk-table-middle">
+                        <td>{{calc @index '+' 1}}. </td>
+                        <td>
+                            <span class="uk-text-bold">{{name}}</span>
+                        </td>
+
+                        <td>{{brand}}</td>
+                        <td>{{quantity}} {{unit_name}}</td>
+                        <td>{{rate}} </td>
+                        <td class="uk-text-right">{{line_total}} </td>
+                    </tr>
+
+                    {{/each}}
+                    </tbody>
+                </table>
+
             </div>
             <div class="uk-width-medium-1-2 uk-margin-top">
                 {{#ifCond payment_modes '!==' ''}}
-                <span class="uk-text-muted uk-text-small">Mode of payment: {{payment_modes}}</span>
+                <!--<span class="uk-text-muted uk-text-small">Mode of payment: {{payment_modes}}</span>-->
                 {{/ifCond}}
 
                 {{#ifCond payment_amount '>' 0}}
@@ -168,19 +199,19 @@
             <div class="uk-width-medium-1-2 uk-margin-top">
                 <table class="uk-table">
                     <tr>
-                        <td>Total:</td>
+                        <td>Change in total:</td>
+                        <td class="uk-text-right">{{change_in_total}} {{currency}}</td>
+                    </tr>
+                    <tr>
+                        <td>Change out total:</td>
+                        <td class="uk-text-right">{{change_out_total}} {{currency}}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Grand Total:</td>
                         <td class="uk-text-right">{{grand_total}} {{currency}}</td>
                     </tr>
-                    {{#ifCond total_policy_reduce '>' 0}}
-                    <tr>
-                        <td>Policy reduce:</td>
-                        <td class="uk-text-right">{{policy_reduce}}%</td>
-                    </tr>
-                    <tr>
-                        <td>Total policy reduce:</td>
-                        <td class="uk-text-right">{{total_policy_reduce}} {{currency}}</td>
-                    </tr>
-                    {{/ifCond}}
+
 
                     {{#ifCond round_amount '>' 0}}
                     <tr>

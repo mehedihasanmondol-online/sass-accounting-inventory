@@ -85,7 +85,8 @@ class SaleChangeCustomPropertyView{
     public $document_time = "";
     public $different_date = "";
     public $issue_date = "";
-    public $items = array();
+    public $change_in_items = array();
+    public $change_out_items = array();
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;
