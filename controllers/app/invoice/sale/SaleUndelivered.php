@@ -154,6 +154,7 @@ class SaleUndelivered
                     "default_unit_name" => $item['default_unit_name'],
                     "unit_name" => $item['unit_name'],
                     "document_member_id" => $item['document_member_id'],
+                    "document_id" => $item['document_id'],
                     "undelivered_bonus_quantity" => $item['undelivered_bonus_quantity'],
                     "line_action" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])) ? 1 : 0
                 );

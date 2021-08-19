@@ -67,22 +67,24 @@ altair_documents  = {
         $rootScope = $scope.root;
         let other = {
             data:{
-                document_type:$scope.doc_type,
-                type_option:$scope.document_sub_type,
-                document_id:document_id,
+                query_data:JSON.stringify({
+                    document_type:$scope.doc_type,
+                    type_option:$scope.document_sub_type,
+                    document_id:document_id,
+                })
             }
         };
         if (with_delete){
             other.data.with_delete = true;
         }
-        Models.request_sender($http,"get","documents",function (response) {
-            if (response.find_data !== undefined){
-                call_back(response.find_data);
+        Models.request_sender($http,"get","request_data_list",function (response) {
+            if (response.data !== undefined){
+                call_back([response.data]);
             }
             else{
                 call_back([]);
             }
-        },[1,0,false],other);
+        },["'documents'",1,0,false],other);
     },
     document_disable:function(){
         $("#document_form,#document_edit_form,#document_add").addClass("disabled");

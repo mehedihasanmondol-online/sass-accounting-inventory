@@ -553,7 +553,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     }
                                     Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                         call_back(data);
-                                        console.log(data)
                                     });
 
                                 };
@@ -829,13 +828,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         if ($routeParams.document_id === undefined){
                                             $scope.query_data.document_type = $scope.doc_type;
                                             $scope.query_data.type_option = document_sub_type;
-
-                                            // if ($scope.customer_payments){
-                                            //     $scope.other.data.customer_payments = true;
-                                            // }
-                                            // if ($scope.from_main_db){
-                                            //     $scope.other.data.from_main_db = true;
-                                            // }
 
                                             $scope.document_list_maker(function (data) {
                                                 // console.log(data);

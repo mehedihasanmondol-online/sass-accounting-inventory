@@ -326,7 +326,6 @@
             if ($data_table_request){
                 $table_name = $query_data['table_name'];
             }
-
             if ($table_name == "admins"){
                 $request_instance = new Admin();
                 $result = $request_instance->get_admins(array(
@@ -337,37 +336,35 @@
                 $result = array();
                 $document_type = $query_data['document_type'] ?? '';
                 $document_type_option = $query_data['type_option'] ?? '';
+                $document_id = $query_data['document_id'] ?? '';
                 if ($document_type == "invoice" and $document_type_option == "sale"){
                     $request_instance = new Sale();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "challan"){
                     $request_instance = new DeliveryChallan();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "cancel"){
                     $request_instance = new UndeliveredCancel();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
                     $request_instance = new SaleUndelivered();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "draft"){
                     $request_instance = new SaleDraft();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "return"){
                     $request_instance = new SaleReturn();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
                 elseif ($document_type == "invoice" and $document_type_option == "change"){
                     $request_instance = new SaleChange();
-                    $result = $request_instance->get_list(array(),$limit,$skip)->conclusion();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id),$limit,$skip)->conclusion();
                 }
-
-
-
 
 
 
