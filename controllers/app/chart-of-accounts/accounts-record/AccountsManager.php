@@ -229,12 +229,12 @@ class AccountsManager
                             }
                             elseif ($transaction_method == "cash_equivalent"){
                                 //// accural balance will be updated by oposite amount figure
-                                $accounts_last_update_instance->increase_values($this->assistant->number->negative_number($this->assistant->number->amount($balance)),$this->assistant->number->amount($balance),0,$this->assistant->number->negative_number($this->assistant->number->amount($total_credit)),$this->assistant->number->amount($total_credit),0,$this->assistant->number->negative_number($this->assistant->number->amount($total_debit)),$this->assistant->number->amount($total_debit),0);
+                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),0,$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),0,$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),0);
                             }
                             elseif ($transaction_method == "cash"){
                                 //// accural balance will be updated by oposite amount figure
                                 /// cash equivalent will be updated positively
-                                $accounts_last_update_instance->increase_values($this->assistant->number->negative_number($this->assistant->number->amount($balance)),$this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->negative_number($this->assistant->number->amount($total_credit)),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->negative_number($this->assistant->number->amount($total_debit)),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit));
+                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit));
                             }
 
                         }
