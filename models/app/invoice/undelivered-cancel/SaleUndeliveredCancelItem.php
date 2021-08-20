@@ -57,8 +57,6 @@ class SaleUndeliveredCancelItemDocumentView extends SaleUndeliveredCancelItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $name = "items.name";
-    public $member_id = "documents.member_id";
-    public $time = "documents.time";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
