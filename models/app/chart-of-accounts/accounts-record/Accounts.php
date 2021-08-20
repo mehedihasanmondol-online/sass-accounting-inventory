@@ -54,3 +54,22 @@ class AccountsListView extends Accounts {
         $this->transaction_type = "accounts.transaction_type";
     }
 }
+class AccountsDocumentView extends Accounts {
+    public function __construct()
+    {
+        $this->branch_id = "accounts.branch_id";
+        $this->document_id = "accounts.document_id";
+        $this->source_id = "accounts.source_id";
+        $this->amount = "accounts.amount";
+        $this->active = "accounts.active";
+        $this->time = "accounts.time";
+        $this->ending_balance_calculate = "accounts.ending_balance_calculate";
+        $this->transaction_method = "accounts.transaction_method";
+        $this->account_id = "accounts.account_id";
+        $this->description = "accounts.description";
+        $this->subjective_amount = "accounts.subjective_amount";
+        $this->advance_source_id = "accounts.advance_source_id";
+        $this->transaction_type = "accounts.transaction_type";
+
+    }
+}

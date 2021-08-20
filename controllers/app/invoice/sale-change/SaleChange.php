@@ -651,4 +651,44 @@ class SaleChange
 
         return $debugger_instance;
     }
+
+
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $settings = new Setting($this->assistant->crud->connection);
+
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $debugger->merge_issues_from_other($finance);
+                }
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+
+                if (!$debugger->issue_found()){
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            });
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
 }

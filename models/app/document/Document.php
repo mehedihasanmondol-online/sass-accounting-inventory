@@ -54,5 +54,6 @@ class DocumentView extends Document {
         $this->receiver_id = "documents.receiver_id";
         $this->member_id = "documents.member_id";
         $this->active = "documents.active";
+        $this->type_option = "documents.type_option";
     }
 }

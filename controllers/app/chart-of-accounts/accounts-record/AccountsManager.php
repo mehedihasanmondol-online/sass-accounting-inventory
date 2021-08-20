@@ -56,6 +56,7 @@ class AccountsManager
 
 
         }
+
         $this->account_ids = array_unique($this->account_ids);
         $this->sources = array_unique($this->sources);
         $this->advance_sources = array_unique($this->advance_sources);
