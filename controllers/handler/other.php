@@ -3418,6 +3418,11 @@ class other{
                 $request_instance = new DeliveryChallan();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
+            elseif ($document_sub_type == "sale" and $document_type == "invoice"){
+                $request_instance = new Sale();
+                $result = $request_instance->delete($document_id)->conclusion();
+            }
+
 
 
 
