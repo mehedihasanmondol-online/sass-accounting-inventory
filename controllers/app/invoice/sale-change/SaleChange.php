@@ -452,7 +452,7 @@ class SaleChange
     public function generate_financial_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
-        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
 
@@ -484,7 +484,7 @@ class SaleChange
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
-        $accounts_manager_instance = new AccountsManager(null,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
@@ -556,7 +556,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
-            });
+            },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
         }
@@ -643,7 +643,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
-            });
+            },$this->assistant->crud->connection);
 
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
@@ -683,7 +683,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
-            });
+            },$this->assistant->crud->connection);
 
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());

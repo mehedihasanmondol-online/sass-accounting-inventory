@@ -122,7 +122,7 @@ class SecondaryAccount
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
-            });
+            },$this->assistant->crud->connection);
 
 
         }catch (Exception $exception){
@@ -183,7 +183,7 @@ class SecondaryAccount
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
-            });
+            },$this->assistant->crud->connection);
 
 
         }catch (Exception $exception){
