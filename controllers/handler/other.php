@@ -3410,11 +3410,15 @@ class other{
                 $request_instance = new SaleReturn();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
-
+            elseif ($document_sub_type == "cancel" and $document_type == "invoice"){
+                $request_instance = new UndeliveredCancel();
+                $result = $request_instance->delete($document_id)->conclusion();
+            }
 
 
             return $result;
         }
+
         function cash_sale_bill_data_deleter($document_id){
             $result = false;
             // find out / check any return available

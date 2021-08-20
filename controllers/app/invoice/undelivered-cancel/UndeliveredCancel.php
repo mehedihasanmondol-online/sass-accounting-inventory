@@ -340,4 +340,65 @@ class UndeliveredCancel
         return $debugger_instance;
     }
 
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $settings = new Setting($this->assistant->crud->connection);
+
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $debugger->merge_issues_from_other($finance);
+                }
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+                $this->decrement_cancel_items($document_id);
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+
+                if (!$debugger->issue_found()){
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+    public function decrement_cancel_items($document_id){
+        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+
+        $cancel_items = $cancel_item_instance->get_cancel_items($document_id);
+        $sale_document_ids = array();
+        foreach ($cancel_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+            $sale_item_instance->item_canceled_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $sale_document_ids[] = $item['sale_document_id'];
+        }
+
+        $sale_document_ids = array_unique($sale_document_ids);
+        if ($sale_document_ids){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            foreach ($sale_document_ids as $sale_document_id){
+                $sale_instance->assign_delivered_status($sale_document_id);
+            }
+        }
+
+    }
+
 }

@@ -27,6 +27,7 @@ class AccountsDeleteAdjustment extends AccountsManager
             $accounts[$index]['amount'] = $this->assistant->number->negative_number($account['amount']);
             $accounts[$index]['time'] = $time;
             $accounts[$index]['active'] = $account['active'];
+            $accounts[$index]['description'] = "Delete ".$account['description'];
 
             $this->account_ids[] = $account['account_id'];
             $this->sources[] = $account['source_id'];
