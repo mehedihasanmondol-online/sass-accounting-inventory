@@ -560,6 +560,7 @@ class SaleReturn
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
                 $settings = new Setting($this->assistant->crud->connection);
+                $settings->update_property();
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
                 $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);

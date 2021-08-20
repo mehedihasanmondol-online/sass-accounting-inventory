@@ -366,4 +366,89 @@ class DeliveryChallan
 
         return $debugger_instance;
     }
+
+
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $settings = new Setting($this->assistant->crud->connection);
+                $settings->update_property();
+
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+                $this->decrement_delivered_items($document_id);
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+
+                if (!$debugger->issue_found()){
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+    public function is_delete_possible($challan_items){
+        $return_available = 0;
+        $change_available = 0;
+        foreach ($challan_items as $item){
+            if ($this->assistant->number->amount($item['return_quantity'])){
+                $return_available = 1;
+                break;
+            }
+            if ($this->assistant->number->amount($item['change_in_quantity'])){
+                $change_available = 1;
+                break;
+            }
+
+        }
+        if ($return_available){
+            throw new Exception("Not allow for return available");
+        }
+        if ($change_available){
+            throw new Exception("Not allow for change available");
+        }
+
+
+    }
+    public function decrement_delivered_items($document_id){
+        $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+
+        $challan_items = $challan_item_instance->get_delivery_challan_items($document_id);
+        $this->is_delete_possible($challan_items);
+        $sale_document_ids = array();
+        foreach ($challan_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+            $item['bonus_quantity'] = $this->assistant->number->negative_number($item['bonus_quantity']);
+            $sale_item_instance->item_delivered_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $sale_item_instance->item_bonus_delivered_increment($this->assistant->number->amount($item['bonus_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $sale_document_ids[] = $item['sale_document_id'];
+        }
+
+        $sale_document_ids = array_unique($sale_document_ids);
+        if ($sale_document_ids){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            foreach ($sale_document_ids as $sale_document_id){
+                $sale_instance->assign_delivered_status($sale_document_id);
+            }
+        }
+
+    }
 }

@@ -64,6 +64,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
+    public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";

@@ -32,6 +32,7 @@ class DeliveryChallanItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
+        left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_challan_items.document_id 
         where invoice_delivery_challan_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

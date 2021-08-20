@@ -3414,6 +3414,11 @@ class other{
                 $request_instance = new UndeliveredCancel();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
+            elseif ($document_sub_type == "challan" and $document_type == "invoice"){
+                $request_instance = new DeliveryChallan();
+                $result = $request_instance->delete($document_id)->conclusion();
+            }
+
 
 
             return $result;

@@ -34,7 +34,7 @@ class AccountsDeleteAdjustment extends AccountsManager
             $this->advance_sources[] = $account['advance_source_id'];
             $this->transaction_methods[] = $account['transaction_method'];
 
-            if ($id_information->id_type_name($account['source_id']) == "customer" or $id_information->id_type_name($account['source']) == "vendor"){
+            if ($id_information->id_type_name($account['source_id']) == "customer" or $id_information->id_type_name($account['source_id']) == "vendor"){
                 $this->user_sources[] = $account['source_id'];
             }
             elseif ($id_information->id_type_name($account['source_id']) == "branch_item"){
