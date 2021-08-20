@@ -138,6 +138,10 @@ class Document
     }
 
     public function delete($document_id){
+        $this->update_properties($document_id);
+        if ($this->active == 2){
+            throw new Exception("Document already deleted");
+        }
         return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
             "updates" => array(
                 "active" => 2
