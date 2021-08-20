@@ -59,6 +59,7 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
     public $challan_member_id = "challan_document.member_id as challan_member_id";
+    public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
     public function __construct()
     {
         $this->branch_item_id = "invoice_sale_return_items.branch_item_id";

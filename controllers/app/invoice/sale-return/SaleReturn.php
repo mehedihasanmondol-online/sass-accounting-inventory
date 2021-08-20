@@ -554,5 +554,59 @@ class SaleReturn
     }
 
 
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $settings = new Setting($this->assistant->crud->connection);
+
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $debugger->merge_issues_from_other($finance);
+                }
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+                $this->decrement_return_items($document_id);
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+
+                if (!$debugger->issue_found()){
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+    public function decrement_return_items($document_id){
+        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+        $challan_item_instance =new DeliveryChallanItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+
+        $return_items = $return_item_instance->get_return_items($document_id);
+        foreach ($return_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
+            $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+        }
+
+    }
+
+
 
 }

@@ -3402,10 +3402,15 @@ class other{
                 $request_instance = new SaleDraft();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
-            if ($document_sub_type == "change" and $document_type == "invoice"){
+            elseif ($document_sub_type == "change" and $document_type == "invoice"){
                 $request_instance = new SaleChange();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
+            elseif ($document_sub_type == "return" and $document_type == "invoice"){
+                $request_instance = new SaleReturn();
+                $result = $request_instance->delete($document_id)->conclusion();
+            }
+
 
 
             return $result;
