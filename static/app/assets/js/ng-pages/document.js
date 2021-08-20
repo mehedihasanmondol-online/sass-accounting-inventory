@@ -1738,8 +1738,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 /// document delete
                                 $("#page_content").on("click",".document-delete",function () {
-                                    let document_data = $('#document_edit_form').data();
+                                    let document_data = $('#document_edit_form > *').length ? $('#document_edit_form').data() : $('#document_preview').data() ;
                                     let document_id = document_data.document_id;
+
                                     let other = {};
                                     if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
                                         if (document_data.sale_return){

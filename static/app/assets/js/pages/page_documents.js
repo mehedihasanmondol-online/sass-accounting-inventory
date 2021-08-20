@@ -2673,7 +2673,7 @@ altair_documents  = {
 
 
             altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
-                console.log(document_data);
+                // console.log(document_data);
 
                 document_data.software_info = Models.software_info($scope.root);
                 if ($scope.document_sub_type === "delivery_challan"){

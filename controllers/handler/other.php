@@ -3402,6 +3402,11 @@ class other{
                 $request_instance = new SaleDraft();
                 $result = $request_instance->delete($document_id)->conclusion();
             }
+            if ($document_sub_type == "change" and $document_type == "invoice"){
+                $request_instance = new SaleChange();
+                $result = $request_instance->delete($document_id)->conclusion();
+            }
+
 
             return $result;
         }

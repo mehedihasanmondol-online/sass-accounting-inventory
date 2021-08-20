@@ -33,6 +33,7 @@ class SaleChangeInItem
         left join item_units on item_units.id = invoice_delivery_change_in_items.unit_id  
         left join documents as challan_document on challan_document.document_id = invoice_delivery_change_in_items.challan_id 
         
+        left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_change_in_items.challan_id 
         where invoice_delivery_change_in_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

@@ -671,6 +671,7 @@ class SaleChange
                 if ($stock->status){
                     $stock->merge_issues_from_other($stock);
                 }
+                $this->decrement_change_items($document_id);
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
@@ -690,5 +691,25 @@ class SaleChange
         }
 
         return $debugger;
+    }
+    public function decrement_change_items($document_id){
+        $sale_change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
+        $sale_change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
+        $challan_item_instance =new DeliveryChallanItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $change_in_items = $sale_change_in_item_instance->get_change_in_items($document_id);
+        $change_out_items = $sale_change_out_item_instance->get_change_out_items($document_id);
+        foreach ($change_in_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
+            $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+        }
+        foreach ($change_out_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+
+            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
+
+        }
+
     }
 }
