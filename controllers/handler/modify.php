@@ -1,7 +1,6 @@
 <?php
     class modify{
 
-
         function edit_profile($sub_domain=null){
             $result = array();
             $id_information_instance = new IdInformation();
