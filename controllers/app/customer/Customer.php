@@ -124,6 +124,7 @@ class Customer extends Profile
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $user_ids ? 0 : 1);
 
         return $debugger;
     }

@@ -155,6 +155,7 @@ class BranchItem
         }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $branch_item_ids ? 0 : 1);
 
         return $debugger;
     }

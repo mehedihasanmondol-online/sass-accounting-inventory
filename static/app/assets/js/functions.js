@@ -3457,14 +3457,14 @@ Models.get_document_save_items = function ($rootScope,call_back) {
 };
 
 Models.get_stock_required_branch_items = function ($rootScope,call_back) {
-    if ($rootScope['branch_item_stock_required'] === undefined){
-        $rootScope['branch_item_stock_required'] = {
+    if ($rootScope['branch_item'] === undefined){
+        $rootScope['branch_item'] = {
             items:[],
             skip:[]
         };
     }
 
-    let key_data = $rootScope['branch_item_stock_required'];
+    let key_data = $rootScope['branch_item'];
     call_back(key_data.items);
 };
 
@@ -4784,14 +4784,17 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         Models.request_sender($http,"get","estimate_controllers",function (response) {
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
-                let skip_data = key_data.skip;
-                let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
-                if (keyword_index !== -1){
-                    skip_data[keyword_index].amount += response.data.length;
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
                 }
-                else{
-                    skip_data.push({keyword:keyword,amount:response.data.length});
-                }
+
 
                 key_data.items = key_data.items.concat(response.data);
 
@@ -4947,19 +4950,22 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         Models.request_sender($http,"get","estimate_customer_vendors",function (response) {
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
-                let skip_data = key_data.skip;
-                let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
-                if (keyword_index !== -1){
-                    skip_data[keyword_index].amount += response.data.length;
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
                 }
-                else{
-                    skip_data.push({keyword:keyword,amount:response.data.length});
-                }
+
 
                 key_data.items = key_data.items.concat(response.data);
 
                 for (let item of response.data){
-                    item.label = item.company_name;
+                    item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
                 }
@@ -5004,7 +5010,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             }
             else{
                 for (let item of items){
-                    item.label = item.company_name;
+                    item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
                     if (item.user_id === default_value){
@@ -5040,7 +5046,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                 let template = '<div class="option">';
 
                 if (default_options.user_type === "vendor"){
-                    template += escape(data.company_name);
+                    template += escape(data.name);
                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
 
                     template += '</span>';
@@ -5056,7 +5062,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             item: function(data, escape) {
                 let template = '<div class="item">';
                 if (default_options.user_type === "vendor"){
-                    template += escape(data.company_name);
+                    template += escape(data.name);
                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
 
                     template += '</span>';
