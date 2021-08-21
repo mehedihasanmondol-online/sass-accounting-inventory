@@ -22,6 +22,7 @@ class DeliveryChallan
     public $items = array();
     public $items_units = array();
     public $item_ids = array();
+    public $branch_item_ids = array();
 
     public $sale_document_info;
 
@@ -394,6 +395,8 @@ class DeliveryChallan
                 $document_instance->delete($document_id);
 
                 if (!$debugger->issue_found()){
+                    $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
                     $transaction->status = 1;
                     $debugger->status = 1;
                     $debugger->add_message("Delete successful");
@@ -446,6 +449,7 @@ class DeliveryChallan
             $sale_item_instance->item_delivered_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
             $sale_item_instance->item_bonus_delivered_increment($this->assistant->number->amount($item['bonus_quantity']),$item['branch_item_id'],$item['sale_document_id']);
             $sale_document_ids[] = $item['sale_document_id'];
+            $this->branch_item_ids[] = $item['branch_item_id'];
         }
 
         $sale_document_ids = array_unique($sale_document_ids);

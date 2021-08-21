@@ -546,6 +546,8 @@ class SaleChange
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks(array_unique(array_merge($this->change_out_branch_item_ids,$this->change_in_branch_item_ids))));
+
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
                 }
@@ -673,6 +675,9 @@ class SaleChange
                 $document_instance->delete($document_id);
 
                 if (!$debugger->issue_found()){
+
+                    $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks(array_unique(array_merge($this->change_out_branch_item_ids,$this->change_in_branch_item_ids))));
+
                     $transaction->status = 1;
                     $debugger->status = 1;
                     $debugger->add_message("Delete successful");
@@ -688,6 +693,7 @@ class SaleChange
 
         return $debugger;
     }
+
     public function decrement_change_items($document_id){
         $sale_change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
         $sale_change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
@@ -699,12 +705,13 @@ class SaleChange
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
             $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $this->change_in_branch_item_ids[] = $item['branch_item_id'];
         }
         foreach ($change_out_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
 
             $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
-
+            $this->change_out_branch_item_ids[] = $item['branch_item_id'];
         }
 
     }

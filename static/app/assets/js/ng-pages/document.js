@@ -1782,6 +1782,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 }
                                                             }, [], password_confirm_data);
 
+                                                            /// update stock by last stock updates from response data
+                                                            if (data.stock_updates !== undefined){
+                                                                Models.update_stocks($rootScope,data.stock_updates);
+                                                            }
+
                                                             let index = Models.index_number($scope.rows, "document_id", document_id);
                                                             if (index !== -1) {
                                                                 $scope.rows.splice(index, 1);
@@ -1810,6 +1815,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         Models.confirm(function () {
                                             Models.request_sender($http, "other", "document_deleter", function (data) {
                                                 if (data.status) {
+                                                    /// update stock by last stock updates from response data
+                                                    if (data.stock_updates !== undefined){
+                                                        Models.update_stocks($rootScope,data.stock_updates);
+                                                    }
+
 
                                                     let index = Models.index_number($scope.rows, "document_id", document_id);
                                                     if (index !== -1) {

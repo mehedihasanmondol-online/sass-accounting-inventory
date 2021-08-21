@@ -4589,7 +4589,7 @@ Models.item_selectize = function($http,$rootScope,onInitialize=function () {},se
 
 Models.update_stocks = function($rootScope,stock_updates){
     /// update stock by last stock updates from response data
-    let key_data = $rootScope['branch_item_stock_required'];
+    let key_data = $rootScope['branch_item'];
     if (key_data !== undefined){
         let items = key_data.items;
         if (stock_updates === undefined){
@@ -4598,9 +4598,9 @@ Models.update_stocks = function($rootScope,stock_updates){
         if (items !== undefined){
             if (stock_updates !== undefined){
                 for (let stock of stock_updates){
-                    let item_id = stock.item_id;
+                    let branch_item_id = stock.branch_item_id;
                     let update_amount = stock.stock;
-                    let item_index = Models.find_index(items,"item_id",item_id);
+                    let item_index = Models.find_index(items,"branch_item_id",branch_item_id);
                     if (item_index !== -1){
                         if (Number(update_amount)){
                             items[item_index].stock = update_amount;
@@ -4931,6 +4931,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             skip:[]
         };
     }
+
     function search(that,keyword,call_back=function () {},default_user_id=null){
         let skip = 0;
         let key_data = $rootScope[default_options.key_name];

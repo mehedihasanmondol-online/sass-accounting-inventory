@@ -446,6 +446,8 @@ class SaleReturn
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
                 }
@@ -574,6 +576,9 @@ class SaleReturn
                 $document_instance->delete($document_id);
 
                 if (!$debugger->issue_found()){
+
+                    $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
                     $transaction->status = 1;
                     $debugger->status = 1;
                     $debugger->add_message("Delete successful");
@@ -600,6 +605,7 @@ class SaleReturn
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $this->branch_item_ids[] = $item['branch_item_id'];
         }
 
     }
