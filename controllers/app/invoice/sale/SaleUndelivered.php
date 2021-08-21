@@ -28,9 +28,9 @@ class SaleUndelivered
 
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
-        left join customers on customers.user_id = documents.receiver_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
         where documents.active != :delete  and invoice_sales.deliverable = :deliverable_status and documents.branch_id = :branch_id ";
         $data = array(
             ":delete" => 2,
@@ -68,16 +68,9 @@ class SaleUndelivered
     public function get_undelivered_sale_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\UndeliveredSaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
-        
-        left join customers on customers.user_id = documents.receiver_id 
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        
+      
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
-        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
-        
-        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
-        
+
         where invoice_sales.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -123,8 +116,9 @@ class SaleUndelivered
             $sale_document->member_id = "U".$sale_document->member_id;
 
         }
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\UndeliveredSaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view));
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\UndeliveredSaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$maintainer_info);
     }
 
     public function get_undelivered_sale_items($document_id){

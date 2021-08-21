@@ -102,3 +102,14 @@ class CustomerListDataTableView extends Customer {
 
     }
 }
+
+class CustomerDocumentView extends Customer {
+
+    public $receiver_company_name = "profiles.name as receiver_company_name";
+    public $receiver_company_bangla_name = "customers.bangla_name as receiver_company_bangla_name";
+    public $receiver_contact_person = "customers.contact_person as receiver_contact_person";
+    public $receiver_mobile_number = "profiles.mobile as receiver_mobile_number";
+    public $receiver_address = "customers.address as receiver_address";
+    public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
+
+}

@@ -155,4 +155,53 @@ class Profile
 
         return $user_info;
     }
+
+    public function get_document_sale_person($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileDocumentSalePersonView());
+        $sql = "
+        where profiles.user_id = :user_id ";
+        return $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
+    public function user_document_check_info($user_id){
+        $user_info = array();
+        $id_information = new IdInformation();
+        if (!$user_id){
+            return $user_info;
+        }
+        $type_name = $id_information->id_type_name($user_id);
+        if ($type_name == "admin"){
+            $admin_instance = new Admin($this->assistant->crud->connection);
+            $user_info = $admin_instance->get_document_check_admin($user_id);
+        }
+        elseif($type_name == "system_designer"){
+            $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
+            $user_info = $system_designer_instance->get_document_check_system_designer($user_id);
+        }
+
+        return $user_info;
+    }
+    public function user_document_creator_info($user_id){
+        $user_info = array();
+        if (!$user_id){
+            return $user_info;
+        }
+        $id_information = new IdInformation();
+        $type_name = $id_information->id_type_name($user_id);
+        if ($type_name == "admin"){
+            $admin_instance = new Admin($this->assistant->crud->connection);
+            $user_info = $admin_instance->get_document_creator_admin($user_id);
+        }
+        elseif($type_name == "system_designer"){
+            $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
+            $user_info = $system_designer_instance->get_document_creator_system_designer($user_id);
+        }
+
+        return $user_info;
+    }
+
+
 }

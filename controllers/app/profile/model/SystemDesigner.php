@@ -89,3 +89,18 @@ class SystemDesignerListView extends SystemDesigner {
         $this->user_id = "profiles.user_id";
     }
 }
+
+
+class SystemDesignerDocumentCheckView {
+    public $check_user_name = "profiles.name as check_user_name";
+    public $check_user_signature = "system_designers.signature as check_user_signature";
+    public $check_user_signature_switch = "system_designers.signature_switch as check_user_signature_switch";
+
+}
+
+class SystemDesignerDocumentCreatorView {
+    public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_signature = "system_designers.signature as creator_user_signature";
+    public $creator_user_signature_switch = "system_designers.signature_switch as creator_user_signature_switch";
+
+}

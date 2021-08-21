@@ -50,3 +50,9 @@ class ProfileView extends Profile {
         $this->active = "profiles.active";
     }
 }
+
+class ProfileDocumentSalePersonView {
+    public $sale_person_name = "profiles.name as sale_person_name";
+    public $sale_person_mobile = "profiles.mobile as sale_person_mobile";
+
+}

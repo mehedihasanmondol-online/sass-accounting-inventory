@@ -249,10 +249,10 @@
                     <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                         <div class="signature">
                             <div class='signature-text' >
-                                {{#ifCond prepare_signature_switch '==' '1'}}
-                                <img src='{{prepare_signature}}'>
+                                {{#ifCond creator_user_signature_switch '==' '1'}}
+                                <img src='{{creator_user_signature}}'>
                                 {{/ifCond}}
-                                <span class="uk-display-block">{{prepare_user_name}}</span>
+                                <span class="uk-display-block">{{creator_user_name}}</span>
 
                             </div>
                             <p class="uk-text-center uk-text-small">Prepared by</p>

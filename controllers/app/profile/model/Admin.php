@@ -83,6 +83,7 @@ class AdminPropertyView extends AdminView {
     public $access_page_components = true;
 }
 
+
 class AdminListView extends Admin {
     public $name = "profiles.name";
     public $image = "profiles.image";
@@ -106,3 +107,18 @@ class AdminSelectView extends Admin {
 
     }
 }
+
+class AdminDocumentCheckView {
+    public $check_user_name = "profiles.name as check_user_name";
+    public $check_user_signature = "admins.signature as check_user_signature";
+    public $check_user_signature_switch = "admins.signature_switch as check_user_signature_switch";
+
+}
+
+class AdminDocumentCreatorView {
+    public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_signature = "admins.signature as creator_user_signature";
+    public $creator_user_signature_switch = "admins.signature_switch as creator_user_signature_switch";
+
+}
+

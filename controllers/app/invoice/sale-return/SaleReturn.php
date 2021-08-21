@@ -46,8 +46,8 @@ class SaleReturn
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnBasicView());
         $sql = "left join documents on documents.document_id = invoice_sale_returns.document_id 
-        left join customers on customers.user_id = documents.receiver_id 
         
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         where documents.active != :delete and documents.branch_id = :branch_id";
         $data = array(
             ":delete" => 2,
@@ -86,15 +86,8 @@ class SaleReturn
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sale_returns.document_id 
-        left join branches on branches.branch_id = documents.branch_id 
-       
-        left join customers on customers.user_id = documents.receiver_id 
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        
-        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
         
         left join checked_documents on checked_documents.document_id = invoice_sale_returns.document_id 
-        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
         where invoice_sale_returns.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -151,7 +144,9 @@ class SaleReturn
         }
 
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view));
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($return_document->receiver_id,$return_document->creator_id,$return_document->check_user_id,'');
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view),$maintainer_info);
 
 
     }

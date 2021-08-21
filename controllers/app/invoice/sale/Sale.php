@@ -58,17 +58,9 @@ class Sale
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
         
-        left join customers on customers.user_id = documents.receiver_id 
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
-        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
-        
-        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
         
         left join checked_documents on checked_documents.document_id = invoice_sales.document_id 
-        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
         where invoice_sales.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -119,6 +111,7 @@ class Sale
             }
             $sale_document_custom_property_view->print_date = $this->assistant->time->current_time_stamp();
             $sale_document_custom_property_view->issue_date = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->issue_date);
+
             if ($sale_document->check_status_text){
                 $sale_document->check_status_text = $string_instance->readable_text($sale_document->check_status_text);
             }
@@ -145,7 +138,8 @@ class Sale
 
         }
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id));
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id),$maintainer_info);
     }
 
 
@@ -160,9 +154,10 @@ class Sale
 
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleBasicView());
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
-        left join customers on customers.user_id = documents.receiver_id 
+        
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
         where documents.active != :delete and documents.branch_id = :branch_id ";
         $data = array(
             ":delete" => 2,

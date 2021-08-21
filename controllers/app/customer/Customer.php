@@ -59,6 +59,17 @@ class Customer extends Profile
 
         return true;
     }
+
+    public function customer_document_data($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerDocumentView());
+        $sql = "left join profiles on profiles.user_id = customers.user_id 
+        where customers.user_id = :user_id ";
+        return $this->assistant->crud->retriever("customers",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
     public function update_balance($user_id,$balance){
         $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
             "updates" => array(

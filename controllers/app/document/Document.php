@@ -153,4 +153,43 @@ class Document
     }
 
 
+    public function document_maintainer_info($receiver_id,$creator_id,$check_user_id,$sale_person_id){
+        $data = array(
+            "receiver_company_name" => "",
+            "receiver_company_bangla_name" => "",
+            "receiver_contact_person" => "",
+            "receiver_mobile_number" => "",
+            "receiver_address" => "",
+            "receiver_address_in_english" => "",
+
+            "sale_person_name" => "",
+            "sale_person_mobile" => "",
+
+            "check_user_name" => "",
+            "check_user_signature" => "",
+            "check_user_signature_switch" => 0,
+
+            "creator_user_name" => "",
+            "creator_user_signature" => "",
+            "creator_user_signature_switch" => 0,
+
+        );
+
+        if ($sale_person_id){
+            $data = array_merge($data,(new Profile($this->assistant->crud->connection))->get_document_sale_person($sale_person_id));
+        }
+        if ($check_user_id){
+            $data = array_merge($data,(new Profile($this->assistant->crud->connection))->user_document_check_info($check_user_id));
+        }
+        if ($creator_id){
+            $data = array_merge($data,(new Profile($this->assistant->crud->connection))->user_document_creator_info($creator_id));
+        }
+        if ($receiver_id){
+            $data = array_merge($data,(new Customer($this->assistant->crud->connection))->customer_document_data($receiver_id));
+        }
+        return $data;
+
+    }
+
+
 }

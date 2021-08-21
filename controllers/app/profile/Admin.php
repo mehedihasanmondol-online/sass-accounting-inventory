@@ -117,6 +117,28 @@ class Admin extends Profile
 
         return $debugger;
     }
+
+    public function get_document_check_admin($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentCheckView());
+        $sql = "left join profiles on admins.user_id = profiles.user_id 
+        where admins.user_id = :user_id ";
+        return $this->assistant->crud->retriever("admins",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
+    public function get_document_creator_admin($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentCreatorView());
+        $sql = "left join profiles on admins.user_id = profiles.user_id 
+        where admins.user_id = :user_id ";
+        return $this->assistant->crud->retriever("admins",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
+
     public function add(){
         $debugger_instance = new Debugger();
         try{

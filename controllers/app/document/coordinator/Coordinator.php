@@ -26,7 +26,7 @@ class Coordinator
 
     public function get_coordinators($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Coordinator\Model\CoordinatorView());
-        $sql = "left join admins as coordinator_profile on coordinator_profile.user_id = document_coordinators.coordinator 
+        $sql = "left join profiles as coordinator_profile on coordinator_profile.user_id = document_coordinators.coordinator 
         where document_coordinators.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

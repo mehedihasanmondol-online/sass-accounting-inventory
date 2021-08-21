@@ -71,17 +71,10 @@ class DeliveryChallan
         left join branches on branches.branch_id = documents.branch_id 
         left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
         left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
-        left join customers on customers.user_id = invoice_document.receiver_id 
-        left join profiles as customer_profile on customer_profile.user_id = invoice_document.receiver_id 
         
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
-        left join profiles as sale_person_profile on sale_person_profile.user_id = sale_person_info.user_id 
-        
-        left join admins as creator_profile on creator_profile.user_id = documents.creator_id 
         
         left join checked_documents on checked_documents.document_id = invoice_delivery_challans.document_id 
-        left join admins as checked_profile on checked_profile.user_id = checked_documents.user_id 
         where invoice_delivery_challans.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -135,7 +128,9 @@ class DeliveryChallan
         }
 
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallan\Model\DeliveryChallanDocumentView(),$challan_document),get_object_vars($challan_document_custom_property_view));
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id);
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallan\Model\DeliveryChallanDocumentView(),$challan_document),get_object_vars($challan_document_custom_property_view),$maintainer_info);
 
 
     }
@@ -153,10 +148,11 @@ class DeliveryChallan
         $sql = "left join documents on documents.document_id = invoice_delivery_challans.document_id 
         left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of 
         left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
-        left join customers on customers.user_id = invoice_document.receiver_id 
+       
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join admins as sale_person_info on sale_person_info.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
         
         where documents.active != :delete and documents.branch_id = :branch_id";
         $data = array(
