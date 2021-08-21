@@ -13,9 +13,11 @@ class SaleDraftEdit
 
     use \App\Sale\Model\SaleTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 21;
     public $document_type_id = 1;
+    public $table_name = "invoice_draft_sales";
 
     public $items = array();
     public $branch_item_ids = array();
@@ -428,7 +430,8 @@ class SaleDraftEdit
                 $this->remove_coordinators();
                 // save coordinators record
                 $this->save_coordinators();
-                
+
+                $this->save_activity($this->document_id,"edit");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -457,67 +460,5 @@ class SaleDraftEdit
 
     }
 
-
-    public function edit_basic(){
-        $debugger_instance = new Debugger();
-        try{
-            //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->edit_form_data_validation();
-            if (!$validation_result->status){
-                $debugger_instance->merge_issues_from_other($validation_result);
-                return $debugger_instance;
-            }
-            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->edit_form_data_collection();
-
-            $this->edit_calculation();
-
-            if ($debugger_instance->issue_found()){
-                return $debugger_instance;
-            }
-
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-
-                $this->assistant->crud->connection = $transaction->connection;
-
-
-                /// update invoice sale information
-                $this->edit_basic();
-
-                // save document profs
-                $image_upload = $this->save_images();
-                if (!$image_upload->status){
-                    $debugger_instance->merge_issues_from_other($image_upload);
-                }
-
-                //remove before coordinators
-                $this->remove_coordinators();
-
-                // save coordinators record
-                $this->save_coordinators();
-
-                /// save accounts entries
-                $generate_accounts = $this->generate_edit_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                $debugger_instance->add_property("document_id",$this->document_id);
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
-                    $debugger_instance->add_message("Updated");
-                }
-
-            },function ($transaction) use(&$debugger_instance){/// on error call back
-                $debugger_instance->add_error($transaction->error);
-            },$this->assistant->crud->connection);
-
-        }catch (Exception $exception){
-            $debugger_instance->add_error($exception->getMessage());
-        }
-
-        return $debugger_instance;
-    }
 
 }

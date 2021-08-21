@@ -13,12 +13,14 @@ class SaleDraftClone
 
     use \App\Sale\Model\SaleTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 21;
     public $document_type_id = 1;
     public $sale_document_id = "";
     public $branch_id = "";
     public $receiver_id = "";
+    public $table_name = "invoice_draft_sales";
 
 
     public function __construct($connection = null)
@@ -157,6 +159,7 @@ class SaleDraftClone
                 $this->copy_coordinator_table();
                 $this->copy_support_image_table();
 
+                $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;

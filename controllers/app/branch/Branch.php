@@ -166,6 +166,7 @@ class Branch
         return $debugger;
 
     }
+
     public function is_name_exist(){
         $sql = " where name = :name and active != :active ";
 
@@ -181,6 +182,21 @@ class Branch
         return $this->assistant->crud->retriever("branches","branch_id",$sql,$sql_data);
 
     }
+
+    public function save_activity($action){
+        $activity_instance = new Activity($this->assistant->crud->connection);
+        $description = $this->name." ".(new StringAction())->readable_text($this->type)." ".$action."ed. #".$this->member_id;
+        $activity_instance->user_id = $this->assistant->client->logged_user_id();
+        $activity_instance->affected_id = $this->branch_id;
+        $activity_instance->description = $description;
+        $activity_instance->table_name = "branches";
+        $activity_instance->device = $this->assistant->client->logged_user_device();
+        $activity_instance->time = $this->assistant->time->current_time_stamp();
+        $activity_instance->link = "branch/".$this->type."/".$this->member_id;
+        $activity_instance->create();
+    }
+
+
 
     public function add($type){
         $debugger_instance = new Debugger();
@@ -198,7 +214,7 @@ class Branch
             /// নাম duplicate  কিনা চেক করে নিতে হবে। // step 3
             $name_exist = $this->is_name_exist();
             if ($name_exist){
-                $debugger_instance->add_message("Email already used");
+                $debugger_instance->add_message("Name already used");
             }
 
             $image_upload = $this->save_images();
@@ -226,6 +242,9 @@ class Branch
 
                 //save branch
                 $this->assistant->crud->creator("branches",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                //save activity
+                $this->save_activity("add");
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
@@ -287,6 +306,9 @@ class Branch
                         ":branch_id" => $this->branch_id
                     )
                 ));
+
+                //save activity
+                $this->save_activity("edit");
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
@@ -391,6 +413,7 @@ class Branch
                         ":branch_id" => $branch_id
                     )
                 ));
+                $this->save_activity("delete");
                 $transaction->status = 1;
 
 

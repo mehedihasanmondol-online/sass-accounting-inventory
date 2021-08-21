@@ -13,9 +13,11 @@ class Sale
 
     use \App\Sale\Model\SaleTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 1;
     public $document_type_id = 1;
+    public $table_name = "invoice_sales";
 
     public $items = array();
     public $branch_item_ids = array();
@@ -648,11 +650,14 @@ class Sale
                 // save coordinators record
                 $this->save_coordinators();
 
+
                 /// save accounts entries
                 $generate_accounts = $this->generate_accounts();
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+
+                $this->save_activity($this->document_id,"add");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
@@ -818,6 +823,7 @@ class Sale
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+                $this->save_activity($this->document_id,"edit");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
@@ -907,7 +913,7 @@ class Sale
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
-
+                $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;
                     $debugger->status = 1;

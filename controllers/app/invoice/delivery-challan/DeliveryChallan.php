@@ -12,9 +12,11 @@ class DeliveryChallan
     public $assistant;
 
     use \App\DeliveryChallan\Model\DeliveryChallanTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 3;
     public $document_type_id = 1;
+    public $table_name = "invoice_delivery_challans";
     public $document_id = '';
     public $sale_document_id = '';
     public $branch_id = "";
@@ -311,6 +313,7 @@ class DeliveryChallan
 
 
 
+
     public function add(){
         $debugger_instance = new Debugger();
 
@@ -343,6 +346,7 @@ class DeliveryChallan
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+                $this->save_activity($this->document_id,"add");
 
                 $sale_instance = new Sale($this->assistant->crud->connection);
                 $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
@@ -393,6 +397,7 @@ class DeliveryChallan
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
+                $this->save_activity($document_id,"delete");
 
                 if (!$debugger->issue_found()){
                     $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));

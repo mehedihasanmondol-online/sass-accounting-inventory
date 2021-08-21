@@ -13,12 +13,14 @@ class SaleReturn
 
     use \App\SaleReturn\Model\SaleReturnTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 2;
     public $document_type_id = 1;
     public $document_id = '';
     public $branch_id = "";
     public $receiver_id = "";
+    public $table_name = "invoice_sale_returns";
 
     public $items = array();
     public $branch_items = array();
@@ -443,7 +445,7 @@ class SaleReturn
                 if (!$image_upload->status){
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
-
+                $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
@@ -531,7 +533,7 @@ class SaleReturn
                 if (!$image_upload->status){
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
-
+                $this->save_activity($this->document_id,"edit");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -574,7 +576,7 @@ class SaleReturn
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
-
+                $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){
 
                     $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));

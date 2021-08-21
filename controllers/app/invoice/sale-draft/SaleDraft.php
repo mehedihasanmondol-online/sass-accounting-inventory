@@ -13,12 +13,14 @@ class SaleDraft extends Sale
 
     use \App\Sale\Model\SaleTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 21;
     public $document_type_id = 1;
     public $sale_document_id = "";
     public $branch_id = "";
     public $receiver_id = "";
+    public $table_name = "invoice_draft_sales";
 
 
     public function __construct($connection = null)
@@ -191,7 +193,7 @@ class SaleDraft extends Sale
                 // save coordinators record
                 $this->save_coordinators();
 
-
+                $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -222,6 +224,7 @@ class SaleDraft extends Sale
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
+                $this->save_activity($document_id,"delete");
                 $transaction->status = 1;
 
 

@@ -105,7 +105,47 @@ class Document
 
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
     }
+    public function document_type_option_info($document_type_id,$document_type_option_id){
+        $array_instance = new ArrayAction();
+        $document_type_info = null;
+        if ($document_type_id == 1){
+            $document_type_info = (new InvoiceType())->get_meta();
+        }
+        elseif($document_type_id == 2){
+            $document_type_info = (new BillType())->get_meta();
+        }
+        elseif($document_type_id == 3){
+            $document_type_info = (new RequisitionType())->get_meta();
+        }
+        elseif($document_type_id == 4){
+            $document_type_info = (new ManufactureType())->get_meta();
+        }
+        elseif($document_type_id == 5){
+            $document_type_info = (new ReceiptType())->get_meta();
+        }
+        elseif($document_type_id == 6){
+            $document_type_info = (new OpeningBalanceType())->get_meta();
+        }
 
+        $type_name = "";
+        $type_label = "";
+        $type_option_name = "";
+        $type_option_label = "";
+        if ($document_type_info){
+            $type_name = $document_type_info['name'];
+            $type_label = $document_type_info['label'];
+
+            $type_option = $array_instance->query_in_array($document_type_info['options'],array(
+                'id' => $document_type_option_id
+            ));
+            if ($type_option){
+                $type_option_name = $type_option['name'];
+                $type_option_label = $type_option['label'];
+            }
+
+        }
+        return new DocumentTypeOptionInfoMeta($type_name,$type_option_name,$type_label,$type_option_label);
+    }
     public function update_delivery_status($document_id,$status){
         return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
             "updates" => array(

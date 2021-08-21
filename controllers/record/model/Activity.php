@@ -11,21 +11,41 @@ namespace Record\Activity\Model;
 trait ActivityTrait{
     public $id = "";
     public $user_id = "";
-    public $ip = "";
-    public $device_info = "";
+    public $affected_id = "";
+    public $table_name = "";
+    public $device = "";
     public $time = "";
-    public $active = "";
-    public $name = "";
-    public $brand_name = "";
-    public $model_number = "";
-    public $type = "";
-    public $version = "";
-    public $platform = "";
-    public $client_type = "";
-    public $client_name = "";
+    public $description = "";
+    public $link = "";
+
 }
 
 class Activity
 {
+    use ActivityTrait;
+}
 
+class ActivitySchema
+{
+    use ActivityTrait;
+
+
+    public function get_schema()
+    {
+        // TODO: Implement get_schema() method.
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class ActivityView extends Activity {
+    public function __construct()
+    {
+        $this->link = "activities.link";
+        $this->time = "activities.time";
+        $this->description = "activities.description";
+
+    }
 }

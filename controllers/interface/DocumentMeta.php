@@ -16,3 +16,18 @@ class DocumentMeta
         $this->member_id = $member_id;
     }
 }
+
+class DocumentTypeOptionInfoMeta
+{
+    public $type_name = "";
+    public $type_label = "";
+    public $type_option_name = "";
+    public $type_option_label = "";
+    public function __construct($type_name,$type_option_name,$type_label,$type_option_label)
+    {
+        $this->type_name = $type_name;
+        $this->type_option_name = $type_option_name;
+        $this->type_label = $type_label;
+        $this->type_option_label = $type_option_label;
+    }
+}

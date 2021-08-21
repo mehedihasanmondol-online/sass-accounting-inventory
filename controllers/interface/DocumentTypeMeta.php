@@ -32,9 +32,12 @@ trait DocumentTypeMetaTrait
 
         $this->options[] = $option;
     }
+
     public function get_meta(){
         return get_object_vars($this);
     }
+
+
 }
 trait DocumentElementMetaTrait{
     use DocumentTypeMetaTrait;

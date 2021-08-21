@@ -13,6 +13,7 @@ class UndeliveredCancel
 
     use \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelTrait;
     use SupportImageActionTrait;
+    use ActivityActionTrait;
 
     public $document_type_option_id = 5;
     public $document_type_id = 1;
@@ -20,6 +21,7 @@ class UndeliveredCancel
     public $sale_document_id = '';
     public $branch_id = "";
     public $receiver_id = "";
+    public $table_name = "invoice_undelivered_cancel_records";
 
     public $items = array();
     public $items_units = array();
@@ -316,6 +318,7 @@ class UndeliveredCancel
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
+                $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
                 $debugger_instance->add_property("document_id",$this->document_id);
@@ -399,7 +402,7 @@ class UndeliveredCancel
                 if (!$image_upload->status){
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
-
+                $this->save_activity($this->document_id,"edit");
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
@@ -454,6 +457,7 @@ class UndeliveredCancel
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
 
+                $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;
                     $debugger->status = 1;
