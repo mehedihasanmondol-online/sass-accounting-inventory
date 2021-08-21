@@ -34,7 +34,6 @@
             "../share/",
             "../system/",
             "../interface/",
-            "../../models/",
             "../installer/"
         ]
     }
