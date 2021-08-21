@@ -24,7 +24,7 @@ class Branch
 
     public function update_properties($branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
-        $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
+        $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
         where branches.branch_id = :branch_id";
         $data = array(
             ":branch_id" => $branch_id,
@@ -44,7 +44,7 @@ class Branch
 
     public function update_properties_by_member_id($member_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchView());
-        $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
+        $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person  
         where branches.member_id = :member_id";
         $data = array(
             ":member_id" => $member_id,
@@ -69,8 +69,8 @@ class Branch
         $client_instance = new Client();
 
         try{
-            $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-                 where branches.active != :active and type = :type";
+            $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+                 where branches.active != :active and branches.type = :type";
             $sql_data = array(
                 ":active" => 2,
                 ":type" => $type
@@ -108,7 +108,7 @@ class Branch
         $client_instance = new Client();
 
         try{
-            $sql = "left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+            $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
                  where branches.active != :active";
             $sql_data = array(
                 ":active" => 2,
@@ -146,8 +146,8 @@ class Branch
         $search_keyword = $requirement['search_keyword'] ?? '';
         $type = $requirement['type'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
-        $sql = " left join admins as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-         where  branches.active != :delete and type = :type ";
+        $sql = " left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
+         where  branches.active != :delete and branches.type = :type ";
         $data = array(
             ":delete" => 2,
             ":type" => $type,

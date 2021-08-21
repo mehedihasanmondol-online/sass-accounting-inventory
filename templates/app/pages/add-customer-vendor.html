@@ -46,11 +46,11 @@
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="company">Company name</label>
-                                            <input class="md-input" type="text" name="company_name" id="company" required >
+                                            <input class="md-input" type="text" name="name" id="company" required >
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label>Company name (Bangla)</label>
-                                            <input class="md-input" type="text" name="bangla_company_name">
+                                            <input class="md-input" type="text" name="bangla_name">
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label>Address</label>
@@ -62,7 +62,7 @@
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label for="user_name">Contact person</label>
-                                            <input class="md-input" id="user_name" type="text" name="name" ng-model="name" required >
+                                            <input class="md-input" id="user_name" type="text" name="contact_person" ng-model="name" required >
                                         </div>
                                         <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
@@ -83,9 +83,7 @@
                                             <label>2nd contact</label>
                                             <input class="md-input" type="tel" name="second_contact" >
                                         </div>
-
-
-                                        <input type="hidden" name="contact_person" >
+                                        
                                         <input type="hidden" name="business_category" >
                                         <input type="hidden" name="email" >
                                         <input type="hidden" name="address_line_2" >

@@ -76,7 +76,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
                             $scope.table_columns_format = [
                                 {
-                                    label:"company_name",
+                                    label:"name",
                                     name:"Company name"
                                 },
                                 {
@@ -125,9 +125,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     orderable:false
                                 }
                             ];
+
                             $scope.table_columns_format = [
                                 {
-                                    label:"company_name",
+                                    label:"name",
                                     name:"Company name"
                                 },
                                 {
@@ -253,7 +254,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             }
                             $scope.table_columns_format = [
                                 {
-                                    label:"company_name",
+                                    label:"name",
                                     name:"Company name"
                                 },
                                 {
@@ -1395,7 +1396,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Name"
                                 },
                                 {
-                                    label:"company_name",
+                                    label:"name",
                                     name:"Company name"
                                 },
                                 {

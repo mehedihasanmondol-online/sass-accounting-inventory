@@ -17,6 +17,8 @@ trait ProfileTrait{
     public $password = "";
     public $type = "";
     public $active = "";
+    public $image = "";
+    public $name = "";
 }
 
 class Profile{
@@ -42,6 +44,8 @@ class ProfileView extends Profile {
         $this->user_id = "profiles.user_id";
         $this->type = "profiles.type";
         $this->email = "profiles.email";
+        $this->name = "profiles.name";
+        $this->image = "profiles.image";
         $this->mobile = "profiles.mobile";
         $this->active = "profiles.active";
     }

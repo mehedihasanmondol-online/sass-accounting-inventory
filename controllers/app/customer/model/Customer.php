@@ -11,8 +11,7 @@ namespace App\Customer\Model;
 trait CustomerTrait{
     public $id = "";
     public $user_id = "";
-    public $company_name = "";
-    public $company_bangla_name= "";
+    public $bangla_name= "";
     public $address =  "";
     public $address_in_english =  "";
     public $contact_person =  "";
@@ -20,7 +19,6 @@ trait CustomerTrait{
     public $second_contact =  "";
     public $active =  "";
     public $sale_person =  "";
-    public $image =  "";
     public $time =  "";
 }
 class Customer{
@@ -43,19 +41,19 @@ class CustomerSchema implements \ModelInterface
 class CustomerView extends Customer {
     public $location_id = "customers.location as location_id";
     public $member_id = "profiles.member_id";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
     public $mobile = "profiles.mobile";
     public $sale_person_id = "customers.sale_person as sale_person_id";
     public $password = "profiles.password";
     public function __construct()
     {
         $this->user_id = "customers.user_id";
-        $this->company_name = "customers.company_name";
-        $this->company_bangla_name = "customers.company_bangla_name";
+        $this->bangla_name = "customers.bangla_name";
         $this->address = "customers.address";
         $this->contact_person = "customers.contact_person";
         $this->second_contact = "customers.second_contact";
         $this->active = "customers.active";
-        $this->image = "customers.image";
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
         $this->address_in_english = "customers.address_in_english";
@@ -75,12 +73,12 @@ class CustomerConfigView extends Customer {
 }
 class CustomerListSelectizeView extends Customer {
     public $member_id = "profiles.member_id";
+    public $name = "profiles.name";
     public $mobile = "profiles.mobile";
 
     public function __construct()
     {
         $this->user_id = "customers.user_id";
-        $this->company_name = "customers.company_name";
         $this->contact_person = "customers.contact_person";
         $this->location = "location_tag.tag as location";
         $this->sale_person = "sale_person_info.name as sale_person_name";
@@ -91,11 +89,11 @@ class CustomerListSelectizeView extends Customer {
 class CustomerListDataTableView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
 
     public function __construct()
     {
         $this->user_id = "customers.user_id";
-        $this->company_name = "customers.company_name";
         $this->contact_person = "customers.contact_person";
         $this->active = "customers.active";
         $this->time = "customers.time";

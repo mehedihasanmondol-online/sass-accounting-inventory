@@ -58,23 +58,23 @@ class Vendor extends Profile
     }
 
     public function get_vendors($requirement=array(),$limit=0,$skip=0){
-        $debugger = new Debugger();
-        $search_keyword = $requirement['search_keyword'] ?? '';
-        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerListView());
-        $sql = " left join profiles on profiles.user_id = system_designers.user_id 
-         where  (profiles.mobile like :mobile or system_designers.name like :name) and system_designers.active != :delete";
-        $data = array(
-            ":mobile" => "%".$search_keyword."%",
-            ":name" => "%".$search_keyword."%",
-            ":delete" => 2,
-        );
-
-        if ($limit){
-            $sql .= " limit $skip,$limit ";
-        }
-        $debugger->data = $this->assistant->crud->retriever("system_designers",$columns,$sql,$data,true);
-        $debugger->status = 1;
-        return $debugger;
+//        $debugger = new Debugger();
+//        $search_keyword = $requirement['search_keyword'] ?? '';
+//        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerListView());
+//        $sql = " left join profiles on profiles.user_id = system_designers.user_id
+//         where  (profiles.mobile like :mobile or system_designers.name like :name) and system_designers.active != :delete";
+//        $data = array(
+//            ":mobile" => "%".$search_keyword."%",
+//            ":name" => "%".$search_keyword."%",
+//            ":delete" => 2,
+//        );
+//
+//        if ($limit){
+//            $sql .= " limit $skip,$limit ";
+//        }
+//        $debugger->data = $this->assistant->crud->retriever("system_designers",$columns,$sql,$data,true);
+//        $debugger->status = 1;
+//        return $debugger;
 
     }
 
@@ -84,6 +84,7 @@ class Vendor extends Profile
         try{
             $data_table->column_update("member_id","profiles.member_id");
             $data_table->column_update("mobile","profiles.mobile");
+            $data_table->column_update("name","profiles.name");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -262,7 +263,7 @@ class Vendor extends Profile
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'company_name'                  => 'required',
+            'name'                  => 'required',
 //            'member_id'             => 'required',
             'mobile'                => 'required|integer|min:10',
             'ware_house_type'           => 'required',
@@ -304,9 +305,9 @@ class Vendor extends Profile
         $this->address = $_REQUEST['address_line_1'] ?? $this->address;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->vendor_type = $_REQUEST['ware_house_type'] ?? $this->vendor_type;
-        $this->company_name = $_REQUEST['company_name'] ?? $this->company_name;
-        $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->company_bangla_name;
-        $this->contact_person = $_REQUEST['name'] ?? $this->contact_person;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->bangla_name = $_REQUEST['bangla_name'] ?? $this->bangla_name;
+        $this->contact_person = $_REQUEST['contact_person'] ?? $this->contact_person;
 
         /// password encripted by md5
         if (!$this->user_id){

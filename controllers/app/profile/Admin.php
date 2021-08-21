@@ -59,7 +59,7 @@ class Admin extends Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
         $sql = " left join profiles on profiles.user_id = admins.user_id 
-         where  (profiles.mobile like :mobile or admins.name like :name) and admins.active != :delete";
+         where  (profiles.mobile like :mobile or profiles.name like :name) and admins.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
@@ -89,7 +89,7 @@ class Admin extends Profile
         $sql = " left join profiles on profiles.user_id = admins.user_id  
                  where profiles.active = :active and 
                 (
-                admins.name like :name_keyword or 
+                profiles.name like :name_keyword or 
                 profiles.mobile like :mobile_keyword or 
                 profiles.member_id like :member_keyword 
                 ) 

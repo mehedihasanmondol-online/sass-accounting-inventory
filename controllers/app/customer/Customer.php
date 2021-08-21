@@ -30,7 +30,7 @@ class Customer extends Profile
     public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerView());
         $sql = "left join profiles on customers.user_id = profiles.user_id 
-        left join admins as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
+        left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
         left join tags as location_tag on location_tag.id = customers.location  
         where customers.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
@@ -83,11 +83,11 @@ class Customer extends Profile
 
         $sql = " left join profiles on profiles.user_id = customers.user_id  
         left join tags as location_tag on location_tag.id = customers.location  
-        left join admins as sale_person_info on sale_person_info.user_id = customers.sale_person   
+        left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person   
          where profiles.active = :active and 
         (
             customers.contact_person like :contact_person_keyword or 
-            customers.company_name like :company_name_keyword or 
+            sale_person_info.name like :name_keyword or 
             profiles.mobile like :mobile_keyword or 
             profiles.member_id like :member_keyword 
         ) 
@@ -97,7 +97,7 @@ class Customer extends Profile
         $sql_data = array(
             ":active" => 1,
             ":contact_person_keyword" => "%".$search_keyword."%",
-            ":company_name_keyword" => "%".$search_keyword."%",
+            ":name_keyword" => "%".$search_keyword."%",
             ":mobile_keyword" => "%".$search_keyword."%",
             ":member_keyword" => "%".$search_keyword."%",
         );
@@ -124,6 +124,7 @@ class Customer extends Profile
             $data_table->column_update("sale_person","sale_person_profile.name");
             $data_table->column_update("location","location_tag.tag");
             $data_table->column_update("mobile","profiles.mobile");
+            $data_table->column_update("name","profiles.name");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -133,7 +134,7 @@ class Customer extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerListDataTableView());
 
         $sql = " left join profiles on customers.user_id = profiles.user_id 
-        left join admins as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
+        left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
         left join tags as location_tag on location_tag.id = customers.location  
          where  customers.active != :delete and $data_table->like_sql 
          $data_table->order_sql
@@ -301,8 +302,8 @@ class Customer extends Profile
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'company_name'                  => 'required',
-            'bangla_company_name'                  => 'required',
+            'name'                  => 'required',
+            'bangla_name'                  => 'required',
 //            'member_id'             => 'required',
             'mobile'                => 'required|integer|min:10',
             'area'           => 'required',
@@ -312,7 +313,7 @@ class Customer extends Profile
 
         $validation = $validation_instance->validate($rules,array(
             "address_line_1" => "Address required",
-            "bangla_company_name" => "Company name bangla required",
+            "bangla_name" => "Company name bangla required",
             "sales_person" => "Sales person required",
             "area" => "Location required"
         ));
@@ -346,9 +347,9 @@ class Customer extends Profile
         $this->address = $_REQUEST['address_line_1'] ?? $this->address;
         $this->address_in_english =  $_REQUEST['english_address'] ?? $this->address_in_english;
         $this->time = $this->assistant->time->current_time_stamp();
-        $this->company_name = $_REQUEST['company_name'] ?? $this->company_name;
-        $this->company_bangla_name = $_REQUEST['bangla_company_name'] ?? $this->company_bangla_name;
-        $this->contact_person = $_REQUEST['name'] ?? $this->contact_person;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->bangla_name = $_REQUEST['bangla_name'] ?? $this->bangla_name;
+        $this->contact_person = $_REQUEST['contact_person'] ?? $this->contact_person;
         $this->sale_person = $_REQUEST['sales_person'] ?? $this->sale_person;
         $this->location = $_REQUEST['area'] ?? $this->location;
 

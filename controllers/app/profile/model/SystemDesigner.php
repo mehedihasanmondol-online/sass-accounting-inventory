@@ -11,7 +11,6 @@ namespace App\SystemDesigner\Model;
 trait SystemDesignerTrait{
     public $id = "";
     public $user_id = "";
-    public $name = "";
     public $second_contact = "";
     public $joining_date = "";
     public $basic_salary = "";
@@ -25,7 +24,6 @@ trait SystemDesignerTrait{
     public $login_schedule_switch = "";
     public $signature_switch = "";
     public $time = "";
-    public $image = "";
     public $login_schedule = "";
 }
 class SystemDesigner{
@@ -53,12 +51,13 @@ class SystemDesignerView extends SystemDesigner {
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
     public $type = "profiles.type";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
     public $password = "profiles.password";
 
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
-        $this->name = "system_designers.name";
         $this->second_contact = "system_designers.second_contact";
         $this->joining_date = "system_designers.joining_date";
         $this->basic_salary = "system_designers.basic_salary";
@@ -73,7 +72,6 @@ class SystemDesignerView extends SystemDesigner {
         $this->signature_switch = "system_designers.signature_switch";
         $this->signature_switch = "system_designers.signature_switch";
         $this->time = "system_designers.time";
-        $this->image = "system_designers.image";
         $this->login_schedule = "system_designers.login_schedule";
 
     }
@@ -83,11 +81,11 @@ class SystemDesignerListView extends SystemDesigner {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $email = "profiles.email";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
 
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
-        $this->name = "system_designers.name";
-        $this->image = "system_designers.image";
     }
 }

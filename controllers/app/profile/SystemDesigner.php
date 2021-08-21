@@ -52,7 +52,7 @@ class SystemDesigner extends Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerListView());
         $sql = " left join profiles on profiles.user_id = system_designers.user_id 
-         where  (profiles.mobile like :mobile or system_designers.name like :name) and system_designers.active != :delete";
+         where  (profiles.mobile like :mobile or profiles.name like :name) and system_designers.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
