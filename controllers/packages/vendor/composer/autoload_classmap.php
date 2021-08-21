@@ -346,6 +346,7 @@ return array(
     'SaleChangeViewMeta' => $baseDir . '/../interface/invoice/sale/SaleMeta.php',
     'SaleCustomization' => $baseDir . '/../app/invoice/sale/SaleCustomization.php',
     'SaleDraft' => $baseDir . '/../app/invoice/sale-draft/SaleDraft.php',
+    'SaleDraftClone' => $baseDir . '/../app/invoice/sale-draft/SaleDraftClone.php',
     'SaleDraftEdit' => $baseDir . '/../app/invoice/sale-draft/SaleDraftEdit.php',
     'SaleDraftItem' => $baseDir . '/../app/invoice/sale-draft/SaleDraftItem.php',
     'SaleInvoiceOption' => $baseDir . '/../app/document/document-type-options/invoice-types/SaleInvoiceOption.php',

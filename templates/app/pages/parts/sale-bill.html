@@ -1230,7 +1230,7 @@
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
-                    {{#ifCond document_type '==' '1'}}
+                    {{#ifCond document_type '==' 'invoice'}}
                     <button type="button" class="md-btn md-btn-primary" data-uk-tooltip="" title="Ctrl+S" data-button-name="save_draft" >Save draft</button>
                     {{/ifCond}}
                     <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save invoice</button>
@@ -1322,11 +1322,10 @@
     <div class="uk-input-group uk-margin-top">
         <span class="uk-input-group-addon"></span>
         <div>
-            <div class="uk-text-small">{{name}}</div>
-            <div class="uk-text-small">{{address_line_1}}</div>
-            <div class="uk-text-small">{{address_line_2}}</div>
-            <p class="uk-text-small uk-margin-bottom-remove">Location: {{area_name}}</p>
-            <div class="uk-text-small">Sales person: {{sales_person_name}}</div>
+            <div class="uk-text-small">{{contact_person}}</div>
+            <div class="uk-text-small">{{address_in_english}}</div>
+            <p class="uk-text-small uk-margin-bottom-remove">Location: {{location}}</p>
+            <div class="uk-text-small">Sales person: {{sale_person}}</div>
             <div class="uk-text-small">Mobile: {{mobile}}</div>
         </div>
     </div>

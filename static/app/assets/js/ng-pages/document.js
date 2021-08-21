@@ -195,7 +195,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     "sale_recognition",
                                     "delivery_change",
                                     "undelivered_cancel",
-                                    "draft",
                                     "stock_recognition_draft",
                                     "cancel",
                                     "undelivered",
@@ -235,7 +234,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 }
                                 $scope.document_type_selector = function (mini_sidebar=null) {
-                                    // $scope.document_type_option_name = Models.document_type_option_name($scope.doc_type,$scope.default_document_sub_type,$rootScope);
+                                    $scope.document_type_option_name = Models.document_type_option_name($scope.doc_type,$scope.default_document_sub_type,$rootScope);
                                     let basic_info = $rootScope.basic_info;
                                     Models.custom_selectize(".document-sub-types",{
                                         onInitialize:function () {
@@ -529,8 +528,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     }
                                 });
-
-
 
 
                                 //requirement for document list
@@ -861,7 +858,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.document_sub_type){
                                         /// add cash sales invoice
-                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"){
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"  || $scope.document_sub_type === "draft" ){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved
@@ -899,21 +896,21 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     document_type:$scope.doc_type
                                                 }
                                             };
+
                                             // let special_items_form_data = Models.special_items_form_data($scope);
 
                                             if (!$("[name='discount']").length){
                                                 other.data.discount = 0;
                                             }
 
-                                            // if (special_items_form_data.length){
-                                            //     other.data_list = special_items_form_data;
-                                            // }
-
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
                                                 let function_name = "add_invoice_bill";
                                                 if (button_name === "save_draft"){
+                                                    function_name = "add_invoice_draft";
+                                                }
+                                                if ($scope.document_sub_type === "draft"){
                                                     function_name = "add_invoice_draft";
                                                 }
                                                 Models.request_sender($http,"post",function_name,function (data) {

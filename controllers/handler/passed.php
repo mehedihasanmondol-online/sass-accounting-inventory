@@ -85,9 +85,15 @@
         }
 
         function add_invoice_clone(){
+            $request_instance = new SaleDraftClone();
+            return $request_instance->add()->conclusion();
+        }
+
+        function add_invoice_draft(){
             $request_instance = new SaleDraft();
             return $request_instance->add()->conclusion();
         }
+
 
         function invoice_customization(){
             $request_instance = new SaleCustomization();
@@ -103,7 +109,7 @@
 
 
         function draft_to_invoice(){
-            $request_instance = new SaleDraft();
+            $request_instance = new SaleDraftClone();
             return $request_instance->draft_to_sale()->conclusion();
         }
 

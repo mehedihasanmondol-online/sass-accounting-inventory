@@ -1159,7 +1159,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         let invoice_content_open = $("#document_form #invoice-form-content:visible").length;
         let page_name = Models.page_name($location,[2],$rootScope.previous_page_url);
         let leave_confirm = false;
-        if (invoice_content_open && (page_name === "invoice" || page_name === "invoice/cash_sale")){
+        if (invoice_content_open && (page_name === "invoice" || page_name === "invoice/sale")){
             leave_confirm = true;
         }
         else if (invoice_content_open && (page_name === "recognition/stock_recognition")){

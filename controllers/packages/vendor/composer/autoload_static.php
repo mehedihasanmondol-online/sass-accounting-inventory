@@ -485,6 +485,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleChangeViewMeta' => __DIR__ . '/../..' . '/../interface/invoice/sale/SaleMeta.php',
         'SaleCustomization' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleCustomization.php',
         'SaleDraft' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraft.php',
+        'SaleDraftClone' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraftClone.php',
         'SaleDraftEdit' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraftEdit.php',
         'SaleDraftItem' => __DIR__ . '/../..' . '/../app/invoice/sale-draft/SaleDraftItem.php',
         'SaleInvoiceOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/SaleInvoiceOption.php',
