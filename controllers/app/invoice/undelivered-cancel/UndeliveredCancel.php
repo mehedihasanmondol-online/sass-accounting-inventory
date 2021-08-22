@@ -422,14 +422,18 @@ class UndeliveredCancel
     }
 
 
-    public function get_cancel_basic_records($sale_document_id){
+    public function get_cancel_basic_records($sale_document_id,$without_delete=true){
         $columns = $this->assistant->crud->columns_by_model(new App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelView());
         $sql = " left join documents on documents.document_id = invoice_undelivered_cancel_records.document_id 
-        where invoice_undelivered_cancel_records.document_id_of = :sale_document_id and documents.active != :delete";
+        where invoice_undelivered_cancel_records.document_id_of = :sale_document_id ";
         $data = array(
             ":sale_document_id" => $sale_document_id,
-            ":delete" => 2,
         );
+
+        if ($without_delete){
+            $sql .= " and documents.active != :delete ";
+            $data[':delete'] = 2;
+        }
         return $this->assistant->crud->retriever("invoice_undelivered_cancel_records",$columns,$sql,$data,true);
     }
 

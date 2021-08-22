@@ -41,9 +41,12 @@ class ActivitySchema
 }
 
 class ActivityView extends Activity {
+    public $user_name = "profiles.name as user_name";
+    public $user_image = "profiles.image as user_image";
     public function __construct()
     {
         $this->link = "activities.link";
+        $this->affected_id = "activities.affected_id";
         $this->time = "activities.time";
         $this->description = "activities.description";
 

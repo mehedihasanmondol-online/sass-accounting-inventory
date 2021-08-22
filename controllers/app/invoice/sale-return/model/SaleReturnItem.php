@@ -79,3 +79,8 @@ class SaleReturnItemSaleDocumentView extends SaleReturnItemDocumentView {
 
 }
 
+
+class SaleReturnItemBasicView {
+    public $document_id = "invoice_sale_return_items.document_id";
+
+}

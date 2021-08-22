@@ -136,14 +136,39 @@ class Sale
             if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
                 $sale_document_custom_property_view->customization = 1;
             }
+            $sale_document_custom_property_view->activities = $this->get_activities($document_id);
 
 
         }
 
+
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id),$maintainer_info);
     }
+    public function get_activities($document_id){
+        $challan_records = (new DeliveryChallan($this->assistant->crud->connection))->get_challan_basic_records($document_id,false);
+        $cancel_records = (new UndeliveredCancel($this->assistant->crud->connection))->get_cancel_basic_records($document_id,false);
+        $change_in_items = (new SaleChangeInItem($this->assistant->crud->connection))->get_sale_change_in_items_basic($document_id);
+        $return_items = (new SaleReturnItem($this->assistant->crud->connection))->get_sale_return_items_basic($document_id);
+        $affected_ids = array($document_id);
+        foreach ($challan_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+        foreach ($cancel_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+        foreach ($change_in_items as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+        foreach ($return_items as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+        $affected_ids = array_unique($affected_ids);
 
+        return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;
+
+
+    }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

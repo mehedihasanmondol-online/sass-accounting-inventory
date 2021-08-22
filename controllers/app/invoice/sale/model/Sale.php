@@ -127,6 +127,7 @@ class SaleDocumentCustomPropertyView{
     public $return_adjustment = 0;
     public $customization = 0;
     public $date_format_issue_date = "";
+    public $activities = array();
 }
 
 class UndeliveredSaleDocumentView extends Sale {

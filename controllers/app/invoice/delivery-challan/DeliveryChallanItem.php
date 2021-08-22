@@ -92,9 +92,10 @@ class DeliveryChallanItem
         left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_challan_items.document_id 
         left join documents on documents.document_id = invoice_delivery_challan_items.document_id 
-        where invoice_delivery_challans.document_id_of = :document_id";
+        where invoice_delivery_challans.document_id_of = :document_id and documents.active != :delete";
         $data = array(
             ":document_id" => $sale_document_id,
+            ":delete" => 2,
         );
         $result = $this->assistant->crud->retriever("invoice_delivery_challan_items",$columns,$sql,$data,true);
 
