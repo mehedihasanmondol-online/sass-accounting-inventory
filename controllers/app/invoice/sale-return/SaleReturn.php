@@ -40,6 +40,7 @@ class SaleReturn
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
+        $search_keyword = $requirement['search_keyword'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -58,6 +59,20 @@ class SaleReturn
         if ($document_id){
             $sql .= ' and invoice_sale_returns.document_id = :document_id ';
             $data[':document_id'] = $document_id;
+        }
+        if ($search_keyword){
+            $sql .= " and 
+            ( 
+            customer_profile.name like :customer_keyword or 
+            documents.member_id like :member_keyword or 
+            documents.time like :time_keyword 
+            )
+            ";
+            $data = array_merge($data,array(
+                ":customer_keyword" => "%$search_keyword%",
+                ":member_keyword" => "%$search_keyword%",
+                ":time_keyword" => "%$search_keyword%",
+            ));
         }
 
         if ($limit and !$document_id){

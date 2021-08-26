@@ -20,6 +20,7 @@ class SaleUndelivered
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
+        $search_keyword = $requirement['search_keyword'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -41,6 +42,24 @@ class SaleUndelivered
             $sql .= ' and invoice_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+        if ($search_keyword){
+            $sql .= " and 
+            ( 
+            sale_person_profile.name like :sale_person_keyword or 
+            customer_profile.name like :customer_keyword or 
+            invoice_sales.memo_number like :memo_keyword or 
+            documents.member_id like :member_keyword or 
+            documents.time like :time_keyword 
+            )
+            ";
+            $data = array_merge($data,array(
+                ":sale_person_keyword" => "%$search_keyword%",
+                ":customer_keyword" => "%$search_keyword%",
+                ":member_keyword" => "%$search_keyword%",
+                ":memo_keyword" => "%$search_keyword%",
+                ":time_keyword" => "%$search_keyword%",
+            ));
+        }
 
         if ($limit and !$document_id){
             $sql .= " order by invoice_sales.id desc limit $skip,$limit ";
@@ -52,12 +71,14 @@ class SaleUndelivered
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['delivery_status_switch'] = 0;
                 $debugger->data[$index]['document_check_switch'] = 0;
+                $debugger->data[$index]['member_id'] = "U".$item['member_id'];
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['delivery_status_switch'] = 0;
             $debugger->data['document_check_switch'] = 0;
+            $debugger->data['member_id'] = "U".$debugger->data['member_id'];
         }
 
         $debugger->status = 1;
