@@ -18,6 +18,7 @@
             }
             return $result;
         }
+
         function save_document_element_in_accounts($business_id){
             $_REQUEST['business_type_id'] = $business_id;
 

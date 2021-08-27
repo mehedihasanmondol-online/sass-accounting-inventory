@@ -2925,8 +2925,8 @@ Models.get_bank_cashes = function ($http,$rootScope,call_back,branch_id=null,cus
             }
         };
         Models.request_sender($http,"get","bank_cashes",function (data) {
-            if (data.find_data !== undefined){
-                let bank_cashes = data.find_data;
+            if (data.data !== undefined){
+                let bank_cashes = data.data;
                 if (!self_account){
                     let new_bank_cashes = [];
                     for (let item of bank_cashes){
@@ -2947,8 +2947,8 @@ Models.get_bank_cashes = function ($http,$rootScope,call_back,branch_id=null,cus
         }
         else{
             Models.request_sender($http,"get","bank_cashes",function (data) {
-                if (data.find_data !== undefined){
-                    let bank_cashes = data.find_data;
+                if (data.data !== undefined){
+                    let bank_cashes = data.data;
                     if (!self_account){
                         let new_bank_cashes = [];
                         for (let item of bank_cashes){
@@ -4185,11 +4185,21 @@ Models.date_shortcut_of_report = function(call_back=function () {},default_optio
     });
 };
 Models.transaction_methods = function () {
-    let transaction_methods = {
-        accural_paid_unpaid: 0,
-        cash_equivalent: 1,
-    };
-    return transaction_methods;
+
+    return [
+        {
+            label:"Accural",
+            value:"accural"
+        },
+        {
+            label:"Cash equivalent",
+            value:"cash_equivalent"
+        },
+        {
+            label:"Cash",
+            value:"cash"
+        },
+    ];
 };
 
 Models.selectize_height_reinitialized = function(instance){

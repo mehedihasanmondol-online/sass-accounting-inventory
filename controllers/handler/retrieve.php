@@ -49,6 +49,16 @@
 
             return $return_object;
         }
+        function bank_cash_types(){
+            $debugger = new Debugger();
+            $debugger->data = (new BankCash())->bank_cash_types();
+            $debugger->status = 1;
+
+            return $debugger;
+        }
+        function bank_cashes(){
+            return (new BankCash())->get_bank_cashes()->conclusion();
+        }
 
 
         function customer_vendor_info($user_id,$member_id = false){

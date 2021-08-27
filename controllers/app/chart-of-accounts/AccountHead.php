@@ -293,6 +293,7 @@ class AccountHead
         $this->id = $_REQUEST['id'] ?? $this->id;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
+        $this->bank_type = $_REQUEST['bank_type'] ?? $this->bank_type;
         $this->auto_map = $_REQUEST['auto_map'] ?? $this->auto_map;
         $this->active = 1;
         $this->time = $this->assistant->time->current_time_stamp();
@@ -332,5 +333,24 @@ class AccountHead
         }
         return $debugger;
     }
+    public function bank_type_heads(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+        $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
 
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
+        $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+          where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
+          accounts_heads.secondary_account_id = :secondary_account_id 
+        group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_delete" => 2,
+            ":secondary_account_id" => $bank_cash_account,
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+    }
 }

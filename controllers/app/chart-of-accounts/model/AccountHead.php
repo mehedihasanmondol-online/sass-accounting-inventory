@@ -17,6 +17,7 @@ trait AccountHeadTrait{
     public $icon = "";
     public $active = "";
     public $time = "";
+    public $bank_type = "";
 
 }
 
@@ -55,6 +56,16 @@ class AccountHeadListView extends AccountHead {
         $this->name = "accounts_heads.name";
         $this->id = "accounts_heads.id";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
+class AccountHeadBankCashView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.bank_type";
+        $this->description = "accounts_heads.description";
     }
 }
 

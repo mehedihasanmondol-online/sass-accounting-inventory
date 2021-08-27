@@ -112,9 +112,28 @@
                             </div>
 
                             <div class="uk-width-medium-1-2">
-                                <label>Description</label>
-                                <input type="text" class="md-input" name="comment">
+                                <div class="uk-grid" data-uk-grid-margin="">
+                                    <div class="uk-width-medium-1-1">
+                                        <label>Description</label>
+                                        <input type="text" class="md-input" name="comment">
+                                    </div>
+                                    <div class="uk-width-medium-1-1">
+                                        <div class="uk-accordion accounts-head" data-uk-accordion>
+                                            <h3 class="uk-accordion-title">Other</h3>
+                                            <div class="uk-accordion-content">
+                                                <div class="uk-margin-large-bottom">
+                                                    <label>Bank type</label>
+                                                    <select class="bank-type-selectize" name="bank_type">
+                                                        <option value="">Type</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
 
                             <div class="uk-width-medium-1-1">
                                 <button type="button" class="md-btn md-btn-flat cancel-button">Cancel</button>
@@ -286,8 +305,29 @@
                 </div>
             {{/ifCond}}
             <div class="uk-width-medium-1-2">
-                <label>Description</label>
-                <input type="text" class="md-input" name="comment" value="{{comment}}">
+
+
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1">
+                        <label>Description</label>
+                        <input type="text" class="md-input" name="comment" value="{{comment}}">
+                    </div>
+                    <div class="uk-width-medium-1-1">
+                        <div class="uk-accordion accounts-head" data-uk-accordion>
+                            <h3 class="uk-accordion-title">Other</h3>
+                            <div class="uk-accordion-content">
+                                <div class="uk-margin-large-bottom">
+                                    <label>Bank type</label>
+                                    <select class="bank-type-selectize" name="bank_type" data-default-value="{{bank_type}}">
+                                        <option value="">Type</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
             {{#if this.additional_field_switch}}
             <div class="uk-width-medium-1-2">

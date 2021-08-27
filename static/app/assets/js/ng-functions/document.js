@@ -1522,28 +1522,19 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
     let reconciliation_box = $(".reconciliation-box");
     let reconciliation = $(".reconciliation");
     let bank_details = $(".bank-details");
-    let mobile_bank_details = $(".mobile-bank-details");
     let payment_switch = {
         init:function (type_name) {
             let that = this;
             let bank_reconciliation_checkbox = $("#bank_reconciliation");
-            let mobile_bank_reconciliation_checkbox = $("#mobile_bank_reconciliation");
-            if (type_name === "bank"){
+
+            this.all_off();
+
+            if (type_name !== "cash" && type_name !== "" ){
                 this.bank_details_on();
                 if (reconciliation_required){
                     that.reconciliation_on();
                     bank_reconciliation_checkbox.iCheck("check");
                 }
-            }
-            else if(type_name === "mobile_bank"){
-                this.mobile_bank_details_on();
-                if (reconciliation_required) {
-                    that.reconciliation_on();
-                    mobile_bank_reconciliation_checkbox.iCheck("check");
-                }
-            }
-            else {
-                this.all_off();
             }
 
             /// for bank reconciliation
@@ -1555,22 +1546,11 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
                 that.reconciliation_off();
             });
 
-            // for mobile bank reconciliation
-            mobile_bank_reconciliation_checkbox.on("ifChecked",function () {
-                that.reconciliation_on();
-            });
-            mobile_bank_reconciliation_checkbox.on("ifUnchecked",function () {
-                that.reconciliation_off();
-            });
-
-
 
         },
         all_off:function () {
             this.reconciliation_box_off();
             this.reconciliation_off();
-            this.bank_details_off();
-            this.mobile_bank_details_off();
         },
         reconciliation_box_off:function () {
             reconciliation_box.addClass("uk-hidden");
@@ -1581,20 +1561,13 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
         bank_details_off:function () {
             bank_details.addClass("uk-hidden");
         },
-        mobile_bank_details_off:function () {
-            mobile_bank_details.addClass("uk-hidden");
-        },
+
         bank_details_on:function () {
             this.all_off();
             reconciliation_box.removeClass("uk-hidden");
             bank_details.removeClass("uk-hidden");
         },
-        mobile_bank_details_on:function () {
-            this.all_off();
-            reconciliation_box.removeClass("uk-hidden");
-            mobile_bank_details.removeClass("uk-hidden");
-            altair_uikit.reinitialize_grid_margin();
-        },
+
         reconciliation_on:function () {
             reconciliation.removeClass("uk-hidden");
             altair_uikit.reinitialize_grid_margin();
@@ -2085,5 +2058,191 @@ Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_
             }
         }
         call_back();
+    });
+};
+Models.payment_form = function (payment_form_element,$http,$rootScope) {
+    /// document payment details
+    let form_parent = $(".payment-form").length ? $(".payment-form") : $(payment_form_element);
+
+    $("#document_preview .payment-button").click(function (e) {
+        e.stopPropagation();
+
+        if (form_parent.hasClass("uk-hidden")){
+            form_parent.removeClass("uk-hidden");
+
+            let preview_element = $("#document_preview");
+            let data = preview_element.data();
+            let payment_amount = data.payment_amount;
+
+
+
+            if (!Number(data.bank_reconciliation)){
+                let payment_template = $("#payment_form_template").html();
+
+                if (payment_template !== undefined){
+                    form_parent.html(Models.compiler(payment_template,{
+                        payment_amount:data.payment_amount,
+                        payment_switch:data.payment_switch,
+                        bank_reconciliation:data.bank_reconciliation,
+                        bank_reconciliation_type:data.bank_reconciliation_type
+                    }));
+
+                    if (Models.connection){
+                        $(".reconciliation-box").removeClass("hidden");
+                    }
+                    else{
+                        $(".reconciliation-box").addClass("hidden");
+                    }
+
+                    Models.custom_selectize(".payment-method-selectize",{
+                        onInitialize: function () {
+                            let instance = this;
+                            Models.get_bank_cashes($http,$rootScope,function (bank_cashes) {
+                                for (let bank of bank_cashes){
+                                    bank.label = bank.name;
+                                    bank.value = bank.id;
+                                    bank.account_number = bank.description;
+                                    if (bank.bank_type === "cash"){
+                                        bank.account_number = "";
+                                    }
+                                    instance.addOption(bank);
+                                }
+
+                                altair_uikit.reinitialize_grid_margin();
+                                Models.init_requirement();
+                                altair_md.checkbox_radio();
+                            })
+
+                        },
+                        onChange:function (value) {
+                            let bank_reconciliation_checkbox = $("#bank_reconciliation");
+                            bank_reconciliation_checkbox.iCheck("uncheck");
+                            let reconciliation_required = false;
+
+                            let bank_id_selectize = this;
+                            let options = Models.get_list_from_selectize(bank_id_selectize);
+                            let bank_id = bank_id_selectize.getValue();
+                            // get this bank info
+                            let bank_info = Models.custom_filter(options,"value",bank_id);
+                            let type_name = "";
+                            if (bank_info !== undefined){
+                                type_name = bank_info.bank_type;
+                            }
+
+                            Models.payment_details_switch(type_name,reconciliation_required);
+
+                        },
+                        render: {
+                            option: function(data, escape) {
+                                return  '<div class="option">' +
+                                    '' + escape(data.name) +
+                                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                                    '</div>';
+                            },
+                            item: function(data, escape) {
+                                return '<div class="item">' +
+                                    '' + escape(data.name) +
+                                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                                    '</div>';
+                            }
+                        },
+                    });
+
+
+                }
+
+            }
+        }
+        else{
+            form_parent.addClass("uk-hidden");
+        }
+
+    });
+    $("#document_preview").on("click",".payment-form-cancel",function (e) {
+        e.stopPropagation();
+        form_parent.addClass("uk-hidden");
+    });
+
+    $("#page_content").on("submit",".payment-form form",function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        let this_form = this;
+        let preview_element = $("#document_preview");
+        let document_row_id = preview_element.data().document_row_id;
+        let document_id = preview_element.data().document_id;
+        let payment_amount = preview_element.data().payment_amount;
+        payment_amount = Number(payment_amount);
+        let input_amount = $(".payment-form [name='amount']").val();
+        input_amount = Number(input_amount);
+        if (input_amount > payment_amount){
+            Models.notify("Amount not more than "+ payment_amount);
+            return;
+        }
+        else if(input_amount <= 0){
+            Models.notify("Amount not less than 0");
+            return;
+        }
+
+        Models.confirm(function () {
+            let other = {
+                form_name: this_form,
+                data: {
+                    document_row_id: document_row_id,
+                    document_type:$scope.doc_type,
+                    document_sub_type: $scope.document_sub_type
+                }
+            };
+            if ($scope.customer_payments){
+                other.data.customer_payments = true;
+            }
+            if ($scope.from_main_db){
+                other.data.from_main_db = true;
+            }
+            if ($scope.public_view){
+                other.data.public_view = true;
+            }
+            let bank_id_selectize = $(".payment-method-selectize").get(0).selectize;
+            let options = Models.get_list_from_selectize(bank_id_selectize);
+            let bank_id = bank_id_selectize.getValue();
+            // get this bank info
+            let bank_info = Models.custom_filter(options,"value",bank_id);
+            if (bank_info !== undefined){
+                let type_name = bank_info.type;
+                other.data.bank_type = type_name;
+                other.data.payment_mode = type_name;
+            }
+            else{
+                Models.notify("Bank type undefined");
+                return ;
+            }
+            $scope.rootScope = $rootScope;
+            Models.request_sender($http,"post","payment",function (data) {
+                if (data.status){
+                    if ($scope.public_view){
+                        altair_documents.open_document($http,$scope,document_id);
+                    }
+                    else{
+                        $("[data-document-id="+document_id+"]").eq(0).trigger("click");
+                    }
+
+
+                    Models.notify("Done");
+                    if (data.payment_status !== undefined){
+                        let payment_status = data.payment_status;
+                        let color_class = Models.payment_status_class(payment_status);
+                        let status_name = Models.payment_status_name(payment_status);
+                        let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
+                        Models.remove_badge_class(status_element);
+                        status_element.addClass(color_class).text(status_name);
+
+                    }
+                    Models.insert_invoice_bill_data_by_response_in_offline(data,$rootScope);
+                }
+                else{
+                    Models.notify("Payment failed");
+                }
+
+            },[],other,$scope);
+        })
     });
 };

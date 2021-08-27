@@ -118,6 +118,7 @@ class AccountsMask
                 (new AccountsMaskMeta("cost_of_goods_sold"))->get_meta(),
                 (new AccountsMaskMeta("accounts_receivable"))->get_meta(),
                 (new AccountsMaskMeta("accounts_payable"))->get_meta(),
+                (new AccountsMaskMeta("bank_cash","secondary_account"))->get_meta(),
             );
         }
 

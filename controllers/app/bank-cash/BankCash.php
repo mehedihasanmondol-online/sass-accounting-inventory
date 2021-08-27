@@ -8,6 +8,7 @@
 
 class BankCash
 {
+
     function bank_cash_types($type=""){
         $array_instance = new ArrayAction();
         $data = array(
@@ -23,14 +24,14 @@ class BankCash
                 "name" => "Cash",
                 "label" => "cash",
             ),
-            array(
-                "name" => "Wallet",
-                "label" => "self",
-            ),
-            array(
-                "name" => "Cash on delivery",
-                "label" => "cash_on_delivery",
-            ),
+//            array(
+//                "name" => "Wallet",
+//                "label" => "self",
+//            ),
+//            array(
+//                "name" => "Cash on delivery",
+//                "label" => "cash_on_delivery",
+//            ),
 
 
         );
@@ -44,5 +45,12 @@ class BankCash
         else{
             return $data;
         }
+    }
+
+    function get_bank_cashes(){
+        $debugger = new Debugger();
+        $debugger->data = (new AccountHead())->bank_type_heads();
+        $debugger->status = 1;
+        return $debugger;
     }
 }

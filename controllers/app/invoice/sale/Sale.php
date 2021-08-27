@@ -137,7 +137,11 @@ class Sale
                 $sale_document_custom_property_view->customization = 1;
             }
             $sale_document_custom_property_view->activities = $this->get_activities($document_id);
-
+            $sale_document_custom_property_view->payment_amount = $this->assistant->number->amount($sale_document->net_payable_amount - ($sale_document->total_paid_amount + $sale_document->total_return_amount + $sale_document->total_cancel_amount));
+            $sale_document_custom_property_view->payment_switch = 1;
+            if ($sale_document_custom_property_view->payment_amount < 0){
+                $sale_document_custom_property_view->payment_switch = 0;
+            }
 
         }
 

@@ -212,7 +212,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         if (template !== undefined){
                             let output = Models.compiler(template,account_info);
                             item_area.find(".edit-content-area").html(output);
-
+                            $scope.bank_type_initiate();
                             Models.init_requirement();
                             altair_uikit.reinitialize_grid_margin();
                         }
@@ -380,20 +380,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                 $scope.map_selectize_initiate = function(){
                     Models.custom_selectize(".transaction-method-selectize",{
-                        options:[
-                            {
-                                label:"Accural",
-                                value:"accural"
-                            },
-                            {
-                                label:"Cash equivalent",
-                                value:"cash_equivalent"
-                            },
-                            {
-                                label:"Cash",
-                                value:"cash"
-                            },
-                        ],
+                        options:Models.transaction_methods(),
                         onInitialize:function () {
                             this.setValue('accural');
                             this.setValue($(this.$input).attr("data-default-value"));
@@ -449,6 +436,24 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         ],
                         onInitialize:function () {
                             this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+                };
+                $scope.bank_type_initiate = function(){
+                    Models.custom_selectize(".bank-type-selectize",{
+                        onInitialize:function () {
+                            let instance = this;
+                            Models.get_bank_cash_types($http,$rootScope,function (types) {
+                                for (let item of types){
+                                    instance.addOption({
+                                        label:item.name,
+                                        value:item.label
+                                    });
+                                }
+                                if ($(this.$input).attr("data-default-value") !== undefined){
+                                    instance.setValue($(this.$input).attr("data-default-value"));
+                                }
+                            })
                         }
                     });
                 };
@@ -592,6 +597,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
 
                                                         }
+                                                        $scope.bank_type_initiate();
                                                     },["'"+parent_id+"'",document_type_option_id]);
                                                 }
 

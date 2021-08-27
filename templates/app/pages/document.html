@@ -30,36 +30,6 @@
     </div>
     <div>
         <ng-include src="((document_resource_url))" onload="templates_init()" ng-if="document_resource_url"></ng-include>
-        <!--<ng-include src="'templates/app/pages/parts/draft-sale-bill.html'" onload="templates_init()" ng-if="document_manager.cash_sale_draft"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/gdn.html'" onload="templates_init()" ng-if="document_manager.gdn"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.return_cash_memo || document_manager.return_bill_memo || document_manager.receipt_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.distributed_bill_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.transferred_bill_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.cash_memo || document_manager.bill_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.service_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/cash-memo.html'" onload="templates_init()" ng-if="document_manager.sms_memo"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/sale-bill-return.html'" onload="templates_init()" ng-if="document_manager.sale_return || document_manager.bill_return"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/distribution-bill.html'" onload="templates_init()" ng-if="document_manager.distribution_bill"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/distributed-bill.html'" onload="templates_init()" ng-if="document_manager.distributed_bill"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/transfer-bill.html'" onload="templates_init()" ng-if="document_manager.transfer_bill"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/transferred-bill.html'" onload="templates_init()" ng-if="document_manager.transferred_bill"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/receipt.html'" onload="templates_init()" ng-if="document_manager.collection"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/receipt.html'" onload="templates_init()" ng-if="document_manager.payment"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/receipt.html'" onload="templates_init()" ng-if="document_manager.tax_payment"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/service.html'" onload="templates_init()" ng-if="document_manager.one_time_service"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/service.html'" onload="templates_init()" ng-if="document_manager.recurring_service"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/sms.html'" onload="templates_init()" ng-if="document_manager.sms_recharge"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/manufacture.html'" onload="templates_init()" ng-if="document_manager.materials_and_finished_goods"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/sale-recognition.html'" onload="templates_init()" ng-if="document_manager.sale_recognition"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/sale-recognition.html'" onload="templates_init()" ng-if="document_manager.stock_recognition"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/sale-recognition.html'" onload="templates_init()" ng-if="document_manager.stock_out_recognition"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/draft-sale-recognition.html'" onload="templates_init()" ng-if="document_manager.stock_recognition_draft"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/delivery-challan.html'" onload="templates_init()" ng-if="document_manager.delivery_challan"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/undelivery-challan.html'" onload="templates_init()" ng-if="document_manager.undelivered_cash_sale"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/damage-out.html'" onload="templates_init()" ng-if="document_manager.damage_out"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/delivery-change.html'" onload="templates_init()" ng-if="document_manager.delivery_change"></ng-include>-->
-        <!--<ng-include src="'templates/app/pages/parts/undelivered-cancel.html'" onload="templates_init()" ng-if="document_manager.undelivered_cancel"></ng-include>-->
-
     </div>
 </div>
 <!---------------------------------------------------------Empty form------------------------------------------------>
@@ -72,6 +42,63 @@
     </div>
     <div class="md-card-content large-padding">
         <h2 class="uk-text-center">{{message}}</h2>
+    </div>
+</script>
+
+<!---------------------------------------------------------Payment form------------------------------------------------>
+<script id="payment_form_template" type="document-template">
+    <div class="md-card uk-margin-top hidden-print">
+        <div class="md-card-content">
+            {{#ifCond bank_reconciliation '==' '0'}}
+            <form class="">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1" data-uk-tooltip title="Bank cash">
+                        <select class="payment-method-selectize" name="bank_id">
+                            <option value="">Select bank/cash</option>
+                        </select>
+                    </div>
+
+                    <div class="uk-width-medium-1-1">
+                        <label>Amount</label>
+                        <input class="md-input" name="amount" type="text" value="{{payment_amount}}" >
+                    </div>
+                    <div class="uk-width-medium-1-1 uk-margin-top uk-hidden reconciliation-box">
+                        <div class="bank-details uk-hidden">
+                            <p>
+                                <input type="checkbox" name="bank_reconciliation" id="bank_reconciliation" value="1" data-md-icheck />
+                                <label for="bank_reconciliation" class="inline-label">Bank reconciliation</label>
+                            </p>
+                            <div class="uk-hidden uk-grid reconciliation" data-uk-grid-margin>
+                                <div class="uk-width-medium-1-2">
+                                    <label data-uk-tooltip="" title="Transaction number / Check number">Trnx/Check</label>
+                                    <input class="md-input" name="transaction_number" type="text" value="" >
+                                </div>
+                                <div class="uk-width-medium-1-2">
+                                    <label>Date</label>
+                                    <input class="md-input" name="check_date" type="text" value="" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                                </div>
+                                <div class="uk-width-medium-1-1">
+                                    <label>Payment note</label>
+                                    <input class="md-input" name="note" type="text" value="" >
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="uk-width-medium-1-1">
+                        <button type="button" class="md-btn md-btn-info payment-form-cancel">Cancel</button>
+                        <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                    </div>
+                </div>
+            </form>
+            {{/ifCond}}
+
+            {{#ifCond bank_reconciliation '==' '1'}}
+            <span class='uk-badge uk-badge-warning'>{{bank_reconciliation_type}} reconciliation pending...</span>
+            {{/ifCond}}
+        </div>
     </div>
 </script>
 

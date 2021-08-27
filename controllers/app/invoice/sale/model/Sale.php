@@ -80,6 +80,8 @@ class SaleView extends Sale {
         $this->round_amount = "invoice_sales.round_amount";
         $this->total_vat = "invoice_sales.total_vat";
         $this->total_paid_amount = "invoice_sales.total_paid_amount";
+        $this->total_cancel_amount = "invoice_sales.total_cancel_amount";
+        $this->total_return_amount = "invoice_sales.total_return_amount";
         $this->total_labor_cost = "invoice_sales.total_labor_cost";
         $this->total_transport_cost = "invoice_sales.total_transport_cost";
         $this->due_day = "invoice_sales.due_day";
@@ -128,6 +130,9 @@ class SaleDocumentCustomPropertyView{
     public $customization = 0;
     public $date_format_issue_date = "";
     public $activities = array();
+    public $payment_amount = array();
+    public $payment_switch = 0;
+    public $payment_button_text = 'Collection';
 }
 
 class UndeliveredSaleDocumentView extends Sale {
