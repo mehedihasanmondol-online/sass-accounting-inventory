@@ -66,7 +66,7 @@
                         <div class="bank-details uk-hidden">
                             <p>
                                 <input type="checkbox" name="bank_reconciliation" id="bank_reconciliation" value="1" data-md-icheck />
-                                <label for="bank_reconciliation" class="inline-label">Bank reconciliation</label>
+                                <label for="bank_reconciliation" class="inline-label">Reconciliation</label>
                             </p>
                             <div class="uk-hidden uk-grid reconciliation" data-uk-grid-margin>
                                 <div class="uk-width-medium-1-2">
@@ -75,7 +75,7 @@
                                 </div>
                                 <div class="uk-width-medium-1-2">
                                     <label>Date</label>
-                                    <input class="md-input" name="check_date" type="text" value="" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                                    <input class="md-input" name="date" type="text" value="" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                                 </div>
                                 <div class="uk-width-medium-1-1">
                                     <label>Payment note</label>
@@ -142,6 +142,30 @@
     {{#ifCond check_status '==' 2}}
     <div class="uk-text-center uk-display-inline-block">
         <span class="uk-badge uk-badge-warning check-status uk-margin-top" data-uk-tooltip="" title="{{check_status_text}}">Doubtful</span>
+
+    </div>
+    {{/ifCond}}
+
+</script>
+
+<script id="payment_status_template" type="payment-status-template">
+    {{#ifCond payment_status '==' 0}}
+    <div class="uk-text-center uk-display-inline-block">
+        <span class="uk-badge uk-badge-danger payment-status uk-margin-top">Unpaid</span>
+
+    </div>
+    {{/ifCond}}
+
+    {{#ifCond payment_status '==' 1}}
+    <div class="uk-text-center uk-display-inline-block">
+        <span class="uk-badge uk-badge-info payment-status uk-margin-top">Paid</span>
+
+    </div>
+    {{/ifCond}}
+
+    {{#ifCond payment_status '==' 2}}
+    <div class="uk-text-center uk-display-inline-block">
+        <span class="uk-badge uk-badge-warning payment-status uk-margin-top">Partial paid</span>
 
     </div>
     {{/ifCond}}

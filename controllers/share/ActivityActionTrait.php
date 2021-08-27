@@ -25,7 +25,7 @@ trait ActivityActionTrait
         if (!$document_instance->member_id){
             throw new Exception("Document memeber id not found for activity record");
         }
-        $description = $type_option_info->type_name." ".$type_option_info->type_option_name." ".$action_key_pair[$action] ?? $action.". #".$document_instance->member_id;
+        $description = $type_option_info->type_name." ".$type_option_info->type_option_name." ".($action_key_pair[$action] ?? $action).". #".$document_instance->member_id;
         $activity_instance->user_id = $this->assistant->client->logged_user_id();
         $activity_instance->affected_id = $document_id;
         $activity_instance->description = $description;

@@ -70,6 +70,9 @@
             $request_instance = new Item();
             return $request_instance->add()->conclusion();
         }
+        public function payment(){
+            return (new Payment())->add()->conclusion();
+        }
 
 
 

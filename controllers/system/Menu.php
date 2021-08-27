@@ -78,9 +78,9 @@ class Menu
             ),
             array(
                 "id" => 34,
-                "menu_name" => "Bank reconciliations",
-                "parent_id" => 1,
-                "link" => "bank-reconciliations",
+                "menu_name" => "Payment reconciliations",
+                "parent_id" => 156,
+                "link" => "payment-reconciliations",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -646,7 +646,7 @@ class Menu
         }
 
 
-        //next 156
+        //next 157
         $array_instance->aasort($list,"menu_name");
 
         $branches_param = $client_instance->logged_user_type() == 'seller' ? "/".$client_instance->logged_user_id() : '';
@@ -664,6 +664,8 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+
+
             array(
                 "id" => 96,
                 "menu_name" => "Sales invoice",
@@ -794,6 +796,19 @@ class Menu
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
                 "active" => 1,
                 "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 156,
+                "menu_name" => "Request",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>library_books</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,

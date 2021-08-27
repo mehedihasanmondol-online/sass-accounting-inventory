@@ -212,6 +212,15 @@
 
 
             }
+            elseif ($table_name == "payments"){
+                if ($data_table_request){
+                    $request_instance = new Payment();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
             elseif ($table_name == "business_categories"){
                 if ($data_table_request){
                     $request_instance = new BusinessType();

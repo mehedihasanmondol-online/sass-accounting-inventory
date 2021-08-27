@@ -9,7 +9,7 @@
 class DocumentStatusDefinition
 {
     public $payment_status = array(
-        "Unpaid","Paid","Partial paid"
+        "Unpaid","Paid","Partial paid","Canceled"
     );
     public $delivery_status = array(
         "Undelivered","Delivered","Partial delivered","Canceled"

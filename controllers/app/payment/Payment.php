@@ -1,0 +1,256 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/27/2021
+ * Time: 11:23 AM
+ */
+
+class Payment
+{
+    private $model;
+    public $assistant;
+
+    use \App\Payment\Model\PaymentTrait;
+    use ActivityActionTrait;
+
+    public $document_type_option_id = 22;
+    public $document_type_id = 7;
+    public $table_name = "payments";
+
+    public $payment_document_info;
+
+    public function __construct($connection=null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+        $this->model = new App\Payment\Model\Payment();
+        $this->payment_document_info = new Document($this->assistant->crud->connection);
+        $this->date = date("Y-m-d");
+    }
+
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentView());
+        $sql = "
+        where payments.id = :id ";
+        $result = $this->assistant->crud->retriever("payments",$columns,$sql,array(
+            ":id" => $id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
+    }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("payments");
+        try{
+            $data_table->column_update("sender_name","profiles.name");
+            $data_table->column_update("bank_name","accounts_heads.name");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentDataTableView());
+
+        $sql = "left join profiles on profiles.user_id = payments.user_id 
+         left join accounts_heads on  accounts_heads.id = payments.bank_id 
+         where  payments.active = :pending and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":pending" => 0,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['amount'] = $this->assistant->number->amount($item['amount']);
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function create(){
+        //save payment
+        $this->assistant->crud->creator("payments",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+    }
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'date' => 'date',
+            'document_id' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->document_id_of = $_REQUEST['document_id'] ?? $this->document_id_of;
+        $this->date = $_REQUEST['date'] ?? $this->date;
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->amount = $_REQUEST['amount'] ?? $this->amount;
+        $this->bank_id = $_REQUEST['bank_id'] ?? $this->bank_id;
+        $this->transaction_number = $_REQUEST['transaction_number'] ?? $this->transaction_number;
+        $this->reconciliation_payment = 0;
+        $this->reconciliation_payment = $_REQUEST['bank_reconciliation'] ?? $this->reconciliation_payment;
+        $this->user_id = $this->assistant->client->logged_user_id();
+        $this->active = 1;
+        if ($this->reconciliation_payment){
+            $this->active = 0;
+        }
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        return true;
+    }
+
+    public function document_data_collection(){
+        $this->payment_document_info->update_properties($this->document_id_of);
+
+        if ($this->payment_document_info->active == 2){
+            throw new Exception("Document deleted");
+        }
+    }
+
+    public function payment_validation(){
+        $net_payable_amount = 0;
+        if ($this->payment_document_info->type_option == 1){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $sale_instance->get_net_payable_amount();
+            if ($sale_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
+        if ($net_payable_amount < $this->amount ){
+            throw new Exception("Payment amount not more than ".$net_payable_amount);
+        }
+        elseif ($this->amount < 1){
+            throw new Exception("At least 1 required");
+        }
+    }
+    public function increment_paid_amount_field(){
+        if ($this->payment_document_info->type_option == 1){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+    }
+    public function generate_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id_of,$setting_instance->business_type_id,$this->payment_document_info->branch_id,$this->payment_document_info->type_option);
+
+        $account_id = $this->bank_id;
+        $description_text = "";
+        if ($this->payment_document_info->type_option == 1){
+            $description_text = "Collection";
+        }
+
+        $accounts_manager_instance->add_registry($account_id,$this->payment_document_info->receiver_id,$this->amount,$description_text);
+
+        return $accounts_manager_instance->execute();
+    }
+
+    public function assign_payment_status(){
+        $status = $this->payment_document_info->payment_status;
+        if ($this->payment_document_info->type_option == 1){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $status = $sale_instance->assign_payment_status($this->document_id_of);
+        }
+        return $status;
+    }
+
+    public function activate_reconciliation_in_document(){
+        if ($this->payment_document_info->type_option == 1){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+    }
+
+
+    public function add(){
+        $debugger_instance = new Debugger();
+
+        try{
+            $validation = $this->form_data_validation();
+            if (!$validation->status){
+                $debugger_instance->merge_issues_from_other($validation);
+                return $debugger_instance;
+            }
+
+            $this->form_data_collection();
+            $this->document_data_collection();
+            $this->payment_validation();
+
+
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->payment_document_info->branch_id,$this->payment_document_info->receiver_id);
+                $this->document_id = $document_info->document_id;
+
+                /// save payment information
+                $this->create();
+                if (!$this->reconciliation_payment){
+                    $this->increment_paid_amount_field();
+                    $generate_accounts = $this->generate_accounts();
+                    if (!$generate_accounts->status){
+                        $debugger_instance->merge_issues_from_other($generate_accounts);
+                    }
+
+                    $debugger_instance->add_property('payment_status',$this->assign_payment_status());
+
+                }
+                else{
+                    $this->activate_reconciliation_in_document();
+                    $debugger_instance->add_property('payment_status',$this->payment_document_info->payment_status);
+                }
+
+
+                if ($this->reconciliation_payment){
+                    $this->save_activity($this->document_id,"request");
+                }
+                else{
+                    $this->save_activity($this->document_id,"add");
+                }
+
+
+                $debugger_instance->add_property("document_id",$this->document_id_of);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+
+        return $debugger_instance;
+    }
+}

@@ -56,6 +56,11 @@ class Sale
     public function get_sale(){
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
     }
+
+    public function get_net_payable_amount(){
+        return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount + $this->total_cancel_amount));
+    }
+
     public function get_sale_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
@@ -228,6 +233,7 @@ class Sale
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['delivery_status_switch'] = 1;
+                $debugger->data[$index]['payment_status_switch'] = 1;
                 $debugger->data[$index]['document_check_switch'] = 1;
             }
         }
@@ -235,6 +241,7 @@ class Sale
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['delivery_status_switch'] = 1;
             $debugger->data['document_check_switch'] = 1;
+            $debugger->data['payment_status_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -892,45 +899,7 @@ class Sale
         return $debugger_instance;
     }
 
-    public function assign_delivered_status($document_id){
-        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
-        $sale_items = $sale_item_instance->get_sale_items($document_id);
 
-        $total_item = 0;
-        $total_adjusted = 0;
-        $total_canceled = 0;
-
-        foreach ($sale_items as $item){
-            $total_item += $item['flat_quantity'];
-            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
-            $total_canceled += $item['canceled_quantity'];
-        }
-
-        $status = 0;
-        if ($total_adjusted < $total_item){
-            if ($total_adjusted){
-                $status = 2;
-            }
-        }
-        elseif ($total_adjusted == $total_item){
-            $status = 1;
-        }
-
-        if ($total_canceled == $total_item){
-            $status = 3;
-        }
-
-
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_delivery_status($document_id,$status);
-
-
-        if ($status == 3 or $status == 1){
-            $this->update_deliverable_status($document_id,0);
-        }
-        return $status;
-
-    }
 
     public function update_deliverable_status($document_id,$status){
         return $this->assistant->crud->modifier("invoice_sales","where document_id = :document_id",array(
@@ -996,5 +965,88 @@ class Sale
         }
 
     }
+
+    public function paid_amount_increment($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_sales","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+            ":amount" => $amount,
+            ":document_id" => $document_id
+        ));
+
+    }
+    public function assign_delivered_status($document_id){
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_sale_items($document_id);
+
+        $total_item = 0;
+        $total_adjusted = 0;
+        $total_canceled = 0;
+
+        foreach ($sale_items as $item){
+            $total_item += $item['flat_quantity'];
+            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
+            $total_canceled += $item['canceled_quantity'];
+        }
+
+        $status = 0;
+        if ($total_adjusted < $total_item){
+            if ($total_adjusted){
+                $status = 2;
+            }
+        }
+        elseif ($total_adjusted == $total_item){
+            $status = 1;
+        }
+
+        if ($total_canceled == $total_item){
+            $status = 3;
+        }
+
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_delivery_status($document_id,$status);
+
+
+        if ($status == 3 or $status == 1){
+            $this->update_deliverable_status($document_id,0);
+        }
+        return $status;
+
+    }
+
+    public function assign_payment_status($document_id){
+        $this->update_properties($document_id);
+        $status = 0;
+
+        if ($this->total_paid_amount < $this->net_payable_amount - ($this->total_cancel_amount + $this->total_return_amount)){
+            if ($this->assistant->number->amount($this->total_paid_amount)){
+                $status = 2;
+            }
+        }
+        elseif ($this->total_paid_amount == $this->net_payable_amount - ($this->total_cancel_amount + $this->total_return_amount)){
+            $status = 1;
+        }
+
+        if ($this->net_payable_amount <= $this->total_cancel_amount){
+            $status = 3;
+        }
+
+        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
+
+        return $status;
+
+    }
+
+    public function update_reconciliation_status($document_id,$status){
+        return $this->assistant->crud->modifier("invoice_sales","where document_id = :document_id",array(
+            "updates" => array(
+                "bank_reconciliation" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
+
 
 }

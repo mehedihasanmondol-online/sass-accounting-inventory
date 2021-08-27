@@ -328,12 +328,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "bank-reconciliations"){
+                        else if (page_name === "payment-reconciliations"){
                             $scope.query_data = {
                                 bank_reconciliation:true
                             };
-                            $scope.page_title = "Bank reconciliations";
-                            $scope.collection_name = "payment_requests";
+                            $scope.page_title = "Payment reconciliations";
+                            $scope.collection_name = "payments";
                             $scope.columnDefs = [
                                 {
                                     targets:-1,
@@ -386,12 +386,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
 
                                 {
-                                    label:"check_date",
-                                    name:"Check date"
+                                    label:"date",
+                                    name:"Date"
                                 },
                                 {
                                     label:"transaction_number",
-                                    name:"Transaction number"
+                                    name:"Tnx/Check Number"
                                 },
                                 {
                                     label:"note",

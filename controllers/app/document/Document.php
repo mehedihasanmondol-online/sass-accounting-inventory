@@ -71,6 +71,10 @@ class Document
         elseif($document_type_id == 6){
             $document_type_info = (new OpeningBalanceType())->get_meta();
         }
+        elseif($document_type_id == 7){
+            $document_type_info = (new PaymentType())->get_meta();
+        }
+
 
 
         if ($document_type_info){

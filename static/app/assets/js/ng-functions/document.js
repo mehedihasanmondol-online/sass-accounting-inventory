@@ -1641,10 +1641,10 @@ Models.delivery_status_name = function(status_label){
 
 Models.payment_status_class = function(status_label){
     let result = "uk-badge-danger";
-    if (status_label === "paid"){
+    if (status_label == "1"){
         result = "uk-badge-success";
     }
-    else if(status_label === "partial_paid"){
+    else if(status_label == 2){
         result = "uk-badge-warning";
     }
     return result;
@@ -2060,7 +2060,8 @@ Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_
         call_back();
     });
 };
-Models.payment_form = function (payment_form_element,$http,$rootScope) {
+Models.payment_form = function (payment_form_element,$http,$scope) {
+    let $rootScope = $scope.root;
     /// document payment details
     let form_parent = $(".payment-form").length ? $(".payment-form") : $(payment_form_element);
 
@@ -2075,81 +2076,83 @@ Models.payment_form = function (payment_form_element,$http,$rootScope) {
             let payment_amount = data.payment_amount;
 
 
+            let payment_template = $("#payment_form_template").html();
+
+            if (payment_template !== undefined){
+                form_parent.html(Models.compiler(payment_template,{
+                    payment_amount:data.payment_amount,
+                    payment_switch:data.payment_switch,
+                    bank_reconciliation:data.bank_reconciliation,
+                    bank_reconciliation_type:data.bank_reconciliation_type
+                }));
+
+
+
+
+            }
 
             if (!Number(data.bank_reconciliation)){
-                let payment_template = $("#payment_form_template").html();
 
-                if (payment_template !== undefined){
-                    form_parent.html(Models.compiler(payment_template,{
-                        payment_amount:data.payment_amount,
-                        payment_switch:data.payment_switch,
-                        bank_reconciliation:data.bank_reconciliation,
-                        bank_reconciliation_type:data.bank_reconciliation_type
-                    }));
-
-                    if (Models.connection){
-                        $(".reconciliation-box").removeClass("hidden");
-                    }
-                    else{
-                        $(".reconciliation-box").addClass("hidden");
-                    }
-
-                    Models.custom_selectize(".payment-method-selectize",{
-                        onInitialize: function () {
-                            let instance = this;
-                            Models.get_bank_cashes($http,$rootScope,function (bank_cashes) {
-                                for (let bank of bank_cashes){
-                                    bank.label = bank.name;
-                                    bank.value = bank.id;
-                                    bank.account_number = bank.description;
-                                    if (bank.bank_type === "cash"){
-                                        bank.account_number = "";
-                                    }
-                                    instance.addOption(bank);
-                                }
-
-                                altair_uikit.reinitialize_grid_margin();
-                                Models.init_requirement();
-                                altair_md.checkbox_radio();
-                            })
-
-                        },
-                        onChange:function (value) {
-                            let bank_reconciliation_checkbox = $("#bank_reconciliation");
-                            bank_reconciliation_checkbox.iCheck("uncheck");
-                            let reconciliation_required = false;
-
-                            let bank_id_selectize = this;
-                            let options = Models.get_list_from_selectize(bank_id_selectize);
-                            let bank_id = bank_id_selectize.getValue();
-                            // get this bank info
-                            let bank_info = Models.custom_filter(options,"value",bank_id);
-                            let type_name = "";
-                            if (bank_info !== undefined){
-                                type_name = bank_info.bank_type;
-                            }
-
-                            Models.payment_details_switch(type_name,reconciliation_required);
-
-                        },
-                        render: {
-                            option: function(data, escape) {
-                                return  '<div class="option">' +
-                                    '' + escape(data.name) +
-                                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                                    '</div>';
-                            },
-                            item: function(data, escape) {
-                                return '<div class="item">' +
-                                    '' + escape(data.name) +
-                                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                                    '</div>';
-                            }
-                        },
-                    });
-
-
+                if (Models.connection){
+                    $(".reconciliation-box").removeClass("hidden");
                 }
+                else{
+                    $(".reconciliation-box").addClass("hidden");
+                }
+
+                Models.custom_selectize(".payment-method-selectize",{
+                    onInitialize: function () {
+                        let instance = this;
+                        Models.get_bank_cashes($http,$rootScope,function (bank_cashes) {
+                            for (let bank of bank_cashes){
+                                bank.label = bank.name;
+                                bank.value = bank.id;
+                                bank.account_number = bank.description;
+                                if (bank.bank_type === "cash"){
+                                    bank.account_number = "";
+                                }
+                                instance.addOption(bank);
+                            }
+
+                            altair_uikit.reinitialize_grid_margin();
+                            Models.init_requirement();
+                            altair_md.checkbox_radio();
+                        })
+
+                    },
+                    onChange:function (value) {
+                        let bank_reconciliation_checkbox = $("#bank_reconciliation");
+                        bank_reconciliation_checkbox.iCheck("uncheck");
+                        let reconciliation_required = false;
+
+                        let bank_id_selectize = this;
+                        let options = Models.get_list_from_selectize(bank_id_selectize);
+                        let bank_id = bank_id_selectize.getValue();
+                        // get this bank info
+                        let bank_info = Models.custom_filter(options,"value",bank_id);
+                        let type_name = "";
+                        if (bank_info !== undefined){
+                            type_name = bank_info.bank_type;
+                        }
+
+                        Models.payment_details_switch(type_name,reconciliation_required);
+
+                    },
+                    render: {
+                        option: function(data, escape) {
+                            return  '<div class="option">' +
+                                '' + escape(data.name) +
+                                '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                                '</div>';
+                        },
+                        item: function(data, escape) {
+                            return '<div class="item">' +
+                                '' + escape(data.name) +
+                                '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                                '</div>';
+                        }
+                    },
+                });
 
             }
         }
@@ -2168,7 +2171,6 @@ Models.payment_form = function (payment_form_element,$http,$rootScope) {
         e.stopImmediatePropagation();
         let this_form = this;
         let preview_element = $("#document_preview");
-        let document_row_id = preview_element.data().document_row_id;
         let document_id = preview_element.data().document_id;
         let payment_amount = preview_element.data().payment_amount;
         payment_amount = Number(payment_amount);
@@ -2187,7 +2189,7 @@ Models.payment_form = function (payment_form_element,$http,$rootScope) {
             let other = {
                 form_name: this_form,
                 data: {
-                    document_row_id: document_row_id,
+                    document_id: document_id,
                     document_type:$scope.doc_type,
                     document_sub_type: $scope.document_sub_type
                 }
@@ -2201,22 +2203,10 @@ Models.payment_form = function (payment_form_element,$http,$rootScope) {
             if ($scope.public_view){
                 other.data.public_view = true;
             }
-            let bank_id_selectize = $(".payment-method-selectize").get(0).selectize;
-            let options = Models.get_list_from_selectize(bank_id_selectize);
-            let bank_id = bank_id_selectize.getValue();
-            // get this bank info
-            let bank_info = Models.custom_filter(options,"value",bank_id);
-            if (bank_info !== undefined){
-                let type_name = bank_info.type;
-                other.data.bank_type = type_name;
-                other.data.payment_mode = type_name;
-            }
-            else{
-                Models.notify("Bank type undefined");
-                return ;
-            }
+
             $scope.rootScope = $rootScope;
             Models.request_sender($http,"post","payment",function (data) {
+                console.log(data);
                 if (data.status){
                     if ($scope.public_view){
                         altair_documents.open_document($http,$scope,document_id);
@@ -2230,13 +2220,13 @@ Models.payment_form = function (payment_form_element,$http,$rootScope) {
                     if (data.payment_status !== undefined){
                         let payment_status = data.payment_status;
                         let color_class = Models.payment_status_class(payment_status);
-                        let status_name = Models.payment_status_name(payment_status);
+                        let status_name = Models.get_delivery_status($scope.root,payment_status);
                         let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
                         Models.remove_badge_class(status_element);
                         status_element.addClass(color_class).text(status_name);
 
                     }
-                    Models.insert_invoice_bill_data_by_response_in_offline(data,$rootScope);
+
                 }
                 else{
                     Models.notify("Payment failed");

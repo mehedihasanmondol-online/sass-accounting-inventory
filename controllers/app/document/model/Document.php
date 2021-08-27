@@ -55,5 +55,6 @@ class DocumentView extends Document {
         $this->member_id = "documents.member_id";
         $this->active = "documents.active";
         $this->type_option = "documents.type_option";
+        $this->payment_status = "documents.payment_status";
     }
 }

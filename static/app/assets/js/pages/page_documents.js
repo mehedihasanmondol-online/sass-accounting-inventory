@@ -2343,8 +2343,17 @@ altair_documents  = {
                     check_status_content_elem.html(output);
                 }
 
+                /// payment status template include
+                let payment_status_template = $("#payment_status_template").html();
+                let payment_status_content_elem = $(".payment-status-content");
+                if (payment_status_template !== undefined && payment_status_content_elem.length){
+                    let output = Models.compiler(payment_status_template,{payment_status:data.payment_status});
+                    payment_status_content_elem.html(output);
+                }
+
+
                 $window.resize();
-                Models.payment_form("",$http,$scope.root);
+                Models.payment_form("",$http,$scope);
 
                 setTimeout(function() {
                     // reinitialize uikit margin

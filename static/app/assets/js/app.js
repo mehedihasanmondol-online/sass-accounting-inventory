@@ -40,7 +40,7 @@ let urls = {
     appointments:{"url":"/appointments","page":"data-table"},
     registration_requests:{"url":"/registration-requests","page":"data-table"},
     dynamic_report_templates:{"url":"/dynamic-report-templates","page":"data-table"},
-    bank_reconciliations:{"url":"/bank-reconciliations","page":"data-table"},
+    bank_reconciliations:{"url":"/payment-reconciliations","page":"data-table"},
     mobile_bank_reconciliations:{"url":"/mobile-bank-reconciliations","page":"data-table"},
     business_categories:{"url":"/business-categories","page":"data-table"},
     accounts_maps:{"url":"/accounts-maps","page":"data-table"},
