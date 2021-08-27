@@ -144,7 +144,7 @@ class Sale
             $sale_document_custom_property_view->activities = $this->get_activities($document_id);
             $sale_document_custom_property_view->payment_amount = $this->assistant->number->amount($sale_document->net_payable_amount - ($sale_document->total_paid_amount + $sale_document->total_return_amount + $sale_document->total_cancel_amount));
             $sale_document_custom_property_view->payment_switch = 1;
-            if ($sale_document_custom_property_view->payment_amount < 0){
+            if ($sale_document_custom_property_view->payment_amount <= 0){
                 $sale_document_custom_property_view->payment_switch = 0;
             }
 
@@ -159,6 +159,7 @@ class Sale
         $cancel_records = (new UndeliveredCancel($this->assistant->crud->connection))->get_cancel_basic_records($document_id,false);
         $change_in_items = (new SaleChangeInItem($this->assistant->crud->connection))->get_sale_change_in_items_basic($document_id);
         $return_items = (new SaleReturnItem($this->assistant->crud->connection))->get_sale_return_items_basic($document_id);
+        $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
         $affected_ids = array($document_id);
         foreach ($challan_records as $item){
             $affected_ids[] = $item['document_id'];
@@ -172,6 +173,10 @@ class Sale
         foreach ($return_items as $item){
             $affected_ids[] = $item['document_id'];
         }
+        foreach ($payment_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+
         $affected_ids = array_unique($affected_ids);
 
         return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;

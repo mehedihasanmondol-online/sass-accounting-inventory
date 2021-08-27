@@ -70,3 +70,10 @@ class PaymentDataTableView extends Payment {
         $this->transaction_number = "payments.transaction_number";
     }
 }
+class PaymentBasicView extends Payment {
+    public function __construct()
+    {
+
+        $this->document_id = "payments.document_id";
+    }
+}

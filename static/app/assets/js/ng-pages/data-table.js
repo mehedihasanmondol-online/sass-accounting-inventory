@@ -2198,17 +2198,16 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     Models.confirm(function () {
                                         let tb_row = $(this).closest("tr");
 
-                                        let request_id = data.id;
                                         let other = {
                                             data:{
-                                                request_id:request_id,
+                                                document_id:data.document_id,
                                                 activity:activity_type
                                             }
                                         };
                                         Models.request_sender($http,"update","change_payment_request_status",function (data) {
                                             if (data.status){
                                                 table.draw(false);
-                                                Models.insert_invoice_bill_data_by_response_in_offline(data,$rootScope);
+
                                             }
 
                                         },[],other);

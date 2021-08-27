@@ -18,6 +18,8 @@ class Payment
     public $document_type_id = 7;
     public $table_name = "payments";
 
+    public $edit_status = 0;
+
     public $payment_document_info;
 
     public function __construct($connection=null)
@@ -28,12 +30,12 @@ class Payment
         $this->date = date("Y-m-d");
     }
 
-    public function update_properties($id){
+    public function update_properties($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentView());
         $sql = "
-        where payments.id = :id ";
+        where payments.document_id = :document_id ";
         $result = $this->assistant->crud->retriever("payments",$columns,$sql,array(
-            ":id" => $id
+            ":document_id" => $document_id
         ));
 
         foreach ($result as $key => $value){
@@ -41,6 +43,17 @@ class Payment
         }
         return true;
     }
+
+    public function get_payments_basic($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentBasicView());
+        $sql = "
+        where payments.document_id_of = :document_id ";
+        return $this->assistant->crud->retriever("payments",$columns,$sql,array(
+            ":document_id" => $document_id
+        ),true);
+
+    }
+
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
@@ -187,6 +200,7 @@ class Payment
     }
 
 
+
     public function add(){
         $debugger_instance = new Debugger();
 
@@ -238,6 +252,121 @@ class Payment
 
 
                 $debugger_instance->add_property("document_id",$this->document_id_of);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+
+        return $debugger_instance;
+    }
+
+    public function edit_form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'activity' => 'required',
+            'document_id' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function edit_form_data_collection(){
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->edit_status = $_REQUEST['activity'] ?? $this->edit_status;
+        return true;
+    }
+
+    public function reconciliation_validation(){
+        $this->update_properties($this->document_id);
+        $this->payment_document_info = new Document($this->assistant->crud->connection);
+        $this->payment_document_info->update_properties($this->document_id_of);
+        if ($this->active != 0){
+            throw new Exception("Status already changed");
+        }
+    }
+
+
+
+
+    public function deactivate_reconciliation_in_document(){
+        if ($this->payment_document_info->type_option == 1){
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+    }
+
+    public function basic_update(){
+        return $this->assistant->crud->modifier("payments","where document_id = :document_id",array(
+            "updates" => array(
+                "active" => $this->edit_status
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+
+    public function edit(){
+        $debugger_instance = new Debugger();
+
+        try{
+            $validation = $this->edit_form_data_validation();
+            if (!$validation->status){
+                $debugger_instance->merge_issues_from_other($validation);
+                return $debugger_instance;
+            }
+
+            $this->edit_form_data_collection();
+            $this->reconciliation_validation();
+
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                /// update payment information
+                $this->basic_update();
+                if ($this->edit_status == 1){
+                    $this->increment_paid_amount_field();
+                    $generate_accounts = $this->generate_accounts();
+                    if (!$generate_accounts->status){
+                        $debugger_instance->merge_issues_from_other($generate_accounts);
+                    }
+
+                    $this->assign_payment_status();
+
+                }
+
+                $this->deactivate_reconciliation_in_document();
+
+
+                if ($this->edit_status == 3){
+                    $this->save_activity($this->document_id,"cancel");
+                }
+                else{
+                    $this->save_activity($this->document_id,"add");
+                }
+
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;

@@ -66,6 +66,11 @@
             $request_instance = new Unit();
             return $request_instance->update_request()->conclusion();
         }
+        function change_payment_request_status(){
+            $request_instance = new Payment();
+            return $request_instance->edit()->conclusion();
+        }
+
 
 
         function edit_branch(){
