@@ -139,11 +139,13 @@ class Payment
         if ($this->payment_document_info->active == 2){
             throw new Exception("Document deleted");
         }
+
     }
 
     public function payment_validation(){
         $net_payable_amount = 0;
-        if ($this->payment_document_info->type_option == 1){
+
+        if ($this->payment_document_info->type_option == 1){///sale
             $sale_instance = new Sale($this->assistant->crud->connection);
             $sale_instance->update_properties($this->document_id_of);
             $net_payable_amount = $sale_instance->get_net_payable_amount();
@@ -152,6 +154,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 2){/// return
+            $sale_instance = new SaleReturn($this->assistant->crud->connection);
+            $sale_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $sale_instance->get_net_payable_amount();
+            if ($sale_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
 
         if ($net_payable_amount < $this->amount ){
             throw new Exception("Payment amount not more than ".$net_payable_amount);
@@ -161,11 +173,17 @@ class Payment
         }
     }
     public function increment_paid_amount_field(){
-        if ($this->payment_document_info->type_option == 1){
+        if ($this->payment_document_info->type_option == 1){///sale
             $sale_instance = new Sale($this->assistant->crud->connection);
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 2){///return
+            $sale_instance = new SaleReturn($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
     }
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
@@ -177,6 +195,10 @@ class Payment
         if ($this->payment_document_info->type_option == 1){
             $description_text = "Collection";
         }
+        elseif ($this->payment_document_info->type_option == 2){
+            $description_text = "Payment";
+        }
+
 
         $accounts_manager_instance->add_registry($account_id,$this->payment_document_info->receiver_id,$this->amount,$description_text);
 
@@ -189,14 +211,24 @@ class Payment
             $sale_instance = new Sale($this->assistant->crud->connection);
             $status = $sale_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 2){
+            $sale_instance = new SaleReturn($this->assistant->crud->connection);
+            $status = $sale_instance->assign_payment_status($this->document_id_of);
+        }
+
         return $status;
     }
 
     public function activate_reconciliation_in_document(){
-        if ($this->payment_document_info->type_option == 1){
+        if ($this->payment_document_info->type_option == 1){//sale
             $sale_instance = new Sale($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,1);
         }
+        elseif ($this->payment_document_info->type_option == 2){//return
+            $sale_instance = new SaleReturn($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+
     }
 
 
@@ -308,10 +340,15 @@ class Payment
 
 
     public function deactivate_reconciliation_in_document(){
-        if ($this->payment_document_info->type_option == 1){
+        if ($this->payment_document_info->type_option == 1){//sale
             $sale_instance = new Sale($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 2){//return
+            $sale_instance = new SaleReturn($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
     }
 
     public function basic_update(){

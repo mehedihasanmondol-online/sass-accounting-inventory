@@ -20,6 +20,7 @@ trait SaleReturnTrait{
     public $grand_total = "";
     public $total_policy_reduce = "";
     public $total_paid_amount = "";
+    public $bank_reconciliation = "";
 
 }
 
@@ -52,9 +53,11 @@ class SaleReturnView extends SaleReturn {
         $this->round_amount = "invoice_sale_returns.round_amount";
         $this->policy_reduce = "invoice_sale_returns.policy_reduce";
         $this->total_policy_reduce = "invoice_sale_returns.total_policy_reduce";
+        $this->total_paid_amount = "invoice_sale_returns.total_paid_amount";
         $this->total_fine = "invoice_sale_returns.total_fine";
         $this->note = "invoice_sale_returns.note";
         $this->grand_total = "invoice_sale_returns.grand_total";
+        $this->bank_reconciliation = "invoice_sale_returns.bank_reconciliation";
     }
 }
 
@@ -62,6 +65,7 @@ class SaleReturnDocumentView extends SaleReturnView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
+    public $payment_status = "documents.payment_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
 
@@ -81,6 +85,9 @@ class SaleReturnCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $date_format_issue_date = "";
+    public $payment_amount = 0;
+    public $payment_switch = 0;
+    public $payment_button_text = 'Payment';
 }
 
 

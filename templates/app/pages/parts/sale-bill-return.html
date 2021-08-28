@@ -93,6 +93,10 @@
                 <div class="check-status-content uk-display-inline-block">
 
                 </div>
+                <!--Payment status here-->
+                <div class="payment-status-content uk-display-inline-block">
+
+                </div>
             </div>
         </div>
         <div class="uk-grid uk-margin-large-bottom">
@@ -143,6 +147,10 @@
 
 
 
+                {{#if payment_switch}}
+                <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
+                <div class="payment-form uk-hidden"></div>
+                {{/if}}
 
                 {{#if support_image_available}}
                 <div class="uk-margin-top hidden-print">

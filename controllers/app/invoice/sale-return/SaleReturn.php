@@ -37,6 +37,23 @@ class SaleReturn
 
     }
 
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnView());
+        $sql = "
+        where invoice_sale_returns.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_sale_returns",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
@@ -84,11 +101,13 @@ class SaleReturn
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['payment_status_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
+            $debugger->data['payment_status_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -97,6 +116,9 @@ class SaleReturn
     }
     public function get_basic($document_id){
         return $this->get_list(array("document_id" => $document_id),1)->data;
+    }
+    public function get_net_payable_amount(){
+        return $this->assistant->number->amount($this->net_payable_amount - $this->total_paid_amount);
     }
 
     public function get_return_document($document_id){
@@ -155,7 +177,11 @@ class SaleReturn
             if ($return_document_custom_property_view->support_images){
                 $return_document_custom_property_view->support_image_available = 1;
             }
-
+            $return_document_custom_property_view->payment_amount = $return_document->net_payable_amount - $return_document->total_paid_amount;
+            $return_document_custom_property_view->payment_switch = 1;
+            if ($return_document_custom_property_view->payment_amount <= 0){
+                $return_document_custom_property_view->payment_switch = 0;
+            }
 
 
         }
@@ -625,6 +651,44 @@ class SaleReturn
             $this->branch_item_ids[] = $item['branch_item_id'];
         }
 
+    }
+
+    public function paid_amount_increment($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_sale_returns","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+            ":amount" => $amount,
+            ":document_id" => $document_id
+        ));
+
+    }
+
+    public function assign_payment_status($document_id){
+        $this->update_properties($document_id);
+        $status = 0;
+
+        if ($this->total_paid_amount < $this->net_payable_amount){
+            if ($this->assistant->number->amount($this->total_paid_amount)){
+                $status = 2;
+            }
+        }
+        elseif ($this->total_paid_amount == $this->net_payable_amount){
+            $status = 1;
+        }
+
+        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
+
+        return $status;
+
+    }
+
+    public function update_reconciliation_status($document_id,$status){
+        return $this->assistant->crud->modifier("invoice_sale_returns","where document_id = :document_id",array(
+            "updates" => array(
+                "bank_reconciliation" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
     }
 
 

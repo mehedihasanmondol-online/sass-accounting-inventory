@@ -2220,7 +2220,7 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
                     if (data.payment_status !== undefined){
                         let payment_status = data.payment_status;
                         let color_class = Models.payment_status_class(payment_status);
-                        let status_name = Models.get_delivery_status($scope.root,payment_status);
+                        let status_name = Models.get_payment_status($scope.root,payment_status);
                         let status_element = $("[data-document-id="+document_id+"]").find(".payment-status");
                         Models.remove_badge_class(status_element);
                         status_element.addClass(color_class).text(status_name);
