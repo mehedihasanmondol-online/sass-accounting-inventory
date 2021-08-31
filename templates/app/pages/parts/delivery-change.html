@@ -172,6 +172,10 @@
 <!--                    <span class="uk-display-block uk-text-bold amount-as-words">Amount as words: {{amount_as_words}}</span>-->
 <!--                </p>-->
 
+                {{#if payment_switch}}
+                <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
+                <div class="payment-form uk-hidden"></div>
+                {{/if}}
 
 
 

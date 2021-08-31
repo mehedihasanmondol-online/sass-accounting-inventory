@@ -19,6 +19,7 @@ trait SaleChangeTrait{
     public $note = "";
     public $total_paid_amount = "";
     public $issue_date = "";
+    public $bank_reconciliation = "";
 
 }
 
@@ -51,7 +52,7 @@ class SaleChangeView extends SaleChange {
         $this->change_in_total = "invoice_delivery_changes.change_in_total";
         $this->change_out_total = "invoice_delivery_changes.change_out_total";
         $this->grand_total = "invoice_delivery_changes.grand_total";
-        $this->net_payable_amount = "invoice_delivery_changes.net_payable_amount";
+        $this->total_paid_amount = "invoice_delivery_changes.total_paid_amount";
         $this->round_amount = "invoice_delivery_changes.round_amount";
         $this->note = "invoice_delivery_changes.note";
 

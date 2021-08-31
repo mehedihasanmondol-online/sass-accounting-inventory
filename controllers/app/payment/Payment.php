@@ -19,6 +19,7 @@ class Payment
     public $table_name = "payments";
 
     public $edit_status = 0;
+    public $description_text = "Payment";
 
     public $payment_document_info;
 
@@ -185,22 +186,22 @@ class Payment
         }
 
     }
+
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id_of,$setting_instance->business_type_id,$this->payment_document_info->branch_id,$this->payment_document_info->type_option);
 
         $account_id = $this->bank_id;
-        $description_text = "";
         if ($this->payment_document_info->type_option == 1){
-            $description_text = "Collection";
+            $this->description_text = "Collection";
         }
         elseif ($this->payment_document_info->type_option == 2){
-            $description_text = "Payment";
+            $this->description_text = "Payment";
         }
 
 
-        $accounts_manager_instance->add_registry($account_id,$this->payment_document_info->receiver_id,$this->amount,$description_text);
+        $accounts_manager_instance->add_registry($account_id,$this->payment_document_info->receiver_id,$this->amount,$this->description_text);
 
         return $accounts_manager_instance->execute();
     }
