@@ -48,6 +48,16 @@ class BusinessType
     public function get_business_type(){
         return $this->assistant->crud->object_vars_by_model(new App\BusinessType\Model\BusinessTypePropertyView(),$this);
     }
+    public function get_business_types($stock_type=0){
+        $columns = $this->assistant->crud->columns_by_model(new App\BusinessType\Model\BusinessTypeView());
+        $sql = "
+        where business_categories.stock_category = :stock_category and business_categories.active != :delete ";
+        return $this->assistant->crud->retriever("business_categories",$columns,$sql,array(
+            ":stock_category" => $stock_type,
+            ":delete" => 2,
+        ),true);
+
+    }
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();

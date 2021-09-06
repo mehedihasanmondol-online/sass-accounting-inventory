@@ -239,11 +239,13 @@ class Admin extends Profile
             $this->form_data_branches_collection();
             $this->form_data_access_page_components();
 
-            if (!$this->access_menus){
-                $debugger_instance->add_message("At least 1 menu required");
-            }
-            if (!$this->access_branches){
-                $debugger_instance->add_message("At least 1 Institute required");
+            if ($this->user_id != $this->assistant->client->logged_user_id()){
+                if (!$this->access_menus){
+                    $debugger_instance->add_message("At least 1 menu required");
+                }
+                if (!$this->access_branches){
+                    $debugger_instance->add_message("At least 1 Institute required");
+                }
             }
 
 
@@ -690,6 +692,14 @@ class Admin extends Profile
             $debugger->add_message("Delete successful");
         }
         return $debugger;
+    }
+
+    public function active_status_update($active,$user_id){
+        return $this->assistant->crud->modifier("admins","active = :active where user_id = :user_id",array(
+            ":active" => $active,
+            ":user_id" => $user_id,
+        ));
+
     }
 
 }

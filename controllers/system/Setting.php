@@ -30,10 +30,18 @@ class Setting
     public $stock_business_type_id = 11;
     public $assigned = 0;
 
+    public $file = "";
+
     function __construct($connection=null)
     {
         $this->model = new System\Setting\Model\Setting();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->construction_mode = array(
+            "active" => 0,
+            "date" => date("Y-m-d"),
+            "time" => date("H:i"),
+        );
     }
 
     function update_property(){
@@ -122,6 +130,156 @@ class Setting
             $result = $this->create();
         }
         return $result;
+    }
+
+    public function form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'type'                  => 'required',
+//            'value'                 => 'required',
+        ];
+
+        $rules = array_merge($rules,$update_rules);
+
+
+        $validation = $validation_instance->validate($rules);
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->type = $_REQUEST['type'] ?? $this->type;
+        $this->value = $_REQUEST['value'] ?? $this->value;
+        return true;
+    }
+
+    public function save_images(){
+        $debugger = new Debugger();
+        if ($this->type == "software_favicon" or $this->type == "software_logo"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
+            $file_instance = new FileAction();
+            $before_file = $_REQUEST['before_file'] ?? '';
+            if (!$before_file){
+                $debugger->add_error("Before file missing");
+            }
+
+            //upload  image
+            $upload__image = $file_instance->image_uploader("image",$this->type);
+            if ($upload__image->status){
+                $upload_data = $upload__image->data;
+                $this->value = $upload_data['file_path'];
+            }
+            else{
+                $this->value = $before_file;
+            }
+            $this->file = $this->value;
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+    public function update_from_request(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation(array(
+                "password" => "min:8"
+            ));
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
+            // Default value দিয়ে দিলাম
+
+            $this->update_properties($_REQUEST['type'] ?? $this->type,"","","");
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assign();
+
+                /// cron delete and add for invoice auto delete
+                if ($this->type == "software_invoice_delete_time" and (new Server())->is_online_host()){
+                    $cron_command = 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/auto-invoice-delete.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"';
+                    $cron_manager = new CronManager();
+                    $cron_manager->cron_delete($cron_command);
+                    if ($this->value){
+
+                        $value_decode = json_decode($this->value,true);
+                        $value_decode['day'] = empty($value_decode['day']) ? 0 : $value_decode['day'];
+                        $value_decode['hour'] = empty($value_decode['hour']) ? 0 : $value_decode['hour'];
+                        if ($value_decode['day'] or $value_decode['hour']){
+                            if ($value_decode['day'] == 1 ){
+                                $value_decode['day'] = "*";
+                            }
+                            elseif ($value_decode['day'] > 1){
+                                $value_decode['day'] = "*/".$value_decode['day'];
+                            }
+                            elseif ($value_decode['day'] < 1){
+                                if ($value_decode['hour'] == 1){
+                                    $value_decode['day'] = "*";
+                                    $value_decode['hour'] = "*";
+                                }
+                                elseif ($value_decode['hour'] > 1){
+                                    $value_decode['day'] = "*";
+                                    $value_decode['hour'] = "*/".$value_decode['hour'];
+                                }
+                            }
+
+                            $cron_manager->cron_add($cron_command,array(
+                                "hour" => $value_decode['hour'],
+                                "day" => $value_decode['day'],
+                                "minute" => 0,
+                            ));
+                        }
+
+                    }
+
+                }
+                if ($this->file){
+                    $debugger_instance->add_property("file",$this->file);
+                }
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message('updated');
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
     }
 
 }

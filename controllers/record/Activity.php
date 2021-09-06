@@ -27,36 +27,16 @@ class Activity
 
     }
 
-    public function get_icon($id_type){
+    public function get_icon($action){
         $icon_list = array(
-            "system_designer" => "manage_accounts",
-            "admin" =>"account_circle",
-            "worker" =>"account_circle",
-            "seller" =>"account_circle",
-            "item" =>"info",
-            "vendor" =>"perm_contact_calendar",
-            "raw_item" =>"info",
-            "batch" =>"info",
-            "document" =>"info",
-            "bank_cash" =>"info",
-            "branch" =>"info",
-            "customer" =>"people",
-            "transport" =>"info",
-            "special_item" =>"info",
-            "branch_item" =>"info",
-            "map_source" =>"info",
-            "customer_vendor_item" =>"info",
-            "recognition_slip" =>"info",
-            "customer_controller" =>"info",
-            "courier" =>"info",
-            "drug" =>"info",
-            "delivery_center" =>"info",
-            "showroom" =>"info",
-            "factory" =>"info",
-            "warehouse" =>"info",
-            "office" =>"info",
+            "add" => "add_circle_outline",
+            "edit" => "create",
+            "delete" => "delete",
+            "payment" => "credit_card",
+            "check" => "check",
         );
-        return $icon_list[$id_type] ?? 'info';
+
+        return $icon_list[$action] ?? 'info';
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
@@ -78,8 +58,10 @@ class Activity
             $sql .= " and activities.affected_id in($join_affected_ids) ";
         }
 
+        $sql .= " order by activities.time desc  ";
+
         if ($limit){
-            $sql .= " order by activities.time desc limit $skip,$limit ";
+            $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("activities",$columns,$sql,$data,true);
 

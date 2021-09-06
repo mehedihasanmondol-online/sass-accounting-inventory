@@ -49,6 +49,12 @@
 
             return $return_object;
         }
+        public function  software_info(){
+            $setting_instance = new Setting();
+            $setting_instance->update_property();
+            return $setting_instance->get_setting();
+        }
+
         function bank_cash_types(){
             $debugger = new Debugger();
             $debugger->data = (new BankCash())->bank_cash_types();
@@ -75,6 +81,13 @@
             return $result;
         }
 
+        public function get_business_types($stock_type=0){
+            $debugger = new Debugger();
+            $debugger->data = (new BusinessType())->get_business_types($stock_type);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function initiate(){
             $return_object = array(
@@ -84,7 +97,7 @@
             );
 
             // compress css and js
-            $other = new other($this->common->connection);
+            $other = new other();
             $result = $other->compress();
             if (!$result['status']){
                 $return_object['errors'][] = "Compress failed!";
@@ -106,7 +119,12 @@
             return $return_object;
             // initiate database table schema
         }
-
+        function initiative_info(){
+            $info = array(
+                "database_update" => "Any update request not found"
+            );
+            return $info;
+        }
         function main_menus(){
             $request_instance = new Menu();
             return $request_instance->main_menus();

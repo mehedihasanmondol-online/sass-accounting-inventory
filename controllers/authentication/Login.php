@@ -135,6 +135,21 @@ class Login
                             $device = new Device();
                             $device->update_properties($user_id);
                             if (!$device->id){
+
+                                if ($this->assistant->client->logged_user_type() != 'system_designer'){
+                                    $assigned_devices = $device->get_devices($user_id);
+                                    ///suspend maximum devices connected
+                                    if (count($assigned_devices) >= $user_info['maximum_device_allow']){
+                                        (new Admin($this->assistant->crud->connection))->active_status_update(0,$user_id);
+                                        (new Profile($this->assistant->crud->connection))->active_status_update(0,$user_id);
+
+                                        unset($_SESSION['logged_user_id']);
+                                        $debugger_instance->add_message("You have cross your device limit");
+                                        return $debugger_instance;
+
+                                    }
+                                }
+
                                 $device->assign();
                                 $device->update_properties($user_id);
                             }

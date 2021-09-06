@@ -203,5 +203,13 @@ class Profile
         return $user_info;
     }
 
+    public function active_status_update($active,$user_id){
+        return $this->assistant->crud->modifier("profiles","active = :active where user_id = :user_id",array(
+            ":active" => $active,
+            ":user_id" => $user_id,
+        ));
+
+    }
+
 
 }

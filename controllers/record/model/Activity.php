@@ -17,6 +17,7 @@ trait ActivityTrait{
     public $time = "";
     public $description = "";
     public $link = "";
+    public $action = "";
 
 }
 
@@ -49,6 +50,7 @@ class ActivityView extends Activity {
         $this->affected_id = "activities.affected_id";
         $this->time = "activities.time";
         $this->description = "activities.description";
+        $this->action = "activities.action";
 
     }
 }

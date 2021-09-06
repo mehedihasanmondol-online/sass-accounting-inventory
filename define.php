@@ -40,6 +40,7 @@
     require_once PROJECT_ROOT."controllers/packages/vendor/autoload.php";
 
     $setting_instance = new Setting();
+    $setting_instance->update_property();
     $software_info = $setting_instance->get_setting();
     if ($software_info){
         if (isset($software_info['time_zone'])){
