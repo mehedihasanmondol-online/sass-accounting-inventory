@@ -21,12 +21,13 @@ class AccountHeadMap
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($document_type_option_id,$account_id){
+    public function update_properties($document_type_option_id,$account_id,$document_element_id){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapView());
         $sql = "
-        where accounts_head_map.document_type_option_id = :document_type_option_id and accounts_head_map.account_id = :account_id ";
+        where accounts_head_map.document_type_option_id = :document_type_option_id and accounts_head_map.account_id = :account_id and accounts_head_map.document_element_id = :document_element_id ";
         $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,array(
             ":document_type_option_id" => $document_type_option_id,
+            ":document_element_id" => $document_element_id,
             ":account_id" => $account_id,
         ));
 
@@ -62,6 +63,8 @@ class AccountHeadMap
         );
 
         $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,$data,true);
+
+
         $debugger->status = 1;
         $debugger->data = $result;
         return $debugger;
@@ -129,7 +132,7 @@ class AccountHeadMap
 
             // যেহেতু edit request তাই Form data এর মধ্যে id field আছে
             // Default value দিয়ে দিলাম
-            $this->update_properties($_REQUEST['document_type_option_id'] ?? $this->document_type_option_id,$_REQUEST['account_id'] ?? $this->account_id);
+            $this->update_properties($_REQUEST['document_type_option_id'] ?? $this->document_type_option_id,$_REQUEST['account_id'] ?? $this->account_id,$_REQUEST['document_element_id'] ?? $this->document_element_id);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
@@ -180,6 +183,7 @@ class AccountHeadMap
             'transaction_method' => 'required',
             'transaction_type' => 'required',
             'adjustment_account_id' => 'required',
+            'document_element_id' => 'required',
             'adjustment_transaction_type' => 'required',
             'account_id' => 'required',
             'business_type_id' => 'required',
@@ -200,6 +204,7 @@ class AccountHeadMap
         $this->document_type_option_id = $_REQUEST['document_type_option_id'] ?? $this->document_type_option_id;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->account_id = $_REQUEST['account_id'] ?? $this->account_id;
+        $this->document_element_id = $_REQUEST['document_element_id'] ?? $this->document_element_id;
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;
         $this->transaction_type = $_REQUEST['transaction_type'] ?? $this->transaction_type;
         $this->adjustment_account_id = $_REQUEST['adjustment_account_id'] ?? $this->adjustment_account_id;

@@ -80,6 +80,7 @@ class DocumentType
         }
         return $result;
     }
+
     function document_type_name($document_type){
         $result = "";
         $document_type_info = $this->document_types($document_type);
@@ -87,6 +88,65 @@ class DocumentType
             $name = $document_type_info['name'];
             $result = $name;
         }
+        return $result;
+    }
+    function document_elements_by_id($document_type_option_id){
+        $result = array();
+        if ($document_type_option_id == 1){
+            $result = ( new SaleInvoiceOption())->options;
+        }
+        elseif ($document_type_option_id == 2){
+            $result = (new SaleReturnOption())->options;
+        }
+        elseif ($document_type_option_id == 3){
+            $result = (new DelivleryChallanOption())->options;
+        }
+        elseif ($document_type_option_id == 4){
+            $result = (new DeliveryChangeOption())->options;
+        }
+        elseif ($document_type_option_id == 5){
+            $result = (new UndeliveredCancelOption())->options;
+        }
+        elseif ($document_type_option_id == 20){
+            $result = (new UndeliveredSaleOption())->options;
+        }
+        elseif ($document_type_option_id == 21){
+            $result = (new UndeliveredSaleOption())->options;
+        }
+        elseif ($document_type_option_id == 6){
+            $result = ( new PurchaseBillOption())->options;
+        }
+        elseif ($document_type_option_id == 7){
+            $result = (new PurchaseReturnOption())->options;
+        }
+        elseif ($document_type_option_id == 8){
+            $result = (new TransferBillOption())->options;
+        }
+        elseif ($document_type_option_id == 9){
+            $result = (new ReceiveBillOption())->options;
+        }
+        elseif ($document_type_option_id == 10){
+            $result = (new DamageOutOption())->options;
+        }
+        elseif ($document_type_option_id == 14){
+            $result = ( new FinishedGoodsOption())->options;
+        }
+        elseif ($document_type_option_id == 17){
+            $result = ( new OpeningBalanceStockOption())->options;
+        }
+        elseif ($document_type_option_id == 18){
+            $result = ( new OpeningBalanceUserOption())->options;
+        }
+        elseif ($document_type_option_id == 19){
+            $result = ( new OpeningBalanceBankCashOption())->options;
+        }
+        elseif ($document_type_option_id == 15){
+            $result = ( new ReceiptCollectionOption())->options;
+        }
+        elseif ($document_type_option_id == 16){
+            $result = ( new ReceiptPaymentOption())->options;
+        }
+
         return $result;
     }
 }

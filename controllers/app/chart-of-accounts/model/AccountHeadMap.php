@@ -13,6 +13,7 @@ trait AccountHeadMapTrait{
     public $business_type_id = "";
     public $account_id = ""; // as left side for map
     public $document_type_option_id = "";
+    public $document_element_id = "";
     public $transaction_method = "";  ///left side and right side
     public $transaction_type = ""; //left side
     public $adjustment_account_id = ""; //right side
@@ -60,6 +61,7 @@ class AccountHeadMapListView extends AccountHeadMap {
         $this->business_type_id = "accounts_head_map.business_type_id";
         $this->account_id = "accounts_head_map.account_id";
         $this->document_type_option_id = "accounts_head_map.document_type_option_id";
+        $this->document_element_id = "accounts_head_map.document_element_id";
         $this->transaction_method = "accounts_head_map.transaction_method";
         $this->transaction_type = "accounts_head_map.transaction_type";
         $this->adjustment_account_id = "accounts_head_map.adjustment_account_id";

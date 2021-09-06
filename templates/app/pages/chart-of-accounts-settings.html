@@ -216,59 +216,76 @@
 
                     </li>
                     <li>
-                        <form class="uk-margin-large-bottom uk-padding-left uk-padding-right map-form">
-                            <h4>Accounts entry map for {{name}}</h4>
-                            <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
-                                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Transaction method">
-                                    <select class="transaction-method-selectize" name="transaction_method" data-default-value="{{this.transaction_method}}">
-                                        <option value="">Transaction method</option>
-                                    </select>
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <a href="#" class="default-map-button">
-                                        <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">build</i>
-                                    </a>
 
-                                </div>
-                                <div class="uk-width-medium-1-1"></div>
-                                <div class="uk-width-medium-1-2">
+                        <ul class="uk-tab" data-uk-tab="{connect:'#element_map_tab_{{this.id}}'}">
+                            {{#each elements}}
+                            <li class="{{#if @index}}{{else}}uk-active{{/if}}"><a href="#">{{document_element_name}}</a></li>
+                            {{/each}}
+                        </ul>
 
-                                    <h4>Left side</h4>
-                                    <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
-                                        <select class="account-head-selectize" disabled="" data-default-value="{{this.id}}">
-                                            <option value="">Select Accounts head</option>
-                                        </select>
-                                        <input type="hidden" name="account_id" value="{{this.id}}">
+                        <ul id="element_map_tab_{{this.id}}" class="uk-switcher uk-margin">
+                            {{#each elements}}
+                            <li>
+                                <form class="uk-margin-large-bottom uk-padding-left uk-padding-right map-form">
+                                    <h4>Accounts entry map for {{document_element_name}} in {{name}}</h4>
+                                    <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
+                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Transaction method">
+                                            <select class="transaction-method-selectize" name="transaction_method" data-default-value="{{map.transaction_method}}">
+                                                <option value="">Transaction method</option>
+                                            </select>
+                                        </div>
+                                        <div class="uk-width-medium-1-2">
+                                            <a href="#" class="default-map-button">
+                                                <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">build</i>
+                                            </a>
+
+                                        </div>
+                                        <div class="uk-width-medium-1-1">
+                                            <input type="hidden" value="{{document_element_id}}" name="document_element_id">
+                                        </div>
+                                        <div class="uk-width-medium-1-2">
+
+                                            <h4>Left side</h4>
+                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
+                                                <select class="account-head-selectize" disabled="" data-default-value="{{this.id}}">
+                                                    <option value="">Select Accounts head</option>
+                                                </select>
+                                                <input type="hidden" name="account_id" value="{{this.id}}">
+                                            </div>
+                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
+                                                <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type" name="transaction_type" data-default-value="{{map.transaction_type}}">
+                                                    <option value="">Select transaction type</option>
+                                                </select>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="uk-width-medium-1-2">
+                                            <h4>Right side</h4>
+                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
+                                                <select class="account-head-selectize" name="adjustment_account_id" data-default-value="{{map.adjustment_account_id}}">
+                                                    <option value="">Select Accounts head</option>
+                                                </select>
+                                            </div>
+                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
+                                                <select class="transaction-type-selectize" name="adjustment_transaction_type" data-default-value="{{map.adjustment_transaction_type}}">
+                                                    <option value="">Select transaction type</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="uk-width-medium-1-1 uk-margin-large-bottom">
+                                            <button type="button" class="md-btn map-cancel-button">Cancel</button>
+                                            <button class="md-btn md-btn-primary">Save</button>
+
+                                        </div>
                                     </div>
-                                    <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
-                                        <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type" name="transaction_type" data-default-value="{{this.transaction_type}}">
-                                            <option value="">Select transaction type</option>
-                                        </select>
-                                    </div>
+
+                                </form>
+                            </li>
+                            {{/each}}
+                        </ul>
 
 
-                                </div>
-                                <div class="uk-width-medium-1-2">
-                                    <h4>Right side</h4>
-                                    <div class="uk-margin-bottom" data-uk-tooltip="" title="Accounts head">
-                                        <select class="account-head-selectize" name="adjustment_account_id" data-default-value="{{this.adjustment_account_id}}">
-                                            <option value="">Select Accounts head</option>
-                                        </select>
-                                    </div>
-                                    <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
-                                        <select class="transaction-type-selectize" name="adjustment_transaction_type" data-default-value="{{this.adjustment_transaction_type}}">
-                                            <option value="">Select transaction type</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="uk-width-medium-1-1 uk-margin-large-bottom">
-                                    <button type="button" class="md-btn map-cancel-button">Cancel</button>
-                                    <button class="md-btn md-btn-primary">Save</button>
-
-                                </div>
-                            </div>
-
-                        </form>
 
 
 

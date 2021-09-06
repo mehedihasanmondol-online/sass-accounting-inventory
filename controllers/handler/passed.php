@@ -43,8 +43,9 @@
         function accounts_head_map(){
             $document_type_id = $_REQUEST['document_type_id'] ?? 0;
             $account_id = $_REQUEST['account_id'] ?? 0;
+            $document_element_id = $_REQUEST['document_element_id'] ?? 0;
             $request_instance = new AccountHeadMap();
-            $request_instance->update_properties($document_type_id,$account_id);
+            $request_instance->update_properties($document_type_id,$account_id,$document_element_id);
             return $request_instance->assign()->conclusion();
         }
 

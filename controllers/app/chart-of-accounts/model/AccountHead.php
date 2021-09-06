@@ -71,12 +71,15 @@ class AccountHeadBankCashView extends AccountHead {
 
 class AccountHeadListMapView extends AccountHead {
     public $document_element_assign = true;
+    public $document_element_id = "case when document_element.id is null then group_element.document_element_id else document_element.document_element_id end as document_element_id ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";
         $this->id = "accounts_heads.id";
+        $this->business_type_id = "accounts_heads.business_type_id";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
         $this->document_element_assign = "case when document_element.id is null and group_element.id is null then 0 else 1 end as document_element_assign ";
+
     }
 }
 

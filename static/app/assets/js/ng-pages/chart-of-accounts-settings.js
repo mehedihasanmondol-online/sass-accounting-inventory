@@ -140,7 +140,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                         if (response.status){
                             Models.notify("Map saved");
-                            $(".map-cancel-button").click();
+                            // $(".map-cancel-button").click();
 
 
                         }
@@ -547,7 +547,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     let parent_id = child.id;
 
                                                     Models.request_sender($http,"get","account_source_childes_with_elements",function (response) {
-
+                                                        // console.log(response);
                                                         if (response.data !== undefined){
                                                             let account_ids = [];
                                                             for(let account of response.data){
@@ -560,18 +560,16 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                     let grand_child_template = $(".grand-child-template").html();
                                                                     if (grand_child_template !== undefined){
                                                                         for(let account of response.data){
-                                                                            let filter_map = Models.filter_in_array(map_response.data,{
-                                                                                account_id:account.id,
-                                                                                document_type_option_id:document_type_option_id
-                                                                            });
-
-                                                                            if (filter_map){
-                                                                                Object.assign(account,filter_map);
-                                                                                account.id = filter_map.account_id;
+                                                                            for (let element of account.elements){
+                                                                                element.map = Models.filter_in_array(map_response.data,{
+                                                                                    account_id:account.id,
+                                                                                    document_element_id:element.document_element_id,
+                                                                                    document_type_option_id:document_type_option_id
+                                                                                });
                                                                             }
 
-
                                                                         }
+
 
                                                                         let grand_child_output = Models.compiler(grand_child_template,response.data);
                                                                         $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);

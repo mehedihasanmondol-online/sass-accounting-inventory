@@ -90,7 +90,7 @@ class AccountHead
 
     }
 
-     public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
+    public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
         $debugger = new Debugger();
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
@@ -98,15 +98,46 @@ class AccountHead
         document_element.document_type_option_id  = '$document_type_option_id' 
         left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
         left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id' 
-         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
         $data = array(
             ":delete" => 2,
             ":secondary_account_id" => $secondary_account_id,
         );
 
-        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+        $assign_sql = $sql . " group by accounts_heads.id ";
+        $assign_data = $this->assistant->crud->retriever("accounts_heads",$columns,$assign_sql,$data,true);
+
+        $element_sql = $sql . " having document_element_assign > 0";
+        $elements_data = $this->assistant->crud->retriever("accounts_heads",$columns,$element_sql,$data,true);
+
+        //প্রতেকটা account id এর সাথে কতটা element map করা আছে তা এই result এ দিতে হবে।
+        $business_type_id = 0;
+        if ($assign_data){
+            $business_type_id = $assign_data[0]['business_type_id'];
+        }
+
+        /// what type elements stock / financial
+        $_REQUEST['business_type_id'] = $business_type_id;
+
+        $document_elements = (new DocumentType())->document_elements_by_id($document_type_option_id);
+        $array_instance = new ArrayAction();
+        foreach ($assign_data as $index => $item){
+            $elements = $array_instance->query_in_array($elements_data,array(
+                "id" => $item['id']
+            ),true);
+            foreach ($elements as $e_index => $element){
+                $element_info = $array_instance->query_in_array($document_elements,array(
+                    "id" => $element['document_element_id']
+                ));
+                $elements[$e_index]['document_element_name'] = $element_info ? $element_info['name'] : '';
+            }
+            $assign_data[$index]['elements'] = $elements;
+
+        }
+
+
         $debugger->status = 1;
-        $debugger->data = $result;
+        $debugger->data = $assign_data;
         return $debugger;
 
     }
