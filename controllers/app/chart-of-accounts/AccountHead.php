@@ -151,6 +151,7 @@ class AccountHead
         if (!$default_maps){
             throw new Exception("Default map not found");
         }
+
         foreach ($default_maps as $map){
             $account_head_map_instance->business_type_id = $map['business_type_id'];
             $account_head_map_instance->document_type_option_id = $map['document_type_option_id'];

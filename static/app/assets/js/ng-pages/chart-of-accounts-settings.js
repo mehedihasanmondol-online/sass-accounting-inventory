@@ -555,10 +555,10 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                             }
 
                                                             Models.request_sender($http,"get","accounts_head_maps",function (map_response) {
-
                                                                 if (map_response.status){
                                                                     let grand_child_template = $(".grand-child-template").html();
                                                                     if (grand_child_template !== undefined){
+                                                                        let available_default_maps = Models.filter_in_array(map_response.data,{accounts_head_map_id:null},true,true);
                                                                         for(let account of response.data){
                                                                             for (let element of account.elements){
                                                                                 element.map = Models.filter_in_array(map_response.data,{
@@ -567,6 +567,13 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                                     document_type_option_id:document_type_option_id
                                                                                 });
                                                                             }
+                                                                            let default_map = false;
+
+                                                                            if (Models.filter_in_array(available_default_maps,{account_id:account.id})){
+                                                                                default_map = true;
+                                                                            }
+
+                                                                            account.accounts_head_map_id = default_map;
 
                                                                         }
 

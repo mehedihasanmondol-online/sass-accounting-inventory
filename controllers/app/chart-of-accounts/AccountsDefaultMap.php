@@ -168,6 +168,7 @@ class AccountsDefaultMap
         ),true);
     }
 
+
     public function form_data_collection(){
 
         $this->document_type_option_id = $_REQUEST['document_type_option_id'] ?? $this->document_type_option_id;
@@ -179,6 +180,9 @@ class AccountsDefaultMap
 
         $account_head_map_instance->update_properties($this->document_type_option_id,$this->accounts_head_map_id);
         $this->accounts_head_map_id = $account_head_map_instance->id;
+        if (!$this->accounts_head_map_id){
+            throw new Exception("Save the map first");
+        }
 
         return true;
     }

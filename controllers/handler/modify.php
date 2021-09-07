@@ -59,6 +59,7 @@
             $request_instance = new Item();
             return $request_instance->update()->conclusion();
         }
+
         function update_accounts_default_map(){
             $request_instance = new AccountsDefaultMap();
             $request_instance->update_properties($_REQUEST['document_type_option_id'] ?? 0,$_REQUEST['secondary_account_id'] ?? 0);

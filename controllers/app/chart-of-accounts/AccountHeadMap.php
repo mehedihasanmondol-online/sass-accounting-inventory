@@ -21,15 +21,20 @@ class AccountHeadMap
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($document_type_option_id,$account_id,$document_element_id){
+    public function update_properties($document_type_option_id,$account_id,$document_element_id=0){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapView());
         $sql = "
-        where accounts_head_map.document_type_option_id = :document_type_option_id and accounts_head_map.account_id = :account_id and accounts_head_map.document_element_id = :document_element_id ";
-        $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,array(
+        where accounts_head_map.document_type_option_id = :document_type_option_id and accounts_head_map.account_id = :account_id ";
+        $sql_data = array(
             ":document_type_option_id" => $document_type_option_id,
-            ":document_element_id" => $document_element_id,
             ":account_id" => $account_id,
-        ));
+        );
+        if ($document_element_id){
+            $sql .= " and accounts_head_map.document_element_id = :document_element_id ";
+            $sql_data[':document_element_id'] = $document_element_id;
+        }
+        $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,$sql_data);
+
 
         foreach ($result as $key => $value){
             $this->$key = $value;
