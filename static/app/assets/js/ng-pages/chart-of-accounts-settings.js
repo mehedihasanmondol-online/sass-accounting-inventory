@@ -111,12 +111,16 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             $scope.accounts_types_data.push(response.data);
                             let grand_child_template = $(".grand-child-template").html();
                             if (grand_child_template !== undefined){
-                                response.data.document_element_assign = map_exist;
+                                response.data.document_element_assign = '0';
                                 let grand_child_output = Models.compiler(grand_child_template,[response.data]);
                                 let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
+
                                 parent_container.append(grand_child_output);
                                 parent_container.find(".empty-message").remove();
-                                $(grand_child_output).find(".account-info").data("account_info",response.data);
+
+                                $(".grand-child[data-grand-child-id='"+response.data.id+"']").find(".account-info").data("account_info",response.data);
+
+
                                 $scope.map_selectize_initiate();
 
 
@@ -367,7 +371,6 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         if (response.status){
                             item_area.find(".account-info .account-name").html(response.data.name);
                             item_area.find(".account-info").data("account_info",response.data);
-                            // item_area.find(".account-info .account-comment").html(response.data.comment);
                             Models.notify("Changed has been saved");
                             $(".edit-account-source-form .edit-cancel-button").click();
 
@@ -547,7 +550,6 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     let parent_id = child.id;
 
                                                     Models.request_sender($http,"get","account_source_childes_with_elements",function (response) {
-                                                        // console.log(response);
                                                         if (response.data !== undefined){
                                                             let account_ids = [];
                                                             for(let account of response.data){

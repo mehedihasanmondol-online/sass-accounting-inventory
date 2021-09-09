@@ -116,6 +116,7 @@ class AccountHead
             $business_type_id = $assign_data[0]['business_type_id'];
         }
 
+
         /// what type elements stock / financial
         $_REQUEST['business_type_id'] = $business_type_id;
 
