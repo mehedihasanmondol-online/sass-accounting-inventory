@@ -627,13 +627,15 @@ class Sale
         $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($item_account_id,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
-            $accounts_manager_instance->add_registry($vat_account_id,$this->receiver_id,$item['vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
+            // item
+            $accounts_manager_instance->add_registry($item_account_id,4,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
+            // vat
+            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$item['vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
         }
-        $accounts_manager_instance->add_registry($labor_cost_account_id,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
-        $accounts_manager_instance->add_registry($transport_cost_account_id,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
-        $accounts_manager_instance->add_registry($round_amount_account_id,$this->receiver_id,$this->round_amount,"Round amount ");
-        $accounts_manager_instance->add_registry($discount_account_id,$this->receiver_id,$this->flat_discount,"Sale discount ");
+        $accounts_manager_instance->add_registry($labor_cost_account_id,62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry($transport_cost_account_id,1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry($round_amount_account_id,6,$this->receiver_id,$this->round_amount,"Round amount ");
+        $accounts_manager_instance->add_registry($discount_account_id,2,$this->receiver_id,$this->flat_discount,"Sale discount ");
 
         return $accounts_manager_instance->execute();
     }

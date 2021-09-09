@@ -52,11 +52,15 @@ class AccountHeadMap
         return $this->assistant->crud->object_vars_by_model(new App\AccountHeadMap\Model\AccountHeadMapView(),$this);
     }
 
-    public function get_accounts_head_maps($account_ids,$document_type_option_ids){
+    public function get_accounts_head_maps($account_ids,$document_type_option_ids,$document_element_ids=array()){
         $debugger = new Debugger();
         if (gettype($account_ids) != 'array'){
             $account_ids = explode(",",$account_ids);
         }
+        if (gettype($document_element_ids) != 'array'){
+            $document_element_ids = explode(",",$document_element_ids);
+        }
+
 
         if (gettype($document_type_option_ids) != 'array'){
             $document_type_option_ids = explode(",",$document_type_option_ids);
@@ -65,12 +69,16 @@ class AccountHeadMap
 
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
         $join_document_type_option_ids = $this->assistant->crud->sql_in_maker($document_type_option_ids);
+        $join_document_element_ids = $this->assistant->crud->sql_in_maker($document_element_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHeadMap\Model\AccountHeadMapListView());
         $sql = " left join accounts_default_map on accounts_default_map.document_type_option_id = accounts_head_map.document_type_option_id and 
         accounts_default_map.accounts_head_map_id  = accounts_head_map.id 
          where  accounts_head_map.account_id in($join_account_ids) and accounts_head_map.document_type_option_id in($join_document_type_option_ids) ";
         $data = array(
         );
+        if ($document_element_ids){
+            $sql .= " and accounts_head_map.document_element_id in($join_document_element_ids) ";
+        }
 
         $result = $this->assistant->crud->retriever("accounts_head_map",$columns,$sql,$data,true);
 

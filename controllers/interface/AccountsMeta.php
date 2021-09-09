@@ -13,14 +13,16 @@ class AccountsRegistryMeta
     public $advance_source = "";
     public $description = "";
     public $amount = "";
+    public $document_element_id = "";
 
-    public function __construct($account_id,$source,$amount,$description,$advance_source="")
+    public function __construct($account_id,$document_element_id,$source,$amount,$description,$advance_source="")
     {
         $this->account_id = $account_id;
         $this->source = $source;
         $this->advance_source = $advance_source;
         $this->amount = $amount;
         $this->description = $description;
+        $this->document_element_id = $document_element_id;
     }
     public function get_meta(){
         return get_object_vars($this);
@@ -29,7 +31,7 @@ class AccountsRegistryMeta
 
 class AccountsMeta{
     use \App\Accounts\Model\AccountsTrait;
-    public function __construct($account_id,$description,$amount,$branch_id,$source_id,$advance_source_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount)
+    public function __construct($account_id,$description,$amount,$branch_id,$source_id,$advance_source_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount,$document_element_id)
     {
         $this->account_id = $account_id;
         $this->description =  $description;
@@ -44,6 +46,7 @@ class AccountsMeta{
         $this->active =  $active;
         $this->ending_balance_calculate =  $ending_balance_calculate;
         $this->subjective_amount =  $subjective_amount;
+        $this->document_element_id =  $document_element_id;
 
     }
     public function get_meta(){

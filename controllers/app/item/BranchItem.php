@@ -296,7 +296,8 @@ class BranchItem
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
 
-        $accounts_manager_instance->add_registry($stock_item_account_id,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id);
+        /// stock
+        $accounts_manager_instance->add_registry($stock_item_account_id,59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id);
 
         return $accounts_manager_instance->execute();
     }

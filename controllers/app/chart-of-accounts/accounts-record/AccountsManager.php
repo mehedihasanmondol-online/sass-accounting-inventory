@@ -17,6 +17,7 @@ class AccountsManager
     public $document_id = "";
 
     public $account_ids = array();
+    public $document_element_ids = array();
     public $sources = array();
     public $user_sources = array();
     public $branch_item_sources = array();
@@ -37,14 +38,15 @@ class AccountsManager
         $this->business_type_id = $business_type_id;
     }
 
-    public function add_registry($account_id,$source,$amount,$description,$advance_source=""){
-        $this->registries[] = (new AccountsRegistryMeta($account_id,$source,$amount,$description,$advance_source))->get_meta();
+    public function add_registry($account_id,$document_element_id,$source,$amount,$description,$advance_source=""){
+        $this->registries[] = (new AccountsRegistryMeta($account_id,$document_element_id,$source,$amount,$description,$advance_source))->get_meta();
     }
 
     public function get_process_helping_data(){
         $id_information = new IdInformation();
         foreach ($this->registries as $registry){
             $this->account_ids[] = $registry['account_id'];
+            $this->document_element_ids[] = $registry['document_element_id'];
             $this->sources[] = $registry['source'];
             $this->advance_sources[] = $registry['advance_source'];
             if ($id_information->id_type_name($registry['source']) == "customer" or $id_information->id_type_name($registry['source']) == "vendor"){
@@ -58,6 +60,7 @@ class AccountsManager
         }
 
         $this->account_ids = array_unique($this->account_ids);
+        $this->document_element_ids = array_unique($this->document_element_ids);
         $this->sources = array_unique($this->sources);
         $this->advance_sources = array_unique($this->advance_sources);
         $this->user_sources = array_unique($this->user_sources);
@@ -70,12 +73,13 @@ class AccountsManager
     public function prepare_accounts_data(){
         $array_instance = new ArrayAction();
         $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
-        $maps = $account_head_map_instance->get_accounts_head_maps($this->account_ids,$this->document_type_option_id)->data;
+        $maps = $account_head_map_instance->get_accounts_head_maps($this->account_ids,$this->document_type_option_id,$this->document_element_ids)->data;
 
 
         foreach ($this->registries as $registry){
             $map = $array_instance->query_in_array($maps,array(
-                "account_id" => $registry['account_id']
+                "account_id" => $registry['account_id'],
+                "document_element_id" => $registry['document_element_id'],
             ));
 
             if ($map){
@@ -86,7 +90,7 @@ class AccountsManager
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
                     $map['transaction_type'],
-                    1,0,0
+                    1,0,0,$registry['document_element_id']
                 ))->get_meta();
 
                 //entry number 2
@@ -95,7 +99,7 @@ class AccountsManager
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,
                     $map['transaction_method'],$map['adjustment_transaction_type'],
-                    1,0,0
+                    1,0,0,$registry['document_element_id']
                 ))->get_meta();
                 $this->account_ids[] = $map['adjustment_account_id'];
                 $this->transaction_methods[] = $map['transaction_method'];
@@ -125,6 +129,7 @@ class AccountsManager
                 $accounts_instance->amount = $this->assistant->number->amount($entry['amount']);
                 $accounts_instance->account_id = $entry['account_id'];
                 $accounts_instance->description = $entry['description'];
+                $accounts_instance->document_element_id = $entry['document_element_id'];
                 $accounts_instance->create();
             }
 

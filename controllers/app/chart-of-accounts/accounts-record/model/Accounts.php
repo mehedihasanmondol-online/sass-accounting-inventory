@@ -23,6 +23,7 @@ trait AccountsTrait{
     public $description = "";
     public $active = "";
     public $time = "";
+    public $document_element_id = "";
 }
 class Accounts
 {
