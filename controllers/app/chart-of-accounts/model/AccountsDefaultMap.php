@@ -50,6 +50,7 @@ class AccountsDefaultMapView extends AccountsDefaultMap {
 
 class AccountsDefaultMapsView extends AccountsDefaultMap {
     public $transaction_method = "accounts_head_map.transaction_method";
+    public $account_id = "accounts_head_map.account_id";
     public $transaction_type = "accounts_head_map.transaction_type";
     public $adjustment_account_id = "accounts_head_map.adjustment_account_id";
     public $adjustment_transaction_type = "accounts_head_map.adjustment_transaction_type";

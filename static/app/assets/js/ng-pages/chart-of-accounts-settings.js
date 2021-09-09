@@ -567,6 +567,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                                     document_type_option_id:document_type_option_id
                                                                                 });
                                                                             }
+
                                                                             let default_map = false;
 
                                                                             if (Models.filter_in_array(available_default_maps,{account_id:account.id})){

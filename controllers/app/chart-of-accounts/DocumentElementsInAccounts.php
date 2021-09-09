@@ -24,21 +24,24 @@ class DocumentElementsInAccounts
 
     public function get_document_element_maps($business_type_id){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementsInAccounts\Model\DocumentElementsInAccountsView());
-        $sql = "where business_type_id = :business_type_id ";
+        $sql = "where business_type_id = :business_type_id and generated_by != :generated_by ";
         $data = array(
             ":business_type_id" => $business_type_id,
+            ":generated_by" => 'auto',
         );
         return $this->assistant->crud->retriever("document_elements_in_accounts",$columns,$sql,$data,true);
 
     }
 
     public function clear_document_element_maps($business_type_id){
-        $sql = "where business_type_id = :business_type_id ";
+        $sql = "where business_type_id = :business_type_id and generated_by != :generated_by ";
         return $this->assistant->crud->deleter("document_elements_in_accounts",$sql,array(
-            ":business_type_id" => $business_type_id
+            ":business_type_id" => $business_type_id,
+            ":generated_by" => 'auto',
         ));
 
     }
+
     public function create(){
         return $this->assistant->crud->creator("document_elements_in_accounts",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
@@ -67,6 +70,7 @@ class DocumentElementsInAccounts
                     $this->document_element_id = $item['element_id'];
                     $this->accounts_id = $item['account_id'];
                     $this->document_type_option_id = $item['type_option_id'];
+                    $this->generated_by = 'manual';
                     $this->create();
                 }
 
@@ -87,6 +91,8 @@ class DocumentElementsInAccounts
 
         return $debugger_instance;
     }
+
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();

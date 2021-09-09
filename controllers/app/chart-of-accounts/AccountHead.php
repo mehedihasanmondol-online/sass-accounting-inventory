@@ -144,25 +144,58 @@ class AccountHead
 
     public function auto_map_assign(){
         $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
+        $document_element_in_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+
 
         $default_map_instance = new AccountsDefaultMap($this->assistant->crud->connection);
         $default_maps = $default_map_instance->get_default_maps($this->secondary_account_id,$this->business_type_id);
+
+        /* সময় সল্পতার কারনে এখানে realy যেটা হত তা করা সম্ভব হলনা। তবে এই solution টাও একবারে perfect result দিবে।
+         যেহেতু default map account id দিয়ে করা আছে এবং account head map account_id,element_id দিয়ে আছে । তাই শুধু account id
+         দিয়ে query করলে element সহ rows আসবে।
+         সারমর্ম হল : যেখানে একটা row আসতো সেখানে একের অধিক row আসবে।
+        */
+
+        $account_ids = array();
+        $document_type_option_ids = array();
+        foreach ($default_maps as $map){
+            $account_ids[] = $map['account_id'];
+            $document_type_option_ids[] = $map['document_type_option_id'];
+        }
+
+        $account_ids = array_unique($account_ids);
+        $document_type_option_ids = array_unique($document_type_option_ids);
+        $account_head_maps = (new AccountHeadMap($this->assistant->crud->connection))->get_accounts_head_maps($account_ids,$document_type_option_ids)->data;
 
         if (!$default_maps){
             throw new Exception("Default map not found");
         }
 
-        foreach ($default_maps as $map){
+
+
+
+
+        foreach ($account_head_maps as $map){
             $account_head_map_instance->business_type_id = $map['business_type_id'];
             $account_head_map_instance->document_type_option_id = $map['document_type_option_id'];
             $account_head_map_instance->account_id = $this->id;
             $account_head_map_instance->transaction_type = $map['transaction_type'];
             $account_head_map_instance->transaction_method = $map['transaction_method'];
             $account_head_map_instance->adjustment_account_id = $map['adjustment_account_id'];
+            $account_head_map_instance->document_element_id = $map['document_element_id'];
             $account_head_map_instance->adjustment_transaction_type = $map['adjustment_transaction_type'];
             $account_head_map_instance->create();
 
+            /// document element in account assign for map option open of settings
+            $document_element_in_instance->business_type_id = $map['business_type_id'];
+            $document_element_in_instance->document_type_option_id = $map['document_type_option_id'];
+            $document_element_in_instance->accounts_id = $this->id;
+            $document_element_in_instance->document_element_id = $map['document_element_id'];
+            $document_element_in_instance->generated_by = 'auto';
+            $document_element_in_instance->create();
+
         }
+
 
         return true;
     }

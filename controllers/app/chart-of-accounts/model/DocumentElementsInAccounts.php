@@ -14,6 +14,7 @@ trait DocumentElementsInAccountsTrait{
     public $document_type_option_id = "";
     public $accounts_id = "";
     public $business_type_id = "";
+    public $generated_by = "";
 
 }
 class DocumentElementsInAccounts
