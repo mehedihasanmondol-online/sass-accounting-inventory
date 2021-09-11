@@ -188,6 +188,13 @@
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
 
+                elseif ($document_type == "bill" and $document_type_option == "purchase"){
+                    $request_instance = new Purchase();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
+
+
 
 
             }
@@ -274,6 +281,15 @@
                     "user_ids" => $_REQUEST['user_ids'] ?? ''
                 ),100,$skip)->conclusion();
             }
+            elseif ($user_type == "vendor"){
+                $request_instance = new Vendor();
+                $result = $request_instance->estimate_vendors(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['user_ids'] ?? '',
+                    "vendor_type" => $_REQUEST['vendor_type'] ?? ''
+                ),100,$skip)->conclusion();
+            }
+
             return $result;
         }
 
@@ -394,6 +410,13 @@
                 $request_instance = new SaleChange();
                 $result = $request_instance->get_change_document($document_id);
             }
+
+            elseif ($document_type_option == "purchase" and $document_type == "bill"){
+                $request_instance = new Purchase();
+                $result = $request_instance->get_purchase_document($document_id);
+            }
+
+
 
 
 

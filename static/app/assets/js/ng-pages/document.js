@@ -97,32 +97,35 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:"change",
                                         resource_url:'templates/app/pages/parts/delivery-change.html'
                                     },
+                                    {
+                                        type: "bill",
+                                        option:"purchase",
+                                        resource_url:'templates/app/pages/parts/sale-bill.html',
+                                    },
+
 
                                 ];
                                 $scope.document_add_permission = 0;
-                                if (logged_user_type === "system_designer"){
-                                    $scope.default_document_sub_type = "cash_sale";
-                                    if ($scope.doc_type === "bill"){
-                                        $scope.default_document_sub_type = "cash_bill";
-                                    }
-                                    else if ($scope.doc_type === "receipt"){
-                                        $scope.default_document_sub_type = "payment";
-                                    }
-                                    else if ($scope.doc_type === "service"){
-                                        $scope.default_document_sub_type = "one_time_service";
-                                    }
-                                    else if ($scope.doc_type === "sms"){
-                                        $scope.default_document_sub_type = "sms_recharge";
-                                    }
-                                    else if ($scope.doc_type === "manufacture"){
-                                        $scope.default_document_sub_type = "materials_and_finished_goods";
-                                    }
-                                    else if ($scope.doc_type === "recognition"){
-                                        // $scope.default_document_sub_type = "sale_recognition";
-                                        $scope.default_document_sub_type = "stock_out_recognition";
-                                    }
 
-
+                                $scope.default_document_sub_type = "cash_sale";
+                                if ($scope.doc_type === "bill"){
+                                    $scope.default_document_sub_type = "purchase";
+                                }
+                                else if ($scope.doc_type === "receipt"){
+                                    $scope.default_document_sub_type = "payment";
+                                }
+                                else if ($scope.doc_type === "service"){
+                                    $scope.default_document_sub_type = "one_time_service";
+                                }
+                                else if ($scope.doc_type === "sms"){
+                                    $scope.default_document_sub_type = "sms_recharge";
+                                }
+                                else if ($scope.doc_type === "manufacture"){
+                                    $scope.default_document_sub_type = "materials_and_finished_goods";
+                                }
+                                else if ($scope.doc_type === "recognition"){
+                                    // $scope.default_document_sub_type = "sale_recognition";
+                                    $scope.default_document_sub_type = "stock_out_recognition";
                                 }
 
 
@@ -858,7 +861,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.document_sub_type){
                                         /// add cash sales invoice
-                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"  || $scope.document_sub_type === "draft" ){
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft" ){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved

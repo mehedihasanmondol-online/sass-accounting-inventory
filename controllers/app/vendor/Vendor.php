@@ -78,6 +78,70 @@ class Vendor extends Profile
 
     }
 
+    public function vendor_document_data($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Vendor\Model\VendorDocumentView());
+        $sql = "left join profiles on profiles.user_id = vendors.user_id 
+        where vendors.user_id = :user_id ";
+        return $this->assistant->crud->retriever("vendors",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
+    public function estimate_vendors($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $user_ids = $requirement['user_ids'] ?? '';
+        $vendor_type = $requirement['vendor_type'] ?? '';
+        if (gettype($user_ids) != 'array'){
+            $user_ids = explode(",",$user_ids);
+        }
+
+        $user_ids = $array_instance->remove_empty_elements($user_ids);
+
+        $sql = " left join profiles on profiles.user_id = vendors.user_id  
+        left join tags as vendor_type_tag on vendor_type_tag.id = vendors.vendor_type  
+         where profiles.active = :active and 
+        (
+            vendors.contact_person like :contact_person_keyword or 
+            profiles.name like :name_keyword or 
+            profiles.mobile like :mobile_keyword or 
+            profiles.member_id like :member_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":contact_person_keyword" => "%".$search_keyword."%",
+            ":name_keyword" => "%".$search_keyword."%",
+            ":mobile_keyword" => "%".$search_keyword."%",
+            ":member_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and vendors.user_id in($join_user_ids) ";
+        }
+
+        if ($vendor_type){
+            $sql .= " and vendors.vendor_type = :vendor_type ";
+            $sql_data[':vendor_type'] = $vendor_type;
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Vendor\Model\VendorListSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("vendors",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $user_ids ? 0 : 1);
+
+        return $debugger;
+    }
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("vendors");

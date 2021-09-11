@@ -82,9 +82,14 @@
             $document_type = $_REQUEST['document_type'] ?? '';
             $document_type_option = $_REQUEST['type_option'] ?? '';
             if ($document_type == "invoice" and $document_type_option == "sale"){
-                $invoice_instance = new Sale();
-                $result = $invoice_instance->add()->conclusion();
+                $request_instance = new Sale();
+                $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type == "bill" and $document_type_option == "purchase"){
+                $request_instance = new Purchase();
+                $result = $request_instance->add()->conclusion();
+            }
+
             return $result;
         }
 

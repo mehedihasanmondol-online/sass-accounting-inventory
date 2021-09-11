@@ -104,26 +104,17 @@ altair_documents  = {
         if ($scope.doc_type === "bill"){
             selectize_create = false;
         }
+
         let user_type = "customer";
         if ($scope.doc_type === "bill"){
             user_type = "vendor";
         }
 
-        if ($scope.document_sub_type === "cash_bill"){
-            key_name = "local_purchase_vendor";
-            ware_house_types = "Local purchase";
-        }
-        if ($scope.doc_type === "recognition"){
-            ware_house_types = "Warehouse,Return warehouse";
-            user_type = "vendor";
-            key_name = "warehouse_vendor";
-        }
         $scope.http = $http;
         Models.customer_vendor_finder($http,$scope.root,{
             key_name:key_name,
             user_type:user_type,
             element:".user-selector",
-            ware_house_types:ware_house_types,
             create:selectize_create,
             shortcut_tooltip:false,
             onInitialize:function(instance){
@@ -156,6 +147,7 @@ altair_documents  = {
 
                 if (user_info !== undefined){
                     let template = $(".user-template").html();
+                    user_info.document_type = $scope.doc_type;
                     let compile = Handlebars.compile(template)(user_info);
                     $(".user-info").html(compile);
                     if (value === ""){
@@ -256,7 +248,7 @@ altair_documents  = {
                     if (Models.bangla_switch()){
                         default_due_day = Models.number_conversion(default_due_day);
                     }
-                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" ){
+                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" ){
                         Object.assign(context,{
                             user_type: user_type,
                             default_due_day: default_due_day,
@@ -281,7 +273,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "draft"){
+                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "draft" ||$scope.document_sub_type === "purchase"){
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
@@ -325,7 +317,7 @@ altair_documents  = {
                 e.preventDefault();
                 altair_md.card_show_hide($document_card,insert_form,function () {
                     show_form(function () {
-                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "draft"){
+                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft"){
 
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();

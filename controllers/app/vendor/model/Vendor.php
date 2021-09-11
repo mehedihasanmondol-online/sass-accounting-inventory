@@ -91,3 +91,26 @@ class VendorListDataTableView extends Vendor {
 
     }
 }
+
+class VendorListSelectizeView extends Vendor {
+    public $member_id = "profiles.member_id";
+    public $name = "profiles.name";
+    public $mobile = "profiles.mobile";
+
+    public function __construct()
+    {
+        $this->user_id = "vendors.user_id";
+        $this->contact_person = "vendors.contact_person";
+
+    }
+}
+
+class VendorDocumentView extends Vendor {
+
+    public $sender_company_name = "profiles.name as sender_company_name";
+    public $sender_company_bangla_name = "vendors.bangla_name as sender_company_bangla_name";
+    public $sender_contact_person = "vendors.contact_person as sender_contact_person";
+    public $sender_mobile_number = "profiles.mobile as sender_mobile_number";
+    public $sender_address = "vendors.address as sender_address";
+
+}

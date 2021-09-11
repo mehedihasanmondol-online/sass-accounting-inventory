@@ -14,6 +14,7 @@ class PurchaseBillOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("transport cost",23);
+            $this->add_element("labor cost",64);
             $this->add_element("discount",24);
             $this->add_element("vat",25);
             $this->add_element("item",26);

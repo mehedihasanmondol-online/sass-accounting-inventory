@@ -4923,9 +4923,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
 Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
-        key_name:"document_customer",
+        key_name:"customer",
         element:".customer-finder",
         user_type:"customer",
+        vendor_type:null,
         create:false,
         onChange:function () {
 

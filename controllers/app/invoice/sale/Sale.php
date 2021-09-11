@@ -135,9 +135,9 @@ class Sale
                 $sale_document_custom_property_view->stock_customization = 1;
             }
 
-            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
-                $sale_document_custom_property_view->return_adjustment = 1;
-            }
+//            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
+//                $sale_document_custom_property_view->return_adjustment = 1;
+//            }
             if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
                 $sale_document_custom_property_view->customization = 1;
             }
@@ -151,8 +151,18 @@ class Sale
         }
 
 
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+        $document_action_instance->delete = 1;
+        $document_action_instance->edit = 1;
+        $document_action_instance->check = 1;
+        $document_action_instance->clone = 1;
+
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$this->document_change_view_data($document_id),$maintainer_info);
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
+            get_object_vars($sale_document_custom_property_view),
+            $this->document_change_view_data($document_id),
+            $maintainer_info,
+            $document_action_instance->get_action_data());
     }
     public function get_activities($document_id){
         $challan_records = (new DeliveryChallan($this->assistant->crud->connection))->get_challan_basic_records($document_id,false);
@@ -335,27 +345,37 @@ class Sale
         $merge_data = array();
         foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
             $quantity = $_REQUEST['quantity'][$index];
-            if (isset($merge_data[$branch_item_id])){
-                $merge_data[$branch_item_id]['quantity'] += $quantity;
-                $merge_data[$branch_item_id]['time_of_item'] += 1;
+            $unit_id = $_REQUEST['item_unit'][$index];
+            $key = $branch_item_id."_".$unit_id;
+            if (isset($merge_data[$key])){
+                $merge_data[$key]['quantity'] += $quantity;
+                $merge_data[$key]['time_of_item'] += 1;
             }
             else{
-                $merge_data[$branch_item_id] = array(
+                $merge_data[$key] = array(
                     "quantity" => $quantity,
-                    "time_of_item" => 1
+                    "time_of_item" => 1,
+                    "unit_id" => $unit_id,
+                    "branch_item_id" => $branch_item_id,
+                    "rate" => $_REQUEST['rate'][$index],
                 );
             }
         }
 
-        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
 
-        foreach ($merge_data as $branch_item_id => $item){
-            if ($item['time_of_item'] > 1){
-                $index_of_item = $array_instance->index_number_in_list($_REQUEST['branch_item_id'],$branch_item_id);
-                if (strlen($index_of_item)){
-                    $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
-                }
-            }
+        $_REQUEST['branch_item_id'] = array();
+        $_REQUEST['quantity'] = array();
+        $_REQUEST['item_unit'] = array();
+        $_REQUEST['rate'] = array();
+
+        $i = 0;
+        foreach ($merge_data as $key => $item){
+            $_REQUEST['branch_item_id'][$i] = $item['branch_item_id'];
+            $_REQUEST['quantity'][$i] = $item['quantity'];
+            $_REQUEST['item_unit'][$i] = $item['unit_id'];
+            $_REQUEST['rate'][$i] = $item['rate'];
+
+            $i++;
         }
 
         return true;
@@ -634,7 +654,7 @@ class Sale
         }
         $accounts_manager_instance->add_registry($labor_cost_account_id,62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
         $accounts_manager_instance->add_registry($transport_cost_account_id,1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
-        $accounts_manager_instance->add_registry($round_amount_account_id,6,$this->receiver_id,$this->round_amount,"Round amount ");
+        $accounts_manager_instance->add_registry($round_amount_account_id,6,$this->receiver_id,$this->round_amount,"Sale Round amount ");
         $accounts_manager_instance->add_registry($discount_account_id,2,$this->receiver_id,$this->flat_discount,"Sale discount ");
 
         return $accounts_manager_instance->execute();

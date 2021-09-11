@@ -210,6 +210,13 @@ class Document
             "receiver_address" => "",
             "receiver_address_in_english" => "",
 
+            "sender_company_name" => "",
+            "sender_company_bangla_name" => "",
+            "sender_contact_person" => "",
+            "sender_mobile_number" => "",
+            "sender_address" => "",
+
+
             "sale_person_name" => "",
             "sale_person_mobile" => "",
 
@@ -233,7 +240,15 @@ class Document
             $data = array_merge($data,(new Profile($this->assistant->crud->connection))->user_document_creator_info($creator_id));
         }
         if ($receiver_id){
-            $data = array_merge($data,(new Customer($this->assistant->crud->connection))->customer_document_data($receiver_id));
+            $id_information_instance = new IdInformation();
+            $id_type_name = $id_information_instance->id_type_name($receiver_id);
+            if ($id_type_name == "customer"){
+                $data = array_merge($data,(new Customer($this->assistant->crud->connection))->customer_document_data($receiver_id));
+            }
+            else{
+                $data = array_merge($data,(new Vendor($this->assistant->crud->connection))->vendor_document_data($receiver_id));
+            }
+
         }
         return $data;
 

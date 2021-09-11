@@ -15,9 +15,8 @@
                 </div>
             </div>
             {{/if}}
-            {{#if total_drop_down_list}}
-            {{#if public_view}}
-            {{else}}
+
+            {{#if total_available_action}}
             <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
@@ -26,11 +25,9 @@
                         {{#if edit}}
                         <li><a href="#" class="uk-text-warning document-edit not-allow-offline" data-id={{document_id}}><i class="material-icons">create</i> Edit</a></li>
                         {{/if}}
-                        {{#ifCond document_type '==' '1'}}
                         {{#if clone}}
                         <li><a href="#" class="uk-text-info document-clone not-allow-offline" data-id={{document_id}}><i class="material-icons">content_copy</i> Clone as draft</a></li>
                         {{/if}}
-                        {{/ifCond}}
 
                         {{#if delete}}
                             <li><a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
@@ -46,19 +43,14 @@
                         <li><a href="#" class="uk-text-info document-check not-allow-offline" data-id={{document_id}}><i class="material-icons">done_all</i> Check</a></li>
                         {{/if}}
 
-                        {{#ifCond document_type '==' '1'}}
-                        {{#if undelivered_cancel}}
-                        {{#if undelivered_available}}
+                        {{#if stock_customization}}
                         <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
                         {{/if}}
-                        {{/if}}
-                        {{/ifCond}}
 
 
                     </ul>
                 </div>
             </div>
-            {{/if}}
             {{/if}}
 
         </div>
@@ -77,12 +69,12 @@
                             <p>{{receiver_address_in_english}}</p>
                             <p class="uk-text-bold">{{receiver_mobile_number}}</p>
                         {{/ifCond}}
-                        {{#ifCond document_type '==' 'bill'}}
-                            <p><strong>{{receiver_bangla_company_name}}</strong></p>
-                            <p>{{receiver_name}}</p>
-                            <p>{{receiver_address_line_1}}</p>
-                            <p>{{receiver_address_line_2}}</p>
-                            <p class="uk-text-bold">{{receiver_mobile}}</p>
+
+                        {{#ifCond document_type '==' '2'}}
+                            <p><strong>{{sender_company_name}}</strong></p>
+                            <p>{{sender_contact_person}}</p>
+                            <p>{{sender_address}}</p>
+                            <p class="uk-text-bold">{{sender_mobile}}</p>
                         {{/ifCond}}
 
 
@@ -591,7 +583,7 @@
                                     <p class="uk-text-center uk-text-small">Customer's signature</p>
                                     {{/ifCond}}
 
-                                    {{#ifCond document_type '==' 'bill'}}
+                                    {{#ifCond document_type '==' '2'}}
                                     <p class="uk-text-center uk-text-small">Vendor's signature</p>
                                     {{/ifCond}}
                                 </div>
@@ -878,27 +870,30 @@
 
                     </div>
                     {{/if}}
-                    <div class="uk-width-medium-7-10 hidden-print">
+                    {{#ifCond document_type '==' '1'}}
+                        <div class="uk-width-medium-7-10 hidden-print">
 
-                        <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
-                        <div class="">
-                            <ul class="md-list md-list-addon">
-                                {{#each activities}}
-                                <li>
-                                    <div class="md-list-addon-element">
-                                        <i class='material-icons'>{{icon}}</i>
-                                    </div>
-                                    <div class="md-list-content">
-                                        <span class="md-list-heading">{{user_name}}</span>
-                                        <span class="uk-text-small uk-text-muted">{{{description}}}</span>
-                                        <span class="uk-text-small">{{time}}</span>
-                                    </div>
-                                </li>
-                                {{/each}}
+                            <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
+                            <div class="">
+                                <ul class="md-list md-list-addon">
+                                    {{#each activities}}
+                                    <li>
+                                        <div class="md-list-addon-element">
+                                            <i class='material-icons'>{{icon}}</i>
+                                        </div>
+                                        <div class="md-list-content">
+                                            <span class="md-list-heading">{{user_name}}</span>
+                                            <span class="uk-text-small uk-text-muted">{{{description}}}</span>
+                                            <span class="uk-text-small">{{time}}</span>
+                                        </div>
+                                    </li>
+                                    {{/each}}
 
-                            </ul>
+                                </ul>
+                            </div>
                         </div>
-                    </div>
+                    {{/ifCond}}
+
                 </div>
             </div>
 
@@ -913,7 +908,7 @@
     <form action="" class="uk-form-stacked add-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                {{#ifCond document_type '==' '1'}}
+                {{#ifCond document_type '==' 'invoice'}}
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
 
@@ -1018,7 +1013,7 @@
                                                     <label for="mobile">Mobile</label>
                                                     <input class="md-input" type="tel" name="mobile" id="mobile" >
                                                 </div>
-                                                {{#ifCond document_type '==' '1'}}
+                                                {{#ifCond document_type '==' 'bill'}}
                                                 <div class="uk-width-medium-1-1">
                                                     <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
                                                         <select name="area" >
@@ -1040,7 +1035,7 @@
                                                     <input type="text" class="md-input" name="english_address">
                                                 </div>
 
-                                                {{#ifCond document_type '==' '1'}}
+                                                {{#ifCond document_type '==' 'invoice'}}
                                                 <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sales person">
                                                     <select class="sales-person-selectize" name="sales_person">
                                                         <option value="">Select sales person</option>
@@ -1169,7 +1164,9 @@
                     {{#ifCond document_type '==' 'invoice'}}
                     <button type="button" class="md-btn md-btn-primary" data-uk-tooltip="" title="Ctrl+S" data-button-name="save_draft" >Save draft</button>
                     {{/ifCond}}
-                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save invoice</button>
+                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save
+                        {{#ifCond document_type '==' 'invoice'}} invoice {{/ifCond}} {{#ifCond document_type '==' 'bill'}} Purchase {{/ifCond}}
+                    </button>
                     <!--<button type="reset" class="md-btn md-btn-flat">Cancel</button>-->
                 </div>
             </div>
@@ -1258,11 +1255,20 @@
     <div class="uk-input-group uk-margin-top">
         <span class="uk-input-group-addon"></span>
         <div>
+
+
+
+            {{#ifCond document_type '===' 'invoice'}}
             <div class="uk-text-small">{{contact_person}}</div>
             <div class="uk-text-small">{{address_in_english}}</div>
             <p class="uk-text-small uk-margin-bottom-remove">Location: {{location}}</p>
             <div class="uk-text-small">Sales person: {{sale_person}}</div>
-            <div class="uk-text-small">Mobile: {{mobile}}</div>
+            {{/ifCond}}
+
+            {{#ifCond document_type '===' 'bill'}}
+            <div class="uk-text-small">{{address}}</div>
+            {{/ifCond}}
+
         </div>
     </div>
 </script>

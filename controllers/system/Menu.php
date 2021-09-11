@@ -779,7 +779,7 @@ class Menu
                 "id" => 115,
                 "menu_name" => "Purchase bill",
                 "parent_id" => 42,
-                "link" => "bill/cash_bill",
+                "link" => "bill/purchase",
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
                 "active" => 1,
                 "menu_type" => "single",

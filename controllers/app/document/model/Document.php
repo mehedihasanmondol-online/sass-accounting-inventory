@@ -58,3 +58,23 @@ class DocumentView extends Document {
         $this->payment_status = "documents.payment_status";
     }
 }
+
+class DocumentActionSwitch{
+    public $delete = 0;
+    public $clone = 0;
+    public $edit = 0;
+    public $cancel = 0;
+    public $return = 0;
+    public $change = 0;
+    public $check = 0;
+    public $total_available_action = 0;
+    public function get_action_data(){
+        foreach (get_object_vars($this) as $key => $value){
+            if ($value){
+                $this->total_available_action++;
+            }
+        }
+
+        return get_object_vars($this);
+    }
+}

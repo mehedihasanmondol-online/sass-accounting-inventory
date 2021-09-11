@@ -13,7 +13,7 @@ class BillType implements DocumentTypeMeta
     {
         $this->set_document_meta("Bill",2,"bill");
 
-        $this->add_document_option("Purchase bill",6,"purchase",( new PurchaseBillOption())->options);
+        $this->add_document_option("Purchase",6,"purchase",( new PurchaseBillOption())->options);
         $this->add_document_option("Purchase return",7,"return",(new PurchaseReturnOption())->options);
         $this->add_document_option("Transfer voucher",8,"transfer",(new TransferBillOption())->options);
         $this->add_document_option("Received voucher",9,"receiver",(new ReceiveBillOption())->options);
