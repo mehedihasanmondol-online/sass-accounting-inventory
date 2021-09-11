@@ -792,7 +792,7 @@ class Menu
                 "id" => 116,
                 "menu_name" => "Purchase return",
                 "parent_id" => 42,
-                "link" => "bill/bill_return",
+                "link" => "bill/return",
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
                 "active" => 1,
                 "menu_type" => "single",

@@ -212,7 +212,7 @@
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Short</button>
                     {{/if}}
-                    {{#ifCond document_type '==' 'bill'}}
+                    {{#ifCond document_type '==' '2'}}
                     {{#if return_adjustment}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="return">Return</button>
                     {{/if}}
@@ -352,30 +352,32 @@
                                         {{/ifCond}}
 
 
-                                        {{#if return_possibility}}
-                                        <tr class="return-row return-adjust-view">
-                                            <td class="quantity-selector-area">
-                                                <div class="uk-margin-top">
-                                                    <label>Enter quantity</label>
-                                                    <input name="{{branch_item_id}}_return_quantity" type="tel" class="md-input">
-                                                </div>
+                                        {{#if ../return_adjustment}}
+                                            {{#if line_action}}
+                                            <tr class="return-row return-adjust-view">
+                                                <td class="quantity-selector-area">
+                                                    <div class="uk-margin-top">
+                                                        <label>Enter quantity</label>
+                                                        <input name="{{branch_item_id}}_return_quantity" type="tel" class="md-input">
+                                                    </div>
 
-                                            </td>
-                                            <td>
-                                                <div class="uk-margin-top">
-                                                    <label>Enter remarks</label>
-                                                    <input name="{{branch_item_id}}_remarks" type="text" class="md-input">
-                                                </div>
-                                            </td>
-                                        </tr>
+                                                </td>
+                                                <td>
+                                                    <div class="uk-margin-top">
+                                                        <label>Enter remarks</label>
+                                                        <input name="{{branch_item_id}}_remarks" type="text" class="md-input">
+                                                    </div>
+                                                </td>
+                                            </tr>
 
-                                        {{else}}
-                                        {{#ifCond return_quantity '>' 0}}
-                                        <tr class="return-adjust-view return-adjusted-row">
-                                            <td colspan="3" class="uk-text-center"><span class="">Return:</span> {{return}}</td>
-                                        </tr>
-                                        {{/ifCond}}
+                                            {{else}}
+                                            {{#ifCond return_quantity '>' 0}}
+                                            <tr class="return-adjust-view return-adjusted-row">
+                                                <td colspan="3" class="uk-text-center"><span class="">Return:</span> {{return}}</td>
+                                            </tr>
+                                            {{/ifCond}}
 
+                                            {{/if}}
                                         {{/if}}
 
 
@@ -393,14 +395,16 @@
                             </td>
                             {{/if}}
 
-                            {{#if return_possibility}}
-                            <td class="uk-text-center return-adjust-view">
-                                <p>
-                                    <input class="return-checkbox" type="checkbox" name="{{branch_item_id}}_return_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
-                                </p>
+                            {{#if ../return_adjustment}}
+                                {{#if line_action}}
+                                <td class="uk-text-center return-adjust-view">
+                                    <p>
+                                        <input class="return-checkbox" type="checkbox" name="{{branch_item_id}}_return_select" id="item_{{branch_item_id}}" data-md-icheck />
+                                        <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                    </p>
 
-                            </td>
+                                </td>
+                                {{/if}}
                             {{/if}}
 
                         </tr>

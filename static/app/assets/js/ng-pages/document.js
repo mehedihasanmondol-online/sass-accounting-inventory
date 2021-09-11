@@ -66,42 +66,57 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         type: "invoice",
                                         option:"sale",
                                         resource_url:'templates/app/pages/parts/sale-bill.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "invoice",
                                         option:"challan",
-                                        resource_url:'templates/app/pages/parts/delivery-challan.html'
+                                        resource_url:'templates/app/pages/parts/delivery-challan.html',
+                                        add_button:false,
                                     },
                                     {
                                         type: "invoice",
                                         option:"cancel",
-                                        resource_url:'templates/app/pages/parts/undelivered-cancel.html'
+                                        resource_url:'templates/app/pages/parts/undelivered-cancel.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "invoice",
                                         option:"undelivered",
-                                        resource_url:'templates/app/pages/parts/undelivery-challan.html'
+                                        resource_url:'templates/app/pages/parts/undelivery-challan.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "invoice",
                                         option:"draft",
-                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html'
+                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "invoice",
                                         option:"return",
-                                        resource_url:'templates/app/pages/parts/sale-bill-return.html'
+                                        resource_url:'templates/app/pages/parts/sale-bill-return.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "invoice",
                                         option:"change",
-                                        resource_url:'templates/app/pages/parts/delivery-change.html'
+                                        resource_url:'templates/app/pages/parts/delivery-change.html',
+                                        add_button:true,
                                     },
                                     {
                                         type: "bill",
                                         option:"purchase",
                                         resource_url:'templates/app/pages/parts/sale-bill.html',
+                                        add_button:true,
                                     },
+                                    {
+                                        type: "bill",
+                                        option:"return",
+                                        resource_url:'templates/app/pages/parts/bill-return.html',
+                                        add_button:false,
+                                    },
+
 
 
                                 ];
@@ -203,14 +218,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     "undelivered",
                                 ];
                                 $scope.document_add_permission_checker = function(document_sub_type){
-                                    let index = without_add.indexOf(document_sub_type);
-                                    if (index === -1){
-                                        let permission = Models.permission_of_part(document_sub_type+"_add",$rootScope);
-
-                                        if (permission){
-                                            $scope.document_add_permission = 1;
-                                        }
-
+                                    let filter = Models.filter_in_array($scope.document_resource,{type:$scope.doc_type,option:document_sub_type});
+                                    if (filter && filter.add_button){
+                                        $scope.document_add_permission = 1;
                                     }
                                     else{
                                         $scope.document_add_permission = 0;

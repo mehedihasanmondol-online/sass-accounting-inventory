@@ -2393,7 +2393,7 @@ altair_documents  = {
 
                 }
 
-                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" ){
+                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" ){
 
                     $(window).resize(function () {
                         info_helper_width();
@@ -2922,7 +2922,11 @@ altair_documents  = {
                                     target_elem = view_line.find(".transparent-button");
                                 }
                                 Models.small_loading(target_elem);
-                                Models.request_sender($http,"post","invoice_customization",function (response) {
+                                let function_name = "invoice_customization";
+                                if ($scope.doc_type === 'bill'){
+                                    function_name = "bill_customization";
+                                }
+                                Models.request_sender($http,"post",function_name,function (response) {
                                     // console.log(response);
                                     if (response.status){
                                         let document_id = document_info.document_id;

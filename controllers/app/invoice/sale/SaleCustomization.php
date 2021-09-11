@@ -24,6 +24,7 @@ class SaleCustomization
         $this->assistant = new CommonAssistant($connection);
     }
 
+
     public function invoice_customization(){
         $debugger_instance = new Debugger();
         try{

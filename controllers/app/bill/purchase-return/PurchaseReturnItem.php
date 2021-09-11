@@ -1,0 +1,59 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 9/12/2021
+ * Time: 1:06 AM
+ */
+
+class PurchaseReturnItem
+{
+    public $model;
+    public $assistant;
+
+    use \App\PurchaseReturnItem\Model\PurchaseReturnItemTrait;
+
+    public function __construct($connection = null)
+    {
+        $this->model = new App\PurchaseReturnItem\Model\PurchaseReturnItem();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function create(){
+        $this->assistant->crud->creator("bill_purchase_return_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        return true;
+    }
+
+    public function get_return_items($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView());
+        $sql = " left join branch_items on branch_items.branch_item_id = bill_purchase_return_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join item_units on item_units.id = bill_purchase_return_items.unit_id  
+        
+        where bill_purchase_return_items.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("bill_purchase_return_items",$columns,$sql,$data,true);
+
+        foreach ($result as $index => $item){
+            $return_document_item = new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView();
+            foreach ($item as $key => $value){
+                $return_document_item->$key = $value;
+            }
+            $return_document_item->flat_quantity = $this->assistant->number->amount($return_document_item->flat_quantity);
+            $return_document_item->quantity = $this->assistant->number->amount($return_document_item->quantity);
+            $return_document_item->rate = $this->assistant->number->amount($return_document_item->rate,2);
+            $return_document_item->line_total = $this->assistant->number->amount($return_document_item->line_total,2);
+
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturnItem\Model\PurchaseReturnItemDocumentView(),$return_document_item));
+
+        }
+        return $result;
+
+    }
+
+}

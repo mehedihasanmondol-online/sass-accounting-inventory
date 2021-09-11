@@ -109,6 +109,12 @@
             return $request_instance->invoice_customization()->conclusion();
 
         }
+        function bill_customization(){
+            $request_instance = new PurchaseCustomization();
+            return $request_instance->purchase_customization()->conclusion();
+
+        }
+
 
         function add_undelivered_cancel(){
             $request_instance = new UndeliveredCancel();
