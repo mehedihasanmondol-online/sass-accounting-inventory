@@ -473,22 +473,26 @@ class SaleChange
 
         $change_in_item_account_id = $element_map_instance->get_element_account_id(13,$elements_map);
         $change_out_item_account_id = $element_map_instance->get_element_account_id(15,$elements_map);
-        $policy_reduce_account_id = $element_map_instance->get_element_account_id(10,$elements_map);
         $payment_round_amount_account_id = $element_map_instance->get_element_account_id(19,$elements_map);
         $collection_round_amount_account_id = $element_map_instance->get_element_account_id(20,$elements_map);
 
         //// (-) for customer payment and (+) for company collection
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($change_in_item_account_id,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
-            $accounts_manager_instance->add_registry($change_out_item_account_id,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            // change in account entry
+            $accounts_manager_instance->add_registry($change_in_item_account_id,13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            // change out account entry
+            $accounts_manager_instance->add_registry($change_out_item_account_id,15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
         }
+
         if ($this->round_amount > 0){
+            /// payment
             if ($this->net_payable_amount > 0){
-                $accounts_manager_instance->add_registry($payment_round_amount_account_id,$this->receiver_id,$this->round_amount,"Change payment round amount ");
+                $accounts_manager_instance->add_registry($payment_round_amount_account_id,19,$this->receiver_id,$this->round_amount,"Change payment round amount ");
             }
+            /// collection
             else if ($this->net_payable_amount < 0){
-                $accounts_manager_instance->add_registry($collection_round_amount_account_id,$this->receiver_id,$this->round_amount,"Change collection round amount ");
+                $accounts_manager_instance->add_registry($collection_round_amount_account_id,20,$this->receiver_id,$this->round_amount,"Change collection round amount ");
             }
 
         }
@@ -507,8 +511,10 @@ class SaleChange
         $change_out_stock_item_account_id = $element_map_instance->get_element_account_id(16,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
-            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            /// in stock account entry
+            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            // out stock account entry
+            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
 
         }
 

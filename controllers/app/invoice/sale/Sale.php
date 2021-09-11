@@ -786,6 +786,11 @@ class Sale
         if ($this->document_id){
             $this->grand_total = $sale_instance->grand_total - ($sale_instance->total_labor_cost + $sale_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
             $this->net_payable_amount = $this->grand_total - $sale_instance->flat_discount;
+
+            $round_figure = $this->assistant->number->round($this->net_payable_amount);
+            $this->round_amount = $round_figure['round_amount'];
+            $this->net_payable_amount = $round_figure['amount'];
+
         }
         else{
             throw new Exception("Document information not found");
@@ -803,22 +808,32 @@ class Sale
 
         $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
         $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
+        $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_properties($this->document_id);
 
         if ($this->edit_sale_info['total_labor_cost']){
-            //reverse accounts entry
-            $accounts_manager_instance->add_registry($labor_cost_account_id,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
+            //reverse accounts entry for labor cost
+            $accounts_manager_instance->add_registry($labor_cost_account_id,62,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
         }
         if ($this->edit_sale_info['total_transport_cost']){
-            //reverse accounts entry
-            $accounts_manager_instance->add_registry($transport_cost_account_id,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
+            //reverse accounts entry for transport cost
+            $accounts_manager_instance->add_registry($transport_cost_account_id,1,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
         }
 
+        if ($this->edit_sale_info['round_amount']){
+            //reverse accounts entry for round amount
+            $accounts_manager_instance->add_registry($round_amount_account_id,6,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
+        }
 
-        $accounts_manager_instance->add_registry($labor_cost_account_id,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
-        $accounts_manager_instance->add_registry($transport_cost_account_id,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        // new account entry for labor cost
+        $accounts_manager_instance->add_registry($labor_cost_account_id,62,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        // new account entry for transport cost
+        $accounts_manager_instance->add_registry($transport_cost_account_id,1,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        // new account entry for round amount
+        $accounts_manager_instance->add_registry($round_amount_account_id,6,$document_instance->receiver_id,$this->round_amount,"Round amount ");
+
 
         return $accounts_manager_instance->execute();
     }
@@ -828,6 +843,7 @@ class Sale
             "updates" => array(
                 "grand_total" => $this->grand_total,
                 "net_payable_amount" => $this->net_payable_amount,
+                "round_amount" => $this->round_amount,
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,

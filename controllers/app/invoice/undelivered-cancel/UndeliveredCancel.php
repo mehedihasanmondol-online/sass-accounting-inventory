@@ -291,7 +291,8 @@ class UndeliveredCancel
         $item_account_id = $element_map_instance->get_element_account_id(21,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($item_account_id,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$item['name'],$item['branch_item_id']);
+            // item amount account entry
+            $accounts_manager_instance->add_registry($item_account_id,21,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$item['name'],$item['branch_item_id']);
         }
 
         return $accounts_manager_instance->execute();

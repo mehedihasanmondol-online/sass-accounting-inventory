@@ -414,10 +414,15 @@ class SaleReturn
         $round_account_id = $element_map_instance->get_element_account_id(12,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($item_account_id,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
+            //item amount account entry
+            $accounts_manager_instance->add_registry($item_account_id,8,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
         }
-        $accounts_manager_instance->add_registry($policy_reduce_account_id,$this->receiver_id,$this->total_policy_reduce,"Return policy reduce ");
-        $accounts_manager_instance->add_registry($round_account_id,$this->receiver_id,$this->round_amount,"Return round amount ");
+
+        /// policy reduce account entry
+        $accounts_manager_instance->add_registry($policy_reduce_account_id,10,$this->receiver_id,$this->total_policy_reduce,"Return policy reduce ");
+
+        // round amount
+        $accounts_manager_instance->add_registry($round_account_id,12,$this->receiver_id,$this->round_amount,"Return round amount ");
 
         return $accounts_manager_instance->execute();
     }
@@ -432,7 +437,8 @@ class SaleReturn
         $stock_item_account_id = $element_map_instance->get_element_account_id(9,$elements_map);
 
         foreach ($this->items as $item){
-            $accounts_manager_instance->add_registry($stock_item_account_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_id']);
+            /// stock item account entry
+            $accounts_manager_instance->add_registry($stock_item_account_id,9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_id']);
 
         }
 
