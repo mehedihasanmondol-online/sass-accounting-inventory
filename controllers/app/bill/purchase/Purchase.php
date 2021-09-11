@@ -832,5 +832,67 @@ class Purchase
         return $debugger_instance;
     }
 
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->is_delete_possible($document_id);
+                $settings = new Setting($this->assistant->crud->connection);
+                $settings->update_property();
+
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $finance->merge_issues_from_other($finance);
+                }
+
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+                $this->save_activity($document_id,"delete");
+                if (!$debugger->issue_found()){
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+
+    public function is_delete_possible($document_id){
+//        $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
+//        $cancel_instance = new UndeliveredCancel($this->assistant->crud->connection);
+//
+//        $get_challan_records = $challan_instance->get_challan_basic_records($document_id);
+//        $get_cancel_records = $cancel_instance->get_cancel_basic_records($document_id);
+//
+//        if ($get_cancel_records){
+//            throw new Exception("Not allow for Undelivered cancel available");
+//        }
+//        if ($get_challan_records){
+//            throw new Exception("Not allow for Delivery challan available");
+//        }
+
+    }
+
 
 }

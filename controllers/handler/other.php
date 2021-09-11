@@ -1168,6 +1168,11 @@ class other{
             $request_instance = new Sale();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "purchase" and $document_type == "bill"){
+            $request_instance = new Purchase();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
 
 
