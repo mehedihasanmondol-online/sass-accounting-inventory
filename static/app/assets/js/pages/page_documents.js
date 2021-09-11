@@ -1874,9 +1874,10 @@ altair_documents  = {
                             Models.multiple_image_uploader().init();
 
                         }
+
                         //// don't joint above condition
 
-                        if ($scope.document_sub_type == 'sale'){
+                        if ($scope.document_sub_type == 'sale' || $scope.document_sub_type == 'purchase'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",

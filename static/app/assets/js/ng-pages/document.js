@@ -1487,7 +1487,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit cash sales invoice
-                                        else if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill"){
+                                        else if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),

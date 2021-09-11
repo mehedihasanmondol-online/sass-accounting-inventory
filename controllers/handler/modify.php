@@ -124,6 +124,11 @@
                 $request_instance = new Sale();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "purchase"){
+                $request_instance = new Purchase();
+                $result = $request_instance->edit()->conclusion();
+            }
+
             return $result;
         }
         function edit_cash_sale_draft(){

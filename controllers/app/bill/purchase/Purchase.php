@@ -652,4 +652,185 @@ class Purchase
         ));
     }
 
+
+    public function edit_form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'document_id' => 'required',
+            'labor_cost' => 'numeric|positive_number',
+            'transport_cost' => 'numeric|positive_number',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function edit_form_data_collection(){
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
+        $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
+        $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
+        $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
+        $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
+
+        return true;
+    }
+
+    public function edit_calculation(){
+        /// purchase instance নতুন করে নিতে হবে। কারন update properties করলে form থেকে যে ডাটা পেয়েছি তা হারিয়ে যাবে।
+        $purchase_instance = new Purchase($this->assistant->crud->connection);
+        $purchase_instance->update_properties($this->document_id);
+        $this->edit_purchase_info = $purchase_instance->get_purchase();
+        if ($this->document_id){
+            $this->grand_total = $purchase_instance->grand_total - ($purchase_instance->total_labor_cost + $purchase_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
+            $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
+
+            $round_figure = $this->assistant->number->round($this->net_payable_amount);
+            $this->round_amount = $round_figure['round_amount'];
+            $this->net_payable_amount = $round_figure['amount'];
+
+        }
+        else{
+            throw new Exception("Document information not found");
+        }
+
+
+    }
+    public function generate_edit_accounts(){
+        $number_instance = new NumberAction();
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
+
+        $labor_cost_account_id = $element_map_instance->get_element_account_id(64,$elements_map);
+        $transport_cost_account_id = $element_map_instance->get_element_account_id(23,$elements_map);
+        $round_amount_account_id = $element_map_instance->get_element_account_id(29,$elements_map);
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties($this->document_id);
+
+        if ($this->edit_purchase_info['total_labor_cost']){
+            //reverse accounts entry for labor cost
+            $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
+        }
+        if ($this->edit_purchase_info['total_transport_cost']){
+            //reverse accounts entry for transport cost
+            $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
+        }
+
+        if ($this->edit_purchase_info['round_amount']){
+            //reverse accounts entry for round amount
+            $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
+        }
+
+        // new account entry for labor cost
+        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        // new account entry for transport cost
+        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        // new account entry for round amount
+        $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
+
+
+        return $accounts_manager_instance->execute();
+    }
+
+    public function edit_basic(){
+        return $this->assistant->crud->modifier("bill_purchases","where document_id = :document_id",array(
+            "updates" => array(
+                "grand_total" => $this->grand_total,
+                "net_payable_amount" => $this->net_payable_amount,
+                "round_amount" => $this->round_amount,
+                "total_labor_cost" => $this->total_labor_cost,
+                "total_transport_cost" => $this->total_transport_cost,
+                "note" => $this->note,
+                "memo_number" => $this->memo_number
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+    public function remove_coordinators(){
+        $coordinator_instance = new Coordinator($this->assistant->crud->connection);
+        return $coordinator_instance->remove_coordinators($this->document_id);
+    }
+
+    public function edit(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->edit_form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->edit_form_data_collection();
+
+            $this->edit_calculation();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+
+                /// update invoice sale information
+                $this->edit_basic();
+
+                // save document profs
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
+
+                //remove before coordinators
+                $this->remove_coordinators();
+
+                // save coordinators record
+                $this->save_coordinators();
+
+                /// save accounts entries
+                $generate_accounts = $this->generate_edit_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
+                $this->save_activity($this->document_id,"edit");
+
+                $debugger_instance->add_property("document_id",$this->document_id);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                    $debugger_instance->add_message("Updated");
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+
 }
