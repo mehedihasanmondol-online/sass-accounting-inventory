@@ -103,3 +103,13 @@ class PurchaseReturnBasicView extends PurchaseReturn {
         $this->document_id = "bill_purchase_returns.document_id";
     }
 }
+
+class PurchaseReturnDeleteView extends PurchaseReturn {
+    public function __construct()
+    {
+        $this->document_id = "bill_purchase_returns.document_id";
+        $this->net_payable_amount = "bill_purchase_returns.net_payable_amount";
+        $this->note = "bill_purchase_returns.note";
+
+    }
+}

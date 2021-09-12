@@ -135,6 +135,21 @@ class PurchaseReturn
         return $this->assistant->number->amount($this->net_payable_amount - $this->total_paid_amount);
     }
 
+    public function get_return_basic_records($purchase_document_id,$without_delete=true){
+        $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturn\Model\PurchaseReturnDeleteView());
+        $sql = " left join documents on documents.document_id = bill_purchase_returns.document_id 
+        where bill_purchase_returns.document_id_of = :purchase_document_id ";
+        $data = array(
+            ":purchase_document_id" => $purchase_document_id,
+        );
+
+        if ($without_delete){
+            $sql .= " and documents.active != :delete ";
+            $data[':delete'] = 2;
+        }
+        return $this->assistant->crud->retriever("bill_purchase_returns",$columns,$sql,$data,true);
+    }
+
     public function get_return_document($document_id){
 
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturn\Model\PurchaseReturnDocumentView());

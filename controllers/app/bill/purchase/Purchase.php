@@ -879,18 +879,13 @@ class Purchase
 
 
     public function is_delete_possible($document_id){
-//        $challan_instance = new DeliveryChallan($this->assistant->crud->connection);
-//        $cancel_instance = new UndeliveredCancel($this->assistant->crud->connection);
-//
-//        $get_challan_records = $challan_instance->get_challan_basic_records($document_id);
-//        $get_cancel_records = $cancel_instance->get_cancel_basic_records($document_id);
-//
-//        if ($get_cancel_records){
-//            throw new Exception("Not allow for Undelivered cancel available");
-//        }
-//        if ($get_challan_records){
-//            throw new Exception("Not allow for Delivery challan available");
-//        }
+        $purchase_instance = new PurchaseReturn($this->assistant->crud->connection);
+
+        $get_return_records = $purchase_instance->get_return_basic_records($document_id);
+
+        if ($get_return_records){
+            throw new Exception("Not allow for return available");
+        }
 
     }
 
