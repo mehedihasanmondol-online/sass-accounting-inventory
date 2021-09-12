@@ -45,6 +45,10 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         if (default_options.document_type){
             other.data.document_type = default_options.document_type;
         }
+        if (default_options.stock_required){
+            other.data.stock_required = true;
+        }
+
         let user_id = "";
         if (default_options.find_user_id){
             let user_selectize = Models.get_selectize_instance(".user-selector");

@@ -259,6 +259,13 @@ altair_documents  = {
 
                         });
                     }
+                    else if ($scope.document_sub_type === "transfer" ){
+                        Object.assign(context,{
+                            branch_id: Models.logged_branch_id($rootScope),
+
+                        });
+                    }
+
 
 
                     document_form_template_content = Handlebars.compile(document_form_template_content)(context);
@@ -288,6 +295,12 @@ altair_documents  = {
                     altair_documents.change_form_requirement($scope,$http);
 
                 }
+                else if ($scope.document_sub_type === "transfer"){
+                    //
+                    altair_documents.append_required_stock_service($http,$scope);
+
+                }
+
 
 
 
@@ -432,158 +445,32 @@ altair_documents  = {
                             });
 
                         }
-                        else if($scope.document_sub_type === "transfer_bill"){
-                            Models.custom_selectize(".branch-chooser",{
-                                onInitialize:function () {
-                                    let that = this;
-                                    Models.get_branches($http,$scope.root,function (data) {
-                                        let logged_branch_id = Models.logged_branch_id($scope.root);
-                                        for (let branch of data){
-                                            if (branch.branch_id !== logged_branch_id){
-                                                that.addOption({
-                                                    label: branch.name,
-                                                    value:branch.branch_id,
-                                                    address:branch.address,
-                                                });
-                                            }
-                                        }
-                                    });
-                                    let transfer_calculator = Models.transfer_bill_calculation($scope);
-                                    transfer_calculator.calculation();
-                                },
-                                render: {
-                                    option: function(data, escape) {
-                                        return  '<div class="option">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    },
-                                    item: function(data, escape) {
-                                        return '<div class="item">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    }
-                                },
+                        else if($scope.document_sub_type === "transfer"){
 
+                            Models.branch_finder($http,$scope.root,{
+                                element:".from-branch-chooser"
                             });
-                            Models.custom_selectize(".from-branch-chooser",{
-                                onInitialize:function () {
-                                    let that = this;
-                                    Models.get_branches($http,$scope.root,function (data) {
-                                        let logged_branch_id = Models.logged_branch_id($scope.root);
-                                        for (let branch of data){
-                                            if (branch.branch_id === logged_branch_id){
-                                                that.addOption({
-                                                    label: branch.name,
-                                                    value:branch.branch_id,
-                                                    address:branch.address,
-                                                });
-                                                that.setValue(branch.branch_id);
-                                            }
-                                        }
-                                    });
-                                },
-                                render: {
-                                    option: function(data, escape) {
-                                        return  '<div class="option">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    },
-                                    item: function(data, escape) {
-                                        return '<div class="item">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    }
-                                },
-
-                            });
-                            let $rootScope = $scope.root;
-                            Models.custom_selectize(".sales-person-selectize",{
-                                plugins: {
-                                    'remove_button': {
-                                        label: ''
-                                    }
-                                },
-                                onInitialize:function () {
-                                    let that = this;
-                                    Models.get_save_admins($rootScope,function (data) {
-                                        let items = data;
-                                        for (let item_info of items){
-                                            item_info.label = item_info.name;
-                                            item_info.value = item_info.user_id;
-                                            that.addOption(item_info);
-                                        }
-                                        if (!items.length){
-
-                                            Models.request_sender($http,"get","estimate_admins",function (data) {
-                                                // console.log(data);
-                                                if (data.find_data !== undefined){
-                                                    let items = data.find_data;
-
-                                                    for (let item_info of items){
-                                                        $rootScope.save_admins.push(item_info);
-                                                        item_info.label = item_info.name;
-                                                        item_info.value = item_info.user_id;
-                                                        that.addOption(item_info);
-                                                    }
-
-                                                }
-
-                                            },["''"]);
-                                        }
-                                    });
-                                },
-                                onType:function (value) {
-                                    let that = this;
-                                    if (!that.currentResults.total){
-                                        Models.request_sender($http,"get","estimate_admins",function (data) {
-                                            // console.log(data);
-                                            if (data.find_data !== undefined){
-                                                let items = data.find_data;
-
-                                                for (let item_info of items){
-                                                    $rootScope.save_admins.push(item_info);
-                                                    item_info.label = item_info.name;
-                                                    item_info.value = item_info.item_id;
-                                                    that.addOption(item_info);
-                                                }
-                                                that.refreshOptions();
-
-
-                                            }
-
-                                        },["'"+value+"'"]);
-                                    }
-
-                                },
-                                render: {
-                                    option: function(data, escape) {
-                                        return  '<div class="option">' +
-                                            '' + escape(data.name) +
-                                            '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                            '</div>';
-                                    },
-                                    item: function(data, escape) {
-                                        return '<div class="item">' +
-                                            '' + escape(data.name) +
-                                            '<span class="uk-display-block admin-designation uk-text-italic">(' + escape(data.designation) + ')</span>' +
-                                            '</div>';
-                                    }
-                                },
-                                onChange:function () {
-                                    Models.selectize_height_reinitialized(this);
+                            Models.branch_finder($http,$scope.root,{
+                                element:".branch-chooser",
+                                onInitialize:function (that) {
+                                    that.removeOption(Models.logged_branch_id($scope.root));
                                 }
                             });
 
+                            let $rootScope = $scope.root;
+                            Models.controller_finder($http,$rootScope,{
+                                element:".sales-person-selectize",
+                                controller_type:'admin',
+                                multiple:true
+                            });
+
                             Models.multiple_image_uploader().init();
+
                             $('#document_form_append_service_btn').on('click', function (e) {
                                 e.stopImmediatePropagation();
                                 e.preventDefault();
-                                // append service to invoice form
-                                let service = altair_documents.append_distribution_service($http,$scope.root);
+                                // append service to transfer form
+                                altair_documents.append_required_stock_service($http,$scope);
 
                             });
 
@@ -634,7 +521,8 @@ altair_documents  = {
                                 },
 
                             });
-                            Models.multiple_image_uploader().init();let $rootScope = $scope.root;
+                            Models.multiple_image_uploader().init();
+                            let $rootScope = $scope.root;
                             Models.custom_selectize(".sales-person-selectize",{
                                 plugins: {
                                     'remove_button': {
@@ -1742,10 +1630,50 @@ altair_documents  = {
 
         $scope.http = $http;
         Models.branch_item_finder($http,$scope.root,{
-            key_name:'branch_item_stock_required',
+            key_name:'branch_item',
             document_type:$scope.doc_type,
             dropDownAnimation:true,
             stock_required:true,
+            onChange:function (value,instance) {
+                let list = Models.get_list_from_selectize(instance);
+                // filter this item info
+                let item_info = Models.custom_filter(list,"branch_item_id",value);
+                let this_service = $(instance.$input).closest(".service-item");
+                let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                if (this_unit_selecter){
+                    if (item_info !== undefined){
+                        let units = item_info.units;
+                        Models.item_units($http,item_info,function (units) {
+                            //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                            this_unit_selecter.clearOptions();
+                            this_unit_selecter.clearOptions();
+
+                            let i=0;
+                            for (let item of units){
+                                item.label = item.unit_name;
+                                item.value = item.id;
+                                this_unit_selecter.addOption(item);
+                                if (i===0){
+                                    this_unit_selecter.setValue(item.id,"silent");
+                                }
+                                i++;
+                            }
+
+                            Models.put_data_in_service($scope,item_info,this_service,function () {
+                                setTimeout(function () {
+                                    if (value !== ""){
+                                        this_service.find("[name='quantity[]']").focus().select();
+                                    }
+
+                                },200);
+
+                            });
+                        });
+
+                    }
+                }
+
+            }
         },$scope);
 
 
@@ -2921,6 +2849,7 @@ altair_documents  = {
                                     let view_line = $(".line-form[data-item-id='"+item_id+"']").closest(".details-view-line");
                                     target_elem = view_line.find(".transparent-button");
                                 }
+
                                 Models.small_loading(target_elem);
                                 let function_name = "invoice_customization";
                                 if ($scope.doc_type === 'bill'){

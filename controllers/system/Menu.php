@@ -646,7 +646,6 @@ class Menu
         }
 
 
-        //next 157
         $array_instance->aasort($list,"menu_name");
 
         $branches_param = $client_instance->logged_user_type() == 'seller' ? "/".$client_instance->logged_user_id() : '';
@@ -801,6 +800,48 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+
+            array(
+                "id" => 157,
+                "menu_name" => "Transactions",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+            array(
+                "id" => 158,
+                "menu_name" => "Transfer",
+                "parent_id" => 157,
+                "link" => "bill/transfer",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 159,
+                "menu_name" => "Receive",
+                "parent_id" => 157,
+                "link" => "bill/receive",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
             array(
                 "id" => 156,
                 "menu_name" => "Request",

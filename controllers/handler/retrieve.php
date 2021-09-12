@@ -314,7 +314,8 @@
             $request_instance = new BranchItem();
             return $request_instance->estimate_branch_items(array(
                 "search_keyword" => $keyword,
-                "branch_item_ids" => $_REQUEST['branch_item_ids'] ?? ''
+                "branch_item_ids" => $_REQUEST['branch_item_ids'] ?? '',
+                "stock_required" => $_REQUEST['stock_required'] ?? '',
             ),100,$skip)->conclusion();
 
         }

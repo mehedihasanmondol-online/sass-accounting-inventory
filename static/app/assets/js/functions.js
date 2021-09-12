@@ -5089,18 +5089,35 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         },
     });
 };
+
 Models.branch_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         key_name:"branch_"+this.type,
         element:".branch-finder",
         type:"delivery_center",
         create:false,
+        set_first:false,
         multiple:false,
         onChange:function () {
 
         },
         onInitialize:function () {
 
+        },
+        setDefaultValue:function (instance) {
+            let default_value_string = $(instance.$input).attr("data-default-value") || '';
+            let default_values = default_value_string.split(',').filter(function (item) {
+                return item.length;
+            });
+
+            if (default_values.length > 1){
+                for(let df_value of default_values){
+                    instance.addItem(df_value);
+                }
+            }
+            else{
+                instance.setValue(default_value_string);
+            }
         }
     };
     Object.assign(default_options,options);
@@ -5175,26 +5192,61 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;
             if (!items.length){
+
                 if (default_value !== undefined){
                     search(that,"",function () {
-                        that.setValue(default_value);
+                        default_options.setDefaultValue(that);
+
+                        default_options.onInitialize(that);
                     },default_value);
                 }
                 else{
-                    search(that,"");
+                    search(that,"",function (items) {
+                        if (default_options.set_first){
+                            that.setValue(items[0].branch_id);
+                        }
+                        default_options.onInitialize(that);
+                    });
                 }
+
 
             }
             else{
+                let branch_ids = [];
+                let default_values = (default_value || '').split(',').filter(function (item) {
+                    return item.length;
+                });
+
                 for (let item of items){
                     item.label = item.name;
                     item.value = item.branch_id;
                     that.addOption(item);
-                    if (item.branch_id === default_value){
-                        that.setValue(item.branch_id);
-
-                    }
+                    branch_ids.push(item.branch_id);
                 }
+
+                let default_item_available = branch_ids.filter(function (value) {
+                    let status = false;
+                    if (default_values.indexOf(value) !== -1){
+                        status = true;
+                    }
+                    return status;
+                });
+
+                if (default_item_available.length === default_values.length){
+                    default_options.setDefaultValue(that);
+                }
+                else{
+                    search(that,"",function () {
+                        default_options.setDefaultValue(that);
+                        default_options.onInitialize(that);
+                    },default_value);
+                }
+
+
+                if (default_options.set_first){
+                    that.setValue(items[0].branch_id);
+                }
+                default_options.onInitialize(that);
             }
 
             $(that.$wrapper).on("keyup","input",function (e) {
@@ -5209,7 +5261,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                 }
 
             });
-            default_options.onInitialize(that,default_options);
+
         },
         onType:function (value) {
             let that = this;

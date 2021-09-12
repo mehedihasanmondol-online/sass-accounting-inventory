@@ -116,6 +116,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/bill-return.html',
                                         add_button:false,
                                     },
+                                    {
+                                        type: "bill",
+                                        option:"transfer",
+                                        resource_url:'templates/app/pages/parts/transfer-bill.html',
+                                        add_button:true,
+                                    },
+                                    {
+                                        type: "bill",
+                                        option:"receive",
+                                        resource_url:'templates/app/pages/parts/transfer-bill.html',
+                                        add_button:false,
+                                    },
+
+
 
 
 

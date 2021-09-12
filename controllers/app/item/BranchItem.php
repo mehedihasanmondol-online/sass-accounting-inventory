@@ -99,6 +99,7 @@ class BranchItem
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
+        $stock_required = $requirement['stock_required'] ?? 0;
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
@@ -136,6 +137,10 @@ class BranchItem
         if ($branch_item_ids){
             $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
             $sql .= " and branch_items.branch_item_id in($join_branch_item_ids) ";
+        }
+        if ($stock_required){
+            $sql .= " and branch_items.stock > :minimum_stock ";
+            $sql_data[':minimum_stock'] = 1;
         }
 
         $sql .= " limit $skip,$limit ";
