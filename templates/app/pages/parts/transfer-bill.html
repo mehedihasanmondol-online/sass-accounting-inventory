@@ -139,12 +139,12 @@
                     <tbody>
                     {{#each items}}
                     <tr class="uk-table-middle">
-                        <td>{{sl}}. </td>
+                        <td>{{calc @index '+' 1}}. </td>
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
 
-                        <td>{{brand_name}}</td>
+                        <td>{{brand}}</td>
                         <td>{{quantity}} {{unit_name}}</td>
 <!--                        <td>{{rate}} </td>-->
 <!--                        <td class="uk-text-center">{{line_total}} </td>-->
@@ -491,12 +491,12 @@
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-6-10" >
-                    <select type="text" class="document-service-name branch-item-finder" name="item_id[]" >
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
                         <option value="">Select item</option>
 
                     </select>
 
-                    <input type="hidden" class="md-input" name="rate[]" >
+                    <input type="hidden" class="md-input" name="rate[]" value="1">
                 </div>
 
                 <div class="uk-width-medium-2-10">

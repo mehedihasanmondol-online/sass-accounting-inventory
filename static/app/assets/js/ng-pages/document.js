@@ -1223,13 +1223,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             },[],other);
                                         }
                                         // end transfer bill condition
-                                        else if($scope.document_sub_type === "transfer_bill"){
+                                        else if($scope.document_sub_type === "transfer"){
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                             };
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                Models.request_sender($http,"post","add_transfer_bill",function (data) {
+                                                Models.request_sender($http,"post","add_transfer",function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");

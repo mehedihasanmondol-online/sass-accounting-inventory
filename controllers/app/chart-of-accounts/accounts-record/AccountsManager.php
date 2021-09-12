@@ -49,12 +49,15 @@ class AccountsManager
             $this->document_element_ids[] = $registry['document_element_id'];
             $this->sources[] = $registry['source'];
             $this->advance_sources[] = $registry['advance_source'];
-            if ($id_information->id_type_name($registry['source']) == "customer" or $id_information->id_type_name($registry['source']) == "vendor"){
-                $this->user_sources[] = $registry['source'];
+            if ($registry['source']){
+                if ($id_information->id_type_name($registry['source']) == "customer" or $id_information->id_type_name($registry['source']) == "vendor"){
+                    $this->user_sources[] = $registry['source'];
+                }
+                elseif ($id_information->id_type_name($registry['source']) == "branch_item"){
+                    $this->branch_item_sources[] = $registry['source'];
+                }
             }
-            elseif ($id_information->id_type_name($registry['source']) == "branch_item"){
-                $this->branch_item_sources[] = $registry['source'];
-            }
+
 
 
         }

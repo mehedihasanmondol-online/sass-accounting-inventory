@@ -16,6 +16,7 @@ class TransferBillOption
             $this->add_element("item",35);
             $this->add_element("transport cost",37);
             $this->add_element("round amount",38);
+            $this->add_element("labor amount",65);
         }
         else{
             $this->add_element("stock item",36);

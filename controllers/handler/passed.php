@@ -121,6 +121,12 @@
             return $request_instance->add()->conclusion();
         }
 
+        function add_transfer(){
+            $request_instance = new Transfer();
+            return $request_instance->add()->conclusion();
+        }
+
+
 
 
         function draft_to_invoice(){
