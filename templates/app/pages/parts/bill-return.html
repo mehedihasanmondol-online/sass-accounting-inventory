@@ -120,6 +120,11 @@
                         <td>{{calc @index '+' 1}}. </td>
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
+                            {{#ifCond remark '!==' ''}}
+                            <div>
+                                {{remark}}
+                            </div>
+                            {{/ifCond}}
                         </td>
 
                         <td>{{brand}}</td>

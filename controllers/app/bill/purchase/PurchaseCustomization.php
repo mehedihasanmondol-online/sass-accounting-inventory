@@ -78,6 +78,7 @@ class PurchaseCustomization
             $stock_process = $_REQUEST[$branch_item_id."_return_select"] ?? false;
             if ($stock_process and $purchase_item){
                 $quantity = $_REQUEST[$branch_item_id."_return_quantity"] ?? 0;
+                $remark = $_REQUEST[$branch_item_id."_remarks"] ?? '';
 
                 $stock_item = $array_instance->query_in_array($item_stocks,array(
                     "branch_item_id" => $branch_item_id
@@ -96,6 +97,7 @@ class PurchaseCustomization
                         "default_unit_id" => $stock_item['default_unit_id'],
                         "name" => $purchase_item['name'],
                         "flat_quantity" => $flat_quantity,
+                        "remark" => $remark,
                     );
 
                     if ($flat_quantity > $purchase_item['returnable_quantity']){

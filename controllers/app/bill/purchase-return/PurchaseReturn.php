@@ -325,6 +325,7 @@ class PurchaseReturn
             $purchase_return_item_instance->flat_quantity = $item['flat_quantity'];
             $purchase_return_item_instance->unit_id = $item['unit_id'];
             $purchase_return_item_instance->line_total = $item['line_total'];
+            $purchase_return_item_instance->remark = $item['remark'];
             $purchase_return_item_instance->create();
 
             /// return quantity increment in purchase items

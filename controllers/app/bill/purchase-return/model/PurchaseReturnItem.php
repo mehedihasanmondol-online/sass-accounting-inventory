@@ -17,6 +17,7 @@ trait PurchaseReturnItemTrait{
     public $flat_quantity = "";
     public $rate = "";
     public $line_total = "";
+    public $remark = "";
 
 }
 
@@ -66,6 +67,7 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
         $this->flat_quantity = "bill_purchase_return_items.flat_quantity";
         $this->line_total = "bill_purchase_return_items.line_total";
         $this->rate = "bill_purchase_return_items.rate";
+        $this->remark = "bill_purchase_return_items.remark";
 
     }
 }
