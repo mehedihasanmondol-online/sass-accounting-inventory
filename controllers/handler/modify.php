@@ -136,8 +136,16 @@
             return $request_instance->edit()->conclusion();
         }
         function edit_invoice_bill_return(){
-            $request_instance = new SaleReturn();
-            return $request_instance->edit()->conclusion();
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+            $document_type = $_REQUEST['document_type'] ?? '';
+            if ($document_type == "invoice"){
+                $request_instance = new SaleReturn();
+                return $request_instance->edit()->conclusion();
+            }
+            else{
+                $request_instance = new PurchaseReturn();
+                return $request_instance->edit()->conclusion();
+            }
 
         }
 

@@ -173,6 +173,16 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 7){/// purchase payment
+            $information_instance = new PurchaseReturn($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
 
 
 
@@ -200,6 +210,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 7){///purchase return
+            $sale_instance = new PurchaseReturn($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
 
 
     }
@@ -223,6 +239,11 @@ class Payment
             $this->description_text = "Payment";
             $document_element_id = 28;
         }
+        elseif ($this->payment_document_info->type_option == 7){ //purchase return
+            $this->description_text = "Collection";
+            $document_element_id = 33;
+        }
+
 
 
 
@@ -245,6 +266,11 @@ class Payment
             $information_instance = new Purchase($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 7){//purchase return
+            $information_instance = new PurchaseReturn($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
 
 
         return $status;
@@ -261,6 +287,10 @@ class Payment
         }
         elseif ($this->payment_document_info->type_option == 6){// purchase
             $information_instance = new Purchase($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+        elseif ($this->payment_document_info->type_option == 7){// purchase return
+            $information_instance = new PurchaseReturn($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
 
@@ -388,6 +418,11 @@ class Payment
             $sale_instance = new Purchase($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
+        elseif ($this->payment_document_info->type_option == 7){//purchase return
+            $sale_instance = new PurchaseReturn($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+
 
 
     }

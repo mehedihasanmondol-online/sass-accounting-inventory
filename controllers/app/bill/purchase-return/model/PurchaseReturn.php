@@ -49,6 +49,7 @@ class PurchaseReturnView extends PurchaseReturn {
     public function __construct()
     {
         $this->document_id = "bill_purchase_returns.document_id";
+        $this->document_id_of = "bill_purchase_returns.document_id_of";
         $this->issue_date = "bill_purchase_returns.issue_date";
         $this->net_payable_amount = "bill_purchase_returns.net_payable_amount";
         $this->round_amount = "bill_purchase_returns.round_amount";

@@ -203,9 +203,17 @@ class PurchaseReturn
         }
 
 
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+        $document_action_instance->delete = 1;
+        $document_action_instance->edit = 1;
+        $document_action_instance->check = 1;
+
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($return_document->receiver_id,$return_document->creator_id,$return_document->check_user_id,'');
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturn\Model\PurchaseReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view),$maintainer_info);
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturn\Model\PurchaseReturnDocumentView(),$return_document),
+            get_object_vars($return_document_custom_property_view),
+            $maintainer_info,
+            $document_action_instance->get_action_data());
 
 
     }
@@ -413,6 +421,185 @@ class PurchaseReturn
 
 
         return $debugger_instance;
+    }
+
+    public function edit_form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'document_id' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function edit_form_data_collection(){
+        $this->note = $_REQUEST['note'] ?? $this->note;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+
+        return true;
+    }
+    public function edit_basic(){
+        return $this->assistant->crud->modifier("bill_purchase_returns","where document_id = :document_id",array(
+            "updates" => array(
+                "note" => $this->note,
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
+    public function edit(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->edit_form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->edit_form_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+
+                $this->assistant->crud->connection = $transaction->connection;
+
+                /// update bill purchase information
+                $this->edit_basic();
+
+                // save document profs
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
+                $this->save_activity($this->document_id,"edit");
+                $debugger_instance->add_property("document_id",$this->document_id);
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                    $debugger_instance->add_message("Updated");
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function decrement_return_items($document_id){
+        $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
+        $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
+
+        $return_items = $return_item_instance->get_return_items($document_id);
+        foreach ($return_items as $item){
+            $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
+            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$this->document_id_of);
+            $this->branch_item_ids[] = $item['branch_item_id'];
+        }
+
+    }
+
+    public function delete($document_id){
+        $debugger = new Debugger();
+        $this->update_properties($document_id);
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $settings = new Setting($this->assistant->crud->connection);
+                $settings->update_property();
+
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $debugger->merge_issues_from_other($finance);
+                }
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+
+                $this->decrement_return_items($document_id);
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+                $this->save_activity($document_id,"delete");
+                if (!$debugger->issue_found()){
+
+                    $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
+                    $transaction->status = 1;
+                    $debugger->status = 1;
+                    $debugger->add_message("Delete successful");
+                }
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+
+    public function paid_amount_increment($amount,$document_id){
+        return $this->assistant->crud->modifier("bill_purchase_returns","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+            ":amount" => $amount,
+            ":document_id" => $document_id
+        ));
+
+    }
+    public function assign_payment_status($document_id){
+        $this->update_properties($document_id);
+        $status = 0;
+
+        if ($this->total_paid_amount < $this->net_payable_amount ){
+            if ($this->assistant->number->amount($this->total_paid_amount)){
+                $status = 2;
+            }
+        }
+        elseif ($this->total_paid_amount == $this->net_payable_amount ){
+            $status = 1;
+        }
+
+        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
+
+        return $status;
+
+    }
+    public function update_reconciliation_status($document_id,$status){
+        return $this->assistant->crud->modifier("bill_purchase_returns","where document_id = :document_id",array(
+            "updates" => array(
+                "bank_reconciliation" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
     }
 
 

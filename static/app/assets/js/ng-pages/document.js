@@ -1552,7 +1552,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end undelivered cancel condition
 
                                         /// edit return
-                                        else if ($scope.document_sub_type === "return" || $scope.document_sub_type === "bill_return"){
+                                        else if ($scope.document_sub_type === "return"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),
