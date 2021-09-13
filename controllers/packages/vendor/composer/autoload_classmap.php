@@ -394,6 +394,7 @@ return array(
     'ReceiptCollectionOption' => $baseDir . '/../app/document/document-type-options/receipt-types/ReceiptCollectionOption.php',
     'ReceiptPaymentOption' => $baseDir . '/../app/document/document-type-options/receipt-types/ReceiptPaymentOption.php',
     'ReceiptType' => $baseDir . '/../app/document/ReceiptType.php',
+    'Receive' => $baseDir . '/../app/bill/receive/Receive.php',
     'ReceiveBillOption' => $baseDir . '/../app/document/document-type-options/bill-types/ReceiveBillOption.php',
     'Record\\Activity\\Model\\Activity' => $baseDir . '/../record/model/Activity.php',
     'Record\\Activity\\Model\\ActivitySchema' => $baseDir . '/../record/model/Activity.php',

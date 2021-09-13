@@ -16,7 +16,7 @@ class BillType implements DocumentTypeMeta
         $this->add_document_option("Purchase",6,"purchase",( new PurchaseBillOption())->options);
         $this->add_document_option("Purchase return",7,"return",(new PurchaseReturnOption())->options);
         $this->add_document_option("Transfer voucher",8,"transfer",(new TransferBillOption())->options);
-        $this->add_document_option("Received voucher",9,"receiver",(new ReceiveBillOption())->options);
+        $this->add_document_option("Received voucher",9,"receive",(new ReceiveBillOption())->options);
         $this->add_document_option("Damage out",10,"damage",(new DamageOutOption())->options);
     }
 

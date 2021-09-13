@@ -1805,7 +1805,7 @@ altair_documents  = {
 
                         //// don't joint above condition
 
-                        if ($scope.document_sub_type == 'sale' || $scope.document_sub_type == 'purchase'){
+                        if ($scope.document_sub_type == 'sale' || $scope.document_sub_type == 'purchase' || $scope.document_sub_type == 'transfer'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",

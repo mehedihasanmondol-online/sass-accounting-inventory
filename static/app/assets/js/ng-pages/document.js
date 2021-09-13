@@ -1647,14 +1647,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end cash sales condition
 
                                         /// edit transfer
-                                        else if ($scope.document_sub_type === "transfer_bill"){
+                                        else if ($scope.document_sub_type === "transfer"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type,
-                                                    document_row_id:document_info.document_row_id,
+                                                    document_id:document_info.document_id,
                                                 }
                                             };
 

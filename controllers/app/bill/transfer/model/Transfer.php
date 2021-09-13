@@ -19,6 +19,7 @@ trait TransferTrait{
     public $issue_date = "";
     public $note = "";
     public $memo_number = "";
+    public $receive_document_id = "";
 }
 
 class Transfer
@@ -44,6 +45,7 @@ class TransferView extends Transfer {
     public function __construct()
     {
         $this->document_id = "bill_transfers.document_id";
+        $this->receive_document_id = "bill_transfers.receive_document_id";
         $this->actual_total_price = "bill_transfers.actual_total_price";
 
         $this->grand_total = "bill_transfers.grand_total";
@@ -60,6 +62,7 @@ class TransferView extends Transfer {
 
 class TransferDocumentView extends TransferView {
     public $member_id = "documents.member_id";
+    public $receive_member_id = "receive_document.member_id as receive_member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $document_type = "documents.type as document_type";
@@ -68,6 +71,15 @@ class TransferDocumentView extends TransferView {
     public $creator_id = "documents.creator_id";
     public $receiver_id = "documents.receiver_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
+    
+    public $sender_branch_name = "branches.name as sender_branch_name";
+    public $sender_branch_address = "branches.address as sender_branch_address";
+    
+    public $receiver_branch_name = "receive_branch.name as receiver_branch_name";
+    public $receiver_branch_address = "receive_branch.address as receiver_branch_address";
+    
+    
+    
 
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
@@ -96,7 +108,7 @@ class TransferDocumentCustomPropertyView{
 
 
 class TransferBasicView extends Transfer {
-    public $company_name = "vendor_profile.name as receiver_name";
+    public $receiver_name = "receive_branch.name as receiver_name";
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
@@ -107,4 +119,8 @@ class TransferBasicView extends Transfer {
         $this->document_id = "bill_transfers.document_id";
         $this->memo_number = "bill_transfers.memo_number";
     }
+}
+class ReceiveBasicView extends TransferBasicView {
+    public $receiver_name = "branches.name as receiver_name";
+
 }

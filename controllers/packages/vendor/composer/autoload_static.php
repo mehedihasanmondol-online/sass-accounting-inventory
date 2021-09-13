@@ -533,6 +533,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ReceiptCollectionOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/receipt-types/ReceiptCollectionOption.php',
         'ReceiptPaymentOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/receipt-types/ReceiptPaymentOption.php',
         'ReceiptType' => __DIR__ . '/../..' . '/../app/document/ReceiptType.php',
+        'Receive' => __DIR__ . '/../..' . '/../app/bill/receive/Receive.php',
         'ReceiveBillOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/bill-types/ReceiveBillOption.php',
         'Record\\Activity\\Model\\Activity' => __DIR__ . '/../..' . '/../record/model/Activity.php',
         'Record\\Activity\\Model\\ActivitySchema' => __DIR__ . '/../..' . '/../record/model/Activity.php',

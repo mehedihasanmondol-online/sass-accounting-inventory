@@ -135,6 +135,11 @@
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
         }
+        function edit_transfer(){
+            $request_instance = new Transfer();
+            return $request_instance->edit()->conclusion();
+        }
+
         function edit_invoice_bill_return(){
             $document_type_option = $_REQUEST['type_option'] ?? '';
             $document_type = $_REQUEST['document_type'] ?? '';

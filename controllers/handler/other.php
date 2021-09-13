@@ -1177,6 +1177,11 @@ class other{
             $request_instance = new PurchaseReturn();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "transfer" and $document_type == "bill"){
+            $request_instance = new Transfer();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
 
 

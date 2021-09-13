@@ -17,6 +17,9 @@ class Transfer
 
     public $document_type_option_id = 8;
     public $document_type_id = 2;
+
+    public $receive_document_type_option_id = 9;
+
     public $table_name = "bill_transfers";
 
     public $items = array();
@@ -27,6 +30,7 @@ class Transfer
     public $receiver_id = "";
     public $sales_coordinator_ids = array();
     public $edit_purchase_info;
+    public $branch_id = '';
 
     public function __construct($connection = null)
     {
@@ -60,7 +64,9 @@ class Transfer
     public function get_transfer_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Transfer\Model\TransferDocumentView());
         $sql = " left join documents on documents.document_id = bill_transfers.document_id 
-        
+        left join documents as receive_document on receive_document.document_id = bill_transfers.receive_document_id 
+        left join branches on branches.branch_id = documents.branch_id 
+        left join branches as receive_branch on receive_branch.branch_id = receive_document.branch_id 
         left join checked_documents on checked_documents.document_id = bill_transfers.document_id 
         where bill_transfers.document_id = :document_id";
         $data = array(
@@ -91,7 +97,7 @@ class Transfer
         $transfer_item_instance = new TransferItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($bill_instance->options,array(
-            "id" => 8 /// 8 = transfer
+            "id" => $this->document_type_option_id /// 9 = transfer
         ));
 
         if ($filter){
@@ -149,10 +155,17 @@ class Transfer
         }
 
         $columns = $this->assistant->crud->columns_by_model(new App\Transfer\Model\TransferBasicView());
-        $sql = "left join documents on documents.document_id = bill_transfers.document_id 
-        
-        left join profiles as vendor_profile on vendor_profile.user_id = documents.receiver_id 
-        where documents.active != :delete and documents.branch_id = :branch_id ";
+
+        $sql = "left join documents on documents.document_id = bill_transfers.document_id ";
+        if ($this->document_type_option_id == 9){
+            $columns = $this->assistant->crud->columns_by_model(new App\Transfer\Model\ReceiveBasicView());
+            $sql .= "left join branches on branches.branch_id = documents.branch_id ";
+
+        }
+        $sql .= "left join documents as receive_document on receive_document.document_id = bill_transfers.receive_document_id 
+        left join branches as receive_branch on receive_branch.branch_id = receive_document.branch_id 
+        where documents.active != :delete  ";
+
         $data = array(
             ":delete" => 2,
             ":branch_id" => $this->assistant->client->logged_branch_id(),
@@ -162,17 +175,24 @@ class Transfer
             $data[':document_id'] = $document_id;
         }
 
+        if ($this->document_type_option_id == 8){
+            $sql .= ' and documents.branch_id = :branch_id ';
+        }
+        else{
+            $sql .= ' and receive_document.branch_id = :branch_id ';
+        }
+
         if ($search_keyword){
             $sql .= " and 
             ( 
-            vendor_profile.name like :vendor_keyword or 
+            receive_branch.name like :receiver_keyword or 
             bill_transfers.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
             )
             ";
             $data = array_merge($data,array(
-                ":vendor_keyword" => "%$search_keyword%",
+                ":receiver_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":memo_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",
@@ -406,6 +426,7 @@ class Transfer
     public function form_data_collection(){
         $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+        $this->branch_id = $_REQUEST['branch'] ?? $this->branch_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
@@ -444,6 +465,26 @@ class Transfer
 
         return $accounts_manager_instance->execute();
     }
+    public function generate_receive_financial_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->receive_document_type_option_id);
+
+        $item_account_id = $element_map_instance->get_element_account_id(39,$elements_map);
+
+        foreach ($this->items as $item){
+            // item account entry
+            $accounts_manager_instance->add_registry($item_account_id,39,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+
+        }
+
+
+        return $accounts_manager_instance->execute();
+    }
+
+
 
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
@@ -462,6 +503,25 @@ class Transfer
 
         return $accounts_manager_instance->execute();
     }
+
+    public function generate_receive_stock_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->receive_document_type_option_id);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->receive_document_type_option_id);
+
+        $stock_item_account_id = $element_map_instance->get_element_account_id(40,$elements_map);
+
+        foreach ($this->items as $item){
+            // item stock account entry
+            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id']);
+
+        }
+
+        return $accounts_manager_instance->execute();
+    }
+
 
     public function save_transfer_items(){
         $purchase_item_instance = new TransferItem($this->assistant->crud->connection);
@@ -516,6 +576,10 @@ class Transfer
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
+                $document_info = $document_instance->create_document($this->document_type_id,$this->receive_document_type_option_id,$this->branch_id,$this->receiver_id);
+                $this->receive_document_id = $document_info->document_id;
+
+
                 /// save bill transfer information
                 $this->create();
 
@@ -544,6 +608,17 @@ class Transfer
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
+                /// save receive financial accounts entries
+                $generate_accounts = $this->generate_receive_financial_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
+
+                /// save receive stock accounts entries
+                $generate_accounts = $this->generate_receive_stock_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
 
                 $this->save_activity($this->document_id,"add");
 
@@ -569,41 +644,7 @@ class Transfer
         return $debugger_instance;
     }
 
-    public function paid_amount_increment($amount,$document_id){
-        return $this->assistant->crud->modifier("bill_transfers","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
-            ":amount" => $amount,
-            ":document_id" => $document_id
-        ));
 
-    }
-    public function assign_payment_status($document_id){
-        $this->update_properties($document_id);
-        $status = 0;
-
-        if ($this->total_paid_amount < $this->net_payable_amount - ($this->total_return_amount)){
-            if ($this->assistant->number->amount($this->total_paid_amount)){
-                $status = 2;
-            }
-        }
-        elseif ($this->total_paid_amount == $this->net_payable_amount - ($this->total_return_amount)){
-            $status = 1;
-        }
-
-        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
-
-        return $status;
-
-    }
-    public function update_reconciliation_status($document_id,$status){
-        return $this->assistant->crud->modifier("bill_transfers","where document_id = :document_id",array(
-            "updates" => array(
-                "bank_reconciliation" => $status
-            ),
-            "condition_data" => array(
-                ":document_id" => $document_id
-            )
-        ));
-    }
 
 
     public function edit_form_data_validation(){
@@ -611,8 +652,8 @@ class Transfer
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
-            'labor_cost' => 'numeric|positive_number',
-            'transport_cost' => 'numeric|positive_number',
+//            'labor_cost' => 'numeric|positive_number',
+//            'transport_cost' => 'numeric|positive_number',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -643,72 +684,72 @@ class Transfer
 
     public function edit_calculation(){
         /// purchase instance নতুন করে নিতে হবে। কারন update properties করলে form থেকে যে ডাটা পেয়েছি তা হারিয়ে যাবে।
-        $purchase_instance = new Purchase($this->assistant->crud->connection);
-        $purchase_instance->update_properties($this->document_id);
-        $this->edit_purchase_info = $purchase_instance->get_purchase();
-        if ($this->document_id){
-            $this->grand_total = $purchase_instance->grand_total - ($purchase_instance->total_labor_cost + $purchase_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
-            $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
-
-            $round_figure = $this->assistant->number->round($this->net_payable_amount);
-            $this->round_amount = $round_figure['round_amount'];
-            $this->net_payable_amount = $round_figure['amount'];
-
-        }
-        else{
-            throw new Exception("Document information not found");
-        }
+//        $purchase_instance = new Purchase($this->assistant->crud->connection);
+//        $purchase_instance->update_properties($this->document_id);
+//        $this->edit_purchase_info = $purchase_instance->get_purchase();
+//        if ($this->document_id){
+//            $this->grand_total = $purchase_instance->grand_total - ($purchase_instance->total_labor_cost + $purchase_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
+//            $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
+//
+//            $round_figure = $this->assistant->number->round($this->net_payable_amount);
+//            $this->round_amount = $round_figure['round_amount'];
+//            $this->net_payable_amount = $round_figure['amount'];
+//
+//        }
+//        else{
+//            throw new Exception("Document information not found");
+//        }
 
 
     }
     public function generate_edit_accounts(){
-        $number_instance = new NumberAction();
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(64,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(23,$elements_map);
-        $round_amount_account_id = $element_map_instance->get_element_account_id(29,$elements_map);
-
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_properties($this->document_id);
-
-        if ($this->edit_purchase_info['total_labor_cost']){
-            //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
-        }
-        if ($this->edit_purchase_info['total_transport_cost']){
-            //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
-        }
-
-        if ($this->edit_purchase_info['round_amount']){
-            //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
-        }
-
-        // new account entry for labor cost
-        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
-        // new account entry for transport cost
-        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
-        // new account entry for round amount
-        $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
-
-
-        return $accounts_manager_instance->execute();
+//        $number_instance = new NumberAction();
+//        $setting_instance = new Setting($this->assistant->crud->connection);
+//        $setting_instance->update_property();
+//        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
+//        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+//        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
+//
+//        $labor_cost_account_id = $element_map_instance->get_element_account_id(64,$elements_map);
+//        $transport_cost_account_id = $element_map_instance->get_element_account_id(23,$elements_map);
+//        $round_amount_account_id = $element_map_instance->get_element_account_id(29,$elements_map);
+//
+//        $document_instance = new Document($this->assistant->crud->connection);
+//        $document_instance->update_properties($this->document_id);
+//
+//        if ($this->edit_purchase_info['total_labor_cost']){
+//            //reverse accounts entry for labor cost
+//            $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
+//        }
+//        if ($this->edit_purchase_info['total_transport_cost']){
+//            //reverse accounts entry for transport cost
+//            $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
+//        }
+//
+//        if ($this->edit_purchase_info['round_amount']){
+//            //reverse accounts entry for round amount
+//            $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
+//        }
+//
+//        // new account entry for labor cost
+//        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+//        // new account entry for transport cost
+//        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+//        // new account entry for round amount
+//        $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
+//
+//
+//        return $accounts_manager_instance->execute();
     }
 
     public function edit_basic(){
         return $this->assistant->crud->modifier("bill_transfers","where document_id = :document_id",array(
             "updates" => array(
-                "grand_total" => $this->grand_total,
-                "net_payable_amount" => $this->net_payable_amount,
-                "round_amount" => $this->round_amount,
-                "total_labor_cost" => $this->total_labor_cost,
-                "total_transport_cost" => $this->total_transport_cost,
+//                "grand_total" => $this->grand_total,
+//                "net_payable_amount" => $this->net_payable_amount,
+//                "round_amount" => $this->round_amount,
+//                "total_labor_cost" => $this->total_labor_cost,
+//                "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
                 "memo_number" => $this->memo_number
             ),
@@ -761,10 +802,10 @@ class Transfer
                 $this->save_coordinators();
 
                 /// save accounts entries
-                $generate_accounts = $this->generate_edit_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
+//                $generate_accounts = $this->generate_edit_accounts();
+//                if (!$generate_accounts->status){
+//                    $debugger_instance->merge_issues_from_other($generate_accounts);
+//                }
                 $this->save_activity($this->document_id,"edit");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
@@ -791,9 +832,9 @@ class Transfer
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $this->is_delete_possible($document_id);
                 $settings = new Setting($this->assistant->crud->connection);
                 $settings->update_property();
+                $this->update_properties($document_id);
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
@@ -809,9 +850,25 @@ class Transfer
                     $stock->merge_issues_from_other($stock);
                 }
 
+                /// receive reverse accounts entry
+                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$this->receive_document_id,$settings->business_type_id);
+
+                $finance = $finance_accounts_adjustment_instance->execute();
+                if ($finance->status){
+                    $finance->merge_issues_from_other($finance);
+                }
+
+                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$this->receive_document_id,$settings->stock_business_type_id);
+
+                $stock = $stock_accounts_adjustment_instance->execute();
+                if ($stock->status){
+                    $stock->merge_issues_from_other($stock);
+                }
+
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
+                $document_instance->delete($this->receive_document_id);
                 $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;
@@ -831,14 +888,4 @@ class Transfer
     }
 
 
-    public function is_delete_possible($document_id){
-        $purchase_instance = new PurchaseReturn($this->assistant->crud->connection);
-
-        $get_return_records = $purchase_instance->get_return_basic_records($document_id);
-
-        if ($get_return_records){
-            throw new Exception("Not allow for return available");
-        }
-
-    }
 }
