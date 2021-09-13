@@ -125,6 +125,11 @@
             $request_instance = new Transfer();
             return $request_instance->add()->conclusion();
         }
+        function add_damage_out(){
+            $request_instance = new Damage();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
 

@@ -139,6 +139,11 @@
             $request_instance = new Transfer();
             return $request_instance->edit()->conclusion();
         }
+        function edit_damage_out(){
+            $request_instance = new Damage();
+            return $request_instance->edit()->conclusion();
+        }
+
 
         function edit_invoice_bill_return(){
             $document_type_option = $_REQUEST['type_option'] ?? '';

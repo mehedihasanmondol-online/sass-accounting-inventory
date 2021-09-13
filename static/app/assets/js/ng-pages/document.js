@@ -128,6 +128,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/transfer-bill.html',
                                         add_button:false,
                                     },
+                                    {
+                                        type: "bill",
+                                        option:"damage",
+                                        resource_url:'templates/app/pages/parts/damage-out.html',
+                                        add_button:true,
+                                    },
+
 
 
 
@@ -1081,7 +1088,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end recognition condition
 
                                         /// add damage out
-                                        else if ($scope.document_sub_type === "damage_out"){
+                                        else if ($scope.document_sub_type === "damage"){
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
@@ -1674,14 +1681,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end transfer condition
 
                                         /// edit damage out
-                                        else if ($scope.document_sub_type === "damage_out"){
+                                        else if ($scope.document_sub_type === "damage"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type,
-                                                    document_row_id:document_info.document_row_id,
+                                                    document_id:document_info.document_id,
                                                 }
                                             };
 

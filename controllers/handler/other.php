@@ -1181,6 +1181,10 @@ class other{
             $request_instance = new Transfer();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "damage" and $document_type == "bill"){
+            $request_instance = new Damage();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
 
 
 

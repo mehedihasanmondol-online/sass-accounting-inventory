@@ -204,6 +204,11 @@
                     $request_instance = new Receive();
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "bill" and $document_type_option == "damage"){
+                    $request_instance = new Damage();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
 
 
 
@@ -446,6 +451,12 @@
                 $request_instance = new Receive();
                 $result = $request_instance->get_transfer_document($document_id);
             }
+            elseif ($document_type_option == "damage" and $document_type == "bill"){
+
+                $request_instance = new Damage();
+                $result = $request_instance->get_damage_document($document_id);
+            }
+
 
 
 

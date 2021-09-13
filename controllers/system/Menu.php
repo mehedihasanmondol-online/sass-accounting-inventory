@@ -841,6 +841,19 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 102,
+                "menu_name" => "Damage out memo",
+                "parent_id" => 157,
+                "link" => "bill/damage",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
 
             array(
                 "id" => 156,
@@ -926,58 +939,6 @@ class Menu
 
 
 
-            array(
-                "id" => 99,
-                "menu_name" => "Transfer",
-                "parent_id" => 0,
-                "link" => "bill",
-                "icon" => "<i class='material-icons'>sync_alt</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 101,
-                "menu_name" => "Transfer voucher",
-                "parent_id" => 99,
-                "link" => "bill/transfer_bill",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 117,
-                "menu_name" => "Received voucher",
-                "parent_id" => 99,
-                "link" => "bill/transferred_bill",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 102,
-                "menu_name" => "Damage out memo",
-                "parent_id" => 99,
-                "link" => "bill/damage_out",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
 
 
 
