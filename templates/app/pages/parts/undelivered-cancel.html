@@ -4,9 +4,7 @@
         <div class="md-card-toolbar-actions hidden-print">
             <i class="md-icon material-icons" id="document_print">&#xE8ad;</i>
 
-            {{#if total_drop_down_list}}
-            {{#if public_view}}
-            {{else}}
+            {{#if total_available_action}}
             <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
@@ -16,7 +14,7 @@
                         {{/if}}
 
                         {{#if delete}}
-                            <li><a href="#" class="uk-text-danger document-delete" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
+                        <li><a href="#" class="uk-text-danger document-delete" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
 
                         {{#if check}}
@@ -25,7 +23,6 @@
                     </ul>
                 </div>
             </div>
-            {{/if}}
             {{/if}}
         </div>
         <h3 class="md-card-toolbar-heading-text large" id="document_name">

@@ -186,10 +186,17 @@ class SaleReturn
 
         }
 
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+        $document_action_instance->delete = 1;
+        $document_action_instance->edit = 1;
+        $document_action_instance->check = 1;
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($return_document->receiver_id,$return_document->creator_id,$return_document->check_user_id,'');
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),get_object_vars($return_document_custom_property_view),$maintainer_info);
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleReturn\Model\SaleReturnDocumentView(),$return_document),
+            get_object_vars($return_document_custom_property_view),
+            $maintainer_info,
+            $document_action_instance->get_action_data());
 
 
     }

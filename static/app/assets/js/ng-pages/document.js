@@ -78,13 +78,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         type: "invoice",
                                         option:"cancel",
                                         resource_url:'templates/app/pages/parts/undelivered-cancel.html',
-                                        add_button:true,
+                                        add_button:false,
                                     },
                                     {
                                         type: "invoice",
                                         option:"undelivered",
                                         resource_url:'templates/app/pages/parts/undelivery-challan.html',
-                                        add_button:true,
+                                        add_button:false,
                                     },
                                     {
                                         type: "invoice",
