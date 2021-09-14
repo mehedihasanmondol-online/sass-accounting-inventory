@@ -103,7 +103,7 @@
                 $result = $request_instance->add()->conclusion();
             }
             elseif ($document_type_option == "payment"){
-                $request_instance = new Purchase();
+                $request_instance = new ReceiptPayment();
                 $result = $request_instance->add()->conclusion();
             }
 

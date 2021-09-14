@@ -4998,6 +4998,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             }
         }
     }
+
     Models.custom_selectize(default_options.element,{
         create: create,
         searchField:["label","name",'company_name','mobile','member_id'],
@@ -5009,6 +5010,10 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             let that = this;
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;
+            items = Models.filter_in_array(items,{
+                user_type:default_options.user_type
+            },true);
+
             if (!items.length){
                 if (default_value !== undefined){
                     search(that,"",function () {

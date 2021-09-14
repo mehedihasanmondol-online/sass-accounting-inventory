@@ -118,6 +118,9 @@ class ReceiptCollection
             if ($receipt_document_custom_property_view->payment_amount <= 0){
                 $receipt_document_custom_property_view->payment_switch = 0;
             }
+            if ($this->document_type_option_id == 16){
+                $receipt_document_custom_property_view->payment_button_text = "Payment";
+            }
             
 
         }
@@ -150,10 +153,11 @@ class ReceiptCollection
 
         $sql = "left join documents on documents.document_id = receipts.document_id ";
         $sql .= "left join profiles on profiles.user_id = documents.receiver_id ";
-        $sql .= " where documents.active != :delete and documents.branch_id = :branch_id ";
+        $sql .= " where documents.active != :delete and documents.branch_id = :branch_id and documents.type_option = :type_option ";
 
         $data = array(
             ":delete" => 2,
+            ":type_option" => $this->document_type_option_id,
             ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){

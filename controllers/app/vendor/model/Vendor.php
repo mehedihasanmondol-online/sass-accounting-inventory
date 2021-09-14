@@ -96,6 +96,7 @@ class VendorListSelectizeView extends Vendor {
     public $member_id = "profiles.member_id";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
+    public $user_type = "profiles.type as user_type";
 
     public function __construct()
     {

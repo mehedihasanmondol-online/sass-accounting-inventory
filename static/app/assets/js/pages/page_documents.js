@@ -106,7 +106,7 @@ altair_documents  = {
         }
 
         let user_type = "customer";
-        if ($scope.doc_type === "bill" && $scope.document_sub_type === "payment"){
+        if ($scope.doc_type === "bill" || $scope.document_sub_type === "payment"){
             user_type = "vendor";
         }
 

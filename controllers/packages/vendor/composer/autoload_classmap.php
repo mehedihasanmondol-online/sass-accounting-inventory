@@ -421,6 +421,8 @@ return array(
     'ReceiptCollection' => $baseDir . '/../app/receipt/voucher/collection/ReceiptCollection.php',
     'ReceiptCollectionItem' => $baseDir . '/../app/receipt/voucher/collection/ReceiptCollectionItem.php',
     'ReceiptCollectionOption' => $baseDir . '/../app/document/document-type-options/receipt-types/ReceiptCollectionOption.php',
+    'ReceiptPayment' => $baseDir . '/../app/receipt/voucher/payment/ReceiptPayment.php',
+    'ReceiptPaymentItem' => $baseDir . '/../app/receipt/voucher/payment/ReceiptPaymentItem.php',
     'ReceiptPaymentOption' => $baseDir . '/../app/document/document-type-options/receipt-types/ReceiptPaymentOption.php',
     'ReceiptType' => $baseDir . '/../app/document/ReceiptType.php',
     'Receive' => $baseDir . '/../app/bill/receive/Receive.php',

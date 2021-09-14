@@ -1185,11 +1185,14 @@ class other{
             $request_instance = new Damage();
             $result = $request_instance->delete($document_id)->conclusion();
         }
-
-
-
-
-
+        elseif ($document_sub_type == "collection" and $document_type == "receipt"){
+            $request_instance = new ReceiptCollection();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "payment" and $document_type == "receipt"){
+            $request_instance = new ReceiptPayment();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
 
 
 

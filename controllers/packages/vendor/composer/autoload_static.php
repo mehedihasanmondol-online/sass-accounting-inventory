@@ -560,6 +560,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ReceiptCollection' => __DIR__ . '/../..' . '/../app/receipt/voucher/collection/ReceiptCollection.php',
         'ReceiptCollectionItem' => __DIR__ . '/../..' . '/../app/receipt/voucher/collection/ReceiptCollectionItem.php',
         'ReceiptCollectionOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/receipt-types/ReceiptCollectionOption.php',
+        'ReceiptPayment' => __DIR__ . '/../..' . '/../app/receipt/voucher/payment/ReceiptPayment.php',
+        'ReceiptPaymentItem' => __DIR__ . '/../..' . '/../app/receipt/voucher/payment/ReceiptPaymentItem.php',
         'ReceiptPaymentOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/receipt-types/ReceiptPaymentOption.php',
         'ReceiptType' => __DIR__ . '/../..' . '/../app/document/ReceiptType.php',
         'Receive' => __DIR__ . '/../..' . '/../app/bill/receive/Receive.php',

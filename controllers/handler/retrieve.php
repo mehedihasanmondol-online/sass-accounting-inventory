@@ -212,6 +212,10 @@
                     $request_instance = new ReceiptCollection();
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "receipt" and $document_type_option == "payment"){
+                    $request_instance = new ReceiptPayment();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
 
 
 
@@ -474,6 +478,11 @@
             elseif ($document_type_option == "collection" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptCollection();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+            elseif ($document_type_option == "payment" and $document_type == "receipt"){
+
+                $request_instance = new ReceiptPayment();
                 $result = $request_instance->get_receipt_document($document_id);
             }
 
