@@ -93,6 +93,24 @@
             return $result;
         }
 
+        function add_receipt(){
+            $result = array();
+            $document_type = $_REQUEST['document_type'] ?? '';
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+
+            if ($document_type_option == "collection"){
+                $request_instance = new ReceiptCollection();
+                $result = $request_instance->add()->conclusion();
+            }
+            elseif ($document_type_option == "payment"){
+                $request_instance = new Purchase();
+                $result = $request_instance->add()->conclusion();
+            }
+
+            return $result;
+        }
+
+
         function add_invoice_clone(){
             $request_instance = new SaleDraftClone();
             return $request_instance->add()->conclusion();

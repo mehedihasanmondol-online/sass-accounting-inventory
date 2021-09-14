@@ -854,6 +854,22 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 160,
+                "menu_name" => "Voucher collection",
+                "parent_id" => 157,
+                "link" => "receipt/collection",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+
+
 
             array(
                 "id" => 156,

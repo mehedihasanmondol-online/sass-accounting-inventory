@@ -208,6 +208,11 @@
                     $request_instance = new Damage();
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "receipt" and $document_type_option == "collection"){
+                    $request_instance = new ReceiptCollection();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
 
 
 
@@ -322,6 +327,16 @@
             ),100,$skip)->conclusion();
 
         }
+
+        function estimate_receipt_items($keyword,$skip=0,$type=null){
+            $request_instance = new AccountHead();
+            return $request_instance->estimate_account_heads_in_element_match(array(
+                "search_keyword" => $keyword,
+                "type" => $type,
+            ),100,$skip)->conclusion();
+
+        }
+
 
 
         function estimate_branch_items($keyword,$skip){
@@ -456,6 +471,12 @@
                 $request_instance = new Damage();
                 $result = $request_instance->get_damage_document($document_id);
             }
+            elseif ($document_type_option == "collection" and $document_type == "receipt"){
+
+                $request_instance = new ReceiptCollection();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+
 
 
 

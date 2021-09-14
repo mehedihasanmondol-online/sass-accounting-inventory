@@ -11,7 +11,7 @@ class ReceiptPaymentOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",56);
+        $this->add_element("item",56,'secondary_account');
         $this->add_element("payment",57,'secondary_account');
     }
 

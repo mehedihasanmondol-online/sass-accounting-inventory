@@ -134,6 +134,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/damage-out.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "receipt",
+                                        option:"collection",
+                                        resource_url:'templates/app/pages/parts/receipt.html',
+                                        add_button:true,
+                                    },
+
 
 
 
@@ -1267,7 +1274,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
-                                                    document_sub_type:$scope.document_sub_type,
+                                                    type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type
                                                 }
                                             };
@@ -1706,6 +1713,33 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         }
                                         /// end damage out condition
+
+                                        /// edit receipt out
+                                        else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment"){
+                                            let document_info = $("#document_edit_form").data();
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type,
+                                                    document_id:document_info.document_id,
+                                                }
+                                            };
+
+                                            $scope.rootScope = $rootScope;
+                                            Models.request_sender($http,"update","edit_receipt",function (data) {
+                                                if (data.status){
+                                                    $timeout(function () {
+                                                        altair_documents.open_document($http,$scope,document_info.document_id);
+                                                    });
+
+                                                }
+                                                // console.log(data);
+
+                                            },[],other,$scope);
+
+                                        }
+                                        /// end receipt out condition
 
 
 

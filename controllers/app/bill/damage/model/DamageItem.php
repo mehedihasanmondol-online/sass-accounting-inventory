@@ -9,8 +9,6 @@
 namespace App\DamageItem\Model;
 
 
-use App\Damage\Model\Damage;
-
 trait DamageItemTrait{
     public $id = "";
     public $document_id = "";

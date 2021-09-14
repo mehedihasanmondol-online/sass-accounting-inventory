@@ -150,6 +150,7 @@ class DocumentElementsInAccounts
         return $this->assistant->crud->retriever("document_elements_in_accounts",$columns,$sql,$data,true);
 
     }
+
     public function get_element_account_id($element_id,$element_maps){
         $array_instance = new ArrayAction();
         $result = 0;
@@ -160,6 +161,20 @@ class DocumentElementsInAccounts
             $result = $filter['accounts_id'];
         }
         return $result;
+    }
+    public function get_account_id($business_type_id,$document_type_option_id,$document_element_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementsInAccounts\Model\DocumentElementsInAccountsView());
+        $sql = "where business_type_id = :business_type_id and document_type_option_id = :document_type_option_id and document_element_id = :document_element_id and 
+         generated_by = :generated_by";
+        $data = array(
+            ":business_type_id" => $business_type_id,
+            ":document_type_option_id" => $document_type_option_id,
+            ":document_element_id" => $document_element_id,
+            ":generated_by" => 'manual',
+        );
+
+        $result = $this->assistant->crud->retriever("document_elements_in_accounts",$columns,$sql,$data);
+        return $result['accounts_id'] ?? 0;
     }
 
 

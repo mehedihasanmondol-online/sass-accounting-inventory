@@ -296,6 +296,206 @@ Models.item_units = function($http,item_info,call_back){
         },["'"+item_info.item_id+"'"]);
     }
 };
+
+Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
+    let default_options = {
+        key_name:"receipt_"+this.type,
+        element:".receipt-item-finder",
+        type:"collection",
+        create:false,
+        set_first:false,
+        multiple:false,
+        onChange:function () {
+
+        },
+        onInitialize:function () {
+
+        },
+        setDefaultValue:function (instance) {
+            let default_value_string = $(instance.$input).attr("data-default-value") || '';
+            let default_values = default_value_string.split(',').filter(function (item) {
+                return item.length;
+            });
+
+            if (default_values.length > 1){
+                for(let df_value of default_values){
+                    instance.addItem(df_value);
+                }
+            }
+            else{
+                instance.setValue(default_value_string);
+            }
+        }
+    };
+    Object.assign(default_options,options);
+    if ($rootScope[default_options.key_name] === undefined){
+        $rootScope[default_options.key_name] = {
+            items:[],
+            skip:[]
+        };
+    }
+    function search(that,keyword,call_back=function () {},default_account_id=null){
+        let skip = 0;
+        let key_data = $rootScope[default_options.key_name];
+        let skip_data = key_data.skip;
+        let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+        if (keyword_index !== -1){
+            skip = skip_data[keyword_index].amount;
+        }
+
+        let other = {
+            data:{}
+        };
+        if (default_account_id){
+            other.data.account_ids = default_account_id;
+        }
+
+        Models.request_sender($http,"get","estimate_receipt_items",function (response) {
+            if (response.data !== undefined){
+                let key_data = $rootScope[default_options.key_name];
+                let skip_data = key_data.skip;
+                let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                if (keyword_index !== -1){
+                    skip_data[keyword_index].amount += response.data.length;
+                }
+                else{
+                    skip_data.push({keyword:keyword,amount:response.data.length});
+                }
+
+                key_data.items = key_data.items.concat(response.data);
+
+                for (let item of response.data){
+                    item.label = item.name;
+                    item.value = item.id;
+                    that.addOption(item);
+                }
+                call_back();
+
+            }
+        },["'"+keyword+"'",skip,"'"+default_options.type+"'"],other);
+    }
+
+    let create = false;
+    let plugins = {};
+    if (default_options.multiple){
+        plugins = {
+            'remove_button': {
+                label: ''
+            }
+        };
+    }
+
+
+    Models.custom_selectize(default_options.element,{
+        create: create,
+        plugins,
+        searchField:["label",'name'],
+        onChange:function(value){
+            default_options.onChange(value,this);
+            Models.selectize_height_reinitialized(this);
+        },
+        onInitialize:function () {
+            let that = this;
+            let default_value = $(that.$input).attr("data-default-value");
+            let items  = $rootScope[default_options.key_name].items;
+            if (!items.length){
+
+                if (default_value !== undefined){
+                    search(that,"",function () {
+                        default_options.setDefaultValue(that);
+
+                        default_options.onInitialize(that);
+                    },default_value);
+                }
+                else{
+                    search(that,"",function (items) {
+                        if (default_options.set_first){
+                            that.setValue(items[0].id);
+                        }
+                        default_options.onInitialize(that);
+                    });
+                }
+
+
+            }
+            else{
+                let account_ids = [];
+                let default_values = (default_value || '').split(',').filter(function (item) {
+                    return item.length;
+                });
+
+                for (let item of items){
+                    item.label = item.name;
+                    item.value = item.id;
+                    that.addOption(item);
+                    account_ids.push(item.id);
+                }
+
+                let default_item_available = account_ids.filter(function (value) {
+                    let status = false;
+                    if (default_values.indexOf(value) !== -1){
+                        status = true;
+                    }
+                    return status;
+                });
+
+                if (default_item_available.length === default_values.length){
+                    default_options.setDefaultValue(that);
+                }
+                else{
+                    search(that,"",function () {
+                        default_options.setDefaultValue(that);
+                        default_options.onInitialize(that);
+                    },default_value);
+                }
+
+
+                if (default_options.set_first){
+                    that.setValue(items[0].id);
+                }
+                default_options.onInitialize(that);
+            }
+
+            $(that.$wrapper).on("keyup","input",function (e) {
+                let keyCode = e.keyCode || e.which;
+                if ($(this).val() !== ''){
+                    if (e.ctrlKey && keyCode === 32) {
+                        e.preventDefault();
+                        search(that,$(this).val());
+                        // Ctrl+Space pressed
+                        return false;
+                    }
+                }
+
+            });
+
+        },
+        onType:function (value) {
+            let that = this;
+            if (!that.currentResults.total){
+                search(that,value);
+            }
+
+        },
+        render: {
+            option: function(data, escape) {
+                let template = '<div class="option">';
+                template += escape(data.name);
+                template += '</div>';
+                return template;
+
+            },
+            item: function(data, escape) {
+                let template = '<div class="item">';
+                template += escape(data.name);
+
+                template += '</div>';
+                return template;
+            }
+        },
+    });
+};
+
 Models.get_receipt_sources = function ($http,$rootScope,call_back) {
     if ($rootScope.receipt_sources !== undefined){
         call_back($rootScope.receipt_sources);

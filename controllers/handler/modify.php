@@ -131,6 +131,23 @@
 
             return $result;
         }
+        function edit_receipt(){
+            $result = array();
+            $document_type = $_REQUEST['document_type'] ?? '';
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+
+            if ($document_type_option == "collection"){
+                $request_instance = new ReceiptCollection();
+                $result = $request_instance->edit()->conclusion();
+            }
+            elseif ($document_type_option == "payment"){
+                $request_instance = new Purchase();
+                $result = $request_instance->edit()->conclusion();
+            }
+
+            return $result;
+        }
+
         function edit_cash_sale_draft(){
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();

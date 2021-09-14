@@ -11,7 +11,7 @@ class ReceiptCollectionOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",54);
+        $this->add_element("item",54,'secondary_account');
         $this->add_element("collection",55,'secondary_account');
 
     }
