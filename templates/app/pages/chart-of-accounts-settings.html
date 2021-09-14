@@ -176,6 +176,11 @@
                     <li class=""><a href="#">Map</a></li>
                     {{/ifCond}}
                 </ul>
+                {{#ifCond document_element_assign '!==' '0'}}
+                <a href="#" class="default-map-button uk-float-right uk-margin-top uk-margin-bottom">
+                    <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">verified_user</i>
+                </a>
+                {{/ifCond}}
             </div>
             <div class="uk-width-medium-8-10">
                 <ul id="account_tab_{{this.id}}" class="uk-switcher uk-margin">
@@ -234,12 +239,7 @@
                                                 <option value="">Transaction method</option>
                                             </select>
                                         </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <a href="#" class="default-map-button">
-                                                <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">build</i>
-                                            </a>
 
-                                        </div>
                                         <div class="uk-width-medium-1-1">
                                             <input type="hidden" value="{{document_element_id}}" name="document_element_id">
                                         </div>
