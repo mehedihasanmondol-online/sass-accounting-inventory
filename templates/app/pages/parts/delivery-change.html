@@ -48,25 +48,7 @@
                         {{document_type_option_name}}
                     </span>
                     <br>
-                    {{#ifCond authorized '==' 0}}
-<!--                        Unauthorized-->
-                    {{/ifCond}}
                 </h3>
-<!--                <p class=" uk-text-center">-->
-<!--                    {{#ifCond payment_status '==' 'unpaid'}}-->
-<!--                    <span class="uk-badge uk-badge-danger">Unpaid</span>-->
-<!--                    {{/ifCond}}-->
-<!--                    {{#ifCond payment_status '==' 'partial_paid'}}-->
-<!--                    <span class="uk-badge uk-badge-warning">Partial paid</span>-->
-<!--                    {{/ifCond}}-->
-
-<!--                    {{#ifCond payment_status '==' 'paid'}}-->
-<!--                    <span class="uk-badge uk-badge-success">Paid</span>-->
-<!--                    {{/ifCond}}-->
-<!--                    {{#ifCond support_document_id '!==' ''}}-->
-<!--                        <a class="uk-badge uk-badge-info hidden-print uk-margin-small-top " href="{{support_document_type}}/{{support_document_sub_type}}/{{support_document_id}}">Payment status</a>-->
-<!--                    {{/ifCond}}-->
-<!--                </p>-->
             </div>
             <div class="uk-width-small-2-5">
                 <div class="uk-hidden visible-print">
@@ -96,6 +78,11 @@
                 <div class="check-status-content uk-display-inline-block">
 
                 </div>
+                <!--Payment status here-->
+                <div class="payment-status-content uk-display-inline-block">
+
+                </div>
+
             </div>
         </div>
         <div class="uk-grid uk-margin-large-bottom">

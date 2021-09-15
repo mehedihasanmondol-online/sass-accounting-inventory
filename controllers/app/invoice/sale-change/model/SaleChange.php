@@ -20,6 +20,8 @@ trait SaleChangeTrait{
     public $total_paid_amount = "";
     public $issue_date = "";
     public $bank_reconciliation = "";
+    public $payment_amount = "";
+    public $payment_type = "";
 
 }
 
@@ -48,6 +50,7 @@ class SaleChangeView extends SaleChange {
     {
         $this->document_id = "invoice_delivery_changes.document_id";
         $this->net_payable_amount = "invoice_delivery_changes.net_payable_amount";
+        $this->bank_reconciliation = "invoice_delivery_changes.bank_reconciliation";
         $this->issue_date = "invoice_delivery_changes.issue_date";
         $this->change_in_total = "invoice_delivery_changes.change_in_total";
         $this->change_out_total = "invoice_delivery_changes.change_out_total";
@@ -55,6 +58,8 @@ class SaleChangeView extends SaleChange {
         $this->total_paid_amount = "invoice_delivery_changes.total_paid_amount";
         $this->round_amount = "invoice_delivery_changes.round_amount";
         $this->note = "invoice_delivery_changes.note";
+        $this->payment_amount = "invoice_delivery_changes.payment_amount";
+        $this->payment_type = "invoice_delivery_changes.payment_type";
 
     }
 }
@@ -63,6 +68,7 @@ class SaleChangeDocumentView extends SaleChangeView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
+    public $payment_status = "documents.payment_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
 
@@ -84,6 +90,9 @@ class SaleChangeCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $date_format_issue_date = "";
+    public $payment_amount = 0;
+    public $payment_switch = 0;
+    public $payment_button_text = 'Collection';
 }
 
 class SaleChangeBasicView extends SaleChange {

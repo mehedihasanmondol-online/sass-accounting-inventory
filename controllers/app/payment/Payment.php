@@ -200,6 +200,23 @@ class Payment
             }
 
         }
+        elseif ($this->payment_document_info->type_option == 4){/// delivery change
+            $information_instance = new SaleChange($this->assistant->crud->connection);
+            $information_instance->update_properties($this->document_id_of);
+            $net_payable_amount = $information_instance->get_net_payable_amount();
+            if ($information_instance->payment_type == "collection"){
+                $this->description_text = "Collection";
+            }
+            if ($information_instance->payment_type == "payment"){
+                $this->description_text = "Payment";
+            }
+
+            if ($information_instance->bank_reconciliation){
+                throw new Exception("You have a pending request");
+            }
+
+        }
+
 
 
 
@@ -245,6 +262,12 @@ class Payment
             $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
 
         }
+        elseif ($this->payment_document_info->type_option == 4){/// delivery change
+            $sale_instance = new SaleChange($this->assistant->crud->connection);
+            $sale_instance->paid_amount_increment($this->amount,$this->document_id_of);
+
+        }
+
 
     }
 
@@ -278,6 +301,17 @@ class Payment
         elseif ($this->payment_document_info->type_option == 16){ // receipt payment
             $this->description_text = "Payment";
             $document_element_id = 57;
+        }
+        elseif ($this->payment_document_info->type_option == 4){ // delivery change
+            //// description text was set by payment validation method
+            if ($this->description_text == "Collection"){
+                $document_element_id = 18;
+            }
+            elseif ($this->description_text == "Payment"){
+                $document_element_id = 17;
+            }
+
+
         }
 
 
@@ -316,6 +350,11 @@ class Payment
             $information_instance = new ReceiptPayment($this->assistant->crud->connection);
             $status = $information_instance->assign_payment_status($this->document_id_of);
         }
+        elseif ($this->payment_document_info->type_option == 4){// delivery change
+            $information_instance = new SaleChange($this->assistant->crud->connection);
+            $status = $information_instance->assign_payment_status($this->document_id_of);
+        }
+
 
 
 
@@ -347,6 +386,10 @@ class Payment
         }
         elseif ($this->payment_document_info->type_option == 16){// receipt payment
             $information_instance = new ReceiptPayment($this->assistant->crud->connection);
+            $information_instance->update_reconciliation_status($this->document_id_of,1);
+        }
+        elseif ($this->payment_document_info->type_option == 4){// sale change
+            $information_instance = new SaleChange($this->assistant->crud->connection);
             $information_instance->update_reconciliation_status($this->document_id_of,1);
         }
 
@@ -485,6 +528,10 @@ class Payment
         }
         elseif ($this->payment_document_info->type_option == 16){// receipt payment
             $sale_instance = new ReceiptPayment($this->assistant->crud->connection);
+            $sale_instance->update_reconciliation_status($this->document_id_of,0);
+        }
+        elseif ($this->payment_document_info->type_option == 4){// delivery change
+            $sale_instance = new SaleChange($this->assistant->crud->connection);
             $sale_instance->update_reconciliation_status($this->document_id_of,0);
         }
 

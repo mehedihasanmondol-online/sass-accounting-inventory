@@ -37,6 +37,22 @@ class SaleChange
         $this->assistant = new CommonAssistant($connection);
 
     }
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleChange\Model\SaleChangeView());
+        $sql = "
+        where invoice_delivery_changes.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_delivery_changes",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -101,6 +117,9 @@ class SaleChange
     public function get_basic($document_id){
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
+    public function get_net_payable_amount(){
+        return $this->assistant->number->amount($this->payment_amount - $this->total_paid_amount);
+    }
 
     public function get_change_document($document_id){
 
@@ -161,6 +180,19 @@ class SaleChange
             if ($change_document_custom_property_view->support_images){
                 $change_document_custom_property_view->support_image_available = 1;
             }
+
+            $change_document_custom_property_view->payment_amount = $change_document->payment_amount - $change_document->total_paid_amount;
+            $change_document_custom_property_view->payment_switch = 1;
+            if ($change_document_custom_property_view->payment_amount <= 0){
+                $change_document_custom_property_view->payment_switch = 0;
+            }
+            if ($change_document->payment_type == "collection"){
+                $change_document_custom_property_view->payment_button_text = "Collection";
+            }
+            elseif ($change_document->payment_type == "payment"){
+                $change_document_custom_property_view->payment_button_text = "Payment";
+            }
+
 
 
 
@@ -380,6 +412,7 @@ class SaleChange
             $line_calculation = $this->line_calculation($item);
             $calculated_data['change_in_total'] += $line_calculation['change_in_line_total'];
             $calculated_data['change_out_total'] += $line_calculation['change_out_line_total'];
+
             ///update item fields
             $this->items[$index]['change_in_flat_quantity'] = $line_calculation['change_in_flat_quantity'];
             $this->items[$index]['change_out_flat_quantity'] = $line_calculation['change_out_flat_quantity'];
@@ -395,6 +428,22 @@ class SaleChange
         $round_figure = $number_instance->round($this->net_payable_amount);
         $this->round_amount = $round_figure['round_amount'];
         $this->net_payable_amount = $round_figure['amount'];
+
+        $this->payment_type = "collection";
+        $this->payment_amount = 0;
+
+        /// if net payable amount is positive then company will payment to customer
+        /// if net payable amount is negative then customer will payment to company
+
+        if ($this->net_payable_amount > 0){
+            $this->payment_amount = $this->net_payable_amount;
+            $this->payment_type = "payment";
+        }
+        elseif ($this->net_payable_amount < 0){
+            $this->payment_amount = $this->assistant->number->negative_number($this->net_payable_amount);
+            $this->payment_type = "collection";
+        }
+
 
         return $calculated_data;
     }
@@ -483,7 +532,7 @@ class SaleChange
         $payment_round_amount_account_id = $element_map_instance->get_element_account_id(19,$elements_map);
         $collection_round_amount_account_id = $element_map_instance->get_element_account_id(20,$elements_map);
 
-        //// (-) for customer payment and (+) for company collection
+        //// (-) for customer's payment and (+) for company's collection
 
         foreach ($this->items as $item){
             // change in account entry
@@ -747,5 +796,43 @@ class SaleChange
             $this->change_out_branch_item_ids[] = $item['branch_item_id'];
         }
 
+    }
+
+    public function paid_amount_increment($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_delivery_changes","total_paid_amount = total_paid_amount + :amount where document_id = :document_id",array(
+            ":amount" => $amount,
+            ":document_id" => $document_id
+        ));
+
+    }
+
+    public function assign_payment_status($document_id){
+        $this->update_properties($document_id);
+        $status = 0;
+
+        if ($this->total_paid_amount < $this->payment_amount){
+            if ($this->assistant->number->amount($this->total_paid_amount)){
+                $status = 2;
+            }
+        }
+        elseif ($this->total_paid_amount == $this->payment_amount){
+            $status = 1;
+        }
+
+        (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
+
+        return $status;
+
+    }
+
+    public function update_reconciliation_status($document_id,$status){
+        return $this->assistant->crud->modifier("invoice_delivery_changes","where document_id = :document_id",array(
+            "updates" => array(
+                "bank_reconciliation" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
     }
 }
