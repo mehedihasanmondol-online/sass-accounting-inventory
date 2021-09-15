@@ -60,7 +60,7 @@ let urls = {
     service:{"url":"/service/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     sms:{"url":"/sms/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     manufacture:{"url":"/manufacture/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
-    recognition:{"url":"/recognition/:document_sub_type?/:document_id?/:public_view?/:from_main_db?/:with_delete?","page":"document"},
+    requisition:{"url":"/requisition/:document_sub_type?/:document_id?/:public_view?/:from_main_db?/:with_delete?","page":"document"},
     add_vendor:{"url":"/add-vendor","page":"add-customer-vendor"},
     add_customer:{"url":"/add-customer","page":"add-customer-vendor"},
     add_company:{"url":"/add-company/:referral_token?","page":"add-customer-vendor"},

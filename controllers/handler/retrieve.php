@@ -216,6 +216,11 @@
                     $request_instance = new ReceiptPayment();
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "requisition" and $document_type_option == "stock-in"){
+                    $request_instance = new StockIn();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
 
 
 
@@ -485,6 +490,12 @@
                 $request_instance = new ReceiptPayment();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "stock-in" and $document_type == "requisition"){
+
+                $request_instance = new StockIn();
+                $result = $request_instance->get_stock_in_document($document_id);
+            }
+
 
 
 

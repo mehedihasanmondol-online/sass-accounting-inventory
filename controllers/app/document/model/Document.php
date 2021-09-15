@@ -17,10 +17,9 @@ trait DocumentTrait{
     public $member_id = "";
     public $receiver_id = "";
     public $creator_id = "";
-    public $authorization_status = "";
     public $payment_status = "";
     public $delivery_status = "";
-    public $recognition_status = "";
+    public $requisition_status = "";
     public $check_status = "";
     public $active = "";
     public $time = "";

@@ -146,6 +146,23 @@ class DocumentType
         elseif ($document_type_option_id == 16){
             $result = ( new ReceiptPaymentOption())->options;
         }
+        elseif ($document_type_option_id == 23){
+            $result = ( new ReceiptPaymentOption())->options;
+        }
+        elseif ($document_type_option_id == 12){
+            $result = ( new StockInVoucherOption())->options;
+        }
+        elseif ($document_type_option_id == 13){
+            $result = ( new StockOutVoucherOption())->options;
+        }
+        elseif ($document_type_option_id == 23){
+            $result = ( new StockInVoucherReceiveOption())->options;
+        }
+        elseif ($document_type_option_id == 24){
+            $result = ( new StockOutReceiveVoucherOption())->options;
+        }
+
+
 
         return $result;
     }

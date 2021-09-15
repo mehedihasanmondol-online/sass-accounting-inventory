@@ -259,7 +259,7 @@ altair_documents  = {
 
                         });
                     }
-                    else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage"){
+                    else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage" ||$scope.doc_type === "requisition"){
                         Object.assign(context,{
                             branch_id: Models.logged_branch_id($rootScope),
 
@@ -295,7 +295,7 @@ altair_documents  = {
                     altair_documents.change_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage"){
+                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition"){
                     //
                     altair_documents.append_required_stock_service($http,$scope);
 
@@ -452,7 +452,7 @@ altair_documents  = {
                             });
 
                         }
-                        else if($scope.document_sub_type === "transfer"){
+                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"){
 
                             Models.branch_finder($http,$scope.root,{
                                 element:".from-branch-chooser"

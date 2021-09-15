@@ -17,6 +17,10 @@ class RequisitionType implements DocumentTypeMeta
         $this->add_document_option("Stock in voucher",12,"stock-in",(new StockInVoucherOption())->options);
         $this->add_document_option("Stock out voucher",13,"stock-out",(new StockOutVoucherOption())->options);
 
+        $this->add_document_option("Stock in receive",23,"stock-in-receive",(new StockInVoucherReceiveOption())->options);
+        $this->add_document_option("Stock out receive",24,"stock-out-receive",(new StockOutReceiveVoucherOption())->options);
+
+
     }
 
     function set_document_meta($name, $id,$label)
