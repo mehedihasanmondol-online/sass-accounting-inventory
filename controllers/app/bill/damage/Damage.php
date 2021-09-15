@@ -517,6 +517,8 @@ class Damage
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
                 }
