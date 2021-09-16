@@ -27,7 +27,7 @@ class StockIn
     use StockInTrait;
 }
 
-class requisitionschema implements \ModelInterface {
+class RequisitionSchema implements \ModelInterface {
     use StockInTrait;
     public function get_schema(){
         /// to be continue when available time

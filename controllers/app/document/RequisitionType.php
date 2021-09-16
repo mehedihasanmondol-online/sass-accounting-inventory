@@ -19,6 +19,7 @@ class RequisitionType implements DocumentTypeMeta
 
         $this->add_document_option("Stock in receive",23,"stock-in-receive",(new StockInVoucherReceiveOption())->options);
         $this->add_document_option("Stock out receive",24,"stock-out-receive",(new StockOutReceiveVoucherOption())->options);
+        $this->add_document_option("Stock in draft",25,"stock-in-draft",array());
 
 
     }

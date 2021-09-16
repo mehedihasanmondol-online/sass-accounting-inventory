@@ -943,7 +943,7 @@ class Menu
                 "id" => 143,
                 "menu_name" => "Draft stock in voucher",
                 "parent_id" => 93,
-                "link" => "recognition/stock_recognition_draft",
+                "link" => "requisition/stock-in-draft",
                 "icon" => "<i class='material-icons'>playlist_add_check</i>",
                 "active" => 1,
                 "menu_type" => "single",

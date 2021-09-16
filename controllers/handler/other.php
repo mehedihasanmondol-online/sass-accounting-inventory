@@ -1193,6 +1193,16 @@ class other{
             $request_instance = new ReceiptPayment();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "stock-in" and $document_type == "requisition"){
+            $request_instance = new StockIn();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "stock-out" and $document_type == "requisition"){
+            $request_instance = new StockOut();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
+
 
 
 

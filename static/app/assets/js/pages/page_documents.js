@@ -297,7 +297,7 @@ altair_documents  = {
                 }
                 else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition"){
                     //
-                    altair_documents.append_required_stock_service($http,$scope);
+                    altair_documents.requisition_form_requirement($scope,$http);
 
                 }
                 else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment"){
@@ -454,32 +454,7 @@ altair_documents  = {
                         }
                         else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"){
 
-                            Models.branch_finder($http,$scope.root,{
-                                element:".from-branch-chooser"
-                            });
-                            Models.branch_finder($http,$scope.root,{
-                                element:".branch-chooser",
-                                onInitialize:function (that) {
-                                    that.removeOption(Models.logged_branch_id($scope.root));
-                                }
-                            });
-
-                            let $rootScope = $scope.root;
-                            Models.controller_finder($http,$rootScope,{
-                                element:".sales-person-selectize",
-                                controller_type:'admin',
-                                multiple:true
-                            });
-
                             Models.multiple_image_uploader().init();
-
-                            $('#document_form_append_service_btn').on('click', function (e) {
-                                e.stopImmediatePropagation();
-                                e.preventDefault();
-                                // append service to transfer form
-                                altair_documents.append_required_stock_service($http,$scope);
-
-                            });
 
 
                         }
@@ -1020,6 +995,41 @@ altair_documents  = {
             }
         });
 
+
+    },
+    requisition_form_requirement:function($scope,$http,edit=false){
+        Models.branch_finder($http,$scope.root,{
+            element:".from-branch-chooser"
+        });
+        Models.branch_finder($http,$scope.root,{
+            element:".branch-chooser",
+            onInitialize:function (that) {
+                that.removeOption(Models.logged_branch_id($scope.root));
+            }
+        });
+
+        let $rootScope = $scope.root;
+        Models.controller_finder($http,$rootScope,{
+            element:".sales-person-selectize",
+            controller_type:'admin',
+            multiple:true
+        });
+
+
+        altair_documents.append_required_stock_service($http,$scope,edit);
+        if (edit){
+            let last_item = $(".service-item:nth-last-of-type(1)");
+            last_item.prev("hr").remove();
+            last_item.remove();
+        }
+
+        $('#document_form_append_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to transfer form
+            altair_documents.append_required_stock_service($http,$scope,edit);
+
+        });
 
     },
     return_form_requirement:function($scope,$http){
@@ -1628,9 +1638,7 @@ altair_documents  = {
                 if ($scope.document_sub_type === "delivery_challan"){
                     document_data.coordinators = [];
                 }
-                else if ($scope.document_sub_type === "draft" || $scope.document_sub_type === "stock_recognition_draft"){
-                    document_data.issue_date = moment(document_data.issue_date).format("YYYY-MM-DD");
-                }
+
                 altair_md.card_show_hide($document_card, insert_form, function () {
                     show_form(function () {
                         altair_documents.document_enable();
@@ -1641,7 +1649,7 @@ altair_documents  = {
 
                         //// don't joint above condition
 
-                        if ($scope.document_sub_type == 'sale' || $scope.document_sub_type == 'purchase' || $scope.document_sub_type == 'transfer'){
+                        if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'transfer'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",
@@ -1693,44 +1701,9 @@ altair_documents  = {
                             });
 
                         }
-                        else if($scope.document_sub_type === "stock_recognition_draft"){
-                            altair_documents.invoice_bill_form_requirement($scope,$http,true);
-                            Models.custom_selectize(".branch-chooser",{
-                                onInitialize:function () {
-                                    let that = this;
-                                    Models.get_branches($http,$scope.root,function (data) {
-                                        let logged_branch_id = Models.logged_branch_id($scope.root);
-                                        for (let branch of data){
-                                            if (branch.branch_id === logged_branch_id){
-                                                that.addOption({
-                                                    label: branch.name,
-                                                    value:branch.branch_id,
-                                                    address:branch.address,
-                                                });
 
-                                            }
-                                        }
-                                        that.setValue($(that.$input).attr("data-default-value"));
-                                    });
-                                },
-                                render: {
-                                    option: function(data, escape) {
-                                        return  '<div class="option">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    },
-                                    item: function(data, escape) {
-                                        return '<div class="item">' +
-                                            '' + escape(data.label) +
-                                            '<span class="uk-display-block select-option-extra">' + escape(data.address) + '</span>' +
-                                            '</div>';
-                                    }
-                                },
-
-                            });
-
-
+                        else if($scope.document_sub_type === "stock-in-draft"){
+                            altair_documents.requisition_form_requirement($scope,$http,true);
                         }
 
                         if (!Models.fast_sale_mode()){

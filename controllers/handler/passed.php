@@ -138,6 +138,11 @@
             $request_instance = new SaleDraft();
             return $request_instance->add()->conclusion();
         }
+        function add_requisition_draft(){
+            $request_instance = new StockInDraft();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
         function invoice_customization(){

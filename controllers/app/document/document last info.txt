@@ -1,6 +1,6 @@
 Last id information
 
 document type: 7
-document type option: 24
+document type option: 25
 document element: 69
 

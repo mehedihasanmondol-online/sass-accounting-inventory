@@ -158,6 +158,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/requisition.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "requisition",
+                                        option:"stock-in-draft",
+                                        resource_url:'templates/app/pages/parts/requisition-draft.html',
+                                        add_button:true,
+                                    },
+
 
 
                                 ];
@@ -1033,27 +1040,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end cash sales condition
 
                                         /// add recognition
-                                        else if ($scope.document_sub_type === "stock_recognition" || $scope.document_sub_type === "stock_out_recognition"){
+                                        else if ($scope.doc_type === 'requisition'){
                                             let logged_user_type = Models.logged_user_type($rootScope);
-                                            let worker_id = null;
-                                            /// check then new customer / vendor data saved
-                                            let user_selectize = $(".user-selector").get(0).selectize;
-                                            let selected_value = user_selectize.getValue();
-                                            if (selected_value !== ""){
-                                                let user_options = Models.get_list_from_selectize(user_selectize);
-                                                let user_filter_keys = {
-                                                    value: selected_value
-                                                };
-                                                let filter_user = Models.filter_in_array(user_options,user_filter_keys);
-                                                if (filter_user){
-                                                    let user_label = filter_user.label;
-                                                    if (user_label === selected_value){
-                                                        Models.notify("Save new user data first");
-                                                        return ;
-                                                    }
-                                                }
-                                            }
-
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
@@ -1066,9 +1054,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (!document_save_process) {
                                                 document_save_process = 1;
 
-                                                let function_name = "add_stock_recognition";
+                                                let function_name = "add_requisition";
                                                 if (button_name === "save_draft"){
-                                                    function_name = "add_stock_recognition_draft";
+                                                    function_name = "add_requisition_draft";
                                                 }
 
                                                 Models.request_sender($http, "post", function_name, function (data) {
@@ -1282,44 +1270,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         }
                                         // end transfer bill condition
-                                        // start requisition condition
-                                        else if($scope.doc_type === "requisition"){
-                                            let other = {
-                                                form_name:$(this).closest("form"),
-                                                data:{
-                                                    type_option:$scope.document_sub_type,
-                                                    document_type:$scope.doc_type
-                                                }
-                                            };
-                                            if (!document_save_process) {
-                                                document_save_process = 1;
-                                                Models.request_sender($http,"post","add_requisition",function (data) {
-                                                    document_save_process = 0;
-                                                    if (data.status){
-                                                        $scope.initial_current_date = moment().format("YYYY-MM-DD");
-
-                                                        let new_document_data = data.data;
-                                                        $scope.rows.unshift(new_document_data);
-                                                        $timeout(function () {
-                                                            if (button_name === "save"){
-                                                                altair_documents.open_document($http,$scope);
-                                                            }
-                                                            else{
-                                                                $("#document_add").click();
-                                                            }
-
-                                                        });
-                                                        /// update stock by last stock updates from response data
-                                                        Models.update_stocks($rootScope,data.stock_updates);
-                                                    }
-
-                                                },[],other);
-
-                                            }
-
-                                        }
-                                        // end requisition condition
-
 
                                         else if($scope.doc_type === "receipt"){
                                             let other = {
@@ -1503,6 +1453,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         }
+
                                         /// edit stock recognition draft
                                         else if ($scope.document_sub_type === "stock_recognition_draft"){
                                             let edit_data = $('#document_edit_form').data();
