@@ -18,12 +18,15 @@ trait StockInItemTrait{
     public $rate = "";
     public $line_total = "";
     public $grand_line_total = "";
+    public $delivered_quantity = "";
+    public $delivered_unit_id = "";
 }
 
 class StockInItem
 {
     use StockInItemTrait;
 }
+
 class StockInItemSchema implements \ModelInterface {
     use StockInItemTrait;
     public function get_schema(){
@@ -51,6 +54,7 @@ class StockInItemView extends StockInItem {
 class StockInItemDocumentView extends StockInItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
+    public $delivered_unit_name = "delivered_unit.unit_name delivered_unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
     public $bangla_item_name = "items.bangla_item_name";
@@ -67,6 +71,8 @@ class StockInItemDocumentView extends StockInItem {
         $this->rate = "requisition_items.rate";
         $this->line_total = "requisition_items.line_total";
         $this->grand_line_total = "requisition_items.grand_line_total";
+        $this->delivered_quantity = "requisition_items.delivered_quantity";
+        $this->delivered_unit_id = "requisition_items.delivered_unit_id";
     }
 }
 

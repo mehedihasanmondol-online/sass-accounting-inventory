@@ -14,10 +14,15 @@ class DocumentStatusDefinition
     public $delivery_status = array(
         "Undelivered","Delivered","Partial delivered","Canceled"
     );
+    public $requisition_status = array(
+        "Pending","Done","Canceled"
+    );
+
 
     function get_status_list(){
         return array(
             "payment" => $this->payment_status,
+            "requisition" => $this->requisition_status,
             "delivery" => $this->delivery_status
         );
     }
@@ -29,5 +34,9 @@ class DocumentStatusDefinition
     public function get_delivery_status($status_code){
         return $this->delivery_status[$status_code] ?? '';
     }
+    public function get_requisition_status($status_code){
+        return $this->requisition_status[$status_code] ?? '';
+    }
+
 
 }

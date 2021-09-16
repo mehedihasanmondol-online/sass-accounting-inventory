@@ -1853,17 +1853,17 @@ Models.payment_status_class = function(status_label){
     }
     return result;
 };
-
-Models.recognition_status_class = function(status_label){
+Models.requisition_status_class = function(status_label){
     let result = "uk-badge-danger";
-    if (status_label === "done"){
+    if (status_label == "1"){
         result = "uk-badge-success";
     }
-    else if(status_label === "canceled"){
+    else if(status_label == 2){
         result = "uk-badge-warning";
     }
     return result;
 };
+
 
 Models.delivery_status_class = function(status_code){
     let result = "uk-badge-danger";
@@ -1894,11 +1894,18 @@ Models.get_payment_status = function($rootScope,status_code){
     list = list.payment || [];
     return list[status_code] || '';
 };
+Models.get_requisition_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    list = list.requisition || [];
+    return list[status_code] || '';
+};
+
 Models.get_delivery_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
     list = list.delivery || [];
     return list[status_code] || '';
 };
+
 
 
 Models.remove_badge_class = function(element){

@@ -184,6 +184,17 @@ class Document
             )
         ));
     }
+    public function update_requisition_status($document_id,$status){
+        return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(
+            "updates" => array(
+                "requisition_status" => $status
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
 
     public function delete($document_id){
         $this->update_properties($document_id);

@@ -622,6 +622,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SimpleXLSX' => __DIR__ . '/..' . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
         'StockIn' => __DIR__ . '/../..' . '/../app/requisition/stock-in/StockIn.php',
         'StockInItem' => __DIR__ . '/../..' . '/../app/requisition/stock-in/StockInItem.php',
+        'StockInStatusUpdate' => __DIR__ . '/../..' . '/../app/requisition/stock-in/StockInStatusUpdate.php',
         'StockInVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',
         'StockInVoucherReceiveOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockInReceiveVoucherOption.php',
         'StockOutReceiveVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockOutReceiveVoucherOption.php',

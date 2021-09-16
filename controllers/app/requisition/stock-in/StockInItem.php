@@ -30,6 +30,7 @@ class StockInItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = requisition_items.unit_id  
+        left join item_units as delivered_unit on delivered_unit.id = requisition_items.delivered_unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join documents on documents.document_id = requisition_items.document_id 
         where requisition_items.document_id = :document_id";
@@ -51,6 +52,7 @@ class StockInItem
             }
             $requisition_document_item->flat_quantity = $this->assistant->number->amount($requisition_document_item->flat_quantity);
             $requisition_document_item->quantity = $this->assistant->number->amount($requisition_document_item->quantity);
+            $requisition_document_item->delivered_quantity = $this->assistant->number->amount($requisition_document_item->delivered_quantity);
 
             $requisition_document_item->rate = $this->assistant->number->amount($requisition_document_item->rate,2);
             $requisition_document_item->line_total = $this->assistant->number->amount($requisition_document_item->line_total,2);
@@ -60,8 +62,22 @@ class StockInItem
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\StockInItem\Model\StockInItemDocumentView(),$requisition_document_item));
 
         }
+
         return $result;
 
+    }
+
+    public function update_delivered_quantity($branch_item_id,$document_id,$quantity,$unit_id){
+        return $this->assistant->crud->modifier("requisition_items","where branch_item_id = :branch_item_id and document_id = :document_id",array(
+            "updates" => array(
+                "delivered_quantity" => $quantity,
+                "delivered_unit_id" => $unit_id,
+            ),
+            "condition_data" => array(
+                ":branch_item_id" => $branch_item_id,
+                ":document_id" => $document_id
+            )
+        ));
     }
 
 }

@@ -101,6 +101,7 @@
 
 
 
+
         function edit_branch(){
             $request_instance = new Branch();
             return $request_instance->update()->conclusion();
@@ -131,6 +132,24 @@
 
             return $result;
         }
+
+        function change_stock_recognition_status(){
+            $result = array();
+            $document_type = $_REQUEST['document_type'] ?? '';
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+
+            if ($document_type_option == "stock-in"){
+                $request_instance = new StockInStatusUpdate();
+                $result = $request_instance->update()->conclusion();
+            }
+            elseif ($document_type_option == "purchase"){
+                $request_instance = new Purchase();
+                $result = $request_instance->edit()->conclusion();
+            }
+
+            return $result;
+        }
+
         function edit_receipt(){
             $result = array();
             $document_type = $_REQUEST['document_type'] ?? '';

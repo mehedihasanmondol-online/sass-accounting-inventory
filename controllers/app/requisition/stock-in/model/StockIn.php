@@ -65,6 +65,7 @@ class StockInDocumentView extends StockInView {
     public $receive_member_id = "receive_document.member_id as receive_member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
+    public $requisition_status = "documents.requisition_status";
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type_option document_type_option";
 
@@ -102,6 +103,7 @@ class StockInDocumentCustomPropertyView{
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;
+    public $status_update_switch = 0;
     public $date_format_issue_date = "";
     public $activities = array();
 }
@@ -113,6 +115,7 @@ class StockInBasicView extends StockIn {
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";
+    public $requisition_status = "documents.requisition_status";
     public $type_option = "documents.type_option";
     public function __construct()
     {

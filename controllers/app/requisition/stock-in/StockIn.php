@@ -127,6 +127,10 @@ class StockIn
             if ($requisition_document_custom_property_view->support_images){
                 $requisition_document_custom_property_view->support_image_available = 1;
             }
+//            if ($this->document_type_option_id == 23){
+            if (true){
+                $requisition_document_custom_property_view->status_update_switch = 1;
+            }
 
         }
 
@@ -211,11 +215,13 @@ class StockIn
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['document_requisition_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
+            $debugger->data['document_requisition_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -477,8 +483,6 @@ class StockIn
         return $accounts_manager_instance->execute();
     }
 
-
-
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
@@ -587,31 +591,6 @@ class StockIn
 
                 // save coordinators record
                 $this->save_coordinators();
-
-
-                /// save financial accounts entries
-                $generate_accounts = $this->generate_financial_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                /// save stock accounts entries
-                $generate_accounts = $this->generate_stock_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                /// save receive financial accounts entries
-                $generate_accounts = $this->generate_receive_financial_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                /// save receive stock accounts entries
-                $generate_accounts = $this->generate_receive_stock_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
 
                 $this->save_activity($this->document_id,"add");
 

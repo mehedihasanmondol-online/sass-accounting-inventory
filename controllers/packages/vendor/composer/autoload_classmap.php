@@ -483,6 +483,7 @@ return array(
     'SimpleXLSX' => $vendorDir . '/shuchkin/simplexlsx/src/SimpleXLSX.php',
     'StockIn' => $baseDir . '/../app/requisition/stock-in/StockIn.php',
     'StockInItem' => $baseDir . '/../app/requisition/stock-in/StockInItem.php',
+    'StockInStatusUpdate' => $baseDir . '/../app/requisition/stock-in/StockInStatusUpdate.php',
     'StockInVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',
     'StockInVoucherReceiveOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockInReceiveVoucherOption.php',
     'StockOutReceiveVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockOutReceiveVoucherOption.php',
