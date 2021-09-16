@@ -161,17 +161,19 @@ class StockIn
         $columns = $this->assistant->crud->columns_by_model(new App\StockIn\Model\StockInBasicView());
 
         $sql = "left join documents on documents.document_id = requisitions.document_id ";
-        if ($this->document_type_option_id == 23){
+        if ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
             $columns = $this->assistant->crud->columns_by_model(new App\StockIn\Model\ReceiveBasicView());
             $sql .= "left join branches on branches.branch_id = documents.branch_id ";
 
         }
         $sql .= "left join documents as receive_document on receive_document.document_id = requisitions.receive_document_id 
         left join branches as receive_branch on receive_branch.branch_id = receive_document.branch_id 
-        where documents.active != :delete  ";
+        where documents.active != :delete and documents.type_option = :type_option ";
+
 
         $data = array(
             ":delete" => 2,
+            ":type_option" => $this->document_type_option_id,
             ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
@@ -179,13 +181,20 @@ class StockIn
             $data[':document_id'] = $document_id;
         }
 
-        if ($this->document_type_option_id == 12){
+        if ($this->document_type_option_id == 12 || $this->document_type_option_id == 13){
             $sql .= ' and documents.branch_id = :branch_id ';
 
         }
-        elseif ($this->document_type_option_id == 23){
+        elseif ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
             $sql .= ' and receive_document.branch_id = :branch_id ';
         }
+        if ($this->document_type_option_id == 23){
+            $data[':type_option'] = 12;
+        }
+        if ($this->document_type_option_id == 24){
+            $data[':type_option'] = 13;
+        }
+
 
 
         if ($search_keyword){

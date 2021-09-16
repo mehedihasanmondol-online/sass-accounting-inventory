@@ -142,9 +142,9 @@
                 $request_instance = new StockInStatusUpdate();
                 $result = $request_instance->update()->conclusion();
             }
-            elseif ($document_type_option == "purchase"){
-                $request_instance = new Purchase();
-                $result = $request_instance->edit()->conclusion();
+            elseif ($document_type_option == "stock-out"){
+                $request_instance = new StockOutStatusUpdate();
+                $result = $request_instance->update()->conclusion();
             }
 
             return $result;

@@ -119,8 +119,8 @@
                 $request_instance = new StockIn();
                 $result = $request_instance->add()->conclusion();
             }
-            elseif ($document_type_option == "payment"){
-                $request_instance = new ReceiptPayment();
+            elseif ($document_type_option == "stock-out"){
+                $request_instance = new StockOut();
                 $result = $request_instance->add()->conclusion();
             }
 
