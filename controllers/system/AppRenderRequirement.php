@@ -85,6 +85,9 @@ class AppRenderRequirement
         if ($last_update_instance->value){
             $this->assistant->client->set_logged_branch($last_update_instance->value);
         }
+        else if($this->branches){
+            $this->assistant->client->set_logged_branch($this->branches[0]['branch_id']);
+        }
 
         if (!$this->logged_user){
             $this->assistant->client->unset_logged_branch();
