@@ -391,7 +391,8 @@
     <form action="" class="uk-form-stacked edit-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                <i class="md-icon material-icons">&#xE161;</i>
+                <a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons md-icon">delete_forever</i></a>
+
             </div>
             <h4 class="document-heading">Edit {{document_type_option_name}} {{member_id}}</h4>
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>

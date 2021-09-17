@@ -3,6 +3,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
     $scope.loading = true;
     $scope.load_status = 0;
     $scope.page_permission = 1;
+    $location.path('invoice/sale');
     Models.get_basic_info($http,$rootScope,function () {
 
         if (!Models.logged_user_id($rootScope)){

@@ -565,7 +565,7 @@ class other{
 
         $db_schema = $common->get_db_tables_schema($common->connection);
         $truncate_tables = array();
-        $exclude_tables = array("accounts_default_map","accounts_heads","accounts_head_map","accounts_maps","accounts_mask","business_categories",
+        $exclude_tables = array("accounts_default_map","accounts_heads","accounts_head_map","accounts_mask","business_categories",
             "last_updates","primary_accounts","profiles","secondary_accounts","settings","system_designers","document_elements_in_accounts"
         );
         foreach ($db_schema as $table){
@@ -1199,6 +1199,10 @@ class other{
         }
         elseif ($document_sub_type == "stock-out" and $document_type == "requisition"){
             $request_instance = new StockOut();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "stock-in-draft" and $document_type == "requisition"){
+            $request_instance = new StockInDraft();
             $result = $request_instance->delete($document_id)->conclusion();
         }
 
