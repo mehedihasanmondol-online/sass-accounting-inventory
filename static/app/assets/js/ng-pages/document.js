@@ -1040,7 +1040,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// end cash sales condition
 
                                         /// add recognition
-                                        else if ($scope.doc_type === 'requisition'){
+                                        else if ($scope.doc_type === 'requisition' && $scope.document_sub_type !== 'stock-in-draft'){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let other = {
                                                 form_name:$(this).closest("form"),
@@ -1094,6 +1094,45 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
                                         }
                                         /// end recognition condition
+
+                                        /// add requisition draft
+                                        else if ($scope.doc_type === 'requisition' && $scope.document_sub_type === 'stock-in-draft'){
+                                            let logged_user_type = Models.logged_user_type($rootScope);
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type
+                                                }
+                                            };
+
+                                            $scope.rootScope = $rootScope;
+                                            if (!document_save_process) {
+                                                document_save_process = 1;
+                                                Models.request_sender($http, "post", "add_requisition_draft", function (data) {
+                                                    document_save_process = 0;
+                                                    if (data.status) {
+                                                        let new_document_data = data.data;
+                                                        $scope.rows.unshift(new_document_data);
+                                                        $timeout(function () {
+                                                            if (button_name === "save") {
+                                                                altair_documents.open_document($http, $scope);
+                                                            }
+                                                            else {
+                                                                $("#document_add").click();
+                                                            }
+
+                                                        });
+
+
+                                                    }
+                                                    // console.log(data);
+
+                                                }, [], other, $scope);
+                                            }
+                                        }
+                                        /// end recognition condition
+
 
                                         /// add damage out
                                         else if ($scope.document_sub_type === "damage"){
@@ -1455,35 +1494,18 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit stock recognition draft
-                                        else if ($scope.document_sub_type === "stock_recognition_draft"){
+                                        else if ($scope.document_sub_type === "stock-in-draft"){
                                             let edit_data = $('#document_edit_form').data();
                                             let document_id = edit_data.document_id;
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
-                                            /// check then new customer / vendor data saved
-                                            let user_selectize = $(".user-selector").get(0).selectize;
-                                            let selected_value = user_selectize.getValue();
-                                            if (selected_value !== ""){
-                                                let user_options = Models.get_list_from_selectize(user_selectize);
-                                                let user_filter_keys = {
-                                                    value: selected_value
-                                                };
-                                                let filter_user = Models.filter_in_array(user_options,user_filter_keys);
-                                                if (filter_user){
-                                                    let user_label = filter_user.label;
-                                                    if (user_label === selected_value){
-                                                        Models.notify("Save new user data first");
-                                                        return ;
-                                                    }
-                                                }
-                                            }
+
 
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     document_type:$scope.doc_type,
-                                                    document_row_id:edit_data.document_row_id,
                                                     document_id:edit_data.document_id,
                                                 }
                                             };
@@ -1492,7 +1514,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (!document_save_process) {
                                                 document_save_process = 1;
 
-                                                let function_name = "edit_stock_recognition_draft";
+                                                let function_name = "edit_stock_in_draft";
                                                 let send_type = "update";
                                                 if (button_name === "save_stock_in"){
                                                     function_name = "draft_to_stock_in";

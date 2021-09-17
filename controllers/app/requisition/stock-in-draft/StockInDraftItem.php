@@ -66,5 +66,10 @@ class StockInDraftItem
         return $result;
 
     }
+    public function remove_stock_in_draft_items($document_id){
+        return $this->assistant->crud->deleter("requisition_draft_items","where document_id = :document_id",array(
+            ":document_id" => $document_id
+        ));
+    }
 
 }

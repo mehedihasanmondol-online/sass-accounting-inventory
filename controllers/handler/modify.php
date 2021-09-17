@@ -171,6 +171,12 @@
             $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
         }
+
+        function edit_stock_in_draft(){
+            $request_instance = new StockInDraftEdit();
+            return $request_instance->edit()->conclusion();
+        }
+
         function edit_transfer(){
             $request_instance = new Transfer();
             return $request_instance->edit()->conclusion();

@@ -180,6 +180,12 @@
             return $request_instance->draft_to_sale()->conclusion();
         }
 
+        function draft_to_stock_in(){
+            $request_instance = new StockInClone();
+            return $request_instance->draft_to_stock_in()->conclusion();
+        }
+
+
         function item_promotion_adjustment(){
             $request_instance = new PromotionRule();
             return $request_instance->promotion_assign()->conclusion();

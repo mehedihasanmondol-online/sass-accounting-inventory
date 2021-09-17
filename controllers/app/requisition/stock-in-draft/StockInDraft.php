@@ -158,13 +158,9 @@ class StockInDraft extends StockIn
         $columns = $this->assistant->crud->columns_by_model(new App\StockInDraft\Model\StockInDraftBasicView());
 
         $sql = "left join documents on documents.document_id = requisition_drafts.document_id ";
-//        if ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
-//            $columns = $this->assistant->crud->columns_by_model(new App\StockInDraft\Model\ReceiveBasicView());
-//            $sql .= "left join branches on branches.branch_id = documents.branch_id ";
-//
-//        }
+
         $sql .= "left join documents as receive_document on receive_document.document_id = requisition_drafts.receive_document_id 
-        left join branches as receive_branch on receive_branch.branch_id = receive_document.branch_id 
+        left join branches as receive_branch on requisition_drafts.receive_branch_id = receive_branch.branch_id 
         where documents.active != :delete and documents.branch_id = :branch_id ";
 
 
@@ -304,5 +300,32 @@ class StockInDraft extends StockIn
         }
 
         return $debugger_instance;
+    }
+
+    public function delete($document_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($document_id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->delete($document_id);
+                $this->save_activity($document_id,"delete");
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
     }
 }
