@@ -92,6 +92,7 @@ class AppRenderRequirement
         if (!$this->logged_user){
             $this->assistant->client->unset_logged_branch();
         }
+
         $this->logged_branch_id = $this->assistant->client->logged_branch_id();
 
         if ($this->logged_branch_id){

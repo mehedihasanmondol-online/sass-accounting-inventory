@@ -288,6 +288,19 @@ class BranchItem
         $increment_instance->quantity = $this->quantity;
         $increment_instance->flat_quantity = $this->flat_quantity;
         $increment_instance->create();
+
+
+    }
+
+    public function document_base_stock_add(){
+        $document_base_stock_instance = new DocumentBaseStock($this->assistant->crud->connection);
+        $document_base_stock_instance->branch_item_id = $this->branch_item_id;
+        $document_base_stock_instance->rate = $this->rate;
+        $document_base_stock_instance->stock = $this->flat_quantity;
+        $document_base_stock_instance->active = 1;
+        $document_base_stock_instance->document_id = $this->document_id;
+        $document_base_stock_instance->create();
+
     }
 
 
@@ -337,6 +350,7 @@ class BranchItem
 
                 $this->generate_accounts();
                 $this->save_increment_data();
+                $this->document_base_stock_add();
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
