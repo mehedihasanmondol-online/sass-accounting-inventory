@@ -14,8 +14,9 @@ class AccountsRegistryMeta
     public $description = "";
     public $amount = "";
     public $document_element_id = "";
+    public $subjective_amount = "";
 
-    public function __construct($account_id,$document_element_id,$source,$amount,$description,$advance_source="")
+    public function __construct($account_id,$document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0)
     {
         $this->account_id = $account_id;
         $this->source = $source;
@@ -23,6 +24,7 @@ class AccountsRegistryMeta
         $this->amount = $amount;
         $this->description = $description;
         $this->document_element_id = $document_element_id;
+        $this->subjective_amount = $subjective_amount;
     }
     public function get_meta(){
         return get_object_vars($this);

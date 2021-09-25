@@ -38,8 +38,11 @@ class AccountsManager
         $this->business_type_id = $business_type_id;
     }
 
-    public function add_registry($account_id,$document_element_id,$source,$amount,$description,$advance_source=""){
-        $this->registries[] = (new AccountsRegistryMeta($account_id,$document_element_id,$source,$amount,$description,$advance_source))->get_meta();
+    public function add_registry($account_id,$document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0){
+        /// subjection amount ex:
+        /// document base stock item rate
+        /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
+        $this->registries[] = (new AccountsRegistryMeta($account_id,$document_element_id,$source,$amount,$description,$advance_source,$subjective_amount))->get_meta();
     }
 
     public function get_process_helping_data(){
@@ -79,6 +82,13 @@ class AccountsManager
         $maps = $account_head_map_instance->get_accounts_head_maps($this->account_ids,$this->document_type_option_id,$this->document_element_ids)->data;
 
 
+        /// document base stock action perform also need this place for optimization
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
+        $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+        $id_information = new IdInformation();
+        $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
+
         foreach ($this->registries as $registry){
             $map = $array_instance->query_in_array($maps,array(
                 "account_id" => $registry['account_id'],
@@ -106,6 +116,17 @@ class AccountsManager
                 ))->get_meta();
                 $this->account_ids[] = $map['adjustment_account_id'];
                 $this->transaction_methods[] = $map['transaction_method'];
+
+                if ($registry['source']){
+                    if ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'debit'){
+                        $document_base_stock_instance->branch_item_id = $registry['source'];
+                        $document_base_stock_instance->rate = $registry['subjective_amount'];
+                        $document_base_stock_instance->stock = $registry['amount'];
+                        $document_base_stock_instance->document_id = $this->document_id;
+                        $document_base_stock_instance->active = 1;
+                        $document_base_stock_instance->create();
+                    }
+                }
 
             }
 

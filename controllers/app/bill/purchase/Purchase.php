@@ -527,21 +527,6 @@ class Purchase
         return true;
     }
 
-    public function document_base_stock_add(){
-        $document_base_stock_instance = new DocumentBaseStock($this->assistant->crud->connection);
-        $document_base_stock_instance->document_id = $this->document_id;
-        foreach ($this->items as $item){
-            $document_base_stock_instance->branch_item_id = $item['branch_item_id'];
-            $document_base_stock_instance->rate = $item['rate'];
-            $document_base_stock_instance->stock = $item['flat_quantity'];
-            $document_base_stock_instance->active = 1;
-            $document_base_stock_instance->create();
-        }
-
-
-    }
-
-
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         foreach ($this->sales_coordinator_ids as $coordinator_id){
