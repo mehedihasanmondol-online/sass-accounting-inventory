@@ -502,7 +502,7 @@ class Purchase
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
 
         }
 

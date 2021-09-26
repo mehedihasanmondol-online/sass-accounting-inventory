@@ -10,6 +10,7 @@ namespace App\DocumentBaseStock\Model;
 
 trait DocumentBaseStockTrait{
     public $id = "";
+    public $branch_id = "";
     public $document_id = "";
     public $branch_item_id = "";
     public $stock = "";
@@ -43,10 +44,10 @@ class DocumentBaseStockView {
 
     public function __construct()
     {
-        $this->branch_item_id = "branch_items.branch_item_id";
-        $this->document_id = "branch_items.document_id";
-        $this->stock = "branch_items.stock";
-        $this->rate = "branch_items.rate";
+        $this->id = "document_base_stocks.id";
+        $this->branch_item_id = "document_base_stocks.branch_item_id";
+        $this->stock = "document_base_stocks.stock";
+        $this->rate = "document_base_stocks.rate";
 
     }
 }

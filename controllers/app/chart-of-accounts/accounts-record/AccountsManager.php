@@ -26,6 +26,7 @@ class AccountsManager
 
     public $accounts_entries = array();
     public $time ;
+    public $document_base_stock_update_instance;
 
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
     {
@@ -36,6 +37,9 @@ class AccountsManager
         $this->branch_id = $branch_id;
         $this->document_type_option_id  = $document_type_option_id;
         $this->business_type_id = $business_type_id;
+
+
+        $this->document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$this->branch_id);
     }
 
     public function add_registry($account_id,$document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0){
@@ -89,6 +93,7 @@ class AccountsManager
         $id_information = new IdInformation();
         $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
 
+
         foreach ($this->registries as $registry){
             $map = $array_instance->query_in_array($maps,array(
                 "account_id" => $registry['account_id'],
@@ -123,9 +128,15 @@ class AccountsManager
                         $document_base_stock_instance->rate = $registry['subjective_amount'];
                         $document_base_stock_instance->stock = $registry['amount'];
                         $document_base_stock_instance->document_id = $this->document_id;
+                        $document_base_stock_instance->branch_id = $this->branch_id;
                         $document_base_stock_instance->active = 1;
                         $document_base_stock_instance->create();
                     }
+
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'credit'){
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
+                    }
+
                 }
 
             }
@@ -134,6 +145,85 @@ class AccountsManager
         }
         $this->account_ids = array_unique($this->account_ids);
         $this->transaction_methods = array_unique($this->transaction_methods);
+    }
+
+    public function cogs_data_prepare(){
+        $array_instance = new ArrayAction();
+        $this->document_base_stock_update_instance->sync_stocks();
+        if ($this->document_base_stock_update_instance->sync_data){
+            foreach ($array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
+                $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
+                    "branch_item_id" => $item['branch_item_id']
+                ),true);
+                $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
+
+
+                $have_pending = 0;
+                foreach ($items as $dc_item){
+                    if ($dc_item['stock'] >= $item['expected_amount']){
+                        $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                            "id" => $dc_item['id'],
+                            "amount" => $item['expected_amount']
+                        );
+                        $item['expected_amount'] = 0;
+
+                        $have_pending = 0;
+
+                        $this->document_base_stock_update_instance->total_adjusted++;
+
+
+
+                    }
+                    else{
+                        $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
+
+                        $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                            "id" => $dc_item['id'],
+                            "amount" => $dc_item['stock']
+                        );
+                        $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
+
+                        $have_pending = 1;
+
+                    }
+
+                    if (!$have_pending){
+                        break;
+                    }
+                }
+
+
+            }
+        }
+
+        
+
+    }
+
+    public function cogs_document_base_stock_adjustment(){
+        $total_item = count($this->document_base_stock_update_instance->sync_data);
+        if ($total_item){
+            while (true){
+                $this->cogs_data_prepare();
+                $this->document_base_stock_update_instance->loop++;
+
+                if ( $total_item == $this->document_base_stock_update_instance->total_adjusted){
+                    break;
+                }
+                if ($this->document_base_stock_update_instance->max_loop == $this->document_base_stock_update_instance->loop){
+                    break;
+                }
+
+            }
+
+            if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
+                throw new Exception("Document base stock doesn't match");
+            }
+
+            $this->document_base_stock_update_instance->update();
+        }
+
+
     }
 
     public function insert_accounts(){
@@ -406,6 +496,7 @@ class AccountsManager
         $this->prepare_accounts_data();
         new MysqlTransaction(function ($transaction) use(&$debugger){
             $this->insert_accounts();
+            $this->cogs_document_base_stock_adjustment();
             $this->assign_accounts_last_updates();
             $this->change_accounts_last_updates();
             $this->insert_accounts_ending_balances();

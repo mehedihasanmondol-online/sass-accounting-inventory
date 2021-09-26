@@ -535,6 +535,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Device' => __DIR__ . '/../..' . '/../record/Device.php',
         'Document' => __DIR__ . '/../..' . '/../app/document/Document.php',
         'DocumentBaseStock' => __DIR__ . '/../..' . '/../app/item/document-base-stock/DocumentBaseStock.php',
+        'DocumentBaseStockUpdate' => __DIR__ . '/../..' . '/../app/item/document-base-stock/DocumentBaseStockUpdate.php',
         'DocumentElementMeta' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentElementMetaCreator' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentElementMetaTrait' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',

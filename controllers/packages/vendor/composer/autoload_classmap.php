@@ -396,6 +396,7 @@ return array(
     'Device' => $baseDir . '/../record/Device.php',
     'Document' => $baseDir . '/../app/document/Document.php',
     'DocumentBaseStock' => $baseDir . '/../app/item/document-base-stock/DocumentBaseStock.php',
+    'DocumentBaseStockUpdate' => $baseDir . '/../app/item/document-base-stock/DocumentBaseStockUpdate.php',
     'DocumentElementMeta' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentElementMetaCreator' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentElementMetaTrait' => $baseDir . '/../interface/DocumentTypeMeta.php',

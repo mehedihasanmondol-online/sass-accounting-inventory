@@ -332,10 +332,10 @@ class DeliveryChallan
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$item['name'],$item['branch_item_id'],$item['rate']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
-                $accounts_manager_instance->add_registry($bonus_stock_item_account_id,63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$item['name'],$item['branch_item_id']);
+                $accounts_manager_instance->add_registry($bonus_stock_item_account_id,63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$item['name'],$item['branch_item_id'],$item['rate']);
             }
         }
 

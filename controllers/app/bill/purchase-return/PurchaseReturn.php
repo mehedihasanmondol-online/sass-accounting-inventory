@@ -369,7 +369,7 @@ class PurchaseReturn
 
         foreach ($this->items as $item){
             /// stock item account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$item['name'],$item['branch_item_id'],$item['rate']);
 
         }
 

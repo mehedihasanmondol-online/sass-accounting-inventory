@@ -497,7 +497,7 @@ class Transfer
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,36,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,36,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
 
         }
 
@@ -515,7 +515,7 @@ class Transfer
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
 
         }
 

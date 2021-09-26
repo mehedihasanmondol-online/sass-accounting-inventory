@@ -568,9 +568,9 @@ class SaleChange
 
         foreach ($this->items as $item){
             /// in stock account entry
-            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['rate']);
             // out stock account entry
-            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['rate']);
 
         }
 

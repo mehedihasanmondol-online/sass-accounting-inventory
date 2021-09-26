@@ -45,7 +45,7 @@ class SaleCustomization
             $sale_data = $sale_instance->get_sale_document($this->document_id);
             $customization_switch = $sale_data['customization'] ?? 0;
             if (!$customization_switch){
-                $debugger_instance->add_message('Customization has been off');
+//                $debugger_instance->add_message('Customization has been off');
             }
 
             $this->form_item_data_collection();
@@ -176,7 +176,7 @@ class SaleCustomization
                                 throw new Exception("Stock out of ".$sale_item['name']);
                             }
                             if ($flat_quantity > $sale_item['adjustable_quantity']){
-                                throw new Exception("Too more adjustments in ".$sale_item['name']);
+//                                throw new Exception("Too more adjustments in ".$sale_item['name']);
                             }
                         }
                         else{
