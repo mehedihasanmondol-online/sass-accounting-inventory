@@ -379,6 +379,14 @@ class SaleChange
             ),true),
             $item['change_in_default_unit_id']
         );
+        
+        $line_total_data['change_in_flat_rate'] = $unit_instance->item_unit_price($item['change_in_rate'],$item['change_in_unit_id'],"default",
+            $array_instance->query_in_array($this->items_units,array(
+                "item_id" => $item['change_in_item_id']
+            ),true),
+            $item['change_in_default_unit_id']
+        );
+        
 
         $line_total_data['change_in_line_total'] = $number_action->amount($line_total_data['change_in_rate'] * $line_total_data['change_in_quantity']);
         
@@ -391,6 +399,13 @@ class SaleChange
             ),true),
             $item['change_out_default_unit_id']
         );
+        $line_total_data['change_out_flat_rate'] = $unit_instance->item_unit_price($item['change_out_rate'],$item['change_out_unit_id'],"default",
+            $array_instance->query_in_array($this->items_units,array(
+                "item_id" => $item['change_out_item_id']
+            ),true),
+            $item['change_out_default_unit_id']
+        );
+        
 
         $line_total_data['change_out_line_total'] = $number_action->amount($line_total_data['change_out_rate'] * $line_total_data['change_out_quantity']);
         
@@ -416,6 +431,10 @@ class SaleChange
             ///update item fields
             $this->items[$index]['change_in_flat_quantity'] = $line_calculation['change_in_flat_quantity'];
             $this->items[$index]['change_out_flat_quantity'] = $line_calculation['change_out_flat_quantity'];
+            
+            $this->items[$index]['change_in_flat_rate'] = $line_calculation['change_in_flat_rate'];
+            $this->items[$index]['change_out_flat_rate'] = $line_calculation['change_out_flat_rate'];
+            
             $this->items[$index]['change_in_line_total'] = $line_calculation['change_in_line_total'];
             $this->items[$index]['change_out_line_total'] = $line_calculation['change_out_line_total'];
         }
@@ -568,9 +587,9 @@ class SaleChange
 
         foreach ($this->items as $item){
             /// in stock account entry
-            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['change_in_flat_rate']);
             // out stock account entry
-            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['change_out_flat_rate']);
 
         }
 

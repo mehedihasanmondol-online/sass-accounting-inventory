@@ -369,6 +369,7 @@ class Transfer
 
             ///update item fields
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
 
@@ -497,7 +498,7 @@ class Transfer
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,36,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,36,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
 
         }
 
@@ -515,7 +516,7 @@ class Transfer
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
 
         }
 

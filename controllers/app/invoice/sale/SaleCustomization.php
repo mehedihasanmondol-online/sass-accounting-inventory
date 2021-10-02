@@ -158,6 +158,11 @@ class SaleCustomization
                             $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
                                 "item_id" => $this->item_ids[$branch_item_index]
                             )),$stock_item['default_unit_id']);
+
+                            $flat_rate = $item_unit_instance->item_unit_quantity($sale_item['rate'],$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
+                                "item_id" => $this->item_ids[$branch_item_index]
+                            )),$stock_item['default_unit_id']);
+
                             $this->delivery_items[] = array(
                                 "branch_item_id" => $branch_item_id,
                                 "item_id" => $this->item_ids[$branch_item_index],
@@ -169,6 +174,7 @@ class SaleCustomization
                                 "name" => $sale_item['name'],
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity,
+                                "flat_rate" => $flat_rate,
                                 "bonus_quantity" => 0,
                             );
 

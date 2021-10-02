@@ -259,6 +259,7 @@ class PurchaseReturn
             "rate" => 0,
             "quantity" => 0,
             "flat_quantity" => 0,
+            "flat_rate" => 0,
             "grand_total" => 0,
             "name" => 0,
         );
@@ -270,6 +271,14 @@ class PurchaseReturn
             ),true),
             $item['default_unit_id']
         );
+
+        $line_total_data['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
+            $array_instance->query_in_array($this->items_units,array(
+                "item_id" => $item['item_id']
+            ),true),
+            $item['default_unit_id']
+        );
+
 
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
         return $line_total_data;
@@ -289,6 +298,7 @@ class PurchaseReturn
             $calculated_data['grand_total'] += $line_calculation['line_total'];
             ///update item fields
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
         }
 
@@ -369,7 +379,7 @@ class PurchaseReturn
 
         foreach ($this->items as $item){
             /// stock item account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$item['name'],$item['branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
 
         }
 

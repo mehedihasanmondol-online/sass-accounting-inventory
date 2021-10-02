@@ -374,6 +374,7 @@ class Purchase
 
             ///update item fields
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
             $this->items[$index]['vat'] = $line_calculation['vat'];
@@ -502,7 +503,7 @@ class Purchase
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['rate']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
 
         }
 

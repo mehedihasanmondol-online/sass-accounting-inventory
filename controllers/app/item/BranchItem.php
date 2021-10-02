@@ -20,6 +20,7 @@ class BranchItem
 
     public $quantity = 0;
     public $flat_quantity = 0;
+    public $flat_rate = 0;
     public $unit_id = 0;
     public $rate = 0;
     public $item_name = "";
@@ -275,6 +276,7 @@ class BranchItem
         $item_instance = new Item($this->assistant->crud->connection);
         $item_instance->update_config_properties($this->item_id);
         $this->flat_quantity = $unit_instance->item_unit_quantity($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
+        $this->flat_rate = $unit_instance->item_unit_price($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
         $this->item_name = $item_instance->name;
         return true;
     }
@@ -302,7 +304,7 @@ class BranchItem
         $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
 
         /// stock
-        $accounts_manager_instance->add_registry($stock_item_account_id,59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->rate);
+        $accounts_manager_instance->add_registry($stock_item_account_id,59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->flat_rate);
 
         return $accounts_manager_instance->execute();
     }
