@@ -14,6 +14,7 @@ class StockOutVoucherOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("item",48);
+            $this->add_element("Purchase price",75);
         }
         else{
             $this->add_element("stock item",49);

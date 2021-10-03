@@ -39,6 +39,7 @@ class DocumentBaseStockUpdate
             "status" => 0, /// 1 meaning stock data matched,
             "branch_item_id" => $branch_item_id,
             "expected_amount" => $amount,
+            "purchase_price" => $amount,
             "adjustment_items" => array(),
         );
     }

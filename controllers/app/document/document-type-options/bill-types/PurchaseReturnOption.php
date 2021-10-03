@@ -17,6 +17,7 @@ class PurchaseReturnOption
             $this->add_element("Return fine",32);
             $this->add_element("collection",33,'secondary_account');
             $this->add_element("round amount",34);
+            $this->add_element("Purchase price",71);
         }
         else{
             $this->add_element("stock item",31);

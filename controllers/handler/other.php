@@ -683,6 +683,7 @@ class other{
             "document_coordinators","invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_bill_item_adjustments",
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
             "invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records","payments","user_sales_records",
+            "document_base_stocks"
         );
         foreach ($clear_tables as $table_name){
             $truncate_tables[] = "TRUNCATE `".$table_name."`";

@@ -159,6 +159,7 @@ class AccountsManager
 
 
                 $have_pending = 0;
+                $purchase_price = 0;
                 foreach ($items as $dc_item){
                     if ($dc_item['stock'] >= $item['expected_amount']){
                         $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
@@ -170,6 +171,7 @@ class AccountsManager
                         $have_pending = 0;
 
                         $this->document_base_stock_update_instance->total_adjusted++;
+                        $purchase_price += $dc_item['rate'] * $item['expected_amount'];
 
 
 
@@ -181,7 +183,11 @@ class AccountsManager
                             "id" => $dc_item['id'],
                             "amount" => $dc_item['stock']
                         );
+
+                        $purchase_price += $dc_item['rate'] * $item['stock'];
+
                         $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
+
 
                         $have_pending = 1;
 
@@ -191,6 +197,8 @@ class AccountsManager
                         break;
                     }
                 }
+
+                $this->document_base_stock_update_instance->sync_data[$index]['purchase_price'] = $purchase_price;
 
 
             }
@@ -224,6 +232,63 @@ class AccountsManager
         }
 
 
+    }
+
+    public function cogs_accounts_entry(){
+        $debugger = new Debugger();
+        if ($this->document_base_stock_update_instance->sync_data){
+            $document_instance = new Document($this->assistant->crud->connection);
+            $document_instance->update_properties($this->document_id);
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_property();
+            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->branch_id,$this->document_type_option_id);
+            $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+            $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
+            $purchase_price_account_id = 0;
+            $document_element_id = 0;
+
+            if ($this->document_type_option_id == 7){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(71,$elements_map);
+                $document_element_id = 71;
+            }
+            elseif ($this->document_type_option_id == 8){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(72,$elements_map);
+                $document_element_id = 72;
+            }
+            elseif ($this->document_type_option_id == 10){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(70,$elements_map);
+                $document_element_id = 70;
+
+            }
+            elseif ($this->document_type_option_id == 3){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(73,$elements_map);
+                $document_element_id = 73;
+            }
+            elseif ($this->document_type_option_id == 4){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(74,$elements_map);
+                $document_element_id = 74;
+            }
+            elseif ($this->document_type_option_id == 13){
+                $purchase_price_account_id = $element_map_instance->get_element_account_id(75,$elements_map);
+                $document_element_id = 75;
+            }
+
+
+            foreach ($this->document_base_stock_update_instance->sync_data as $item){
+                // purchase account entry
+                $accounts_manager_instance->add_registry($purchase_price_account_id,$document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
+
+            }
+            $response = $accounts_manager_instance->execute();
+            if (!$response->status){
+                $debugger->merge_issues_from_other($response);
+            }
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
     }
 
     public function insert_accounts(){
@@ -501,10 +566,17 @@ class AccountsManager
             $this->change_accounts_last_updates();
             $this->insert_accounts_ending_balances();
             $this->user_and_stock_balance_update();
+            $cogs_result = $this->cogs_accounts_entry();
+            if (!$cogs_result->status){
+                $debugger->merge_issues_from_other($cogs_result);
+            }
 
-            /// if any exception not fire
-            $transaction->status = 1;
-            $debugger->status = 1;
+            if (!$debugger->issue_found()){
+                /// if any exception not fire
+                $transaction->status = 1;
+                $debugger->status = 1;
+            }
+
 
         },function ($transaction) use(&$debugger){
             $debugger->add_error($transaction->error);
