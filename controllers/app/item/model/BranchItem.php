@@ -53,6 +53,22 @@ class BranchItemView {
     }
 }
 
+class BranchItemRateView {
+    use BranchItemTrait;
+    public $purchase_price = "items.purchase_price";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+        $this->active = "branch_items.active";
+        $this->average_rate = "branch_items.average_rate";
+        $this->stock = "branch_items.stock";
+
+    }
+}
+
+
 class BranchItemStockView {
     use BranchItemTrait;
     public $unit_name = "default_unit_info.unit_name";
@@ -98,7 +114,7 @@ class BranchItemSelectizeView {
     }
 }
 
-class BranchItemPropertyView extends BranchItemView {
+class BranchItemPropertyView extends BranchItemRateView {
     public $increment_string = true;
 }
 

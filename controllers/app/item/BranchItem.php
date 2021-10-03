@@ -23,6 +23,7 @@ class BranchItem
     public $flat_rate = 0;
     public $unit_id = 0;
     public $rate = 0;
+    public $purchase_price = 0;
     public $item_name = "";
 
     public $document_type_id = 6;
@@ -36,8 +37,9 @@ class BranchItem
     }
 
     public function update_properties($item_id,$branch_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemView());
-        $sql = "where item_id = :item_id and branch_id = :branch_id ";
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemRateView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        where branch_items.item_id = :item_id and branch_items.branch_id = :branch_id ";
         $data = array(
             ":item_id" => $item_id,
             ":branch_id" => $branch_id
@@ -64,6 +66,8 @@ class BranchItem
     }
 
     public function get_branch_item(){
+        $this->stock = $this->assistant->number->amount($this->stock,2);
+        $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         return $this->assistant->crud->object_vars_by_model(new App\BranchItem\Model\BranchItemPropertyView(),$this);
     }
     public function update_stock($branch_item_id,$stock){

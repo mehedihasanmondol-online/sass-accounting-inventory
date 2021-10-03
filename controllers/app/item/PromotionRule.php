@@ -45,7 +45,13 @@ class PromotionRule
             ":item_id" => $item_id,
             ":delete" => 2,
         );
-        return $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
+
+        $result = $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['sale_quantity'] = $this->assistant->number->amount($item['sale_quantity'],2);
+            $result[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+        }
+        return $result;
 
     }
 
@@ -57,8 +63,13 @@ class PromotionRule
             ":active" => 1,
         );
 
-        return $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
 
+        $result = $this->assistant->crud->retriever("item_promotion_rules",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['sale_quantity'] = $this->assistant->number->amount($item['sale_quantity'],2);
+            $result[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+        }
+        return $result;
     }
 
 

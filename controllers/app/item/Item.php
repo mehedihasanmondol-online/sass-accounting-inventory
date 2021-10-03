@@ -120,6 +120,8 @@ class Item
     }
 
     public function get_item(){
+        $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
+        $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }

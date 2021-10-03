@@ -65,7 +65,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                                 response.assign = 1;
                                                                 Object.assign(stock_info,response);
                                                             }
-                                                            $(".stock-customization [name='rate']").val(stock_info.average_rate);
+                                                            $(".stock-customization [name='rate']").val(stock_info.purchase_price);
                                                             $(".stock-customization [name='quantity']").val(0);
                                                             $(".stock-customization [name='item_id']").val(stock_info.item_id);
                                                             $(".stock-customization [name='branch_id']").val(stock_info.branch_id);

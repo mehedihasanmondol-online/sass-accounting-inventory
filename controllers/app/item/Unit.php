@@ -32,6 +32,7 @@ class Unit
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->unit_amount = $this->assistant->number->amount($this->unit_amount,2);
 
         return true;
 
@@ -47,7 +48,11 @@ class Unit
             ":active" => 1,
             ":item_id" => $item_id,
         );
-        return $this->assistant->crud->retriever("item_units",$columns,$sql,$data,true);
+        $result = $this->assistant->crud->retriever("item_units",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['unit_amount'] = $this->assistant->number->amount($item['unit_amount'],2);
+        }
+        return $result;
     }
 
     public function get_multiple_item_units($item_ids){
