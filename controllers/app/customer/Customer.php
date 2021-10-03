@@ -201,6 +201,7 @@ class Customer extends Profile
                 $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 $debugger_instance->data['member_id'] = $this->member_id;
+                $debugger_instance->add_property('member_id',$this->member_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -323,12 +324,18 @@ class Customer extends Profile
         ];
         $rules = array_merge($rules,$update_rules);
 
+        if (isset($_REQUEST['from_document'])){
+            unset($rules['bangla_name']);
+        }
         $validation = $validation_instance->validate($rules,array(
             "address_line_1" => "Address required",
             "bangla_name" => "Company name bangla required",
             "sales_person" => "Sales person required",
             "area" => "Location required"
         ));
+
+
+
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
         }

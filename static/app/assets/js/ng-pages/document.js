@@ -2133,7 +2133,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let bangla_company_name = bangla_company_name_field.val();
                                     let other = {
                                         data:{
-                                            name:name,
+                                            name:company_name,
                                             email:email,
                                             company_name:company_name,
                                             bangla_company_name:bangla_company_name,
@@ -2141,6 +2141,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             address_line_1:address_line_1,
                                             address_line_2:address_line_2,
                                             english_address:english_address,
+                                            contact_person:name,
                                             area:area,
                                             active:1,
                                             from_document:1
@@ -2152,7 +2153,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.rootScope = $rootScope;
                                     Models.request_sender($http,"post","add_customer_vendor",function (data) {
                                         if (data.status){
-                                            Models.insert_customer_data_by_response_in_offline(data,$rootScope);
                                             let member_id = data.member_id;
                                             let other = {
 
@@ -2160,7 +2160,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             Models.request_sender($http,"get","customer_vendor_info",function (data) {
                                                 if (data.user_id !== undefined) {
                                                     let user_selectize = $(".user-selector").get(0).selectize;
-                                                    let user_name = data.company_name;
+                                                    let user_name = data.name;
                                                     data.label = user_name;
                                                     data.value = data.user_id;
                                                     user_selectize.removeOption(user_name);

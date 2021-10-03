@@ -78,6 +78,7 @@
             else{
                 $result = $request_instance->user_info($user_id);
             }
+
             return $result;
         }
 
