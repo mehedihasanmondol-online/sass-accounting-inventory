@@ -15,6 +15,8 @@ class ReceiptType implements DocumentTypeMeta
 
         $this->add_document_option("Collection",15,"collection",( new ReceiptCollectionOption())->options);
         $this->add_document_option("Payment",16,"payment",( new ReceiptPaymentOption())->options);
+        $this->add_document_option("Contra",26,"contra",( new ReceiptContraOption())->options);
+        $this->add_document_option("Contra receive",27,"contra-receive",( new ContraReceiveOption())->options);
     }
 
     function set_document_meta($name, $id,$label)

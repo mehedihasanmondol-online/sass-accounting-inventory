@@ -1194,6 +1194,11 @@ class other{
             $request_instance = new ReceiptPayment();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "contra" and $document_type == "receipt"){
+            $request_instance = new ReceiptContra();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
         elseif ($document_sub_type == "stock-in" and $document_type == "requisition"){
             $request_instance = new StockIn();
             $result = $request_instance->delete($document_id)->conclusion();

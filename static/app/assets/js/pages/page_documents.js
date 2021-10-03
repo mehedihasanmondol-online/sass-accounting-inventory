@@ -259,7 +259,7 @@ altair_documents  = {
 
                         });
                     }
-                    else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage" ||$scope.doc_type === "requisition"){
+                    else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage"  || $scope.document_sub_type === "contra" ||$scope.doc_type === "requisition"){
                         Object.assign(context,{
                             branch_id: Models.logged_branch_id($rootScope),
 
@@ -295,7 +295,7 @@ altair_documents  = {
                     altair_documents.change_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition"){
+                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition" || $scope.document_sub_type === "contra"){
                     //
                     altair_documents.requisition_form_requirement($scope,$http);
 
@@ -366,6 +366,50 @@ altair_documents  = {
                             Models.multiple_image_uploader().init();
 
                         }
+                        else if($scope.document_sub_type === "contra" ){
+                            Models.custom_selectize(".payment-method-selectize", {
+                                onInitialize: function () {
+                                    let instance = this;
+                                    Models.get_bank_cashes($http,$scope.root,function (bank_cashes) {
+                                        for (let bank of bank_cashes){
+                                            bank.label = bank.name;
+                                            bank.value = bank.id;
+                                            bank.account_number = bank.description;
+                                            if (bank.bank_type === "cash"){
+                                                bank.account_number = "";
+                                            }
+                                            instance.addOption(bank);
+                                        }
+
+                                    });
+                                }
+                            });
+
+                            Models.custom_selectize(".to-payment-method-selectize", {
+                                onInitialize: function () {
+                                    let instance = this;
+                                    Models.get_bank_cashes($http,$scope.root,function (bank_cashes) {
+                                        for (let bank of bank_cashes){
+                                            bank.label = bank.name;
+                                            bank.value = bank.id;
+                                            bank.account_number = bank.description;
+                                            if (bank.bank_type === "cash"){
+                                                bank.account_number = "";
+                                            }
+                                            instance.addOption(bank);
+                                        }
+
+                                    });
+                                }
+                            });
+
+                            Models.multiple_image_uploader().init();
+
+
+
+
+                        }
+
                         else if($scope.document_sub_type === "change"){
                             $("#change-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -452,12 +496,13 @@ altair_documents  = {
                             });
 
                         }
-                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition"){
+                        else if($scope.document_sub_type === "transfer" || $scope.doc_type === "requisition" ){
 
                             Models.multiple_image_uploader().init();
 
 
                         }
+
                         else if($scope.document_sub_type === "damage"){
                             Models.branch_finder($http,$scope.root,{
                                 element:".from-branch-chooser"

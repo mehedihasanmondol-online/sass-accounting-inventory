@@ -106,6 +106,11 @@
                 $request_instance = new ReceiptPayment();
                 $result = $request_instance->add()->conclusion();
             }
+            elseif ($document_type_option == "contra"){
+                $request_instance = new ReceiptContra();
+                $result = $request_instance->add()->conclusion();
+            }
+
 
             return $result;
         }

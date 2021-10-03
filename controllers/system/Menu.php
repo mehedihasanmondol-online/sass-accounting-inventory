@@ -880,6 +880,20 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 162,
+                "menu_name" => "Contra voucher",
+                "parent_id" => 157,
+                "link" => "receipt/contra",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
 
 
 
