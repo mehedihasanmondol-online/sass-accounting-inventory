@@ -1436,6 +1436,7 @@ altair_documents  = {
                                     setTimeout(function () {
                                         if (value !== ""){
                                             this_service.find("[name='change_out_quantity[]']").focus().select();
+                                            this_service.find("[name='change_out_rate[]']").val(item_info.selling_price);
                                         }
                                         change_calculation.calculation();
                                     },200);

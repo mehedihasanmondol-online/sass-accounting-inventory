@@ -162,7 +162,10 @@ class BranchItem
             $debugger->data[$index]['units'] = $array_instance->query_in_array($items_units,array(
                 "item_id" => $item_id
             ),true);
+            $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($debugger->data[$index]['selling_price'],2);
+            $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($debugger->data[$index]['purchase_price'],2);
         }
+
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $branch_item_ids ? 0 : 1);

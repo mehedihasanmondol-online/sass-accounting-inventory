@@ -5162,11 +5162,21 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
+                let groups = [];
                 for (let item of response.data){
                     item.label = item.name;
                     item.value = item.branch_id;
                     that.addOption(item);
+                    groups.push(item.type);
                 }
+                groups = Models.unique_array(groups);
+                for (let group_name of groups){
+                    that.addOptionGroup(group_name,{
+                        value:group_name,
+                        label:Models.readable_text(group_name),
+                    });
+                }
+
                 call_back();
 
             }
@@ -5187,7 +5197,8 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
         create: create,
         plugins,
-        searchField:["label",'name'],
+        searchField:["label",'name','type'],
+        optgroupField:"type",
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -5222,12 +5233,24 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                     return item.length;
                 });
 
+                let groups = [];
+
                 for (let item of items){
                     item.label = item.name;
                     item.value = item.branch_id;
                     that.addOption(item);
                     branch_ids.push(item.branch_id);
+                    groups.push(item.type);
                 }
+
+                groups = Models.unique_array(groups);
+                for (let group_name of groups){
+                    that.addOptionGroup(group_name,{
+                        value:group_name,
+                        label:Models.readable_text(group_name),
+                    });
+                }
+
 
                 let default_item_available = branch_ids.filter(function (value) {
                     let status = false;

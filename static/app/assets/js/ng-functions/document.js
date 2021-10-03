@@ -560,7 +560,8 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     let rate = Number(data.selling_price);
     let commission = Number(data.sale_commission_amount);
     let vat = Number(data.vat_amount);
-    if ($scope.doc_type === "bill"){
+
+    if ($scope.doc_type === "bill" || $scope.document_sub_type === 'transfer' || $scope.document_sub_type === 'damage'){
         rate = Number(data.purchase_price);
         commission = Number(data.purchase_commission_amount);
     }
