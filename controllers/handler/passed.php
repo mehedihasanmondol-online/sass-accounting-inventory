@@ -52,6 +52,11 @@
             return (new ImportCustomer())->add()->conclusion();
 
         }
+        function import_vendors(){
+            return (new ImportVendor())->add()->conclusion();
+
+        }
+
 
         function accounts_head_map(){
             $document_type_id = $_REQUEST['document_type_id'] ?? 0;

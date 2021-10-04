@@ -129,6 +129,20 @@ class Menu
                 "system_designer" => 1
             ),
             array(
+                "id" => 163,
+                "menu_name" => "Import vendors",
+                "parent_id" => 1,
+                "link" => "import-vendors",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
+            array(
                 "id" => 52,
                 "menu_name" => "Special items",
                 "parent_id" => 1,

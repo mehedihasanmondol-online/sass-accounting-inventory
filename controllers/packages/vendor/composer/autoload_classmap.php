@@ -427,6 +427,7 @@ return array(
     'IdMaker' => $baseDir . '/../system/IdMaker.php',
     'ImportCustomer' => $baseDir . '/../app/customer/ImportCustomer.php',
     'ImportItem' => $baseDir . '/../app/item/ImportItem.php',
+    'ImportVendor' => $baseDir . '/../app/vendor/ImportVendor.php',
     'InitialAccountHead' => $baseDir . '/../app/chart-of-accounts/InitialAccountHead.php',
     'InvoiceType' => $baseDir . '/../app/document/InvoiceType.php',
     'Item' => $baseDir . '/../app/item/Item.php',

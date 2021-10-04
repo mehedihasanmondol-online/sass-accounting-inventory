@@ -16,6 +16,7 @@ let urls = {
     initiate:{"url":"/initiate","page":"initiate"},
     import_items:{"url":"/import-items","page":"import-items"},
     import_customers:{"url":"/import-customers","page":"import-customers"},
+    import_vendors:{"url":"/import-vendors","page":"import-vendors"},
     add_controller:{"url":"/add-controller/:controller_type","page":"add-controller"},
     profile:{"url":"/profile/:member_id","page":"profile"},
     recognition_slip:{"url":"/recognition-slip/:member_id","page":"recognition-slip"},
