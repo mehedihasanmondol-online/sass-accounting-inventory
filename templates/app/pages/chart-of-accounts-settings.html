@@ -177,10 +177,24 @@
                     {{/ifCond}}
                 </ul>
                 {{#ifCond document_element_assign '!==' '0'}}
-                <a href="#" class="default-map-button uk-float-right uk-margin-top uk-margin-bottom">
-                    <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">verified_user</i>
-                </a>
+                <div class="uk-text-right">
+                    <a href="#" class="default-map-button  uk-margin-top uk-margin-bottom">
+                        <i class="material-icons md-icon" data-uk-tooltip="" title="Save as default map">verified_user</i>
+                    </a>
+                </div>
+
                 {{/ifCond}}
+
+                {{#if bank_cash_account}}
+                <div class="uk-text-right uk-margin-top uk-margin-bottom">
+                    <p class="uk-display-inline " data-uk-tooltip="" title="Assign to branch">
+                        <input type="checkbox" class="branch-bank-assign" {{#ifCond branch_bank_assign '===' '1'}} checked {{/ifCond}} id="checkbox_{{this.id}}" data-md-icheck   />
+                        <label for="checkbox_{{this.id}}" class="inline-label"></label>
+                    </p>
+                </div>
+
+                {{/if}}
+
             </div>
             <div class="uk-width-medium-8-10">
                 <ul id="account_tab_{{this.id}}" class="uk-switcher uk-margin">

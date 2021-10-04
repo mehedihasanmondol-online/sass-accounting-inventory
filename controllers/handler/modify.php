@@ -23,6 +23,11 @@
             return (new Setting())->update_from_request()->conclusion();
         }
 
+        function branch_bank_assign(){
+            return (new BranchBankCash())->update_assign()->conclusion();
+        }
+
+
         function save_document_element_in_accounts($business_id){
             $_REQUEST['business_type_id'] = $business_id;
 

@@ -379,6 +379,29 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                     },[],other);
                 });
 
+                $("#page_content").on("ifChecked ifUnchecked",".branch-bank-assign",function (e) {
+                    e.stopImmediatePropagation();
+                    let status = e.type === 'ifChecked' ? 1 : 0;
+
+                    let item_area = $(this).closest(".grand-child");
+
+                    let before_data = item_area.find(".account-info").data("account_info");
+
+                    let id = item_area.attr('data-grand-child-id');
+                    let other = {
+                        data:{
+                            id,
+                            status
+                        }
+                    };
+                    Models.request_sender($http,"update","branch_bank_assign",function (response) {
+                        if (response.status){
+                            Models.notify("Changed has been saved");
+                        }
+                    },[],other);
+                });
+
+
                 $scope.accounts_types_data = [];
 
                 $scope.map_selectize_initiate = function(){
@@ -590,6 +613,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                             child_element.find(".account-info").data("account_info",account);
 
                                                                         }
+                                                                        altair_md.checkbox_radio();
 
                                                                     }
 

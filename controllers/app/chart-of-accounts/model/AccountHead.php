@@ -68,10 +68,21 @@ class AccountHeadBankCashView extends AccountHead {
         $this->description = "accounts_heads.description";
     }
 }
+class AccountHeadBankCashDataTableView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->time = "accounts_heads.time";
+        $this->secondary_account_id = "accounts_heads.bank_type";
+        $this->description = "accounts_heads.description";
+    }
+}
 
 class AccountHeadListMapView extends AccountHead {
     public $document_element_assign = true;
     public $document_element_id = "case when document_element.id is null then group_element.document_element_id else document_element.document_element_id end as document_element_id ";
+    public $branch_bank_assign = "case when branch_bank_cashes.id is null then 0 else 1 end as branch_bank_assign ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";

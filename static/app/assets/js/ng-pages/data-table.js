@@ -591,10 +591,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Name"
                                 },
 
-                                {
-                                    label:"balance",
-                                    name:"Balance"
-                                },
+                                // {
+                                //     label:"balance",
+                                //     name:"Balance"
+                                // },
 
                                 {
                                     label:"time",

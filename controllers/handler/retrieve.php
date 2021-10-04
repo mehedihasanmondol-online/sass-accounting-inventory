@@ -285,6 +285,14 @@
 
 
             }
+            elseif ($table_name == "bank_cashes"){
+                if ($data_table_request){
+                    $request_instance = new AccountHead();
+                    $result = $request_instance->data_table_format_bank_cash_list()->data;
+                }
+
+
+            }
 
             elseif ($table_name == "business_categories"){
                 if ($data_table_request){
