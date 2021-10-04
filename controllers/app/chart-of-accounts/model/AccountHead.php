@@ -60,6 +60,7 @@ class AccountHeadListView extends AccountHead {
 }
 
 class AccountHeadBankCashView extends AccountHead {
+    public $bank_cash_assign = " case when branch_bank_cashes.id is null then 0 else 1 end as bank_cash_assign ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";

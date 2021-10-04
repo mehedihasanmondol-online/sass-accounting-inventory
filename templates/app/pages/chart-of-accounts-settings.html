@@ -321,8 +321,18 @@
                 <h4>Edit account</h4>
             </div>
             <div class="uk-width-medium-1-2">
-                <label>Account name</label>
-                <input type="text" class="md-input" name="name" value="{{name}}">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1">
+                        <label>Account name</label>
+                        <input type="text" class="md-input" name="name" value="{{name}}">
+                    </div>
+                    {{#if bank_cash_account}}
+                    <div class="uk-width-medium-1-1">
+                        <label>Balance</label>
+                        <input type="text" class="md-input" name="balance">
+                    </div>
+                    {{/if}}
+                </div>
             </div>
             {{#ifCond this.parent_name '===' 'Bank and cash'}}
                 <div class="uk-width-medium-1-2  parsley-row" >
