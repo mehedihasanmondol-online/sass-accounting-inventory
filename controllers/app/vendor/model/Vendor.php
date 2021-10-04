@@ -18,6 +18,7 @@ trait VendorTrait{
     public $active =  "";
     public $vendor_type =  "";
     public $time =  "";
+    public $balance =  "";
 }
 class Vendor{
     use VendorTrait;
@@ -53,6 +54,7 @@ class VendorView extends Vendor {
         $this->contact_person = "vendors.contact_person";
         $this->second_contact = "vendors.second_contact";
         $this->active = "vendors.active";
+        $this->balance = "vendors.balance";
         $this->vendor_type = "vendor_type_tag.tag as vendor_type";
 
 

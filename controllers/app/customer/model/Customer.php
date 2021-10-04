@@ -20,6 +20,7 @@ trait CustomerTrait{
     public $active =  "";
     public $sale_person =  "";
     public $time =  "";
+    public $balance =  "";
 }
 class Customer{
     use CustomerTrait;
@@ -57,6 +58,7 @@ class CustomerView extends Customer {
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
         $this->address_in_english = "customers.address_in_english";
+        $this->balance = "customers.balance";
 
     }
 }

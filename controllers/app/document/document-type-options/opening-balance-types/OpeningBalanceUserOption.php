@@ -11,7 +11,8 @@ class OpeningBalanceUserOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("balance",60);
+        $this->add_element("customer balance",60);
+        $this->add_element("vendor balance",78);
     }
 
   

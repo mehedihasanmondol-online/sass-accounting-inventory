@@ -141,14 +141,46 @@
                         </div>
 
 
-                        <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
-                            <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
-                                <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
-                                <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+
+
+                    </div>
+                </div>
+                <div class="uk-grid uk-grid-width-medium-1-1" data-uk-grid="{gutter: 20}" data-show-delay="280" >
+                    <!--- Title settings -->
+                    <div>
+                        <div class="md-card md-card-hover md-card-overlay">
+                            <div class="md-card-content truncate-text">
+                                Balance
+                                <span class="uk-display-block uk-text-large user-balance">((user.balance))</span>
+                            </div>
+                            <div class="md-card-overlay-content">
+                                <div class="uk-clearfix md-card-overlay-header">
+                                    <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                                    <h3>
+                                        Update balance
+                                    </h3>
+                                </div>
+                                <div class="truncate-text">
+                                    <div class="uk-grid" data-uk-grid-margin>
+                                        <div class="uk-width-medium-10-10 parsley-row">
+                                            <label>Amount</label>
+                                            <input class="md-input" type="text" name="amount">
+                                            <button type="button" data-ng-click="balance_update($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <div class="md-card uk-hidden-medium uk-hidden-large">
+                    <div class="md-card-content uk-margin-bottom submit-button-action">
+                        <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                        <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+                    </div>
+                </div>
+
             </div>
         </div>
 

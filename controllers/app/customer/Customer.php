@@ -18,6 +18,9 @@ class Customer extends Profile
     public $generated_password = "";
     public $new_password = "";
     public $type = "";
+    public $amount = 0;
+
+    use CustomerVendorBalanceUpdateTrait;
 
     public function __construct($connection=null)
     {
@@ -40,6 +43,7 @@ class Customer extends Profile
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->balance = $this->assistant->number->amount($this->balance,2);
 
         return true;
     }
@@ -386,6 +390,8 @@ class Customer extends Profile
 
         return true;
     }
+
+
     public function delete($user_id){
         $debugger = new Debugger();
         try{

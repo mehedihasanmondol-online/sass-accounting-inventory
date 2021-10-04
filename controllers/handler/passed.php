@@ -80,6 +80,29 @@
 
 
         }
+
+        function customer_vendor_balance_update(){
+
+            $result = array();
+            $user_id = $_REQUEST['user_id'] ?? '';
+            if ($user_id){
+                $id_information_instance = new IdInformation();
+                if ($id_information_instance->id_type_name($user_id) == "customer"){
+                    $result = (new Customer())->balance_increment()->conclusion();
+                }
+                elseif ($id_information_instance->id_type_name($user_id) == "vendor"){
+                    $result = (new Vendor())->balance_increment()->conclusion();
+                }
+
+
+            }
+
+
+            return $result;
+
+
+        }
+
         function add_item(){
             $request_instance = new Item();
             return $request_instance->add()->conclusion();

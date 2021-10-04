@@ -17,6 +17,10 @@ class Vendor extends Profile
     public $generated_password = "";
     public $new_password = "";
     public $type = "";
+
+    public $amount = 0;
+    use CustomerVendorBalanceUpdateTrait;
+
     public function __construct($connection=null)
     {
         parent::__construct($connection);
@@ -37,6 +41,7 @@ class Vendor extends Profile
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+        $this->balance = $this->assistant->number->amount($this->balance,2);
 
         return true;
     }

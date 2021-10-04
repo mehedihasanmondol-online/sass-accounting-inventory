@@ -24,6 +24,7 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
 
                 $timeout(function () {
                     Models.init_requirement();
+                    let overlay = altair_md.card_overlay();
                     Models.dropify();
                     Models.dropify({
                         messages: {
@@ -96,6 +97,23 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                         }
 
                         Models.add_action(data,$location,url);
+                    }
+                },[],others,$scope);
+            };
+            $scope.balance_update = function () {
+                let others = {
+                    data: {
+                        user_id:user_id,
+                        amount:$("[name='amount']").val()
+                    }
+                };
+
+                Models.request_sender($http,"post","customer_vendor_balance_update",function (data) {
+                    if (data.status){
+                        $(".user-balance").val(data.balance);
+                        $("[name='amount']").val(0);
+                        Models.init_requirement();
+                        Models.notify("Balance added");
                     }
                 },[],others,$scope);
             };
