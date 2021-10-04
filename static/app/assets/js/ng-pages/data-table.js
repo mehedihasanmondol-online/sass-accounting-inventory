@@ -654,7 +654,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.query_data = {
                                 add_to_branch:true
                             };
-                            $scope.page_title = "Delivery center items";
+                            $scope.page_title = "Branch item enrolement items";
                             $scope.collection_name = "items";
                             $scope.columnDefs = [
                                 {
@@ -666,15 +666,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
-                                {
-                                    targets:3,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-price-template").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
+
                                 {
                                     targets:0,
                                     render:function (data,type,row) {
@@ -683,38 +675,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return html;
                                     },
                                 },
-
                                 {
-                                    targets:4,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-amount-template").html();
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-
-                                {
-                                    targets:5,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-unit-template").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-
-                                {
-                                    targets:6,
-                                    render:function (data,type,row) {
-                                        let date = moment().format("YYYY-MM-DD");
-                                        let html = $(".item-date-template").html();
-                                        let template = Models.compiler(html,{date:date});
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:7,
+                                    targets:3,
                                     render:function (data,type,row) {
                                         if (row.stock){
                                             return "Added";
@@ -723,22 +685,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
-                                {
-                                    targets:8,
-                                    render:function (data,type,row) {
-                                        if (row.stock){
-                                            let stock = row.stock;
-                                            let unit_name = row.unit_name;
-                                            let bangla_switch = Models.bangla_switch();
-                                            if (bangla_switch){
-                                                stock = Models.number_conversion(stock,"e2b");
-                                            }
-                                            return stock +" "+ unit_name;
-                                        }
-                                    },
-                                    orderable:false
-                                },
-
 
 
                             ];
@@ -748,7 +694,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item name"
                                 },
                                 {
-                                    label:"brand_name",
+                                    label:"brand",
                                     name:"Brand"
                                 },
                                 {
@@ -756,172 +702,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Model number"
                                 },
 
-
-                                {
-                                    label:null,
-                                    name:"price"
-                                },
-                                {
-                                    label:null,
-                                    name:"Quantity"
-                                },
-                                {
-                                    label:null,
-                                    name:"Unit"
-                                },
-                                {
-                                    label:null,
-                                    name:"Date"
-                                },
                                 {
                                     label:null,
                                     name:"Status"
                                 },
-                                {
-                                    label:null,
-                                    name:"Stock"
-                                },
 
-                                {
-                                    label:null,
-                                    name:""
-                                },
-
-                            ];
-                        }
-                        else if (page_name === "warehouse-items"){
-
-                            $scope.query_data = {
-                                add_to_ware_house:true
-                            };
-
-                            if ($routeParams.ware_house_id !== undefined){
-                                $scope.query_data.ware_house_id = $routeParams.ware_house_id;
-                            }
-
-                            $scope.page_title = "Warehouse items";
-                            $scope.collection_name = "items";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".item-add-action-template").html();
-                                        html = Models.compiler(html,data);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:1,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-price-template").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:0,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-view-link").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                },
-
-                                {
-                                    targets:2,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-amount-template").html();
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-
-                                {
-                                    targets:3,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-unit-template").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-
-                                {
-                                    targets:4,
-                                    render:function (data,type,row) {
-                                        let date = moment().format("YYYY-MM-DD");
-                                        let html = $(".item-date-template").html();
-                                        let template = Models.compiler(html,{date:date});
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:5,
-                                    render:function (data,type,row) {
-                                        if (row.stock){
-                                            return "Added";
-                                        }
-
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:6,
-                                    render:function (data,type,row) {
-                                        if (row.stock){
-                                            let stock = row.stock;
-                                            let unit_name = row.unit_name;
-                                            let bangla_switch = Models.bangla_switch();
-                                            if (bangla_switch){
-                                                stock = Models.number_conversion(stock,"e2b");
-                                            }
-                                            return stock +" "+ unit_name;
-                                        }
-                                    },
-                                    orderable:false
-                                },
-
-
-
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Item name"
-                                },
-
-                                {
-                                    label:null,
-                                    name:"price"
-                                },
-                                {
-                                    label:null,
-                                    name:"Amount"
-                                },
-                                {
-                                    label:null,
-                                    name:"Unit"
-                                },
-                                {
-                                    label:null,
-                                    name:"Date"
-                                },
-                                {
-                                    label:null,
-                                    name:"Status"
-                                },
-                                {
-                                    label:null,
-                                    name:"Stock"
-                                },
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
                                 {
                                     label:null,
                                     name:""
@@ -1109,38 +894,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     label:"time",
                                     name:"Time"
-                                },
-
-                            ];
-                        }
-                        else if (page_name === "dynamic-report-templates"){
-                            $scope.query_data = {};
-                            $scope.page_title = "Dynamic report templates";
-                            $scope.collection_name = "dynamic_report_templates";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".dynamic-report-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Name"
-                                },
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
                                 },
 
                             ];
@@ -1689,13 +1442,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             title:$scope.page_title,
                                         },
                                     };
-                                    // if (params.order){
-                                    //     let order_column = params.order[0];
-                                    //     let order_column_name = params.columns[order_column.column].data;
-                                    //     let order_dir = order_column.dir;
-                                    //     options.data.order_column = order_column_name;
-                                    //     options.data.order_dir = order_dir;
-                                    // }
+
 
                                     Models.export_data_from_data_table($http,options);
                                 },
@@ -1753,33 +1500,33 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             });
                                         }
                                     }
-                                    else if(page_name === 'branch-items'){
-                                        let button_template = $(".branch-item-display-template").html();
-                                        $(".dt_colVis_buttons .btn-group").append(button_template);
-
-                                        let columns_numbers = [3,4,5,6,9];
-                                        function columns_visible(){
-                                            for(let column_number of columns_numbers){
-                                                table.column(column_number).visible(true);
-                                            }
-                                        }
-                                        function columns_disable(){
-                                            for(let column_number of columns_numbers){
-                                                table.column(column_number).visible(false);
-                                            }
-                                        }
-                                        columns_disable();
-                                        $("#page_content").on("click",".view-mode",function () {
-                                            columns_disable();
-                                        });
-                                        $("#page_content").on("click",".input-mode",function () {
-                                            columns_visible();
-                                        });
-
-
-
-
-                                    }
+                                    // else if(page_name === 'branch-items'){
+                                    //     let button_template = $(".branch-item-display-template").html();
+                                    //     $(".dt_colVis_buttons .btn-group").append(button_template);
+                                    //
+                                    //     let columns_numbers = [3,4,5,6,9];
+                                    //     function columns_visible(){
+                                    //         for(let column_number of columns_numbers){
+                                    //             table.column(column_number).visible(true);
+                                    //         }
+                                    //     }
+                                    //     function columns_disable(){
+                                    //         for(let column_number of columns_numbers){
+                                    //             table.column(column_number).visible(false);
+                                    //         }
+                                    //     }
+                                    //     columns_disable();
+                                    //     $("#page_content").on("click",".view-mode",function () {
+                                    //         columns_disable();
+                                    //     });
+                                    //     $("#page_content").on("click",".input-mode",function () {
+                                    //         columns_visible();
+                                    //     });
+                                    //
+                                    //
+                                    //
+                                    //
+                                    // }
                                     else if(page_name === 'home' || page_name === 'dashboard' || page_name === '' ){
                                         let button_template = $(".full-screen-action").html();
                                         $(".dt_colVis_buttons").append(button_template);
@@ -2050,20 +1797,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             if (response.status){
                                                 Models.notify("Add to store done.");
                                                 table.draw(false);
-                                                if (Models.is_offline_permission($rootScope)){
-                                                    // save the new data into offline database
-                                                    Models.set_offline_connection($rootScope,function (connection) {
-                                                        let branch_items = response.offline_branch_items_info;
-                                                        Models.insert_multiple_offline_data(connection,"branch_items",branch_items,function (status,error) {
-                                                            if (!status){
-                                                                Models.notify(error);
-                                                            }
 
-                                                        });
-
-
-                                                    });
-                                                }
                                             }
                                             else{
                                                 Models.notify("Data initiate failed");
@@ -2117,22 +1851,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             if (data.status){
                                                 Models.notify("Add to delivery center done.");
                                                 table.draw(false);
-                                                if (Models.is_offline_permission($rootScope)){
-                                                    // save the new data into offline database
-                                                    Models.set_offline_connection($rootScope,function (connection) {
-                                                        let prepare_data = {
-                                                            branch_items: data.offline_branch_item_info,
-                                                        };
 
-                                                        Models.insert_offline_data(connection,prepare_data,function (status,error) {
-                                                            if (!status){
-                                                                Models.notify(error);
-                                                            }
-
-                                                        });
-
-                                                    });
-                                                }
                                             }
                                         },[],other_option);
                                     });

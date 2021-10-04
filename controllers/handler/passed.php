@@ -39,6 +39,19 @@
             return $request_instance->add_multiple($tags,$type)->conclusion();
 
         }
+        function add_item_to_branch_multiple(){
+            return (new ItemEnrollment())->multiple_enrollment()->conclusion();
+        }
+
+        function import_items(){
+            return (new ImportItem())->add()->conclusion();
+
+        }
+
+        function import_customers(){
+            return (new ImportCustomer())->add()->conclusion();
+
+        }
 
         function accounts_head_map(){
             $document_type_id = $_REQUEST['document_type_id'] ?? 0;

@@ -809,20 +809,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     let logged_branch_id = basic_info.logged_branch_id;
 
                     if (logged_branch_id !== undefined){
-                        instance.setValue(logged_branch_id,"silent");
+                        // instance.setValue(logged_branch_id,"silent");
                         $timeout(function () {
                             if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
                                 $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
                             }
 
                         });
-                        if (offline_settings){
-                            if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-                                Models.offline_init(function () {
-                                    offline_instance.init($scope,$http);
-                                });
-                            }
-                        }
+
                     }
                     else{
                         let last_activate_branch = basic_info.last_activate_branch;
@@ -830,57 +824,54 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     }
                 },
                 onChange:function (value,instance) {
-                    if (value !== ""){
-                        Models.request_sender($http,"other","activate_branch",function (response) {
-                            if (response.status){
-                                if (response.basic_info !== undefined){
-                                    $rootScope.basic_info = response.basic_info;
-                                    if (offline_settings){
-                                        if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-                                            Models.offline_init(function () {
-                                                offline_instance.init($scope,$http,true);
-                                            });
-                                        }
+                    if (basic_info.logged_branch_id !== value){
+                        if (value !== ""){
+                            Models.request_sender($http,"other","activate_branch",function (response) {
+                                if (response.status){
+                                    if (response.basic_info !== undefined){
+                                        $rootScope.basic_info = response.basic_info;
+
+                                    }
+                                    else{
+                                        Models.notify("Basic info not found when activate branch");
                                     }
 
+                                    if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                                        $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
+                                    }
+                                    let page_name = Models.page_name($location);
+                                    if (page_name === "branch-error") {
+                                        $rootScope.previous_page();
+                                    }
+                                    else{
+                                        $route.reload();
+                                    }
 
+                                    /// empty before branch wise data
+                                    $rootScope.document_save_items = [];
+                                    $rootScope.bank_cashes = undefined;
 
                                 }
                                 else{
-                                    Models.notify("Basic info not found when activate branch");
+                                    Models.notify("Activate failed");
                                 }
+                            },["'"+value+"'"]);
+                        }
+                        else{
+                            $scope.$applyAsync(function () {
+                                $scope.deactive_branch(instance);
+                            });
 
-                                if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-                                    $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
-                                }
-                                let page_name = Models.page_name($location);
-                                if (page_name === "branch-error") {
-                                    $rootScope.previous_page();
-                                }
-                                else{
-                                    $route.reload();
-                                }
-
-                                /// empty before branch wise data
-                                $rootScope.document_save_items = [];
-                                $rootScope.bank_cashes = undefined;
-
-                            }
-                            else{
-                                Models.notify("Activate failed");
-                            }
-                        },["'"+value+"'"]);
+                        }
                     }
-                    else{
-                        $scope.$applyAsync(function () {
-                            $scope.deactive_branch(instance);
-                        });
 
-                    }
 
 
                 }
             });
+
+
+
             // Models.custom_selectize(".branch-selectize",{
             //     onInitialize:function () {
             //         let instance = this;

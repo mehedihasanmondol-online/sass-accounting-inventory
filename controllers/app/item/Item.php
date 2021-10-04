@@ -128,6 +128,8 @@ class Item
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
+        $enrolment_data = $requirement['enrolment_data'] ?? 0;
+
         $data_table = new DataTable("items");
         try{
             $data_table->column_update("brand","brand_tag.tag");
@@ -138,9 +140,14 @@ class Item
         }
 
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableView());
-
-        $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
-         where  items.active != :delete and $data_table->like_sql 
+        if ($enrolment_data){
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableEnrolmentView());
+        }
+        $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id ";
+        if ($enrolment_data){
+            $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
+        }
+         $sql .= "where  items.active != :delete and $data_table->like_sql 
          $data_table->order_sql
          ";
         $data = array(

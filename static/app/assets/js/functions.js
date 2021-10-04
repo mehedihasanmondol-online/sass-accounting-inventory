@@ -2831,6 +2831,14 @@ Models.unique_array = function (a) {
                 a.splice(j--, 1);
         }
     }
+
+    if (typeof a === 'object'){
+        let na = [];
+        for (let [key,value] of Object.entries(a)){
+            na.push(value);
+        }
+        a = na;
+    }
     return a;
 };
 

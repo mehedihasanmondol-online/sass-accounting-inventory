@@ -266,12 +266,13 @@
                     $result = $request_instance->data_table_format_list()->data;
                 }
 
-
             }
             elseif ($table_name == "items"){
                 if ($data_table_request){
                     $request_instance = new Item();
-                    $result = $request_instance->data_table_format_list()->data;
+                    $result = $request_instance->data_table_format_list(array(
+                        "enrolment_data" => $query_data['add_to_branch'] ?? 0
+                    ))->data;
                 }
 
 

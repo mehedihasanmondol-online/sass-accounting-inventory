@@ -114,6 +114,20 @@ class ItemDataTableView {
     }
 }
 
+class ItemDataTableEnrolmentView {
+    use ItemTrait;
+    public $brand = "brand_tag.tag as brand";
+    public $stock = "branch_items.stock";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->time = "items.time";
+        $this->model_number = "items.model_number";
+
+    }
+}
+
 class ItemConfigView {
     use ItemTrait;
     public function __construct()
