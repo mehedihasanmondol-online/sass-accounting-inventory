@@ -156,6 +156,17 @@ class Profile
         return $user_info;
     }
 
+    public function sale_person_by_name($name){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
+        $sql = "
+        where profiles.name like :user_name and profiles.name != :delete";
+        return $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":user_name" => $name,
+            ":delete" => 2
+        ));
+
+    }
+
     public function get_document_sale_person($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileDocumentSalePersonView());
         $sql = "

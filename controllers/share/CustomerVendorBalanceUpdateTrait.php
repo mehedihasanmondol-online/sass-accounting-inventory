@@ -13,7 +13,7 @@ trait CustomerVendorBalanceUpdateTrait
         $validation_instance = new DataValidator();
         $rules = [
             'user_id'                  => 'required',
-            'amount'                  => 'required|numeric|positive_number',
+            'amount'                  => 'required|numeric',
         ];
         $rules = array_merge($rules,$update_rules);
 

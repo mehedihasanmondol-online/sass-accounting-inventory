@@ -81,6 +81,8 @@ class ImportItem
     public function save_items(){
         $debugger = new Debugger();
         $item_instance = new Item($this->assistant->crud->connection);
+        $tag_instance = new Tag($this->assistant->crud->connection);
+
         foreach ($this->items as $index => $item){
             $_REQUEST['item_name'] = $item['name'];
             $_REQUEST['bangla_item_name'] = $item['bangla_item_name'];
@@ -97,6 +99,26 @@ class ImportItem
             $_REQUEST['code'] = $item['code'];
             $_REQUEST['barcode'] = $item['barcode'];
             $_REQUEST['brand'] = $item['brand'];
+
+
+            /// group tag id
+            $tag_instance->update_properties_by_tag($item['group'],"item_group");
+            $tag_instance->assign();
+            $_REQUEST['group_id'] = $tag_instance->id;
+
+            /// category tag id
+            $tag_instance->update_properties_by_tag($item['category'],"item_category");
+            $tag_instance->assign();
+            $_REQUEST['category_id'] = $tag_instance->id;
+
+            /// brand tag id
+            $tag_instance->update_properties_by_tag($item['brand'],"item_brand");
+            $tag_instance->assign();
+            $_REQUEST['brand'] = $tag_instance->id;
+
+
+
+
             $save_item = $item_instance->add();
             if (!$save_item->status){
                 $debugger->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';

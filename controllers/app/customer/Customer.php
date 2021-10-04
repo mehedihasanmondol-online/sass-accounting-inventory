@@ -206,6 +206,7 @@ class Customer extends Profile
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);
+                $debugger_instance->add_property('user_id',$this->user_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;

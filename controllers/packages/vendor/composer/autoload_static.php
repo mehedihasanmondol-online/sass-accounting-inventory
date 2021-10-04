@@ -564,6 +564,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'HOPTTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
         'IdInformation' => __DIR__ . '/../..' . '/../assistant/idInformation.php',
         'IdMaker' => __DIR__ . '/../..' . '/../system/IdMaker.php',
+        'ImportCustomer' => __DIR__ . '/../..' . '/../app/customer/ImportCustomer.php',
         'ImportItem' => __DIR__ . '/../..' . '/../app/item/ImportItem.php',
         'InitialAccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/InitialAccountHead.php',
         'InvoiceType' => __DIR__ . '/../..' . '/../app/document/InvoiceType.php',
