@@ -335,7 +335,6 @@ class Vendor extends Profile
             'name'                  => 'required',
 //            'member_id'             => 'required',
             'mobile'                => 'required|integer|min:10',
-            'ware_house_type'           => 'required',
             'address_line_1'           => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
