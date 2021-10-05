@@ -476,8 +476,8 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                         value:item.label
                                     });
                                 }
-                                if ($(this.$input).attr("data-default-value") !== undefined){
-                                    instance.setValue($(this.$input).attr("data-default-value"));
+                                if ($(instance.$input).attr("data-default-value") !== undefined){
+                                    instance.setValue($(instance.$input).attr("data-default-value"));
                                 }
                             })
                         }

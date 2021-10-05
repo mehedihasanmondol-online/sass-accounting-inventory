@@ -124,6 +124,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                             let output = Models.compiler(template,account_info);
                             item_area.find(".edit-content-area").html(output);
 
+                            $scope.bank_type_initiate();
                             Models.init_requirement();
                             altair_uikit.reinitialize_grid_margin();
                         }
@@ -209,6 +210,46 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                     },[],other);
                 });
 
+                $("#page_content").on("ifChecked ifUnchecked",".branch-bank-assign",function (e) {
+                    e.stopImmediatePropagation();
+                    let status = e.type === 'ifChecked' ? 1 : 0;
+
+                    let item_area = $(this).closest(".grand-child");
+
+                    let before_data = item_area.find(".account-info").data("account_info");
+
+                    let id = item_area.attr('data-grand-child-id');
+                    let other = {
+                        data:{
+                            id,
+                            status
+                        }
+                    };
+                    Models.request_sender($http,"update","branch_bank_assign",function (response) {
+                        if (response.status){
+                            Models.notify("Changed has been saved");
+                        }
+                    },[],other);
+                });
+
+                $scope.bank_type_initiate = function(){
+                    Models.custom_selectize(".bank-type-selectize",{
+                        onInitialize:function () {
+                            let instance = this;
+                            Models.get_bank_cash_types($http,$rootScope,function (types) {
+                                for (let item of types){
+                                    instance.addOption({
+                                        label:item.name,
+                                        value:item.label
+                                    });
+                                }
+                                if ($(instance.$input).attr("data-default-value") !== undefined){
+                                    instance.setValue($(instance.$input).attr("data-default-value"));
+                                }
+                            })
+                        }
+                    });
+                };
 
                 $scope.render_accounts = function(){
                     Models.request_sender($http,"get","settings_business_category",function (data) {
@@ -309,6 +350,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                                             child_element.find(".account-info").data("account_info",account);
 
                                                         }
+                                                        altair_md.checkbox_radio();
 
                                                     }
 
@@ -316,6 +358,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
 
                                                 }
+                                                $scope.bank_type_initiate();
                                             },["'"+parent_id+"'"]);
                                         }
 

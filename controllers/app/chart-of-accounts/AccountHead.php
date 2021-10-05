@@ -70,28 +70,7 @@ class AccountHead
     }
 
 
-    public function get_accounts_heads($secondary_account_id){
-        $debugger = new Debugger();
-        $branch_id = $this->assistant->client->logged_branch_id();
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
-        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
-        accounts_heads.business_type_id = document_element.business_type_id 
-        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
-        left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
-        
-         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
-        $data = array(
-            ":delete" => 2,
-            ":secondary_account_id" => $secondary_account_id,
-        );
 
-        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
-        $debugger->status = 1;
-        $debugger->data = $result;
-        return $debugger;
-
-    }
 
 
     public function get_selected_accounts_heads($account_ids){
@@ -155,6 +134,41 @@ class AccountHead
         $debugger->add_property("limit_action", 1);
 
         return $debugger;
+    }
+
+    public function get_accounts_heads($secondary_account_id){
+        $debugger = new Debugger();
+        $branch_id = $this->assistant->client->logged_branch_id();
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
+        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        accounts_heads.business_type_id = document_element.business_type_id 
+        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
+        left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+        
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+
+        /// is this account bank cash or not
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+        $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
+
+        foreach ($result as $index => $item){
+            $result[$index]['bank_cash_account'] = $item['secondary_account_id'] == $bank_cash_account ? 1 : 0;
+        }
+
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
     }
 
     public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
@@ -491,10 +505,11 @@ class AccountHead
         $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
         left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
           where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
-          accounts_heads.secondary_account_id = :secondary_account_id 
-        group by accounts_heads.id having bank_cash_assign > 0 ";
+          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active 
+        group by accounts_heads.id  ";
         $data = array(
             ":delete" => 2,
+            ":active" => 1,
             ":secondary_delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
         );

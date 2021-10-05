@@ -91,8 +91,26 @@
                             </div>
 
                             <div class="uk-width-medium-1-2">
-                                <label>Description</label>
-                                <input type="text" class="md-input" name="comment">
+                                <div class="uk-grid" data-uk-grid-margin="">
+                                    <div class="uk-width-medium-1-1">
+                                        <label>Description</label>
+                                        <input type="text" class="md-input" name="comment">
+                                    </div>
+                                    <div class="uk-width-medium-1-1">
+                                        <div class="uk-accordion accounts-head" data-uk-accordion="{showfirst: false}">
+                                            <h3 class="uk-accordion-title">Other</h3>
+                                            <div class="uk-accordion-content">
+                                                <div class="uk-margin-large-bottom">
+                                                    <label>Bank type</label>
+                                                    <select class="bank-type-selectize" name="bank_type">
+                                                        <option value="">Type</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="uk-width-medium-1-1">
@@ -132,6 +150,15 @@
 
         <div class="uk-grid" data-uk-grid-margin="" style="min-height: 80px">
             <div class="uk-width-medium-1-10">
+                {{#if bank_cash_account}}
+                <div class="uk-text-right uk-margin-bottom">
+                    <p class="uk-display-inline " data-uk-tooltip="" title="Assign to branch">
+                        <input type="checkbox" class="branch-bank-assign" {{#ifCond branch_bank_assign '===' '1'}} checked {{/ifCond}} id="checkbox_{{this.id}}" data-md-icheck   />
+                        <label for="checkbox_{{this.id}}" class="inline-label"></label>
+                    </p>
+                </div>
+
+                {{/if}}
             </div>
             <div class="uk-width-medium-9-10 account-info">
                 <div class="uk-grid" data-uk-grid-margin="">
@@ -192,8 +219,26 @@
             </div>
             {{/ifCond}}
             <div class="uk-width-medium-1-2">
-                <label>Description</label>
-                <input type="text" class="md-input" name="comment" value="{{comment}}">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1">
+                        <label>Description</label>
+                        <input type="text" class="md-input" name="comment" value="{{comment}}">
+                    </div>
+                    <div class="uk-width-medium-1-1">
+                        <div class="uk-accordion accounts-head" data-uk-accordion="{showfirst: false}">
+                            <h3 class="uk-accordion-title">Other</h3>
+                            <div class="uk-accordion-content">
+                                <div class="uk-margin-large-bottom">
+                                    <label>Bank type</label>
+                                    <select class="bank-type-selectize" name="bank_type" data-default-value="{{bank_type}}">
+                                        <option value="">Type</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             {{#if this.additional_field_switch}}
             <div class="uk-width-medium-1-2">
