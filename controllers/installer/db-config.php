@@ -29,9 +29,9 @@
     }
     class latest_db_for_schema_update{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_royal_group_ltd_schema_updater";
-	    public $db_user_name = "admin_royal_sch";
-	    public $db_password = "kbOJTwt7oS";
+	    public $db_name = "admin_inventory_accounting_schema_updater";
+	    public $db_user_name = "admin_adm_ac_scm";
+	    public $db_password = "BwxP5A5nnx";
     }
 
     class format_db{
