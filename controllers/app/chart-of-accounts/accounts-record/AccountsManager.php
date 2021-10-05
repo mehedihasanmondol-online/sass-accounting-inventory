@@ -28,6 +28,8 @@ class AccountsManager
     public $time ;
     public $document_base_stock_update_instance;
 
+    public $bank_cash_account_ids = array();
+
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -414,11 +416,13 @@ class AccountsManager
                             elseif ($transaction_method == "cash_equivalent"){
                                 //// accural balance will be updated by oposite amount figure
                                 $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),0,$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),0,$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),0);
+//                                $this->bank_cash_account_ids[] = $account_id;
                             }
                             elseif ($transaction_method == "cash"){
                                 //// accural balance will be updated by oposite amount figure
                                 /// cash equivalent will be updated positively
                                 $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit));
+//                                $this->bank_cash_account_ids[] = $account_id;
                             }
 
                         }
@@ -555,6 +559,32 @@ class AccountsManager
 
 
     }
+
+//    public function bank_cash_balance_update(){
+//
+//        $array_instance = new ArrayAction();
+//        $this->bank_cash_account_ids = array_unique($this->bank_cash_account_ids);
+//        $account_heads_instance = new AccountHead($this->assistant->crud->connection);
+//        $account_heads = $account_heads_instance->get_selected_accounts_heads($this->bank_cash_account_ids);
+//        if ($this->bank_cash_account_ids){
+//            $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
+//            $accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->bank_cash_account_ids,'',array(''),"full");
+//            foreach ($this->bank_cash_account_ids as $account){
+//                $filter_account_balance = $array_instance->query_in_array($accounts_last_updates,array(
+//                    "account_id" => $account['id'],
+//                ));
+//                $balance = 0;
+//                if ($filter_account_balance){
+//                    $balance = $account['bank_type'] == 'cash' ? $filter_account_balance[''];
+//                }
+//
+//
+//            }
+//        }
+//
+//
+//    }
+
     public function execute(){
         $debugger = new Debugger();
         $this->get_process_helping_data();

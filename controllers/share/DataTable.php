@@ -39,12 +39,22 @@ class DataTable
         $this->request_columns_fields = $_REQUEST['columns'] ?? array();
         $this->request_order_fields = $_REQUEST['order'] ?? array();
 
+        foreach ($this->request_columns_fields as $index => $column){
+            if ($column['searchable'] == 'false'){
+                unset($this->request_columns_fields[$index]);
+            }
+        }
+        $this->request_columns_fields = array_values($this->request_columns_fields);
+
         foreach ($this->request_columns_fields as $column){
             if ($column['data']){
-                $this->search_fields[$column['data']] = array(
-                    "bind_key" => ":".$column['data'],
-                    "column" => $table_name.".".$column['data']
-                );
+                if ($column['searchable']){
+                    $this->search_fields[$column['data']] = array(
+                        "bind_key" => ":".$column['data'],
+                        "column" => $table_name.".".$column['data']
+                    );
+                }
+
             }
 
         }

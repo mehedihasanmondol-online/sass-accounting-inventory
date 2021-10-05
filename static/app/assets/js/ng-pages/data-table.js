@@ -575,15 +575,8 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Bank cashes";
                             $scope.collection_name = "bank_cashes";
                             $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".bank-cash-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
+
+
                             ];
                             $scope.table_columns_format = [
                                 {
@@ -591,18 +584,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Name"
                                 },
 
-                                // {
-                                //     label:"balance",
-                                //     name:"Balance"
-                                // },
+                                {
+                                    label:"balance",
+                                    name:"Balance"
+                                },
 
                                 {
                                     label:"time",
                                     name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
                                 },
 
                             ];
@@ -622,6 +611,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+
                             ];
                             $scope.table_columns_format = [
                                 {

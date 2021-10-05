@@ -93,6 +93,7 @@ class AccountHead
 
     }
 
+
     public function get_selected_accounts_heads($account_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListView());
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
@@ -499,6 +500,49 @@ class AccountHead
         );
 
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+    }
+
+    public function data_table_format_bank_cash_list($requirement=array()){
+        $debugger = new Debugger();
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+        $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
+
+
+        $data_table = new DataTable("accounts_heads");
+        try{
+            $data_table->column_update("balance","accounts_last_updates.cash_equivalent_balance");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashDataTableView());
+        $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
+          where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
+          accounts_heads.secondary_account_id = :secondary_account_id  and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":source_id" => '',
+            ":branch_id" => '',
+            ":secondary_delete" => 2,
+            ":secondary_account_id" => $bank_cash_account,
+        );
+
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['balance'] = $this->assistant->number->amount($item['balance'],2);
+        }
+        $debugger->status = 1;
+        return $debugger;
+
     }
 
 }
