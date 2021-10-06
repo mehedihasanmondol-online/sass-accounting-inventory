@@ -43,6 +43,7 @@ class AccountsEndingBalanceSchema implements \ModelInterface {
 class AccountsEndingBalanceView extends AccountsEndingBalance {
     public function __construct()
     {
+        $this->id = "accounts_ending_balances.id";
         $this->source_id = "accounts_ending_balances.source_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";

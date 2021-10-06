@@ -455,7 +455,7 @@ class AccountsManager
                         "source_id" => $source_id,
                         "branch_id" => $this->branch_id
                     ));
-                    
+
                     if ($last_update){
                         $ending_balance_instance->branch_id = $this->branch_id;
                         $ending_balance_instance->account_id = $account_id;
@@ -467,6 +467,7 @@ class AccountsManager
                             $ending_balance_instance->amount = $this->assistant->number->amount($last_update['accural_balance']);
                             $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_accural_balance_credit']);
                             $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_accural_balance_debit']);
+                            $ending_balance_instance->update_properties($this->branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
                             $ending_balance_instance->create();
                         }
                         elseif ($transaction_method == "cash_equivalent"){
