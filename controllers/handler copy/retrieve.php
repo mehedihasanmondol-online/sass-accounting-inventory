@@ -9693,6 +9693,7 @@
                 $sql .= " and accounts.branch_id = :branch_id ";
                 $sql_data[':branch_id'] = $branch_id;
             }
+
             if ($names_is_parents){
                 if ($account_ids){
                     $join_names = $this->common->sql_in_maker($account_names);
@@ -11459,6 +11460,7 @@
                         "accounts_id_unique" => false,
                         "with_delete_document" => true,
                     ),$report_type);
+
                     $return_object['time'] = $common->date_difference($start_time,$common->custom_time());
 
 

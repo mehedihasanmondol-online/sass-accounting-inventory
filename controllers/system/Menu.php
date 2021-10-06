@@ -313,19 +313,19 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            ),
-//            array(
-//                "id" => 75,
-//                "menu_name" => "Account Transactions",
-//                "parent_id" => 71,
-//                "link" => "transactions-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 75,
+                "menu_name" => "Account Transactions",
+                "parent_id" => 105,
+                "link" => "transactions-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 //
 //            array(
 //                "id" => 84,
@@ -1159,19 +1159,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 105,
-//                "menu_name" => "Reports",
-//                "parent_id" => 0,
-//                "link" => "#",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "multiple",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 105,
+                "menu_name" => "Reports",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
 
 //            array(
 //                "id" => 107,

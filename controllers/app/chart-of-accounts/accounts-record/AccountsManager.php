@@ -455,6 +455,7 @@ class AccountsManager
                         "source_id" => $source_id,
                         "branch_id" => $this->branch_id
                     ));
+                    
                     if ($last_update){
                         $ending_balance_instance->branch_id = $this->branch_id;
                         $ending_balance_instance->account_id = $account_id;

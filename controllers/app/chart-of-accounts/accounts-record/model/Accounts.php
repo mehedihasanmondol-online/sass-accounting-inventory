@@ -74,3 +74,18 @@ class AccountsDocumentView extends Accounts {
 
     }
 }
+
+class AccountsReportView extends Accounts {
+    public $primary_account_name = "primary_accounts.name as primary_account_name";
+    public $secondary_account_name = "secondary_accounts.name as secondary_account_name";
+    public $account_head_name = "accounts_heads.name as account_head_name";
+    public function __construct()
+    {
+        $this->document_id = "accounts.document_id";
+        $this->account_id = "accounts.account_id";
+        $this->description = "accounts.description";
+        $this->amount = "accounts.amount";
+        $this->time = "accounts.time";
+        $this->transaction_type = "accounts.transaction_type";
+    }
+}

@@ -42,6 +42,60 @@ class Accounts
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
     }
 
+    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date){
+        $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
+        $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
+            left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
+            left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
+            
+            where accounts.id > :initial
+            ";
+        $sql_data = array(
+            ":initial" => 0,
+        );
+
+        if ($account_ids){
+            $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+            $sql .= " and accounts.account_id in ($join_account_ids) ";
+        }
+        
+        if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and accounts.branch_id in ($join_branch_ids) ";
+        }
+        
+        if ($source_ids){
+            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
+            $sql .= " and accounts.source_id in ($join_source_ids) ";
+        }
+        
+        if ($transaction_method){
+            $transaction_methods = array();
+            if ($transaction_method == 'cash'){
+                $transaction_methods = array('cash','cash_equivalent');
+            }
+            elseif ($transaction_method == 'cash_equivalent'){
+                $transaction_methods = array('cash_equivalent');
+            }
+            
+            $join_transaction_methods = $this->assistant->crud->sql_in_maker($transaction_methods);
+            $sql .= " and accounts.transaction_method in ($join_transaction_methods) ";
+        }
+        
+        if ($start_date){
+            $sql .= ' and DATE(accounts.time)>=:start_date ';
+            $sql_data[':start_date'] = $start_date;
+        }
+
+        if ($end_date){
+            $sql .= ' and DATE(accounts.time)>=:end_date ';
+            $sql_data[':end_date'] = $end_date;
+        }
+
+        return $this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true);
+    }
+
+
 
 
 }
