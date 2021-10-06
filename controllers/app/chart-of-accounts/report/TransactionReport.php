@@ -63,6 +63,7 @@ class TransactionReport
         }
 
         if ($this->account_ids == 'all'){
+            $this->account_ids = array();
             $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
             $account_types_data = $accounts_head_instance->accounts_types_data($this->settings->business_type_id);
             foreach ($account_types_data as $account){
@@ -96,8 +97,30 @@ class TransactionReport
 
     public function get_report(){
         $debugger = new Debugger();
-        $get_report_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger->merge_issues_from_other($validation_result);
+                return $debugger;
+            }
 
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            $get_report_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+
+
+            $ending_balance_date = $this->assistant->time->next_time(-1,0,0,'Y-m-d',$this->start_date." 00:00:00");
+
+            $get_last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$ending_balance_date);
+
+            $debugger->add_property('report_data',$get_report_data);
+            $debugger->add_property('ending_data',$get_last_ending_balances);
+
+        }catch (Exception $exception){
+            $debugger->add_message($exception->getMessage());
+        }
 
         return $debugger;
     }

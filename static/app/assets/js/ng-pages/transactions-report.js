@@ -18,7 +18,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
             Object.assign(required_data,default_data);
             other.data = required_data;
             Models.request_sender($http,"get","transactions_report",function (response) {
-                // console.log(response);
+                console.log(response);
                 if (response.status){
                     $scope.report_data = response.report_data;
                     let template = $(".report-template").html();

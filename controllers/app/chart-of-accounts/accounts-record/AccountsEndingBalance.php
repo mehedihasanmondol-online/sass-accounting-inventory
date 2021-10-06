@@ -49,6 +49,47 @@ class AccountsEndingBalance
         return true;
     }
 
+    public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
+        $sql = "
+            
+            where accounts_ending_balances.id > :initial
+            ";
+        $sql_data = array(
+            ":initial" => 0,
+        );
+
+        if ($account_ids){
+            $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+            $sql .= " and accounts_ending_balances.account_id in ($join_account_ids) ";
+        }
+
+        if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and accounts_ending_balances.branch_id in ($join_branch_ids) ";
+        }
+
+        if ($source_ids){
+            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
+            $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
+        }
+
+        if ($transaction_method){
+            $sql .= " and accounts_ending_balances.transaction_method = :transaction_method ";
+            $sql_data[':transaction_method'] = $transaction_method;
+        }
+
+        if ($date){
+            $sql .= ' and DATE(accounts_ending_balances.time)>=:date ';
+            $sql_data[':date'] = $date;
+        }
+        else{
+            throw new Exception("Date empty");
+        }
+
+        return $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
+    }
+
     public function create(){
         //save accounts ending balances
         $this->assistant->crud->creator("accounts_ending_balances",$this->assistant->crud->prepare_insert_data($this->model,$this));

@@ -601,6 +601,9 @@
             $request_instance->update_properties($id);
             return $request_instance->get_secondary_account();
         }
+        function transactions_report(){
+            return (new TransactionReport())->get_report()->conclusion();
+        }
 
 
         function get_document_element_maps($business_type_id){
