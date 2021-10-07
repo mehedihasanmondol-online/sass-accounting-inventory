@@ -111,7 +111,20 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                     }
                 });
 
-                Models.end_user_finder($http,$rootScope,{});
+                Models.end_user_finder($http,$rootScope,{
+                    onInitialize:function (instance) {
+                        instance.addOption({
+                            label:"All",
+                            value:"all",
+                            name:"All",
+                            address:"",
+                            user_type:"",
+                            mobile:""
+
+                        });
+                        instance.setValue('all');
+                    }
+                });
 
                 Models.branch_finder($http,$rootScope,{
                     element:".report-branch-selectize",

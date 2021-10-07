@@ -4936,7 +4936,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 Models.end_user_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         element:".end-user-finder",
-        onCustomerInitialize:function () {
+        onInitialize:function () {
 
         },
         addOptions:function (instance,options,refresh=false) {
@@ -4996,6 +4996,9 @@ Models.end_user_finder = function ($http,$rootScope,options = {}) {
         user_type:"customer",
         element:default_options.element,
         group_option_field:'user_type',
+        onInitialize:function(instance){
+            default_options.onInitialize(instance);
+        },
         onSearch:function (keyword,default_user_id) {
             let customer_instance = this.get_instance();
 

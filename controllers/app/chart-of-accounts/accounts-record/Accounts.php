@@ -35,6 +35,7 @@ class Accounts
         $data = array(
             ":document_id" => $document_id,
         );
+
         if ($business_type_id){
             $sql .= " and accounts_heads.business_type_id = :business_type_id ";
             $data[':business_type_id'] = $business_type_id;
