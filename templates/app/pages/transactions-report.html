@@ -145,12 +145,17 @@
     <tr>
         <td>{{time}}</td>
         <td>
-            {{#ifCond event_comment '==' ''}}
-            <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>
-            {{/ifCond}}
-            {{#ifCond event_comment '!==' ''}}
-            <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>
-            {{/ifCond}}
+            <!--{{#ifCond event_comment '==' ''}}-->
+            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>-->
+            <!--{{/ifCond}}-->
+            <!--{{#ifCond event_comment '!==' ''}}-->
+            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>-->
+            <!--{{/ifCond}}-->
+            <!---->
+
+            <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{description}}</span> <i class="material-icons">call_made</i> </a>
+
+
         </td>
         {{#if ../stock_account}}
         <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>

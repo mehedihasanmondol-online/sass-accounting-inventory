@@ -37,6 +37,7 @@ class AccountHead
     public function get_accounts_head(){
         return $this->assistant->crud->object_vars_by_model(new App\AccountHead\Model\AccountHeadView(),$this);
     }
+
     public function accounts_types_data($business_type_id){
         $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id and parent.active = :parent_active 
                 left join primary_accounts as grand_parent on grand_parent.id = parent.primary_account_id and grand_parent.active = :grand_parent_active 
@@ -86,6 +87,22 @@ class AccountHead
 
 
     }
+
+    public function get_selected_accounts_heads_by_parent_info($account_ids){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListWithParentView());
+        $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+        $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id  
+                left join primary_accounts as grand_parent on grand_parent.id = parent.primary_account_id  
+               
+         where  accounts_heads.id in($join_account_ids) ";
+        $data = array(
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+
+
+    }
+
 
 
     public function estimate_account_heads_in_element_match($requirement=array(),$limit=0,$skip=0){

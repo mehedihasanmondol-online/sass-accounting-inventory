@@ -11488,6 +11488,7 @@
                             "account_id" => $account_id,
                             "amount" => $starting_balance
                         );
+
                         $account_change = 0;
 
                         $total_debit = 0;
@@ -11496,6 +11497,7 @@
                         $filter_data = $common->filter_in_array($reports_data,array(
                             "account_source" => $account_id
                         ));
+
                         array_multisort(array_column($filter_data, 'timestamp'), SORT_ASC, $filter_data);
 
                         foreach ($filter_data as $index => $item){

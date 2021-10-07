@@ -47,6 +47,7 @@ class Accounts
     $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
             left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
             left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
+            left join documents on documents.document_id = accounts.document_id 
             
             where accounts.id > :initial
             ";
@@ -91,7 +92,7 @@ class Accounts
     }
 
     if ($end_date){
-        $sql .= ' and DATE(accounts.time)>=:end_date ';
+        $sql .= ' and DATE(accounts.time)<=:end_date ';
         $sql_data[':end_date'] = $end_date;
     }
 

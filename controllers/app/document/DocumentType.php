@@ -32,6 +32,7 @@ class DocumentType
                 $_SESSION['document_elements_type'] = "financial";
             }
         }
+
         $this->document_types[] = (new InvoiceType())->get_meta();
         $this->document_types[] = (new ReceiptType())->get_meta();
         $this->document_types[] = (new OpeningBalanceType())->get_meta();

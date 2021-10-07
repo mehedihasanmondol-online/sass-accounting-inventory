@@ -61,6 +61,18 @@ class AccountHeadListView extends AccountHead {
     }
 }
 
+class AccountHeadListWithParentView extends AccountHead {
+    public $parent_name = "parent.name as parent_name";
+    public $grand_parent_name = "grand_parent.name as grand_parent_name";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->bank_type = "accounts_heads.bank_type";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
 class AccountHeadBankCashView extends AccountHead {
     public $bank_cash_assign = " case when branch_bank_cashes.id is null then 0 else 1 end as bank_cash_assign ";
     public function __construct()
