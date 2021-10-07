@@ -20,6 +20,7 @@ class AccountsEndingBalance
         $this->assistant = new CommonAssistant($connection);
     }
     public function update_properties($branch_id,$source_id,$account_id,$transaction_method,$date){
+
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
         $sql = "
         where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.source_id = :source_id and 
@@ -33,16 +34,21 @@ class AccountsEndingBalance
             ":date" => $date,
         ));
 
+
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
 
-        if ($this->id){
+
+        if ($result){
             $this->assigned = 1;
             $this->branch_id = $branch_id;
             $this->source_id = $source_id;
             $this->account_id = $account_id;
             $this->transaction_method = $transaction_method;
+        }
+        else{
+            $this->assigned = 0;
         }
 
 
@@ -80,7 +86,7 @@ class AccountsEndingBalance
         }
 
         if ($date){
-            $sql .= ' and DATE(accounts_ending_balances.time)>=:date ';
+            $sql .= ' and DATE(accounts_ending_balances.time) = :date ';
             $sql_data[':date'] = $date;
         }
         else{

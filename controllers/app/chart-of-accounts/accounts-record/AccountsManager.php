@@ -366,11 +366,25 @@ class AccountsManager
                 foreach ($this->sources as $source){
                     foreach (array($this->branch_id,"") as $branch_id){
                         foreach ($this->transaction_methods as $transaction_method){
-                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+                            $filter_array = array(
                                 "account_id" => $account_id,
                                 "transaction_method" => $transaction_method,
-                                "source_id" => $source
-                            ),true);
+                            );
+
+                            if ($branch_id){
+                                $filter_array['branch_id'] = $branch_id;
+                            }
+                            if ($source){
+                                $filter_array['source_id'] = $source;
+                            }
+
+                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
+
+//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+//                                "account_id" => $account_id,
+//                                "transaction_method" => $transaction_method,
+//                                "source_id" => $source
+//                            ),true);
 
                             $total_debit = 0;
                             $total_credit = 0;
@@ -449,46 +463,49 @@ class AccountsManager
 
         foreach ($this->account_ids as $account_id){
             foreach ($this->sources as $source_id){
-                foreach ($this->transaction_methods as $transaction_method){
-                    $last_update = $array_instance->query_in_array($last_updates,array(
-                        "account_id" => $account_id,
-                        "source_id" => $source_id,
-                        "branch_id" => $this->branch_id
-                    ));
+                foreach (array($this->branch_id,"") as $branch_id){
+                    foreach ($this->transaction_methods as $transaction_method){
+                        $last_update = $array_instance->query_in_array($last_updates,array(
+                            "account_id" => $account_id,
+                            "source_id" => $source_id,
+                            "branch_id" => $branch_id
+                        ));
 
-                    if ($last_update){
-                        $ending_balance_instance->branch_id = $this->branch_id;
-                        $ending_balance_instance->account_id = $account_id;
-                        $ending_balance_instance->source_id = $source_id;
-                        $ending_balance_instance->time = $this->time;
+                        if ($last_update){
+                            $ending_balance_instance->branch_id = $branch_id;
+                            $ending_balance_instance->account_id = $account_id;
+                            $ending_balance_instance->source_id = $source_id;
+                            $ending_balance_instance->time = $this->time;
 
-                        if ($transaction_method == "accural"){
-                            $ending_balance_instance->transaction_method = "accural";
-                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['accural_balance']);
-                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_accural_balance_credit']);
-                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_accural_balance_debit']);
-                            $ending_balance_instance->update_properties($this->branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
-                            $ending_balance_instance->assign();
-                        }
-                        elseif ($transaction_method == "cash_equivalent"){
-                            $ending_balance_instance->transaction_method = "cash_equivalent";
-                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_equivalent_balance']);
-                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_credit']);
-                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_debit']);
-                            $ending_balance_instance->update_properties($this->branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
-                            $ending_balance_instance->assign();
-                        }
-                        elseif ($transaction_method == "cash"){
-                            $ending_balance_instance->transaction_method = "cash";
-                            $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_balance']);
-                            $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_balance_credit']);
-                            $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_balance_debit']);
-                            $ending_balance_instance->update_properties($this->branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
-                            $ending_balance_instance->assign();
-                        }
+                            if ($transaction_method == "accural"){
+                                $ending_balance_instance->transaction_method = "accural";
+                                $ending_balance_instance->amount = $this->assistant->number->amount($last_update['accural_balance']);
+                                $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_accural_balance_credit']);
+                                $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_accural_balance_debit']);
+                                $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
+                                $ending_balance_instance->assign();
+                            }
+                            elseif ($transaction_method == "cash_equivalent"){
+                                $ending_balance_instance->transaction_method = "cash_equivalent";
+                                $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_equivalent_balance']);
+                                $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_credit']);
+                                $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_equivalent_balance_debit']);
+                                $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
+                                $ending_balance_instance->assign();
+                            }
+                            elseif ($transaction_method == "cash"){
+                                $ending_balance_instance->transaction_method = "cash";
+                                $ending_balance_instance->amount = $this->assistant->number->amount($last_update['cash_balance']);
+                                $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_cash_balance_credit']);
+                                $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_cash_balance_debit']);
+                                $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$ending_balance_instance->transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
+                                $ending_balance_instance->assign();
+                            }
 
+                        }
                     }
                 }
+
             }
         }
 

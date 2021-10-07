@@ -36,6 +36,9 @@ class Tag
         if ($result){
             $this->assigned = 1;
         }
+        else{
+            $this->assigned = 0;
+        }
         return true;
 
     }

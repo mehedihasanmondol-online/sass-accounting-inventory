@@ -87,7 +87,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
             options:[
                 {
                     label:"Accural (Paid and unpaid)",
-                    value:"accural_paid_unpaid"
+                    value:"accural"
                 },
                 {
                     label:"Cash and cash equivalents",
@@ -95,7 +95,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                 },
                 {
                     label:"Cash only",
-                    value:"cash_only"
+                    value:"cash"
                 },
 
 

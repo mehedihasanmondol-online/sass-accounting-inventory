@@ -113,7 +113,7 @@ class TransactionReport
 
             $ending_balance_date = $this->assistant->time->next_time(-1,0,0,'Y-m-d',$this->start_date." 00:00:00");
 
-            $get_last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$ending_balance_date);
+            $get_last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
 
             $debugger->add_property('report_data',$get_report_data);
             $debugger->add_property('ending_data',$get_last_ending_balances);

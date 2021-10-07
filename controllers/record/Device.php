@@ -81,6 +81,7 @@ class Device
 
         else{
             $this->active = 1;
+            $this->assigned = 0;
         }
 
         return true;
