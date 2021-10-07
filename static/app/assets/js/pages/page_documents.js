@@ -108,6 +108,7 @@ altair_documents  = {
         let user_type = "customer";
         if ($scope.doc_type === "bill" || $scope.document_sub_type === "payment"){
             user_type = "vendor";
+            key_name = "vendor";
         }
 
         $scope.http = $http;

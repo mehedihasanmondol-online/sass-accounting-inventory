@@ -110,67 +110,8 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                         }
                     }
                 });
-                Models.custom_selectize(".user-selectize",{
-                    optgroupField:"user_type",
-                    optgroups: [
-                        {
-                            label:"Customer",
-                            value:"Customer",
-                        },
-                        {
-                            label:"Vendor",
-                            value:"Vendor",
-                        },
-                        {
-                            label:"All contacts",
-                            value:"all",
-                        },
 
-
-                    ],
-                    searchField:["label","member_id","name","mobile","company_name"],
-                    onInitialize:function () {
-                        let that = this;
-                        that.addOption({
-                            label:"All contacts",
-                            value:"all"
-                        });
-                        that.setValue("all");
-                        Models.request_sender($http,"get","user_search",function (data) {
-                            // console.log(data);
-                            if (data.find_data !== undefined){
-                                for (let user_info of data.find_data){
-                                    user_info.label = user_info.name;
-                                    user_info.value = user_info.user_id;
-                                    that.addOption(user_info);
-                                }
-                            }
-                            if (user_id !== undefined){
-                                that.setValue(user_id);
-                            }
-
-                        },["''"]);
-
-                    },
-                    onType:function (value) {
-                        let that = this;
-                        if (!that.currentResults.total){
-                            Models.request_sender($http,"get","user_search",function (data) {
-                                // console.log(data);
-                                if (data.find_data !== undefined){
-                                    for (let user_info of data.find_data){
-                                        user_info.label = user_info.name;
-                                        user_info.value = user_info.user_id;
-                                        that.addOption(user_info);
-                                    }
-                                    that.refreshOptions();
-                                }
-
-                            },["'"+value+"'"]);
-                        }
-
-                    },
-                });
+                Models.end_user_finder($http,$rootScope,{});
 
                 Models.branch_finder($http,$rootScope,{
                     element:".report-branch-selectize",
@@ -188,7 +129,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                 Models.date_shortcut_of_report(function () {
                     let required_data = {};
-                    let user_selectize = $(".user-selectize").get(0).selectize;
+                    let user_selectize = $(".end-user-finder").get(0).selectize;
                     let report_type_selectize = $(".report-type-selectize").get(0).selectize;
                     let date_shortcut_selectize = $(".date-shortcut-selectize").get(0).selectize;
                     let accounts_type_selectize = $(".accounts-type-selectize").get(0).selectize;

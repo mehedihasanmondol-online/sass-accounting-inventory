@@ -4929,18 +4929,109 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
     });
 };
 
+Models.end_user_finder = function ($http,$rootScope,options = {}) {
+    let default_options = {
+        element:".end-user-finder",
+        onCustomerInitialize:function () {
+
+        },
+        addOptions:function (instance,options,refresh=false) {
+            let groups = [];
+            for(item of options){
+
+                item.label = item.name;
+                item.value = item.user_id;
+                instance.addOption(item);
+                groups.push(item.user_type);
+            }
+
+            groups = Models.unique_array(groups);
+            for (let group_name of groups){
+                instance.addOptionGroup(group_name,{
+                    value:group_name,
+                    label:Models.readable_text(group_name),
+                });
+            }
+            if (options.length && refresh){
+                instance.refreshOptions();
+                console.log('re')
+            }
+        }
+
+    };
+
+    Object.assign(default_options,options);
+
+    $(default_options.element).after("<select class='vendor-finder uk-hidden'><option value=''>Vendor</option></select>");
+
+    let vendor_options = Models.customer_vendor_finder($http,$rootScope,{
+        key_name:"vendor",
+        user_type:"vendor",
+        element:'.vendor-finder',
+        group_option_field:'user_type',
+        onInitialize:function (vendor_instance) {
+            let interval;
+            interval = setInterval(function () {
+                let customer_instance = Models.get_selectize_instance(default_options.element);
+                if (customer_instance){
+                    default_options.addOptions(customer_instance,Models.get_list_from_selectize(vendor_instance));
+
+                    clearInterval(interval);
+                }
+
+            },500);
+
+
+        },
+
+
+    });
+
+    Models.customer_vendor_finder($http,$rootScope,{
+        key_name:"customer",
+        user_type:"customer",
+        element:default_options.element,
+        group_option_field:'user_type',
+        onSearch:function (keyword,default_user_id) {
+            let customer_instance = this.get_instance();
+
+            let vendor_instance = vendor_options.get_instance();
+            vendor_options.search(vendor_instance,keyword,function (a,b,data) {
+                default_options.addOptions(customer_instance,data,true);
+
+
+            },default_user_id);
+        }
+
+    });
+
+
+
+
+};
 Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
+    let current_instance;
     let default_options = {
         key_name:"customer",
         element:".customer-finder",
         user_type:"customer",
         vendor_type:null,
+        group_option_field:null,
         create:false,
         onChange:function () {
 
         },
         onInitialize:function () {
 
+        },
+        search:function(that,keyword,call_back=function () {},default_user_id=null) {
+            search(that,keyword,call_back,default_user_id)
+        },
+        onSearch:function () {
+
+        },
+        get_instance:function () {
+            return current_instance;
         }
     };
     Object.assign(default_options,options);
@@ -4984,12 +5075,33 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
+                let groups = [];
                 for (let item of response.data){
                     item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
+                    if (default_options.group_option_field){
+                        groups.push(item.user_type);
+                    }
+
                 }
-                call_back();
+
+                if (default_options.group_option_field){
+                    groups = Models.unique_array(groups);
+                    for (let group_name of groups){
+                        that.addOptionGroup(group_name,{
+                            value:group_name,
+                            label:Models.readable_text(group_name),
+                        });
+                    }
+                }
+
+                if (response.limit_action && keyword.length){
+                    that.refreshOptions();
+                }
+
+
+                call_back(keyword,default_user_id,response.data);
 
             }
         },["'"+keyword+"'",skip,"'"+default_options.user_type+"'"],other);
@@ -5009,13 +5121,15 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
     Models.custom_selectize(default_options.element,{
         create: create,
-        searchField:["label","name",'company_name','mobile','member_id'],
+        optgroupField:default_options.group_option_field,
+        searchField:["label","name",'company_name','mobile','member_id','user_type','contact_person'],
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
         },
         onInitialize:function () {
             let that = this;
+            current_instance = that;
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;
             items = Models.filter_in_array(items,{
@@ -5026,23 +5140,42 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                 if (default_value !== undefined){
                     search(that,"",function () {
                         that.setValue(default_value);
+                        default_options.onInitialize(that,default_options);
                     },default_value);
                 }
                 else{
-                    search(that,"");
+                    search(that,"",function () {
+                        default_options.onInitialize(that,default_options);
+                    });
                 }
 
             }
             else{
+                let groups = [];
+
                 for (let item of items){
                     item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
-                    if (item.user_id === default_value){
-                        that.setValue(item.user_id);
 
+                    if (default_options.group_option_field){
+                        groups.push(item.user_type);
+                    }
+
+                }
+
+                if (default_options.group_option_field){
+                    groups = Models.unique_array(groups);
+                    for (let group_name of groups){
+                        that.addOptionGroup(group_name,{
+                            value:group_name,
+                            label:Models.readable_text(group_name),
+                        });
                     }
                 }
+
+                that.setValue(default_value);
+                default_options.onInitialize(that,default_options);
             }
 
             $(that.$wrapper).on("keyup","input",function (e) {
@@ -5057,12 +5190,15 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                 }
 
             });
-            default_options.onInitialize(that,default_options);
+
         },
         onType:function (value) {
             let that = this;
             if (!that.currentResults.total){
-                search(that,value);
+                search(that,value,function (keyword,default_user_id) {
+                    default_options.onSearch(keyword,default_user_id);
+                });
+
             }
 
         },
@@ -5101,180 +5237,10 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             }
         },
     });
+    return default_options;
 };
-// Models.profile_finder = function ($http,$rootScope,options = {}) {
-//     let default_options = {
-//         key_name:this.user_types.join('_'),
-//         element:".profile-finder",
-//         user_types:['customer'],
-//         vendor_type:null,
-//         create:false,
-//         onChange:function () {
-//
-//         },
-//         onInitialize:function () {
-//
-//         }
-//     };
-//     Object.assign(default_options,options);
-//     if ($rootScope[default_options.key_name] === undefined){
-//         $rootScope[default_options.key_name] = {
-//             items:[],
-//             skip:[]
-//         };
-//     }
-//
-//     function search(that,keyword,call_back=function () {},default_user_id=null){
-//         let skip = 0;
-//         let key_data = $rootScope[default_options.key_name];
-//         let skip_data = key_data.skip;
-//         let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
-//         if (keyword_index !== -1){
-//             skip = skip_data[keyword_index].amount;
-//         }
-//
-//         let other = {
-//             data:{}
-//         };
-//         if (default_user_id){
-//             other.data.user_ids = default_user_id;
-//         }
-//
-//         Models.request_sender($http,"get","estimate_customer_vendors",function (response) {
-//             if (response.data !== undefined){
-//                 let key_data = $rootScope[default_options.key_name];
-//                 if (response.limit_action){
-//                     let skip_data = key_data.skip;
-//                     let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
-//                     if (keyword_index !== -1){
-//                         skip_data[keyword_index].amount += response.data.length;
-//                     }
-//                     else{
-//                         skip_data.push({keyword:keyword,amount:response.data.length});
-//                     }
-//                 }
-//
-//
-//                 key_data.items = key_data.items.concat(response.data);
-//
-//                 for (let item of response.data){
-//                     item.label = item.name;
-//                     item.value = item.user_id;
-//                     that.addOption(item);
-//                 }
-//                 call_back();
-//
-//             }
-//         },["'"+keyword+"'",skip,"'"+default_options.user_types+"'"],other);
-//     }
-//
-//     let create = false;
-//     if (default_options.create){
-//         create = function(input) {
-//             return {
-//                 value: input,
-//                 label: input,
-//                 company_name: input,
-//                 mobile: "",
-//             }
-//         }
-//     }
-//
-//     Models.custom_selectize(default_options.element,{
-//         create: create,
-//         searchField:["label","name",'company_name','mobile','member_id'],
-//         onChange:function(value){
-//             default_options.onChange(value,this);
-//             Models.selectize_height_reinitialized(this);
-//         },
-//         onInitialize:function () {
-//             let that = this;
-//             let default_value = $(that.$input).attr("data-default-value");
-//             let items  = $rootScope[default_options.key_name].items;
-//             items = Models.filter_in_array(items,{
-//                 user_type:default_options.user_type
-//             },true);
-//
-//             if (!items.length){
-//                 if (default_value !== undefined){
-//                     search(that,"",function () {
-//                         that.setValue(default_value);
-//                     },default_value);
-//                 }
-//                 else{
-//                     search(that,"");
-//                 }
-//
-//             }
-//             else{
-//                 for (let item of items){
-//                     item.label = item.name;
-//                     item.value = item.user_id;
-//                     that.addOption(item);
-//                     if (item.user_id === default_value){
-//                         that.setValue(item.user_id);
-//
-//                     }
-//                 }
-//             }
-//
-//             $(that.$wrapper).on("keyup","input",function (e) {
-//                 let keyCode = e.keyCode || e.which;
-//                 if ($(this).val() !== ''){
-//                     if (e.ctrlKey && keyCode === 32) {
-//                         e.preventDefault();
-//                         search(that,$(this).val());
-//                         // Ctrl+Space pressed
-//                         return false;
-//                     }
-//                 }
-//
-//             });
-//             default_options.onInitialize(that,default_options);
-//         },
-//         onType:function (value) {
-//             let that = this;
-//             if (!that.currentResults.total){
-//                 search(that,value);
-//             }
-//
-//         },
-//         render: {
-//             option: function(data, escape) {
-//                 let template = '<div class="option">';
-//
-//                 if (default_options.user_type === "vendor"){
-//                     template += escape(data.name);
-//                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
-//
-//                     template += '</span>';
-//                 }
-//                 else{
-//                     template += escape(data.label);
-//                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
-//                 }
-//                 template += '</div>';
-//                 return template;
-//
-//             },
-//             item: function(data, escape) {
-//                 let template = '<div class="item">';
-//                 if (default_options.user_type === "vendor"){
-//                     template += escape(data.name);
-//                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) ;
-//
-//                     template += '</span>';
-//                 }
-//                 else{
-//                     template += escape(data.label);
-//                     template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
-//                 }
-//                 template += '</div>';
-//                 return template;
-//             }
-//         },
-//     });
-// };
+
+
 
 Models.branch_finder = function ($http,$rootScope,options = {}) {
     let default_options = {

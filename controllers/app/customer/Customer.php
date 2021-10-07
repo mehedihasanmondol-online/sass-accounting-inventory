@@ -85,6 +85,7 @@ class Customer extends Profile
         ));
         return true;
     }
+
     public function estimate_customers($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
@@ -102,7 +103,8 @@ class Customer extends Profile
          where profiles.active = :active and 
         (
             customers.contact_person like :contact_person_keyword or 
-            sale_person_info.name like :name_keyword or 
+            profiles.name like :name_keyword or 
+            sale_person_info.name like :sale_person_name_keyword or 
             profiles.mobile like :mobile_keyword or 
             profiles.member_id like :member_keyword 
         ) 
@@ -111,6 +113,7 @@ class Customer extends Profile
 
         $sql_data = array(
             ":active" => 1,
+            ":sale_person_name_keyword" => "%".$search_keyword."%",
             ":contact_person_keyword" => "%".$search_keyword."%",
             ":name_keyword" => "%".$search_keyword."%",
             ":mobile_keyword" => "%".$search_keyword."%",
