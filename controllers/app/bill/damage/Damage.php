@@ -647,15 +647,15 @@ class Damage
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $finance->merge_issues_from_other($finance);
+                if (!$finance->status){
+                    $debugger->merge_issues_from_other($finance);
                 }
 
                 $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
 
                 $stock = $stock_accounts_adjustment_instance->execute();
-                if ($stock->status){
-                    $stock->merge_issues_from_other($stock);
+                if (!$stock->status){
+                    $debugger->merge_issues_from_other($stock);
                 }
 
 
@@ -671,6 +671,7 @@ class Damage
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
+                $debugger->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){

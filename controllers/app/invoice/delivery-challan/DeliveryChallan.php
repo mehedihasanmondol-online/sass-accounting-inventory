@@ -425,8 +425,8 @@ class DeliveryChallan
                 $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
 
                 $stock = $stock_accounts_adjustment_instance->execute();
-                if ($stock->status){
-                    $stock->merge_issues_from_other($stock);
+                if (!$stock->status){
+                    $debugger->merge_issues_from_other($stock);
                 }
                 $this->decrement_delivered_items($document_id);
 
@@ -444,6 +444,7 @@ class DeliveryChallan
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
+                $debugger->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){

@@ -436,6 +436,7 @@ class PurchaseReturn
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
+                $debugger_instance->status = 0;
             },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
@@ -563,7 +564,7 @@ class PurchaseReturn
                 }
                 $stock = $stock_accounts_adjustment_instance->execute();
                 if ($stock->status){
-                    $stock->merge_issues_from_other($stock);
+                    $debugger->merge_issues_from_other($stock);
                 }
 
                 $this->decrement_return_items($document_id);

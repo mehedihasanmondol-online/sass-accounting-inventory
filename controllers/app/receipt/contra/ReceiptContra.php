@@ -450,8 +450,8 @@ class ReceiptContra
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $finance->merge_issues_from_other($finance);
+                if (!$finance->status){
+                    $debugger->merge_issues_from_other($finance);
                 }
 
 
@@ -459,8 +459,8 @@ class ReceiptContra
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$this->receive_document_id,$settings->business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $finance->merge_issues_from_other($finance);
+                if (!$finance->status){
+                    $debugger->merge_issues_from_other($finance);
                 }
 
                 $document_instance = new Document($this->assistant->crud->connection);

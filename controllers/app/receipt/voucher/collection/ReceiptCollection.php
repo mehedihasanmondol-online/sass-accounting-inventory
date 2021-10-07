@@ -555,8 +555,8 @@ class ReceiptCollection
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $finance->merge_issues_from_other($finance);
+                if (!$finance->status){
+                    $debugger->merge_issues_from_other($finance);
                 }
 
 

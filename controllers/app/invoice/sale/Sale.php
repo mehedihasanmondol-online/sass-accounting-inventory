@@ -750,6 +750,7 @@ class Sale
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
+                $debugger_instance->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){
@@ -933,6 +934,7 @@ class Sale
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
+                $debugger_instance->status =0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){
@@ -968,8 +970,8 @@ class Sale
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $finance->merge_issues_from_other($finance);
+                if (!$finance->status){
+                    $debugger->merge_issues_from_other($finance);
                 }
 
                 $document_instance = new Document($this->assistant->crud->connection);
@@ -983,6 +985,7 @@ class Sale
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
+                $debugger->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){

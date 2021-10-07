@@ -110,7 +110,7 @@ class AccountsManager
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
                     $map['transaction_type'],
-                    1,0,0,$registry['document_element_id']
+                    1,0,$registry['subjective_amount'],$registry['document_element_id']
                 ))->get_meta();
 
                 //entry number 2
@@ -119,7 +119,7 @@ class AccountsManager
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,
                     $map['transaction_method'],$map['adjustment_transaction_type'],
-                    1,0,0,$registry['document_element_id']
+                    1,0,$registry['subjective_amount'],$registry['document_element_id']
                 ))->get_meta();
                 $this->account_ids[] = $map['adjustment_account_id'];
                 $this->transaction_methods[] = $map['transaction_method'];
@@ -215,6 +215,7 @@ class AccountsManager
         if ($total_item){
             while (true){
                 $this->cogs_data_prepare();
+
                 $this->document_base_stock_update_instance->loop++;
 
                 if ( $total_item == $this->document_base_stock_update_instance->total_adjusted){
@@ -232,6 +233,7 @@ class AccountsManager
 
             $this->document_base_stock_update_instance->update();
         }
+
 
 
     }
@@ -611,15 +613,17 @@ class AccountsManager
         $this->get_process_helping_data();
         $this->prepare_accounts_data();
         new MysqlTransaction(function ($transaction) use(&$debugger){
-            $this->insert_accounts();
-            $this->cogs_document_base_stock_adjustment();
-            $this->assign_accounts_last_updates();
-            $this->change_accounts_last_updates();
-            $this->insert_accounts_ending_balances();
-            $this->user_and_stock_balance_update();
-            $cogs_result = $this->cogs_accounts_entry();
-            if (!$cogs_result->status){
-                $debugger->merge_issues_from_other($cogs_result);
+            if ($this->account_ids){
+                $this->insert_accounts();
+                $this->cogs_document_base_stock_adjustment();
+                $this->assign_accounts_last_updates();
+                $this->change_accounts_last_updates();
+                $this->insert_accounts_ending_balances();
+                $this->user_and_stock_balance_update();
+                $cogs_result = $this->cogs_accounts_entry();
+                if (!$cogs_result->status){
+                    $debugger->merge_issues_from_other($cogs_result);
+                }
             }
 
             if (!$debugger->issue_found()){
@@ -631,6 +635,7 @@ class AccountsManager
 
         },function ($transaction) use(&$debugger){
             $debugger->add_error($transaction->error);
+            $debugger->status = 0;
         },$this->assistant->crud->connection);
 
         return $debugger;

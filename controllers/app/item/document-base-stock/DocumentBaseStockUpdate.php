@@ -21,7 +21,7 @@ class DocumentBaseStockUpdate
     public $item_per_line = 1;
     public $branch_id = "";
     public $loop = 0;
-    public $max_loop = 3;
+    public $max_loop = 1;
     public $total_adjusted = 0;
 
     public function __construct($connection = null,$branch_id)

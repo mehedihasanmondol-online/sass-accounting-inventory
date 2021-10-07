@@ -655,6 +655,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
+                $debugger_instance->status = 0;
             },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
@@ -742,6 +743,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
+                $debugger_instance->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){
@@ -763,12 +765,12 @@ class SaleChange
                 $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
 
                 $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
+                if (!$finance->status){
                     $debugger->merge_issues_from_other($finance);
                 }
                 $stock = $stock_accounts_adjustment_instance->execute();
-                if ($stock->status){
-                    $stock->merge_issues_from_other($stock);
+                if (!$stock->status){
+                    $debugger->merge_issues_from_other($stock);
                 }
                 $this->decrement_change_items($document_id);
 
@@ -786,6 +788,7 @@ class SaleChange
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
+                $debugger->status = 0;
             },$this->assistant->crud->connection);
 
         }catch (Exception $exception){

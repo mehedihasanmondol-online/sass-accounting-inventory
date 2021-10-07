@@ -71,6 +71,7 @@ class AccountsDocumentView extends Accounts {
         $this->subjective_amount = "accounts.subjective_amount";
         $this->advance_source_id = "accounts.advance_source_id";
         $this->transaction_type = "accounts.transaction_type";
+        $this->document_element_id = "accounts.document_element_id";
 
     }
 }
