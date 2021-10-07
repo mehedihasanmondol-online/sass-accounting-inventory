@@ -4822,6 +4822,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     that.addOption(item);
                 }
 
+                if (response.limit_action && keyword.length){
+                    that.refreshOptions();
+                }
+
                 call_back(response.data);
 
             }
@@ -5298,13 +5302,16 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         Models.request_sender($http,"get","estimate_branches",function (response) {
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
-                let skip_data = key_data.skip;
-                let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
-                if (keyword_index !== -1){
-                    skip_data[keyword_index].amount += response.data.length;
-                }
-                else{
-                    skip_data.push({keyword:keyword,amount:response.data.length});
+
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
                 }
 
                 key_data.items = key_data.items.concat(response.data);
@@ -5322,6 +5329,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
                         value:group_name,
                         label:Models.readable_text(group_name),
                     });
+                }
+
+                if (response.limit_action && keyword.length){
+                    that.refreshOptions();
                 }
 
                 call_back();

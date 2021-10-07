@@ -85,7 +85,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                         item.value = item.branch_item_id;
                         that.addOption(item);
                     }
-                    if (refresh){
+
+                    if (response.limit_action && keyword.length){
                         that.refreshOptions();
                     }
 

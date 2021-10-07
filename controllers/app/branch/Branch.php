@@ -143,8 +143,16 @@ class Branch
 
     public function get_branches($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
+        $array_instance = new ArrayAction();
         $search_keyword = $requirement['search_keyword'] ?? '';
         $type = $requirement['type'] ?? '';
+        $branch_ids = $requirement['branch_ids'] ?? '';
+        if (gettype($branch_ids) != 'array'){
+            $branch_ids = explode(",",$branch_ids);
+        }
+
+        $branch_ids = $array_instance->remove_empty_elements($branch_ids);
+
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
         $sql = " left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
          where  branches.active != :delete and branches.type = :type ";
@@ -158,11 +166,19 @@ class Branch
             $data[':name'] = "%".$search_keyword."%";
         }
 
+        if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and branches.branch_id in($join_branch_ids) ";
+        }
+
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("branches",$columns,$sql,$data,true);
         $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $branch_ids ? 0 : 1);
         return $debugger;
 
     }
