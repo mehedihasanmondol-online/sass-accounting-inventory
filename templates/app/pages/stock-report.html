@@ -52,10 +52,16 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-3-10 parsley-row" data-uk-tooltip="" title="Category">
-                            <select name="category" class="category-selectize">
-                                <option value="">Select category</option>
-                            </select>
+                        <div class="uk-width-medium-3-10 parsley-row">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category name">
+                                <select name="category">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
                         </div>
                         <div class="uk-width-medium-2-10">
                             <!--<label>Model</label>-->
@@ -108,17 +114,19 @@
 
                                 <th class="">Group</th>
                                 <th class="">Stock</th>
+                                <th class="">Value</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in rows">
-                                <td>((row.item_name))</td>
+                                <td>((row.name))</td>
                                 <td>((row.brand_name))</td>
                                 <td>((row.model_number))</td>
                                 <td>((row.category_name))</td>
 
                                 <td>((row.group_name))</td>
-                                <td>((row.stock)) ((row.unit_name))</td>
+                                <td>((row.total_stock)) ((row.unit_name))</td>
+                                <td>((row.total_stock_value)) ((currency))</td>
                             </tr>
                             </tbody>
 

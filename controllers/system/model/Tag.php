@@ -45,6 +45,7 @@ class TagListView extends Tag {
     public function __construct()
     {
         $this->tag = "tags.tag";
+        $this->type = "tags.type";
         $this->id = "tags.id";
     }
 }

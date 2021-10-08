@@ -4486,124 +4486,6 @@ Models.multiple_image_uploader = function () {
     return multiple_image_uploader;
 };
 
-Models.item_selectize = function($http,$rootScope,onInitialize=function () {},set_first_item=false){
-    function search_items(instance,value,limit = 100){
-        let that = instance;
-        Models.request_sender($http,"get","estimate_items",function (data) {
-            // console.log(data);
-            if (data.find_data !== undefined){
-                let items = data.find_data;
-                for (let item_info of items){
-                    $rootScope.save_items.push(item_info);
-                    item_info.label = item_info.name;
-                    item_info.value = item_info.item_id;
-                    that.addOption(item_info);
-                }
-                that.refreshOptions();
-
-
-            }
-
-        },["'"+value+"'",limit]);
-    }
-    Models.custom_selectize(".item-selectize",{
-        searchField: ['label','alternate_name','item_code','brand_name','group_name','bangla_item_name','category_name'],
-        defaultSearchField:['label','alternate_name','group_name','category_name'],
-        advanceSearchOption:true,
-        onInitialize:function () {
-            let that = this;
-            Models.get_save_items($rootScope,function (data) {
-                let items = data;
-
-                for (let item_info of items){
-                    item_info.label = item_info.name;
-                    item_info.value = item_info.item_id;
-                    that.addOption(item_info);
-                }
-
-                if (!items.length){
-                    Models.request_sender($http,"get","estimate_items",function (data) {
-                        // console.log(data);
-                        if (data.find_data !== undefined){
-                            let items = data.find_data;
-
-                            for (let item_info of items){
-                                $rootScope.save_items.push(item_info);
-                                item_info.label = item_info.name;
-                                item_info.value = item_info.item_id;
-                                that.addOption(item_info);
-                            }
-
-                            if (items.length && set_first_item){
-                                that.setValue(items[0].item_id);
-                            }
-                            onInitialize(that);
-
-                        }
-                        else{
-                            onInitialize(that);
-                        }
-
-                    },["''"]);
-                }
-                else{
-                    if (items.length && set_first_item){
-                        that.setValue(items[0].item_id);
-                    }
-                    onInitialize(that);
-                }
-            });
-            $(that.$wrapper).on("keyup","input",function (e) {
-                let keyCode = e.keyCode || e.which;
-                if ($(this).val() !== ''){
-                    if (e.altKey && e.ctrlKey && keyCode === 65) {
-                        e.preventDefault();
-                        search_items(that,$(this).val(),1000);
-                        // Ctrl+Alt+a pressed
-                        return false;
-                    }
-                }
-
-            });
-
-            $(that.$wrapper).closest("[data-uk-tooltip]").attr("title","Item name (Ctrl+Alt+A) for related search");
-
-        },
-        onType:function (value) {
-            let that = this;
-            if (!that.currentResults.total){
-                search_items(that,value,100);
-            }
-
-        },
-        onChange:function (value) {
-            Models.selectize_height_reinitialized(this);
-        },
-        render: {
-            option: function(data, escape) {
-                let model_number_string = "";
-                if (data.model_number !== ""){
-                    model_number_string = " - ("+escape(data.model_number)+")";
-                }
-                return  '<div class="option">' +
-                    '' + escape(data.name) +
-                    '<span class="uk-display-block item-brand-name">(' + escape(data.brand_name) + ')'+model_number_string+'</span>' +
-                    '</div>';
-            },
-            item: function(data, escape) {
-                let model_number_string = "";
-                if (data.model_number !== ""){
-                    model_number_string = " - ("+escape(data.model_number)+")";
-                }
-                return '<div class="item">' +
-                    '' + escape(data.name) +
-                    '<span class="uk-display-block item-brand-name">(' + escape(data.brand_name) + ')'+model_number_string+'</span>' +
-                    '</div>';
-            }
-        },
-    });
-};
-
 
 Models.update_stocks = function($rootScope,stock_updates){
     /// update stock by last stock updates from response data
@@ -5654,6 +5536,11 @@ Models.read_more_resource = function(call_back){
     Models.multiple_script_loader([
         "static/app/assets/js/plugins/Lightweight-jQuery-Read-More-Link-Plugin-Readmore-js/readmore.js",
     ],function () {
+        call_back();
+    });
+};
+Models.item_resource = function(call_back){
+    Models.script_load("static/app/assets/js/ng-functions/item.js",function () {
         call_back();
     });
 };

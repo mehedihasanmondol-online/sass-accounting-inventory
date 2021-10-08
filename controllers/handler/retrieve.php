@@ -373,6 +373,17 @@
 
         }
 
+        function estimate_items($keyword,$skip){
+
+            $request_instance = new Item();
+            return $request_instance->estimate_items(array(
+                "search_keyword" => $keyword,
+                "item_ids" => $_REQUEST['item_ids'] ?? '',
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function tags($type){
             $tag_instance = new Tag();
             return $tag_instance->get_tags($type)->conclusion();
@@ -604,6 +615,10 @@
         function transactions_report(){
             return (new TransactionReport())->get_report()->conclusion();
         }
+        function stock_report($export=false){
+            return (new StockReport())->get_report($export)->conclusion();
+        }
+
 
 
         function get_document_element_maps($business_type_id){

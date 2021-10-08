@@ -160,6 +160,134 @@ class Item
 
     }
 
+    public function estimate_items($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $item_ids = $requirement['item_ids'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+        if (gettype($item_ids) != 'array'){
+            $item_ids = explode(",",$item_ids);
+        }
+
+        $item_ids = $array_instance->remove_empty_elements($item_ids);
+
+        $sql = " 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.group_id 
+         where items.active = :active and 
+        (
+        items.name like :name_keyword or 
+        items.code like :code_keyword or 
+        items.barcode like :barcode_keyword or
+        brand_tag.tag like :brand_keyword or 
+        group_tag.tag like :group_keyword or 
+        category_tag.tag like :category_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+            ":code_keyword" => "%".$search_keyword."%",
+            ":barcode_keyword" => "%".$search_keyword."%",
+            ":brand_keyword" => "%".$search_keyword."%",
+            ":group_keyword" => "%".$search_keyword."%",
+            ":category_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($item_ids){
+            $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+            $sql .= " and items.item_id in($join_item_ids) ";
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
+
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $item_ids ? 0 : 1);
+
+        return $debugger;
+    }
+    public function items_with_stock_value($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $item_ids = $requirement['item_ids'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+        $category = $requirement['category'] ?? '';
+        $group = $requirement['group'] ?? '';
+        $brand = $requirement['brand'] ?? '';
+        if (gettype($item_ids) != 'array'){
+            $item_ids = explode(",",$item_ids);
+        }
+
+        $item_ids = $array_instance->remove_empty_elements($item_ids);
+
+        $sql = " left join branch_items on branch_items.item_id = items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.group_id 
+         where items.active = :active 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+        );
+
+        if ($item_ids){
+            $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+            $sql .= " and items.item_id in($join_item_ids) ";
+        }
+
+        if ($branch_id){
+            $sql .= " and branch_items.branch_id = :branch_id ";
+            $sql_data[':branch_id'] = $branch_id;
+        }
+        if ($brand){
+            $sql .= " and items.brand_id = :brand_id ";
+            $sql_data[':brand_id'] = $brand;
+        }
+        if ($category){
+            $sql .= " and items.category_id = :category_id ";
+            $sql_data[':category_id'] = $category;
+        }
+        if ($group){
+            $sql .= " and items.group_id = :group_id ";
+            $sql_data[':group_id'] = $group;
+        }
+
+        $sql .= " group by items.item_id ";
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
+        $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
+
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
+            $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+        }
+
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $item_ids ? 0 : 1);
+
+        return $debugger;
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{

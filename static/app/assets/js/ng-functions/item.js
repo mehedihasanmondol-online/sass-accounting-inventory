@@ -435,7 +435,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         set_first:false,
         initial_load:true,
         shortcut_tooltip:true,
-        searchField: ['label','alternate_name','item_code','brand_name','group_name','bangla_item_name','category_name'],
+        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name'],
         defaultSearchField:['label','alternate_name','group_name','category_name'],
         onChange:function () {
 
@@ -470,33 +470,34 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
 
 
 
-        Models.request_sender($http,"get","find_items",function (response) {
-            if (response.find_data !== undefined){
+        Models.request_sender($http,"get","estimate_items",function (response) {
+            if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
 
                 if (response.limit_action){
                     let skip_data = key_data.skip;
                     let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
                     if (keyword_index !== -1){
-                        skip_data[keyword_index].amount += response.find_data.length;
+                        skip_data[keyword_index].amount += response.data.length;
                     }
                     else{
-                        skip_data.push({keyword:keyword,amount:response.find_data.length});
+                        skip_data.push({keyword:keyword,amount:response.data.length});
                     }
                 }
 
 
-                key_data.items = key_data.items.concat(response.find_data);
+                key_data.items = key_data.items.concat(response.data);
 
-                for (let item of response.find_data){
+                for (let item of response.data){
                     item.label = item.name;
                     item.value = item.item_id;
                     that.addOption(item);
                 }
-                if (refresh){
+
+                if (response.limit_action && keyword.length){
                     that.refreshOptions();
                 }
-                call_back(response.find_data);
+                call_back(response.data);
 
             }
         },["'"+keyword+"'",skip],other);

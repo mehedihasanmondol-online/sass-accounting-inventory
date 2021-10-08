@@ -32,7 +32,7 @@ class FileAction
     }
     function folder_maker($directory){
         $result = "";
-        $date_root = project_root.$directory;
+        $date_root = PROJECT_ROOT.$directory;
         if (!file_exists($date_root)){
             $status = mkdir($date_root,0777,true);
             if (!$status){

@@ -101,6 +101,39 @@ class ItemView {
     }
 }
 
+class ItemSelectizeView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+    }
+}
+
+class ItemStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public $total_stock = "sum(branch_items.stock) as total_stock";
+    public $stock_value = "sum((
+    select (d.stock * d.rate) as stock_value from document_base_stocks as d  where d.stock > '0' and d.branch_item_id = branch_items.branch_item_id 
+    )) as total_stock_value ";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+    }
+}
+
+
 class ItemDataTableView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";

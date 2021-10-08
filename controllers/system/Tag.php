@@ -154,6 +154,17 @@ class Tag
         return $this->assistant->crud->retriever("tags",$columns,$sql,$data,true);
     }
 
+    public function get_list_by_tag_ids($tag_ids){
+        $join_tags = $this->assistant->crud->sql_in_maker($tag_ids);
+        $columns = $this->assistant->crud->columns_by_model(new System\Tag\Model\TagListView());
+        $sql = " where active!=:active and id in($join_tags)";
+        $data = array(
+            ":active" => 2,
+        );
+        return $this->assistant->crud->retriever("tags",$columns,$sql,$data,true);
+    }
+
+
 
 
 }
