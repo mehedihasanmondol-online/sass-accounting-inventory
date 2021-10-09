@@ -98,9 +98,28 @@ class CronReport
         return $debugger;
     }
 
-    public function cron_status(){
+    public function cron_status($type){
         $debugger = new Debugger();
+        try{
+            $array_instance = new ArrayAction();
+            $cron_info = $array_instance->query_in_array($this->cron_types,array(
+                "label" => $type
+            ));
 
+            if ($cron_info){
+                $cron_manager = new CronManager();
+                $cron_list = $cron_manager->cron_list();
+                $debugger->add_property('cron_list',$cron_list);
+                if ($array_instance->query_in_array($cron_list,array("CMD" => $cron_info['command']))){
+                    $debugger->data = 1;
+                }
+                else{
+                    $debugger->data = 0;
+                }
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
         return $debugger;
     }
 }

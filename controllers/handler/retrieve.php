@@ -139,6 +139,11 @@
             $request_instance = new Login();
             return $request_instance->login()->conclusion();
         }
+        function cron_status($type){
+            $request_instance = new CronReport();
+            return $request_instance->cron_status($type)->conclusion();
+        }
+
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();

@@ -233,7 +233,7 @@ class Setting
                         "label" => $type
                     ));
 
-                    if ($cron_info and (new Server())->is_online_host()){
+                    if ($cron_info and (new Server())->is_localhost()){
                         $cron_manager = new CronManager();
                         $cron_manager->cron_delete($cron_info['command']);
                         if ($this->value){
