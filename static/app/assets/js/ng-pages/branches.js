@@ -51,11 +51,8 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
                 call_back(data);
             })
         };
-        Models.total_counter($http,$scope,function (data) {
-            // console.log(data);
-            $scope.total = data.total;
-            $scope.contact_list_init();
-        });
+
+        $scope.contact_list_init();
 
         $timeout(function () {
             Models.init_requirement();

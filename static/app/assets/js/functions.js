@@ -3882,26 +3882,6 @@ Models.side_bar_list_init = function () {
 };
 
 
-Models.cron_user = function ($http,url_param,call_back) {
-
-    if (url_param !== undefined){
-        Models.request_sender($http,"get","customer_vendor_info",function (data) {
-            if (data.id !== undefined){
-                Models.request_sender($http,"get","software_info_by_customer_id",function (software_info) {
-                    call_back(data.user_id,software_info);
-                },["'"+data.user_id+"'"]);
-
-            }
-
-        },["'"+url_param+"'",true]);
-    }
-    else{
-        Models.request_sender($http,"get","software_info",function (software_info) {
-            call_back(null,software_info);
-        });
-    }
-};
-
 
 Models.add_self_payment_method = function () {
 

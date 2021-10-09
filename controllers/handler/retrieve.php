@@ -251,6 +251,13 @@
                     "type" => $query_data['type'] ?? '',
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "cron_reports"){
+                $request_instance = new CronReport();
+                $result = $request_instance->get_cron_reports(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "type" => $query_data['type'] ?? '',
+                ),$limit,$skip)->conclusion();
+            }
 
             elseif ($table_name == "vendors"){
                 if ($data_table_request){

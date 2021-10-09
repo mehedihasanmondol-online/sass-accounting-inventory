@@ -42,13 +42,14 @@ class AccountsEndingBalance
 
         if ($result){
             $this->assigned = 1;
+
+        }
+        else{
+            $this->assigned = 0;
             $this->branch_id = $branch_id;
             $this->source_id = $source_id;
             $this->account_id = $account_id;
             $this->transaction_method = $transaction_method;
-        }
-        else{
-            $this->assigned = 0;
         }
 
 

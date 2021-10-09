@@ -103,6 +103,7 @@ class AppRenderRequirement
 
         $this->last_activate_branch = $this->logged_branch_id;
         $this->document_status_list = (new DocumentStatusDefinition())->get_status_list();
+        $this->cron_types = (new CronReport($this->assistant->crud->connection))->cron_types;
 
         
         return true;
