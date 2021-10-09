@@ -23,6 +23,11 @@
             return (new Setting())->update_from_request()->conclusion();
         }
 
+        function cron_error_solve($report_id){
+            return (new CronReport())->cron_error_solve($report_id)->conclusion();
+        }
+
+
         function branch_bank_assign(){
             return (new BranchBankCash())->update_assign()->conclusion();
         }

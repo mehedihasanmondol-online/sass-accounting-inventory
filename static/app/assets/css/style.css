@@ -2051,3 +2051,10 @@ span.fancytree-title .uk-dropdown p {
 #chart_of_accounts_tabs {
 	min-height: 35px;
 }
+#mailbox .failed {
+	border: 1px solid red;
+	margin-left: 0px;
+}
+#mailbox .failed:nth-of-type(2n) {
+	border-top: 0;
+}

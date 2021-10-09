@@ -16,6 +16,7 @@ trait CronReportTrait{
     public $time = '';
     public $active = '';
     public $short_message = '';
+    public $solutioner = '';
 }
 
 

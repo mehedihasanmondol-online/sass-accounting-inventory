@@ -14,12 +14,7 @@ class CronReport
     use \System\CronReport\Model\CronReportTrait;
 
     public $cron_types = array(
-        array(
-            "name" => 'Ending balance',
-            "label" => 'ending_balance_update',
-            "icon" => "<i class='material-icons'>account_balance</i>",
 
-        ),
     );
 
     public function __construct($connection = null)
@@ -27,6 +22,16 @@ class CronReport
 
         $this->model = new System\CronReport\Model\CronReport();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->cron_types = array(
+            array(
+                "name" => 'Ending balance',
+                "label" => 'ending_balance_update',
+                "icon" => "<i class='material-icons'>account_balance</i>",
+                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"'
+
+            ),
+        );
 
     }
     public function create(){
@@ -51,12 +56,11 @@ class CronReport
             $data[':name'] = "%".$search_keyword."%";
         }
 
-        $sql .= " order by cron_reports.active asc limit $skip,$limit ";
+        $sql .= " order by cron_reports.status,cron_reports.active asc limit $skip,$limit ";
         $debugger->data = $this->assistant->crud->retriever("cron_reports",$columns,$sql,$data,true);
         $debugger->status = 1;
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time_string'] = $this->assistant->time->text_date_time("",$item['time']);
-            $debugger->data[$index]['fail_case'] = !$item['status'] and $item['active'] ? 1 : 0 ;
             $debugger->data[$index]['report'] = json_decode($item['report'],true) ;
         }
 
@@ -64,5 +68,39 @@ class CronReport
         $debugger->add_property("limit_action", true ? 0 : 1);
         return $debugger;
 
+    }
+
+    public function cron_error_solve($report_id){
+        $debugger = new Debugger();
+        try{
+            $update = $this->assistant->crud->modifier("cron_reports","where id = :id",array(
+                "updates" => array(
+                    "active" => 1,
+                    "solutioner" => $this->assistant->client->logged_user_id(),
+                ),
+                "condition_data" => array(
+                    ":id" => $report_id
+                )
+            ));
+
+            if ($update){
+                $profile_instance = new Profile($this->assistant->crud->connection);
+                $profile_instance->update_properties($this->assistant->client->logged_user_id());
+                $debugger->add_property('solutioner',$profile_instance->name);
+                $debugger->add_message('Status updated');
+                $debugger->status = 1;
+            }
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
+    public function cron_status(){
+        $debugger = new Debugger();
+
+        return $debugger;
     }
 }

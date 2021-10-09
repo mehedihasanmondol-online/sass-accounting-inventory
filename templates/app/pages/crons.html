@@ -7,31 +7,9 @@
 
             </p>
         </div>
-<!--        <div class="heading_actions uk-hidden-large">-->
-<!--            <div data-uk-dropdown>-->
-<!--                <a href="#"><i class="md-icon material-icons">&#xE5D4;</i></a>-->
-<!--                <div class="uk-dropdown uk-dropdown-small">-->
-<!--                    <ul class="uk-nav">-->
-<!--                        <li><a href="#">Print</a></li>-->
-<!--                        <li><a href="#">Archive</a></li>-->
-<!--                        <li><a href="#">Spam</a></li>-->
-<!--                        <li><a href="#">Delete</a></li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--            <div data-uk-dropdown>-->
-<!--                <a href="#"><i class="md-icon material-icons">&#xE2C7;</i></a>-->
-<!--                <div class="uk-dropdown uk-dropdown-small">-->
-<!--                    <ul class="uk-nav">-->
-<!--                        <li><a href="#">Action</a></li>-->
-<!--                        <li><a href="#">Other Action</a></li>-->
-<!--                        <li><a href="#">Other Action</a></li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-        <h1>((title))</h1>
-        <span class="uk-text-muted uk-text-upper uk-text-small">((error)) errors</span>
+
+        <h1>((title)) cron</h1>
+        <!--<span class="uk-text-muted uk-text-upper uk-text-small">((error)) errors</span>-->
     </div>
 
     <div class="uk-clearfix uk-position-relative">
@@ -48,7 +26,7 @@
                 <div class="md-card-list-wrapper" id="mailbox">
                     <div class="md-card-list">
                     <ul class="">
-                        <li ng-repeat="report in rows" data-id="((report.id))">
+                        <li ng-repeat="report in rows" data-id="((report.id))" class="((report.active | if : 'failed' : '0' ))">
                             <div class="md-card-list-item-menu">
 
                             </div>
@@ -66,8 +44,19 @@
                                 <div class="md-card-list-item-sender-small">
                                     <!--<span>((report.receiver_name))</span>-->
                                 </div>
+                                <div class="" ng-if="report.status == 0">
+                                    <span ng-if="report.active == 1">((report.short_message)) and solved</span>
+                                    <span ng-if="report.active == 0">((report.short_message)) and solution pending</span>
+
+                                </div>
+
+                                <div class="" ng-if="report.status == 1">
+                                    <span>((report.short_message))</span>
+
+                                </div>
+
                                 <span ng-if="report.fail_case == 0">((report.short_message)) </span>
-                                <span ng-if="report.fail_case == 1">((report.short_message)) and solved</span>
+
                             </div>
                             <div class="md-card-list-item-content-wrapper">
                                 <div class="md-card-list-item-content">
@@ -79,10 +68,10 @@
                                         <h3>Messages</h3>
                                         <p ng-repeat="item in report.report.messages">((item))</p>
                                     </div>
-                                    <div class="solver" ng-if="report.status == 0">
+                                    <div class="solver" ng-if="report.active == 0">
                                         <button class="md-btn md-btn-mini md-btn-primary" data-ng-click="solve($event, ((report.id)) )"><i class="material-icons">check</i> Solved</button>
                                     </div>
-                                    <div class="solved uk-text-bold" ng-if="report.fail_case == 1">
+                                    <div class="solved uk-text-bold" ng-if="report.status == 0 && report.active = 1">
                                         Solution by ((report.solutioner))
                                     </div>
 

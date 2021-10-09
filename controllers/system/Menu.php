@@ -426,19 +426,19 @@ class Menu
         $setting_instance = new Setting();
         $array_instance = new ArrayAction();
         if ($client_instance->is_main_domain()){
-//            $list[] = array(
-//                "id" => 57,
-//                "menu_name" => "Crons",
-//                "parent_id" => 1,
-//                "link" => "crons",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
+            $list[] = array(
+                "id" => 57,
+                "menu_name" => "Crons",
+                "parent_id" => 1,
+                "link" => "crons",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            );
             $list[] = array(
                 "id" => 64,
                 "menu_name" => "Initiative",

@@ -70,105 +70,18 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
                 });
 
 
-                $scope.search_value = "";
-                let joining = 0;
-                $scope.search = function () {
-                    if ($scope.search_value.length >= 0){
-                        let search_sql = "";
-                        let search_sql_data = {};
-                        if (sql === ""){
-                            if (!joining){
-                                search_sql = "where name like :name";
-                            }
-                            search_sql_data[":name"] = "%"+$scope.search_value+"%";
-                        }
-                        else{
-                            if (!joining){
-                                search_sql = " and name like :name";
-                            }
-                            search_sql_data[":name"] = "%"+$scope.search_value+"%";
-                        }
-                        joining = 1;
-                        sql = sql+search_sql;
-                        Object.assign(sql_data,search_sql_data);
-                        $scope.query_data.sql = sql;
-                        $scope.query_data.sql_data = sql_data;
-                        $scope.rows = [];
-                        $scope.skip = 0;
-                        $scope.contact_list_load();
-                    }
-
-                };
-                $scope.delete = function (id) {
-                    Models.confirm(function () {
-                        Models.deleter($http,"notices",id,function (data) {
-                            if (data.status){
-                                let index = Models.index_number($scope.rows,"id",id);
-                                if (index !==-1){
-                                    $scope.rows.splice(index, 1);
-                                }
-                            }
-                            // console.log(data);
-                        })
-                    });
-
-                };
-                $scope.delete_all = function () {
-                    let data_list = [];
-                    $(".md-card-list li").each(function () {
-                        let element = $(this);
-                        let prop = element.find("[name='mark']").prop("checked");
-                        if (prop !== undefined){
-                            if (prop){
-                                let id = element.attr("data-id");
-                                data_list.push({
-                                    name:"ids[]",
-                                    value:id
-                                });
-                            }
-
-                        }
-
-
-                    });
-                    if (data_list.length){
-                        Models.confirm(function () {
-                            let other = {};
-                            other.data_list = data_list;
-                            Models.request_sender($http,"other","marked_notice_delete",function (response) {
-                                if (response.status){
-                                    for(let item of data_list){
-                                        let id = item.value;
-                                        let index = Models.index_number($scope.rows,"id",id);
-                                        if (index !==-1){
-                                            $scope.rows.splice(index, 1);
-                                        }
-                                    }
-                                    Models.notify("Delete done");
-                                }
-                                else{
-                                    Models.notify("Delete failed");
-                                }
-                            },[],other);
-                        });
-                    }
-                    else{
-                        Models.notify("At least one item required");
-                    }
-
-
-                };
                 switch_element.on("ifChecked",function () {
                     let other = {
                         data:{
                             type: "software_"+$scope.active,
-                            value: 1,
+                            value: JSON.stringify({
+                                day:1,
+                                hour:2,
+                                active:1
+                            }),
                         }
                     };
-                    if (company_id){
-                        other.data.customer_settings = true;
-                        other.data.customer_id = company_id;
-                    }
+
                     switch_element.iCheck("disable");
                     Models.request_sender($http,"update","software_info_update",function (data) {
                         if (data.status){
@@ -186,13 +99,13 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
                     let other = {
                         data:{
                             type: "software_"+$scope.active,
-                            value: 0,
+                            value: JSON.stringify({
+                                day:1,
+                                hour:2,
+                                active:0
+                            }),
                         }
                     };
-                    if (company_id){
-                        other.data.customer_settings = true;
-                        other.data.customer_id = company_id;
-                    }
                     switch_element.iCheck("disable");
                     Models.request_sender($http,"update","software_info_update",function (data) {
                         if (data.status){
@@ -205,6 +118,7 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
                         switch_element.iCheck("enable");
                     },[],other);
                 });
+
                 $scope.solve = function ($event,report_id) {
                     let target_elem = $(event.target);
                     Models.small_loading(target_elem);
@@ -213,8 +127,7 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
                             Models.small_loading(target_elem, 0, "Done");
                             let row_index = Models.index_number($scope.rows,"id",report_id);
                             if (row_index !== -1){
-                                $scope.rows[row_index].status = 1;
-                                $scope.rows[row_index].fail_case = 1;
+                                $scope.rows[row_index].active = 1;
                                 $scope.rows[row_index].solutioner = data.solutioner;
                             }
 
