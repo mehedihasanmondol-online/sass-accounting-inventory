@@ -4109,18 +4109,28 @@ Models.is_offline_permission = function ($rootScope) {
 Models.date_shortcut_of_report = function(call_back=function () {},options = {}){
     let default_options = {
         default_value:null,
-        start_date:moment().format("YYYY-MM-DD")
+        start_date:moment().format("YYYY-MM-DD"),
+        end_date:this.start_date,
     };
 
     Object.assign(default_options,options);
     let start_year = Number(moment(default_options.start_date).format("YYYY"));
-    console.log(start_year);
+
     let end_year = Number(moment().format("YYYY"));
     let current_date = moment().format("YYYY-MM-DD");
     let date_options = [];
     for (let i = start_year; i <= end_year; i++){
         let start_date_of_year = i+"-01-01";
         let end_date_of_year = moment(i+"-12-01").endOf('month').format("YYYY-MM-DD");
+        if (Number(moment(start_date_of_year).format('x')) < Number(moment(default_options.start_date).format('x')) ){
+            start_date_of_year = default_options.start_date;
+        }
+
+        if (Number(moment(end_date_of_year).format('x')) > Number(moment(default_options.end_date).format('x')) ){
+            end_date_of_year = default_options.end_date;
+        }
+
+
         date_options.push({
             label:i,
             value:i,
@@ -4129,12 +4139,24 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         });
     }
 
+
+    let start_date_of_month = moment().startOf('month').format("YYYY-MM-DD");
+    let end_date_of_month = moment().endOf('month').format("YYYY-MM-DD");
+    
+    if (Number(moment(start_date_of_month).format('x')) < Number(moment(default_options.start_date).format('x')) ){
+        start_date_of_month = default_options.start_date;
+    }
+
+    if (Number(moment(end_date_of_month).format('x')) > Number(moment(default_options.end_date).format('x')) ){
+        end_date_of_month = default_options.end_date;
+    }
+
     /// this month shortcut
     date_options.push({
         label:'This month',
         value:'This month',
-        start_date:moment().startOf('month').format("YYYY-MM-DD"),
-        end_date:moment().endOf('month').format("YYYY-MM-DD"),
+        start_date:start_date_of_month,
+        end_date:end_date_of_month,
     });
 
     /// today shortcut
@@ -4144,12 +4166,13 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         start_date:current_date,
         end_date:current_date,
     });
+
     /// custom shortcut
     date_options.push({
         label:'Custom',
         value:'Custom',
-        start_date:current_date,
-        end_date:current_date,
+        start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
+        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? current_date : default_options.end_date,
     });
 
     Models.custom_selectize(".date-shortcut-selectize",{
@@ -4168,14 +4191,14 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
             }
         },
         onInitialize:function () {
-            if (default_option){
-                this.setValue(default_option);
+            if (default_options.default_value){
+                this.setValue(default_options.default_value);
             }
             else{
                 this.setValue("Today");
             }
 
-            call_back();
+            call_back(this);
         }
     });
 };

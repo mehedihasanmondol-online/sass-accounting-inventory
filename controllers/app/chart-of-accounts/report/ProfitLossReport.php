@@ -143,9 +143,9 @@ class ProfitLossReport
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
             $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->start_date);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
+                $this->start_date == $this->end_date ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00") : $this->start_date);
 
-//            $this->assistant->print_array($start_date_ending_balances);
 
             $summery_data = array(
                 "income" => 0,
@@ -169,12 +169,12 @@ class ProfitLossReport
                         "account_id" => $account_id
                     ));
 
-                    $last_amount = $this->amount_collector($filter_last_data);
+                    $last_amount = $filter_last_data['amount'] ?? 0;
 
                     $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
                         "account_id" => $account_id
                     ));
-                    $start_amount = $this->amount_collector($filter_start_data);
+                    $start_amount = $filter_start_data['amount'] ?? 0;
                     $account_total = $last_amount - $start_amount;
                     $head_total += $account_total;
                     if ($account_total){
@@ -192,6 +192,12 @@ class ProfitLossReport
             $debugger->add_property('summery_data',$summery_data);
             $details_data['cogs'] = $details_data['cost_of_goods_sold'];
             $debugger->add_property('details',$details_data);
+
+            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00"));
+            $debugger->add_property('start_date',$this->start_date);
+            $debugger->add_property('end_date',$this->end_date);
+            $debugger->add_property('report_type',$this->transaction_method);
+            $debugger->add_property('branch_id',$_REQUEST['branch_id']);
 
             ///equation of gross profit (total income - cogs)
             $total_income = $summery_data['income'];

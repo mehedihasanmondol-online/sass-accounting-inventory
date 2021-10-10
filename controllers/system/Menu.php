@@ -300,19 +300,19 @@ class Menu
 //            ),
 //
 //            /// reports
-//            array(
-//                "id" => 74,
-//                "menu_name" => "Profit & Loss",
-//                "parent_id" => 71,
-//                "link" => "profit-and-loss-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 74,
+                "menu_name" => "Profit & Loss",
+                "parent_id" => 105,
+                "link" => "profit-and-loss-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
             array(
                 "id" => 75,
                 "menu_name" => "Account Transactions",

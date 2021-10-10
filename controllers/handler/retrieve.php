@@ -148,9 +148,13 @@
             return $request_instance->get_report()->conclusion();
         }
 
-        function ending_balance_first_date(){
+        function ending_balance_dates(){
             $debugger = new Debugger();
-            $debugger->data = (new AccountsEndingBalance())->get_first_entry_date();
+            $request_instance = new AccountsEndingBalance();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
             $debugger->status = 1;
             return $debugger->conclusion();
         }

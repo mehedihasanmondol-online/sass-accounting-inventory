@@ -19,7 +19,7 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                     Object.assign(required_data,default_data);
                     other.data = required_data;
                     Models.request_sender($http,"get","profit_and_loss_report_data",function (response) {
-                        // console.log(response);
+
                         if (response.status){
                             $scope.equation = response.data;
                             $scope.details = response.details;
@@ -38,8 +38,13 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                     },[],other);
                 };
 
-                Models.request_sender($http,"get","ending_balance_first_date",function (response) {
-                    console.log(response);
+                $scope.start_date = moment().format("YYYY-MM-DD");
+                $scope.end_date = $scope.start_date;
+                Models.request_sender($http,"get","ending_balance_dates",function (response) {
+                    if (response.status){
+                        $scope.start_date = response.data.start_date;
+                        $scope.end_date = response.data.end_date;
+                    }
                     Models.transaction_method_selectize({});
 
                     Models.branch_finder($http,$rootScope,{
@@ -52,6 +57,7 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                                 value:"all",
                             });
 
+                            // instance.setValue('all')
                             instance.setValue(Models.logged_branch_id($rootScope));
                         }
                     });
@@ -95,7 +101,11 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                         $scope.update_report(function () {
 
                         },required_data);
-                    },"This month");
+                    },{
+                        start_date:response.data.start_date,
+                        end_date:response.data.end_date,
+                        default_value:'This month'
+                    });
                     Models.init_requirement();
                 });
 
