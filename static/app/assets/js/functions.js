@@ -4106,8 +4106,15 @@ Models.is_offline_permission = function ($rootScope) {
 
 
 
-Models.date_shortcut_of_report = function(call_back=function () {},default_option = null){
-    let start_year = 2020;
+Models.date_shortcut_of_report = function(call_back=function () {},options = {}){
+    let default_options = {
+        default_value:null,
+        start_date:moment().format("YYYY-MM-DD")
+    };
+
+    Object.assign(default_options,options);
+    let start_year = Number(moment(default_options.start_date).format("YYYY"));
+    console.log(start_year);
     let end_year = Number(moment().format("YYYY"));
     let current_date = moment().format("YYYY-MM-DD");
     let date_options = [];

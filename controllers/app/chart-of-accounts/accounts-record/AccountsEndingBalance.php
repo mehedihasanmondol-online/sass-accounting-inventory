@@ -55,7 +55,10 @@ class AccountsEndingBalance
 
         return true;
     }
-
+    public function get_first_entry_date(){
+        $result = $this->assistant->crud->retriever("accounts_ending_balances","date(time) as date","limit 1");
+        return $result['date'] ?? date("Y-m-d");
+    }
     public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
         $sql = "

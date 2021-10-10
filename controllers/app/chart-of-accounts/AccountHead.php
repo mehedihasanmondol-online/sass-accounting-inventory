@@ -88,7 +88,7 @@ class AccountHead
 
     }
 
-    public function get_selected_accounts_heads_by_parent_info($account_ids){
+    public function get_selected_accounts_heads_with_parent_info($account_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListWithParentView());
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
         $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id  

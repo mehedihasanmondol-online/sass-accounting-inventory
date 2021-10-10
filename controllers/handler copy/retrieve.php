@@ -9899,6 +9899,7 @@
                         "cost_of_goods_sold" => array(),
                         "operating_expense" => array(),
                     );
+
                     foreach ($account_types_data as $account){
                         $account_name = $account['name'];
                         $account_id = $account['id'];

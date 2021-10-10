@@ -121,6 +121,7 @@ class AccountTypesView extends AccountHead {
     {
         $this->name = "accounts_heads.name";
         $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
     }
 }
 

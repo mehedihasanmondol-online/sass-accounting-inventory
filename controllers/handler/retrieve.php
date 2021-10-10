@@ -143,6 +143,19 @@
             $request_instance = new CronReport();
             return $request_instance->cron_status($type)->conclusion();
         }
+        function profit_and_loss_report_data(){
+            $request_instance = new ProfitLossReport();
+            return $request_instance->get_report()->conclusion();
+        }
+
+        function ending_balance_first_date(){
+            $debugger = new Debugger();
+            $debugger->data = (new AccountsEndingBalance())->get_first_entry_date();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
 
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){

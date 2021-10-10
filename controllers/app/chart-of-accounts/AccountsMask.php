@@ -115,8 +115,8 @@ class AccountsMask
         }
         else{
             return array(
-                (new AccountsMaskMeta("cost_of_goods_sold"))->get_meta(),
-                (new AccountsMaskMeta("operating_expense"))->get_meta(),
+                (new AccountsMaskMeta("cost_of_goods_sold","secondary_account"))->get_meta(),
+                (new AccountsMaskMeta("operating_expense","secondary_account"))->get_meta(),
                 (new AccountsMaskMeta("accounts_receivable"))->get_meta(),
                 (new AccountsMaskMeta("accounts_payable"))->get_meta(),
                 (new AccountsMaskMeta("bank_cash","secondary_account"))->get_meta(),
