@@ -5119,6 +5119,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         create:false,
         set_first:false,
         multiple:false,
+        initial_load:true,
         onChange:function () {
 
         },
@@ -5228,77 +5229,83 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
         },
         onInitialize:function () {
             let that = this;
-            let default_value = $(that.$input).attr("data-default-value");
-            let items  = $rootScope[default_options.key_name].items;
-            if (!items.length){
+            if (default_options.initial_load){
+                let default_value = $(that.$input).attr("data-default-value");
+                let items  = $rootScope[default_options.key_name].items;
+                if (!items.length){
 
-                if (default_value !== undefined){
-                    search(that,"",function () {
-                        default_options.setDefaultValue(that);
+                    if (default_value !== undefined){
+                        search(that,"",function () {
+                            default_options.setDefaultValue(that);
 
-                        default_options.onInitialize(that);
-                    },default_value);
+                            default_options.onInitialize(that);
+                        },default_value);
+                    }
+                    else{
+                        search(that,"",function (items) {
+                            if (default_options.set_first){
+                                that.setValue(items[0].branch_id);
+                            }
+                            default_options.onInitialize(that);
+                        });
+                    }
+
+
                 }
                 else{
-                    search(that,"",function (items) {
-                        if (default_options.set_first){
-                            that.setValue(items[0].branch_id);
-                        }
-                        default_options.onInitialize(that);
+                    let branch_ids = [];
+                    let default_values = (default_value || '').split(',').filter(function (item) {
+                        return item.length;
                     });
+
+                    let groups = [];
+
+                    for (let item of items){
+                        item.label = item.name;
+                        item.value = item.branch_id;
+                        that.addOption(item);
+                        branch_ids.push(item.branch_id);
+                        groups.push(item.type);
+                    }
+
+                    groups = Models.unique_array(groups);
+                    for (let group_name of groups){
+                        that.addOptionGroup(group_name,{
+                            value:group_name,
+                            label:Models.readable_text(group_name),
+                        });
+                    }
+
+
+                    let default_item_available = branch_ids.filter(function (value) {
+                        let status = false;
+                        if (default_values.indexOf(value) !== -1){
+                            status = true;
+                        }
+                        return status;
+                    });
+
+                    if (default_item_available.length === default_values.length){
+                        default_options.setDefaultValue(that);
+                    }
+                    else{
+                        search(that,"",function () {
+                            default_options.setDefaultValue(that);
+                            default_options.onInitialize(that);
+                        },default_value);
+                    }
+
+
+                    if (default_options.set_first){
+                        that.setValue(items[0].branch_id);
+                    }
+                    default_options.onInitialize(that);
                 }
-
-
             }
             else{
-                let branch_ids = [];
-                let default_values = (default_value || '').split(',').filter(function (item) {
-                    return item.length;
-                });
-
-                let groups = [];
-
-                for (let item of items){
-                    item.label = item.name;
-                    item.value = item.branch_id;
-                    that.addOption(item);
-                    branch_ids.push(item.branch_id);
-                    groups.push(item.type);
-                }
-
-                groups = Models.unique_array(groups);
-                for (let group_name of groups){
-                    that.addOptionGroup(group_name,{
-                        value:group_name,
-                        label:Models.readable_text(group_name),
-                    });
-                }
-
-
-                let default_item_available = branch_ids.filter(function (value) {
-                    let status = false;
-                    if (default_values.indexOf(value) !== -1){
-                        status = true;
-                    }
-                    return status;
-                });
-
-                if (default_item_available.length === default_values.length){
-                    default_options.setDefaultValue(that);
-                }
-                else{
-                    search(that,"",function () {
-                        default_options.setDefaultValue(that);
-                        default_options.onInitialize(that);
-                    },default_value);
-                }
-
-
-                if (default_options.set_first){
-                    that.setValue(items[0].branch_id);
-                }
                 default_options.onInitialize(that);
             }
+
 
             $(that.$wrapper).on("keyup","input",function (e) {
                 let keyCode = e.keyCode || e.which;

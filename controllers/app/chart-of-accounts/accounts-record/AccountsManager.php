@@ -186,7 +186,7 @@ class AccountsManager
                             "amount" => $dc_item['stock']
                         );
 
-                        $purchase_price += $dc_item['rate'] * $item['stock'];
+                        $purchase_price += $dc_item['rate'] * $dc_item['stock'];
 
                         $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
 

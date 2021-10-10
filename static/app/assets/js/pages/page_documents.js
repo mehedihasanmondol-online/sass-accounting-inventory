@@ -2362,14 +2362,15 @@ altair_documents  = {
 
                             Models.branch_finder($http,$scope.root,{
                                 element:'.center-selectize',
-                                type:'warehouse',
+                                type:'delivery_center',
                                 multiple:true,
+                                initial_load:false,
                                 onInitialize:function (instance) {
                                     let that = instance;
+
                                     let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
 
                                     Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
-                                        // console.log(item_info);
                                         if (item_info && item_info.stock > 0){
                                             let logged_branch = Models.logged_branch($scope.root);
                                             if (logged_branch){
@@ -2415,6 +2416,7 @@ altair_documents  = {
                                             for (let value of values){
                                                 if (net_adjustable_quantity){
                                                     let option_info = Models.filter_in_array(instance_options,{value:value});
+
                                                     let selected_unit_stock = Models.item_unit_quantity(option_info.stock,option_info.item_info.default_unit_id,option_info.item_info,sale_item.unit_id);
                                                     if (option_info.value === logged_branch_id){
                                                         let line_adjust_quantity = 0;
