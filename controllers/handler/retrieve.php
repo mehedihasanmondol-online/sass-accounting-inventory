@@ -159,6 +159,12 @@
             return $debugger->conclusion();
         }
 
+        function trial_balance_report_data(){
+            $request_instance = new TrialBalanceReport();
+            return $request_instance->get_report()->conclusion();
+        }
+
+
 
 
 

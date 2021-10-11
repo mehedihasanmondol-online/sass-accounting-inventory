@@ -4163,8 +4163,9 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
     date_options.push({
         label:'Today',
         value:'Today',
-        start_date:current_date,
-        end_date:current_date,
+        start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
+        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
+
     });
 
     /// custom shortcut
@@ -4172,7 +4173,7 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         label:'Custom',
         value:'Custom',
         start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
-        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? current_date : default_options.end_date,
+        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
     });
 
     Models.custom_selectize(".date-shortcut-selectize",{

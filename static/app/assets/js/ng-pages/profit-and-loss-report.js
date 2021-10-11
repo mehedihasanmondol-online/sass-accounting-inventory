@@ -40,6 +40,7 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
 
                 $scope.start_date = moment().format("YYYY-MM-DD");
                 $scope.end_date = $scope.start_date;
+
                 Models.request_sender($http,"get","ending_balance_dates",function (response) {
                     if (response.status){
                         $scope.start_date = response.data.start_date;
@@ -64,40 +65,6 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
 
                     Models.date_shortcut_of_report(function () {
                         let required_data = {};
-                        let report_type_selectize = $(".report-type-selectize").get(0).selectize;
-                        let date_shortcut_selectize = $(".date-shortcut-selectize").get(0).selectize;
-                        let branch_selectize = $(".report-branch-selectize").get(0).selectize;
-                        let date_shortcut_options = Models.get_list_from_selectize(date_shortcut_selectize);
-
-                        if (report_type !== undefined){
-                            report_type_selectize.setValue(report_type);
-                            required_data.report_type = report_type;
-                        }
-                        // if (start_date !== undefined){
-                        //     $("[name='start_date']").val(start_date);
-                        //     required_data.start_date = start_date;
-                        // }
-                        // if (end_date !== undefined){
-                        //     $("[name='end_date']").val(end_date);
-                        //     required_data.end_date = end_date;
-                        // }
-                        // let shortcut_option = Models.filter_in_array(date_shortcut_options,{
-                        //     start_date:start_date,
-                        //     end_date:end_date,
-                        // });
-                        // if (shortcut_option){
-                        //     date_shortcut_selectize.setValue(shortcut_option.value,"silent");
-                        // }
-                        // else if(start_date !== undefined || end_date !== undefined){
-                        //     date_shortcut_selectize.setValue("Custom","silent");
-                        // }
-                        //
-                        // if (branch_id !== undefined){
-                        //     branch_selectize.setValue(branch_id);
-                        //     required_data.branch_id = branch_id;
-                        // }
-
-
                         $scope.update_report(function () {
 
                         },required_data);

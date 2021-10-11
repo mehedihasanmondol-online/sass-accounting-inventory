@@ -104,13 +104,6 @@ class ProfitLossReport
 
             $array_instance = new ArrayAction();
 
-            $document_type_instance = new DocumentType();
-            $document_types = $document_type_instance->document_types;
-            $document_type_options = array();
-            foreach ($document_types as $document_type){
-                $document_type_options = array_merge($document_type_options,$document_type['options']);
-            }
-
             $account_ids_by_heads = array();
 
             $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);

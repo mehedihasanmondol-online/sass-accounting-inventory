@@ -100,8 +100,21 @@ class AccountHead
 
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
 
+    }
+
+    public function get_simple_account_heads($business_type_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadView());
+
+        $sql = " 
+         where  accounts_heads.business_type_id = :business_type_id ";
+        $data = array(
+            ":business_type_id" => $business_type_id
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
 
     }
+
 
 
 

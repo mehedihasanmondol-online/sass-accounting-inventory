@@ -15,41 +15,43 @@
             <div class="customize-section">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-2-10">
-                            <p class="uk-margin-top">As of</p>
-                        </div>
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Shortcut range">
-                            <label>Date shortcut</label>
-                            <select class="date-shortcut-selectize">
-                                <option value="">Select shortcut</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <label> .</label>
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
-                            </div>
-                        </div>
-                        <input type="hidden" name="start_date">
-
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Report type">
                             <label>Report type</label>
-                            <select class="report-type-selectize" name="report_type">
+                            <select class="report-type-selectize" name="transaction_method">
                                 <option value="">Select report type</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Branch">
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
                             <label>Branch</label>
                             <select class="report-branch-selectize" name="branch_id">
                                 <option value="">Select branch</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-4-10">
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+                            <label>Date shortcut</label>
+                            <select class="date-shortcut-selectize">
+                                <option value="">Select shortcut</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-2-10 uk-hidden">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-24">date_range</i>
+                                </span>
+                            </div>
                         </div>
                         <div class="uk-width-medium-2-10">
+                            <span>Date</span>
+                            <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
+
+                        </div>
+                        <div class="uk-width-medium-8-10 uk-text-right">
+                        </div>
+                        <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
 
@@ -91,15 +93,9 @@
         <td class="uk-text-right"></td>
         <td class="uk-text-right"></td>
     </tr>
-    {{#each this.account_values}}
+    {{#each this.items}}
     <tr class="">
-        {{#ifCond id '==' 'manual'}}
-        <td><a href="{{link}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        {{/ifCond}}
-        {{#ifCond id '!==' 'manual'}}
         <td><a href="transactions-report/{{../../report_type}}/all/{{../../start_date}}/{{../../end_date}}/{{id}}/{{../../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        {{/ifCond}}
-
 
         <td class="uk-text-right">{{../../currency}} {{debit}}</td>
         <td class="uk-text-right">{{../../currency}} {{credit}}</td>
@@ -108,8 +104,8 @@
 
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{../currency}} {{debit_total}}</td>
-        <td class="uk-text-right">{{../currency}} {{credit_total}}</td>
+        <td class="uk-text-right">{{../currency}} {{total_debit}}</td>
+        <td class="uk-text-right">{{../currency}} {{total_credit}}</td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>

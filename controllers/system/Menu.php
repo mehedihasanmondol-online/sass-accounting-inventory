@@ -405,19 +405,19 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            ),
-//            array(
-//                "id" => 83,
-//                "menu_name" => "Trial Balance",
-//                "parent_id" => 71,
-//                "link" => "trial-balance-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 83,
+                "menu_name" => "Trial Balance",
+                "parent_id" => 105,
+                "link" => "trial-balance-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 
 
 

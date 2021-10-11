@@ -61,6 +61,19 @@ class SecondaryAccount
 
     }
 
+    public function get_simple_secondary_accounts($business_type_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountView());
+        $sql = "  where secondary_accounts.business_type_id = :business_type_id ";
+        $data = array(
+            ":business_type_id" => $business_type_id,
+        );
+
+        return $this->assistant->crud->retriever("secondary_accounts",$columns,$sql,$data,true);
+
+
+    }
+
+
     public function get_secondary_accounts_with_default_map($business_type_id,$document_type_option_id){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountListDefaultMapView());

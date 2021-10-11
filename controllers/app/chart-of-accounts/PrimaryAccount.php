@@ -33,6 +33,7 @@ class PrimaryAccount
 
         return true;
     }
+
     public function get_primary_account(){
         return $this->assistant->crud->object_vars_by_model(new App\PrimaryAccount\Model\PrimaryAccountView(),$this);
     }
@@ -53,6 +54,7 @@ class PrimaryAccount
         return $debugger;
 
     }
+
 
     public function add(){
         $debugger_instance = new Debugger();

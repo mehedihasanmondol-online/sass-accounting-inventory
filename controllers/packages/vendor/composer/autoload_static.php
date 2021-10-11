@@ -727,6 +727,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Transfer' => __DIR__ . '/../..' . '/../app/bill/transfer/Transfer.php',
         'TransferBillOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/bill-types/TransferBillOption.php',
         'TransferItem' => __DIR__ . '/../..' . '/../app/bill/transfer/TransferItem.php',
+        'TrialBalanceReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/TrialBalanceReport.php',
         'TwilioEmail' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/TwilioEmail.php',
         'UndeliveredCancel' => __DIR__ . '/../..' . '/../app/invoice/undelivered-cancel/UndeliveredCancel.php',
         'UndeliveredCancelItem' => __DIR__ . '/../..' . '/../app/invoice/undelivered-cancel/UndeliveredCancelItem.php',

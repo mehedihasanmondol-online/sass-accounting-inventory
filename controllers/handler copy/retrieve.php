@@ -10776,7 +10776,9 @@
                 if (!$accounts_map){
                     $return_object['errors'][] = "Accounts map not set";
                 }
+
                 $branch_id = "";
+
                 if (isset($_REQUEST['branch_id'])){
                     $branch_id = $_REQUEST['branch_id'];
                     if (!$branch_id){

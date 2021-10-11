@@ -49,6 +49,8 @@ class AccountsEndingBalanceView extends AccountsEndingBalance {
         $this->branch_id = "accounts_ending_balances.branch_id";
         $this->transaction_method = "accounts_ending_balances.transaction_method";
         $this->amount = "accounts_ending_balances.amount";
+        $this->total_debit = "accounts_ending_balances.total_debit";
+        $this->total_credit = "accounts_ending_balances.total_credit";
         $this->time = "accounts_ending_balances.time";
     }
 }
