@@ -326,20 +326,20 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//
-//            array(
-//                "id" => 84,
-//                "menu_name" => "Balance Sheet",
-//                "parent_id" => 71,
-//                "link" => "balance-sheet-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+
+            array(
+                "id" => 84,
+                "menu_name" => "Balance Sheet",
+                "parent_id" => 105,
+                "link" => "balance-sheet-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 //            array(
 //                "id" => 76,
 //                "menu_name" => "Cash Flow",

@@ -163,6 +163,11 @@
             $request_instance = new TrialBalanceReport();
             return $request_instance->get_report()->conclusion();
         }
+        function balance_sheet_report_data(){
+            $request_instance = new BalanceSheetReport();
+            return $request_instance->get_report()->conclusion();
+        }
+
 
 
 

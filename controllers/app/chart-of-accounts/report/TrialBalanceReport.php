@@ -74,7 +74,6 @@ class TrialBalanceReport
         if (!$this->transaction_method){
             $this->transaction_method = "accural";
         }
-        $this->start_date = $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->end_date." 00:00:00");
 
 
         return true;
@@ -115,7 +114,8 @@ class TrialBalanceReport
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
             $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->start_date);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
+                $this->start_date == $this->end_date ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00") : $this->start_date);
 
             $total_debit = 0;
             $total_credit = 0;
@@ -163,6 +163,14 @@ class TrialBalanceReport
             }
             $debugger->add_property('total_debit',$total_debit);
             $debugger->add_property('total_credit',$total_credit);
+
+
+            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00"));
+            $debugger->add_property('start_date',$this->start_date);
+            $debugger->add_property('end_date',$this->end_date);
+            $debugger->add_property('report_type',$this->transaction_method);
+            $debugger->add_property('branch_id',$_REQUEST['branch_id']);
+
             $debugger->data = $primary_accounts;
 
             $debugger->status = 1;
