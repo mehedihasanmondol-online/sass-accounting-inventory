@@ -573,6 +573,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     let parent_id = child.id;
 
                                                     Models.request_sender($http,"get","account_source_childes_with_elements",function (response) {
+                                                        console.log(response);
                                                         if (response.data !== undefined){
                                                             let account_ids = [];
                                                             for(let account of response.data){

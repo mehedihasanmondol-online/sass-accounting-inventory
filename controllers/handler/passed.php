@@ -59,7 +59,7 @@
 
 
         function accounts_head_map(){
-            $document_type_id = $_REQUEST['document_type_id'] ?? 0;
+            $document_type_id = $_REQUEST['document_type_option_id'] ?? 0;
             $account_id = $_REQUEST['account_id'] ?? 0;
             $document_element_id = $_REQUEST['document_element_id'] ?? 0;
             $request_instance = new AccountHeadMap();

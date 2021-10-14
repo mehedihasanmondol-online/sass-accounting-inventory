@@ -39,6 +39,7 @@ class AccountHeadMap
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+
         if ($result){
             $this->assigned = 1;
         }
@@ -194,6 +195,7 @@ class AccountHeadMap
 
         return $debugger_instance;
     }
+
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
