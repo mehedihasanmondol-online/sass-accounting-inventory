@@ -677,6 +677,27 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+        function get_accounts_report_template($template){
+            $debugger = new Debugger();
+            $request_instance = new AccountsReportTemplate();
+            $debugger->add_property('business_type_id',$request_instance->business_type_id);
+            $debugger->data = $request_instance->mask_list($template);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+        function get_accounts_report_template_mask_list($template){
+            $debugger = new Debugger();
+            $request_instance = new AccountsReportTemplate();
+            $debugger->data = $request_instance->get_accounts_mask_list($template);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+        function cash_flow_report_data(){
+            return (new CashFlowReport())->get_report()->conclusion();
+        }
+
         function get_accounts_mask_list($business_type_id){
             $debugger = new Debugger();
             $request_instance = new AccountsMask();
@@ -684,6 +705,7 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
 
         function accounts_types_data($business_type_id){
             $debugger = new Debugger();

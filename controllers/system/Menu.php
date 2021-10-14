@@ -340,19 +340,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 76,
-//                "menu_name" => "Cash Flow",
-//                "parent_id" => 71,
-//                "link" => "cash-flow-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 76,
+                "menu_name" => "Cash Flow",
+                "parent_id" => 105,
+                "link" => "cash-flow-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 //            array(
 //                "id" => 77,
 //                "menu_name" => "Sales Tax",

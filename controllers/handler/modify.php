@@ -46,6 +46,13 @@
             $request_instance = new AccountsMask();
             return $request_instance->update()->conclusion();
         }
+        function save_accounts_report_template($template){
+            $_REQUEST['template'] = $template;
+
+            $request_instance = new AccountsReportTemplate();
+            return $request_instance->update()->conclusion();
+        }
+
 
 
         function edit_customer_vendor(){

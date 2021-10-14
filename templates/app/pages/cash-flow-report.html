@@ -16,41 +16,40 @@
             <div class="customize-section">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-10">
-                            <p class="uk-margin-top">As of</p>
-                        </div>
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Shortcut range">
                             <label>Date shortcut</label>
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-2-10">
-                            <label>From</label>
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <label>To</label>
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
-                            </div>
-                        </div>
 
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-24">date_range</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>To</label>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-24">date_range</i>
+                                </span>
+                            </div>
+                        </div>
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
                             <label>Branch</label>
                             <select class="report-branch-selectize" name="branch_id">
                                 <option value="">Select branch</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-8-10">
+
+
+                        <div class="uk-width-medium-8-10 uk-text-right">
                         </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
@@ -60,7 +59,31 @@
                 </form>
 
             </div>
+            <div class="uk-text-center md-bg-grey-100 uk-margin-top">
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">GROSS CASH INFLOW</span>
+                    <span class="uk-display-block md-24">((currency))((equation.gross_cash_inflow))</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom"> </span>
+                    <span class="uk-display-block md-24">-</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">GROSS CASH OUTFLOW</span>
+                    <span class="uk-display-block md-24">((currency))((equation.gross_cash_outflow))</span>
+                </div>
 
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom"> </span>
+                    <span class="uk-display-block md-24">=</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">NET CASH CHANGE</span>
+                    <span class="uk-display-block md-24">((currency))((equation.net_cash_change))</span>
+                </div>
+
+
+            </div>
             <div class="uk-grid uk-margin-top uk-margin-bottom" data-uk-grid-margin="">
                 <div class="uk-width-medium-4-10">
                     <hr class="uk-grid-divider">
@@ -150,26 +173,31 @@
 <!--Cash inflow outflow templates-->
 
 <script type="summery-view-template" class="summery-view-template in-out-flow">
+
     {{#each summery}}
-    <tr class="report-heading-row">
-        <td class="uk-text-bold">{{name}}</td>
+    <tr class="uk-text-bold">
+        <td>{{name}}</td>
         <td class="uk-text-right"></td>
     </tr>
-    {{#each this.fields}}
+        {{#each secondary_accounts}}
         <tr class="">
             <td>{{name}}</td>
-            <td class="uk-text-right">{{../../currency}} {{amount}}</td>
+            <td class="uk-text-right">{{../../currency}} {{total}}</td>
         </tr>
-    {{/each}}
+        {{/each}}
+
     <tr class="uk-text-bold">
         <td>Net cash from {{name}}</td>
-        <td class="uk-text-right">{{../currency}} {{amount}}</td>
+        <td class="uk-text-right">{{../currency}} {{total}}</td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>
         <td class=""> </td>
     </tr>
+
     {{/each}}
+
+
 </script>
 
 
@@ -179,32 +207,27 @@
         <td class="uk-text-bold">{{name}}</td>
         <td class="uk-text-right"></td>
     </tr>
-    {{#each this.fields}}
+    {{#each this.secondary_accounts}}
         <tr class="report-sub-heading-row">
             <td><span class="uk-margin-left">{{name}}</span></td>
             <td class="uk-text-right"></td>
         </tr>
-        {{#each this.account_values}}
+        {{#each this.data}}
         <tr class="">
-            {{#ifCond id '==' 'manual'}}
-            <td><a target="_blank" href="{{link}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-            {{/ifCond}}
-            {{#ifCond id '!==' 'manual'}}
             <td><a target="_blank" href="transactions-report/{{../../../report_type}}/all/{{../../../start_date}}/{{../../../end_date}}/{{id}}/{{../../../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-            {{/ifCond}}
 
             <td class="uk-text-right">{{../../../currency}} {{amount}}</td>
         </tr>
         {{/each}}
         <tr class="">
             <td><span class="uk-margin-left">Total {{name}}</span></td>
-            <td class="uk-text-right">{{../../currency}} {{amount}}</td>
+            <td class="uk-text-right">{{../../currency}} {{total}}</td>
         </tr>
 
     {{/each}}
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{../currency}} {{amount}}</td>
+        <td class="uk-text-right">{{../currency}} {{total}}</td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>
@@ -255,10 +278,10 @@
         <td class="uk-text-bold">Starting balance</td>
         <td class="uk-text-right"></td>
     </tr>
-    {{#each equation.starting_balance_rows}}
+    {{#each equation.data}}
     <tr class="report-heading-row">
         <td class="uk-text-bold"><a target="_blank" href="transactions-report/{{../report_type}}/all/{{../start_date}}/{{../start_date}}/{{id}}/{{../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        <td class="uk-text-right">{{../currency}} {{amount}}</td>
+        <td class="uk-text-right">{{../currency}} {{starting_balance}}</td>
     </tr>
     {{/each}}
 
@@ -288,10 +311,10 @@
         <td class="uk-text-bold">Ending balance</td>
         <td class="uk-text-right"></td>
     </tr>
-    {{#each equation.ending_balance_rows}}
+    {{#each equation.data}}
     <tr class="report-heading-row">
         <td class="uk-text-bold"><a target="_blank" href="transactions-report/{{../report_type}}/all/{{../start_date}}/{{../end_date}}/{{id}}/{{../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        <td class="uk-text-right">{{../currency}} {{amount}}</td>
+        <td class="uk-text-right">{{../currency}} {{ending_balance}}</td>
     </tr>
     {{/each}}
 
