@@ -356,8 +356,9 @@ class AccountsManager
         $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
         $accounts_heads = $accounts_head_instance->get_accounts_parent_names($this->account_ids,$this->business_type_id);
 
-        $assets_names = array("assets","asset");
-        $expense_names = array("expenses","expense");
+        $account_alternate_names = new AccountsAlternativeName();
+        $assets_names = $account_alternate_names->assets_names;
+        $expense_names = $account_alternate_names->expense_names;
 
         foreach ($this->account_ids as $account_id){
             $account = $array_instance->query_in_array($accounts_heads,array(

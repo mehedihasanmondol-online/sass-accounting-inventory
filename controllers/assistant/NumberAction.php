@@ -69,6 +69,11 @@ class NumberAction
     function negative_number($number){
         return $number - ($number + $number);
     }
+
+    function positive_number($number){
+        return abs($number);
+    }
+
     function number_conversion ($number_str,$type){
         $EnglishToBanglaNumber= array("1" =>"১","2" =>"২","3" =>"৩","4" =>"৪","5" =>"৫","6" =>"৬","7" =>"৭","8" =>"৮","9" =>"৯","0" =>"০","%"=>"%");
         $BanglaToEnglishNumber=array_flip($EnglishToBanglaNumber);

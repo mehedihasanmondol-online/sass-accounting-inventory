@@ -116,6 +116,9 @@ class CashFlowReport
 
             $secondary_accounts = (new SecondaryAccount($this->assistant->crud->connection))->get_simple_secondary_accounts($this->settings->business_type_id);
 
+            $account_alternate_names = new AccountsAlternativeName();
+            $assets_names = $account_alternate_names->assets_names;
+            $expense_names = $account_alternate_names->expense_names;
 
 
             foreach ($get_template_mask_list as $m_index => $mask_item){
@@ -128,6 +131,12 @@ class CashFlowReport
                 $get_template_mask_list[$m_index]['total'] = 0;
                 $get_template_mask_list[$m_index]['secondary_accounts'] = array();
             }
+
+            //// input bank cash account ids
+            foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $bank_cash_account),true) as $account){
+                $this->account_ids[] = $account['id'];
+            }
+            $this->account_ids = array_unique($this->account_ids);
 
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
@@ -146,70 +155,125 @@ class CashFlowReport
                 "net_cash_change" => 0,
             );
 
+
+
             foreach ($get_template_mask_list as $m_index => $mask_item){
                 $net_mask_total = 0;
                 foreach (explode(",",$mask_item['accounts_ids']) as $s_index => $secondary_account_id){
-                    $secondary_account_info = $array_instance->query_in_array($secondary_accounts,array("id" => $secondary_account_id));
-                    $secondary_total = 0;
-                    $secondary_data = array();
+                    if ($secondary_account_id){
+                        $secondary_account_info = $array_instance->query_in_array($secondary_accounts,array("id" => $secondary_account_id));
+                        $secondary_total = 0;
+                        $secondary_data = array();
 
-                    foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $secondary_account_id),true) as $account){
+                        foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $secondary_account_id),true) as $account){
 
-                        $account_info = $account;
+                            $account_info = $account;
 
-                        $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
-                            "account_id" => $account['id']
-                        ));
+                            $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
+                                "account_id" => $account['id']
+                            ));
 
-                        $last_amount = $filter_last_data['amount'] ?? 0;
+                            $last_amount = $filter_last_data['amount'] ?? 0;
 
-                        $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                            "account_id" =>  $account['id']
-                        ));
+                            $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
+                                "account_id" =>  $account['id']
+                            ));
 
-                        $start_amount = $filter_start_data['amount'] ?? 0;
-                        $account_total = $last_amount - $start_amount;
+                            $start_amount = $filter_start_data['amount'] ?? 0;
+                            $account_total = $last_amount - $start_amount;
+
+                            $flow_type = "in";
+
+                            if (
+                                strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
+                                strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
+                            ){
+                                if ($account_total < 0){
+                                    $flow_type = "in";
+
+                                }
+                                elseif($account_total > 0){
+                                    $flow_type = "out";
+                                }
+                            }
+                            else{
+                                if ($account_total > 0){
+                                    $flow_type = "in";
+                                }
+                                elseif($account_total < 0){
+                                    $flow_type = "out";
+                                }
+
+                            }
+
+                            if ($flow_type == "in"){
+                                $total_cash_inflow += $this->assistant->number->positive_number($account_total);
+                            }
+                            else{
+                                $total_cash_outflow += $this->assistant->number->positive_number($account_total);
+                            }
 
 
-                        $secondary_total += $account_total;
-                        $net_mask_total += $account_total;
-                        if ($account_total > 0){
-                            $total_cash_inflow += $account_total;
+                            $account_total = ($flow_type == "in" and $account_total < 0) ? $this->assistant->number->positive_number($account_total) : $account_total;
+
+                            $secondary_total += $account_total;
+                            $net_mask_total += $account_total;
+
+
+
+
+                            if ($account_total){
+                                $secondary_data[] = array(
+                                    "id" =>  $account['id'],
+                                    "amount" => $account_total,
+                                    "name" => $account_info['name']
+                                );
+                            }
                         }
-                        elseif($account_total < 0){
-                            $total_cash_outflow += $account_total;
-                        }
 
-                        if ($account_total){
-                            $secondary_data[] = array(
-                                "id" =>  $account['id'],
-                                "amount" => $account_total,
-                                "name" => $account_info['name']
-                            );
-                        }
-
-                        if ($account['secondary_account_id'] == $bank_cash_account){
-                            $overview['data'][] = array(
-                                "name" => $account['name'],
-                                "id" => $account['id'],
-                                "starting_balance" => $start_amount,
-                                "ending_balance" => $last_amount,
-                            );
-                            
-                            $overview['total_ending_balance'] += $last_amount;
-                            $overview['total_starting_balance'] += $start_amount;
-                        }
+                        $get_template_mask_list[$m_index]['secondary_accounts'][$s_index] = array(
+                            "name" => $secondary_account_info['name'],
+                            "total" => $secondary_total,
+                            "data" => $secondary_data
+                        );
                     }
 
-                    $get_template_mask_list[$m_index]['secondary_accounts'][$s_index] = array(
-                        "name" => $secondary_account_info['name'],
-                        "total" => $secondary_total,
-                        "data" => $secondary_data
-                    );
 
                 }
                 $get_template_mask_list[$m_index]['total'] = $net_mask_total;
             }
+
+
+            foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $bank_cash_account),true) as $account) {
+
+                $filter_last_data = $array_instance->query_in_array($end_date_ending_balances, array(
+                    "account_id" => $account['id']
+                ));
+
+                $last_amount = $this->assistant->number->amount($filter_last_data['amount'] ?? 0,2);
+
+                $filter_start_data = $array_instance->query_in_array($start_date_ending_balances, array(
+                    "account_id" => $account['id']
+                ));
+
+                $start_amount = $this->assistant->number->amount($filter_start_data['amount'] ?? 0,2);
+
+                if ($account['secondary_account_id'] == $bank_cash_account){
+                    $overview['data'][] = array(
+                        "name" => $account['name'],
+                        "id" => $account['id'],
+                        "starting_balance" => $start_amount,
+                        "ending_balance" => $last_amount,
+                    );
+
+                    $overview['total_ending_balance'] += $last_amount;
+                    $overview['total_starting_balance'] += $start_amount;
+                }
+            }
+
+
+
+
 
             $overview['gross_cash_inflow'] = $total_cash_inflow;
             $overview['gross_cash_outflow'] = $total_cash_outflow;
