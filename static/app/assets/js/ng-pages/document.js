@@ -171,6 +171,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/requisition-draft.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "transfer",
+                                        option:"earning-transfer",
+                                        resource_url:'templates/app/pages/parts/earning-transfer.html',
+                                        add_button:true,
+                                    },
+
 
 
 
@@ -1341,6 +1348,32 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                             },[],other);
                                         }
+                                        else if($scope.document_sub_type === "earning-transfer"){
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type
+                                                }
+                                            };
+                                            Models.request_sender($http,"post","add_earning_transfer",function (data) {
+                                                if (data.status){
+                                                    let new_document_data = data.data;
+                                                    $scope.rows.unshift(new_document_data);
+                                                    $timeout(function () {
+                                                        if (button_name === "save"){
+                                                            altair_documents.open_document($http,$scope);
+                                                        }
+                                                        else{
+                                                            $("#document_add").click();
+                                                        }
+
+                                                    });
+                                                }
+
+                                            },[],other);
+                                        }
+
                                         // end receipt condition
                                         else if($scope.doc_type === "service"){
                                             let other = {
@@ -2008,7 +2041,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         Models.confirm_positive(template,function () {
                                             Models.request_sender($http,"post","document_check",function (data) {
                                                 if (data.status){
-                                                    console.log(data);
+                                                    // console.log(data);
                                                     altair_documents.open_document($http,$scope,document_id);
                                                     let document_element = $("#documents_list").find("[data-document-id='"+document_id+"']");
                                                     let status_class = "uk-badge-danger";

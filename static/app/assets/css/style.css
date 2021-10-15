@@ -2058,3 +2058,6 @@ span.fancytree-title .uk-dropdown p {
 #mailbox .failed:nth-of-type(2n) {
 	border-top: 0;
 }
+.earning-transfer-amount {
+	font-size: 30px;
+}

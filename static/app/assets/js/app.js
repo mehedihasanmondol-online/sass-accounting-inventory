@@ -58,6 +58,7 @@ let urls = {
     invoice:{"url":"/invoice/:document_sub_type?/:document_id?/:public_view?/:from_main_db?/:with_delete?","page":"document"},
     bill:{"url":"/bill/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     receipt:{"url":"/receipt/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
+    transfer:{"url":"/transfer/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     service:{"url":"/service/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     sms:{"url":"/sms/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},
     manufacture:{"url":"/manufacture/:document_sub_type?/:document_id?/:public_view?/:from_main_db?","page":"document"},

@@ -1211,6 +1211,11 @@ class other{
             $request_instance = new StockInDraft();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "earning-transfer" and $document_type == "transfer"){
+            $request_instance = new EarningTransfer();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
 
 

@@ -74,6 +74,10 @@ class Document
         elseif($document_type_id == 7){
             $document_type_info = (new PaymentType())->get_meta();
         }
+        elseif($document_type_id == 8){
+            $document_type_info = (new TransferType())->get_meta();
+        }
+
 
 
 
@@ -133,6 +137,10 @@ class Document
         elseif($document_type_id == 7){
             $document_type_info = (new PaymentType())->get_meta();
         }
+        elseif($document_type_id == 8){
+            $document_type_info = (new TransferType())->get_meta();
+        }
+
 
 
         $type_name = "";

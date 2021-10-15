@@ -159,6 +159,17 @@
             return $debugger->conclusion();
         }
 
+        function get_earning_transfer_data(){
+            $request_instance = new ProfitLossReport();
+            $end_date = (new AccountsEndingBalance($request_instance->assistant->crud->connection))->get_last_entry_date();
+            $_REQUEST['end_date'] = $end_date;
+            $_REQUEST['start_date'] = $end_date;
+
+            $result = $request_instance->get_report();
+            $result->add_property('end_date',$end_date);
+            return $result->conclusion();
+        }
+
         function trial_balance_report_data(){
             $request_instance = new TrialBalanceReport();
             return $request_instance->get_report()->conclusion();
@@ -167,6 +178,9 @@
             $request_instance = new BalanceSheetReport();
             return $request_instance->get_report()->conclusion();
         }
+
+
+
 
 
 
@@ -267,6 +281,11 @@
                     $request_instance = new StockInDraft();
                     $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                 }
+                elseif ($document_type == "transfer" and $document_type_option == "earning-transfer"){
+                    $request_instance = new EarningTransfer();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
 
 
             }
@@ -576,6 +595,12 @@
                 $request_instance = new StockInDraft();
                 $result = $request_instance->get_stock_in_draft_document($document_id);
             }
+            elseif ($document_type_option == "earning-transfer" and $document_type == "transfer"){
+
+                $request_instance = new EarningTransfer();
+                $result = $request_instance->get_earning_transfer_document($document_id);
+            }
+
 
 
 

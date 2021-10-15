@@ -327,7 +327,7 @@ class AccountsManager
         foreach ($this->account_ids as $account_id){
             if ($account_id){
                 foreach ($this->sources as $source_id){
-                    foreach (array($this->branch_id,"") as $branch_id){
+                    foreach (array_unique(array($this->branch_id,"")) as $branch_id){
                         $accounts_last_update_instance->branch_id = $branch_id;
                         $accounts_last_update_instance->account_id = $account_id;
                         $accounts_last_update_instance->source_id = $source_id;
@@ -367,7 +367,7 @@ class AccountsManager
 
             if ($account){
                 foreach ($this->sources as $source){
-                    foreach (array($this->branch_id,"") as $branch_id){
+                    foreach (array_unique(array($this->branch_id,"")) as $branch_id){
                         foreach ($this->transaction_methods as $transaction_method){
                             $filter_array = array(
                                 "account_id" => $account_id,
@@ -467,7 +467,7 @@ class AccountsManager
         $transaction_method_names = array("accural","cash_equivalent","cash");
         foreach ($this->account_ids as $account_id){
             foreach ($this->sources as $source_id){
-                foreach (array($this->branch_id,"") as $branch_id){
+                foreach (array_unique(array($this->branch_id,"")) as $branch_id){
                     foreach ($this->transaction_methods as $transaction_method){
                         $last_update = $array_instance->query_in_array($last_updates,array(
                             "account_id" => $account_id,

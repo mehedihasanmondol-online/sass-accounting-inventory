@@ -39,6 +39,7 @@ class DocumentType
         $this->document_types[] = (new ManufactureType())->get_meta();
         $this->document_types[] = (new RequisitionType())->get_meta();
         $this->document_types[] = (new BillType())->get_meta();
+        $this->document_types[] = (new TransferType())->get_meta();
     }
 
     public function get_type_options(){
@@ -162,6 +163,10 @@ class DocumentType
         elseif ($document_type_option_id == 24){
             $result = ( new StockOutReceiveVoucherOption())->options;
         }
+        elseif ($document_type_option_id == 28){
+            $result = ( new TransferEarningOption())->options;
+        }
+
 
 
 
