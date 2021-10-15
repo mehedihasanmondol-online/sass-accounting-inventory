@@ -256,6 +256,9 @@ class EarningTransfer
                     throw new Exception("Not more than ".$profit);
                 }
             }
+            elseif($this->amount == 0){
+                throw new Exception("Zero not allow");
+            }
             else{
                 throw new Exception("Not allow negative number");
             }
