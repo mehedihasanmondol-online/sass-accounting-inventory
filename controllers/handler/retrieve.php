@@ -88,6 +88,13 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        public function get_all_business_types(){
+            $debugger = new Debugger();
+            $debugger->data = (new BusinessType())->get_all_business_types();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
         function initiate(){

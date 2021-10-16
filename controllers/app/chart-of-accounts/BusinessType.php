@@ -59,6 +59,18 @@ class BusinessType
 
     }
 
+    public function get_all_business_types(){
+        $columns = $this->assistant->crud->columns_by_model(new App\BusinessType\Model\BusinessTypeView());
+        $sql = "
+        where business_categories.active != :delete ";
+        return $this->assistant->crud->retriever("business_categories",$columns,$sql,array(
+
+            ":delete" => 2,
+        ),true);
+
+    }
+
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("business_categories");
