@@ -863,8 +863,8 @@
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-10-10 parsley-row">
                                     <div class="uk-form-row" ng-repeat="(key,value) in software.branch_types">
-                                        <input type="checkbox" ng-if="software.branch_types[key] == 1" checked data-switchery id="((key))" name="((key))" value="1">
-                                        <input type="checkbox" ng-if="software.branch_types[key] == 0" data-switchery id="((key))" name="((key))" value="1">
+                                        <input type="checkbox" ng-if="value == 1" checked data-switchery id="((key))" name="((key))" value="1">
+                                        <input type="checkbox" ng-if="value == 0" data-switchery id="((key))" name="((key))" value="1">
                                         <label for="vat" class="inline-label">((key | readable_text))</label>
                                     </div>
 
@@ -893,52 +893,19 @@
                     <div class="truncate-text">
                         <form class="software-company-name" data-type="required_documents">
                             <div class="uk-grid" data-uk-grid-margin>
-                                <div class="uk-width-medium-10-10 parsley-row">
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.cash_sale == 1" checked data-switchery id="cash_sale" name="cash_sale" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.cash_sale == 0" data-switchery id="cash_sale" name="cash_sale" value="1">
-                                        <label for="cash_sale" class="inline-label">Invoice</label>
+                                <div class="uk-width-medium-10-10 parsley-row" ng-repeat="(parent_key,parent_value) in software.required_documents">
+                                    <h3>((parent_key | readable_text))</h3>
+                                    <div class="uk-form-row" ng-repeat="(key,value) in parent_value">
+                                        <input type="checkbox" ng-if="value == 1" checked data-switchery id="((parent_key))_((key))" name="((parent_key))_((key))" value="1">
+                                        <input type="checkbox" ng-if="value == 0" data-switchery id="((parent_key))_((key))" name="((parent_key))_((key))" value="1">
+                                        <label for="vat" class="inline-label">((key | readable_text))</label>
                                     </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.sale_return == 1" checked data-switchery id="sale_return" name="sale_return" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.sale_return == 0" data-switchery id="sale_return" name="sale_return" value="1">
-                                        <label for="sale_return" class="inline-label">Sale return</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.cash_bill == 1" checked data-switchery id="cash_bill" name="cash_bill" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.cash_bill == 0" data-switchery id="cash_bill" name="cash_bill" value="1">
-                                        <label for="cash_bill" class="inline-label">Bill</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.bill_return == 1" checked data-switchery id="bill_return" name="bill_return" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.bill_return == 0" data-switchery id="bill_return" name="bill_return" value="1">
-                                        <label for="bill_return" class="inline-label">Bill return</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.distribution_bill == 1" checked data-switchery id="distribution_bill" name="distribution_bill" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.distribution_bill == 0" data-switchery id="distribution_bill" name="distribution_bill" value="1">
-                                        <label for="distribution_bill" class="inline-label">Distribution bill</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.transfer_bill == 1" checked data-switchery id="transfer_bill" name="transfer_bill" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.transfer_bill == 0" data-switchery id="transfer_bill" name="transfer_bill" value="1">
-                                        <label for="transfer_bill" class="inline-label">Transfer bill</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.receipt == 1" checked data-switchery id="receipt" name="receipt" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.receipt == 0" data-switchery id="receipt" name="receipt" value="1">
-                                        <label for="receipt" class="inline-label">Receipt</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.required_documents.service == 1" checked data-switchery id="service" name="service" value="1">
-                                        <input type="checkbox" ng-if="software.required_documents.service == 0" data-switchery id="service" name="service" value="1">
-                                        <label for="service" class="inline-label">Service</label>
-                                    </div>
-
-
-
-                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
                                 </div>
+                                <div class="uk-width-1-1">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+
+                                </div>
+
                             </div>
                         </form>
                     </div>

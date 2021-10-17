@@ -53,6 +53,7 @@
             $setting_instance = new Setting();
             $setting_instance->update_property();
             $setting_instance->update_branch_types_property();
+            $setting_instance->update_required_document_property();
             return $setting_instance->get_all_setting();
         }
 

@@ -246,19 +246,7 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            ),
-//            array(
-//                "id" => 72,
-//                "menu_name" => "Chart of accounts",
-//                "parent_id" => 1,
-//                "link" => "chart-of-accounts",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+
 //            array(
 //                "id" => 70,
 //                "menu_name" => "Accounts maps",
@@ -681,7 +669,7 @@ class Menu
 
             array(
                 "id" => 96,
-                "menu_name" => "Sales invoice",
+                "menu_name" => "Invoice",
                 "parent_id" => 95,
                 "link" => "invoice/sale",
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
@@ -694,7 +682,7 @@ class Menu
             ),
             array(
                 "id" => 142,
-                "menu_name" => "Draft sale",
+                "menu_name" => "Draft invoice",
                 "parent_id" => 95,
                 "link" => "invoice/draft",
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
@@ -720,35 +708,8 @@ class Menu
                 "system_designer" => 1
             ),
             array(
-                "id" => 119,
-                "menu_name" => "Undelivered sales",
-                "parent_id" => 95,
-                "link" => "invoice/undelivered",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 126,
-                "menu_name" => "Undelivered Cancel",
-                "parent_id" => 95,
-                "link" => "invoice/cancel",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-
-            array(
                 "id" => 98,
-                "menu_name" => "Return",
+                "menu_name" => "Sales Return",
                 "parent_id" => 95,
                 "link" => "invoice/return",
                 "icon" => "",
@@ -759,7 +720,6 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-
             array(
                 "id" => 120,
                 "menu_name" => "Changes memo",
@@ -773,11 +733,41 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 119,
+                "menu_name" => "Undelivered",
+                "parent_id" => 95,
+                "link" => "invoice/undelivered",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 126,
+                "menu_name" => "Cancel",
+                "parent_id" => 95,
+                "link" => "invoice/cancel",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+
+
+
 
 
             array(
                 "id" => 42,
-                "menu_name" => "Purchase",
+                "menu_name" => "Purchases",
                 "parent_id" => 0,
                 "link" => "bill",
                 "icon" => "<i class='material-icons'>account_balance_wallet</i>",
@@ -790,7 +780,7 @@ class Menu
             ),
             array(
                 "id" => 115,
-                "menu_name" => "Purchase bill",
+                "menu_name" => "Bill",
                 "parent_id" => 42,
                 "link" => "bill/purchase",
                 "icon" => "<i class='material-icons'>queue_play_next</i>",
@@ -828,38 +818,11 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-
             array(
-                "id" => 158,
-                "menu_name" => "Transfer",
+                "id" => 161,
+                "menu_name" => "Expense",
                 "parent_id" => 157,
-                "link" => "bill/transfer",
-                "icon" => "<i class='material-icons'>queue_play_next</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 159,
-                "menu_name" => "Receive",
-                "parent_id" => 157,
-                "link" => "bill/receive",
-                "icon" => "<i class='material-icons'>queue_play_next</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 102,
-                "menu_name" => "Damage out memo",
-                "parent_id" => 157,
-                "link" => "bill/damage",
+                "link" => "receipt/payment",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -870,22 +833,9 @@ class Menu
             ),
             array(
                 "id" => 160,
-                "menu_name" => "Voucher collection",
+                "menu_name" => "Income",
                 "parent_id" => 157,
                 "link" => "receipt/collection",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 161,
-                "menu_name" => "Voucher payment",
-                "parent_id" => 157,
-                "link" => "receipt/payment",
                 "icon" => "<i class='material-icons'>arrow_forward</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -907,6 +857,49 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+
+
+            array(
+                "id" => 158,
+                "menu_name" => "Stock transfer",
+                "parent_id" => 157,
+                "link" => "bill/transfer",
+                "icon" => "<i class='material-icons'>queue_play_next</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+//            array(
+//                "id" => 159,
+//                "menu_name" => "Stock receive receive",
+//                "parent_id" => 157,
+//                "link" => "bill/receive",
+//                "icon" => "<i class='material-icons'>queue_play_next</i>",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1
+//            ),
+            array(
+                "id" => 102,
+                "menu_name" => "Damage memo",
+                "parent_id" => 157,
+                "link" => "bill/damage",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+
             array(
                 "id" => 164,
                 "menu_name" => "Earning transfer",
@@ -924,89 +917,6 @@ class Menu
 
 
 
-
-
-            array(
-                "id" => 156,
-                "menu_name" => "Request",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>library_books</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-
-
-            array(
-                "id" => 93,
-                "menu_name" => "Requisition",
-                "parent_id" => 0,
-                "link" => "recognition",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-//            array(
-//                "id" => 110,
-//                "menu_name" => "Requisition voucher",
-//                "parent_id" => 93,
-//                "link" => "recognition/sale_recognition",
-//                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-            array(
-                "id" => 111,
-                "menu_name" => "Stock in voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-in",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 143,
-                "menu_name" => "Draft stock in voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-in-draft",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-
-            array(
-                "id" => 112,
-                "menu_name" => "Stock out voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-out",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
 
 
 
@@ -1028,18 +938,45 @@ class Menu
                 "system_designer" => 1
             ),
             array(
-                "id" => 7,
-                "menu_name" => "Admin",
+                "id" => 38,
+                "menu_name" => "Customer",
                 "parent_id" => 100,
-                "link" => "handlers/admin",
+                "link" => "customers",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
                 "admin" => 1,
                 "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 23,
+                "menu_name" => "Supplier",
+                "parent_id" => 100,
+                "link" => "vendors",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 13,
+                "menu_name" => "Item",
+                "parent_id" => 100,
+                "link" => "items",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 1,
                 "worker" => 0,
                 "system_designer" => 1
             ),
+
             array(
                 "id" => 36,
                 "menu_name" => "Delivery center",
@@ -1108,10 +1045,10 @@ class Menu
 
 
             array(
-                "id" => 103,
-                "menu_name" => "Showroom",
+                "id" => 7,
+                "menu_name" => "Admin",
                 "parent_id" => 100,
-                "link" => "show-rooms",
+                "link" => "handlers/admin",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1121,49 +1058,10 @@ class Menu
                 "system_designer" => 1
             ),
             array(
-                "id" => 38,
-                "menu_name" => "Customer",
+                "id" => 72,
+                "menu_name" => "Chart of accounts",
                 "parent_id" => 100,
-                "link" => "customers",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 23,
-                "menu_name" => "Vendor",
-                "parent_id" => 100,
-                "link" => "vendors",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 13,
-                "menu_name" => "Item",
-                "parent_id" => 100,
-                "link" => "items",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 1,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 40,
-                "menu_name" => "Item enroll to DC",
-                "parent_id" => 1,
-                "link" => "branch-items",
+                "link" => "chart-of-accounts",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1540,6 +1438,103 @@ class Menu
 
 
 
+            array(
+                "id" => 40,
+                "menu_name" => "Item enroll to DC",
+                "parent_id" => 1,
+                "link" => "branch-items",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 156,
+                "menu_name" => "Request",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>library_books</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+
+            array(
+                "id" => 93,
+                "menu_name" => "Requisition",
+                "parent_id" => 0,
+                "link" => "recognition",
+                "icon" => "<i class='material-icons'>playlist_add_check</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+//            array(
+//                "id" => 110,
+//                "menu_name" => "Requisition voucher",
+//                "parent_id" => 93,
+//                "link" => "recognition/sale_recognition",
+//                "icon" => "<i class='material-icons'>playlist_add_check</i>",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1
+//            ),
+            array(
+                "id" => 111,
+                "menu_name" => "Stock in voucher",
+                "parent_id" => 93,
+                "link" => "requisition/stock-in",
+                "icon" => "<i class='material-icons'>playlist_add_check</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 143,
+                "menu_name" => "Draft stock in voucher",
+                "parent_id" => 93,
+                "link" => "requisition/stock-in-draft",
+                "icon" => "<i class='material-icons'>playlist_add_check</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+            array(
+                "id" => 112,
+                "menu_name" => "Stock out voucher",
+                "parent_id" => 93,
+                "link" => "requisition/stock-out",
+                "icon" => "<i class='material-icons'>playlist_add_check</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
+
+
 
 
 
@@ -1568,6 +1563,29 @@ class Menu
 
         $list = array_merge($top_menus,$list);
         $remove_list = array();
+        $setting_instance->update_branch_types_property();
+        $setting_instance->update_required_document_property();
+
+        foreach ($setting_instance->branch_types as $branch_type => $value){
+            if (!$value){
+                $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
+                $remove_list[] = $index;
+            }
+
+        }
+
+        foreach ($setting_instance->required_documents as $document_type => $type_options){
+            foreach ($type_options as $key => $value){
+                if (!$value){
+                    $index = $array_instance->index_number_in_array($list,"link","$document_type/".$key);
+                    $remove_list[] = $index;
+                }
+            }
+
+
+        }
+
+
         // only required documents menus are available
 //        $required_documents = $software_info['required_documents'];
 //
@@ -1602,14 +1620,14 @@ class Menu
 //            }
 //
 //
-//            foreach ($remove_list as $link){
-//                $index = $common->index_number_in_array($list,"link",$link);
-//                if (strlen($index)){
-//                    array_splice($list,$index,1);
-//                }
-//
-//            }
+
 //        }
+
+        foreach ($remove_list as $index){
+            unset($list[$index]);
+        }
+        $list = array_values($list);
+
         return $list;
     }
 

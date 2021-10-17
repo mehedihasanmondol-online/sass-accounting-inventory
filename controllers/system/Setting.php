@@ -29,6 +29,7 @@ class Setting
     public $business_type_id = 9;
     public $stock_business_type_id = 11;
     public $branch_types = array();
+    public $required_documents = array();
     public $assigned = 0;
 
     public $file = "";
@@ -48,10 +49,24 @@ class Setting
             $this->branch_types[$branch_type['label']] = 1;
         }
 
+        foreach ((new DocumentType())->document_types as $document_type){
+            $type_option_keys = array();
+            foreach ($document_type['options'] as $option){
+                $type_option_keys[$option['label']] = 1;
+            }
+            if ($document_type['label'] != "opening_balance"){
+                $this->required_documents[$document_type['label']] = $type_option_keys;
+            }
+
+        }
     }
 
     function update_property(){
         $default_setting = $this->get_setting();
+        return $this->property_updater($default_setting);
+    }
+
+    function property_updater($default_setting){
         $query_labels = array();
         foreach ($default_setting as $key => $value){
             $query_labels[] = "software_".$key;
@@ -73,39 +88,29 @@ class Setting
         }
         return true;
     }
+
 
     function update_branch_types_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this);
-        $query_labels = array();
-        foreach ($default_setting as $key => $value){
-            $query_labels[] = "software_".$key;
-        }
-
-        $sql = "where type_option = :type_option and (user_id = :user_id or user_id is null)  and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
-        $sql_data = array(
-            ":type_option" => "",
-            ":user_id" => "",
-        );
-
-        $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView);
-        $find = $this->assistant->crud->retriever("settings",$columns,$sql,$sql_data,true);
-
-        $decoder = new TableDataDecoder();
-        $new_setting = $decoder->settings_merge($find,$default_setting);
-        foreach ($new_setting as $key => $value){
-            $this->$key = $value;
-        }
-        return true;
+        return $this->property_updater($default_setting);
     }
+
+    function update_required_document_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
 
 
     function get_setting(){
         return $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this);
     }
+
     function get_all_setting(){
         return array_merge(
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this)
         );
     }
 

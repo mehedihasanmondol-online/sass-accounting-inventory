@@ -63,3 +63,7 @@ class BranchSettingPropertyView{
     public $branch_types = true;
 }
 
+class DocumentSettingPropertyView{
+    public $required_documents = true;
+}
+

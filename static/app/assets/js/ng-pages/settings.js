@@ -307,62 +307,33 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
-
                         else if (form_type === 'required_documents'){
                             other.form_name = this_form;
-                            let cash_sale = 0;
-                            let sale_return = 0;
-                            let cash_bill = 0;
-                            let bill_return = 0;
-                            let distribution_bill = 0;
-                            let transfer_bill = 0;
-                            let receipt = 0;
-                            let service = 0;
-
-                            if (this_form.find("input#cash_sale").prop("checked")){
-                                cash_sale = 1;
-                            }
-                            if (this_form.find("input#sale_return").prop("checked")){
-                                sale_return = 1;
-                            }
-                            if (this_form.find("input#cash_bill").prop("checked")){
-                                cash_bill = 1;
-                            }
-                            if (this_form.find("input#bill_return").prop("checked")){
-                                bill_return = 1;
-                            }
-                            if (this_form.find("input#distribution_bill").prop("checked")){
-                                distribution_bill = 1;
-                            }
-                            if (this_form.find("input#transfer_bill").prop("checked")){
-                                transfer_bill = 1;
-                            }
-                            if (this_form.find("input#receipt").prop("checked")){
-                                receipt = 1;
-                            }
-                            if (this_form.find("input#service").prop("checked")){
-                                service = 1;
-                            }
-
-
-
-
                             let value_data = {
-                                cash_sale:cash_sale,
-                                sale_return:sale_return,
-                                cash_bill:cash_bill,
-                                bill_return:bill_return,
-                                distribution_bill:distribution_bill,
-                                transfer_bill:transfer_bill,
-                                receipt:receipt,
-                                service:service,
+
                             };
+                            for(let parent_key in $scope.software.required_documents){
+                                let keys = {};
+                                for(let key in $scope.software.required_documents[parent_key]){
+                                    if (this_form.find("input#"+parent_key+"_"+key).prop("checked")){
+                                        keys[key] = 1;
+                                    }
+                                    else{
+                                        keys[key] = 0;
+                                    }
+                                }
+
+                                value_data[parent_key] = keys;
+                            }
+
                             let data = {
                                 type: "software_"+form_type,
                                 value: JSON.stringify(value_data),
                             };
                             other.data = data;
                         }
+
+
                         else if (form_type === 'document_authorization'){
                             other.form_name = this_form;
                             let cash_sale = 0;

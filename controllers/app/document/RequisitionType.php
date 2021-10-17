@@ -13,7 +13,7 @@ class RequisitionType implements DocumentTypeMeta
     {
         $this->set_document_meta("Requisition",3,"requisition");
 
-        $this->add_document_option("Sale requisition",11,"sale",( new SaleRequisitionOption())->options);
+//        $this->add_document_option("Sale requisition",11,"sale",( new SaleRequisitionOption())->options);
         $this->add_document_option("Stock in voucher",12,"stock-in",(new StockInVoucherOption())->options);
         $this->add_document_option("Stock out voucher",13,"stock-out",(new StockOutVoucherOption())->options);
 

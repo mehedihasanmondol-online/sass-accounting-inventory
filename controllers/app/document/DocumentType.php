@@ -12,8 +12,13 @@ class DocumentType
     public $document_types = array();
     public $document_type_options = array();
     public $document_elements = array();
-    public function __construct()
+
+    public $assistant;
+
+    public function __construct($connection=null,$by_settings=false)
     {
+        $this->assistant = new CommonAssistant($connection);
+
         //// financial business type এ stock document element লাগবেনা।
         /// stock business type এ stock document element লাগবে। তাই business type এর উপর ভিত্তি করে document element এর তথ্য দিতে হবে।
 
@@ -32,14 +37,53 @@ class DocumentType
                 $_SESSION['document_elements_type'] = "financial";
             }
         }
+        $this->document_types_setter($by_settings);
 
-        $this->document_types[] = (new InvoiceType())->get_meta();
-        $this->document_types[] = (new ReceiptType())->get_meta();
-        $this->document_types[] = (new OpeningBalanceType())->get_meta();
-        $this->document_types[] = (new ManufactureType())->get_meta();
-        $this->document_types[] = (new RequisitionType())->get_meta();
-        $this->document_types[] = (new BillType())->get_meta();
-        $this->document_types[] = (new TransferType())->get_meta();
+    }
+
+    public function document_types_setter($by_settings=false){
+        if ($by_settings){
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_required_document_property();
+            foreach ($setting_instance->required_documents as $document_key => $value){
+                if (array_keys($value)){
+                    if ($document_key == "invoice"){
+                        $this->document_types[] = (new InvoiceType())->get_meta();
+                    }
+                    elseif ($document_key == "bill"){
+                        $this->document_types[] = (new BillType())->get_meta();
+                    }
+                    elseif ($document_key == "receipt"){
+                        $this->document_types[] = (new ReceiptType())->get_meta();
+                    }
+                    elseif ($document_key == "requisition"){
+                        $this->document_types[] = (new RequisitionType())->get_meta();
+                    }
+                    elseif ($document_key == "transfer"){
+                        $this->document_types[] = (new TransferType())->get_meta();
+                    }
+                    elseif ($document_key == "manufacture"){
+                        $this->document_types[] = (new ManufactureType())->get_meta();
+                    }
+
+
+                }
+            }
+        }
+        else{
+            $this->document_types[] = (new InvoiceType())->get_meta();
+            $this->document_types[] = (new BillType())->get_meta();
+            $this->document_types[] = (new ReceiptType())->get_meta();
+            $this->document_types[] = (new RequisitionType())->get_meta();
+            $this->document_types[] = (new TransferType())->get_meta();
+            $this->document_types[] = (new ManufactureType())->get_meta();
+            $this->document_types[] = (new OpeningBalanceType())->get_meta();
+
+
+
+
+        }
+
     }
 
     public function get_type_options(){
