@@ -795,11 +795,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
 
             $(".branch-selectize").attr("data-default-value",basic_info.logged_branch_id);
-            
+
             Models.branch_finder($http,$rootScope,{
                 element:".branch-selectize",
                 onInitialize:function (instance) {
-
+                    this.add_options(instance,data.branches);
                     $(document).on("click",".return-normal",function () {
                         Models.request_sender($http,"other","deactivate_branch",function (response) {
                             if (response.status){
@@ -811,7 +811,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     let logged_branch_id = basic_info.logged_branch_id;
 
                     if (logged_branch_id !== undefined){
-                        // instance.setValue(logged_branch_id,"silent");
+                        instance.setValue(logged_branch_id,"silent");
                         $timeout(function () {
                             if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
                                 $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
@@ -869,103 +869,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
 
-                }
+                },
+                initial_load:false,
+                address_view:false
+
             });
-
-
-
-            // Models.custom_selectize(".branch-selectize",{
-            //     onInitialize:function () {
-            //         let instance = this;
-            //         let branches = data.branches;
-            //         for (let branch of branches){
-            //             branch.label = branch.name;
-            //             branch.value = branch.branch_id;
-            //             instance.addOption(branch);
-            //         }
-            //         $(document).on("click",".return-normal",function () {
-            //             Models.request_sender($http,"other","deactivate_branch",function (response) {
-            //                 if (response.status){
-            //                     $scope.deactive_branch(instance);
-            //                 }
-            //             })
-            //         });
-            //
-            //         let logged_branch_id = basic_info.logged_branch_id;
-            //         if (logged_branch_id !== undefined){
-            //             instance.setValue(logged_branch_id,"silent");
-            //             $timeout(function () {
-            //                 if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-            //                     $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
-            //                 }
-            //
-            //             });
-            //             if (offline_settings){
-            //                 if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-            //                     Models.offline_init(function () {
-            //                         offline_instance.init($scope,$http);
-            //                     });
-            //                 }
-            //             }
-            //         }
-            //         else{
-            //             let last_activate_branch = basic_info.last_activate_branch;
-            //             instance.setValue(last_activate_branch);
-            //         }
-            //     },
-            //     onChange:function (value,instance) {
-            //         if (value !== ""){
-            //             Models.request_sender($http,"other","activate_branch",function (response) {
-            //                 if (response.status){
-            //                     if (response.basic_info !== undefined){
-            //                         $rootScope.basic_info = response.basic_info;
-            //                         if (offline_settings){
-            //                             if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-            //                                 Models.offline_init(function () {
-            //                                     offline_instance.init($scope,$http,true);
-            //                                 });
-            //                             }
-            //                         }
-            //
-            //
-            //
-            //                     }
-            //                     else{
-            //                         Models.notify("Basic info not found when activate branch");
-            //                     }
-            //
-            //                     if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-            //                         $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
-            //                     }
-            //                     let page_name = Models.page_name($location);
-            //                     if (page_name === "branch-error") {
-            //                         $rootScope.previous_page();
-            //                     }
-            //                     else{
-            //                         $route.reload();
-            //                     }
-            //
-            //                     /// empty before branch wise data
-            //                     $rootScope.document_save_items = [];
-            //                     $rootScope.bank_cashes = undefined;
-            //
-            //                 }
-            //                 else{
-            //                     Models.notify("Activate failed");
-            //                 }
-            //             },["'"+value+"'"]);
-            //         }
-            //         else{
-            //             $scope.$applyAsync(function () {
-            //                 $scope.deactive_branch(instance);
-            //             });
-            //
-            //         }
-            //
-            //
-            //     }
-            // });
-
 
 
             // let db_config = Models.db_init($rootScope.basic_info.tables_schema);

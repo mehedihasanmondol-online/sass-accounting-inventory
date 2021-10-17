@@ -9,9 +9,10 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                 if (!$scope.is_main_domain){
                     $scope.is_sub_domain = true;
                 }
+
                 Models.request_sender($http,"get","software_info",function (data) {
                     $scope.software = data;
-                    // console.log(data);
+                    console.log(data);
                     $timeout(function () {
                         Models.init_requirement();
                         let overlay = altair_md.card_overlay();
@@ -286,6 +287,27 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
+                        else if (form_type === 'branch_types'){
+                            other.form_name = this_form;
+                            let value_data = {
+
+                            };
+                            for(let key in $scope.software.branch_types){
+                                if (this_form.find("input#"+key).prop("checked")){
+                                    value_data[key] = 1;
+                                }
+                                else{
+                                    value_data[key] = 0;
+                                }
+                            }
+
+                            let data = {
+                                type: "software_"+form_type,
+                                value: JSON.stringify(value_data),
+                            };
+                            other.data = data;
+                        }
+
                         else if (form_type === 'required_documents'){
                             other.form_name = this_form;
                             let cash_sale = 0;

@@ -845,6 +845,38 @@
                 </div>
             </div>
         </div>
+        <!--- Branch types settings -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Branch types
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Branch types
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="branch_types">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row" ng-repeat="(key,value) in software.branch_types">
+                                        <input type="checkbox" ng-if="software.branch_types[key] == 1" checked data-switchery id="((key))" name="((key))" value="1">
+                                        <input type="checkbox" ng-if="software.branch_types[key] == 0" data-switchery id="((key))" name="((key))" value="1">
+                                        <label for="vat" class="inline-label">((key | readable_text))</label>
+                                    </div>
+
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- required documents -->
         <div>
             <div class="md-card md-card-hover md-card-overlay">

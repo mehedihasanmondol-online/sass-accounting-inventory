@@ -28,6 +28,7 @@ class Setting
     public $multiple_branch = 1;
     public $business_type_id = 9;
     public $stock_business_type_id = 11;
+    public $branch_types = array();
     public $assigned = 0;
 
     public $file = "";
@@ -42,6 +43,11 @@ class Setting
             "date" => date("Y-m-d"),
             "time" => date("H:i"),
         );
+
+        foreach ((new Branch($this->assistant->crud->connection))->branch_types as $branch_type){
+            $this->branch_types[$branch_type['label']] = 1;
+        }
+
     }
 
     function update_property(){
@@ -68,9 +74,41 @@ class Setting
         return true;
     }
 
+    function update_branch_types_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this);
+        $query_labels = array();
+        foreach ($default_setting as $key => $value){
+            $query_labels[] = "software_".$key;
+        }
+
+        $sql = "where type_option = :type_option and (user_id = :user_id or user_id is null)  and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
+        $sql_data = array(
+            ":type_option" => "",
+            ":user_id" => "",
+        );
+
+        $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView);
+        $find = $this->assistant->crud->retriever("settings",$columns,$sql,$sql_data,true);
+
+        $decoder = new TableDataDecoder();
+        $new_setting = $decoder->settings_merge($find,$default_setting);
+        foreach ($new_setting as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
+    }
+
+
     function get_setting(){
         return $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this);
     }
+    function get_all_setting(){
+        return array_merge(
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this)
+        );
+    }
+
 
     public function create(){
         return $this->assistant->crud->creator("settings",$this->assistant->crud->prepare_insert_data($this->model,$this));

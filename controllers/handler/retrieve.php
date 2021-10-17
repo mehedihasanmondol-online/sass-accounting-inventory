@@ -52,7 +52,8 @@
         public function  software_info(){
             $setting_instance = new Setting();
             $setting_instance->update_property();
-            return $setting_instance->get_setting();
+            $setting_instance->update_branch_types_property();
+            return $setting_instance->get_all_setting();
         }
 
         function bank_cash_types(){

@@ -16,7 +16,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","stock_report",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             if (response.status){
                                 $scope.rows = response.data;
                                 $scope.report_info = response.report_info;

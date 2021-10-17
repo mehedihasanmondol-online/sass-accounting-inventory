@@ -23,6 +23,7 @@ class TableDataDecoder
         );
         $json_params = array(
             "construction_mode",
+            "branch_types",
             "referral_bonus",
             "sms",
             "invoice_bill_options",

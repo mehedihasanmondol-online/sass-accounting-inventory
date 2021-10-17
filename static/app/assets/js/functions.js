@@ -5146,11 +5146,12 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         key_name:"branch_"+this.type,
         element:".branch-finder",
-        type:"delivery_center",
+        type:"",
         create:false,
         set_first:false,
         multiple:false,
         initial_load:true,
+        address_view:true,
         onChange:function () {
 
         },
@@ -5170,6 +5171,22 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             }
             else{
                 instance.setValue(default_value_string);
+            }
+        },
+        add_options:function (instance,options) {
+            let groups = [];
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.branch_id;
+                instance.addOption(item);
+                groups.push(item.type);
+            }
+            groups = Models.unique_array(groups);
+            for (let group_name of groups){
+                instance.addOptionGroup(group_name,{
+                    value:group_name,
+                    label:Models.readable_text(group_name),
+                });
             }
         }
     };
@@ -5213,20 +5230,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
-                let groups = [];
-                for (let item of response.data){
-                    item.label = item.name;
-                    item.value = item.branch_id;
-                    that.addOption(item);
-                    groups.push(item.type);
-                }
-                groups = Models.unique_array(groups);
-                for (let group_name of groups){
-                    that.addOptionGroup(group_name,{
-                        value:group_name,
-                        label:Models.readable_text(group_name),
-                    });
-                }
+                default_options.add_options(that,response.data);
 
                 if (response.limit_action && keyword.length){
                     that.refreshOptions();
@@ -5363,7 +5367,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             option: function(data, escape) {
                 let template = '<div class="option">';
                 template += escape(data.name);
-                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                if (default_options.address_view){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                }
+
 
                 template += '</span>';
                 template += '</div>';
@@ -5373,7 +5380,10 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             item: function(data, escape) {
                 let template = '<div class="item">';
                 template += escape(data.name);
-                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                if (default_options.address_view){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                }
+
 
                 template += '</span>';
                 template += '</div>';

@@ -58,3 +58,8 @@ class SettingPropertyView{
     public $business_type_id = true;
     public $stock_business_type_id = true;
 }
+
+class BranchSettingPropertyView{
+    public $branch_types = true;
+}
+

@@ -93,7 +93,7 @@ class Branch
 
         try{
             $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-                 where branches.active != :active and branches.type = :type";
+                 where branches.active != :active";
             $sql_data = array(
                 ":active" => 2,
                 ":type" => $type
@@ -113,6 +113,20 @@ class Branch
                 $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
                 $sql .= " and branches.branch_id in($join_branch_ids) ";
             }
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_branch_types_property();
+            $branch_types = array();
+            foreach ($setting_instance->branch_types as $key => $value){
+                if ($value){
+                    $branch_types[] = $key;
+                }
+            }
+
+            if($branch_types){
+                $join_branch_types = $this->assistant->crud->sql_in_maker($branch_types);
+                $sql .= " and branches.type in($join_branch_types)";
+            }
+
             $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
 
@@ -151,6 +165,19 @@ class Branch
                 $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
                 $sql .= " and branches.branch_id in($join_branch_ids) ";
             }
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_branch_types_property();
+            $branch_types = array();
+            foreach ($setting_instance->branch_types as $key => $value){
+                if ($value){
+                    $branch_types[] = $key;
+                }
+            }
+
+            if($branch_types){
+                $join_branch_types = $this->assistant->crud->sql_in_maker($branch_types);
+                $sql .= " and branches.type in($join_branch_types)";
+            }
             $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
             $branches = $this->assistant->crud->retriever("branches",$columns,$sql,$sql_data,true);
 
@@ -178,11 +205,15 @@ class Branch
 
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
         $sql = " left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-         where  branches.active != :delete and branches.type = :type ";
+         where  branches.active != :delete ";
         $data = array(
             ":delete" => 2,
-            ":type" => $type,
         );
+
+        if ($type){
+            $sql .= " and branches.type = :type ";
+            $data[':type'] = $type;
+        }
 
         if ($search_keyword){
             $sql .= " and (branches.name like :name) ";
@@ -193,6 +224,21 @@ class Branch
             $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
             $sql .= " and branches.branch_id in($join_branch_ids) ";
         }
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_branch_types_property();
+        $branch_types = array();
+        foreach ($setting_instance->branch_types as $key => $value){
+            if ($value){
+                $branch_types[] = $key;
+            }
+        }
+
+        if($branch_types){
+            $join_branch_types = $this->assistant->crud->sql_in_maker($branch_types);
+            $sql .= " and branches.type in($join_branch_types)";
+        }
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
