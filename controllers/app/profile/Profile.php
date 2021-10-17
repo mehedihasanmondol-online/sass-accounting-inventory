@@ -118,10 +118,25 @@ class Profile
         $debugger = new Debugger();
         $menu_instance = new Menu();
         $page_component_instance = new PageComponent();
+        $array_instance = new ArrayAction();
         $branch_instance = new Branch();
         $estimate_access_menus = $menu_instance->estimated_access_menus($profile_type);
         $debugger->data['access_menus'] = $estimate_access_menus;
-        $debugger->data['access_branches'] = $branch_instance->branches("branch")->data;
+
+        $branch_tree = array();
+        $branches = $branch_instance->all_type_branches()->data;
+        foreach ($branch_instance->branch_types as $branch_type){
+            $filter = $array_instance->query_in_array($branches,array("type" => $branch_type['label']),true);
+            if ($filter){
+                $branch_tree[] = array(
+                    "id" => $branch_type['label'],
+                    "name" => $branch_type['name'],
+                    "childes" => $filter
+                );
+            }
+        }
+
+        $debugger->data['access_branches'] = $branch_tree;
         $debugger->data['access_page_components'] = $page_component_instance->get_components();
         $debugger->status = 1;
         return $debugger;

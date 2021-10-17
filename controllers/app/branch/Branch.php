@@ -14,6 +14,29 @@ class Branch
     use \App\Branch\Model\BranchTrait;
 
     public $incharge_person_id = "";
+    public $branch_types = array(
+        array(
+            "label" => "delivery_center",
+            "name" => "Delivery center",
+        ),
+        array(
+            "label" => "office",
+            "name" => "Office",
+        ),
+        array(
+            "label" => "showroom",
+            "name" => "Showroom",
+        ),
+        array(
+            "label" => "factory",
+            "name" => "Factory",
+        ),
+        array(
+            "label" => "warehouse",
+            "name" => "Warehouse",
+        ),
+
+    );
     public function __construct($connection = null)
     {
 

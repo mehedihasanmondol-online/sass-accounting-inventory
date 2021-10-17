@@ -540,13 +540,13 @@ class Admin extends Profile
     }
     public function form_data_branches_collection(){
         $branch_instance = new Branch($this->assistant->crud->connection);
-
+        $array_instance = new ArrayAction();
         /// permission branches entry
         $this->access_branches = array();
         if (isset($_REQUEST['permission_branches'])){
             $part_ids = $_REQUEST['permission_branches'];
             $data_for_entry = array();
-            $estimate_ids = $branch_instance->branches("branch")->data;
+            $estimate_branches = $branch_instance->all_type_branches()->data;
             $user_id = "";
             $type = "permission_branch";
             $type_option = "admin";
@@ -554,9 +554,22 @@ class Admin extends Profile
             if ($part_ids[0] == "all"){
                 $active = 1;
             }
-            foreach ($estimate_ids as $item){
+
+            foreach ($branch_instance->branch_types as $branch_type){
+                $index = $array_instance->index_number_in_list($part_ids,$branch_type['label']);
+                if (strlen($index)){
+                    foreach ($array_instance->query_in_array($estimate_branches,array("type" => $branch_type['label']),true) as $branch){
+                        $part_ids[] = $branch['branch_id'];
+                    }
+                    unset($part_ids[$index]);
+                }
+
+
+            }
+
+            foreach ($estimate_branches as $item){
                 $menu_id = $item['branch_id'];
-                if ($part_ids[0] != "all"){
+                if ($part_ids[0] ?? '' != "all"){
                     if (in_array($menu_id,$part_ids)){
                         $active = 1;
                     }

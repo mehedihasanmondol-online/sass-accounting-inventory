@@ -77,7 +77,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             // if (data.designation === "MPO"){
                             //     $scope.mpo_switch = 1;
                             // }
-                            console.log($scope.user);
+                            // console.log($scope.user);
                             let weekly_calender = null;
                             let weekly_calender_init = null;
                             if (Number($scope.user.login_schedule_switch)){
@@ -139,7 +139,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             //get initial data for access menus and permission parts
                             Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
-                                console.log(data);
+                                // console.log(data);
                                 if (data.status){
                                     $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
                                     $scope.permission_parts = Models.tree_maker(data.data.access_page_components);

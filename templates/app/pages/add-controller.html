@@ -158,8 +158,15 @@
                                     <li class="folder" id="all">
                                         All
                                         <ul>
-                                            <li ng-repeat="menu in permission_branches" id="((menu.branch_id))"> ((menu.name))</li>
+                                            <li ng-repeat="parent in permission_branches" id="((parent.id))">
+                                                ((parent.name))
+                                                <ul>
+                                                    <li ng-repeat="menu in parent.childes" id="((menu.branch_id))"> ((menu.name))</li>
+                                                </ul>
+
+                                            </li>
                                         </ul>
+
                                     </li>
 
                                 </ul>

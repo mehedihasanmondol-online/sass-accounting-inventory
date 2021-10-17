@@ -9,6 +9,7 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
     $scope.rows = [];
     $scope.page_title = "Branches";
     $scope.type = "branch";
+
     if ($routeParams.type === "delivery_center"){
         $scope.page_title = "Delivery centers";
         $scope.type = $routeParams.type;
