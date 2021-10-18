@@ -121,7 +121,9 @@
             <div class="uk-width-medium-2-10 uk-text-center left-padding-remove" style="padding-left:5px !important;">
                 <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
                     <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Slip</button>
+                    {{#if confirm}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="details">Confirm</button>
+                    {{/if}}
                 </div>
             </div>
             <div class="uk-width-medium-4-10">

@@ -44,7 +44,9 @@
                         {{/if}}
 
                         {{#if stock_customization}}
-                        <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
+                            {{#if cancel}}
+                            <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
+                            {{/if}}
                         {{/if}}
 
 
@@ -209,7 +211,9 @@
                     <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
 
                     {{#if stock_customization}}
+                    {{#if delivery}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="stock">Delivery</button>
+                    {{/if}}
                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small uk-hidden" data-type="recognition">Short</button>
                     {{/if}}
                     {{#ifCond document_type '==' '2'}}

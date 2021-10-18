@@ -145,17 +145,31 @@ class Purchase
         }
 
 
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        $document_action_instance->delete = 1;
-        $document_action_instance->edit = 1;
-        $document_action_instance->check = 1;
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
+
+        $document_action_instance->payment = 0;
+        $document_action_instance->return = 0;
+
+        /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
+        আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
+        document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
+         যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
+        */
+
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($purchase_document->receiver_id,$purchase_document->creator_id,$purchase_document->check_user_id,"");
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
             $purchase_document),
             get_object_vars($purchase_document_custom_property_view),
             $maintainer_info,
-            $document_action_instance->get_action_data());
+            $document_action_instance->get_action_data(),
+            $document_action_permissions);
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){

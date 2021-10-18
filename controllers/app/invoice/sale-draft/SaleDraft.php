@@ -137,8 +137,10 @@ class SaleDraft extends Sale
             }
 
         }
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleDraft\Model\SaleDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view));
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleDraft\Model\SaleDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions);
 
 
     }

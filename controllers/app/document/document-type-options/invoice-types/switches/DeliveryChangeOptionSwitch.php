@@ -15,5 +15,6 @@ class DeliveryChangeOptionSwitch extends \App\Document\Model\DocumentActionSwitc
         $this->delete = 1;
         $this->edit = 1;
         $this->check = 1;
+        $this->payment = 1;
     }
 }

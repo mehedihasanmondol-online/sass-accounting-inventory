@@ -68,6 +68,9 @@ class DocumentActionSwitch{
     public $change = 0;
     public $check = 0;
     public $delivery = 0;
+    public $payment = 0;
+    public $confirm = 0;
+
     public $total_available_action = 0;
     public function get_action_data(){
         foreach (get_object_vars($this) as $key => $value){
@@ -76,6 +79,6 @@ class DocumentActionSwitch{
             }
         }
 
-        return get_object_vars($this);
+        return array("total_available_action" => $this->total_available_action);
     }
 }

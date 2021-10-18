@@ -135,14 +135,19 @@ class StockInDraft extends StockIn
         }
 
 
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        $document_action_instance->delete = 1;
-        $document_action_instance->edit = 1;
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\StockInDraft\Model\StockInDraftDocumentView(),
             $requisition_document),
             get_object_vars($requisition_document_custom_property_view),
-            $document_action_instance->get_action_data());
+            $document_action_instance->get_action_data(),
+            $document_action_permissions);
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){

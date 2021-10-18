@@ -52,44 +52,15 @@ class Document
 
         $prefix = "";
         $id_type_name = $document_type_id.$document_type_option_id;
-        $document_type_info = null;
-        if ($document_type_id == 1){
-            $document_type_info = (new InvoiceType())->get_meta();
-        }
-        elseif($document_type_id == 2){
-            $document_type_info = (new BillType())->get_meta();
-        }
-        elseif($document_type_id == 3){
-            $document_type_info = (new RequisitionType())->get_meta();
-        }
-        elseif($document_type_id == 4){
-            $document_type_info = (new ManufactureType())->get_meta();
-        }
-        elseif($document_type_id == 5){
-            $document_type_info = (new ReceiptType())->get_meta();
-        }
-        elseif($document_type_id == 6){
-            $document_type_info = (new OpeningBalanceType())->get_meta();
-        }
-        elseif($document_type_id == 7){
-            $document_type_info = (new PaymentType())->get_meta();
-        }
-        elseif($document_type_id == 8){
-            $document_type_info = (new TransferType())->get_meta();
-        }
-
+        $document_type_info = $this->document_type_option_info($document_type_id,$document_type_option_id);
 
 
 
         if ($document_type_info){
 
-            $name = $document_type_info['name'];
-            $type_option = $array_instance->query_in_array($document_type_info['options'],array(
-                'id' => $document_type_option_id
-            ));
-            if ($type_option){
-                $name .= " ".$type_option['name'];
-            }
+            $name = $document_type_info->type_name;
+
+            $name .= " ".$document_type_info->type_option_name;
             $prefix = $string_instance->short_form_of_sentence($name);
         }
 
@@ -113,6 +84,7 @@ class Document
 
         return new DocumentMeta($id_maker_instance->generated_id,$member_id_maker_instance->generated_id);
     }
+
     public function document_type_option_info($document_type_id,$document_type_option_id){
         $array_instance = new ArrayAction();
         $document_type_info = null;
@@ -147,6 +119,8 @@ class Document
         $type_label = "";
         $type_option_name = "";
         $type_option_label = "";
+        $type_option_elements = array();
+        $type_option_switches = array();
         if ($document_type_info){
             $type_name = $document_type_info['name'];
             $type_label = $document_type_info['label'];
@@ -157,10 +131,12 @@ class Document
             if ($type_option){
                 $type_option_name = $type_option['name'];
                 $type_option_label = $type_option['label'];
+                $type_option_elements = $type_option['options'];
+                $type_option_switches = $type_option['switches'];
             }
 
         }
-        return new DocumentTypeOptionInfoMeta($type_name,$type_option_name,$type_label,$type_option_label);
+        return new DocumentTypeOptionInfoMeta($type_name,$type_option_name,$type_label,$type_option_label,$type_option_elements,$type_option_switches);
     }
     public function update_delivery_status($document_id,$status){
         return $this->assistant->crud->modifier("documents","where document_id = :document_id",array(

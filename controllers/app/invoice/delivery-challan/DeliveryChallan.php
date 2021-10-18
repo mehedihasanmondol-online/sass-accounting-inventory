@@ -130,18 +130,23 @@ class DeliveryChallan
             
         }
 
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id);
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        $document_action_instance->delete = 1;
-        $document_action_instance->edit = 1;
-        $document_action_instance->check = 1;
+
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\DeliveryChallan\Model\DeliveryChallanDocumentView(),$challan_document),
             get_object_vars($challan_document_custom_property_view),
             $maintainer_info,
-            $document_action_instance->get_action_data());
+            $document_action_instance->get_action_data(),
+            $document_action_permissions);
 
 
     }

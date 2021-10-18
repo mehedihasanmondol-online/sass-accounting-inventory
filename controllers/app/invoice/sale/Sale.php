@@ -101,7 +101,7 @@ class Sale
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
-            "id" => 1 /// 1 = sale
+            "id" => $this->document_type_option_id
         ));
 
         if ($filter){
@@ -150,19 +150,39 @@ class Sale
 
         }
 
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        $document_action_instance->delete = 1;
-        $document_action_instance->edit = 1;
-        $document_action_instance->check = 1;
-        $document_action_instance->clone = 1;
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
+
+        $document_action_instance->delivery = 0;
+        $document_action_instance->payment = 0;
+
+        /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
+        আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
+        document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
+         যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
+        */
+
+        if (!$sale_document_custom_property_view->stock_customization){
+            $document_action_instance->cancel = 0;
+        }
+
+        if (!($document_action_permissions['payment'] ?? 0)){
+            $sale_document_custom_property_view->payment_switch = 0;
+        }
+
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
             get_object_vars($sale_document_custom_property_view),
             $this->document_change_view_data($document_id),
             $maintainer_info,
-            $document_action_instance->get_action_data());
+            $document_action_instance->get_action_data(),
+            $document_action_permissions);
     }
     public function get_activities($document_id){
         $challan_records = (new DeliveryChallan($this->assistant->crud->connection))->get_challan_basic_records($document_id,false);

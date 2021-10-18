@@ -276,7 +276,9 @@
                 {{#ifCond document_type '==' 'Bill'}}
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Vendor/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
+                {{#if delete}}
                 <a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons md-icon">delete_forever</i></a>
+                {{/if}}
             </div>
             <h4 class="document-heading">Edit {{type_option_name}} {{member_id}}</h4>
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>

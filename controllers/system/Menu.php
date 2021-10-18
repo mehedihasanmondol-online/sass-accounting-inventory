@@ -8,6 +8,12 @@
 
 class Menu
 {
+    public $assistant;
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+
+    }
     function menus(){
         $list = array(
 
@@ -1563,70 +1569,40 @@ class Menu
 
         $list = array_merge($top_menus,$list);
         $remove_list = array();
-        $setting_instance->update_branch_types_property();
-        $setting_instance->update_required_document_property();
 
-        foreach ($setting_instance->branch_types as $branch_type => $value){
-            if (!$value){
-                $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
-                $remove_list[] = $index;
-            }
+        if ($this->assistant->client->logged_user_type() != "system_designer"){
+            $setting_instance->update_branch_types_property();
+            $setting_instance->update_required_document_property();
 
-        }
-
-        foreach ($setting_instance->required_documents as $document_type => $type_options){
-            foreach ($type_options as $key => $value){
+            foreach ($setting_instance->branch_types as $branch_type => $value){
                 if (!$value){
-                    $index = $array_instance->index_number_in_array($list,"link","$document_type/".$key);
+                    $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
                     $remove_list[] = $index;
                 }
+
             }
 
+            foreach ($setting_instance->required_documents as $document_type => $type_options){
+                foreach ($type_options as $key => $value){
+                    if (!$value){
 
+                        $index = $array_instance->index_number_in_array($list,"link","$document_type/".$key);
+                        if (strlen($index)){
+                            $remove_list[] = $index;
+                        }
+
+                    }
+                }
+
+
+            }
+
+            foreach ($remove_list as $index){
+                unset($list[$index]);
+            }
+            $list = array_values($list);
         }
 
-
-        // only required documents menus are available
-//        $required_documents = $software_info['required_documents'];
-//
-//        // remove special item facility when switch off
-//        $invoice_bill_options = $software_info['invoice_bill_options'];
-//        $pos_switch = $software_info['pos'];
-//        if (!$pos_switch){
-//            $remove_list[] = "pos";
-//        }
-//        if (!$invoice_bill_options['special_item']){
-//            $remove_list[] = "special-items";
-//            $remove_list[] = "add-special-item";
-//        }
-//        if (!$invoice_bill_options['transport']){
-//            $remove_list[] = "transports";
-//            $remove_list[] = "add-transport";
-//        }
-//
-//
-//        if ($required_documents){
-//            if (!$required_documents['cash_sale']){
-//                $remove_list[] = "invoice";
-//            }
-//            if (!$required_documents['cash_bill']){
-//                $remove_list[] = "bill";
-//            }
-//            if (!$required_documents['receipt']){
-//                $remove_list[] = "receipt";
-//            }
-//            if (!$required_documents['service']){
-//                $remove_list[] = "service";
-//            }
-//
-//
-
-//        }
-
-        foreach ($remove_list as $index){
-            unset($list[$index]);
-        }
-        $list = array_values($list);
 
         return $list;
     }

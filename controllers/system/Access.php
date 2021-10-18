@@ -67,6 +67,21 @@ class Access
 
     }
 
+    public function get_access_values($user_id,$type,$type_option,$values){
+        $join_values = $this->assistant->crud->sql_in_maker($values);
+        $columns = $this->assistant->crud->columns_by_model(new System\Access\Model\AccessStatusView());
+        $sql = "where type = :type  and type_option = :type_option  and user_id = :user_id and value in($join_values) ";
+        $data = array(
+            ":type" => $type,
+            ":type_option" => $type_option,
+            ":user_id" => $user_id,
+        );
+        return $this->assistant->crud->retriever("accesses",$columns,$sql,$data,true);
+
+
+    }
+
+
     public function clear_accesses($user_id,$types=array(),$type_options=array()){
         $join_types = $this->assistant->crud->sql_in_maker($types);
         $join_type_options = $this->assistant->crud->sql_in_maker($type_options);

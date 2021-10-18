@@ -166,6 +166,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                                 //// initial checked items for permission parts
                                                 let permission_parts = $scope.user.access_page_components;
 
+                                                console.log(permission_parts);
                                                 tree = $(".access-permission-parts").fancytree("getTree");
                                                 for (let x of permission_parts) {
                                                     let node = tree.getNodeByKey(x.value);

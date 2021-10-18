@@ -547,7 +547,9 @@
             <div class="md-card-toolbar-actions">
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Warehouse/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
 
+                {{#if delete}}
                 <a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons md-icon">delete_forever</i></a>
+                {{/delete}}
             </div>
             <h4 class="document-heading">Edit {{type_option_name}} {{member_id}}</h4>
         </div>

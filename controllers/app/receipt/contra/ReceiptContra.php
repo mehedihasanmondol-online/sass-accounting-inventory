@@ -113,17 +113,22 @@ class ReceiptContra
         }
 
 
+        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        $document_action_instance->delete = 1;
-        $document_action_instance->edit = 1;
-        $document_action_instance->check = 1;
+        foreach ($document_action_permissions as $action => $value){
+            $document_action_instance->$action = $value;
+        }
+
 
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($contra_document->receiver_id,$contra_document->creator_id,$contra_document->check_user_id,"");
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\ReceiptContra\Model\ReceiptContraDocumentView(),
             $contra_document),
             get_object_vars($contra_document_custom_property_view),
             $maintainer_info,
-            $document_action_instance->get_action_data());
+            $document_action_instance->get_action_data(),
+            $document_action_permissions);
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
