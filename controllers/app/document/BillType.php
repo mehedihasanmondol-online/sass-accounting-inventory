@@ -11,13 +11,13 @@ class BillType implements DocumentTypeMeta
     use DocumentTypeMetaTrait;
     public function __construct()
     {
-        $this->set_document_meta("Bill",2,"bill");
+        $this->set_document_meta("Purchase",2,"bill");
 
-        $this->add_document_option("Purchase",6,"purchase",( new PurchaseBillOption())->options);
-        $this->add_document_option("Purchase return",7,"return",(new PurchaseReturnOption())->options);
-        $this->add_document_option("Transfer voucher",8,"transfer",(new TransferBillOption())->options);
-        $this->add_document_option("Received voucher",9,"receive",(new ReceiveBillOption())->options);
-        $this->add_document_option("Damage out",10,"damage",(new DamageOutOption())->options);
+        $this->add_document_option("Bill",6,"purchase",( new PurchaseBillOption())->options,(new PurchaseBillOptionSwitch())->switch_list());
+        $this->add_document_option("Purchase return",7,"return",(new PurchaseReturnOption())->options,(new PurchaseReturnOptionSwitch())->switch_list());
+        $this->add_document_option("Stock transfer",8,"transfer",(new TransferBillOption())->options,(new TransferBillOptionSwitch())->switch_list());
+        $this->add_document_option("Stock received",9,"receive",(new ReceiveBillOption())->options);
+        $this->add_document_option("Damage memo",10,"damage",(new DamageOutOption())->options,(new DamageOutOptionSwitch())->switch_list());
     }
 
     function set_document_meta($name, $id, $label)
@@ -25,9 +25,9 @@ class BillType implements DocumentTypeMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id,$label);
     }
-    function add_document_option($name, $id,$label,$options=array())
+    function add_document_option($name, $id,$label,$options=array(),$switches=array())
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$label,$options);
+        $this->add_option($name,$id,$label,$options,$switches);
     }
 }

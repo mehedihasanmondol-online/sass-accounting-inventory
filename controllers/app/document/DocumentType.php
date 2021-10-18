@@ -40,7 +40,28 @@ class DocumentType
         $this->document_types_setter($by_settings);
 
     }
+    public function document_type_by_switch($option_switches,$document_meta){
+        $array_instance = new ArrayAction();
+        $options = array();
 
+        foreach ($option_switches as $option => $value){
+            if ($value){
+                $filter = $array_instance->query_in_array($document_meta['options'],array("label" => $option));
+                if ($filter){
+                    $options[] = $filter;
+                }
+            }
+        }
+
+        $document_meta['options'] = $options;
+
+        if ($options){
+            return $document_meta;
+        }
+        else{
+            return array();
+        }
+    }
     public function document_types_setter($by_settings=false){
         if ($by_settings){
             $setting_instance = new Setting($this->assistant->crud->connection);
@@ -48,22 +69,40 @@ class DocumentType
             foreach ($setting_instance->required_documents as $document_key => $value){
                 if (array_keys($value)){
                     if ($document_key == "invoice"){
-                        $this->document_types[] = (new InvoiceType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new InvoiceType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
                     elseif ($document_key == "bill"){
-                        $this->document_types[] = (new BillType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new BillType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
                     elseif ($document_key == "receipt"){
-                        $this->document_types[] = (new ReceiptType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new ReceiptType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
                     elseif ($document_key == "requisition"){
-                        $this->document_types[] = (new RequisitionType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new RequisitionType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
                     elseif ($document_key == "transfer"){
-                        $this->document_types[] = (new TransferType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new TransferType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
                     elseif ($document_key == "manufacture"){
-                        $this->document_types[] = (new ManufactureType())->get_meta();
+                        $document_type = $this->document_type_by_switch($value,(new ManufactureType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
                     }
 
 

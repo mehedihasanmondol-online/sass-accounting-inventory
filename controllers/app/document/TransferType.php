@@ -13,7 +13,7 @@ class TransferType implements DocumentTypeMeta
     {
         $this->set_document_meta("Transfer",8,"transfer");
 
-        $this->add_document_option("Earning transfer",28,"earning-transfer",( new TransferEarningOption())->options);
+        $this->add_document_option("Earning transfer",28,"earning-transfer",( new TransferEarningOption())->options,(new TransferEarningOptionSwitch())->switch_list());
 
     }
 
@@ -22,9 +22,9 @@ class TransferType implements DocumentTypeMeta
         // TODO: Implement set_document_meta() method.
         $this->set_meta($name,$id,$label);
     }
-    function add_document_option($name, $id,$label,$options=array())
+    function add_document_option($name, $id,$label,$options=array(),$switches=array())
     {
         // TODO: Implement add_document_option() method.
-        $this->add_option($name,$id,$label,$options);
+        $this->add_option($name,$id,$label,$options,$switches);
     }
 }

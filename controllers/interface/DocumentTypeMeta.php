@@ -12,6 +12,7 @@ trait DocumentTypeMetaTrait
     public $label = "";
     public $id = 0;
     public $options = array();
+    public $switches = array();
 
     public function set_meta($name,$id,$label)
     {
@@ -20,13 +21,14 @@ trait DocumentTypeMetaTrait
         $this->label = $label;
     }
 
-    public function add_option($name,$id,$label,$options=array()){
+    public function add_option($name,$id,$label,$options=array(),$switches = array()){
 
          $option = array(
             "name" => $name,
             "id" => $id,
             "label" => $label,
             "options" => $options,
+            "switches" => $switches,
          );
 
 
