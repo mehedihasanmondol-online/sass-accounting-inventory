@@ -6,7 +6,7 @@
  * Time: 4:00 PM
  */
 
-class StockInOptionSwitch extends \App\Document\Model\DocumentActionSwitch
+class StockInDraftOptionSwitch extends \App\Document\Model\DocumentActionSwitch
 {
     use DocumentOptionSwitchIdTrait;
 

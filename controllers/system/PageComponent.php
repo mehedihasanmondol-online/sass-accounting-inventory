@@ -105,7 +105,7 @@ class PageComponent
             foreach ($document_type_option->switches as $switch){
                 $permissions[$switch['label']] = 1;
             }
-            
+
         }
         else{
             $access_values = (new Access($this->assistant->crud->connection))->get_access_values($this->assistant->client->logged_user_id(),"permission_part","admin",$action_ids);
