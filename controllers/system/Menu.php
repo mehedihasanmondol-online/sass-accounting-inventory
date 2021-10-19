@@ -1570,38 +1570,36 @@ class Menu
         $list = array_merge($top_menus,$list);
         $remove_list = array();
 
-        if ($this->assistant->client->logged_user_type() != "system_designer"){
-            $setting_instance->update_branch_types_property();
-            $setting_instance->update_required_document_property();
+        $setting_instance->update_branch_types_property();
+        $setting_instance->update_required_document_property();
 
-            foreach ($setting_instance->branch_types as $branch_type => $value){
-                if (!$value){
-                    $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
-                    $remove_list[] = $index;
-                }
-
+        foreach ($setting_instance->branch_types as $branch_type => $value){
+            if (!$value){
+                $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
+                $remove_list[] = $index;
             }
 
-            foreach ($setting_instance->required_documents as $document_type => $type_options){
-                foreach ($type_options as $key => $value){
-                    if (!$value){
-
-                        $index = $array_instance->index_number_in_array($list,"link","$document_type/".$key);
-                        if (strlen($index)){
-                            $remove_list[] = $index;
-                        }
-
-                    }
-                }
-
-
-            }
-
-            foreach ($remove_list as $index){
-                unset($list[$index]);
-            }
-            $list = array_values($list);
         }
+
+        foreach ($setting_instance->required_documents as $document_type => $type_options){
+            foreach ($type_options as $key => $value){
+                if (!$value){
+
+                    $index = $array_instance->index_number_in_array($list,"link","$document_type/".$key);
+                    if (strlen($index)){
+                        $remove_list[] = $index;
+                    }
+
+                }
+            }
+
+
+        }
+
+        foreach ($remove_list as $index){
+            unset($list[$index]);
+        }
+        $list = array_values($list);
 
 
         return $list;

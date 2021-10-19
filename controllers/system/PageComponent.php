@@ -13,7 +13,7 @@ class PageComponent
     use DocumentOptionSwitchIdTrait;
 
 
-    public $first_stage_ids = array(1,2);
+    public $first_stage_ids = array();
     public $second_stage_ids = array();
     public $document_component_start_id = 300;
 

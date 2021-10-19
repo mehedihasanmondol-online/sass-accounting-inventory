@@ -32,7 +32,7 @@ class AppRenderRequirementPropertyView{
     public $id_type_option = true;
     public $member_id_prefix = true;
     public $referral_token = true;
-    public $permission_parts = true;
+    public $access_page_components = true;
     public $software_info = true;
     public $user_settings = true;
     public $document_types = true;

@@ -14,7 +14,7 @@ class AppRenderRequirement
 
     public $is_main_domain = 1;
     public $main_domain = "royal-group-localhost.com";
-    public $site_protocol = "80";
+    public $site_protocol = "http";
     public $sub_domain = null;
     public $company_balance = 1;
     public $accounts_map = 0;
@@ -24,7 +24,7 @@ class AppRenderRequirement
     public $id_type_option = array();
     public $member_id_prefix = array();
     public $referral_token = '';
-    public $permission_parts = array();
+    public $access_page_components = array();
     public $software_info = array();
     public $user_settings = array();
     public $document_types = array();
@@ -105,6 +105,7 @@ class AppRenderRequirement
         $this->document_status_list = (new DocumentStatusDefinition())->get_status_list();
         $this->cron_types = (new CronReport($this->assistant->crud->connection))->cron_types;
 
+        $this->access_page_components = (new PageComponent($this->assistant->crud->connection))->get_components();
         
         return true;
     }

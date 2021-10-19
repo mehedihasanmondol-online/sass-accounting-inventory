@@ -2377,7 +2377,7 @@ Models.tag_chooser = function ($http,$scope,call_back,options) {
 
 Models.permission_part_id = function (part_name,$rootScope) {
     let permission_part_id = 0;
-    let permission_parts = $rootScope.basic_info.permission_parts;
+    let permission_parts = $rootScope.basic_info.access_page_components;
     if (permission_parts === undefined){
         Models.notify("Permission part not found");
     }
@@ -2423,7 +2423,7 @@ Models.permission_of_part = function(part_name,$rootScope){
         permission = true;
     }
     else if (controller_type === "admin") {
-        let user_permission_parts = $rootScope.basic_info.logged_user.permission_parts;
+        let user_permission_parts = $rootScope.basic_info.logged_user.access_page_components;
         if (user_permission_parts !== undefined){
             let part_id = Models.permission_part_id(part_name,$rootScope);
             if (part_id){

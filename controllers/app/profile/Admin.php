@@ -569,7 +569,7 @@ class Admin extends Profile
 
             foreach ($estimate_branches as $item){
                 $menu_id = $item['branch_id'];
-                if ($part_ids[0] ?? '' != "all"){
+                if (($part_ids[0] ?? '') != "all"){
                     if (in_array($menu_id,$part_ids)){
                         $active = 1;
                     }
@@ -582,6 +582,7 @@ class Admin extends Profile
                     "active" => $active
                 );
             }
+
 
         }
     }
