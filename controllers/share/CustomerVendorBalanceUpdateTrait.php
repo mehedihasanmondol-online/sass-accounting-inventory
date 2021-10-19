@@ -55,16 +55,16 @@ trait CustomerVendorBalanceUpdateTrait
 
         if ($id_information_instance->id_type_name($this->user_id) == "customer"){
             $document_element_id = 60;
-            $item_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
+            $balance_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
 
         }
         else{
             $document_element_id = 78;
-            $item_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
+            $balance_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
         }
 
 
-        $accounts_manager_instance->add_registry($item_account_id,$document_element_id,$this->user_id,$this->amount,"Balance increment ");
+        $accounts_manager_instance->add_registry($balance_account_id,$document_element_id,$this->user_id,$this->amount,"Balance increment ");
 
         return $accounts_manager_instance->execute();
     }

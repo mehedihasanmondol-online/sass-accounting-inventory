@@ -57,6 +57,12 @@
 
         }
 
+        function import_bank_cash(){
+            return (new ImportBankCash())->add()->conclusion();
+
+        }
+
+
 
         function accounts_head_map(){
             $document_type_id = $_REQUEST['document_type_option_id'] ?? 0;

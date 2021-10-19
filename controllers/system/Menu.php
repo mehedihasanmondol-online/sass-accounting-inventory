@@ -147,6 +147,20 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 164,
+                "menu_name" => "Import bank cash",
+                "parent_id" => 1,
+                "link" => "import-bank-cash",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
 
 //            array(
 //                "id" => 52,
