@@ -522,14 +522,14 @@ class AccountHead
         return $debugger;
     }
 
-    public function bank_type_heads(){
+    public function bank_type_heads($branch_id=""){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
         $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
 
-        $branch_id = $this->assistant->client->logged_branch_id();
+        $branch_id = $branch_id ? $branch_id : $this->assistant->client->logged_branch_id();
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
         $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 

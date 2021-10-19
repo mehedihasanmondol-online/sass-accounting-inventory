@@ -242,9 +242,12 @@
                     <label class="uk-form-label">From:</label>
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon"><i class="uk-input-group-icon material-icons">add_to_queue</i></span>
-                        <select class="from-branch-chooser disabled" data-default-value="{{branch_id}}">
-                            <option value="">From delivery center</option>
-                        </select>
+                        <div class="uk-margin-bottom">
+                            <select class="from-branch-chooser disabled " data-default-value="{{branch_id}}">
+                                <option value="">From </option>
+                            </select>
+                        </div>
+
                         <div class="uk-margin-top" data-uk-tooltip title="Bank cash">
                             <select class="payment-method-selectize" name="from_bank_id">
                                 <option value="">Select bank/cash</option>
@@ -257,7 +260,7 @@
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon"><i class="uk-input-group-icon material-icons">add_to_queue</i></span>
                         <select name="branch" class="branch-chooser">
-                            <option value="">To delivery center</option>
+                            <option value="">To </option>
                         </select>
                         <div class="uk-margin-top" data-uk-tooltip title="Bank cash">
                             <select class="to-payment-method-selectize" name="to_bank_id">

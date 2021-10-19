@@ -64,8 +64,8 @@
 
             return $debugger;
         }
-        function bank_cashes(){
-            return (new BankCash())->get_bank_cashes()->conclusion();
+        function bank_cashes($branch_id=null){
+            return (new BankCash())->get_bank_cashes($branch_id)->conclusion();
         }
 
 

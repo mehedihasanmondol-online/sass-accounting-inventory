@@ -298,7 +298,31 @@ altair_documents  = {
                 }
                 else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition" || $scope.document_sub_type === "contra"){
                     //
-                    altair_documents.requisition_form_requirement($scope,$http);
+                    altair_documents.requisition_form_requirement($scope,$http,false,{
+                        OnToBranchChange:function (value,instance) {
+                            if ($scope.document_sub_type === 'contra'){
+                                let to_payment_instance = Models.get_selectize_instance(".to-payment-method-selectize");
+                                if (to_payment_instance){
+                                    to_payment_instance.clearOptions();
+
+                                    Models.get_bank_cashes($http,$scope.root,function (bank_cashes) {
+                                        for (let bank of bank_cashes){
+                                            bank.label = bank.name;
+                                            bank.value = bank.id;
+                                            bank.account_number = bank.description;
+                                            if (bank.bank_type === "cash"){
+                                                bank.account_number = "";
+                                            }
+                                            to_payment_instance.addOption(bank);
+                                        }
+
+                                    },value,true);
+                                }
+
+
+                            }
+                        }
+                    });
 
                 }
 
@@ -420,19 +444,7 @@ altair_documents  = {
 
                             Models.custom_selectize(".to-payment-method-selectize", {
                                 onInitialize: function () {
-                                    let instance = this;
-                                    Models.get_bank_cashes($http,$scope.root,function (bank_cashes) {
-                                        for (let bank of bank_cashes){
-                                            bank.label = bank.name;
-                                            bank.value = bank.id;
-                                            bank.account_number = bank.description;
-                                            if (bank.bank_type === "cash"){
-                                                bank.account_number = "";
-                                            }
-                                            instance.addOption(bank);
-                                        }
 
-                                    });
                                 }
                             });
 
@@ -961,14 +973,28 @@ altair_documents  = {
 
 
     },
-    requisition_form_requirement:function($scope,$http,edit=false){
+    requisition_form_requirement:function($scope,$http,edit=false,options = {}){
+        let default_options = {
+            OnToBranchChange:function () {
+
+            }
+        };
+
+        Object.assign(default_options,options);
+
         Models.branch_finder($http,$scope.root,{
-            element:".from-branch-chooser"
+            element:".from-branch-chooser",
+            onInitialize:function (instance) {
+                Models.selectize_height_reinitialized(instance);
+            }
         });
         Models.branch_finder($http,$scope.root,{
             element:".branch-chooser",
             onInitialize:function (that) {
                 that.removeOption(Models.logged_branch_id($scope.root));
+            },
+            onChange:function (value,instance) {
+                default_options.OnToBranchChange(value,instance);
             }
         });
 
