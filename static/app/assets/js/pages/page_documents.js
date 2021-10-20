@@ -2827,13 +2827,14 @@ altair_documents  = {
             }
 
         } else {
-            if ($invoice_add_btn.filter(":visible").length){
-                // open form
-                $invoice_add_btn.trigger('click');
-            }
-            else{
-                altair_documents.open_empty_document($http,$scope);
-            }
+            // if ($invoice_add_btn.filter(":visible").length){
+            //     // open form
+            //     $invoice_add_btn.trigger('click');
+            // }
+            // else{
+            //     altair_documents.open_empty_document($http,$scope);
+            // }
+            altair_documents.open_empty_document($http,$scope);
 
         }
 
