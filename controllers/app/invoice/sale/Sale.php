@@ -287,6 +287,34 @@ class Sale
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+    public function today_sales(){
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDashboardView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        where documents.active != :delete and date(documents.time) = :date";
+        $data = array(
+            ":delete" => 2,
+            ":date" => date("Y-m-d"),
+        );
+
+        return $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
+    }
+
+    public function dashboard_card(){
+        $report_instance = new ReportAction();
+        $card = array(
+            "name" => "Sales",
+            "total" => 0,
+            "data" => "",
+            "link" => "#",
+            "card_type" => "peity_visitors"
+        );
+
+        $report_data = $report_instance->make_peity_visitor_data($this->today_sales());
+        $card['total'] = $report_data->total;
+        $card['date'] = $report_data->data;
+        return $card;
+    }
+
     public function document_change_view_data($document_id){
 
         $change_view = new SaleChangeViewMeta();

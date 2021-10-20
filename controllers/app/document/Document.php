@@ -35,6 +35,60 @@ class Document
 
     }
 
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("documents");
+        try{
+            $data_table->column_update("creator_name","profiles.name");
+            $data_table->column_update("status","documents.payment_status");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentDashboardView());
+
+        $sql = " left join profiles on profiles.user_id = documents.creator_id 
+        where documents.active != :delete and date(documents.time) = :date and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":date" => date('Y-m-d'),
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $document_status_definition = new DocumentStatusDefinition();
+        $array_instance = new ArrayAction();
+        foreach ($debugger->data['data'] as $index => $item){
+            $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            $document_type_option = $this->document_type_option_info($item['type'],$item['type_option']);
+            $debugger->data['data'][$index]['type_option'] = $document_type_option->type_option_name;
+
+            $status_array = array();
+            if ($array_instance->query_in_array($document_type_option->switches,array("label" => "payment"))){
+                $status_array[] = $document_status_definition->payment_status[$item['payment_status']];
+            }
+            if ($array_instance->query_in_array($document_type_option->switches,array("label" => "delivery"))){
+                $status_array[] = $document_status_definition->delivery_status[$item['delivery_status']];
+            }
+            if ($array_instance->query_in_array($document_type_option->switches,array("label" => "confirm"))){
+                $status_array[] = $document_status_definition->requisition_status[$item['requisition_status']];
+            }
+
+
+
+            $status = join(" - ",$status_array);
+            $debugger->data['data'][$index]['status'] = $status;
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
     public function create(){
         //save document
         $this->assistant->crud->creator("documents",$this->assistant->crud->prepare_insert_data($this->model,$this));

@@ -132,3 +132,11 @@ class PurchaseBasicView extends Purchase {
         $this->memo_number = "bill_purchases.memo_number";
     }
 }
+
+class PurchaseDashboardView extends Purchase {
+    public $date = "HOUR(documents.time) as date";
+    public function __construct()
+    {
+        $this->net_payable_amount = "bill_purchases.net_payable_amount as amount";
+    }
+}

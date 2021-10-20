@@ -241,6 +241,34 @@ class Purchase
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+    public function today_purchases(){
+        $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDashboardView());
+        $sql = "left join documents on documents.document_id = bill_purchases.document_id 
+        where documents.active != :delete and date(documents.time) = :date";
+        $data = array(
+            ":delete" => 2,
+            ":date" => date("Y-m-d"),
+        );
+
+        return $this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data,true);
+    }
+
+    public function dashboard_card(){
+        $report_instance = new ReportAction();
+        $card = array(
+            "name" => "Purchase",
+            "total" => 0,
+            "data" => "",
+            "link" => "#",
+            "card_type" => "peity_visitors"
+        );
+
+        $report_data = $report_instance->make_peity_visitor_data($this->today_purchases());
+        $card['total'] = $report_data->total;
+        $card['date'] = $report_data->data;
+        return $card;
+    }
+
     public function create(){
         //save bill purchase
         $this->assistant->crud->creator("bill_purchases",$this->assistant->crud->prepare_insert_data($this->model,$this));

@@ -82,3 +82,17 @@ class DocumentActionSwitch{
         return array("total_available_action" => $this->total_available_action);
     }
 }
+class DocumentDashboardView extends Document {
+    public $creator_name = "profiles.name as creator_name";
+    public function __construct()
+    {
+        $this->document_id = "documents.document_id";
+        $this->member_id = "documents.member_id";
+        $this->type = "documents.type";
+        $this->type_option = "documents.type_option";
+        $this->payment_status = "documents.payment_status";
+        $this->requisition_status = "documents.requisition_status";
+        $this->delivery_status = "documents.delivery_status";
+        $this->time = "documents.time";
+    }
+}

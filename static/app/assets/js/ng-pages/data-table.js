@@ -994,70 +994,26 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Documents flow";
                             $scope.collection_name = "documents";
                             $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let date_string = moment(data).format('h:mm:ss a');
-                                        return date_string;
-                                    },
-                                },
-                                {
-                                    targets:4,
-                                    render:function (data,type,row) {
-                                        let html = $(".document-status-template").html();
-                                        let template = Handlebars.compile(html)(row);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:3,
-                                    render:function (data) {
-                                        let currency = Models.software_setting_by_key("currency",$rootScope);
-                                        let amount =  data + " "+ currency;
-                                        if (data){
-                                            data = amount;
-                                        }
-                                        return data;
 
-                                    },
-                                    orderable:false
-                                },
-
-                                {
-                                    targets:0,
-                                    render:function (data,type,row) {
-                                        let html = $(".document-link").html();
-                                        let template = Handlebars.compile(html)(row);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
 
 
                             ];
+
                             $scope.table_columns_format = [
                                 {
                                     label:"member_id",
-                                    name:"DocumentType id"
+                                    name:"Id"
                                 },
                                 {
-                                    label:"type_option_name",
+                                    label:"type_option",
                                     name:"Type"
                                 },
                                 {
-                                    label:"sales_person_name",
-                                    name:"Person"
+                                    label:"creator_name",
+                                    name:"Prepared by"
                                 },
                                 {
-                                    label:"net_payable_amount",
-                                    name:"Amount"
-                                },
-
-
-
-                                {
-                                    label:"payment_status",
+                                    label:"status",
                                     name:"Status"
                                 },
                                 {

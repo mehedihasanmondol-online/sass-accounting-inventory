@@ -186,3 +186,11 @@ class SaleBasicView extends Sale {
     }
 }
 
+class SaleDashboardView extends Sale {
+    public $date = "HOUR(documents.time) as date";
+    public function __construct()
+    {
+        $this->net_payable_amount = "invoice_sales.net_payable_amount as amount";
+    }
+}
+

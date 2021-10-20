@@ -5,10 +5,10 @@ let static_dir = "static/app/assets/";
 let app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 /// url key for find location / keyword like /home and page is html file for which is content of this page
 let urls = {
-    home:{"url":"/","page":"home"},
+    home:{"url":"/","page":"home","controllers":["home","data-table"]},
     test:{"url":"/test","page":"test"},
-    home2:{"url":"/home","page":"home"},
-    home3:{"url":"/index","page":"home"},
+    home2:{"url":"/home","page":"home","controllers":["home","data-table"]},
+    home3:{"url":"/index","page":"home","controllers":["home","data-table"]},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
     undefined_branch:{"url":"/branch-error","page":"branch-error"},

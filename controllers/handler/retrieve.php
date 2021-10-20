@@ -68,6 +68,19 @@
             return (new BankCash())->get_bank_cashes($branch_id)->conclusion();
         }
 
+        function dashboard_data(){
+            $debugger = new Debugger();
+            $assistant = new CommonAssistant();
+            $debugger->data = array();
+
+            $debugger->data[] = (new Sale($assistant->crud->connection))->dashboard_card();
+            $debugger->data[] = (new Purchase($assistant->crud->connection))->dashboard_card();
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
+
 
         function customer_vendor_info($user_id,$member_id = false){
             $request_instance = new Profile();
@@ -216,84 +229,93 @@
                 $document_type_option = $query_data['type_option'] ?? '';
                 $document_id = $query_data['document_id'] ?? '';
                 $keyword = $query_data['keyword'] ?? '';
-                if ($document_type == "invoice" and $document_type_option == "sale"){
-                    $request_instance = new Sale();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+
+
+                if ($data_table_request){
+                    $request_instance = new Document();
+                    $result = $request_instance->data_table_format_list()->data;
                 }
-                elseif ($document_type == "invoice" and $document_type_option == "challan"){
-                    $request_instance = new DeliveryChallan();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "invoice" and $document_type_option == "cancel"){
-                    $request_instance = new UndeliveredCancel();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
-                    $request_instance = new SaleUndelivered();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "invoice" and $document_type_option == "draft"){
-                    $request_instance = new SaleDraft();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "invoice" and $document_type_option == "return"){
-                    $request_instance = new SaleReturn();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "invoice" and $document_type_option == "change"){
-                    $request_instance = new SaleChange();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                else{
+                    if ($document_type == "invoice" and $document_type_option == "sale"){
+                        $request_instance = new Sale();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "challan"){
+                        $request_instance = new DeliveryChallan();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "cancel"){
+                        $request_instance = new UndeliveredCancel();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
+                        $request_instance = new SaleUndelivered();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "draft"){
+                        $request_instance = new SaleDraft();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "return"){
+                        $request_instance = new SaleReturn();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "invoice" and $document_type_option == "change"){
+                        $request_instance = new SaleChange();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
+                    elseif ($document_type == "bill" and $document_type_option == "purchase"){
+                        $request_instance = new Purchase();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "bill" and $document_type_option == "return"){
+                        $request_instance = new PurchaseReturn();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "bill" and $document_type_option == "transfer"){
+                        $request_instance = new Transfer();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "bill" and $document_type_option == "receive"){
+                        $request_instance = new Receive();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "bill" and $document_type_option == "damage"){
+                        $request_instance = new Damage();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "receipt" and $document_type_option == "collection"){
+                        $request_instance = new ReceiptCollection();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "receipt" and $document_type_option == "payment"){
+                        $request_instance = new ReceiptPayment();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "receipt" and $document_type_option == "contra"){
+                        $request_instance = new ReceiptContra();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
+                    elseif ($document_type == "requisition" and $document_type_option == "stock-in"){
+                        $request_instance = new StockIn();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "requisition" and $document_type_option == "stock-out"){
+                        $request_instance = new StockOut();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "requisition" and $document_type_option == "stock-in-draft"){
+                        $request_instance = new StockInDraft();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+                    elseif ($document_type == "transfer" and $document_type_option == "earning-transfer"){
+                        $request_instance = new EarningTransfer();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
                 }
 
-                elseif ($document_type == "bill" and $document_type_option == "purchase"){
-                    $request_instance = new Purchase();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "bill" and $document_type_option == "return"){
-                    $request_instance = new PurchaseReturn();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "bill" and $document_type_option == "transfer"){
-                    $request_instance = new Transfer();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "bill" and $document_type_option == "receive"){
-                    $request_instance = new Receive();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "bill" and $document_type_option == "damage"){
-                    $request_instance = new Damage();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "receipt" and $document_type_option == "collection"){
-                    $request_instance = new ReceiptCollection();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "receipt" and $document_type_option == "payment"){
-                    $request_instance = new ReceiptPayment();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "receipt" and $document_type_option == "contra"){
-                    $request_instance = new ReceiptContra();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-
-                elseif ($document_type == "requisition" and $document_type_option == "stock-in"){
-                    $request_instance = new StockIn();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "requisition" and $document_type_option == "stock-out"){
-                    $request_instance = new StockOut();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "requisition" and $document_type_option == "stock-in-draft"){
-                    $request_instance = new StockInDraft();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
-                elseif ($document_type == "transfer" and $document_type_option == "earning-transfer"){
-                    $request_instance = new EarningTransfer();
-                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
-                }
 
 
 
@@ -345,6 +367,7 @@
 
 
             }
+
             elseif ($table_name == "payments"){
                 if ($data_table_request){
                     $request_instance = new Payment();
