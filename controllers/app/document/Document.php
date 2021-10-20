@@ -65,7 +65,7 @@ class Document
         foreach ($debugger->data['data'] as $index => $item){
             $debugger->data['data'][$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             $document_type_option = $this->document_type_option_info($item['type'],$item['type_option']);
-            $debugger->data['data'][$index]['type_option'] = $document_type_option->type_option_name;
+            $debugger->data['data'][$index]['type_option'] = $document_type_option->type_label == 'payment' ? 'Payment' : $document_type_option->type_option_name;
 
             $status_array = array();
             if ($array_instance->query_in_array($document_type_option->switches,array("label" => "payment"))){

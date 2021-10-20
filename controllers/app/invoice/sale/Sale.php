@@ -301,18 +301,10 @@ class Sale
 
     public function dashboard_card(){
         $report_instance = new ReportAction();
-        $card = array(
-            "name" => "Sales",
-            "total" => 0,
-            "data" => "",
-            "link" => "#",
-            "card_type" => "peity_visitors"
-        );
 
         $report_data = $report_instance->make_peity_visitor_data($this->today_sales());
-        $card['total'] = $report_data->total;
-        $card['date'] = $report_data->data;
-        return $card;
+        return (new DashboardCardMeta("Sale",$report_data->data,$report_data->total))->get_meta();
+
     }
 
     public function document_change_view_data($document_id){

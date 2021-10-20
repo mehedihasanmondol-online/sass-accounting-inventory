@@ -76,6 +76,9 @@
             $debugger->data[] = (new Sale($assistant->crud->connection))->dashboard_card();
             $debugger->data[] = (new Purchase($assistant->crud->connection))->dashboard_card();
 
+            $cash_flow_data = (new DashboardCashFlow($assistant->crud->connection))->get_report();
+            $debugger->data[] = (new DashboardCardMeta("Cash inflow",$cash_flow_data->data['in_flow_data'],$cash_flow_data->data['cash_inflow']))->get_meta();
+            $debugger->data[] = (new DashboardCardMeta("Cash outflow",$cash_flow_data->data['out_flow_data'],$cash_flow_data->data['cash_outflow']))->get_meta();
             $debugger->status = 1;
 
             return $debugger->conclusion();

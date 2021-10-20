@@ -35,7 +35,35 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                             else{
                                 $scope.load_status = 2;
                             }
-                        })
+                        });
+
+                        let card_load_interval = setInterval(function () {
+                            Models.request_sender($http,"get","dashboard_data",function (respopnse) {
+                                if (respopnse.status){
+                                    $timeout(function () {
+                                        let peity_chart = Models.peity_charts_init();
+                                        let card_template = $(".info-card").html();
+
+                                        if (card_template !== undefined){
+                                            let template_output = Models.compiler(card_template,respopnse.data);
+                                            $(".top-cards").html(template_output);
+                                            altair_helpers.hierarchical_show();
+                                            peity_chart.init();
+                                        }
+
+
+                                    });
+
+                                }
+                            });
+                        },10000);
+
+                        Models.intervals.push({
+                            key:"dashboard_cards",
+                            id:card_load_interval
+                        });
+
+
 
                     }
                     else{

@@ -1,0 +1,117 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 10/20/2021
+ * Time: 2:07 PM
+ */
+
+class DashboardCashFlow
+{
+    public $assistant;
+
+    public $secondary_account_id;
+    public $settings;
+    public $start_date = "";
+    public $end_date = "";
+    public $account_ids = array();
+    public $branch_ids = array();
+    public $source_ids = array();
+    public $transaction_method = '';
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id);
+        $this->secondary_account_id = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
+
+    }
+
+    public function get_report(){
+        $debugger = new Debugger();
+
+        $array_instance = new ArrayAction();
+        $overview = array(
+            "in_flow_data" => array(),
+            "out_flow_data" => array(),
+            "cash_inflow" => 0,
+            "cash_outflow" => 0,
+        );
+
+        try{
+            $account_alternate_names = new AccountsAlternativeName();
+            $assets_names = $account_alternate_names->assets_names;
+            $expense_names = $account_alternate_names->expense_names;
+            $account_types_data = (new AccountHead($this->assistant->crud->connection))->get_secondary_accounts_heads($this->secondary_account_id);
+            foreach ($account_types_data as $account_type){
+                $this->account_ids[] = $account_type['id'];
+            }
+            $this->start_date = date("Y-m-d");
+            $this->end_date = $this->start_date;
+            $this->transaction_method = "cash_equivalent";
+            $this->branch_ids = array();
+
+
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+
+            foreach ($reports_data as $account){
+
+                $flow_type = "in";
+
+                if (
+                    strlen($array_instance->index_number_in_list($assets_names,strtolower($account['primary_account_name']))) or
+                    strlen($array_instance->index_number_in_list($expense_names,strtolower($account['primary_account_name'])))
+                ){
+                    if ($account['transaction_type'] == 'debit'){
+                        $flow_type = "in";
+
+                    }
+                    else{
+                        $flow_type = "out";
+                    }
+                }
+                else{
+                    if ($account['transaction_type'] == 'credit'){
+                        $flow_type = "in";
+                    }
+                    else{
+                        $flow_type = "out";
+                    }
+
+                }
+
+                if ($flow_type == "in"){
+                    $overview['cash_inflow'] += $account['amount'];
+                }
+                else{
+                    $overview['cash_outflow'] += $account['amount'];
+                }
+
+                if ($account['amount']){
+                    if ($flow_type == "in"){
+                        $overview['in_flow_data'] = array(
+                            "amount" => $account['amount'],
+                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                        );
+                    }
+                    else{
+                        $overview['out_flow_data'] = array(
+                            "amount" => $account['amount'],
+                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                        );
+                    }
+
+                }
+            }
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+        $debugger->data = $overview;
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+}

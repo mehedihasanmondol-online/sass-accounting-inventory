@@ -87,6 +87,19 @@ class AccountHead
 
 
     }
+    public function get_secondary_accounts_heads($secondary_account_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadView());
+        $sql = " 
+         where secondary_account_id = :secondary_account_id ";
+        $data = array(
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+
+
+    }
+
 
     public function get_selected_accounts_heads_with_parent_info($account_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListWithParentView());
