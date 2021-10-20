@@ -9,13 +9,13 @@
 class OpeningBalanceSheetMaker extends BranchItem
 {
     public $headers = array(
-        "name" =>"string",
-        "unit" => "string",
-        "amount" => "integer",
-        "rate" => "integer",
-        "branch_id" => "string",
-        "branch_item_id" => "string",
-        "unit_id" => "string"
+        "name" ,
+        "unit",
+        "amount" ,
+        "rate" ,
+        "branch_id" ,
+        "branch_item_id" ,
+        "unit_id"
     );
 
     public function make_sheet(){
@@ -23,23 +23,24 @@ class OpeningBalanceSheetMaker extends BranchItem
         $debugger = new Debugger();
         try{
 
-            $wExcel = new Ellumilel\ExcelWriter();
-            $wExcel->setAuthor('Digit.care');
+            $onesheet = new \OneSheet\ExcelWriter();
+
+            $boldHeader = (new OneSheet\Style\Style())->setFontBold();
 
 
             $branches = (new Branch($this->assistant->crud->connection))->all_type_branches()->data;
             foreach ($branches as $branch){
                 $sheet_name = $branch['name']."_".$branch['type'];
+                $onesheet->switchSheet($sheet_name)
                 $items = $this->get_export_branch_items($branch['branch_id']);
                 if ($items){
-                    $wExcel->writeSheetHeader($sheet_name, $this->headers);
-
+                    $onesheet->addRow($this->headers,$boldHeader);
                     foreach ($items as $item){
                         $row = array();
-                        foreach ($this->headers as $key => $value){
+                        foreach ($this->headers as $key){
                             $row[] = $item[$key];
                         }
-                        $wExcel->writeSheetRow($sheet_name, $row);
+                        $onesheet->addRow($row);
 
                     }
                 }
@@ -47,7 +48,7 @@ class OpeningBalanceSheetMaker extends BranchItem
 
             }
 
-            $wExcel->writeToFile(PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx');
+            $onesheet->writeToFile(PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx');
 
 
         }catch (Exception $exception){

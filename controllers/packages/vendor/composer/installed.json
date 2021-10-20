@@ -543,22 +543,22 @@
         },
         {
             "name": "nimmneun/onesheet",
-            "version": "1.2.0",
-            "version_normalized": "1.2.0.0",
+            "version": "1.2.2",
+            "version_normalized": "1.2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nimmneun/onesheet.git",
-                "reference": "01af69840ddb92bcab2e552fd80fd49998b02a02"
+                "reference": "03ae9b16ba5bd9943f3d19f113d52d559753140f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nimmneun/onesheet/zipball/01af69840ddb92bcab2e552fd80fd49998b02a02",
-                "reference": "01af69840ddb92bcab2e552fd80fd49998b02a02",
+                "url": "https://api.github.com/repos/nimmneun/onesheet/zipball/03ae9b16ba5bd9943f3d19f113d52d559753140f",
+                "reference": "03ae9b16ba5bd9943f3d19f113d52d559753140f",
                 "shasum": ""
             },
             "require": {
                 "ext-zip": "*",
-                "php": ">=5.4.4 <=8"
+                "php": ">=5.4.4"
             },
             "require-dev": {
                 "phpunit/phpunit": "^4"
@@ -567,7 +567,7 @@
                 "ext-gd": "Required for accurate cell width sizing only.",
                 "ext-mbstring": "Required for cell width auto sizing"
             },
-            "time": "2020-09-28T19:37:21+00:00",
+            "time": "2021-07-26T09:01:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -594,6 +594,10 @@
                 "spreadsheet writer",
                 "xlsx"
             ],
+            "support": {
+                "issues": "https://github.com/nimmneun/onesheet/issues",
+                "source": "https://github.com/nimmneun/onesheet/tree/1.2.2"
+            },
             "install-path": "../nimmneun/onesheet"
         },
         {
