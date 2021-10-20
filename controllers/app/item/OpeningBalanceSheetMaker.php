@@ -11,9 +11,10 @@ class OpeningBalanceSheetMaker extends BranchItem
     public $headers = array(
         "name" =>"string",
         "unit" => "string",
-        "amount" => "integer",
+        "quantity" => "integer",
         "rate" => "integer",
         "branch_id" => "string",
+        "item_id" => "string",
         "branch_item_id" => "string",
         "unit_id" => "string"
     );

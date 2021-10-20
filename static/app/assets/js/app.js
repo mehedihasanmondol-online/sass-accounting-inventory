@@ -15,6 +15,7 @@ let urls = {
     login:{"url":"/login","page":"login"},
     initiate:{"url":"/initiate","page":"initiate"},
     import_items:{"url":"/import-items","page":"import-items"},
+    import_opening_stock:{"url":"/import-opening-stock","page":"import-opening-stock"},
     import_customers:{"url":"/import-customers","page":"import-customers"},
     import_vendors:{"url":"/import-vendors","page":"import-vendors"},
     import_bank_cash:{"url":"/import-bank-cash","page":"import-bank-cash"},

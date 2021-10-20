@@ -468,6 +468,7 @@ return array(
     'ImportBankCash' => $baseDir . '/../app/bank-cash/ImportBankCash.php',
     'ImportCustomer' => $baseDir . '/../app/customer/ImportCustomer.php',
     'ImportItem' => $baseDir . '/../app/item/ImportItem.php',
+    'ImportOpeningStock' => $baseDir . '/../app/item/ImportOpeningStock.php',
     'ImportVendor' => $baseDir . '/../app/vendor/ImportVendor.php',
     'InitialAccountHead' => $baseDir . '/../app/chart-of-accounts/InitialAccountHead.php',
     'InvoiceType' => $baseDir . '/../app/document/InvoiceType.php',

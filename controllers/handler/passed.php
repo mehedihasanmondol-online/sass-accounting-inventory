@@ -61,6 +61,10 @@
             return (new ImportBankCash())->add()->conclusion();
 
         }
+        function import_stock(){
+            return (new ImportOpeningStock())->add()->conclusion();
+
+        }
 
 
 

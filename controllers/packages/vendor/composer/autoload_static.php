@@ -607,6 +607,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ImportBankCash' => __DIR__ . '/../..' . '/../app/bank-cash/ImportBankCash.php',
         'ImportCustomer' => __DIR__ . '/../..' . '/../app/customer/ImportCustomer.php',
         'ImportItem' => __DIR__ . '/../..' . '/../app/item/ImportItem.php',
+        'ImportOpeningStock' => __DIR__ . '/../..' . '/../app/item/ImportOpeningStock.php',
         'ImportVendor' => __DIR__ . '/../..' . '/../app/vendor/ImportVendor.php',
         'InitialAccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/InitialAccountHead.php',
         'InvoiceType' => __DIR__ . '/../..' . '/../app/document/InvoiceType.php',

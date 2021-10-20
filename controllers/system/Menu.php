@@ -122,6 +122,20 @@ class Menu
                 "system_designer" => 1
             ),
             array(
+                "id" => 165,
+                "menu_name" => "Import opening stock",
+                "parent_id" => 1,
+                "link" => "import-opening-stock",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
+            array(
                 "id" => 108,
                 "menu_name" => "Import customers",
                 "parent_id" => 1,
@@ -160,6 +174,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+
 
 
 //            array(
