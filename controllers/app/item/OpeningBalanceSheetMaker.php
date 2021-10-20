@@ -9,13 +9,13 @@
 class OpeningBalanceSheetMaker extends BranchItem
 {
     public $headers = array(
-        "name" ,
-        "unit",
-        "amount" ,
-        "rate" ,
-        "branch_id" ,
-        "branch_item_id" ,
-        "unit_id"
+        "name" =>"string",
+        "unit" => "string",
+        "amount" => "integer",
+        "rate" => "integer",
+        "branch_id" => "string",
+        "branch_item_id" => "string",
+        "unit_id" => "string"
     );
 
     public function make_sheet(){
@@ -23,32 +23,30 @@ class OpeningBalanceSheetMaker extends BranchItem
         $debugger = new Debugger();
         try{
 
-            $onesheet = new \OneSheet\ExcelWriter();
-
-            $boldHeader = (new OneSheet\Style\Style())->setFontBold();
+            $wExcel = new Ellumilel\ExcelWriter();
+            $wExcel->setAuthor('Digit.care');
 
 
             $branches = (new Branch($this->assistant->crud->connection))->all_type_branches()->data;
             foreach ($branches as $branch){
                 $sheet_name = $branch['name']."_".$branch['type'];
-                $onesheet->switchSheet($sheet_name)
                 $items = $this->get_export_branch_items($branch['branch_id']);
                 if ($items){
-                    $onesheet->addRow($this->headers,$boldHeader);
+                    $wExcel->writeSheetHeader($sheet_name, $this->headers);
+
                     foreach ($items as $item){
                         $row = array();
-                        foreach ($this->headers as $key){
+                        foreach ($this->headers as $key => $value){
                             $row[] = $item[$key];
                         }
-                        $onesheet->addRow($row);
+                        $wExcel->writeSheetRow($sheet_name, $row);
 
                     }
                 }
 
-
             }
 
-            $onesheet->writeToFile(PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx');
+            $wExcel->writeToFile(PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx');
 
 
         }catch (Exception $exception){
@@ -62,4 +60,5 @@ class OpeningBalanceSheetMaker extends BranchItem
 
 
     }
+
 }
