@@ -81,6 +81,20 @@ class BranchItemStockView {
     }
 }
 
+class BranchItemExportView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name as unit";
+    public $name = "items.name";
+    public $amount = "0 as amount";
+    public $purchase_price = "items.purchase_price as rate";
+    public $default_unit_id = "items.default_unit_id as unit_id";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->branch_id = "branch_items.branch_id";
+    }
+}
+
 class BranchItemStockSaleView {
     use BranchItemTrait;
     public $unit_name = "default_unit_info.unit_name";

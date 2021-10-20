@@ -664,6 +664,10 @@ class other{
         $debugger->data = (new DocumentType())->get_type_options();
         return $debugger->conclusion();
     }
+    function items_opening_balance_importer(){
+        return (new OpeningBalanceSheetMaker())->make_sheet()->conclusion();
+    }
+
     function document_types(){
         $debugger = new Debugger();
         $debugger->status = 1;

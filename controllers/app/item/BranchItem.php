@@ -98,6 +98,21 @@ class BranchItem
 
     }
 
+    public function get_export_branch_items($branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        where branch_items.branch_id = :branch_id and branch_items.active = :assign and items.active = :active ";
+        $data = array(
+            ":branch_id" => $branch_id,
+            ":assign" => 1,
+            ":active" => 1,
+        );
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

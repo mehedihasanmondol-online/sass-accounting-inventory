@@ -3987,6 +3987,7 @@ Models.list_of_add_buttons = function () {
             name:"Add item",
             label:"items"
         },
+
         {
             link:"add-item",
             name:"Add item",

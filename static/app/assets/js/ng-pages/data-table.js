@@ -1446,33 +1446,32 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             });
                                         }
                                     }
-                                    // else if(page_name === 'branch-items'){
-                                    //     let button_template = $(".branch-item-display-template").html();
-                                    //     $(".dt_colVis_buttons .btn-group").append(button_template);
-                                    //
-                                    //     let columns_numbers = [3,4,5,6,9];
-                                    //     function columns_visible(){
-                                    //         for(let column_number of columns_numbers){
-                                    //             table.column(column_number).visible(true);
-                                    //         }
-                                    //     }
-                                    //     function columns_disable(){
-                                    //         for(let column_number of columns_numbers){
-                                    //             table.column(column_number).visible(false);
-                                    //         }
-                                    //     }
-                                    //     columns_disable();
-                                    //     $("#page_content").on("click",".view-mode",function () {
-                                    //         columns_disable();
-                                    //     });
-                                    //     $("#page_content").on("click",".input-mode",function () {
-                                    //         columns_visible();
-                                    //     });
-                                    //
-                                    //
-                                    //
-                                    //
-                                    // }
+                                    else if(page_name === 'items'){
+                                        let button_template = $(".export-branch-items").html();
+                                        $(".dt_colVis_buttons .btn-group").append(button_template);
+
+                                        $(".export-branch-items").click(function () {
+                                            Models.request_sender($http,'other','items_opening_balance_importer',function (data,status) {
+                                                if (data.status){
+                                                    Models.add_action(data,$location);
+
+                                                    let main_domain = Models.main_domain($rootScope);
+                                                    let site_protocol = Models.site_protocol($rootScope);
+                                                    let link = site_protocol + "://" + main_domain + "/initializer/items-opening-balance-importer.xlsx";
+
+                                                    Models.file_downloader($http,{
+                                                        file_path:link,
+                                                        file_name:"Item opening balance importer "
+                                                    },function () {
+
+                                                    },true);
+
+                                                }
+
+                                            });
+                                        })
+
+                                    }
                                     else if(page_name === 'home' || page_name === 'dashboard' || page_name === '' ){
                                         let button_template = $(".full-screen-action").html();
                                         $(".dt_colVis_buttons").append(button_template);

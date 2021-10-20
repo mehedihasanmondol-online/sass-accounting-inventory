@@ -1,0 +1,64 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 10/20/2021
+ * Time: 3:39 PM
+ */
+
+class OpeningBalanceSheetMaker extends BranchItem
+{
+    public $headers = array(
+        "name" =>"string",
+        "unit" => "string",
+        "amount" => "integer",
+        "rate" => "integer",
+        "branch_id" => "string",
+        "branch_item_id" => "string",
+        "unit_id" => "string"
+    );
+
+    public function make_sheet(){
+
+        $debugger = new Debugger();
+        try{
+
+            $wExcel = new Ellumilel\ExcelWriter();
+            $wExcel->setAuthor('Digit.care');
+
+
+            $branches = (new Branch($this->assistant->crud->connection))->all_type_branches()->data;
+            foreach ($branches as $branch){
+                $sheet_name = $branch['name']."_".$branch['type'];
+                $items = $this->get_export_branch_items($branch['branch_id']);
+                if ($items){
+                    $wExcel->writeSheetHeader($sheet_name, $this->headers);
+
+                    foreach ($items as $item){
+                        $row = array();
+                        foreach ($this->headers as $key => $value){
+                            $row[] = $item[$key];
+                        }
+                        $wExcel->writeSheetRow($sheet_name, $row);
+
+                    }
+                }
+
+
+            }
+
+            $wExcel->writeToFile(PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx');
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
+
+
+    }
+}
