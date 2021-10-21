@@ -71,7 +71,7 @@
         <title><?php echo $software_title ?></title>
         <base href="<?php echo PROJECT_BASE;?>"/>
         <link rel="icon" href="<?php echo $software_favicon ?>">
-        <link rel="apple-touch-icon" href="static/app/assets/icons/royal/icon-192x192.png">
+        <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png">
         <style>
             @media (max-width: 767px) {
                 .uk-visible-medium {
