@@ -634,6 +634,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OpeningBalanceStockOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',
         'OpeningBalanceType' => __DIR__ . '/../..' . '/../app/document/OpeningBalanceType.php',
         'OpeningBalanceUserOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceUserOption.php',
+        'PWAConfiguration' => __DIR__ . '/../..' . '/../system/PWAConfiguration.php',
+        'PWAssist' => __DIR__ . '/../..' . '/other/PWA-Generator/src/PWAssist.php',
         'Page' => __DIR__ . '/../..' . '/../authentication/Page.php',
         'PageComponent' => __DIR__ . '/../..' . '/../system/PageComponent.php',
         'Payment' => __DIR__ . '/../..' . '/../app/payment/Payment.php',

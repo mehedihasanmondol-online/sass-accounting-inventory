@@ -1,0 +1,61 @@
+
+        <div id="page_content_inner" data-ng-controller="pwa_configuration">
+            <form method="post" class="configuration" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">PWA configuration</h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-large-1-2 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>App name</label>
+                                            <input class="md-input " type="text" name="name" required  value="((data.appName))">
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Short name</label>
+                                            <input class="md-input " type="text" name="short_name" required  value="((data.appShortName))">
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Theme color</label>
+                                            <input class="md-input " type="text" name="theme_color" required  value="((data.themeColor))">
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Background color</label>
+                                            <input class="md-input " type="text" name="background_color" required  value="((data.backgroundColor))">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-large-1-2 uk-margin-top">
+                                    <h3 class="heading_a uk-margin-small-bottom">Icon</h3>
+                                    <div class="uk-grid"  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <div class="item-image">
+                                                <input type="file" accept="image/*" class="dropify" name="image" data-default-file="((data.baseIcon))">
+                                                <p class="uk-text-center uk-text-small uk-text-muted">512 x 512</p>
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>

@@ -31,6 +31,10 @@
         function branch_bank_assign(){
             return (new BranchBankCash())->update_assign()->conclusion();
         }
+        function pwa_configuration(){
+            return (new PWAConfiguration())->make()->conclusion();
+        }
+
 
 
         function save_document_element_in_accounts($business_id){

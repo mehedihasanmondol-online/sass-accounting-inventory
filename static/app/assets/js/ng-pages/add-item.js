@@ -177,7 +177,6 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
             if (data.status){
                 let url = "/items";
                 Models.add_action(data,$location,url);
-                Models.insert_item_data_by_response_in_offline(data,$rootScope);
 
             }
             // console.log(data);

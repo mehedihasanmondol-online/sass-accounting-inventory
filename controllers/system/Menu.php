@@ -174,6 +174,20 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 166,
+                "menu_name" => "PWA configuration",
+                "parent_id" => 1,
+                "link" => "pwa-configuration",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
 
 
 

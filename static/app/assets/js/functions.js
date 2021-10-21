@@ -769,7 +769,7 @@ Models.init_requirement = function(){
 };
 
 Models.dropify = function(options={},elem='.dropify'){
-  $(elem).dropify(options);
+  return $(elem).dropify(options);
 };
 
 Models.demo_countries_init = function(element = ".countries"){

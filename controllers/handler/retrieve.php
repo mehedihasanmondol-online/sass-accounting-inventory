@@ -112,6 +112,9 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function pwa_configuration(){
+            return (new PWAConfiguration())->get()->conclusion();
+        }
 
 
 

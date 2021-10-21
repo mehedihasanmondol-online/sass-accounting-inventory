@@ -19,6 +19,7 @@ let urls = {
     import_customers:{"url":"/import-customers","page":"import-customers"},
     import_vendors:{"url":"/import-vendors","page":"import-vendors"},
     import_bank_cash:{"url":"/import-bank-cash","page":"import-bank-cash"},
+    pwa_configuration:{"url":"/pwa-configuration","page":"pwa-configuration"},
     add_controller:{"url":"/add-controller/:controller_type","page":"add-controller"},
     profile:{"url":"/profile/:member_id","page":"profile"},
     recognition_slip:{"url":"/recognition-slip/:member_id","page":"recognition-slip"},

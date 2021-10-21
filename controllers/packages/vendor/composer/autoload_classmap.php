@@ -495,6 +495,8 @@ return array(
     'OpeningBalanceStockOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceStockOption.php',
     'OpeningBalanceType' => $baseDir . '/../app/document/OpeningBalanceType.php',
     'OpeningBalanceUserOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceUserOption.php',
+    'PWAConfiguration' => $baseDir . '/../system/PWAConfiguration.php',
+    'PWAssist' => $baseDir . '/other/PWA-Generator/src/PWAssist.php',
     'Page' => $baseDir . '/../authentication/Page.php',
     'PageComponent' => $baseDir . '/../system/PageComponent.php',
     'Payment' => $baseDir . '/../app/payment/Payment.php',
