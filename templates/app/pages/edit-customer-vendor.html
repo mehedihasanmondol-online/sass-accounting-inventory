@@ -45,36 +45,17 @@
                                     </h3>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
-                                            <label for="company">Company name</label>
+                                            <label for="company">Name</label>
                                             <input class="md-input" type="text" name="name" id="company" ng-model="name" required value="((user.name))">
                                         </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label>Company name (Bangla)</label>
-                                            <input class="md-input" type="text" name="bangla_name" value="((user.bangla_name))">
-                                        </div>
+
                                         <div class="uk-width-medium-1-2">
                                             <label>Address</label>
                                             <input class="md-input" name="address_line_1" value="((user.address))">
                                         </div>
-                                        <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
-                                            <label>Address in english</label>
-                                            <input class="md-input" name="english_address" value="((user.address_in_english))">
-                                        </div>
-
                                         <div class="uk-width-medium-1-2">
                                             <label for="user_name">Contact person</label>
                                             <input class="md-input" id="user_name" type="text" name="contact_person"  required value="((user.contact_person))">
-                                        </div>
-                                        <div class="uk-width-medium-1-2" ng-if="user_type == 'customer'">
-                                            <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
-                                                <select name="area" >
-                                                    <option value="">Location</option>
-                                                </select>
-                                                <span class="uk-input-group-addon">
-                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                                </span>
-                                            </div>
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label for="mobile">Mobile</label>
@@ -118,21 +99,6 @@
                             <input type="checkbox" ng-if="!user.active" data-switchery id="user_edit_active" name="active" value="1">
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
-
-                        <hr class="md-hr">
-
-                        <div class="uk-grid">
-                            <div ng-if="user_type == 'customer'" class="uk-width-medium-1-1 uk-margin-large-bottom" data-uk-tooltip="" title="Sales person">
-                                <select class="sales-person-selectize" name="sales_person" data-default-value="((user.sale_person_id))">
-                                    <option value="">Select sales person</option>
-                                </select>
-                            </div>
-
-                        </div>
-
-
-
-
 
                     </div>
                 </div>

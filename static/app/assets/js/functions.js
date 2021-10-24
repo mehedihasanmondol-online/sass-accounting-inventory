@@ -3099,6 +3099,15 @@ Models.script_load = function (url,call_back) {
     }
 
 };
+jQuery.loadScript = function (url, callback) {
+    jQuery.ajax({
+        url: url,
+        dataType: 'script',
+        success: callback,
+        async: true
+    });
+}
+
 Models.multiple_script_loader = function(script_list,call_back){
     let fns = {
         loader:function (script_list,call_back) {

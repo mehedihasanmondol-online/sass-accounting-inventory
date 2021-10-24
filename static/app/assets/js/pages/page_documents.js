@@ -94,17 +94,13 @@ altair_documents  = {
     },
     user_selectize:function($http,$scope){
         let selectize_create = true;
-        if ($scope.document_sub_type === 'stock_recognition' || $scope.document_sub_type === 'stock_out_recognition' || $scope.document_sub_type === 'stock_recognition_draft' || $scope.document_sub_type === 'return'){
+        if ($scope.document_sub_type === 'return' || $scope.document_sub_type === 'change' ){
             selectize_create = false;
         }
 
         let key_name = "customer";
         let ware_house_types = null;
-
-        if ($scope.doc_type === "bill"){
-            selectize_create = false;
-        }
-
+        
         let user_type = "customer";
         if ($scope.doc_type === "bill" || $scope.document_sub_type === "payment"){
             user_type = "vendor";

@@ -140,8 +140,8 @@ class Customer extends Profile
         $data_table = new DataTable("customers");
         try{
             $data_table->column_update("member_id","profiles.member_id");
-            $data_table->column_update("sale_person","sale_person_profile.name");
-            $data_table->column_update("location","location_tag.tag");
+//            $data_table->column_update("sale_person","sale_person_profile.name");
+//            $data_table->column_update("location","location_tag.tag");
             $data_table->column_update("mobile","profiles.mobile");
             $data_table->column_update("name","profiles.name");
             $data_table->sql_generate();
@@ -324,10 +324,7 @@ class Customer extends Profile
         $validation_instance = new DataValidator();
         $rules = [
             'name'                  => 'required',
-            'bangla_name'                  => 'required',
-//            'member_id'             => 'required',
             'mobile'                => 'required|integer|min:10',
-            'area'           => 'required',
             'address_line_1'           => 'required',
         ];
         $rules = array_merge($rules,$update_rules);

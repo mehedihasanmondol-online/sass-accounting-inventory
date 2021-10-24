@@ -77,19 +77,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"name",
-                                    name:"Company name"
+                                    name:"Name"
                                 },
                                 {
-                                    label:"contact_person",
-                                    name:"Contact person"
+                                    label:"mobile",
+                                    name:"Mobile"
                                 },
                                 {
                                     label:"member_id",
                                     name:"Member id"
                                 },
                                 {
-                                    label:"mobile",
-                                    name:"Mobile"
+                                    label:"contact_person",
+                                    name:"Contact person"
                                 },
 
                                 {
@@ -129,30 +129,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"name",
-                                    name:"Company name"
-                                },
-                                {
-                                    label:"contact_person",
-                                    name:"Contact person"
-                                },
-                                {
-                                    label:"sale_person",
-                                    name:"Sales person"
-                                },
-
-                                {
-                                    label:"member_id",
-                                    name:"Member id"
+                                    name:"Name"
                                 },
                                 {
                                     label:"mobile",
                                     name:"Mobile"
                                 },
                                 {
-                                    label:"location",
-                                    name:"Location"
+                                    label:"member_id",
+                                    name:"Member id"
                                 },
-
+                                {
+                                    label:"contact_person",
+                                    name:"Contact person"
+                                },
 
                                 {
                                     label:"time",
