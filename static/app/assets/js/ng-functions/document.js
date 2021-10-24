@@ -26,6 +26,18 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             skip:[]
         };
     }
+    let create = false;
+    if (default_options.create){
+        create = function(input) {
+            let new_item = Models.demo_item();
+            new_item.name = input;
+            new_item.label = input;
+            new_item.value = input;
+            new_item.created = true;
+            new_item.branch_item_id = input;
+            return new_item;
+        };
+    }
 
     function search(that,keyword,call_back=function () {},default_item_id=null,refresh=true){
         let skip = 0;
@@ -140,6 +152,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             searchField: default_options.searchField,
             defaultSearchField:default_options.defaultSearchField,
             dropDownAnimation:default_options.dropDownAnimation,
+            create,
             onChange:function(value){
                 if (value === ""){
                     if (Models.get_list_from_selectize(this).length <= 1){
@@ -189,12 +202,12 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
                             that.setValue(default_value);
 
-                            default_options.onInitialize();
+                            default_options.onInitialize(that);
                         }
                         else{
                             search(that,"",function () {
                                 that.setValue(default_value);
-                                default_options.onInitialize();
+                                default_options.onInitialize(that);
                             },default_value,false);
                         }
                     }
@@ -204,7 +217,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                                 if (default_options.set_first && items.length){
                                     that.setValue(items[0].branch_item_id);
                                 }
-                                default_options.onInitialize();
+                                default_options.onInitialize(that);
                             },null,false);
 
                         }
@@ -224,7 +237,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                             if (default_options.set_first && items.length){
                                 that.setValue(items[0].branch_item_id);
                             }
-                            default_options.onInitialize();
+                            default_options.onInitialize(that);
                         }
                     }
 

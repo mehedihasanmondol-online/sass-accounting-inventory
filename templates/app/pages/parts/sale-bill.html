@@ -1268,193 +1268,95 @@
                     </select>
                 </div>
 
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
 
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Vat</label>
-                    <input type="text" class="md-input" name="vat[]" readonly>
-                </div>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                    <input type="hidden" name="vat[]" readonly>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Commission</label>
-                    <input type="text" class="md-input" name="commission[]">
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                    <input type="hidden" name="commission[]">
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Total vat</label>
-                    <input type="text" class="md-input" name="total_vat[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                    <input type="hidden" name="total_vat[]" readonly/>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Total commission</label>
-                    <input type="text" class="md-input" name="total_commission[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden"  name="total_commission[]" readonly/>
-                {{/ifCond}}
-
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
 
 
-
-
-            </div>
-        </div>
-    </div>
-</script>
-
-<script id="document_form_template_special_item_services" type="document-template">
-    {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
-    <div class="uk-grid special-service-item" data-uk-grid-margin data-service-number="{{service_id}}">
-        <div class="uk-width-medium-1-10 uk-text-center">
-            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-            <p class="uk-text-large">{{service_id}}.</p>
-        </div>
-        <div class="uk-width-medium-9-10">
-            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" >
-                    <select type="text" class="document-special-service-name" name="special_branch_item_id[]" >
-                        <option value="">Select item</option>
-
-                    </select>
+                <!----- new item fields --->
+                <div class="uk-width-medium-3-10 new-item-field">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="new_rate" />
                 </div>
-                <div class="uk-width-medium-2-10">
-                    <label>Total quantity</label>
-                    <input type="text" class="md-input" name="special_item_total_quantity[]" readonly/>
+                <div class="uk-width-medium-2-10 new-item-field">
+                    <label>Unit</label>
+                    <input type="text" class="md-input" name="new_unit" />
                 </div>
 
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="document-special-service-unit" name="special_item_unit[]" >
-                        <option value="">Select unit</option>
-                    </select>
-                </div>
-                <div class="uk-width-medium-2-10">
-                    <label>Total price</label>
-                    <input type="text" class="md-input" name="special_item_total[]" readonly/>
-                </div>
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Vat</label>
-                    <input type="text" class="md-input" name="special_item_vat[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="special_item_vat[]" readonly>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Commission</label>
-                    <input type="text" class="md-input" name="special_item_commission[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden"  name="special_item_commission[]" readonly/>
-                {{/ifCond}}
-                <div class="uk-width-medium-1-1">
-                    <p> </p>
-                    <div class="item-specifications">
-
-                    </div>
+                <div class="uk-width-large-2-10 new-item-field parsley-row">
+                    <label>Model number</label>
+                    <input class="md-input" type="text" name="model_number" value="">
                 </div>
 
 
 
-            </div>
-        </div>
-    </div>
-</script>
-
-<script id="document_form_transport_services" type="text/x-handlebars-template">
-    <div class="uk-grid transport-item uk-margin-top" data-uk-grid-margin data-transport-number="{{transport_service_id}}">
-        <div class="uk-width-medium-1-10 uk-text-center">
-            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-            <p class="uk-text-large">{{transport_service_id}}.
-
-            </p>
-        </div>
-        <input type="hidden" name="before_transport_cost[]" value="">
-        <div class="uk-width-medium-9-10">
-            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-4-10 parsley-row">
-                    <p class="uk-text-small uk-text-muted uk-margin-bottom-remove">Transport </p>
-                    <select class="transport-selectize" name="transport[]" required>
-                        <option value="">Select transport</option>
-                    </select>
-                </div>
-
-                <div class="uk-width-medium-4-10 parsley-row">
-                    <p class="uk-text-small uk-text-muted uk-margin-bottom-remove">Cost type </p>
-                    <div class="uk-input-group cost-type-tag-chooser" data-uk-tooltip="" title="Cost type">
-                        <select name="cost_type[]" >
-                            <option value="">Select cost type</option>
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                        <select name="category_id">
+                            <option value="">Category</option>
                         </select>
                         <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
                         </span>
                     </div>
                 </div>
-                <div class="uk-width-medium-2-10 parsley-row uk-margin-top">
-                    <label >Amount</label>
-                    <input type="text" class="md-input transport_amount" name="amount[]" data-parsley-error-message="" required/>
+
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                        <select name="brand">
+                            <option value="">Brand name</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                        <select name="group_id">
+                            <option value="">Group</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
                 </div>
 
-            </div>
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-1">
-                    <input name="transport_desc[]" type="hidden">
+                <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
+                    <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>
                 </div>
+
+
+
+
+
+
+
             </div>
-
         </div>
     </div>
+</script>
 
-</script>
-<script id="item_specifications_template" type="text/x-handlebars-template">
-    <div class="uk-grid" data-uk-grid-margin="">
-        {{#each specifications}}
-        <div class="uk-width-medium-2-10 service-item-specification" data-id="{{branch_item_id}}" data-uk-tooltip="" title="">
-            <label>{{name}}</label>
-            <input type="text" class="md-input" name="sp_item_quantity[]"/>
-        </div>
-        {{/each}}
-    </div>
-</script>
+
 
 <!---------------------------------------------------------Undelivered Cancel form------------------------------------------------>
 <script id="document_undelivered_cancel_form_template" type="document-template">

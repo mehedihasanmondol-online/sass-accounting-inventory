@@ -39,6 +39,34 @@
             return $request_instance->add_multiple($tags,$type)->conclusion();
 
         }
+        function add_item_from_document(){
+            $request_instance = new Item();
+            $_REQUEST['active'] = 1;
+            $_REQUEST['from_document'] = 1;
+            $_REQUEST['vat_amount'] = 0;
+            $_REQUEST['vat_type'] = 'flat';
+            $_REQUEST['permission_branches'] = array('all');
+            $result = $request_instance->add()->conclusion();
+            if ($result['status']){
+                $branch_item_instance = new BranchItem($request_instance->assistant->crud->connection);
+                $branch_item_instance->update_properties($result['item_id'],$request_instance->assistant->client->logged_branch_id());
+                if (!$branch_item_instance->branch_item_id){
+                    $result['status'] = 0;
+                }
+                else{
+                    $branch_items = $branch_item_instance->estimate_branch_items(array("branch_item_ids"=>array($branch_item_instance->branch_item_id)),1);
+                    if ($branch_items->data){
+                        $result['data'] = $branch_items->data[0];
+                        $result['status'] = 1;
+                    }
+                    else{
+                        $result['status'] = 0;
+                    }
+                }
+            }
+            return $result;
+        }
+
         function add_item_to_branch_multiple(){
             return (new ItemEnrollment())->multiple_enrollment()->conclusion();
         }

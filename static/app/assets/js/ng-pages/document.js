@@ -1014,6 +1014,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 Models.update_stocks($rootScope,data.stock_updates);
                                                             }
 
+                                                            if ($scope.document_sub_type === "sale"){
+                                                                /// update price by last price updates from response data
+                                                                Models.update_item($rootScope,data.item_updates);
+                                                                Models.update_customer($rootScope,data.customer_update);
+
+                                                            }
+
+
                                                             if (Models.connection){
                                                                 // update user wise data
                                                                 let user_wise_data = data.user_wise_data;

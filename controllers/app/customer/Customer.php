@@ -433,4 +433,12 @@ class Customer extends Profile
         return $debugger;
     }
 
+    public function sale_person_update($sale_person_id,$customer_id){
+        return $this->assistant->crud->modifier("customers","sale_person = :sale_person_id where user_id = :customer_id",array(
+            ":sale_person_id" => $sale_person_id,
+            ":customer_id" => $customer_id,
+        ));
+
+    }
+
 }

@@ -28,6 +28,7 @@ class Sale
     public $receiver_id = "";
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
+    public $sale_person = "";
 
     public function __construct($connection = null)
     {
@@ -645,6 +646,7 @@ class Sale
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -657,15 +659,12 @@ class Sale
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
         $this->deliverable = 1;
 
-
         return true;
     }
     public function sale_person_record(){
-        $customer_instance = new Customer($this->assistant->crud->connection);
-        $customer_instance->update_config_properties($this->receiver_id);
-        if ($customer_instance->sale_person){
+        if ($this->sale_person){
             $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
-            $sale_record_instance->user_id = $customer_instance->sale_person;
+            $sale_record_instance->user_id = $this->sale_person;
             $sale_record_instance->document_id = $this->document_id;
             $sale_record_instance->create();
         }
@@ -729,6 +728,7 @@ class Sale
         }
     }
 
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -773,6 +773,10 @@ class Sale
                 // save coordinators record
                 $this->save_coordinators();
 
+                //update sale person of customer
+                $customer_instance = new Customer($this->assistant->crud->connection);
+                $customer_instance->sale_person_update($this->sale_person,$this->receiver_id);
+
 
                 /// save accounts entries
                 $generate_accounts = $this->generate_accounts();
@@ -800,6 +804,24 @@ class Sale
         if ($debugger_instance->status){
 
             $debugger_instance->data = $this->get_basic($this->document_id);
+
+            $item_updates = array();
+//            foreach ($this->items as $item){
+//                $item_updates[] = array(
+//                    "selling_price" => $item['rate'],
+//                    "sale_unit_id" => $item['unit_id'],
+//                    "model_number" => $item['model_number'],
+//                    "additional_tag" => $item['additional_tag'],
+//                    "branch_item_id" => $item['branch_item_id']
+//                );
+//            }
+
+            $debugger_instance->add_property('item_updates',$item_updates);
+            $debugger_instance->add_property("customer_update",array(
+                "sale_person_id" => $this->sale_person,
+                "customer_id" => $this->receiver_id
+            ));
+
         }
 
         return $debugger_instance;

@@ -4541,6 +4541,59 @@ Models.update_stocks = function($rootScope,stock_updates){
     }
 
 };
+Models.update_item = function($rootScope,item_updates){
+    /// update item by last item updates from response data
+    let key_data = $rootScope['branch_item'];
+    if (key_data !== undefined){
+        let items = key_data.items;
+        if (item_updates === undefined){
+            Models.notify("item updates data undefined");
+        }
+        if (items !== undefined){
+            if (item_updates !== undefined){
+                for (let item of item_updates){
+                    let branch_item_id = item.branch_item_id;
+                    let item_index = Models.find_index(items,"branch_item_id",branch_item_id);
+                    if (item_index !== -1){
+                        items[item_index].selling_price = item.selling_price;
+                        items[item_index].sale_unit_id = item.sale_unit_id;
+                        items[item_index].model_number = item.model_number;
+                    }
+                    else{
+                        // Models.notify("Item  not found of ");
+                    }
+                }
+            }
+
+
+        }
+    }
+
+};
+Models.update_customer = function($rootScope,update){
+    /// update item by last item updates from response data
+    let key_data = $rootScope['customer'];
+    if (key_data !== undefined){
+        let items = key_data.items;
+        if (update === undefined){
+            Models.notify("customer updates data undefined");
+            return ;
+        }
+        if (items !== undefined){
+            let user_id = update.customer_id;
+            let item_index = Models.find_index(items,"user_id",user_id);
+            if (item_index !== -1){
+                items[item_index].sale_person_id = update.sale_person_id;
+            }
+            else{
+                // Models.notify("user  not found of ");
+            }
+
+
+        }
+    }
+
+};
 
 Models.date_type_selectize = function(){
     Models.custom_selectize(".date-type-selectize",{

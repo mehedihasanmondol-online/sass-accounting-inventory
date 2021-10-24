@@ -538,7 +538,7 @@ altair_documents  = {
         }
     },
     items_loaded:false,
-    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required){
+    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false){
         Models.custom_selectize("#form_document_services .document-service-unit",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
@@ -574,67 +574,141 @@ altair_documents  = {
             dropDownAnimation:dropDownAnimation,
             stock_required:stock_required,
             shortcut_tooltip:false,
+            create,
             onChange:function (value,instance) {
                 let list = Models.get_list_from_selectize(instance);
                 // filter this item info
                 let item_info = Models.custom_filter(list,"branch_item_id",value);
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                let new_created = false;
+                altair_documents.new_item_field_off(this_service);
                 if (this_unit_selecter){
                     if (item_info !== undefined){
-                        let units = item_info.units;
-                        Models.item_units($http,item_info,function (units) {
-                            //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                            this_unit_selecter.clearOptions();
-                            this_unit_selecter.clearOptions();
 
-                            let i=0;
-                            for (let item of units){
-                                item.label = item.unit_name;
-                                item.value = item.id;
-                                this_unit_selecter.addOption(item);
-                                if (i===0){
-                                    this_unit_selecter.setValue(item.id,"silent");
-                                }
-                                i++;
-                            }
+                        if (item_info.created){
+                            new_created = true;
+                            altair_documents.new_item_field_on(this_service);
+                        }
+                        else{
+                            Models.item_units($http,item_info,function (units) {
+                                //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                this_unit_selecter.clearOptions();
+                                this_unit_selecter.clearOptions();
 
-                            /// if default value available
-                            if (instance.getValue() === $(instance.$input).attr("data-default-value")){
-                                let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
-                                if (default_unit_id !== undefined){
-                                    this_unit_selecter.setValue(default_unit_id,"silent");
-                                }
-                            }
-
-
-                            Models.put_data_in_service($scope,item_info,this_service,function () {
-                                setTimeout(function () {
-                                    if (value !== ""){
-                                        this_service.find("[name='quantity[]']").focus().select();
+                                let i=0;
+                                for (let item of units){
+                                    item.label = item.unit_name;
+                                    item.value = item.id;
+                                    this_unit_selecter.addOption(item);
+                                    if (i===0){
+                                        this_unit_selecter.setValue(item.id,"silent");
                                     }
+                                    i++;
+                                }
 
-                                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                        if (true){
-                                            setTimeout(function () {
-                                                invoice_calculation.calculation();
-                                            },500);
+                                /// if default value available
+                                if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                    let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                    if (default_unit_id !== undefined){
+                                        this_unit_selecter.setValue(default_unit_id,"silent");
+                                    }
+                                }
+
+
+                                Models.put_data_in_service($scope,item_info,this_service,function () {
+                                    setTimeout(function () {
+                                        if (value !== ""){
+                                            this_service.find("[name='quantity[]']").focus().select();
                                         }
 
-                                    }
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                            if (true){
+                                                setTimeout(function () {
+                                                    invoice_calculation.calculation();
+                                                },500);
+                                            }
 
-                                },200);
+                                        }
 
+                                    },200);
+
+                                });
                             });
-                        });
+                        }
+
 
                     }
                 }
 
+            },
+            onInitialize:function (instance) {
+                $(instance.$input).closest('.service-item').find(".new-item-save-button").click(function () {
+                    let value = instance.getValue();
+                    let this_service = $(instance.$input).closest('.service-item');
+                    let other = {
+                        data:{
+                            item_name:value,
+                            selling_price:this_service.find("[name='new_rate']").val(),
+                            item_unit:this_service.find("[name='new_unit']").val(),
+                            model_number:this_service.find("[name='model_number']").val(),
+                            category_id:this_service.find("[name='category_id']").val(),
+                            group_id:this_service.find("[name='group_id']").val(),
+                            brand:this_service.find("[name='brand']").val(),
+
+                        }
+                    };
+
+                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft'){
+                        other.data.selling_price = this_service.find("[name='new_rate']").val();
+                        other.data.purchase_price = 0;
+                    }
+                    else if ($scope.document_sub_type === 'purchase'){
+                        other.data.purchase_price = this_service.find("[name='new_rate']").val();
+                        other.data.selling_price = 0;
+                    }
+
+                    Models.request_sender($http,"post","add_item_from_document",function (new_item_response) {
+                        if (new_item_response.status){
+                            new_item_response.data.label = new_item_response.data.name;
+                            new_item_response.data.value = new_item_response.data.branch_item_id;
+                            $rootScope['branch_item'].items.push(new_item_response.data);
+                            instance.updateOption(value,new_item_response.data);
+                            instance.setValue(new_item_response.data.branch_item_id);
+                            altair_documents.new_item_field_off(this_service);
+
+                        }
+                        else{
+                            instance.removeOption(value);
+                        }
+                    },[],other);
+                });
             }
         },$scope);
 
     },
+    new_item_field_off:function(service_item){
+        $(service_item).find(".new-item-field").addClass("uk-hidden");
+        $(service_item).find(".old-item-field").removeClass("uk-hidden");
+
+        $(service_item).find("[name='new_rate']").val("");
+        $(service_item).find("[name='model_number']").val("");
+        $(service_item).find("[name='new_unit']").val("");
+        $(service_item).find("select[name='category_id'],select[name='brand'],select[name='group_id']").each(function () {
+            let selectize = Models.get_selectize_instance(this);
+            if (selectize){
+                selectize.setValue("");
+            }
+        });
+
+
+
+    },
+    new_item_field_on:function(service_item){
+        $(service_item).find(".new-item-field").removeClass("uk-hidden");
+        $(service_item).find(".old-item-field").addClass("uk-hidden");
+    },
+
 
     invoice_bill_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
@@ -699,7 +773,34 @@ altair_documents  = {
                 altair_forms.textarea_autosize();
                 // reinitialize uikit margin
                 altair_uikit.reinitialize_grid_margin();
+
+                let options = {
+                    type:"item_brand",
+                    class_name:".brand-chooser",
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
+                options = {
+                    type:"item_group",
+                    class_name:".group-chooser",
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
+                options = {
+                    type:"item_category",
+                    class_name:".category-chooser",
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
+
             }
+            altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
 
 
             if ($scope.doc_type === 'invoice' || $scope.doc_type === 'bill'){
@@ -713,9 +814,15 @@ altair_documents  = {
 
                 $scope.http = $http;
 
-                altair_documents.item_selectize_requirement(key_name,dropDownAnimation,$http,$scope,stock_required);
+                let item_create = false;
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft'){
+                    item_create = true;
+                }
+
+                altair_documents.item_selectize_requirement(key_name,dropDownAnimation,$http,$scope,stock_required,item_create);
 
             }
+
 
             return services;
         };

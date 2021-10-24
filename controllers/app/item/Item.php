@@ -341,6 +341,8 @@ class Item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 $debugger_instance->data['member_id'] = $this->member_id;
+                $debugger_instance->add_property('member_id',$this->member_id);
+                $debugger_instance->add_property('item_id',$this->item_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -506,7 +508,6 @@ class Item
         $validation_instance = new DataValidator();
         $rules = [
             'item_name' => 'required',
-            'bangla_item_name' => 'required',
             'vat_amount' => 'required|numeric|positive_number',
             'vat_type' => 'required',
             'selling_price' => 'required|numeric|min:1|positive_number',
