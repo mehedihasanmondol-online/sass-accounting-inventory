@@ -58,6 +58,15 @@ class DocumentView extends Document {
         $this->requisition_status = "documents.requisition_status";
     }
 }
+class UserDocumentView extends Document {
+    public function __construct()
+    {
+        $this->document_id = "documents.document_id";
+        $this->member_id = "documents.member_id";
+        $this->type_option = "documents.type_option";
+        $this->type = "documents.type";
+    }
+}
 
 class DocumentActionSwitch{
     public $delete = 0;

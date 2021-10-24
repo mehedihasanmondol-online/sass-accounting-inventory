@@ -36,6 +36,7 @@ class Document
     }
 
 
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("documents");
@@ -302,6 +303,7 @@ class Document
         return $data;
 
     }
+
 
 
 }

@@ -519,32 +519,7 @@
         }
 
         function get_user_documents($user_id){
-//
-            $return_object = array(
-                "status" => 0,
-                "errors" => array(),
-                "messages" => array()
-            );
-//            $sql = "left join documents on documents.id=invoice_bills.document_row_id
-//            where documents.active !=:active and invoice_bills.receiver_id=:user_id  
-//           
-//            ";
-//            $sql_data = array(
-//                ":active" => 2,
-//                ":user_id" => $user_id,
-//            );
-//
-//            $sql .= " order by documents.time desc";
-//            $columns = "documents.*";
-//            try{
-//                $find = $this->common->retriever("invoice_bills",$columns,$sql,$sql_data,true);
-//                $return_object['find_data'] = $find;
-//                $return_object['status'] = 1;
-//            }catch (Exception $exception){
-//                $return_object['errors'][] = $exception->getMessage();
-//            }
-
-            return $return_object;
+            return (new Sale())->get_user_documents($user_id)->conclusion();
         }
 
 

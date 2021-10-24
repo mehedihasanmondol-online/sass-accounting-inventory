@@ -67,7 +67,7 @@ class ItemView {
     use ItemTrait;
     public $category = "category_tag.tag as category";
     public $brand = "brand_tag.tag as brand";
-    public $group = "group_tag.tag as group_name";
+    public $group_name = "group_tag.tag as group_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public function __construct()
     {

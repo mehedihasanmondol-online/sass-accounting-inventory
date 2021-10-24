@@ -194,3 +194,13 @@ class SaleDashboardView extends Sale {
     }
 }
 
+
+class UserDocumentView extends Sale {
+    public $member_id = "documents.member_id";
+    public $type_option = "documents.type_option";
+    public $type = "documents.type";
+    public function __construct()
+    {
+        $this->document_id = "documents.document_id";
+    }
+}

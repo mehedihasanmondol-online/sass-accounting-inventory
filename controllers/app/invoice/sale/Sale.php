@@ -62,6 +62,27 @@ class Sale
         return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount + $this->total_cancel_amount));
     }
 
+    public function get_user_documents($user_id){
+        $debugger = new Debugger();
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\UserDocumentView());
+        $sql = " left join documents on documents.document_id = invoice_sales.document_id 
+        where documents.receiver_id = :receiver_id and documents.active != :delete ";
+        $data = array(
+            ":receiver_id" => $user_id,
+            ":delete" => 2,
+        );
+        $document_type_option = (new Document($this->assistant->crud->connection))->document_type_option_info($this->document_type_id,$this->document_type_option_id);
+
+        $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['type'] = $document_type_option->type_label;
+            $debugger->data[$index]['type_option'] = $document_type_option->type_option_label;
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function get_sale_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 

@@ -520,6 +520,9 @@ class Item
             'model_number' => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
+        if (isset($_REQUEST['from_document'])){
+            unset($rules['group_id']);
+        }
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -530,6 +533,7 @@ class Item
         else{
             $debugger_instance->status = 1;
         }
+
 
         return $debugger_instance;
     }

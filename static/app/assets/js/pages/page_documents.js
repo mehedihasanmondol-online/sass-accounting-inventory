@@ -147,6 +147,12 @@ altair_documents  = {
                     user_info.document_type = $scope.doc_type;
                     let compile = Handlebars.compile(template)(user_info);
                     $(".user-info").html(compile);
+                    let sale_person_instance = Models.get_selectize_instance(".sales-person-selectize");
+
+                    if (sale_person_instance){
+                        sale_person_instance.setValue(user_info.sale_person_id)
+                    }
+
                     if (value === ""){
                         $(".user-info").html("");
                         $(".add-new-vendor-button").removeClass("uk-hidden");
@@ -163,17 +169,18 @@ altair_documents  = {
                             }
 
                         }
+
                         if ($(".number-of-suggest").length){
                             Models.request_sender($http,"get","get_user_documents",function (response) {
                                 // console.log(response);
-                                if (response.find_data !== undefined){
-                                    if (response.find_data.length){
-                                        $(".number-of-suggest").text(response.find_data.length);
+                                if (response.data !== undefined){
+                                    if (response.data.length){
+                                        $(".number-of-suggest").text(response.data.length);
                                         let suggest_elem = $(".suggest-before-documents");
                                         suggest_elem.removeClass("uk-hidden");
                                         let list_template = $(".suggest-document-items-template").html();
                                         if (list_template !== undefined){
-                                            list_template = Models.compiler(list_template,response.find_data);
+                                            list_template = Models.compiler(list_template,response.data);
                                             suggest_elem.find("ul").html(list_template);
                                         }
                                     }
@@ -821,6 +828,7 @@ altair_documents  = {
                 }
 
                 altair_documents.item_selectize_requirement(key_name,dropDownAnimation,$http,$scope,stock_required,item_create);
+
 
             }
 
