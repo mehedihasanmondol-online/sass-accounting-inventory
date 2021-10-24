@@ -761,6 +761,7 @@ altair_documents  = {
                 software_info:Models.software_info($scope.root),
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
+                document_type_option:$scope.document_sub_type
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -815,7 +816,7 @@ altair_documents  = {
                 $scope.http = $http;
 
                 let item_create = false;
-                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft'){
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'purchase'){
                     item_create = true;
                 }
 

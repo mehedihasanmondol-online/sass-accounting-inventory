@@ -663,65 +663,81 @@
                     </select>
                 </div>
 
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
 
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Vat</label>
-                    <input type="text" class="md-input" name="vat[]" readonly>
-                </div>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="vat[]" readonly>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Commission</label>
-                    <input type="text" class="md-input" name="commission[]">
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden" name="commission[]">
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Total vat</label>
-                    <input type="text" class="md-input" name="total_vat[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="total_vat[]" readonly/>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Total commission</label>
-                    <input type="text" class="md-input" name="total_commission[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden"  name="total_commission[]" readonly/>
-                {{/ifCond}}
-
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-2-10 old-item-field">
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
+                </div>
+
+
+                <!----- new item fields --->
+                <div class="uk-width-medium-3-10 new-item-field">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="new_rate" />
+                </div>
+                <div class="uk-width-medium-2-10 new-item-field">
+                    <label>Unit</label>
+                    <input type="text" class="md-input" name="new_unit" />
+                </div>
+
+                <div class="uk-width-large-2-10 new-item-field parsley-row">
+                    <label>Model number</label>
+                    <input class="md-input" type="text" name="model_number" value="">
+                </div>
+
+
+
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                        <select name="category_id">
+                            <option value="">Category</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                        <select name="brand">
+                            <option value="">Brand name</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                        <select name="group_id">
+                            <option value="">Group</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
+                    <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>
                 </div>
 
 

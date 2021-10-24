@@ -1291,7 +1291,8 @@
 
                 <!----- new item fields --->
                 <div class="uk-width-medium-3-10 new-item-field">
-                    <label>Rate</label>
+                    {{#ifCond document_type_option '===' 'sale'}}<label>Selling price</label>{{/ifCond}}
+                    {{#ifCond document_type_option '===' 'purchase'}}<label>Purchase price</label>{{/ifCond}}
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
                 <div class="uk-width-medium-2-10 new-item-field">
