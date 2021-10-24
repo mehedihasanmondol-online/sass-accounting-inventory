@@ -84,6 +84,7 @@ class CustomerListSelectizeView extends Customer {
         $this->user_id = "customers.user_id";
         $this->contact_person = "customers.contact_person";
         $this->location = "location_tag.tag as location";
+        $this->address = "customers.address";
         $this->sale_person = "sale_person_info.name as sale_person_name";
 
     }

@@ -34,6 +34,7 @@ class Admin extends Profile
         $sql = "left join profiles on admins.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
         left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
+        left join tags as admin_tag on admin_tag.id = admins.tag 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("admins",$columns,$sql,array(
             ":user_id" => $user_id
@@ -81,12 +82,16 @@ class Admin extends Profile
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $user_ids = $requirement['user_ids'] ?? '';
+        $tag = $requirement['tag'] ?? '';
+        $designation = $requirement['designation'] ?? '';
         if (gettype($user_ids) != 'array'){
             $user_ids = explode(",",$user_ids);
         }
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
         $sql = " left join profiles on profiles.user_id = admins.user_id  
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+        left join tags as admin_tag on admin_tag.id = admins.tag 
                  where profiles.active = :active and 
                 (
                 profiles.name like :name_keyword or 
@@ -106,6 +111,15 @@ class Admin extends Profile
         if ($user_ids){
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
             $sql .= " and admins.user_id in($join_user_ids) ";
+        }
+
+        if ($designation){
+            $sql .= " and designation_tag.tag like :designation ";
+            $sql_data[':designation'] = $designation;
+        }
+        if ($tag){
+            $sql .= " and admin_tag.tag like :tag ";
+            $sql_data[':tag'] = $tag;
         }
 
         $sql .= " limit $skip,$limit ";
@@ -458,6 +472,7 @@ class Admin extends Profile
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
+        $this->tag = $_REQUEST['tag'] ?? $this->tag;
 
 
         /// password encripted by md5

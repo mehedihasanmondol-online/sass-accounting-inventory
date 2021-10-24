@@ -104,6 +104,7 @@ class VendorListSelectizeView extends Vendor {
     {
         $this->user_id = "vendors.user_id";
         $this->contact_person = "vendors.contact_person";
+        $this->address = "vendors.address";
 
     }
 }

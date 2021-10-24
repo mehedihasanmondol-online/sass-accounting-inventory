@@ -142,6 +142,19 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                             },options);
 
+                            let tag_editable = false;
+                            if (Models.logged_user_type($rootScope) === "system_designer"){
+                                tag_editable = true;
+                            }
+                            options = {
+                                type:"tag",
+                                class_name:".admin-tag-chooser",
+                                editable:tag_editable
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
                             // assign department selector
                             options = {
                                 type:"department",

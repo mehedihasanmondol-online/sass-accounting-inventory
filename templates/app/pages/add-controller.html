@@ -76,6 +76,19 @@
                                                 </span>
                                             </div>
                                         </div>
+
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type == 'admin'">
+                                            <div class="uk-input-group admin-tag-chooser" data-uk-tooltip="" title="Tag">
+                                                <select name="tag" >
+                                                    <option value="">Tag</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                </span>
+                                            </div>
+                                        </div>
+
                                         <div class="uk-width-medium-1-2">
                                             <label for="joining_date">Joining date</label>
                                             <input class="md-input" type="text" id="joining_date" name="joining_date" data-uk-datepicker="{format:'YYYY-MM-DD'}">

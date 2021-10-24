@@ -74,6 +74,20 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             },options);
 
+                            let tag_editable = false;
+                            if (Models.logged_user_type($rootScope) === "system_designer"){
+                                tag_editable = true;
+                            }
+                            options = {
+                                type:"tag",
+                                default_value:data.tag_id,
+                                class_name:".admin-tag-chooser",
+                                editable:tag_editable
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
                             // if (data.designation === "MPO"){
                             //     $scope.mpo_switch = 1;
                             // }
@@ -114,6 +128,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 }
 
                             });
+
+                            altair_uikit.reinitialize_grid_margin();
 
                         });
                         if ($rootScope.basic_info.logged_user_id !== $scope.user.user_id){

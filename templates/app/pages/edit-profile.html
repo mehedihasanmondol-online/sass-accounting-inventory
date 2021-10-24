@@ -52,8 +52,6 @@
                                             <label for="member_id">Member id</label>
                                             <input class="md-input" type="text" id="member_id" required name="member_id" ng-model="member_id">
                                         </div>
-                                    </div>
-                                    <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="mobile">Mobile</label>
                                             <input class="md-input" type="tel" name="mobile" required id="mobile" value="((user.mobile))">
@@ -62,8 +60,6 @@
                                             <label for="email">Email</label>
                                             <input class="md-input" type="text" id="email" name="email" value="((user.email))"/>
                                         </div>
-                                    </div>
-                                    <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="second_contact">Second contact</label>
                                             <input class="md-input" type="tel" name="second_contact" id="second_contact" value="((user.second_contact))">
@@ -77,8 +73,6 @@
                                             <input class="md-input" type="password"  id="password" name="password" autocomplete="new-password">
                                             <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
                                         </div>
-                                    </div>
-                                    <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 parsley-row">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">
                                                 <select name="designation" required>
@@ -90,14 +84,21 @@
                                                 </span>
                                             </div>
                                         </div>
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type == 'admin'">
+                                            <div class="uk-input-group admin-tag-chooser" data-uk-tooltip="" title="Tag">
+                                                <select name="tag" >
+                                                    <option value="">Tag</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                </span>
+                                            </div>
+                                        </div>
                                         <div class="uk-width-medium-1-2">
                                             <label for="joining_date">Joining date</label>
                                             <input class="md-input" type="text" id="joining_date" name="joining_date" value="((user.joining_date))" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                                         </div>
-                                    </div>
-
-
-                                    <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
                                             <label for="basic_salary">Basic salary</label>
                                             <input class="md-input" type="text" name="basic_salary" id="basic_salary" value="((user.basic_salary))">
@@ -113,8 +114,6 @@
                                                 </span>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin'">
                                             <div class="uk-input-group department-tag-chooser">
                                                 <select name="department" required>
@@ -143,9 +142,7 @@
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
-
                                     <div class="uk-grid uk-hidden-small" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
                                             <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>

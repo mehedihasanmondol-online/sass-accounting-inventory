@@ -4649,6 +4649,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         element:".controller-finder",
         controller_type:null,
         designation:null,
+        tag:null,
         set_first:false,
         multiple:false,
         onChange:function () {
@@ -4673,7 +4674,19 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
         }
     };
+
     Object.assign(default_options,options);
+    if (!default_options.key_name){
+        default_options.key_name = default_options.controller_type;
+        if (default_options.designation){
+            default_options.key_name += default_options.designation;
+        }
+        if (default_options.tag){
+            default_options.key_name += default_options.tag;
+        }
+
+    }
+
     if ($rootScope[default_options.key_name] === undefined){
         $rootScope[default_options.key_name] = {
             items:[],
@@ -4699,6 +4712,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         if (default_options.designation){
             other.data.designation = default_options.designation;
         }
+        if (default_options.tag){
+            other.data.tag = default_options.tag;
+        }
+
 
 
 
@@ -4795,7 +4812,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     return status;
                 });
 
-                if (default_item_available.length === default_values){
+                if (default_item_available.length === default_values.length){
                     default_options.setDefaultValue(that);
                 }
                 else{

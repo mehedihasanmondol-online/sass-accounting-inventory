@@ -26,6 +26,7 @@ trait AdminTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
+    public $tag = "";
 }
 class Admin{
     use AdminTrait;
@@ -46,6 +47,7 @@ class AdminSchema implements \ModelInterface
 class AdminView extends Admin {
     public $designation_id = "designation_tag.tag as designation";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
+    public $tag_id = "admin_tag.tag as tag";
     public $name = "profiles.name";
     public $image = "profiles.image";
     public $member_id = "profiles.member_id";
@@ -62,6 +64,7 @@ class AdminView extends Admin {
         $this->basic_salary = "admins.basic_salary";
         $this->designation = "admins.designation as designation_id ";
         $this->blood_group = "admins.blood_group as blood_group_id";
+        $this->tag = "admins.tag as tag_id";
         $this->address = "admins.address";
         $this->active = "admins.active";
         $this->maximum_device_allow = "admins.maximum_device_allow";
