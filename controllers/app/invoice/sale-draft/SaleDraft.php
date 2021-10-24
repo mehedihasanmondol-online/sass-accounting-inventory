@@ -45,14 +45,17 @@ class SaleDraft extends Sale
         $sql = "left join documents on documents.document_id = invoice_draft_sales.document_id 
         
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        where documents.active != :delete and documents.branch_id = :branch_id ";
+        where documents.active != :delete  ";
         $data = array(
             ":delete" => 2,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_draft_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
+        }
+        if (!$document_id){
+            $sql .= '  and documents.branch_id = :branch_id ';
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
         }
 
         if ($search_keyword){
@@ -132,9 +135,12 @@ class SaleDraft extends Sale
             $draft_document->total_transport_cost = $this->assistant->number->amount($draft_document->total_transport_cost,2);
             $draft_document->discount = $this->assistant->number->amount($draft_document->discount,2);
             $draft_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+
             if ($draft_document_custom_property_view->support_images){
                 $draft_document_custom_property_view->support_image_available = 1;
             }
+            $draft_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$draft_document->issue_date);
+
 
         }
         $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
@@ -201,6 +207,8 @@ class SaleDraft extends Sale
 
                 /// save invoice draft information
                 $this->create();
+
+                $this->sale_person_record();
 
                 //save draft items information
                 $this->save_draft_items();

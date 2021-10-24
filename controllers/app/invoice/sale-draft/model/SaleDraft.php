@@ -78,6 +78,7 @@ class SaleDocumentCustomPropertyView{
     public $items = array();
     public $support_images = "";
     public $support_image_available = 0;
+    public $date_format_issue_date = "";
 }
 
 class SaleDraftBasicView extends SaleDraft {

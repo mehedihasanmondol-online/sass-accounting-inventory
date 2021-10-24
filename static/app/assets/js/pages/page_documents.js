@@ -1540,7 +1540,7 @@ altair_documents  = {
 
 
             altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
-                // console.log(document_data);
+                console.log(document_data);
 
                 document_data.software_info = Models.software_info($scope.root);
                 if ($scope.document_sub_type === "delivery_challan"){
@@ -1560,10 +1560,18 @@ altair_documents  = {
                         if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'transfer'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
-                                element:".sales-person-selectize",
+                                element:".coordinator-selectize",
                                 controller_type:'admin',
+                                tag:'coordinator',
                                 multiple:true
                             });
+
+                            Models.controller_finder($http,$rootScope,{
+                                element:".sales-person-selectize",
+                                controller_type:'admin',
+                                tag:'sale reference',
+                            });
+
                         }
                         if ($scope.document_sub_type === 'delivery_challan'){
                             let change_calculator = Models.change_calculation($scope);

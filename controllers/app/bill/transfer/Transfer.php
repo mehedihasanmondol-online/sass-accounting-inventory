@@ -172,19 +172,24 @@ class Transfer
 
         $data = array(
             ":delete" => 2,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and bill_transfers.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
 
-        if ($this->document_type_option_id == 8){
-            $sql .= ' and documents.branch_id = :branch_id ';
+        if (!$document_id){
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+
+            if ($this->document_type_option_id == 8){
+                $sql .= ' and documents.branch_id = :branch_id ';
+            }
+            else{
+                $sql .= ' and receive_document.branch_id = :branch_id ';
+            }
+
         }
-        else{
-            $sql .= ' and receive_document.branch_id = :branch_id ';
-        }
+
 
         if ($search_keyword){
             $sql .= " and 

@@ -179,7 +179,7 @@
                     <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
                         <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
                             <span class="number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
-                            <div class="uk-dropdown uk-dropdown-small">
+                            <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
                                 <ul class="uk-nav uk-nav-dropdown">
 
                                 </ul>
@@ -245,20 +245,31 @@
                 <div class="uk-width-medium-1-2">
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
-                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
-                    <select class="sales-person-selectize" name="coordinator[]" multiple>
-                        <option value="">Coordinator</option>
-                    </select>
+                <div class="uk-width-medium-1-2">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
+                            <select class="sales-person-selectize" name="sale_person">
+                                <option value="">Sale reference</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
+                            <select class="coordinator-selectize" name="coordinator[]" multiple>
+                                <option value="">Coordinator</option>
+                            </select>
+                        </div>
+
+
+                    </div>
                 </div>
 
 
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
+                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save draft</button>
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
 
-                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save draft</button>
-                    <!--<button type="reset" class="md-btn md-btn-flat">Cancel</button>-->
                 </div>
             </div>
         </div>
@@ -605,18 +616,29 @@
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
 
-                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator" >
-                    <select class="sales-person-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
-                        <option value="">Coordinator</option>
-                    </select>
+                <div class="uk-width-medium-1-2">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
+                            <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
+                                <option value="">Sale reference</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
+                            <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
+                                <option value="">Coordinator</option>
+                            </select>
+                        </div>
+
+                    </div>
                 </div>
 
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
-                    <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
-                    <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save draft</button>
                     <button type="button" class="md-btn md-btn-primary" data-button-name="save_invoice" >Save invoice</button>
+                    <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save draft</button>
+                    <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
+
                 </div>
             </div>
         </div>
@@ -633,11 +655,10 @@
     <div class="uk-input-group uk-margin-top">
         <span class="uk-input-group-addon"></span>
         <div>
+
+            <div class="uk-text-small">{{address}}</div>
             <div class="uk-text-small">{{contact_person}}</div>
-            <div class="uk-text-small">{{address_in_english}}</div>
-            <p class="uk-text-small uk-margin-bottom-remove">Location: {{location}}</p>
-            <div class="uk-text-small">Sales person: {{sale_person}}</div>
-            <div class="uk-text-small">Mobile: {{mobile}}</div>
+
         </div>
     </div>
 </script>

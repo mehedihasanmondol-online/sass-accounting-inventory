@@ -551,7 +551,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             e.stopImmediatePropagation();
                                             e.preventDefault();
                                             // Ctrl-s pressed
-                                            $("#document_form [data-button-name='save_draft']").eq(0).click();
+                                            $("#document_form [data-button-name='save']").eq(0).click();
                                             return false;
                                         }
                                     }
@@ -574,7 +574,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         if (e.ctrlKey && keyCode === 83) {
                                             e.preventDefault();
                                             // Ctrl-s pressed
-                                            $("#document_form [data-button-name='save_draft']").eq(0).click();
+                                            $("#document_form [data-button-name='save']").eq(0).click();
                                             return false;
                                         }
                                         else if (e.altKey && e.ctrlKey && keyCode === 78) {

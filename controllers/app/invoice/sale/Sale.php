@@ -252,15 +252,19 @@ class Sale
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
         left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
-        where documents.active != :delete and documents.branch_id = :branch_id ";
+        where documents.active != :delete  ";
         $data = array(
             ":delete" => 2,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+        if (!$document_id){
+            $sql .= '  and documents.branch_id = :branch_id ';
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+        }
+
         if ($search_keyword){
             $sql .= " and 
             ( 
@@ -874,6 +878,7 @@ class Sale
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
@@ -962,6 +967,12 @@ class Sale
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         return $coordinator_instance->remove_coordinators($this->document_id);
     }
+    public function edit_sale_person(){
+        $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+        $sale_record_instance->user_id = $this->sale_person;
+        $sale_record_instance->document_id = $this->document_id;
+        $sale_record_instance->update();
+    }
 
     public function edit(){
         $debugger_instance = new Debugger();
@@ -985,7 +996,7 @@ class Sale
 
                 $this->assistant->crud->connection = $transaction->connection;
 
-
+                $this->edit_sale_person();
                 /// update invoice sale information
                 $this->edit_basic();
 

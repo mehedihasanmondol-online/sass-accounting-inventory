@@ -56,14 +56,17 @@ class UndeliveredCancel
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
         left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
         
-        where documents.active != :delete and documents.branch_id = :branch_id";
+        where documents.active != :delete ";
         $data = array(
             ":delete" => 2,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and invoice_undelivered_cancel_records.document_id = :document_id ';
             $data[':document_id'] = $document_id;
+        }
+        if (!$document_id){
+            $sql .= '  and documents.branch_id = :branch_id ';
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
         }
         if ($search_keyword){
             $sql .= " and 

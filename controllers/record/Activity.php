@@ -67,7 +67,7 @@ class Activity
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d, F, Y H:i A",$item['time']);
-            $debugger->data[$index]['icon'] = $this->get_icon($item['affected_id']);
+            $debugger->data[$index]['icon'] = $this->get_icon($item['action']);
         }
 
         $debugger->status = 1;

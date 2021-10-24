@@ -28,6 +28,7 @@ class SaleDraftEdit
     public $receiver_id = "";
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
+    public $sale_person = "";
 
     public function __construct($connection = null)
     {
@@ -335,6 +336,7 @@ class SaleDraftEdit
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -378,6 +380,12 @@ class SaleDraftEdit
             $coordinator_instance->coordinator = $coordinator_id;
             $coordinator_instance->create();
         }
+    }
+    public function edit_sale_person(){
+        $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+        $sale_record_instance->user_id = $this->sale_person;
+        $sale_record_instance->document_id = $this->document_id;
+        $sale_record_instance->update();
     }
 
     public function edit_self(){

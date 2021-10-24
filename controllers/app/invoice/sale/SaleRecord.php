@@ -23,5 +23,15 @@ class SaleRecord
         $this->assistant->crud->creator("user_sales_records",$this->assistant->crud->prepare_insert_data($this->model,$this));
         return true;
     }
+    public function update(){
+        return $this->assistant->crud->modifier("user_sales_records","where document_id = :document_id",array(
+            "updates" => array(
+                "user_id" => $this->user_id
+            ),
+            "condition_data" => array(
+                ":document_id" => $this->document_id
+            )
+        ));
+    }
 
 }

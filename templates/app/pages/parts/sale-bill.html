@@ -129,7 +129,7 @@
                 {{#ifCond document_type '==' '1'}}
                     {{#if sale_person_name}}
                     <div>
-                        <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sale_person_name}}
+                        <span class="uk-text-muted  uk-text-bold">Sale reference: </span> {{sale_person_name}}
 
                     </div>
                     <div>
@@ -1055,7 +1055,7 @@
                     <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
                         <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
                             <span class="number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
-                            <div class="uk-dropdown uk-dropdown-small">
+                            <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
                                 <ul class="uk-nav uk-nav-dropdown">
 
                                 </ul>
@@ -1145,14 +1145,13 @@
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
-                    <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
+                    <button type="button" class="md-btn  md-btn-primary"  data-button-name="save" data-uk-tooltip="" title="Ctrl+S">{{#ifCond document_type '==' 'invoice'}}Save invoice{{/ifCond}}{{#ifCond document_type '==' 'bill'}}Save bill{{/ifCond}}</button>
                     {{#ifCond document_type '==' 'invoice'}}
-                    <button type="button" class="md-btn md-btn-primary" data-uk-tooltip="" title="Ctrl+S" data-button-name="save_draft" >Save draft</button>
+                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save_draft" >Save draft</button>
                     {{/ifCond}}
-                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save" >Save
-                        {{#ifCond document_type '==' 'invoice'}} invoice {{/ifCond}} {{#ifCond document_type '==' 'bill'}} Purchase {{/ifCond}}
-                    </button>
-                    <!--<button type="reset" class="md-btn md-btn-flat">Cancel</button>-->
+
+                    <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
+
                 </div>
             </div>
         </div>
@@ -1184,8 +1183,13 @@
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
-                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
-                    <select class="sales-person-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">
+                    <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
+                        <option value="">Sale reference</option>
+                    </select>
+                </div>
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
+                    <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                         <option value="">Coordinator</option>
                     </select>
                 </div>

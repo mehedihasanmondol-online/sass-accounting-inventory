@@ -169,16 +169,19 @@ class ReceiptCollection
 
         $sql = "left join documents on documents.document_id = receipts.document_id ";
         $sql .= "left join profiles on profiles.user_id = documents.receiver_id ";
-        $sql .= " where documents.active != :delete and documents.branch_id = :branch_id and documents.type_option = :type_option ";
+        $sql .= " where documents.active != :delete  and documents.type_option = :type_option ";
 
         $data = array(
             ":delete" => 2,
             ":type_option" => $this->document_type_option_id,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and receipts.document_id = :document_id ';
             $data[':document_id'] = $document_id;
+        }
+        if (!$document_id){
+            $sql .= '  and documents.branch_id = :branch_id ';
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
         }
 
         if ($search_keyword){

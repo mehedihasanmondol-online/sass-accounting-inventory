@@ -186,20 +186,25 @@ class StockIn
         $data = array(
             ":delete" => 2,
             ":type_option" => $this->document_type_option_id,
-            ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
         if ($document_id){
             $sql .= ' and requisitions.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
 
-        if ($this->document_type_option_id == 12 || $this->document_type_option_id == 13){
-            $sql .= ' and documents.branch_id = :branch_id ';
 
+        if (!$document_id){
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+
+            if ($this->document_type_option_id == 12 || $this->document_type_option_id == 13){
+                $sql .= ' and documents.branch_id = :branch_id ';
+
+            }
+            elseif ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
+                $sql .= ' and receive_document.branch_id = :branch_id ';
+            }
         }
-        elseif ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
-            $sql .= ' and receive_document.branch_id = :branch_id ';
-        }
+
         if ($this->document_type_option_id == 23){
             $data[':type_option'] = 12;
         }
