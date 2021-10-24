@@ -6,7 +6,7 @@
                 <div class="md-card user_content">
                     <h4 class="heading_c uk-margin-bottom ">
                         Edit item
-                        <button type="button" data-ng-click="submit(true)" class="md-btn md-btn-flat-primary md-btn-small uk-float-right" data-button-name="save_and_next" >Save and next</button>
+                        <!--<button type="button" data-ng-click="submit(true)" class="md-btn md-btn-flat-primary md-btn-small uk-float-right" data-button-name="save_and_next" >Save and next</button>-->
                     </h4>
                     <div class="uk-grid" data-uk-grid-margin>
                         <div class="uk-width-large-1-2 parsley-row">
@@ -15,10 +15,29 @@
                                     <label>Item name</label>
                                     <input class="md-input item-name-field" type="text" name="item_name" required  value="((item.name))">
                                 </div>
+
                                 <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Item name (Bangla)</label>
-                                    <input class="md-input" type="text" name="bangla_item_name" value="((item.bangla_item_name))">
+                                    <div class="uk-input-group">
+                                        <label>Unit</label>
+                                        <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage unit" item-unit-manager >more_vert</i>
+                                        </span>
+                                    </div>
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Model number</label>
+                                    <input class="md-input" type="text" name="model_number" value="((item.model_number))">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Selling price</label>
+                                    <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Purchase price</label>
+                                    <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
+                                </div>
+
 
                                 <div class="uk-width-medium-1-1 parsley-row">
                                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
@@ -53,36 +72,17 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Model number</label>
-                                    <input class="md-input" type="text" name="model_number" value="((item.model_number))">
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <div class="uk-input-group">
-                                        <label>Unit</label>
-                                        <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
-                                        <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage unit" item-unit-manager >more_vert</i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Item code</label>
-                                    <input class="md-input" type="text" name="code" value="((item.code))">
-                                </div>
+
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <label>Barcode</label>
                                     <input class="md-input" type="text" name="barcode" value="((item.barcode))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>HS code</label>
+                                    <input class="md-input " type="text" name="code"  value="((item.code))">
+                                </div>
 
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Selling price</label>
-                                    <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Purchase price</label>
-                                    <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
-                                </div>
+
 
 
                                 <div class="uk-width-medium-1-1">
@@ -108,14 +108,7 @@
                                     </div>
 
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
 
-                                    <div class="item-image">
-                                        <input type="file" accept="image/*" data-default-file="((item.image))" multiple class="dropify" name="image">
-                                    </div>
-
-                                </div>
 
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <h3 class="uk-accordion-title">Enrolment</h3>
@@ -296,6 +289,14 @@
 
                                     </div>
 
+
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+
+                                    <div class="item-image">
+                                        <input type="file" accept="image/*" data-default-file="((item.image))" multiple class="dropify" name="image">
+                                    </div>
 
                                 </div>
 

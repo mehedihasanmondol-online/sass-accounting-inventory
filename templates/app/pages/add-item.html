@@ -12,10 +12,25 @@
                                             <label>Item name</label>
                                             <input class="md-input item-name-field" type="text" name="item_name" required  value="">
                                         </div>
+
                                         <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Item name (Bangla)</label>
-                                            <input class="md-input" type="text" name="bangla_item_name" value="">
+                                            <label>Unit</label>
+                                            <input class="md-input" type="text" name="item_unit" required value="Pcs">
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Model number</label>
+                                            <input class="md-input" type="text" name="model_number" value="">
+                                        </div>
+
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Selling price</label>
+                                            <input class="md-input item-price-field" type="tel" name="selling_price" value="0" >
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Purchase price</label>
+                                            <input class="md-input item-price-field" type="tel" name="purchase_price" value="0">
+                                        </div>
+
 
                                         <div class="uk-width-medium-1-1 parsley-row">
                                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
@@ -51,31 +66,17 @@
                                                 </span>
                                             </div>
                                         </div>
+
                                         <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Model number</label>
-                                            <input class="md-input" type="text" name="model_number" value="">
-                                        </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Unit</label>
-                                            <input class="md-input" type="text" name="item_unit" required value="Pcs">
-                                        </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Item code</label>
-                                            <input class="md-input" type="text" name="code" value="">
+                                            <label>HS code</label>
+                                            <input class="md-input " type="text" name="code"  value="">
                                         </div>
                                         <div class="uk-width-large-1-1 parsley-row">
                                             <label>Barcode</label>
                                             <input class="md-input" type="text" name="barcode" value="">
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Selling price</label>
-                                            <input class="md-input item-price-field" type="tel" name="selling_price" value="0" >
-                                        </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
-                                            <label>Purchase price</label>
-                                            <input class="md-input item-price-field" type="tel" name="purchase_price" value="0">
-                                        </div>
+
 
 
                                         <div class="uk-width-medium-1-1">
@@ -90,11 +91,13 @@
                                 </div>
 
                                 <div class="uk-width-large-1-2 uk-margin-top">
-                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+
                                     <div class="uk-grid"  data-uk-grid-margin>
                                         <div class="uk-width-large-1-1 parsley-row">
-                                            <div class="item-image">
-                                                <input type="file" accept="image/*" multiple class="dropify" name="image">
+
+                                            <div class="uk-form-row">
+                                                <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                <label for="user_edit_active" class="inline-label">Active</label>
                                             </div>
 
                                         </div>
@@ -113,11 +116,11 @@
                                             </div>
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row">
 
-                                            <div class="uk-form-row">
-                                                <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                                <label for="user_edit_active" class="inline-label">Active</label>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+                                            <div class="item-image">
+                                                <input type="file" accept="image/*" multiple class="dropify" name="image">
                                             </div>
 
                                         </div>

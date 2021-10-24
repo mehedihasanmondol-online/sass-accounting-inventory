@@ -305,7 +305,7 @@ class Item
                 $debugger_instance->add_message("Barcode exist");
             }
             if ($this->is_code_exist()){
-                $debugger_instance->add_message("Code exist");
+                $debugger_instance->add_message("HS Code exist");
             }
             if ($this->is_model_number_exist()){
                 $debugger_instance->add_message("Model number exist");
@@ -380,7 +380,7 @@ class Item
                 $debugger_instance->add_message("Barcode exist");
             }
             if ($this->is_code_exist()){
-                $debugger_instance->add_message("Code exist");
+                $debugger_instance->add_message("HS Code exist");
             }
             if ($this->is_model_number_exist()){
                 $debugger_instance->add_message("Model number exist");
