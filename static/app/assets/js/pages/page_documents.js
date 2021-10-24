@@ -693,7 +693,7 @@ altair_documents  = {
 
         $(service_item).find("[name='new_rate']").val("");
         $(service_item).find("[name='model_number']").val("");
-        $(service_item).find("[name='new_unit']").val("");
+        $(service_item).find("[name='new_unit']").val("Pcs");
         $(service_item).find("select[name='category_id'],select[name='brand'],select[name='group_id']").each(function () {
             let selectize = Models.get_selectize_instance(this);
             if (selectize){
