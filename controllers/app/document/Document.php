@@ -251,7 +251,7 @@ class Document
     }
 
 
-    public function document_maintainer_info($receiver_id,$creator_id,$check_user_id,$sale_person_id){
+    public function document_maintainer_info($receiver_id,$creator_id,$check_user_id,$sale_person_id,$branch_id=null){
         $data = array(
             "receiver_company_name" => "",
             "receiver_company_bangla_name" => "",
@@ -278,6 +278,9 @@ class Document
             "creator_user_signature" => "",
             "creator_user_signature_switch" => 0,
 
+            "branch_name" => "",
+            "branch_banner_switch" => 0,
+
         );
 
         if ($sale_person_id){
@@ -300,6 +303,11 @@ class Document
             }
 
         }
+
+        if ($branch_id){
+            $data = array_merge($data,(new Branch($this->assistant->crud->connection))->branch_document_data($branch_id));
+        }
+        $data['branch_banner_switch'] = intval($data['branch_banner_switch']);
         return $data;
 
     }

@@ -22,10 +22,12 @@
         </h3>
     </div>
     <div class="md-card-content invoice_content print_bg">
-        {{#if header_image}}
+        {{#if branch_banner_switch}}
+        {{#if banner_image}}
         <div class="document_banner_header md-bg-blue-grey-500">
-            <img src="{{header_image}}" alt="" />
+            <img src="{{banner_image}}" alt="" />
         </div>
+        {{/if}}
         {{/if}}
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-small-2-5">

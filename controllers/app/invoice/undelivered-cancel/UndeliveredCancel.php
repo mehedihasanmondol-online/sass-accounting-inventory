@@ -161,7 +161,7 @@ class UndeliveredCancel
             $document_action_instance->$action = $value;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($cancel_document->receiver_id,$cancel_document->creator_id,$cancel_document->check_user_id,$cancel_document->sale_person_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($cancel_document->receiver_id,$cancel_document->creator_id,$cancel_document->check_user_id,$cancel_document->sale_person_id,$cancel_document->branch_id);
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelDocumentView(),$cancel_document),get_object_vars($cancel_document_custom_property_view),
             $maintainer_info,

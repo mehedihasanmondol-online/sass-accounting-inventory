@@ -57,8 +57,12 @@ class Branch
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+
         if (!$result){
             $this->time = $this->assistant->time->current_time_stamp();
+        }
+        else{
+            $this->banner_switch = intval($this->banner_switch);
         }
 
         return true;
@@ -78,6 +82,10 @@ class Branch
             $this->$key = $value;
         }
 
+        if ($result){
+            $this->banner_switch = intval($this->banner_switch);
+        }
+
         return true;
 
     }
@@ -85,6 +93,16 @@ class Branch
 
     public function get_branch(){
         return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\BranchView(),$this);
+    }
+
+    public function branch_document_data($branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchDocumentView());
+        $sql = "
+        where branches.branch_id = :branch_id ";
+        return $this->assistant->crud->retriever("branches",$columns,$sql,array(
+            ":branch_id" => $branch_id
+        ));
+
     }
 
     function branches($type="branch"){
@@ -204,8 +222,7 @@ class Branch
         $branch_ids = $array_instance->remove_empty_elements($branch_ids);
 
         $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
-        $sql = " left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-         where  branches.active != :delete ";
+        $sql = " where  branches.active != :delete ";
         $data = array(
             ":delete" => 2,
         );
@@ -456,7 +473,7 @@ class Branch
         $rules = [
             'name'                  => 'required',
             'address'           => 'required',
-            'incharge_person'           => 'required',
+//            'incharge_person'           => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
 
@@ -476,10 +493,12 @@ class Branch
     public function form_data_collection(){
 
         $this->active = 0;
+        $this->banner_switch = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
-        $this->name = $_REQUEST['name'] ?? $this->active;
-        $this->address = $_REQUEST['address'] ?? $this->active;
-        $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->active;
+        $this->banner_switch = $_REQUEST['banner_switch'] ?? $this->banner_switch;
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->address = $_REQUEST['address'] ?? $this->address;
+        $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->incharge_person;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

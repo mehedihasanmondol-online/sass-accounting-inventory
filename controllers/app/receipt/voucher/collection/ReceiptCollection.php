@@ -146,7 +146,7 @@ class ReceiptCollection
             $receipt_document_custom_property_view->payment_switch = 0;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,"");
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,"",$receipt_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Voucher\Model\VoucherDocumentView(),
             $receipt_document),
             get_object_vars($receipt_document_custom_property_view),

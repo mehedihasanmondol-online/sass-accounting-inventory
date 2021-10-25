@@ -241,7 +241,7 @@ class PurchaseReturn
             $return_document_custom_property_view->payment_switch = 0;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($return_document->receiver_id,$return_document->creator_id,$return_document->check_user_id,'');
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($return_document->receiver_id,$return_document->creator_id,$return_document->check_user_id,'',$return_document->branch_id);
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseReturn\Model\PurchaseReturnDocumentView(),$return_document),
             get_object_vars($return_document_custom_property_view),

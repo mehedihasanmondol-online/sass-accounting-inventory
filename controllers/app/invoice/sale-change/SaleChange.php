@@ -224,7 +224,7 @@ class SaleChange
             $change_document_custom_property_view->payment_switch = 0;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($change_document->receiver_id,$change_document->creator_id,$change_document->check_user_id,'');
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($change_document->receiver_id,$change_document->creator_id,$change_document->check_user_id,'',$change_document->branch_id);
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleChange\Model\SaleChangeDocumentView(),$change_document),
             get_object_vars($change_document_custom_property_view),

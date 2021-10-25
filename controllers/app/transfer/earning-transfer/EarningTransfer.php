@@ -130,7 +130,7 @@ class EarningTransfer
             $document_action_instance->$action = $value;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($earning_transfer_document->receiver_id,$earning_transfer_document->creator_id,$earning_transfer_document->check_user_id,"");
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($earning_transfer_document->receiver_id,$earning_transfer_document->creator_id,$earning_transfer_document->check_user_id,"",$earning_transfer_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\EarningTransfer\Model\EarningTransferDocumentView(),
             $earning_transfer_document),
             get_object_vars($earning_transfer_document_custom_property_view),

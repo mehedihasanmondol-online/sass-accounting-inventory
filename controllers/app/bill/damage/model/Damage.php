@@ -66,6 +66,7 @@ class DamageDocumentView extends DamageView {
     public $sender_branch_name = "branches.name as sender_branch_name";
     public $sender_branch_address = "branches.address as sender_branch_address";
 
+    public $branch_id = "documents.branch_id";
 
 
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";

@@ -151,7 +151,7 @@ class StockIn
          যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
         */
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($requisition_document->receiver_id,$requisition_document->creator_id,$requisition_document->check_user_id,"");
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($requisition_document->receiver_id,$requisition_document->creator_id,$requisition_document->check_user_id,"",$requisition_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\StockIn\Model\StockInDocumentView(),
             $requisition_document),
             get_object_vars($requisition_document_custom_property_view),

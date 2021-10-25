@@ -55,19 +55,28 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address" value="((branch.address))"/>
                                         </div>
-                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Incharge person">
-                                            <select class="incharge-person-selectize" name="incharge_person" data-default-value="((branch.incharge_person_id))">
-                                                <option value="">Select incharge person</option>
-                                            </select>
-                                        </div>
 
 
+                                        <div class="uk-width-medium-1-2 "></div>
 
                                         <div class="uk-width-medium-1-2 ">
-                                            <input ng-if="branch.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                            <input ng-if="!branch.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
-                                            <label for="user_edit_active" class="inline-label">Active</label>
+                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-width-medium-1-2">
+                                                    <input ng-if="branch.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                    <input ng-if="!branch.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
+                                                    <label for="user_edit_active" class="inline-label">Active</label>
+                                                </div>
+                                                <div class="uk-width-medium-1-2">
+                                                    <input ng-if="branch.banner_switch" type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
+                                                    <input ng-if="!branch.banner_switch" type="checkbox" data-switchery id="banner_switch" name="banner_switch" value="1">
+                                                    <label for="banner_switch" class="inline-label">Banner switch</label>
+                                                </div>
+
+                                            </div>
+
+
                                         </div>
+
                                         <div class="uk-width-medium-1-2">
                                             <input type="hidden" name="contact_number" value="((branch.contact_number))">
                                             <input type="hidden" value="((branch.email))" name="email"/>

@@ -70,6 +70,7 @@ class TransferDocumentView extends TransferView {
 
     public $creator_id = "documents.creator_id";
     public $receiver_id = "documents.receiver_id";
+    public $branch_id = "documents.branch_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
     
     public $sender_branch_name = "branches.name as sender_branch_name";

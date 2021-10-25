@@ -134,7 +134,7 @@ class DeliveryChallan
 
 
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($challan_document->receiver_id,$challan_document->creator_id,$challan_document->check_user_id,$challan_document->sale_person_id,$challan_document->branch_id);
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
 

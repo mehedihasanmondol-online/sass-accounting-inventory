@@ -103,7 +103,7 @@ class SaleDocumentView extends SaleView {
     public $creator_id = "documents.creator_id";
     public $receiver_id = "documents.receiver_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
-
+    public $branch_id = "documents.branch_id";
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
 
@@ -144,6 +144,7 @@ class UndeliveredSaleDocumentView extends Sale {
     public $sale_person_id = "user_sales_records.user_id as sale_person_id";
     public $creator_id = "documents.creator_id";
     public $receiver_id = "documents.receiver_id";
+    public $branch_id = "documents.branch_id";
     public $check_user_id = "";
 
     public function __construct()

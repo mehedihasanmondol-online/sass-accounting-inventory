@@ -29,7 +29,8 @@ trait BranchTrait{
     public $service_notification_cron_date = "";
     public $due_notification_cron_date = "";
     public $incharge_person = "";
-    public $type="";
+    public $type = "";
+    public $banner_switch = "";
 }
 
 class Branch{
@@ -62,8 +63,8 @@ class BranchView extends Branch {
        $this->banner = "branches.banner";
        $this->logo = "branches.logo";
        $this->active = "branches.active";
+       $this->banner_switch = "branches.banner_switch";
        $this->type = "branches.type";
-       $this->incharge_person = "incharge_person_profile.name as incharge_person";
 
     }
 }
@@ -77,8 +78,18 @@ class BranchListView extends Branch {
        $this->name = "branches.name";
        $this->logo = "branches.logo";
        $this->type = "branches.type";
+       $this->active = "branches.active";
        $this->address = "branches.address";
-       $this->incharge_person = "incharge_person_profile.name as incharge_person";
+
+    }
+}
+
+class BranchDocumentView extends Branch {
+    public $banner_image = "branches.banner as banner_image";
+    public function __construct()
+    {
+       $this->name = "branches.name as branch_name";
+       $this->banner_switch = "branches.banner_switch as branch_banner_switch";
 
     }
 }

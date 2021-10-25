@@ -1995,7 +1995,7 @@ altair_documents  = {
 
             Models.get_document($http,$scope,invoice_id,function (data) {
 
-                // console.log(data);
+                console.log(data);
                 let $invoice_template = $('#document_template');
                 let template_ht = $invoice_template.html();
 

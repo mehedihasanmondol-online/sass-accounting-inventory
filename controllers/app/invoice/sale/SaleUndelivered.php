@@ -137,7 +137,7 @@ class SaleUndelivered
             $sale_document->member_id = "U".$sale_document->member_id;
 
         }
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\UndeliveredSaleDocumentView(),$sale_document),get_object_vars($sale_document_custom_property_view),$maintainer_info);
     }

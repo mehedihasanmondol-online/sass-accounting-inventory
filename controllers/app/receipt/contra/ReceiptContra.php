@@ -122,7 +122,7 @@ class ReceiptContra
         }
 
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($contra_document->receiver_id,$contra_document->creator_id,$contra_document->check_user_id,"");
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($contra_document->receiver_id,$contra_document->creator_id,$contra_document->check_user_id,"",$contra_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\ReceiptContra\Model\ReceiptContraDocumentView(),
             $contra_document),
             get_object_vars($contra_document_custom_property_view),

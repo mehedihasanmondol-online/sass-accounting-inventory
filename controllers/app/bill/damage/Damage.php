@@ -132,7 +132,7 @@ class Damage
             $document_action_instance->$action = $value;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($damage_document->receiver_id,$damage_document->creator_id,$damage_document->check_user_id,"");
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($damage_document->receiver_id,$damage_document->creator_id,$damage_document->check_user_id,"",$damage_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Damage\Model\DamageDocumentView(),
             $damage_document),
             get_object_vars($damage_document_custom_property_view),

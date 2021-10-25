@@ -89,6 +89,7 @@ class PurchaseDocumentView extends PurchaseView {
     public $receiver_id = "documents.receiver_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
 
+    public $branch_id = "documents.branch_id";
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
 
