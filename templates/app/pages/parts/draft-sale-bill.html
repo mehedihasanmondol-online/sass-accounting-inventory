@@ -238,8 +238,8 @@
                     <label>Discount</label>
                     <input type="text" class="md-input" name="discount" />
                     <div class="md-btn-group uk-position-top-right discount-type" data-uk-button-radio="{target:'.md-btn'}">
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat">Flat</button>
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button " data-type="percent">Percent</button>
+                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat" style="min-width:auto">{{currency}}</button>
+                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button " data-type="percent" style="min-width: auto;">%</button>
                     </div>
                 </div>
                 <div class="uk-width-medium-1-2">
@@ -590,9 +590,11 @@
                     <label>Discount</label>
                     <input type="text" class="md-input" name="discount" value="{{discount}}"/>
                     <div class="md-btn-group uk-position-top-right discount-type" data-uk-button-radio="{target:'.md-btn'}">
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'flat'}} uk-active {{/ifCond}}" data-type="flat">Flat</button>
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'percent'}} uk-active {{/ifCond}}" data-type="percent">Percent</button>
+                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'flat'}} uk-active {{/ifCond}}" data-type="flat" style="min-width:auto">{{currency}}</button>
+                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'percent'}} uk-active {{/ifCond}}" data-type="percent" style="min-width:auto">%</button>
                     </div>
+
+
                 </div>
 
                 <div class="uk-width-medium-1-2">

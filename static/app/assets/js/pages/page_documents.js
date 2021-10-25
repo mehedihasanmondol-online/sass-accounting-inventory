@@ -1466,6 +1466,7 @@ altair_documents  = {
 
             document_data.total_transport_cost = Number(document_data.total_transport_cost);
             document_data.total_labor_cost = Number(document_data.total_labor_cost);
+            document_data.currency = $scope.root.currency;
             let $document_form_template = $('#document_edit_form_template'),
                 card_height = $document_card.height(),
                 content_height = $document_card.find('.md-card-content').innerHeight(),
