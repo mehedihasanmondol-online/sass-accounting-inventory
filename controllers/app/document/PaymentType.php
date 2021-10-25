@@ -13,7 +13,7 @@ class PaymentType implements DocumentTypeMeta
     {
         $this->set_document_meta("Payment",7,"payment");
 
-        $this->add_document_option("All",22,"all",array());
+        $this->add_document_option("1",22,"all",array());
     }
 
     function set_document_meta($name, $id,$label)
