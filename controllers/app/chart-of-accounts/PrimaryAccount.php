@@ -206,6 +206,7 @@ class PrimaryAccount
 
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->id = $_REQUEST['id'] ?? $this->id;
+        $this->description = $_REQUEST['comment'] ?? $this->description;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->active = 1;
         $this->time = $this->assistant->time->current_time_stamp();

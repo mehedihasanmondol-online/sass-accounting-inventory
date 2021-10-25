@@ -51,5 +51,6 @@ class PrimaryAccountListView extends PrimaryAccount {
         $this->name = "primary_accounts.name";
         $this->business_type_id = "primary_accounts.business_type_id";
         $this->id = "primary_accounts.id";
+        $this->description = "primary_accounts.description";
     }
 }

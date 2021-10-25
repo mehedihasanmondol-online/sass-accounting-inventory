@@ -199,6 +199,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                         Models.request_sender($http,"update","edit_map_source",function (response) {
                             if (response.status){
                                 item_area.find(".account-info .account-name").html(response.data.name);
+                                item_area.find(".account-info .account-comment").html(response.data.description);
                                 item_area.find(".account-info").data("account_info",response.data);
                                 // item_area.find(".account-info .account-comment").html(response.data.comment);
                                 Models.notify("Changed has been saved");

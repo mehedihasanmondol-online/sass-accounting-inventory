@@ -246,6 +246,7 @@ class SecondaryAccount
 
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->id = $_REQUEST['id'] ?? $this->id;
+        $this->description = $_REQUEST['comment'] ?? $this->description;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->primary_account_id = $_REQUEST['parent_id'] ?? $this->primary_account_id;
         $this->parent_id = $this->primary_account_id;

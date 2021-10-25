@@ -212,6 +212,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         let account_id = item_area.attr("data-grand-child-id");
 
                         let account_info = item_area.find(".account-info").data("account_info");
+                        console.log(account_info);
                         let template = $(".account-type-edit-content").html();
                         if (template !== undefined){
                             let output = Models.compiler(template,account_info);
@@ -370,6 +371,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                     Models.request_sender($http,"update","edit_map_source",function (response) {
                         if (response.status){
                             item_area.find(".account-info .account-name").html(response.data.name);
+                            item_area.find(".account-info .account-comment").html(response.data.description);
                             item_area.find(".account-info").data("account_info",response.data);
                             Models.notify("Changed has been saved");
                             $(".edit-account-source-form .edit-cancel-button").click();

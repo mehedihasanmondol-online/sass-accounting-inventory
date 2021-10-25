@@ -46,6 +46,7 @@ class SecondaryAccountView extends SecondaryAccount {
         $this->id = "secondary_accounts.id";
         $this->business_type_id = "secondary_accounts.business_type_id";
         $this->primary_account_id = "secondary_accounts.primary_account_id";
+        $this->description = "secondary_accounts.description";
 
     }
 }
@@ -61,6 +62,7 @@ class SecondaryAccountListView extends SecondaryAccount {
         $this->business_type_id = "secondary_accounts.business_type_id";
         $this->primary_account_id = "secondary_accounts.primary_account_id";
         $this->id = "secondary_accounts.id";
+        $this->description = "secondary_accounts.description";
     }
 }
 
@@ -75,5 +77,6 @@ class SecondaryAccountListDefaultMapView extends SecondaryAccount {
         $this->business_type_id = "secondary_accounts.business_type_id";
         $this->primary_account_id = "secondary_accounts.primary_account_id";
         $this->id = "secondary_accounts.id";
+        $this->description = "secondary_accounts.description";
     }
 }

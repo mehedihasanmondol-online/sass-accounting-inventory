@@ -492,6 +492,7 @@ class AccountHead
 
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->id = $_REQUEST['id'] ?? $this->id;
+        $this->description = $_REQUEST['comment'] ?? $this->description;
         $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
         $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
         $this->bank_type = $_REQUEST['bank_type'] ?? $this->bank_type;
