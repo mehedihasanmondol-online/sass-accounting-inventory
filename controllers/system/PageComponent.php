@@ -118,6 +118,21 @@ class PageComponent
                 }
             }
         }
+        $menus = (new Menu($this->assistant->crud->connection))->menus();
+        if ( !(new Menu($this->assistant->crud->connection))->is_link_permitted('invoice/draft',$menus) ){
+            $permissions['clone'] = 0;
+        }
+        if ( !(new Menu($this->assistant->crud->connection))->is_link_permitted('bill/return',$menus) ){
+            $permissions['return'] = 0;
+        }
+        if ( !(new Menu($this->assistant->crud->connection))->is_link_permitted('invoice/challan',$menus) ){
+            $permissions['delivery'] = 0;
+        }
+        if ( !(new Menu($this->assistant->crud->connection))->is_link_permitted('invoice/cancel',$menus) ){
+            $permissions['cancel'] = 0;
+        }
+
+
 
         return $permissions;
     }

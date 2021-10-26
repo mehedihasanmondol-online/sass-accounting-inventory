@@ -107,7 +107,7 @@ class Branch
 
     function branches($type="branch"){
         $debugger_instance = new Debugger();
-        $client_instance = new Client();
+        $client_instance = $this->assistant->client;
 
         try{
             $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
@@ -160,16 +160,16 @@ class Branch
 
     function all_type_branches(){
         $debugger_instance = new Debugger();
-        $client_instance = new Client();
+        $client_instance = $this->assistant->client;
 
         try{
-            $sql = "left join profiles as incharge_person_profile on incharge_person_profile.user_id = branches.incharge_person 
-                 where branches.active != :active";
+            $sql = " where branches.active != :active";
             $sql_data = array(
                 ":active" => 2,
             );
 
             $logged_user_type = $client_instance->logged_user_type();
+
 
             if ($logged_user_type and $logged_user_type == "admin"){
                 $access_instance = new Access($this->assistant->crud->connection);
@@ -212,6 +212,7 @@ class Branch
     public function get_branches($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+
         $search_keyword = $requirement['search_keyword'] ?? '';
         $type = $requirement['type'] ?? '';
         $branch_ids = $requirement['branch_ids'] ?? '';
@@ -238,6 +239,21 @@ class Branch
         }
 
         if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and branches.branch_id in($join_branch_ids) ";
+        }
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+
+        if ($logged_user_type and $logged_user_type == "admin"){
+            $access_instance = new Access($this->assistant->crud->connection);
+            $user_id = $this->assistant->client->logged_user_id();
+
+            $permission_branches = $access_instance->get_accesses($user_id,"permission_branch","admin");
+            $branch_ids = array();
+            foreach ($permission_branches as $branch){
+                $branch_ids[] = $branch['value'];
+            }
             $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
             $sql .= " and branches.branch_id in($join_branch_ids) ";
         }

@@ -258,14 +258,19 @@ altair_documents  = {
                             default_due_day: default_due_day,
                             discount_permission:Models.permission_of_part("invoice_discount",$scope.root),
                             invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
-                            // last_note:Models.last_invoice_value($scope.root,"note"),
-                            // last_remarks:Models.last_invoice_value($scope.root,"remarks"),
+                            invoice_draft_switch:Models.menu_permission('invoice/draft',$rootScope)
 
                         });
                     }
                     else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage"  || $scope.document_sub_type === "contra" || $scope.document_sub_type === "earning-transfer" || $scope.doc_type === "requisition"){
                         Object.assign(context,{
                             branch_id: Models.logged_branch_id($rootScope),
+
+                        });
+                    }
+                    else if ($scope.document_sub_type === "stock-in" ){
+                        Object.assign(context,{
+                            draft_switch:Models.menu_permission('requisition/stock-in',$rootScope)
 
                         });
                     }
@@ -1996,7 +2001,6 @@ altair_documents  = {
 
             Models.get_document($http,$scope,invoice_id,function (data) {
 
-                console.log(data);
                 let $invoice_template = $('#document_template');
                 let template_ht = $invoice_template.html();
 

@@ -387,7 +387,9 @@
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn md-btn-primary" data-button-name="save" data-uk-tooltip="" title="Ctrl+S">Save</button>
                     {{#ifCond document_type_option '==' 'stock-in'}}
+                    {{#if draft_switch}}
                     <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save_draft" >Save draft</button>
+                    {{/if}}
                     {{/ifCond}}
 
                     <button type="reset" class="md-btn md-btn-flat">Cancel</button>

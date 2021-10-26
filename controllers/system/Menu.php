@@ -14,6 +14,7 @@ class Menu
         $this->assistant = new CommonAssistant($connection);
 
     }
+
     function menus(){
         $list = array(
 
@@ -1648,6 +1649,26 @@ class Menu
         return $list;
     }
 
+    function is_link_permitted($url,$menus=array()){
+        $result = false;
+        if (!$menus){
+            $menus = $this->menus();
+        }
+        $link_info = (new ArrayAction())->filter_in_array( $menus,array('link' => $url),false );
+        if ($link_info){
+            $result = true;
+            if ($this->assistant->client->logged_user_type() == 'admin'){
+                $access = new Access($this->assistant->crud->connection);
+                $access->update_properties($this->assistant->client->logged_user_id(),'access_menu','admin',$link_info['id']);
+
+                if ($access->active == 0){
+                    $result = false;
+                }
+            }
+
+        }
+        return $result;
+    }
     function estimated_access_menus($type){
         $menus = $this->menus();
         $array_instance = new ArrayAction();
