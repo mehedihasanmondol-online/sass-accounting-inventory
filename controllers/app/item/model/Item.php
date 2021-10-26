@@ -121,6 +121,7 @@ class ItemStockValueView extends Item{
     public $group_name = "group_tag.tag as group_name";
     public $category_name = "category_tag.tag as category_name";
     public $total_stock = "sum(branch_items.stock) as total_stock";
+    public $total_assigned = "count(branch_items.id) as total_assigned";
     public $stock_value = "sum(
     (
     select sum(d.stock * d.rate) as stock_value from document_base_stocks as d  where d.stock > '0' and d.branch_item_id = branch_items.branch_item_id group by d.branch_item_id 

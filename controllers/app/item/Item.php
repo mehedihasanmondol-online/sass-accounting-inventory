@@ -267,7 +267,7 @@ class Item
             $sql_data[':group_id'] = $group;
         }
 
-        $sql .= " group by items.item_id ";
+        $sql .= "  group by items.item_id having total_assigned > 0";
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

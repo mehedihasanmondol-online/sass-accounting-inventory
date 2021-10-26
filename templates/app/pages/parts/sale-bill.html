@@ -1000,7 +1000,14 @@
             <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
                 <div class="uk-width-medium-8-10">
                     <div class="uk-input-group">
-                        <span class="uk-input-group-addon">To:</span>
+                        <span class="uk-input-group-addon">
+                            {{#ifCond document_type '==' 'invoice'}}
+                            To
+                            {{/ifCond}}
+                            {{#ifCond document_type '==' 'bill'}}
+                            From
+                            {{/ifCond}}
+                            :</span>
                         <div>
                             <select class="user-selector" name="receiver_id">
                                 {{#ifCond document_type '==' 'invoice'}}

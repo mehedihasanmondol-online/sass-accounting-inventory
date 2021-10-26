@@ -313,6 +313,18 @@ class Branch
         $activity_instance->link = "branch/".$this->type."/".$this->member_id;
         $activity_instance->create();
     }
+    public function save_access_if_admin(){
+        if ($this->assistant->client->logged_user_type() == "admin"){
+            $access_instance = new Access($this->assistant->crud->connection);
+            $access_instance->user_id = $this->assistant->client->logged_user_id();
+            $access_instance->type = "permission_branch";
+            $access_instance->type_option = "admin";
+            $access_instance->active = 1;
+            $access_instance->value = $this->branch_id;
+            $access_instance->add();
+        }
+        return true;
+    }
 
 
 
@@ -340,6 +352,7 @@ class Branch
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
 
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -361,6 +374,7 @@ class Branch
                 //save branch
                 $this->assistant->crud->creator("branches",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
+                $this->save_access_if_admin();
                 //save activity
                 $this->save_activity("add");
 
