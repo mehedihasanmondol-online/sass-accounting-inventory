@@ -52,6 +52,10 @@ class DashboardCashFlow
             $this->transaction_method = "cash_equivalent";
             $this->branch_ids = array();
 
+            $logged_user_type = $this->assistant->client->logged_user_type();
+            if ($logged_user_type and $logged_user_type == "admin"){
+                $this->branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+            }
 
             $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
 

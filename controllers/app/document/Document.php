@@ -52,9 +52,20 @@ class Document
         $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentDashboardView());
 
         $sql = " left join profiles on profiles.user_id = documents.creator_id 
-        where documents.active != :delete and date(documents.time) = :date and $data_table->like_sql 
-         $data_table->order_sql
+        where documents.active != :delete and date(documents.time) = :date 
          ";
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type and $logged_user_type == "admin"){
+            $branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and documents.branch_id in($join_branch_ids) ";
+        }
+
+        $sql .= " and $data_table->like_sql 
+         $data_table->order_sql ";
+
+
         $data = array(
             ":delete" => 2,
             ":date" => date('Y-m-d'),

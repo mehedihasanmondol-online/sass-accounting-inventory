@@ -829,7 +829,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     }
                 },
                 onChange:function (value,instance) {
-                    if (basic_info.logged_branch_id !== value){
+                    if ($rootScope.basic_info.logged_branch_id !== value){
                         if (value !== ""){
                             Models.request_sender($http,"other","activate_branch",function (response) {
                                 if (response.status){

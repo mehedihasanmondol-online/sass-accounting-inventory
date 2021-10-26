@@ -322,6 +322,13 @@ class Sale
             ":delete" => 2,
             ":date" => date("Y-m-d"),
         );
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type and $logged_user_type == "admin"){
+            $branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and documents.branch_id in($join_branch_ids) ";
+        }
+
 
         return $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
     }

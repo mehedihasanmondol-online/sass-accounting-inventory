@@ -66,6 +66,18 @@ class Access
 
 
     }
+    public function my_permitted_branches(){
+        $branch_ids = array();
+        $access_instance = new Access($this->assistant->crud->connection);
+        $user_id = $this->assistant->client->logged_user_id();
+
+        $permission_branches = $access_instance->get_accesses($user_id,"permission_branch","admin");
+
+        foreach ($permission_branches as $branch){
+            $branch_ids[] = $branch['value'];
+        }
+        return $branch_ids;
+    }
 
     public function get_access_values($user_id,$type,$type_option,$values){
         $join_values = $this->assistant->crud->sql_in_maker($values);
