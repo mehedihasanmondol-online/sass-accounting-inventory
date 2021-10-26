@@ -1,10 +1,13 @@
 //Chart of accounts
 app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.business_type_id = $routeParams.id;
-
+    $scope.settings_switch = 0;
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
+                if (Models.permission_of_part('chart_of_accounts_settings',$rootScope)){
+                    $scope.settings_switch = 1;
+                }
                 if ($scope.business_type_id !== undefined){
                     $("#page_content").on("click",".add-new-account-button",function (e) {
                         e.preventDefault();

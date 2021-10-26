@@ -1115,7 +1115,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1

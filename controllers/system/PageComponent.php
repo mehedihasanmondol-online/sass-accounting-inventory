@@ -37,6 +37,13 @@ class PageComponent
                 "parent_id" => 0,
                 "label" => "reset_device_information"
             ),
+            array(
+                "name" => "Chart of accounts settings",
+                "id" => 3,
+                "parent_id" => 0,
+                "label" => "chart_of_accounts_settings"
+            ),
+
 
         );
 
