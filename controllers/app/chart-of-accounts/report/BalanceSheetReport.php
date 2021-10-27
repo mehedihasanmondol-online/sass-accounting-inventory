@@ -391,6 +391,17 @@ class BalanceSheetReport
                         "Date range",$debugger->date_range_string
                     ));
 
+                    $excel_rows[] = array("simple_row" => "");
+                    $excel_rows[] = array("general_row" => array(
+                        "Bank and cash","","To be received","","To be paid out","",""
+                    ));
+
+                    $excel_rows[] = array("general_row" => array(
+                        $equation_data['bank_cash']['amount'],"+",$equation_data['account_receivable']['amount'],"-",$equation_data['account_payable']['amount'],"=",$equation_data['net']
+                    ));
+                    $excel_rows[] = array("simple_row" => "");
+
+
                     $excel_rows[] = array("simple_row" => "Summery");
                     $excel_rows[] = array("simple_row" => "");
 
