@@ -88,7 +88,7 @@ class TrialBalanceReport
         return $amount;
     }
 
-    public function get_report(){
+    public function get_report($export=false){
         $debugger = new Debugger();
         try{
 
@@ -122,6 +122,7 @@ class TrialBalanceReport
             foreach ($primary_accounts as $p_index => $primary_account){
                 $total_primary_debit = 0;
                 $total_primary_credit = 0;
+                $primary_accounts[$p_index]['items'] = array();
 
                 foreach ($array_instance->query_in_array($secondary_accounts,array("primary_account_id" => $primary_account['id']),true) as $s_index => $secondary_account){
 
@@ -172,6 +173,97 @@ class TrialBalanceReport
             $debugger->add_property('branch_id',$_REQUEST['branch_id']);
 
             $debugger->data = $primary_accounts;
+
+            $string_instance = new StringAction();
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_property();
+            $company_name = $setting_instance->company_name;
+            $report_info = "<h4>$company_name</h4>";
+            $report_info_array = array($company_name);
+            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00"));
+
+
+            if ($this->branch_ids){
+                $branch_instance = new Branch($this->assistant->crud->connection);
+                $branch_instance->update_properties($this->branch_ids[0]);
+                $report_info .= "<p>".$string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+                $report_info_array[] = $string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+            }
+            else{
+                $report_info .= "<p>Branch: All";
+                $report_info_array[] = "Branch: All";
+            }
+
+            $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
+            $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+
+
+
+            $debugger->add_property('report_info',$report_info);
+
+            if ($export){
+                $excel_rows = array();
+                if ($debugger->data){
+                    $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
+                    $report_title = "Balance sheet";
+
+                    $excel_rows[] = array("simple_row" => $report_title." report");
+                    $excel_rows[] = array("general_row" => array(
+                        "Date range",$debugger->date_range_string
+                    ));
+
+                    $excel_rows[] = array("simple_row" => "");
+
+                    $excel_rows[] = array("simple_row" => "");
+
+                    $excel_rows[] = array("general_row" => array(
+                        "ACCOUNTS","DEBIT","CREDIT"
+                    ));
+
+                    foreach ($debugger->data as $primary_item){
+                        $excel_rows[] = array("simple_row" => '');
+
+                        $excel_rows[] = array("simple_row" => $primary_item['name']);
+
+
+                        foreach ($primary_item['items'] as $group_item){
+                            $excel_rows[] = array("general_row" => array(
+                                $group_item['name'],$group_item['debit'],$group_item['credit']
+                            ));
+                        }
+                        $excel_rows[] = array("general_row" => array(
+                            "Total ".$primary_item['name'],$primary_item['total_debit'],$primary_item['total_credit']
+                        ));
+
+                    }
+
+                    $excel_rows[] = array("general_row" => array(
+                        "Total for all accounts",$debugger->total_debit,$debugger->total_credit
+                    ));
+
+                    $excel_rows[] = array("simple_row" => "");
+                    $excel_rows[] = array("simple_row" => "Report generate on ".$this->assistant->time->current_time_stamp());
+
+
+                    try{
+                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,$report_title);
+                        if ($result->status){
+                            $debugger = $result;
+
+                        }
+
+                    }catch (Exception $exception){
+                        $debugger->add_error($exception->getMessage());
+                    }
+                }
+                else{
+                    $debugger->add_message("Data not found");
+                }
+            }
+
+            if (!$debugger->issue_found()){
+                $debugger->status = 1;
+            }
 
             $debugger->status = 1;
 
