@@ -14,6 +14,11 @@ class PWAConfiguration
     public $background_color = "";
     public $image = "";
     public $before_image = "";
+
+    public function required_file_create(){
+        $file_action = new FileAction();
+        $file_action->folder_maker(PROJECT_ROOT."initializer/pwa-config");
+    }
     public function make(){
         $debugger_instance = new Debugger();
         try{
@@ -59,6 +64,8 @@ class PWAConfiguration
             $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.png';
 
             $_GET['dynamicPart'] = '';
+
+            $this->required_file_create();
 
             PWAssist::saveParameters();
             PWAssist::createIcons();
