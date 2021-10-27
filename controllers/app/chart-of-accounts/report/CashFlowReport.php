@@ -88,7 +88,7 @@ class CashFlowReport
         return $amount;
     }
 
-    public function get_report($export){
+    public function get_report($export=false){
         $debugger = new Debugger();
         try{
 
