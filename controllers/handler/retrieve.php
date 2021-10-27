@@ -171,9 +171,9 @@
             $request_instance = new CronReport();
             return $request_instance->cron_status($type)->conclusion();
         }
-        function profit_and_loss_report_data(){
+        function profit_and_loss_report_data($export=false){
             $request_instance = new ProfitLossReport();
-            return $request_instance->get_report()->conclusion();
+            return $request_instance->get_report($export)->conclusion();
         }
 
         function ending_balance_dates(){
@@ -198,13 +198,13 @@
             return $result->conclusion();
         }
 
-        function trial_balance_report_data(){
+        function trial_balance_report_data($export=false){
             $request_instance = new TrialBalanceReport();
-            return $request_instance->get_report()->conclusion();
+            return $request_instance->get_report($export)->conclusion();
         }
-        function balance_sheet_report_data(){
+        function balance_sheet_report_data($export=false){
             $request_instance = new BalanceSheetReport();
-            return $request_instance->get_report()->conclusion();
+            return $request_instance->get_report($export)->conclusion();
         }
 
 

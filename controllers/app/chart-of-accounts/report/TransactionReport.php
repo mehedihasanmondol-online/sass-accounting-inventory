@@ -255,7 +255,7 @@ class TransactionReport
                 $excel_rows = array();
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
-                    $report_title = "Transaction report";
+                    $report_title = "Transaction";
 
                     $excel_rows[] = array("simple_row" => $report_title." report");
                     $excel_rows[] = array("general_row" => array(
