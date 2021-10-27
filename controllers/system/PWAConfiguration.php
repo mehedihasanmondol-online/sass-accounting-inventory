@@ -18,6 +18,7 @@ class PWAConfiguration
     public function required_file_create(){
         $file_action = new FileAction();
         $file_action->folder_maker(PROJECT_ROOT."initializer/pwa-config");
+        file_put_contents(PROJECT_ROOT."initializer/pwa-config/pwa_config.xml", '');
     }
     public function make(){
         $debugger_instance = new Debugger();
@@ -32,10 +33,10 @@ class PWAConfiguration
             $this->form_data_collection();
 
 
-            $image_upload = $this->save_images();
-            if (!$image_upload->status){
-                $debugger_instance->merge_issues_from_other($image_upload);
-            }
+//            $image_upload = $this->save_images();
+//            if (!$image_upload->status){
+//                $debugger_instance->merge_issues_from_other($image_upload);
+//            }
 
             $_GET['appName'] = $this->name;
             $_GET['appShortName'] = $this->short_name;
@@ -67,9 +68,9 @@ class PWAConfiguration
 
             $this->required_file_create();
 
-            PWAssist::saveParameters();
-            PWAssist::createIcons();
-            PWAssist::createManifest();
+//            PWAssist::saveParameters();
+//            PWAssist::createIcons();
+//            PWAssist::createManifest();
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
