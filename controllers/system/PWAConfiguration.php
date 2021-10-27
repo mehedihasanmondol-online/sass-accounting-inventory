@@ -18,6 +18,7 @@ class PWAConfiguration
     public function required_file_create(){
         $file_action = new FileAction();
         $file_action->folder_maker("initializer/pwa-config");
+        $file_action->folder_maker("static/app/assets/icons/pwa");
     }
     public function make(){
         $debugger_instance = new Debugger();
