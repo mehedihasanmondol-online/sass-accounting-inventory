@@ -104,7 +104,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                         let other = {
                             form_name:".report-form"
                         };
-                        Models.request_sender($http,"get","stock_report",function (response) {;
+                        Models.request_sender($http,"get","stock_report",function (response) {
                             if (response.status){
                                 Models.file_downloader($http,response,function () {
 

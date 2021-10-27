@@ -42,7 +42,20 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             call_back();
                         },[],other);
                     };
+                    $scope.export_as_excel = function(){
+                        let other = {
+                            form_name:".report-form"
+                        };
+                        Models.request_sender($http,"get","transactions_report",function (response) {
+                            console.log(response)
+                            if (response.status){
+                                Models.file_downloader($http,response,function () {
 
+                                });
+                            }
+                        },[true],other);
+
+                    };
                     Models.request_sender($http,"get","ending_balance_dates",function (response) {
                         if (response.status) {
                             $scope.start_date = response.data.start_date;

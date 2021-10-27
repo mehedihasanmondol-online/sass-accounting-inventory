@@ -82,12 +82,12 @@ class StockReport
             if ($this->branch_id){
                 $branch_instance = new Branch($this->assistant->crud->connection);
                 $branch_instance->update_properties($this->branch_id);
-                $report_info .= "<p>Delivery center: ".$branch_instance->name;
-                $report_info_array[] = "Delivery center: ".$branch_instance->name;
+                $report_info .= "<p>".$string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+                $report_info_array[] = $string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
             }
             else{
-                $report_info .= "<p>Delivery center: All";
-                $report_info_array[] = "Delivery center: All";
+                $report_info .= "<p>Branch: All";
+                $report_info_array[] = "Branch: All";
             }
             $tag_ids = array($this->group,$this->brand,$this->category);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);

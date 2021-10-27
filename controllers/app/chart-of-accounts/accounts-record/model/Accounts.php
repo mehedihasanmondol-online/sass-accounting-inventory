@@ -81,6 +81,7 @@ class AccountsReportView extends Accounts {
     public $secondary_account_name = "secondary_accounts.name as secondary_account_name";
     public $account_head_name = "accounts_heads.name as account_head_name";
     public $document_type = "documents.type as document_type";
+    public $document_member_id = "documents.member_id as document_member_id";
     public $document_type_option = "documents.type_option as document_type_option";
     public function __construct()
     {

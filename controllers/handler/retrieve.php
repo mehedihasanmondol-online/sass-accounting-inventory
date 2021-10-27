@@ -692,8 +692,8 @@
             $request_instance->update_properties($id);
             return $request_instance->get_secondary_account();
         }
-        function transactions_report(){
-            return (new TransactionReport())->get_report()->conclusion();
+        function transactions_report($export=false){
+            return (new TransactionReport())->get_report($export)->conclusion();
         }
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();

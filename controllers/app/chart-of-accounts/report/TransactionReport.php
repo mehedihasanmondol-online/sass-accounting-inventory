@@ -98,7 +98,7 @@ class TransactionReport
         return true;
     }
 
-    public function get_report(){
+    public function get_report($export=false){
         $debugger = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
@@ -217,8 +217,120 @@ class TransactionReport
                 }
             }
 
+            $string_instance = new StringAction();
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_property();
+            $company_name = $setting_instance->company_name;
+            $report_info = "<h4>$company_name</h4>";
+            $report_info_array = array($company_name);
+            $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00"));
+
+
+            if ($this->branch_ids){
+                $branch_instance = new Branch($this->assistant->crud->connection);
+                $branch_instance->update_properties($this->branch_ids[0]);
+                $report_info .= "<p>".$string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+                $report_info_array[] = $string_instance->readable_text($branch_instance->type).": ".$branch_instance->name;
+            }
+            else{
+                $report_info .= "<p>Branch: All";
+                $report_info_array[] = "Branch: All";
+            }
+
+            $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
+            $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            if ($this->source_ids){
+                $profile_instance->update_properties($this->source_ids[0]);
+
+                $report_info .= "<p>Contact: ".$profile_instance->name;
+                $report_info_array[] = "Contact: ".$profile_instance->name;
+            }
+
+            $debugger->add_property('report_info',$report_info);
+            
             $debugger->data = $arranged_data;
-            $debugger->status = 1;
+            if ($export){
+                $excel_rows = array();
+                if ($debugger->data){
+                    $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
+                    $report_title = "Transaction report";
+
+                    $excel_rows[] = array("simple_row" => $report_title." report");
+                    $excel_rows[] = array("general_row" => array(
+                        "Date range",$debugger->date_range_string
+                    ));
+                    foreach ($arranged_data as $item){
+                        $excel_rows[] = array("simple_row" => '');
+
+                        $excel_rows[] = array("simple_row" => $item['account_name']);
+                        $excel_rows[] = array("simple_row" => $item['path']);
+                        $excel_rows[] = array(
+                            "general_row" => array(
+                                "Starting balance" , $item['starting_balance']
+                            )
+                        );
+                        $rows = array();
+                        foreach ($item['rows'] as $entry){
+                            $debit = "";
+                            $credit = "";
+                            if ($entry['transaction_type'] == "debit"){
+                                $debit = $entry['amount'];
+                            }
+                            else{
+                                $credit = $entry['amount'];
+                            }
+
+                            $update_entry = array(
+                                "date" => $entry['time'],
+                                "description" => $entry['description'],
+                                "document_id" => $entry['document_member_id'],
+                                "in" => $debit,
+                                "out" => $credit,
+                                "line_balance" => $entry['line_balance'],
+                            );
+
+                            $rows[] = $update_entry;
+
+                        }
+                        $excel_rows[] = $rows;
+                        $excel_rows[] = array("simple_row" => '');
+                        $excel_rows[] = array(
+                            "general_row" => array(
+                                "Totals and Ending Balance" , $item['ending_balance']
+                            )
+                        );
+                        $excel_rows[] = array(
+                            "general_row" => array(
+                                "Difference between starting and ending balances" , $item['account_change']
+                            )
+                        );
+                        $excel_rows[] = array("simple_row" => '');
+
+                    }
+                    $excel_rows[] = array("simple_row" => "Report generate on ".$this->assistant->time->current_time_stamp());
+
+
+                    try{
+                        $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,$report_title);
+                        if ($result->status){
+                            $debugger = $result;
+
+                        }
+
+                    }catch (Exception $exception){
+                        $debugger->add_error($exception->getMessage());
+                    }
+                }
+                else{
+                    $debugger->add_message("Data not found");
+                }
+            }
+
+            if (!$debugger->issue_found()){
+                $debugger->status = 1;
+            }
 
 
         }catch (Exception $exception){
