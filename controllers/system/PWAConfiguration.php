@@ -17,8 +17,8 @@ class PWAConfiguration
 
     public function required_file_create(){
         $file_action = new FileAction();
-        $file_action->folder_maker(PROJECT_ROOT."initializer/pwa-config");
-        file_put_contents(PROJECT_ROOT."initializer/pwa-config/pwa_config.xml", '');
+        $file_action->folder_maker("initializer/pwa-config");
+//        file_put_contents(PROJECT_ROOT."initializer/pwa-config/pwa_config.xml", '');
     }
     public function make(){
         $debugger_instance = new Debugger();
