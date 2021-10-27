@@ -25,7 +25,9 @@
     },
     "autoload": {
         "classmap": [
-            "../handler/","other/","customization/",
+            "../handler/",
+            "other/",
+            "customization/",
             "../app/",
             "../assistant/",
             "../authentication/",
