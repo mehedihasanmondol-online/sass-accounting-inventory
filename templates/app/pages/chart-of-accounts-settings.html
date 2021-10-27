@@ -199,7 +199,7 @@
             <div class="uk-width-medium-8-10">
                 <ul id="account_tab_{{this.id}}" class="uk-switcher uk-margin">
                     <li>
-                        <div class="uk-grid" data-uk-grid-margin="" style="min-height: 80px">
+                        <div class="uk-grid" data-uk-grid-margin="" style="min-height: 120px">
                             <div class="uk-width-medium-1-10">
                             </div>
                             <div class="uk-width-medium-9-10 account-info">
@@ -220,6 +220,10 @@
                                                 <ul class="uk-nav uk-nav-dropdown">
                                                     <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
                                                     <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
+                                                    {{#if accounts_head_map_id}}
+                                                    <li><a href="#" class='remove-default-map' data-id="{{default_map_id}}"><i class="material-icons">leak_remove</i> Remove Default</a></li>
+                                                    {{/if}}
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -402,5 +406,10 @@
             </div>
         </div>
     </form>
+</script>
+
+<script type="default-map-remover-template" class="default-map-remover-template">
+    <li><a href="#" class='remove-default-map' data-id="{{default_map_id}}"><i class="material-icons">leak_remove</i> Remove Default</a></li>
+
 </script>
 

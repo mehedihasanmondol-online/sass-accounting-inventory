@@ -70,6 +70,18 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             Models.add_action(response);
                             let secondary_element = $(that).closest('.sub-category').find(".grand-child").removeClass('default-map');
                             $(that).closest(".grand-child").addClass('default-map');
+                            let dropdown = $(that).closest(".grand-child").find('.uk-dropdown');
+                            if (dropdown.find(".remove-default-map").length){
+                                dropdown.find(".remove-default-map").attr('data-id',response.id);
+                            }
+                            else{
+                                let template = $(".default-map-remover-template").html();
+                                if (template !== undefined){
+                                    dropdown.find(".uk-nav-dropdown").append(Models.compiler(template,{
+                                        default_map_id:response.id
+                                    }));
+                                }
+                            }
                         }
                     },[],{
                         data:{
@@ -270,6 +282,20 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                     item_area.removeClass("active");
                     item_area.find(".edit-content-area").empty()
                 });
+                $("#page_content").on("click",".remove-default-map",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let map_id = $(this).attr("data-id");
+                    let that = $(this);
+
+                    Models.request_sender($http,"other","remove_default_map",function (response) {
+                        if (response.status){
+                            that.closest(".grand-child").removeClass("default-map");
+                            that.closest("li").remove();
+                        }
+                    },["'"+map_id+"'"]);
+                });
+
 
 
                 $("#page_content").on("click","#add_type",function (e) {
@@ -597,12 +623,13 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                                             }
 
                                                                             let default_map = false;
-
-                                                                            if (Models.filter_in_array(available_default_maps,{account_id:account.id})){
+                                                                            let filter_default_map = Models.filter_in_array(available_default_maps,{account_id:account.id});
+                                                                            if (filter_default_map){
                                                                                 default_map = true;
                                                                             }
 
                                                                             account.accounts_head_map_id = default_map;
+                                                                            account.default_map_id = filter_default_map ? filter_default_map.default_map_id : 0;
 
                                                                         }
 

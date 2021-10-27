@@ -197,4 +197,20 @@ class AccountsDefaultMap
         }
         return $result;
     }
+    public function remove_default_map($map_id){
+        $debugger = new Debugger();
+
+        try{
+            $result = $this->assistant->crud->deleter("accounts_default_map","where id = :id",array(
+                ":id" => $map_id
+            ));
+            if ($result){
+                $debugger->status = 1;
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
 }

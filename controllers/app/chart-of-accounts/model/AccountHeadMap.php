@@ -55,6 +55,7 @@ class AccountHeadMapView extends AccountHeadMap {
 
 class AccountHeadMapListView extends AccountHeadMap {
     public $default_map = "accounts_default_map.accounts_head_map_id";
+    public $default_map_id = "accounts_default_map.id as default_map_id";
     public function __construct()
     {
         $this->id = "accounts_head_map.id";

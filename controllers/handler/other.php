@@ -657,6 +657,9 @@ class other{
         $debugger->add_message('reset done');
         return $debugger->conclusion();
     }
+    function remove_default_map($map_id){
+        return (new AccountsDefaultMap())->remove_default_map($map_id)->conclusion();
+    }
 
     function document_type_options(){
         $debugger = new Debugger();
