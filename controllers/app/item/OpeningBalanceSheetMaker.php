@@ -49,7 +49,7 @@ class OpeningBalanceSheetMaker extends BranchItem
 
             $backup_url = PROJECT_ROOT.'initializer/items-opening-balance-importer.xlsx';
             if (!(new FileAction())->file_deleter($backup_url)){
-                $return_object['errors'][] = "Before file not deleted";
+                $debugger->add_error("Before file not deleted");
             }
 
             $wExcel->writeToFile($backup_url);
