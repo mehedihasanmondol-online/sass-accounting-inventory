@@ -1,11 +1,12 @@
 <div id="page_content_inner" ng-controller="cash_flow_report">
     <h3 class="uk-margin-bottom"> Cash flow report
-        <a ng-if="logged_user_type == 'system_designer'" href="cash-flow-template-adjustment" data-uk-tooltip="" title="Balance sheet template adjustment"><i class="material-icons md-icon">settings_input_svideo</i> </a>
-        <div class="uk-button-dropdown uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+        <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
             <button class="md-btn"><i class="material-icons">get_app</i></button>
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav uk-nav-dropdown">
-                    <li>CSV</li>
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
                 </ul>
             </div>
         </div>

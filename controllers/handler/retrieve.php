@@ -734,8 +734,8 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
-        function cash_flow_report_data(){
-            return (new CashFlowReport())->get_report()->conclusion();
+        function cash_flow_report_data($export=false){
+            return (new CashFlowReport())->get_report($export)->conclusion();
         }
 
         function get_accounts_mask_list($business_type_id){

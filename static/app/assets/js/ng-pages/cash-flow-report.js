@@ -78,6 +78,19 @@ app.register.controller("cash_flow_report",['$scope','$http','$rootScope','servi
                             });
                         },[],other);
                     };
+                    $scope.export_as_excel = function(){
+                        let other = {
+                            form_name:".report-form"
+                        };
+                        Models.request_sender($http,"get","cash_flow_report_data",function (response) {
+                            if (response.status){
+                                Models.file_downloader($http,response,function () {
+
+                                });
+                            }
+                        },[true],other);
+
+                    };
                     $scope.start_date = moment().format("YYYY-MM-DD");
                     $scope.end_date = $scope.start_date;
 
