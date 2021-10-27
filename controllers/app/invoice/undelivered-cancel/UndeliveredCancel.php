@@ -53,9 +53,7 @@ class UndeliveredCancel
         left join documents as invoice_document on invoice_document.document_id = invoice_sales.document_id 
         
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
-        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         where documents.active != :delete ";
         $data = array(
             ":delete" => 2,

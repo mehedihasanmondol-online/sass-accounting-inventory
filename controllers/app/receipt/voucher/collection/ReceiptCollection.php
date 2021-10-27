@@ -168,7 +168,8 @@ class ReceiptCollection
         $columns = $this->assistant->crud->columns_by_model(new App\Voucher\Model\VoucherBasicView());
 
         $sql = "left join documents on documents.document_id = receipts.document_id ";
-        $sql .= "left join profiles on profiles.user_id = documents.receiver_id ";
+        $sql .= "left join profiles on profiles.user_id = documents.receiver_id 
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  ";
         $sql .= " where documents.active != :delete  and documents.type_option = :type_option ";
 
         $data = array(

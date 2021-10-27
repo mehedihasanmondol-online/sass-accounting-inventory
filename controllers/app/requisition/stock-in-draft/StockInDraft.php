@@ -162,7 +162,8 @@ class StockInDraft extends StockIn
 
         $columns = $this->assistant->crud->columns_by_model(new App\StockInDraft\Model\StockInDraftBasicView());
 
-        $sql = "left join documents on documents.document_id = requisition_drafts.document_id ";
+        $sql = "left join documents on documents.document_id = requisition_drafts.document_id 
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  ";
 
         $sql .= "left join documents as receive_document on receive_document.document_id = requisition_drafts.receive_document_id 
         left join branches as receive_branch on requisition_drafts.receive_branch_id = receive_branch.branch_id 

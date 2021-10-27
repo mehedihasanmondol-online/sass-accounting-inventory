@@ -21,16 +21,13 @@
     </div>
     <div class="md-list-outside-inner">
         <ul class="md-list md-list-outside documents_list">
-            <li ng-repeat="document in rows" data-uk-tooltip="" title="((document.memo_number | if : 'Memo:'+document.memo_number : undefined : '')) ((document.issue_time | if : 'IDate:'+document.issue_time : undefined : ''))">
+            <li ng-repeat="document in rows">
                 <a href="#" class="md-list-content ((document.type_option | if : 'document-edit' : '21' : '')) ((document.type_option | if : 'document-edit' : '25' : ''))" data-document-id="((document.document_id))" data-id="((document.document_id))" data-document-row-id="((document.id))">
 
                     <span class="md-list-heading uk-text-truncate">((document.member_id))
                         <span class="uk-text-small uk-text-muted">( ((document.doc_time)) )
                         </span>
-                        <div class="uk-display-inline" ng-if="autorization_flag">
-                            <span ng-if="document.authorized!=1" class="uk-badge uk-badge-danger uk-display-inline authorize-status">Unauthorized</span>
-                            <span ng-if="document.authorized==1" class="uk-badge uk-badge-success uk-display-inline authorize-status">Authorized</span>
-                        </div>
+
                         <div class="uk-display-inline" ng-if="document.document_check_switch">
                             <span ng-if="document.check_status==0" class="uk-badge uk-badge-danger uk-display-inline check-status">Audit pending</span>
                             <span ng-if="document.check_status==1" class="uk-badge uk-badge-info uk-display-inline check-status">Verified</span>
@@ -38,11 +35,13 @@
                         </div>
                     </span>
 
-                    <span class="uk-text-small uk-text-muted uk-display-inline" ng-if="document.receiver_name">((document.receiver_name)) , ((document.flag))</span>
-                    <!--                                    <div class="uk-display-inline" ng-if="document.type_option === 'cash_bill' && software_info.required_documents.distribution_bill == 1">-->
-                    <!--                                        <span ng-if="document.distribution_status==0" class="uk-badge uk-badge-danger uk-display-inline distribution-status">Distributional</span>-->
-                    <!--                                        <span ng-if="document.distribution_status==1" class="uk-badge uk-badge-success uk-display-inline distribution-status">Distributed</span>-->
-                    <!--                                    </div>-->
+                    <div class="uk-text-small uk-text-muted uk-display-inline" >
+                        <span ng-if="document.receiver_name">((document.receiver_name))</span>
+                        <span ng-if="document.flag && document.receiver_name"> , </span>
+                        <span ng-if="document.flag">  ((document.flag))</span>
+
+                    </div>
+
 
                     <div class="uk-display-inline" ng-if="document.payment_status_switch">
                         <span ng-if="document.payment_status == '0'" class="uk-badge uk-badge-danger payment-status">Unpaid</span>

@@ -43,7 +43,7 @@ class SaleDraft extends Sale
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleDraft\Model\SaleDraftBasicView());
         $sql = "left join documents on documents.document_id = invoice_draft_sales.document_id 
-        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         where documents.active != :delete  ";
         $data = array(

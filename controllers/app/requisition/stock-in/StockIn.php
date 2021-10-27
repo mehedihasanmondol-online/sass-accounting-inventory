@@ -172,7 +172,8 @@ class StockIn
 
         $columns = $this->assistant->crud->columns_by_model(new App\StockIn\Model\StockInBasicView());
 
-        $sql = "left join documents on documents.document_id = requisitions.document_id ";
+        $sql = "left join documents on documents.document_id = requisitions.document_id 
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  ";
         if ($this->document_type_option_id == 23 || $this->document_type_option_id == 24){
             $columns = $this->assistant->crud->columns_by_model(new App\StockIn\Model\ReceiveBasicView());
             $sql .= "left join branches on branches.branch_id = documents.branch_id ";

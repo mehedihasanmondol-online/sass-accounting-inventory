@@ -154,6 +154,7 @@ class Damage
         $columns = $this->assistant->crud->columns_by_model(new App\Damage\Model\DamageBasicView());
 
         $sql = "left join documents on documents.document_id = bill_damage_outs.document_id 
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         where documents.active != :delete  ";
 
         $data = array(

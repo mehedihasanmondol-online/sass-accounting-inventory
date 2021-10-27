@@ -95,6 +95,7 @@ class PurchaseReturnCustomPropertyView{
 class PurchaseReturnBasicView extends PurchaseReturn {
     public $company_name = "vendor_profile.name as receiver_name";
     public $member_id = "documents.member_id";
+    public $flag = "creator_profile.name as flag";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";

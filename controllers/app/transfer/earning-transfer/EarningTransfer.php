@@ -150,7 +150,8 @@ class EarningTransfer
         }
 
 
-        $sql = "left join documents on documents.document_id = transfer_earnings.document_id ";
+        $sql = "left join documents on documents.document_id = transfer_earnings.document_id 
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  ";
 
         $columns = $this->assistant->crud->columns_by_model(new App\EarningTransfer\Model\EarningTransferBasicView());
         $sql .= "left join branches on branches.branch_id = documents.branch_id 

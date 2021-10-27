@@ -97,6 +97,7 @@ class DamageDocumentCustomPropertyView{
 class DamageBasicView extends Damage {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
+    public $flag = "creator_profile.name as flag";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";
     public $type_option = "documents.type_option";

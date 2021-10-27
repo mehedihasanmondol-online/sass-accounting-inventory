@@ -79,7 +79,7 @@ class PurchaseReturn
 
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturn\Model\PurchaseReturnBasicView());
         $sql = "left join documents on documents.document_id = bill_purchase_returns.document_id 
-        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         left join profiles as vendor_profile on vendor_profile.user_id = documents.receiver_id 
         where documents.active != :delete ";
         $data = array(

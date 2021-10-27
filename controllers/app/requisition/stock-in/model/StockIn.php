@@ -112,6 +112,7 @@ class StockInDocumentCustomPropertyView{
 
 class StockInBasicView extends StockIn {
     public $receiver_name = "receive_branch.name as receiver_name";
+    public $flag = "creator_profile.name as flag";
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";

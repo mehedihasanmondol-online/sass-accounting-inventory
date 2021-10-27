@@ -100,6 +100,7 @@ class VoucherDocumentCustomPropertyView{
 class VoucherBasicView extends Voucher {
     public $member_id = "documents.member_id";
     public $receiver_name = "profiles.name as receiver_name";
+    public $flag = "creator_profile.name as flag";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";

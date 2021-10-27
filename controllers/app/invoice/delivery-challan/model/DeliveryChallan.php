@@ -74,7 +74,7 @@ class DeliveryChallanDocumentView extends DeliveryChallanView {
 
 class DeliveryChallanBasicView extends DeliveryChallan {
     public $company_name = "customer_profile.name as receiver_name";
-    public $sale_person_name = "sale_person_profile.name as flag";
+    public $flag = "creator_profile.name as flag";
     public $member_id = "documents.member_id";
     public $time = "documents.time";
     public $check_status = "documents.check_status";
