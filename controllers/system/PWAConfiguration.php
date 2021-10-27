@@ -32,7 +32,7 @@ class PWAConfiguration
                 $debugger_instance->merge_issues_from_other($image_upload);
             }
 
-            $_GET['appName'] = 'Mahadi hasan';
+            $_GET['appName'] = $this->name;
             $_GET['appShortName'] = $this->short_name;
             $_GET['startUri'] = '/';
             $_GET['startFolder'] = PROJECT_ROOT;
