@@ -25,6 +25,7 @@ class OpeningBalanceSheetMaker extends BranchItem
         try{
 
             $wExcel = new Ellumilel\ExcelWriter();
+            $wExcel->setTmpDir(PROJECT_ROOT."initializer/tmp");
             $wExcel->setAuthor('Digit.care');
 
 
