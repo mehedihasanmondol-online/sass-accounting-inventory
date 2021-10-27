@@ -106,7 +106,9 @@ class AppRenderRequirement
         $this->cron_types = (new CronReport($this->assistant->crud->connection))->cron_types;
 
         $this->access_page_components = (new PageComponent($this->assistant->crud->connection))->get_components();
-        
+
+        $this->main_domain = $this->assistant->client->main_domain();
+        $this->site_protocol = (new Server())->site_protocol();
         return true;
     }
 
