@@ -869,6 +869,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                         }
                     }
+                    else{
+                        if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                            $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
+                        }
+                    }
 
 
 
