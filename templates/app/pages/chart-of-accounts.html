@@ -165,8 +165,11 @@
                     <div class="uk-width-medium-3-10">
                         <span class="account-name">{{this.name}}</span>
                         <br>
-                        <span class="uk-text-muted uk-text-small">{{this.last_transaction}}</span>
-
+                        {{#if last_transaction}}
+                        <span class="uk-text-muted uk-text-small">Last transaction on {{this.last_transaction}}</span>
+                        {{else}}
+                        <span class="uk-text-muted uk-text-small">No transactions for this account</span>
+                        {{/if}}
                     </div>
                     <div class="uk-width-medium-6-10 account-comment">
                         {{this.description}}

@@ -113,6 +113,23 @@ class AccountHeadListMapView extends AccountHead {
 
     }
 }
+class AccountHeadListNormalMapView extends AccountHead {
+    public $document_element_assign = true;
+    public $document_element_id = "case when document_element.id is null then group_element.document_element_id else document_element.document_element_id end as document_element_id ";
+    public $branch_bank_assign = "case when branch_bank_cashes.active then 1 else 0 end as branch_bank_assign ";
+    public $accounts = "case when accounts.id then accounts.time else '' end as last_transaction ";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->bank_type = "accounts_heads.bank_type";
+        $this->id = "accounts_heads.id";
+        $this->description = "accounts_heads.description";
+        $this->business_type_id = "accounts_heads.business_type_id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+        $this->document_element_assign = "case when document_element.id is null and group_element.id is null then 0 else 1 end as document_element_assign ";
+
+    }
+}
 
 class AccountTypesView extends AccountHead {
     public $parent_name = "parent.name as parent_name";
