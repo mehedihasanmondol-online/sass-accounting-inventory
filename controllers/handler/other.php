@@ -555,6 +555,9 @@ class other{
         }
         return $return_object;
     }
+    function accounts_requirement_backup(){
+        return (new ExportAccountsRequirement())->export()->conclusion();
+    }
     function system_normal_reset(){
         $return_object = array(
             "status" => 0,

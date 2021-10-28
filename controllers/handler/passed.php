@@ -76,6 +76,12 @@
 
         }
 
+        function import_chart_of_accounts(){
+            return (new ImportAccountsRequirement())->import()->conclusion();
+
+        }
+
+
         function import_customers(){
             return (new ImportCustomer())->add()->conclusion();
 

@@ -12,6 +12,7 @@ class Connection extends db
     protected $name_of_db;
     protected $name_of_db_user;
     protected $password_of_user;
+    protected $db_engine = "mysql";
     public $connection;
 
     function __construct()
