@@ -823,6 +823,20 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 168,
+                "menu_name" => "Pos",
+                "parent_id" => 95,
+                "link" => "pos",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+
 
 
 

@@ -69,6 +69,7 @@ class PromotionRule
             $result[$index]['sale_quantity'] = $this->assistant->number->amount($item['sale_quantity'],2);
             $result[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
         }
+
         return $result;
     }
 

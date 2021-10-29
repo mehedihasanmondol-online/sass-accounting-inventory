@@ -237,15 +237,7 @@ class Profile
 
     }
 
-    public function settings_by_controller(){
-        $debugger = new Debugger();
-        $default_settings = array(
-            "pos_layout_type" => "grid"
-        );
-        $debugger->data = $default_settings;
-        $debugger->status = 1;
-        return $debugger;
-    }
+
 
 
 }

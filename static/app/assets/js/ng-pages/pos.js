@@ -79,21 +79,21 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 before_item.push(x);
                             }
                         }
-                        Models.request_sender($http,"get","cart_items",function (response) {
-                            for (let item of response.data){
-                                let item_id = item.item_id;
-                                let cart_ob = cookies[item_id];
-                                item.quantity = cart_ob.quantity;
-                                if (item.stock <= 0 && Number(item.stock_trace)){
 
-                                }
-                                else{
+                        Models.request_sender($http,"get","cart_items",function (response) {
+                            for (let branch_item_id of before_item){
+                                let item = Models.filter_in_array(response.data,{branch_item_id:branch_item_id});
+                                if (item){
+                                    let cart_ob = cookies[branch_item_id];
+                                    item.quantity = cart_ob.quantity;
                                     $scope.cart.push(item);
                                 }
-
-
+                                else{
+                                    Cookies.remove(branch_item_id);
+                                }
                             }
-                            // $scope.calculate();
+
+                            $scope.calculate();
                             $scope.items_load_switch = 1;
                             $timeout(function () {
                                 $scope.items_load();
@@ -101,64 +101,64 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         },["'"+before_item+"'"]);
 
-                        // $scope.add_to_cart = function(item_id,$event=0){
-                        //     if ($event){
-                        //         $event.stopImmediatePropagation();
-                        //     }
-                        //     Models.add_to_cart($rootScope,$scope, item_id);
-                        //     // console.log($scope.products);
-                        // };
-                        // $scope.delete_cart_item = function($index,item_id){
-                        //     $scope.cart.splice($index, 1);
-                        //     Cookies.remove(item_id);
-                        //     $scope.calculate();
-                        // };
-                        // $scope.left_to_cart = function(item_id,$event){
-                        //     $event.stopImmediatePropagation();
-                        //     let index = Models.index_number($scope.cart,"item_id",item_id);
-                        //     let item = $scope.cart[index];
-                        //     let before_quantity = item.quantity;
-                        //     let net_quantity = Number(before_quantity)-1;
-                        //     if(net_quantity > 0 ){
-                        //         Models.add_to_cart($rootScope,$scope, item_id,net_quantity,true);
-                        //     }
-                        //     else{
-                        //         $scope.delete_cart_item(index,item_id);
-                        //     }
-                        //
-                        // };
-                        //
-                        //
-                        // $scope.total_amount = 0;
-                        // $scope.total_item = 0;
-                        // $scope.calculate = function(){
-                        //     let cart_items = $scope.cart;
-                        //     let calculation = Models.invoice_bill_calculation($scope,true,cart_items);
-                        //     let calculate_data = calculation.calculation();
-                        //     $scope.grand_total = calculate_data.grand_total;
-                        //     $scope.actual_total_price = calculate_data.actual_total_price;
-                        //     $scope.total_item = cart_items.length;
-                        //     $scope.net_payable_amount = calculate_data.net_payable_amount;
-                        //     $scope.round_amount = calculate_data.round_amount;
-                        //     $scope.total_vat = calculate_data.total_vat;
-                        //     $scope.discount = calculate_data.discount;
-                        //     $scope.offer_discount = calculate_data.offer_discount;
-                        //     // $('.odometer').html($scope.total_amount);
-                        //
-                        //
-                        //     Models.init_requirement();
-                        //
-                        //
-                        // };
-                        // $scope.clear_cart = function(){
-                        //     for (let item of $scope.cart){
-                        //         Cookies.remove(item.item_id);
-                        //     }
-                        //     $scope.cart = [];
-                        //     $("[name='discount']").val("");
-                        //     $scope.calculate();
-                        //     Models.init_requirement();
-                        // };
+                        $scope.add_to_cart = function(branch_item_id,$event=0){
+                            if ($event){
+                                $event.stopImmediatePropagation();
+                            }
+                            Models.add_to_cart($rootScope,$scope, branch_item_id);
+                            // console.log($scope.products);
+                        };
+                        $scope.delete_cart_item = function($index,branch_item_id){
+                            $scope.cart.splice($index, 1);
+                            Cookies.remove(branch_item_id);
+                            $scope.calculate();
+                        };
+                        $scope.left_to_cart = function(branch_item_id,$event){
+                            $event.stopImmediatePropagation();
+                            let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
+                            let item = $scope.cart[index];
+                            let before_quantity = item.quantity;
+                            let net_quantity = Number(before_quantity)-1;
+                            if(net_quantity > 0 ){
+                                Models.add_to_cart($rootScope,$scope, branch_item_id,net_quantity,true);
+                            }
+                            else{
+                                $scope.delete_cart_item(index,branch_item_id);
+                            }
+
+                        };
+
+
+                        $scope.total_amount = 0;
+                        $scope.total_item = 0;
+                        $scope.calculate = function(){
+                            let cart_items = $scope.cart;
+                            let calculation = Models.invoice_bill_calculation($scope,true,cart_items);
+                            let calculate_data = calculation.calculation();
+                            $scope.grand_total = calculate_data.grand_total;
+                            $scope.actual_total_price = calculate_data.actual_total_price;
+                            $scope.total_item = cart_items.length;
+                            $scope.net_payable_amount = calculate_data.net_payable_amount;
+                            $scope.round_amount = calculate_data.round_amount;
+                            $scope.total_vat = calculate_data.total_vat;
+                            $scope.discount = calculate_data.discount;
+                            $scope.offer_discount = calculate_data.offer_discount;
+                            // $('.odometer').html($scope.total_amount);
+
+
+                            Models.init_requirement();
+
+
+                        };
+                        $scope.clear_cart = function(){
+                            for (let item of $scope.cart){
+                                Cookies.remove(item.branch_item_id);
+                            }
+                            $scope.cart = [];
+                            $("[name='discount']").val("");
+                            $scope.calculate();
+                            Models.init_requirement();
+                        };
                         //
                         // $scope.hold_rows = [];
                         // $scope.add_to_hold = function(){
@@ -168,7 +168,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //     let user_id = $(".cart-user-search").val();
                         //     let items = {};
                         //     for(let item of $scope.cart){
-                        //         items[item.item_id] = item.quantity;
+                        //         items[item.branch_item_id] = item.quantity;
                         //     }
                         //     let hold_data = {
                         //         items:items,
@@ -198,10 +198,10 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //
                         // $scope.hold_rows_details_data = function(){
                         //     $scope.hold_rows = [];
-                        //     let item_ids = [];
+                        //     let branch_item_ids = [];
                         //     let user_ids = [];
                         //     for (let item of $scope.holds()){
-                        //         item_ids = item_ids.concat(Object.keys(item.items));
+                        //         branch_item_ids = branch_item_ids.concat(Object.keys(item.items));
                         //         user_ids.push(item.user_id);
                         //     }
                         //     Models.request_sender($http,"get","cart_users",function (response) {
@@ -212,9 +212,9 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //             for(let item of $scope.holds()){
                         //                 let item_keys = Object.keys(item.items);
                         //                 let items_data = [];
-                        //                 for (let item_id of item_keys){
-                        //                     let item_info = Models.filter_in_array(finds,{item_id:item_id});
-                        //                     item_info.quantity = item.items[item_id];
+                        //                 for (let branch_item_id of item_keys){
+                        //                     let item_info = Models.filter_in_array(finds,{branch_item_id:branch_item_id});
+                        //                     item_info.quantity = item.items[branch_item_id];
                         //                     items_data.push(item_info);
                         //                 }
                         //                 item.items_data = items_data;
@@ -224,7 +224,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //             }
                         //
                         //
-                        //         },["'"+item_ids+"'"]);
+                        //         },["'"+branch_item_ids+"'"]);
                         //
                         //
                         //
@@ -254,7 +254,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //             $(".pos-discount-type button[data-type='"+hold_data.discount_type+"']").addClass("uk-active");
                         //
                         //             for(let cart_item of hold_data.items_data){
-                        //                 Cookies.set(cart_item.item_id,{"quantity": cart_item.quantity});
+                        //                 Cookies.set(cart_item.branch_item_id,{"quantity": cart_item.quantity});
                         //             }
                         //             $scope.cart = hold_data.items_data;
                         //             $scope.calculate();
@@ -417,11 +417,11 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //
                         // $("#page_content").on("change keyup",".quantity",function () {
                         //     let quantity = Number($(this).val());
-                        //     let item_id = $(this).closest("tr").attr("data-id");
+                        //     let branch_item_id = $(this).closest("tr").attr("data-id");
                         //
                         //     $scope.$apply(function () {
                         //         $scope.products = $rootScope.products;
-                        //         Models.add_to_cart($rootScope,$scope, item_id,quantity,true);
+                        //         Models.add_to_cart($rootScope,$scope, branch_item_id,quantity,true);
                         //     });
                         // });
                         // $("#page_content").on("click",".cart .discount-type button",function (e) {
@@ -485,8 +485,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //         }
                         //         data_list = data_list.concat([
                         //             {
-                        //                 name:"item_id[]",
-                        //                 value: item.item_id
+                        //                 name:"branch_item_id[]",
+                        //                 value: item.branch_item_id
                         //             },
                         //             {
                         //                 name:"rate[]",
@@ -521,7 +521,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //             $scope.clear_cart();
                         //             let net_item_stocks = response.stock_updates;
                         //             for (let item of net_item_stocks){
-                        //                 let index = Models.index_number($scope.rows,"item_id",item.item_id);
+                        //                 let index = Models.index_number($scope.rows,"branch_item_id",item.branch_item_id);
                         //                 if (index !== -1){
                         //                     if (Number(item.stock)){
                         //                         $scope.rows[index].stock = item.stock;
@@ -669,18 +669,19 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //         });
                         //     }
                         // };
-                        // $timeout(function () {
-                        //     Models.cart_size();
-                        //     Models.cart_items_columns_manage();
-                        // },1000);
-                        //
-                        // $(window).resize(function () {
-                        //     Models.cart_size();
-                        // });
-                        //
-                        // $(".cart .uk-overflow-container").resize(function () {
-                        //     Models.cart_items_columns_manage();
-                        // });
+
+                        $timeout(function () {
+                            Models.cart_size();
+                            Models.cart_items_columns_manage();
+                        },1000);
+
+                        $(window).resize(function () {
+                            Models.cart_size();
+                        });
+
+                        $(".cart .uk-overflow-container").resize(function () {
+                            Models.cart_items_columns_manage();
+                        });
                         // logged_user_id = Models.logged_user_id($rootScope);
                         // logged_user_type = Models.logged_user_type($rootScope);
                         // if (logged_user_id && logged_user_type !== "worker"){
@@ -857,9 +858,9 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //     let barcode = event.code;
                         //     $("[name='barcode']").val(event.code);
                         //     Models.request_sender($http,"get","item_info",function (item_info) {
-                        //         let item_id = item_info.item_id;
-                        //         if (item_id !== undefined){
-                        //             Models.add_to_cart($rootScope,$scope,item_id,1,replace=false,item_info);
+                        //         let branch_item_id = item_info.branch_item_id;
+                        //         if (branch_item_id !== undefined){
+                        //             Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
                         //             $("[name='barcode']").val("");
                         //         }
                         //     },["'"+barcode+"'",true]);
@@ -943,23 +944,22 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                             },[],update_other);
                         }
-                        console.log(response);
 
                         $timeout(function () {
                             if ($scope.layout_type === "list"){
                                 $scope.edit_item = function($event){
                                     let form = $($event.target);
-                                    let item_id = form.attr("data-id");
+                                    let branch_item_id = form.attr("data-id");
                                     let other = {
                                         form_name:form,
                                         data:{
-                                            item_id:item_id
+                                            branch_item_id:branch_item_id
                                         }
                                     };
 
                                     Models.request_sender($http,"update","edit_item_from_pos",function (response) {
                                         if (response.status){
-                                            let index_in_rows = Models.index_number($scope.rows,"item_id",item_id);
+                                            let index_in_rows = Models.index_number($scope.rows,"branch_item_id",branch_item_id);
                                             if (index_in_rows !== -1){
                                                 if (response.data !== undefined){
                                                     let merge = Object.assign($scope.rows[index_in_rows],response.data);

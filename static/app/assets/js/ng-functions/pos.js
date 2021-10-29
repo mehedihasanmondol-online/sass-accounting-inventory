@@ -42,8 +42,8 @@ Models.cart_items_columns_manage = function () {
 
 };
 
-Models.add_to_cart = function ($rootScope,$scope, item_id, amount = 1,replace = false,force_item_info=null) {
-    let item = Cookies.getJSON(item_id);
+Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null) {
+    let item = Cookies.getJSON(branch_item_id);
     amount = Number(amount);
     if (item){
         let new_amount = 0;
@@ -55,9 +55,9 @@ Models.add_to_cart = function ($rootScope,$scope, item_id, amount = 1,replace = 
         }
 
         /// This product info for match the stock
-        let info_of_product = Models.custom_filter($scope.rows,"item_id",item_id);
+        let info_of_product = Models.custom_filter($scope.rows,"branch_item_id",branch_item_id);
         if (info_of_product === undefined){
-            info_of_product = Models.custom_filter($scope.cart,"item_id",item_id);
+            info_of_product = Models.custom_filter($scope.cart,"branch_item_id",branch_item_id);
         }
         if(info_of_product !== undefined){
             let stock = info_of_product.stock;
@@ -66,17 +66,17 @@ Models.add_to_cart = function ($rootScope,$scope, item_id, amount = 1,replace = 
                 return false;
 
                 // new_amount = Number(stock);
-                $(".cart-item[data-id='"+item_id+"']").find(".quantity-manager .quantity").val(new_amount);
+                $(".cart-item[data-id='"+branch_item_id+"']").find(".quantity-manager .quantity").val(new_amount);
             }
             else{
                 stock = stock - new_amount;
             }
 
-            let index = Models.index_number($scope.cart,"item_id",item_id);
+            let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
             $scope.cart[index].quantity = new_amount;
             let before_info = $scope.cart[index];
         }
-        Cookies.set(item_id,{
+        Cookies.set(branch_item_id,{
             "quantity": new_amount
         });
     }
@@ -86,7 +86,7 @@ Models.add_to_cart = function ($rootScope,$scope, item_id, amount = 1,replace = 
             item_info = force_item_info;
         }
         else{
-            item_info = Models.custom_filter($scope.rows,"item_id",item_id);
+            item_info = Models.custom_filter($scope.rows,"branch_item_id",branch_item_id);
         }
 
         if (item_info.stock <= 0 && Number(item_info.stock_trace)){
@@ -96,7 +96,7 @@ Models.add_to_cart = function ($rootScope,$scope, item_id, amount = 1,replace = 
 
 
         // item_info.quantity = amount;
-        Cookies.set(item_id,{
+        Cookies.set(branch_item_id,{
             "quantity": amount
         });
         let new_object = Models.item_info_for_cart(item_info,1);
@@ -117,8 +117,8 @@ Models.item_info_for_cart = function(item_info,amount=0){
     return new_item_info;
 };
 Models.item_in_cart = function(item_info,$scope,$rootScope,amount=1){
-    let item_id = item_info.item_id;
-    Cookies.set(item_id,{
+    let branch_item_id = item_info.branch_item_id;
+    Cookies.set(branch_item_id,{
         "quantity": amount
     });
     let new_object = item_info;
@@ -130,9 +130,9 @@ Models.order_info_filter = function (order,$rootScope) {
     let items = [];
     for(let x in order_items){
         let order_item_info = order_items[x].item_info;
-        order_item_info.store_item_id = order_items[x].store_item_id;
-        let item_id = order_item_info.item_id;
-        let item_info = Models.custom_filter(order.items,"item_id",item_id);
+        order_item_info.store_branch_item_id = order_items[x].store_branch_item_id;
+        let branch_item_id = order_item_info.branch_item_id;
+        let item_info = Models.custom_filter(order.items,"branch_item_id",branch_item_id);
         let merge = Models.merge(item_info,order_item_info);
         items.push(merge)
     }
@@ -284,19 +284,19 @@ Models.special_items_form_data = function ($scope) {
         let i_sl = i+1;
         let service_item = $(this);
         let special_item_info = service_item.data();
-        let data_item_id = special_item_info['item_id'];
-        if (data_item_id !== "demo_item"){
+        let data_branch_item_id = special_item_info['branch_item_id'];
+        if (data_branch_item_id !== "demo_item"){
             let unit_selectize = service_item.find(".document-special-service-unit").get(0).selectize;
             let unit_name = unit_selectize.getValue();
-            if (data_item_id !== undefined){
+            if (data_branch_item_id !== undefined){
                 let root_unit_selectize = service_item.find(".document-special-service-unit").get(0).selectize;
                 let j = 0;
                 service_item.find(".service-item-specification").each(function () {
                     let j_sl = j+1;
                     let specification_element = $(this);
-                    let item_id = specification_element.attr("data-id");
-                    if (item_id !== undefined){
-                        let item_info = Models.filter_in_array(special_item_info.items,{item_id:item_id});
+                    let branch_item_id = specification_element.attr("data-id");
+                    if (branch_item_id !== undefined){
+                        let item_info = Models.filter_in_array(special_item_info.items,{branch_item_id:branch_item_id});
                         if(item_info){
                             let unit_id = 0;
                             let units = item_info.units;
@@ -362,8 +362,8 @@ Models.special_items_form_data = function ($scope) {
                                         value: commission_amount
                                     },
                                     {
-                                        name:"item_id[]",
-                                        value: item_id
+                                        name:"branch_item_id[]",
+                                        value: branch_item_id
                                     },
                                     {
                                         name:"item_unit[]",
@@ -381,7 +381,7 @@ Models.special_items_form_data = function ($scope) {
                         }
                     }
                     else{
-                        Models.notify(j_sl+" no. item_id undefined of "+i_sl+" no. row");
+                        Models.notify(j_sl+" no. branch_item_id undefined of "+i_sl+" no. row");
                         return;
                     }
                     j++;

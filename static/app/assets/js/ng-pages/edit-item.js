@@ -494,7 +494,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
             item_id:$scope.item.item_id,
             before_image:$scope.item.image,
             default_unit_id:$scope.item.default_unit_id,
-            edit:true
+            edit:true,
+            promotion_status:$scope.item.promotion_status
         };
         if (!$scope.vat_switch){
             other.data.vat_amount = 0;

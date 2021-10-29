@@ -346,7 +346,7 @@
                 if ($pos_items){
                     $result = $request_instance->estimate_branch_items(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
-//                        "stock_required" => 1,
+                        "stock_required" => 1,
                     ),$limit,$skip,true)->conclusion();
                 }
 
@@ -483,6 +483,16 @@
             ),100,$skip)->conclusion();
 
         }
+
+        function cart_items($branch_item_ids){
+            $request_instance = new BranchItem();
+            return $request_instance->estimate_branch_items(array(
+                "branch_item_ids" => $branch_item_ids,
+                "stock_required" => 1,
+            ),0,0)->conclusion();
+
+        }
+
 
         function estimate_items($keyword,$skip){
 
@@ -780,11 +790,9 @@
         }
 
         function settings_by_controller(){
-            return (new Profile())->settings_by_controller()->conclusion();
+            return (new SettingsByProfile())->settings_by_controller()->conclusion();
         }
-        function cart_items(){
-            return (new Debugger())->conclusion();
-        }
+
 
 
 

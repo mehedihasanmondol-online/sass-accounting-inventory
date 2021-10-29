@@ -164,7 +164,10 @@ class BranchItem
             $sql_data[':minimum_stock'] = 1;
         }
 
-        $sql .= " limit $skip,$limit ";
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
 
         if ($pos){
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemPosView());
@@ -197,8 +200,15 @@ class BranchItem
                     "flat_rate" => $debugger->data[$index]['selling_price'],
                     "rate" => $debugger->data[$index]['selling_price']
                 )),$promotion_rules);
+
+                $debugger->data[$index]['bonus_price'] = 0;
                 $debugger->data[$index]['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
                 $debugger->data[$index]['bonus_amount'] = $bonus_calculation['bonus_amount'];
+                $debugger->data[$index]['bonus_rules'] = $array_instance->query_in_array($promotion_rules,array("item_id" => $item_id),true);
+                if ($bonus_calculation['bonus_amount'] and !$bonus_calculation['bonus_quantity']){
+                    $get_data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] - $bonus_calculation['bonus_amount'];
+                }
+
             }
         }
 

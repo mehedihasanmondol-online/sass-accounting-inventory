@@ -239,6 +239,13 @@
 
         }
 
+        function user_setting_update(){
+            $request_instance = new SettingsByProfile();
+            return $request_instance->update_from_request()->conclusion();
+
+        }
+
+
 
 
     }

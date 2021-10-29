@@ -268,6 +268,9 @@ class Crud
     }
     function sql_in_maker($list){
         $list = array_unique($list);
+        if (!$list){
+            $list = array(' ');
+        }
         $ids_for_join = array();
         foreach ($list as $item){
             $ids_for_join[] = "'".$item."'";

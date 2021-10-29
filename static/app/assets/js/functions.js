@@ -5629,6 +5629,7 @@ Models.pos_resource = function(call_back){
     Models.multiple_script_loader([
         "static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js",
         "static/app/assets/js/plugins/jquery-pos-master/jquery.pos.js",
+        "static/app/assets/js/ng-functions/document.js",
         "static/app/assets/js/ng-functions/pos.js",
     ],function () {
         call_back();
