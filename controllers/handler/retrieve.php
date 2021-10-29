@@ -340,6 +340,18 @@
                     "type" => $query_data['type'] ?? '',
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "branch_items"){
+                $request_instance = new BranchItem();
+                $pos_items = $query_data['pos'] ?? 0;
+                if ($pos_items){
+                    $result = $request_instance->estimate_branch_items(array(
+                        "search_keyword" => $query_data['search_keyword'] ?? '',
+//                        "stock_required" => 1,
+                    ),$limit,$skip,true)->conclusion();
+                }
+
+            }
+
             elseif ($table_name == "cron_reports"){
                 $request_instance = new CronReport();
                 $result = $request_instance->get_cron_reports(array(
@@ -766,6 +778,14 @@
             ));
             return $request_instance->get_business_type();
         }
+
+        function settings_by_controller(){
+            return (new Profile())->settings_by_controller()->conclusion();
+        }
+        function cart_items(){
+            return (new Debugger())->conclusion();
+        }
+
 
 
     }

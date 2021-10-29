@@ -113,9 +113,10 @@ class BranchItem
     }
 
 
-    public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
+    public function estimate_branch_items($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+        $item_instance = null;
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
@@ -165,7 +166,12 @@ class BranchItem
 
         $sql .= " limit $skip,$limit ";
 
-        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSelectizeView());
+        if ($pos){
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemPosView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSelectizeView());
+        }
         $debugger->data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$sql_data,true);
         $item_ids = array();
         foreach ($debugger->data as $item){
@@ -173,13 +179,29 @@ class BranchItem
         }
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
+        $promotion_rules = array();
+        if ($pos){
+            $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
+            $item_instance = new Item($this->assistant->crud->connection);
+        }
+
         foreach ($item_ids as $index => $item_id){
             $debugger->data[$index]['units'] = $array_instance->query_in_array($items_units,array(
                 "item_id" => $item_id
             ),true);
             $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($debugger->data[$index]['selling_price'],2);
             $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($debugger->data[$index]['purchase_price'],2);
+            if ($pos){
+                $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($debugger->data[$index],array(
+                    "flat_quantity" => 1,
+                    "flat_rate" => $debugger->data[$index]['selling_price'],
+                    "rate" => $debugger->data[$index]['selling_price']
+                )),$promotion_rules);
+                $debugger->data[$index]['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
+                $debugger->data[$index]['bonus_amount'] = $bonus_calculation['bonus_amount'];
+            }
         }
+
 
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);

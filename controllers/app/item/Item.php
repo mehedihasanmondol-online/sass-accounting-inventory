@@ -87,6 +87,75 @@ class Item
         ));
         return $result ? $result['default_unit_id'] : 0;
     }
+    public function item_bonus_calculation($item,$promotion_rules){
+        $result = array(
+            'bonus_id' => 0,
+            'bonus_quantity' => 0,
+            'bonus_amount' => 0,
+        );
+        $array_instance = new ArrayAction();
+        $number_instance = $this->assistant->number;
+        /// bonus calculation
+        if ($item['promotion_status']){
+            $rule_of_bonus = array();
+
+            $item_bonus_rules = $array_instance->query_in_array($promotion_rules,array(
+                "item_id" => $item['item_id']
+            ),true);
+
+            if ($item_bonus_rules){
+                if ($item['promotion_category'] == "manual"){
+                    $item_bonus_rules = $array_instance->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
+
+                    foreach ($item_bonus_rules as $rule){
+                        if ($rule['sale_quantity'] <= $item['flat_quantity']){
+                            $rule_of_bonus = $rule;
+                            break;
+                        }
+                    }
+                }
+                else{
+                    $rule_of_bonus = $item_bonus_rules[0];
+                }
+            }
+            if ($rule_of_bonus){
+                $result['bonus_id'] = $rule_of_bonus['id'];
+
+                if ($rule_of_bonus['bonus_category'] == "ratio"){
+                    $number_of_stage = 0;
+                    $depend_on_amount = $rule_of_bonus['sale_quantity'];
+                    $bonus_type = $rule_of_bonus['bonus_type'];
+
+                    if ($number_instance->is_divisional($item['flat_quantity'],$depend_on_amount)){
+                        $number_of_stage = floor($item['flat_quantity'] / $depend_on_amount);
+                    }
+
+                    if ($bonus_type == "quantity"){
+
+                        $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
+                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
+                    }
+                    else{
+                        $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
+                    }
+
+                }
+                else{
+                    $bonus_type = $rule_of_bonus['bonus_type'];
+
+                    if ($bonus_type == "quantity"){
+                        $result['bonus_quantity'] = $rule_of_bonus['amount'];
+                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
+                    }
+                    else{
+                        $result['bonus_amount'] = $rule_of_bonus['amount'];
+                    }
+                }
+            }
+
+        }
+        return $result;
+    }
 
     public function promotion_rules_property_update(){
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
@@ -236,7 +305,7 @@ class Item
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
-        left join tags as category_tag on category_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
          where items.active = :active 
         ";
 

@@ -128,6 +128,27 @@ class BranchItemSelectizeView {
         $this->stock = "branch_items.stock";
     }
 }
+class BranchItemPosView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name";
+    public $name = "items.name";
+    public $selling_price = "items.selling_price";
+    public $purchase_price = "items.purchase_price";
+    public $vat_type = "items.vat_type";
+    public $vat_amount = "items.vat_amount";
+    public $default_unit_id = "items.default_unit_id";
+    public $model_number = "items.model_number";
+    public $brand = "brand_tag.tag as brand";
+    public $image = "items.image";
+    public $promotion_status = "items.promotion_status";
+    public $promotion_category = "items.promotion_category";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->stock = "branch_items.stock";
+    }
+}
 
 class BranchItemPropertyView extends BranchItemRateView {
     public $increment_string = true;

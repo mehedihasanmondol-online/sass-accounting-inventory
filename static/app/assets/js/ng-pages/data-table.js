@@ -1438,7 +1438,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     }
                                     else if(page_name === 'items'){
                                         let button_template = $(".export-branch-items").html();
-                                        $(".dt_colVis_buttons .btn-group").append(button_template);
+                                        $(".heading-addition").html(button_template);
 
                                         $(".export-branch-items").click(function () {
                                             Models.request_sender($http,'other','items_opening_balance_importer',function (data,status) {

@@ -107,7 +107,7 @@ class Sale
         $sale_document->total_paid_amount = $this->assistant->number->amount($sale_document->total_paid_amount,2);
         $sale_document->grand_total = $this->assistant->number->amount($sale_document->grand_total,2);
         $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
-        $sale_document->flat_discount= $this->assistant->number->amount($sale_document->flat_discount,2);
+        $sale_document->bonus_total= $this->assistant->number->amount($sale_document->bonus_total,2);
         $sale_document->actual_total_price= $this->assistant->number->amount($sale_document->actual_total_price,2);
         $sale_document->total_vat= $this->assistant->number->amount($sale_document->total_vat,2);
         $sale_document->total_transport_cost= $this->assistant->number->amount($sale_document->total_transport_cost,2);
@@ -547,6 +547,7 @@ class Sale
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
         $number_action = new NumberAction();
+        $item_instance = new Item($this->assistant->crud->connection);
         $line_total_data = array(
             "line_total" => 0,
             "rate" => 0,
@@ -582,11 +583,11 @@ class Sale
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
 
 
-        $bonus_calculation = $this->item_bonus_calculation(array_merge($item,array(
+        $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($item,array(
             "flat_quantity" => $line_total_data['flat_quantity'],
             "flat_rate" => $line_total_data['flat_rate'],
             "rate" => $line_total_data['rate']
-        )));
+        )),$this->promotion_rules);
 
         $line_total_data['bonus_id'] = $bonus_calculation['bonus_id'];
         $line_total_data['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
@@ -602,75 +603,6 @@ class Sale
         return $line_total_data;
     }
 
-    public function item_bonus_calculation($item){
-        $result = array(
-            'bonus_id' => 0,
-            'bonus_quantity' => 0,
-            'bonus_amount' => 0,
-        );
-        $array_instance = new ArrayAction();
-        $number_instance = new NumberAction();
-        /// bonus calculation
-        if ($item['promotion_status']){
-            $rule_of_bonus = array();
-
-            $item_bonus_rules = $array_instance->query_in_array($this->promotion_rules,array(
-                "item_id" => $item['item_id']
-            ),true);
-
-            if ($item_bonus_rules){
-                if ($item['promotion_category'] == "manual"){
-                    $item_bonus_rules = $array_instance->aasort_by_order($item_bonus_rules,"sale_quantity","desc");
-
-                    foreach ($item_bonus_rules as $rule){
-                        if ($rule['sale_quantity'] <= $item['flat_quantity']){
-                            $rule_of_bonus = $rule;
-                            break;
-                        }
-                    }
-                }
-                else{
-                    $rule_of_bonus = $item_bonus_rules[0];
-                }
-            }
-            if ($rule_of_bonus){
-                $result['bonus_id'] = $rule_of_bonus['id'];
-
-                if ($rule_of_bonus['bonus_category'] == "ratio"){
-                    $number_of_stage = 0;
-                    $depend_on_amount = $rule_of_bonus['sale_quantity'];
-                    $bonus_type = $rule_of_bonus['bonus_type'];
-
-                    if ($number_instance->is_divisional($item['flat_quantity'],$depend_on_amount)){
-                        $number_of_stage = floor($item['flat_quantity'] / $depend_on_amount);
-                    }
-
-                    if ($bonus_type == "quantity"){
-
-                        $result['bonus_quantity'] = $number_of_stage * $rule_of_bonus['amount'];
-                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
-                    }
-                    else{
-                        $result['bonus_amount'] = $number_of_stage * $rule_of_bonus['amount'];
-                    }
-
-                }
-                else{
-                    $bonus_type = $rule_of_bonus['bonus_type'];
-
-                    if ($bonus_type == "quantity"){
-                        $result['bonus_quantity'] = $rule_of_bonus['amount'];
-                        $result['bonus_amount'] = $result['bonus_quantity'] * $item['flat_rate'];
-                    }
-                    else{
-                        $result['bonus_amount'] = $rule_of_bonus['amount'];
-                    }
-                }
-            }
-
-        }
-        return $result;
-    }
 
     public function form_data_collection(){
         $this->duplication_remove_of_request_items();
