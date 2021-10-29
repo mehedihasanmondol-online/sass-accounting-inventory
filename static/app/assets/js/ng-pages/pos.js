@@ -26,8 +26,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                     $scope.items_load = function(){
                         $scope.contact_list_init = function(){
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
-                                console.log(data);
                                 $timeout(function () {
+                                    $scope.first_load = true;
                                     Models.scroll_finish(".products",function () {
                                         $scope.$apply(function () {
                                             $scope.contact_list_load(function () {
@@ -45,6 +45,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         };
 
                         $scope.contact_list_init();
+
 
                         $timeout(function () {
                             altair_main_header.init();
