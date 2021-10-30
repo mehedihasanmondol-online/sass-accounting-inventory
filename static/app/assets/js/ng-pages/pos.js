@@ -151,6 +151,10 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
 
                             Models.init_requirement();
+                            if (!cart_items.length){
+                                Models.cart_size();
+                            }
+
 
 
                         };
@@ -428,16 +432,16 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //         Models.add_to_cart($rootScope,$scope, branch_item_id,quantity,true);
                         //     });
                         // });
-                        // $("#page_content").on("click",".cart .discount-type button",function (e) {
-                        //     $scope.$apply(function () {
-                        //         $scope.calculate();
-                        //     });
-                        // });
-                        // $("#page_content").on("keyup",".cart [name='discount']",function () {
-                        //     $scope.$apply(function () {
-                        //         $scope.calculate();
-                        //     });
-                        // });
+                        $("#page_content").on("click",".cart .discount-type button",function (e) {
+                            $scope.$apply(function () {
+                                $scope.calculate();
+                            });
+                        });
+                        $("#page_content").on("keyup",".cart [name='discount']",function () {
+                            $scope.$apply(function () {
+                                $scope.calculate();
+                            });
+                        });
                         // $scope.submit = function($event){
                         //     let logged_user_type = Models.logged_user_type($rootScope);
                         //     if (!Models.logged_user_id($rootScope)){

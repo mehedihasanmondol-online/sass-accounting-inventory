@@ -50,7 +50,7 @@
                             <div class="cart-message"></div>
                             <table class="uk-table cart-table">
                                 <tbody>
-                                <tr class="cart-item" ng-repeat="item in cart" data-id="((item.item_id))">
+                                <tr class="cart-item" ng-repeat="item in cart" data-id="((item.branch_item_id))">
                                     <td class="">
                                         <img class="img_thumb" ng-src="((item.image))" alt="">
                                         <span  data-uk-tooltip="{pos:'top'}" title="((item.name))">
@@ -90,7 +90,7 @@
                                         </div>
 
                                     </td>
-                                    <td class=" cart-line-total-field"><a href="#" class="cart-delete-button" ng-click="delete_cart_item($index, ((item.item_id)) )"><i class="material-icons " style="color:md-color-cyan-700">close</i></a>
+                                    <td class=" cart-line-total-field"><a href="#" class="cart-delete-button" ng-click="delete_cart_item($index, ((item.branch_item_id)) )"><i class="material-icons " style="color:md-color-cyan-700">close</i></a>
                                     </td>
                                 </tr>
                                 <div class="cart-message uk-text-center" ng-if="!cart.length"><h1>Cart empty</h1></div>
@@ -111,8 +111,8 @@
                                 <div class="uk-dropdown">
                                     <span class="uk-margin-bottom">Discount type</span>
                                     <div class="md-btn-group uk-position-top-right discount-type" data-uk-button-radio="{target:'.md-btn'}">
-                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat">Flat</button>
-                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button " data-type="percent">Percent</button>
+                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat" style="min-width:auto">((currency))</button>
+                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button " data-type="percent" style="min-width:auto">%</button>
                                     </div>
                                 </div>
                             </div>

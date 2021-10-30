@@ -1171,7 +1171,9 @@ body > .content-preloader {
 .deactivated-item p:active {
 	border: 2px solid gray;
 }
-
+.cart-close-tools > div {
+	height: 50px;
+}
 .empty-block {
 	text-align: center;
 	margin-top: 50px;
@@ -1506,6 +1508,7 @@ body > .content-preloader {
 }
 .cart-footer {
 	padding-bottom: 20px;
+	min-height: 75px;
 }
 .md-card-list-wrapper .md-card-list .md-card-list-item-avatar-wrapper .md-card-list-item-avatar {
 	height: 34px;
