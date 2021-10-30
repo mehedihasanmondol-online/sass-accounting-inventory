@@ -15,6 +15,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
     $rootScope.search_switch = true;
     /// mobile pos
     $rootScope.shortcut_important_list_switch = 1;
+    $scope.doc_type = 'invoice';
+    $scope.document_sub_type = 'sale';
 
     Models.pos_resource(function () {
         $scope.$applyAsync(function () {
@@ -144,6 +146,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $scope.total_vat = calculate_data.total_vat;
                             $scope.discount = calculate_data.discount;
                             $scope.offer_discount = calculate_data.offer_discount;
+                            $scope.total_bonus_amount = calculate_data.total_bonus_amount;
                             // $('.odometer').html($scope.total_amount);
 
 

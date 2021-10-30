@@ -15,8 +15,8 @@ class Item
 
     public $category = "";
     public $brand = "";
-    public $group = "";
-    public $unit_name = "";
+    public $group_name = "";
+    public $default_unit_name = "";
     public $assignable_branches = array();
     public $assigned_branches = array();
     public $item_units = array();
@@ -159,22 +159,12 @@ class Item
 
     public function promotion_rules_property_update(){
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
-        $explode_start_time = explode(" ",$this->promotion_start_time);
 
-        $start_date = $explode_start_time[0];
-        $start_hour = $explode_start_time[1];
-        $explode_start_hour = explode(":",$start_hour);
-        $start_hour = $explode_start_hour[0].":".$explode_start_hour[1];
-        $this->promotion_start_date = $start_date;
-        $this->promotion_start_hour = $start_hour;
+        $this->promotion_start_date = $this->assistant->time->text_date_time("Y-m-d",$this->promotion_start_time);
+        $this->promotion_start_hour = $this->assistant->time->text_date_time("H:i",$this->promotion_start_time);
 
-        $explode_end_time = explode(" ",$this->promotion_end_time);
-        $end_date = $explode_end_time[0];
-        $end_hour = $explode_end_time[1];
-        $explode_end_hour = explode(":",$end_hour);
-        $end_hour = $explode_end_hour[0].":".$explode_end_hour[1];
-        $this->promotion_end_date = $end_date;
-        $this->promotion_end_hour = $end_hour;
+        $this->promotion_end_date = $this->assistant->time->text_date_time("Y-m-d",$this->promotion_end_time);
+        $this->promotion_end_hour = $this->assistant->time->text_date_time("H:i",$this->promotion_start_time);
 
         /// promotion rules
         $this->promotion_rules = $promotion_rule_instance->get_promotion_rules($this->item_id);
@@ -184,7 +174,6 @@ class Item
         if ($this->promotion_start_time <= $current_time and $this->promotion_end_time >= $current_time ){
             $this->promotion_status = 1;
         }
-
 
     }
 

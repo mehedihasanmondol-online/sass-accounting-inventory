@@ -116,7 +116,6 @@ class BranchItem
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
-        $item_instance = null;
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
@@ -182,11 +181,12 @@ class BranchItem
         }
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
-        $promotion_rules = array();
-        if ($pos){
-            $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
-            $item_instance = new Item($this->assistant->crud->connection);
-        }
+
+        $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
+        $item_instance = new Item($this->assistant->crud->connection);
+        $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
+
+        $current_time = $this->assistant->time->current_time_stamp();
 
         foreach ($item_ids as $index => $item_id){
             $debugger->data[$index]['units'] = $array_instance->query_in_array($items_units,array(
@@ -194,22 +194,34 @@ class BranchItem
             ),true);
             $debugger->data[$index]['selling_price'] = $this->assistant->number->amount($debugger->data[$index]['selling_price'],2);
             $debugger->data[$index]['purchase_price'] = $this->assistant->number->amount($debugger->data[$index]['purchase_price'],2);
-            if ($pos){
+
+
+            $debugger->data[$index]['promotion_status'] = 0;
+            if ($debugger->data[$index]['promotion_start_time'] <= $current_time and $debugger->data[$index]['promotion_end_time'] >= $current_time ){
+                $debugger->data[$index]['promotion_status'] = 1;
+            }
+            $debugger->data[$index]['bonus_rules'] = array();
+            $debugger->data[$index]['bonus_amount'] = 0;
+            $debugger->data[$index]['bonus_price'] = 0;
+            $debugger->data[$index]['bonus_quantity'] = 0;
+
+            if ($debugger->data[$index]['promotion_status']){
                 $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($debugger->data[$index],array(
                     "flat_quantity" => 1,
                     "flat_rate" => $debugger->data[$index]['selling_price'],
                     "rate" => $debugger->data[$index]['selling_price']
                 )),$promotion_rules);
 
-                $debugger->data[$index]['bonus_price'] = 0;
                 $debugger->data[$index]['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
                 $debugger->data[$index]['bonus_amount'] = $bonus_calculation['bonus_amount'];
                 $debugger->data[$index]['bonus_rules'] = $array_instance->query_in_array($promotion_rules,array("item_id" => $item_id),true);
                 if ($bonus_calculation['bonus_amount'] and !$bonus_calculation['bonus_quantity']){
                     $get_data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] - $bonus_calculation['bonus_amount'];
                 }
-
             }
+
+
+
         }
 
 

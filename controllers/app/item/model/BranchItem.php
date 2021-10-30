@@ -121,6 +121,10 @@ class BranchItemSelectizeView {
     public $default_unit_id = "items.default_unit_id";
     public $model_number = "items.model_number";
     public $brand = "brand_tag.tag as brand";
+    public $promotion_status = "items.promotion_status";
+    public $promotion_category = "items.promotion_category";
+    public $promotion_start_time = "items.promotion_start_time";
+    public $promotion_end_time = "items.promotion_end_time";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -142,6 +146,8 @@ class BranchItemPosView {
     public $image = "items.image";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
+    public $promotion_start_time = "items.promotion_start_time";
+    public $promotion_end_time = "items.promotion_end_time";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

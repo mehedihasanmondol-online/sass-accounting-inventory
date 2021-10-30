@@ -931,160 +931,6 @@ Models.item_unit_price = function(price,input_unit_id,item_info,output_unit_id="
 
 };
 
-Models.item_line_total_calculation = function(item_info,$scope=null,service_item=null,with_offer_price=true){
-    let return_object = {
-        line_total: 0,
-        rate: 0,
-        quantity: 0,
-        labor_cost: 0,
-        labor_cost_amount: 0,
-        labor_cost_type: 0,
-        commission: 0,
-        vat: 0,
-        grand_total:0,
-        discount:0,
-        name:"",
-        item_id:"",
-        unit_id:"",
-        flat_quantity:0,
-        commission_amount: 0,
-        commission_type: "flat",
-        vat_amount: 0,
-        vat_type:"flat",
-        grand_line_total:0,
-        rate_per_unit:0,
-        distribution_amount: 0,
-        return_quantity:0,
-        tax_account_id:item_info.tax_account_id,
-
-    };
-    let data_item_id = item_info['item_id'];
-    if (data_item_id === ""){
-        return return_object;
-    }
-    return_object.item_id = data_item_id;
-
-    if (data_item_id !== undefined){
-        // console.log(item_info);
-        let quantity,rate,unit_id;
-        if (service_item){
-            quantity = service_item.find("[name='quantity[]']").val();
-            quantity = Models.number_conversion(quantity,"b2e");
-
-            unit_id = service_item.find("[name='item_unit[]']").val();
-            return_object.unit_id = unit_id;
-            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
-            rate = service_item.find("[name='rate[]']").val();
-            rate = Models.number_conversion(rate,"b2e");
-        }
-        else{
-            quantity = Number(item_info.quantity);
-            rate = Number(item_info.selling_price);
-            if (with_offer_price){
-                if (Number(item_info.offer_price)){
-                    rate = Number(item_info.offer_price);
-                }
-            }
-            unit_id = item_info.default_unit_id;
-            return_object.unit_id = unit_id;
-            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
-
-        }
-        return_object.quantity = quantity;
-        return_object.rate = rate;
-
-
-        // actual total price
-        let line_total = quantity*rate;
-        line_total = Models.amount(line_total);
-        if (service_item){
-            service_item.find("[name='total[]']").val(Models.number_conversion(line_total,"e2b"));
-        }
-        return_object.line_total = line_total;
-
-
-        // labor cost
-        let labor_cost_amount = item_info.sale_labor_cost_amount;
-        let labor_cost_type = item_info.sale_labor_cost_type;
-        if (service_item){
-            if ($scope.doc_type === "bill"){
-                labor_cost_amount = item_info.purchase_labor_cost_amount;
-                labor_cost_type = item_info.purchase_labor_cost_type;
-            }
-        }
-
-        return_object.labor_cost_type = labor_cost_type;
-        return_object.labor_cost_amount = labor_cost_amount;
-
-        if (labor_cost_type === "percent"){
-            labor_cost_amount = (line_total*labor_cost_amount)/100;
-
-        }
-        else{
-            labor_cost_amount = return_object.flat_quantity * labor_cost_amount;
-        }
-        labor_cost_amount = Models.amount(labor_cost_amount);
-        return_object.labor_cost = labor_cost_amount;
-
-        // commission
-        let commission_amount;
-        if (service_item){
-            commission_amount = service_item.find("[name='commission[]']").val();
-        }
-        else{
-            commission_amount = Number(item_info.sale_commission_amount);
-        }
-        commission_amount = Models.number_conversion(commission_amount,"b2e");
-        let commission_type = item_info.sale_commission_type;
-        if (service_item){
-            if ($scope.doc_type === "bill"){
-                commission_type = item_info.purchase_commission_type;
-            }
-        }
-        return_object.commission_amount = commission_amount;
-
-        if (commission_type === "percent"){
-            commission_amount = (line_total*commission_amount)/100;
-        }
-        else{
-            commission_amount = return_object.flat_quantity * commission_amount;
-        }
-        commission_amount = Models.amount(commission_amount);
-        if (service_item){
-            service_item.find("[name='total_commission[]']").val(Models.number_conversion(commission_amount,"e2b"));
-        }
-        return_object.commission = commission_amount;
-        return_object.commission_type = commission_type;
-
-        // vat
-        let vat_amount = item_info.vat_amount;
-        return_object.vat_amount = vat_amount;
-        let vat_type = item_info.vat_type;
-        if (vat_type === "percent"){
-            vat_amount = (line_total*vat_amount)/100;
-        }
-        vat_amount = Models.amount(vat_amount);
-        return_object.vat = vat_amount;
-        return_object.vat_type = vat_type;
-        if (service_item){
-            service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
-        }
-        let grand_total = (line_total + labor_cost_amount + vat_amount) - commission_amount;
-        return_object.grand_total = grand_total;
-        return_object.grand_line_total = grand_total;
-        if (Models.is_divisional(grand_total,quantity)){
-            return_object.rate_per_unit = grand_total / quantity;
-        }
-        if (!service_item && with_offer_price && Number(item_info.offer_price) > 0){
-            let selling_price_calculation = this.item_line_total_calculation(item_info,$scope,service_item,false);
-            let selling_price_grand_total = selling_price_calculation.grand_total;
-            let line_discount = selling_price_grand_total - grand_total;
-            return_object.discount = line_discount;
-            return_object.name = item_info.name;
-        }
-    }
-    return return_object;
-};
 Models.transfer_item_line_total_calculation = function(item_info,$scope=null,service_item=null){
     let return_object = {
         line_total: 0,
@@ -1165,6 +1011,166 @@ Models.previous_service_item_elem = function(this_service){
     }
     return next_service;
 };
+Models.item_line_total_calculation = function(item_info,$scope=null,service_item=null,with_offer_price=true){
+    let return_object = {
+        line_total: 0,
+        rate: 0,
+        quantity: 0,
+        labor_cost: 0,
+        labor_cost_amount: 0,
+        labor_cost_type: 0,
+        commission: 0,
+        vat: 0,
+        grand_total:0,
+        discount:0,
+        name:"",
+        item_id:"",
+        unit_id:"",
+        flat_quantity:0,
+        commission_amount: 0,
+        commission_type: "flat",
+        vat_amount: 0,
+        vat_type:"flat",
+        grand_line_total:0,
+        rate_per_unit:0,
+        distribution_amount: 0,
+        return_quantity:0,
+        bonus_quantity:0,
+        bonus_amount:0,
+        tax_account_id:item_info.tax_account_id,
+
+    };
+    let data_item_id = item_info['item_id'];
+    if (data_item_id === ""){
+        return return_object;
+    }
+    return_object.item_id = data_item_id;
+
+    if (data_item_id !== undefined){
+        // console.log(item_info);
+        let quantity,rate,unit_id;
+        if (service_item){
+            quantity = service_item.find("[name='quantity[]']").val();
+            quantity = Models.number_conversion(quantity,"b2e");
+
+            unit_id = service_item.find("[name='item_unit[]']").val();
+            return_object.unit_id = unit_id;
+            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
+            rate = service_item.find("[name='rate[]']").val();
+            rate = Models.number_conversion(rate,"b2e");
+        }
+        else{
+            quantity = Number(item_info.quantity);
+            rate = Number(item_info.selling_price);
+            if (with_offer_price){
+                if (Number(item_info.offer_price)){
+                    rate = Number(item_info.offer_price);
+                }
+            }
+            unit_id = item_info.default_unit_id;
+            return_object.unit_id = unit_id;
+            return_object.flat_quantity = Models.amount(Models.item_unit_quantity(quantity,unit_id,item_info));
+
+        }
+        return_object.quantity = quantity;
+        return_object.rate = rate;
+
+
+        // actual total price
+        let line_total = quantity*rate;
+        line_total = Models.amount(line_total);
+        if (service_item){
+            service_item.find("[name='total[]']").val(Models.number_conversion(line_total,"e2b"));
+        }
+        return_object.line_total = line_total;
+
+        /// promotion bonus calculation
+
+        if (Number(item_info.promotion_status)){
+            let rule_of_bonus = null;
+            let item_bonus_rules = item_info.bonus_rules || [];
+            if (item_bonus_rules.length){
+                if (item_info.promotion_category === "manual"){
+                    for(let rule of item_bonus_rules){
+                        if (rule.sale_quantity <= return_object.flat_quantity){
+                            rule_of_bonus = rule;
+                            break;
+                        }
+                    }
+                }
+                else{
+                    rule_of_bonus = item_bonus_rules[0];
+                }
+            }
+            let bonus_quantity = 0;
+            let bonus_amount = 0;
+
+            if (rule_of_bonus){
+                if (rule_of_bonus['bonus_category'] === "ratio"){
+                    let number_of_stage = 0;
+                    let depend_on_amount = rule_of_bonus['sale_quantity'];
+                    let bonus_type = rule_of_bonus['bonus_type'];
+                    if(Models.is_divisional(return_object.flat_quantity, depend_on_amount)){
+                        number_of_stage = Math.floor(return_object.flat_quantity / depend_on_amount);
+                    }
+                    if (bonus_type === "quantity"){
+                        bonus_quantity = number_of_stage * rule_of_bonus['amount'];
+                        bonus_amount = bonus_quantity * rate;
+                    }
+                    else{
+                        bonus_amount = number_of_stage * rule_of_bonus['amount'];
+                    }
+                }
+                else{
+                    let bonus_type = rule_of_bonus['bonus_type'];
+
+                    if (bonus_type === "quantity"){
+                        bonus_quantity = rule_of_bonus['amount'];
+                        bonus_amount = bonus_quantity * rate;
+                    }
+                    else{
+                        bonus_amount = rule_of_bonus['amount'];
+                    }
+                }
+            }
+
+            bonus_amount = Number(bonus_amount);
+            if ($scope.doc_type === "invoice"){
+                if (bonus_quantity){
+                    return_object.line_total += bonus_amount;
+                }
+                return_object.bonus_quantity = bonus_quantity;
+                return_object.bonus_amount = bonus_amount;
+            }
+
+        }
+
+
+
+        // vat
+        let vat_amount = item_info.vat_amount;
+        return_object.vat_amount = vat_amount;
+        let vat_type = item_info.vat_type;
+        if (vat_type === "percent"){
+            vat_amount = (line_total*vat_amount)/100;
+        }
+        vat_amount = Models.amount(vat_amount);
+        return_object.vat = vat_amount;
+        return_object.vat_type = vat_type;
+        if (service_item){
+            service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
+        }
+        let grand_total = (line_total  + vat_amount) ;
+        return_object.grand_total = grand_total;
+        return_object.grand_line_total = grand_total;
+        if (Models.is_divisional(grand_total,quantity)){
+            return_object.rate_per_unit = grand_total / quantity;
+        }
+
+    }
+    return return_object;
+};
+
 Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=false) {
     let return_object = {};
     return_object.calculation = function (calculate_force=false) {
@@ -1187,6 +1193,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
         let round_amount = 0;
         let item_wise_discounts = [];
         let offer_discount = 0;
+        let total_bonus_amount = 0;
         let items_for_offline = [];
         let discount_amount = 0;
         let discount_type = "flat";
@@ -1199,8 +1206,6 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
                     }
 
                     actual_total_price += line_total_calculation.line_total;
-                    total_labor_cost += line_total_calculation.labor_cost;
-                    total_commission += line_total_calculation.commission;
                     total_vat += line_total_calculation.vat;
                     if (line_total_calculation.discount > 0){
                         offer_discount += line_total_calculation.discount;
@@ -1209,7 +1214,14 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
                             amount:line_total_calculation.discount
                         });
                     }
+
+                    total_bonus_amount += line_total_calculation.bonus_amount;
+                    item_info.bonus_amount = line_total_calculation.bonus_amount;
+                    item_info.bonus_quantity = line_total_calculation.bonus_quantity;
+
+
                 }
+
 
             }
         }
@@ -1234,6 +1246,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
                             amount:line_total_calculation.discount
                         });
                     }
+                    total_bonus_amount += line_total_calculation.bonus_amount;
                 }
 
 
@@ -1246,17 +1259,11 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
             let labor_cost_calculation = Models.labor_cost_calculation();
             total_labor_cost = Number(labor_cost_calculation.total);
 
-            /// total special items
-            let special_calculation = Models.invoice_bill_special_items_calculation($scope);
-            actual_total_price += special_calculation.actual_total_price;
-            total_labor_cost += special_calculation.total_labor_cost;
-            // total_commission += special_calculation.total_commission;
-            total_vat += special_calculation.total_vat;
         }
 
 
         // grand total
-        grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat) - total_commission;
+        grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat) - total_commission - total_bonus_amount;
         grand_total = Models.amount(grand_total);
 
         // discount
@@ -1294,6 +1301,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
             round_amount:round_amount,
             total_vat:total_vat,
             offer_discount:offer_discount,
+            total_bonus_amount:total_bonus_amount,
             item_wise_discounts:item_wise_discounts,
             discount_amount:discount_amount,
             discount_type:discount_type,
@@ -1351,6 +1359,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
     return return_object;
 };
+
 Models.transfer_bill_calculation = function ($scope,items=[],full_data=false) {
     let return_object = {};
     return_object.calculation = function () {

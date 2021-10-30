@@ -55,19 +55,40 @@
                                         <img class="img_thumb" ng-src="((item.image))" alt="">
                                         <span  data-uk-tooltip="{pos:'top'}" title="((item.name))">
                                             ((item.name))
-                                            <br/>
-                                            <span ng-if="item.offer_price <= 0"> ( ((item.selling_price)) ((currency)) )</span>
-                                            <span ng-if="item.offer_price > 0"> ( <del>((item.selling_price))</del> ((item.offer_price)) ((currency)) )</span>
+
+
+                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0">
+                                                <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
+                                                <span class="uk-display-block ">
+                                                                        Price: ((item.bonus_price)) ((currency))
+                                                                    </span>
+                                            </div>
+                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price <= 0">Price:
+                                                ((item.selling_price)) ((currency))
+                                            </div>
+
                                         </span>
                                     </td>
                                     <td class="" >
-                                        <span class="cart-line-total" ng-if="item.offer_price <= 0">((item.selling_price * item.quantity)) ((currency))</span>
-                                        <span class="cart-line-total" ng-if="item.offer_price > 0">((item.offer_price * item.quantity)) ((currency))</span>
-                                        </td>
+                                        <span class="cart-line-total">((item.selling_price * item.quantity)) ((currency))</span>
+                                    </td>
                                     <td>
-                                        <div class="quantity-manager">
-                                            <input type="number" min="0" class="quantity hover" ng-value="((item.quantity))">
+                                        <div class="quantity-manager uk-text-center">
+                                            <div class="uk-display-inline-block uk-position-relative">
+                                                <input type="tel" min="0" class="quantity hover uk-text-center" value="((item.quantity))">
+                                                <div class="up-down-arrow">
+                                                    <button class="cart-item-add transparent-button" data-item-id="((item.branch_item_id))" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">
+                                                        <i class="material-icons">keyboard_arrow_up</i>
+                                                    </button>
+                                                    <button class="cart-item-remove transparent-button ((item.quantity | if : 'disabled' : '1' : ''))" data-item-id="((item.branch_item_id))" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">
+                                                        <i class="material-icons">keyboard_arrow_down</i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <span class="uk-margin-top uk-display-block" ng-if="item.bonus_quantity > 0" data-uk-tooltip="" title="Bonus quantity">+((item.bonus_quantity))</span>
                                         </div>
+
                                     </td>
                                     <td class=" cart-line-total-field"><a href="#" class="cart-delete-button" ng-click="delete_cart_item($index, ((item.item_id)) )"><i class="material-icons " style="color:md-color-cyan-700">close</i></a>
                                     </td>
@@ -107,7 +128,7 @@
                             <span class="uk-display-block">Discount = ((discount)) ((currency))</span>
 
                             <span class="uk-display-block">Net payable amount = ((net_payable_amount)) ((currency))</span>
-                            <span class="uk-display-block">Offer discount = ((offer_discount)) ((currency))</span>
+                            <span class="uk-display-block">Offer discount = ((total_bonus_amount)) ((currency))</span>
 
                         </div>
                     </div>

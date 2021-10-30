@@ -489,7 +489,7 @@
             return $request_instance->estimate_branch_items(array(
                 "branch_item_ids" => $branch_item_ids,
                 "stock_required" => 1,
-            ),0,0)->conclusion();
+            ),0,0,true)->conclusion();
 
         }
 
