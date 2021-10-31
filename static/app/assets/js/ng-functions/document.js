@@ -1753,7 +1753,7 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
     let payment_switch = {
         init:function (type_name) {
             let that = this;
-            let bank_reconciliation_checkbox = $("#bank_reconciliation");
+            let bank_reconciliation_checkbox = $(".bank_reconciliation,#bank_reconciliation");
 
             this.all_off();
 
@@ -1766,7 +1766,6 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
             }
 
             /// for bank reconciliation
-
             bank_reconciliation_checkbox.on("ifChecked",function () {
                 that.reconciliation_on();
             });
@@ -1782,23 +1781,28 @@ Models.payment_details_switch = function (type_name,reconciliation_required=fals
         },
         reconciliation_box_off:function () {
             reconciliation_box.addClass("uk-hidden");
+            Models.dropdown_size_adjustment();
         },
         reconciliation_off:function () {
             reconciliation.addClass("uk-hidden");
+            Models.dropdown_size_adjustment();
         },
         bank_details_off:function () {
             bank_details.addClass("uk-hidden");
+            Models.dropdown_size_adjustment();
         },
 
         bank_details_on:function () {
             this.all_off();
             reconciliation_box.removeClass("uk-hidden");
             bank_details.removeClass("uk-hidden");
+            Models.dropdown_size_adjustment();
         },
 
         reconciliation_on:function () {
             reconciliation.removeClass("uk-hidden");
             altair_uikit.reinitialize_grid_margin();
+            Models.dropdown_size_adjustment();
         },
 
     };
@@ -2324,7 +2328,8 @@ Models.payment_selectize = function($http,$rootScope){
 
         },
         onChange:function (value) {
-            let bank_reconciliation_checkbox = $("#bank_reconciliation");
+            let payment_form = $(this).closest(".payment-form");
+            let bank_reconciliation_checkbox = payment_form.find("#bank_reconciliation");
             bank_reconciliation_checkbox.iCheck("uncheck");
             let reconciliation_required = false;
 

@@ -296,7 +296,7 @@
                         <div class="uk-width-medium-10-10 uk-container-center" >
                             <div class="md-card-list uk-margin-bottom">
                                 <ul class="">
-                                    <li ng-repeat="sale in sales_rows" data-index="$index" data-document-id="((sale.document_id))" data-id="((sale.document_row_id))">
+                                    <li ng-repeat="sale in sales_rows" data-index="$index" data-document-id="((sale.document_id))" data-id="((sale.document_id))">
                                         <div class="md-card-list-item-menu">
                                             <a href="#" class="item-option rotate_initialize uk-display-inline-block"><i class="material-icons md-icon">expand_more</i></a>
                                         </div>
@@ -439,7 +439,7 @@
 <!---------------------------------------------------------Payment form------------------------------------------------>
 <script id="payment_form_template" type="document-template">
 
-    <div class="uk-grid" data-uk-grid-margin="">
+    <div class="uk-grid uk-margin-bottom" data-uk-grid-margin="">
 
         <div class="uk-width-medium-1-1" data-uk-tooltip title="Bank cash">
             <select class="payment-method-selectize" name="bank_id">
@@ -450,7 +450,7 @@
         <div class="uk-width-medium-1-1 uk-margin-top uk-hidden reconciliation-box">
             <div class="bank-details uk-hidden">
                 <p>
-                    <input type="checkbox" name="bank_reconciliation" id="bank_reconciliation" value="1" data-md-icheck />
+                    <input type="checkbox"  class="bank_reconciliation" name="bank_reconciliation" id="bank_reconciliation" value="1" data-md-icheck />
                     <label for="bank_reconciliation" class="inline-label">Reconciliation</label>
                 </p>
                 <div class="uk-hidden uk-grid reconciliation" data-uk-grid-margin>
@@ -487,9 +487,9 @@
         <div class="md-card-head">
             <div class="uk-grid">
                 <div class="uk-width-1-2">
-                    <div class="uk-text-center">
-                        <img class="md-card-head-avatar" ng-src="{{receiver_image}}" alt=""/>
-                    </div>
+                    <!--<div class="uk-text-center">-->
+                        <!--<img class="md-card-head-avatar" ng-src="{{receiver_image}}" alt=""/>-->
+                    <!--</div>-->
                 </div>
                 <div class="uk-width-1-2 uk-padding-remove">
                     <h3 class="md-card-head-text uk-text-center">
@@ -499,8 +499,8 @@
                 <div class="uk-width-1-1">
                     <div class="uk-margin-left uk-margin-right">
                         <span class="uk-display-block">Email: {{receiver_email}}</span>
-                        <span class="uk-display-block">Mobile: {{receiver_mobile}}</span>
-                        <span class="uk-display-block">Address: {{receiver_address_line_1}} <br> {{receiver_address_line_2}}</span>
+                        <span class="uk-display-block">Mobile: {{receiver_mobile_number}}</span>
+                        <span class="uk-display-block">Address: {{receiver_address}}</span>
                     </div>
 
                 </div>
@@ -520,7 +520,7 @@
                 <tbody>
                 {{#each items}}
                 <tr class="uk-table-middle">
-                    <td>{{sl}}. </td>
+                    <td>{{calc @index '+' 1}}. </td>
                     <td>
                         <span class="uk-text-bold">{{name}}</span>
                     </td>

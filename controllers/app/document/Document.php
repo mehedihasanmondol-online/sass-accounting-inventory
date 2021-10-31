@@ -269,6 +269,7 @@ class Document
             "receiver_contact_person" => "",
             "receiver_mobile_number" => "",
             "receiver_address" => "",
+            "receiver_email" => "",
             "receiver_address_in_english" => "",
 
             "sender_company_name" => "",

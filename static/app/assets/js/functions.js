@@ -4235,6 +4235,11 @@ Models.selectize_height_reinitialized = function(instance){
     instance.settings.heightAdjust(instance);
 };
 
+Models.dropdown_size_adjustment = function(){
+    $(".uk-button-dropdown.uk-open[data-uk-dropdown]").each(function () {
+        UIkit.dropdown(this).show();
+    });
+};
 
 Models.rangeSlider = function(options) {
     let option = {

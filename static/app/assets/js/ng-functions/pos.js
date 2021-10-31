@@ -387,3 +387,49 @@ Models.special_items_form_data = function ($scope) {
     });
     return special_items_form_data;
 };
+
+Models.sales_request_data_load = function ($http, $scope, $rootScope, $timeout,call_back,not_more_call_back=function () {}) {
+    let data = {
+        "columns": "*",
+        "sql":"",
+        "sql_data": {}
+    };
+    Object.assign(data,$scope.sales_query_data);
+    let sales_collection_name = $scope.sales_collection_name;
+    let sales_skip = $scope.sales_skip;
+    if ($scope.sales_next_load){
+        let method = "request_data_list('" + sales_collection_name + "','" + $scope.sales_limit + "','" + sales_skip + "')";
+
+        let extra_data = Models.retrive_request_object(method);
+        extra_data['query_data'] = JSON.stringify(data);
+        let form_data = Models.form_data_maker("", extra_data);
+        Models.$http($http, form_data, function (response, status) {
+            let finds = response.data || [];
+            if (finds.length) {
+                for (let item of finds) {
+                    /// check duplicate has been exist , but check first data length maximum 5000
+                    if ($scope.sales_rows.length <= 5000){
+                        if (Models.unique_checker($scope.sales_rows,item)){
+                            $scope.sales_rows.push(item);
+                            $scope.sales_skip += 1;
+                        }
+                    }
+                    else{
+                        $scope.sales_rows.push(item);
+                        $scope.sales_skip += 1;
+                    }
+                }
+            }
+            else if($scope.sales_rows){
+                not_more_call_back();
+                $scope.sales_next_load = 0;
+            }
+
+            $timeout(function () {
+                call_back(response, status);
+            });
+
+        });
+    }
+
+};

@@ -243,8 +243,9 @@
                 }
                 else{
                     if ($document_type == "invoice" and $document_type_option == "sale"){
+                        $pos_items = $query_data['pos'] ?? 0;
                         $request_instance = new Sale();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip,$pos_items)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "challan"){
                         $request_instance = new DeliveryChallan();
@@ -452,6 +453,17 @@
             return $result;
         }
 
+        function cart_users($user_ids){
+            $request_instance = new Customer();
+            $result = $request_instance->estimate_customers(array(
+                "search_keyword" => '',
+                "user_ids" => $user_ids
+            ),0,0)->conclusion();
+
+            return $result;
+        }
+
+
         function estimate_branches($keyword,$skip=0,$type=null){
             $request_instance = new Branch();
             return $request_instance->get_branches(array(
@@ -483,6 +495,7 @@
             ),100,$skip)->conclusion();
 
         }
+
 
         function cart_items($branch_item_ids){
             $request_instance = new BranchItem();

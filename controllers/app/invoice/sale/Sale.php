@@ -237,7 +237,7 @@ class Sale
 
     }
 
-    public function get_list($requirement=array(),$limit=0,$skip=0){
+    public function get_list($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
@@ -251,8 +251,8 @@ class Sale
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
         
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
-        where documents.active != :delete  ";
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id ";
+        $sql .= "where documents.active != :delete  ";
         $data = array(
             ":delete" => 2,
         );

@@ -190,153 +190,145 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             Models.init_requirement();
                         };
                         //
-                        // $scope.hold_rows = [];
-                        // $scope.add_to_hold = function(){
-                        //     let discount = $("[name='discount']").val();
-                        //     let cart_name = $("[name='cart_name']").val();
-                        //     let discount_type = $(".pos-discount-type button.uk-active").attr("data-type");
-                        //     let user_id = $(".cart-user-search").val();
-                        //     let items = {};
-                        //     for(let item of $scope.cart){
-                        //         items[item.branch_item_id] = item.quantity;
-                        //     }
-                        //     let hold_data = {
-                        //         items:items,
-                        //         discount:discount,
-                        //         discount_type:discount_type,
-                        //         user_id: user_id,
-                        //         name:cart_name
-                        //     };
-                        //     let holds = $scope.holds();
-                        //     holds.push(hold_data);
-                        //     Cookies.set("holds",holds);
-                        //     $scope.clear_cart();
-                        //     Models.notify("Added in hold");
-                        //     $scope.hold_rows_details_data();
-                        //     let user_selector_1 = $(".cart-user-search").get(0).selectize;
-                        //     user_selector_1.setValue("");
+
+                        $scope.hold_rows = [];
+                        $scope.add_to_hold = function(){
+                            let discount = $("[name='discount']").val();
+                            let cart_name = $("[name='cart_name']").val();
+                            let discount_type = $(".pos-discount-type button.uk-active").attr("data-type");
+                            let user_id = $(".cart-user-search").val();
+                            let items = {};
+                            for(let item of $scope.cart){
+                                items[item.branch_item_id] = item.quantity;
+                            }
+                            let hold_data = {
+                                items:items,
+                                discount:discount,
+                                discount_type:discount_type,
+                                user_id: user_id,
+                                name:cart_name
+                            };
+                            let holds = $scope.holds();
+                            holds.push(hold_data);
+                            Cookies.set("holds",holds);
+                            $scope.clear_cart();
+                            Models.notify("Added in hold");
+                            $scope.hold_rows_details_data();
+                            let user_selector_1 = $(".cart-user-search").get(0).selectize;
+                            user_selector_1.setValue("");
+
+                        };
+                        $scope.holds = function(){
+                            let holds = [];
+                            let hold_cookies = Cookies.getJSON("holds");
+                            if (hold_cookies !== undefined){
+                                holds = hold_cookies;
+                            }
+                            return holds;
+                        };
                         //
-                        // };
-                        // $scope.holds = function(){
-                        //     let holds = [];
-                        //     let hold_cookies = Cookies.getJSON("holds");
-                        //     if (hold_cookies !== undefined){
-                        //         holds = hold_cookies;
-                        //     }
-                        //     return holds;
-                        // };
-                        //
-                        // $scope.hold_rows_details_data = function(){
-                        //     $scope.hold_rows = [];
-                        //     let branch_item_ids = [];
-                        //     let user_ids = [];
-                        //     for (let item of $scope.holds()){
-                        //         branch_item_ids = branch_item_ids.concat(Object.keys(item.items));
-                        //         user_ids.push(item.user_id);
-                        //     }
-                        //     Models.request_sender($http,"get","cart_users",function (response) {
-                        //         let users = response.find_data;
-                        //
-                        //         Models.request_sender($http,"get","cart_items",function (response) {
-                        //             let finds = response.find_data;
-                        //             for(let item of $scope.holds()){
-                        //                 let item_keys = Object.keys(item.items);
-                        //                 let items_data = [];
-                        //                 for (let branch_item_id of item_keys){
-                        //                     let item_info = Models.filter_in_array(finds,{branch_item_id:branch_item_id});
-                        //                     item_info.quantity = item.items[branch_item_id];
-                        //                     items_data.push(item_info);
-                        //                 }
-                        //                 item.items_data = items_data;
-                        //                 let user_info = Models.filter_in_array(users,{user_id:item.user_id});
-                        //                 item.user_info = user_info;
-                        //                 $scope.hold_rows.push(item);
-                        //             }
-                        //
-                        //
-                        //         },["'"+branch_item_ids+"'"]);
-                        //
-                        //
-                        //
-                        //     },["'"+user_ids+"'"]);
-                        //
-                        //
-                        // };
-                        //
-                        // $scope.hold_rows_details_data();
-                        // $scope.restore_in_cart = function($index){
-                        //     let hold_data = $scope.hold_rows[$index];
-                        //     if (hold_data !== undefined){
-                        //         if (hold_data.user_info){
-                        //             hold_data.user_info.label = hold_data.user_info.name;
-                        //             hold_data.user_info.value = hold_data.user_info.user_id;
-                        //             $(".cart-actions").each(function () {
-                        //                 let user_selector = $(this).find(".cart-user-search").get(0).selectize;
-                        //                 user_selector.addOption(hold_data.user_info);
-                        //                 user_selector.setValue(hold_data.user_info.user_id);
-                        //             });
-                        //
-                        //         }
-                        //         $timeout(function () {
-                        //             $scope.clear_cart();
-                        //             $("[name='discount']").val(hold_data.discount);
-                        //             $(".pos-discount-type button").removeClass("uk-active");
-                        //             $(".pos-discount-type button[data-type='"+hold_data.discount_type+"']").addClass("uk-active");
-                        //
-                        //             for(let cart_item of hold_data.items_data){
-                        //                 Cookies.set(cart_item.branch_item_id,{"quantity": cart_item.quantity});
-                        //             }
-                        //             $scope.cart = hold_data.items_data;
-                        //             $scope.calculate();
-                        //             Models.init_requirement();
-                        //             let holds = $scope.holds();
-                        //             holds.splice($index,1);
-                        //             Cookies.set("holds",holds);
-                        //             $scope.hold_rows_details_data();
-                        //         });
-                        //
-                        //
-                        //     }
-                        //     else{
-                        //         Models.notify("Hold data undefined");
-                        //     }
-                        // };
+                        $scope.hold_rows_details_data = function(){
+                            $scope.hold_rows = [];
+                            let branch_item_ids = [];
+                            let user_ids = [];
+                            for (let item of $scope.holds()){
+                                branch_item_ids = branch_item_ids.concat(Object.keys(item.items));
+                                user_ids.push(item.user_id);
+                            }
+
+                            Models.request_sender($http,"get","cart_users",function (response) {
+                                let users = response.data;
+
+                                Models.request_sender($http,"get","cart_items",function (response) {
+                                    let finds = response.data;
+                                    for(let item of $scope.holds()){
+                                        let item_keys = Object.keys(item.items);
+                                        let items_data = [];
+                                        for (let branch_item_id of item_keys){
+                                            let item_info = Models.filter_in_array(finds,{branch_item_id:branch_item_id});
+                                            item_info.quantity = item.items[branch_item_id];
+                                            items_data.push(item_info);
+                                        }
+                                        item.items_data = items_data;
+                                        let user_info = Models.filter_in_array(users,{user_id:item.user_id});
+                                        item.user_info = user_info;
+                                        $scope.hold_rows.push(item);
+                                    }
+
+
+                                },["'"+branch_item_ids+"'"]);
+
+
+
+                            },["'"+user_ids+"'"]);
+
+
+                        };
+
+                        $scope.hold_rows_details_data();
+                        $scope.restore_in_cart = function($index){
+                            let hold_data = $scope.hold_rows[$index];
+                            if (hold_data !== undefined){
+                                if (hold_data.user_info){
+                                    hold_data.user_info.label = hold_data.user_info.name;
+                                    hold_data.user_info.value = hold_data.user_info.user_id;
+                                    $(".cart-actions").each(function () {
+                                        let user_selector = $(this).find(".cart-user-search").get(0).selectize;
+                                        user_selector.addOption(hold_data.user_info);
+                                        user_selector.setValue(hold_data.user_info.user_id);
+                                    });
+
+                                }
+                                $timeout(function () {
+                                    $scope.clear_cart();
+                                    $("[name='discount']").val(hold_data.discount);
+                                    $(".pos-discount-type button").removeClass("uk-active");
+                                    $(".pos-discount-type button[data-type='"+hold_data.discount_type+"']").addClass("uk-active");
+
+                                    for(let cart_item of hold_data.items_data){
+                                        Cookies.set(cart_item.branch_item_id,{"quantity": cart_item.quantity});
+                                    }
+                                    $scope.cart = hold_data.items_data;
+                                    $scope.calculate();
+                                    Models.init_requirement();
+                                    let holds = $scope.holds();
+                                    holds.splice($index,1);
+                                    Cookies.set("holds",holds);
+                                    $scope.hold_rows_details_data();
+                                });
+
+
+                            }
+                            else{
+                                Models.notify("Hold data undefined");
+                            }
+                        };
+
+
+
                         //
                         // //// sales list
-                        // $scope.sales_other = {};
-                        // $scope.sales_function_name = "documents";
-                        // $scope.sales_limit = 10;
-                        // $scope.sales_skip = 0;
-                        // $scope.sales_rows = [];
-                        // $scope.sales_total = 0;
-                        // $scope.sales_other.data = {
-                        //     document_type:"invoice",
-                        //     type_option: "cash_sale"
-                        // };
-                        // // initiate common function
-                        // $scope.sales_load_data = function(call_back=function () {}){
-                        //     Models.sales_load_data_with_limit($http,$scope,$timeout,function (data) {
-                        //         call_back(data);
-                        //     });
-                        //
-                        // };
-                        // $scope.sales_list_maker = function(call_back,empty_call_back=function () {}){
-                        //     Models.sales_load_data_with_limit_total_counter($http,$scope,function (data) {
-                        //         let total = data.total;
-                        //         $scope.sales_total = total;
-                        //         if (total){
-                        //             $scope.sales_load_data(function (data) {
-                        //                 call_back(data);
-                        //             })
-                        //         }
-                        //         else{
-                        //             empty_call_back();
-                        //         }
-                        //
-                        //
-                        //     })
-                        // };
-                        // $scope.sales_list_maker(function () {});
+                        $scope.sales_limit = '50';
+                        $scope.sales_total = 0;
+                        $scope.sales_skip = 0;
+                        $scope.sales_query_data = {
+                            pos:true,
+                            document_type:'invoice',
+                            type_option:'sale'
+                        };
+                        $scope.sales_next_load = 1;
+                        $scope.sales_collection_name = "documents";
+                        $scope.sales_rows = [];
+
+                        $scope.sale_list_load = function(call_back=function () {}){
+                            Models.sales_request_data_load($http,$scope,$rootScope,$timeout,function (data) {
+                                call_back(data);
+                            });
+                        };
+
+
+                        
+                        
                         // /// document delete
                         // $("#page_content").on("click",".sales-delete",function () {
                         //     let document_id = $(this).attr("data-id");
@@ -464,6 +456,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 $scope.calculate();
                             });
                         });
+
                         // $scope.submit = function($event){
                         //     let logged_user_type = Models.logged_user_type($rootScope);
                         //     if (!Models.logged_user_id($rootScope)){
@@ -605,100 +598,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //         }
                         //     },[],other,$scope);
                         // };
-                        // $scope.payment_method_init = function () {
-                        //     /// payment method
-                        //     if ($(".payment-method-selectize").length){
-                        //         $scope.customer_payments = false;
-                        //         let branch_id = null;
-                        //         let customer_payments = $scope.customer_payments;
-                        //         Models.custom_selectize(".payment-method-selectize",{
-                        //             onInitialize: function () {
-                        //                 let selectize = this;
-                        //                 Models.get_bank_cashes($http,$rootScope,function (data) {
-                        //
-                        //                     for (let item of data){
-                        //                         let new_object = new Object();
-                        //                         Object.assign(new_object,item);
-                        //                         if (!item.account_number){
-                        //                             item.account_number = '';
-                        //                         }
-                        //                         if (item.type === "cash"){
-                        //                             new_object.account_number = "";
-                        //                         }
-                        //                         else{
-                        //                             new_object.account_number = "Ac: "+item.account_number;
-                        //                         }
-                        //
-                        //                         new_object.label = item.name;
-                        //                         new_object.value = item.bank_id;
-                        //                         selectize.addOption(new_object);
-                        //                         if (item.type === "cash"){
-                        //                             selectize.setValue(item.bank_id,"silent");
-                        //                         }
-                        //
-                        //
-                        //                     }
-                        //
-                        //                 },branch_id,customer_payments,true);
-                        //
-                        //             },
-                        //             onChange:function (value) {
-                        //                 let instance = this;
-                        //                 let bank_reconciliation_checkbox = $("#bank_reconciliation");
-                        //                 let mobile_bank_reconciliation_checkbox = $("#mobile_bank_reconciliation");
-                        //                 mobile_bank_reconciliation_checkbox.iCheck("uncheck");
-                        //                 bank_reconciliation_checkbox.iCheck("uncheck");
-                        //                 let reconciliation_required = false;
-                        //                 if ($scope.customer_payments){
-                        //                     reconciliation_required = true;
-                        //                 }
-                        //                 else if ($scope.public_view){
-                        //                     reconciliation_required = true;
-                        //                 }
-                        //
-                        //                 let bank_id_selectize = this;
-                        //                 let options = Models.get_list_from_selectize(bank_id_selectize);
-                        //                 let bank_id = bank_id_selectize.getValue();
-                        //                 // get this bank info
-                        //                 let bank_info = Models.custom_filter(options,"value",bank_id);
-                        //                 if (bank_info !== undefined){
-                        //                     let type_name = bank_info.type;
-                        //                     Models.payment_details_switch(type_name,reconciliation_required);
-                        //                 }
-                        //                 else{
-                        //                     // Models.notify("Bank type undefined");
-                        //                 }
-                        //                 let other_payment_select = $("select.payment-method-selectize").not(instance.$input);
-                        //                 if (other_payment_select.length){
-                        //                     let other_payment_selectize = other_payment_select.get(0).selectize;
-                        //                     if (bank_info !== undefined){
-                        //                         other_payment_selectize.addOption(bank_info);
-                        //                     }
-                        //                     other_payment_selectize.setValue(value,"silent");
-                        //                 }
-                        //
-                        //                 UIkit.dropdown(".pos-payment-button [data-uk-dropdown]",{mode:'click',pos:'bottom-left'}).show();
-                        //                 Models.init_requirement();
-                        //                 $(".reconciliation-box [name='note']").closest(".uk-width-medium-1-1").addClass("uk-margin-top");
-                        //
-                        //             },
-                        //             render: {
-                        //                 option: function(data, escape) {
-                        //                     return  '<div class="option">' +
-                        //                         '' + escape(data.name) +
-                        //                         '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                        //                         '</div>';
-                        //                 },
-                        //                 item: function(data, escape) {
-                        //                     return '<div class="item">' +
-                        //                         '' + escape(data.name) +
-                        //                         '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                        //                         '</div>';
-                        //                 }
-                        //             },
-                        //         });
-                        //     }
-                        // };
+
 
                         $timeout(function () {
                             Models.cart_size();
@@ -903,59 +803,60 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         // },500);
                         //
                         //
-                        // altair_secondary_sidebar.init(true,function () {
-                        //     let active_tab_type = $("#tabbed_sidebar").children("li.uk-active").find("a").attr("data-type");
-                        //     let sale_item_shown = $(".sales ul li.item-shown").length;
-                        //     if (active_tab_type === "sales" && !sale_item_shown){
-                        //         $scope.sales_load_data(function () {
-                        //
-                        //         });
-                        //     }
-                        // });
-                        //
-                        // /// .sales
-                        // let side_bar_list_instance = Models.side_bar_list_init();
-                        //
-                        // // $("#page_content").on("change.uk.tab","#tabbed_sidebar",function (event,active) {
-                        // //     let tab_name = active.find("a").attr('data-type');
-                        // //     console.log(tab_name);
-                        // //
-                        // // });
-                        //
-                        // side_bar_list_instance.init({
-                        //     expandDependency: ".item-option",
-                        //     onExpand:function (element) {
-                        //         element.find(".rotate_initialize").addClass("reverse_rotation");
-                        //         element.addClass("mail-box-item-shown");
-                        //         element.find(".md-card-list-item-subject").addClass("initial");
-                        //
-                        //         if (element.closest(".sales").length){
-                        //
-                        //             let document_id = element.attr("data-document-id");
-                        //             $scope.doc_type = "invoice";
-                        //             $scope.document_sub_type = "cash_sale";
-                        //             Models.get_document($http,$scope,document_id,function (document) {
-                        //                 if (document.document_row_id !== undefined){
-                        //                     let template = $(".sales-info-template").html();
-                        //                     if (template !== undefined){
-                        //                         let compile = Models.compiler(template,document);
-                        //                         element.find(".md-card-list-item-content").html(compile);
-                        //                     }
-                        //                 }
-                        //                 else{
-                        //                     element.find(".md-card-list-item-content").html("<h4 class='uk-text-center'>Sale details not found</h4>");
-                        //                 }
-                        //             });
-                        //         }
-                        //     },
-                        //     onContact:function (element) {
-                        //         element.find(".rotate_initialize").removeClass("reverse_rotation");
-                        //         element.removeClass("mail-box-item-shown");
-                        //         element.find(".md-card-list-item-subject").removeClass("initial");
-                        //
-                        //     },
+                        altair_secondary_sidebar.init(true,function () {
+                            let active_tab_type = $("#tabbed_sidebar").children("li.uk-active").find("a").attr("data-type");
+                            let sale_item_shown = $(".sales ul li.item-shown").length;
+                            if (active_tab_type === "sales" && !sale_item_shown){
+                                $scope.sale_list_load();
+                            }
+                        },function () {
+                            $scope.sale_list_load();
+                        });
+
+                        /// .sales
+                        let side_bar_list_instance = Models.side_bar_list_init();
+
+                        // $("#page_content").on("change.uk.tab","#tabbed_sidebar",function (event,active) {
+                        //     let tab_name = active.find("a").attr('data-type');
+                        //     console.log(tab_name);
                         //
                         // });
+
+                        side_bar_list_instance.init({
+                            expandDependency: ".item-option",
+                            onExpand:function (element) {
+                                element.find(".rotate_initialize").addClass("reverse_rotation");
+                                element.addClass("mail-box-item-shown");
+                                element.find(".md-card-list-item-subject").addClass("initial");
+
+                                if (element.closest(".sales").length){
+
+                                    let document_id = element.attr("data-document-id");
+                                    $scope.doc_type = "invoice";
+                                    $scope.document_sub_type = "sale";
+                                    Models.get_document($http,$scope,document_id,function (document) {
+                                        console.log(document);
+                                        if (document.document_id !== undefined){
+                                            let template = $(".sale-info-template").html();
+                                            if (template !== undefined){
+                                                let compile = Models.compiler(template,document);
+                                                element.find(".md-card-list-item-content").html(compile);
+                                            }
+                                        }
+                                        else{
+                                            element.find(".md-card-list-item-content").html("<h4 class='uk-text-center'>Sale details not found</h4>");
+                                        }
+                                    });
+                                }
+                            },
+                            onContact:function (element) {
+                                element.find(".rotate_initialize").removeClass("reverse_rotation");
+                                element.removeClass("mail-box-item-shown");
+                                element.find(".md-card-list-item-subject").removeClass("initial");
+
+                            },
+
+                        });
 
                     };
 

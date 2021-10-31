@@ -125,7 +125,10 @@ class Customer extends Profile
             $sql .= " and customers.user_id in($join_user_ids) ";
         }
 
-        $sql .= " limit $skip,$limit ";
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
 
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerListSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
