@@ -25,6 +25,27 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                 Models.get_basic_info($http,$rootScope,function (data) {
                     $scope.software_info = Models.software_info($rootScope);
 
+                    $scope.payment_selectize_init = function(){
+                        let payment_template = $("#payment_form_template").html();
+
+                        if (payment_template !== undefined){
+                            $(".payment-form").html(Models.compiler(payment_template,{
+                                payment_amount:data.payment_amount,
+                                payment_switch:data.payment_switch,
+                                bank_reconciliation:0,
+                            }));
+                            Models.payment_selectize($http,$scope);
+
+                        }
+
+                        Models.customer_vendor_finder($http,$rootScope,{
+                            key_name:'customer',
+                            user_type:'customer',
+                            element:".user-selector",
+                            shortcut_tooltip:false,
+
+                        },$scope);
+                    };
                     $scope.items_load = function(){
                         $scope.contact_list_init = function(){
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
@@ -100,6 +121,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $scope.items_load_switch = 1;
                             $timeout(function () {
                                 $scope.items_load();
+
                             });
 
                         },["'"+before_item+"'"]);
@@ -681,6 +703,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         $timeout(function () {
                             Models.cart_size();
                             Models.cart_items_columns_manage();
+                            $scope.payment_selectize_init();
+
                         },1000);
 
                         $(window).resize(function () {

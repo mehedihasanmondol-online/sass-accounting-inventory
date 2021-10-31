@@ -5632,7 +5632,10 @@ Models.pos_resource = function(call_back){
         "static/app/assets/js/ng-functions/document.js",
         "static/app/assets/js/ng-functions/pos.js",
     ],function () {
-        call_back();
+        Models.handlebars_resource(function () {
+            call_back();
+        });
+
     });
 };
 

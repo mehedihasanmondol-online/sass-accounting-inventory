@@ -1348,6 +1348,9 @@ body > .content-preloader {
 .procceed-buttons + .add-cart-user.md-fab {
 	margin-bottom: 0px;
 }
+.procceed-buttons .uk-dropdown {
+	min-width: 350px !important;
+}
 .md-card.md-card-overlay .md-card-overlay-content {
 	z-index: 2;
 }

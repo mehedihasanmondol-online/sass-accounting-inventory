@@ -2295,6 +2295,68 @@ Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_
         call_back();
     });
 };
+Models.payment_selectize = function($http,$rootScope){
+    if (Models.connection){
+        $(".reconciliation-box").removeClass("hidden");
+    }
+    else{
+        $(".reconciliation-box").addClass("hidden");
+    }
+
+    Models.custom_selectize(".payment-method-selectize",{
+        onInitialize: function () {
+            let instance = this;
+            Models.get_bank_cashes($http,$rootScope,function (bank_cashes) {
+                for (let bank of bank_cashes){
+                    bank.label = bank.name;
+                    bank.value = bank.id;
+                    bank.account_number = bank.description;
+                    if (bank.bank_type === "cash"){
+                        bank.account_number = "";
+                    }
+                    instance.addOption(bank);
+                }
+
+                altair_uikit.reinitialize_grid_margin();
+                Models.init_requirement();
+                altair_md.checkbox_radio();
+            })
+
+        },
+        onChange:function (value) {
+            let bank_reconciliation_checkbox = $("#bank_reconciliation");
+            bank_reconciliation_checkbox.iCheck("uncheck");
+            let reconciliation_required = false;
+
+            let bank_id_selectize = this;
+            let options = Models.get_list_from_selectize(bank_id_selectize);
+            let bank_id = bank_id_selectize.getValue();
+            // get this bank info
+            let bank_info = Models.custom_filter(options,"value",bank_id);
+            let type_name = "";
+            if (bank_info !== undefined){
+                type_name = bank_info.bank_type;
+            }
+
+            Models.payment_details_switch(type_name,reconciliation_required);
+
+        },
+        render: {
+            option: function(data, escape) {
+                return  '<div class="option">' +
+                    '' + escape(data.name) +
+                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                    '</div>';
+            },
+            item: function(data, escape) {
+                return '<div class="item">' +
+                    '' + escape(data.name) +
+                    '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
+                    '</div>';
+            }
+        },
+    });
+};
 Models.payment_form = function (payment_form_element,$http,$scope) {
     let $rootScope = $scope.root;
     /// document payment details
@@ -2328,66 +2390,7 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
 
             if (!Number(data.bank_reconciliation)){
 
-                if (Models.connection){
-                    $(".reconciliation-box").removeClass("hidden");
-                }
-                else{
-                    $(".reconciliation-box").addClass("hidden");
-                }
-
-                Models.custom_selectize(".payment-method-selectize",{
-                    onInitialize: function () {
-                        let instance = this;
-                        Models.get_bank_cashes($http,$rootScope,function (bank_cashes) {
-                            for (let bank of bank_cashes){
-                                bank.label = bank.name;
-                                bank.value = bank.id;
-                                bank.account_number = bank.description;
-                                if (bank.bank_type === "cash"){
-                                    bank.account_number = "";
-                                }
-                                instance.addOption(bank);
-                            }
-
-                            altair_uikit.reinitialize_grid_margin();
-                            Models.init_requirement();
-                            altair_md.checkbox_radio();
-                        })
-
-                    },
-                    onChange:function (value) {
-                        let bank_reconciliation_checkbox = $("#bank_reconciliation");
-                        bank_reconciliation_checkbox.iCheck("uncheck");
-                        let reconciliation_required = false;
-
-                        let bank_id_selectize = this;
-                        let options = Models.get_list_from_selectize(bank_id_selectize);
-                        let bank_id = bank_id_selectize.getValue();
-                        // get this bank info
-                        let bank_info = Models.custom_filter(options,"value",bank_id);
-                        let type_name = "";
-                        if (bank_info !== undefined){
-                            type_name = bank_info.bank_type;
-                        }
-
-                        Models.payment_details_switch(type_name,reconciliation_required);
-
-                    },
-                    render: {
-                        option: function(data, escape) {
-                            return  '<div class="option">' +
-                                '' + escape(data.name) +
-                                '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                                '</div>';
-                        },
-                        item: function(data, escape) {
-                            return '<div class="item">' +
-                                '' + escape(data.name) +
-                                '<span class="uk-display-block account-number">' + escape(data.account_number) + '</span>' +
-                                '</div>';
-                        }
-                    },
-                });
+                Models.payment_selectize($http,$rootScope);
 
             }
         }

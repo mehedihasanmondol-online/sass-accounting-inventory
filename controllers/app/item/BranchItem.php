@@ -184,7 +184,6 @@ class BranchItem
 
         $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
         $item_instance = new Item($this->assistant->crud->connection);
-        $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
 
         $current_time = $this->assistant->time->current_time_stamp();
 
