@@ -628,7 +628,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     });
 
                                 };
-                                $scope.document_list_maker = function(call_back){
+                                $scope.document_list_maker = function(call_back=function () {}){
                                     $scope.total = 0;
                                     $scope.skip = 0;
                                     $scope.rows = [];
@@ -668,27 +668,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 let search_field = Models.search_field_init(".invoice-filtering");
                                 search_field.init({
-                                    onAfter:function (element) {
-                                        let val = $(element).val();
-                                        let input = $(element);
+                                    onAfter:function () {
                                         if (document_sub_type){
-                                            $scope.$apply(function () {
-                                                $scope.rows = [];
-                                                $scope.skip = 0;
-                                                $scope.total = 0;
-                                                $scope.next_load = 1;
-                                                $scope.query_data.keyword = val;
-                                                $scope.query_data.keyword_labels = $(".search-label").eq(0).val();
-                                            });
-
-                                            input.attr("readonly","");
-                                            // $scope.load_data(function () {
-                                            //     input.removeAttr("readonly");
-                                            // });
                                             $scope.document_list_maker(function () {
-                                                input.removeAttr("readonly");
-                                            },function () {
-                                                input.removeAttr("readonly");
+
                                             });
                                         }
 

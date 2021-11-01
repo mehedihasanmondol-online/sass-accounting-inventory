@@ -70,8 +70,15 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
 
                     };
+
                     $scope.items_load = function(){
                         $scope.contact_list_init = function(){
+
+                            let keyword_input = $(".header_main_search_input");
+                            if(keyword_input.length){
+                                $scope.query_data.search_keyword = keyword_input.val();
+                            }
+
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 $timeout(function () {
                                     $scope.first_load = true;
@@ -83,9 +90,24 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     });
 
                                 });
-                            })
+                            });
+                        };
+                        $scope.contact_list_maker = function(call_back=function () {}){
+                            $scope.total = 0;
+                            $scope.skip = 0;
+                            $scope.rows = [];
+                            $scope.next_load = 1;
+
+                            $scope.contact_list_load(function () {
+                                call_back();
+                            });
                         };
                         $scope.contact_list_load = function(call_back=function () {}){
+
+                            let keyword_input = $(".header_main_search_input");
+                            if(keyword_input.length){
+                                $scope.query_data.search_keyword = keyword_input.val();
+                            }
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 call_back(data);
                             });
@@ -101,16 +123,17 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         $scope.search_value = "";
                         $rootScope.product_search = function () {
-                            $scope.search_value = $(".header_main_search_input").val();
-                            if ($scope.search_value.length >= 0){
-                                $scope.query_data.search_keyword = $scope.search_value;
-                                $scope.rows = [];
-                                $scope.skip = 0;
-                                $scope.next_load = 1;
-                                $scope.contact_list_load();
-                            }
+
 
                         };
+
+                        let search_field = Models.search_field_init(".header_main_search_input");
+                        search_field.init({
+                            onAfter:function () {
+                                $scope.contact_list_maker();
+                            },
+                            delay:700
+                        });
                     };
                     $scope.load_cart =  function(){
 
