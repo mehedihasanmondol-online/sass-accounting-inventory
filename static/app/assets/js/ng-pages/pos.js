@@ -457,147 +457,156 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             });
                         });
 
-                        // $scope.submit = function($event){
-                        //     let logged_user_type = Models.logged_user_type($rootScope);
-                        //     if (!Models.logged_user_id($rootScope)){
-                        //         Models.notify("Your are not logged yet!. <a href='login'>Login</a> required, if you want to checkout");
-                        //         return;
-                        //     }
-                        //     let cart_actions = $($event.target).closest(".cart-actions");
-                        //     let form = cart_actions.find(".checkout-form");
-                        //     let other = {
-                        //         form_name:form,
-                        //         data:{
-                        //             type_option:"cash_sale",
-                        //             document_sub_type:"cash_sale",
-                        //             document_type:"invoice",
-                        //         }
-                        //     };
-                        //     let bank_id_selectize = cart_actions.find(".payment-method-selectize").get(0).selectize;
-                        //     let options = Models.get_list_from_selectize(bank_id_selectize);
-                        //     let bank_id = bank_id_selectize.getValue();
-                        //     if (bank_id === ""){
-                        //         Models.notify("Select payment method");
-                        //         return;
-                        //     }
-                        //     // get this bank info
-                        //     let bank_info = Models.custom_filter(options,"value",bank_id);
-                        //     if (bank_info !== undefined){
-                        //         let type_name = bank_info.type;
-                        //         other.data.bank_type = type_name;
-                        //         other.data.payment_mode = type_name;
-                        //     }
-                        //     else{
-                        //         Models.notify("Bank type undefined");
-                        //         return ;
-                        //     }
-                        //
-                        //     let user_selector,user_selectize;
-                        //     let user_id = "";
-                        //     user_selector = cart_actions.find(".cart-user-search");
-                        //     if (user_selector.length){
-                        //         user_selectize = user_selector.get(0).selectize;
-                        //         user_id = user_selectize.getValue();
-                        //         other.data.receiver_id = user_id;
-                        //     }
-                        //     let data_list = [];
-                        //     for (let item of $scope.cart){
-                        //         let rate = item.selling_price;
-                        //         if (item.offer_price > 0){
-                        //             rate = item.offer_price;
-                        //         }
-                        //         data_list = data_list.concat([
-                        //             {
-                        //                 name:"branch_item_id[]",
-                        //                 value: item.branch_item_id
-                        //             },
-                        //             {
-                        //                 name:"rate[]",
-                        //                 value: rate
-                        //             },
-                        //             {
-                        //                 name:"quantity[]",
-                        //                 value: item.quantity
-                        //             },
-                        //             {
-                        //                 name:"item_unit[]",
-                        //                 value: item.default_unit_id
-                        //             },
-                        //             {
-                        //                 name:"commission[]",
-                        //                 value: 0
-                        //             },
-                        //
-                        //         ]);
-                        //
-                        //     }
-                        //     other.data_list = data_list;
-                        //     let discount = $(".calculation").find("[name='discount']").val();
-                        //     let discount_type = $(".discount-type .uk-active").attr("data-type");
-                        //     other.data.discount = discount;
-                        //     other.data.discount_type = discount_type;
-                        //     $(".pos-payment-button").text("Loading...");
-                        //     $scope.rootScope = $rootScope;
-                        //     Models.request_sender($http,"post","order",function (response) {
-                        //         if(response.status){
-                        //             $(".pos-payment-button").text("Done");
-                        //             $scope.clear_cart();
-                        //             let net_item_stocks = response.stock_updates;
-                        //             for (let item of net_item_stocks){
-                        //                 let index = Models.index_number($scope.rows,"branch_item_id",item.branch_item_id);
-                        //                 if (index !== -1){
-                        //                     if (Number(item.stock)){
-                        //                         $scope.rows[index].stock = item.stock;
-                        //                     }
-                        //                     else{
-                        //                         $scope.rows.splice(index,1);
-                        //                     }
-                        //
-                        //                 }
-                        //             }
-                        //             // $rootScope.bag_switch();
-                        //             if (user_selector.length){
-                        //                 user_selectize.setValue("");
-                        //             }
-                        //             Models.insert_invoice_bill_data_by_response_in_offline(response,$rootScope);
-                        //
-                        //             let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
-                        //             if (pos_print_active){
-                        //                 let document_id = response.data.document_id;
-                        //                 let form_data = Models.form_data_maker("",{document_id:document_id});
-                        //                 if (Models.connection){
-                        //                     Models.$http($http,form_data,function (data) {
-                        //                         let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
-                        //                         if (typeof data == "object"){
-                        //                             Models.informer(data);
-                        //                         }
-                        //                         else{
-                        //                             if(print_setting){
-                        //                                 if (print_setting.printer_type === "mobile_bluetooth"){
-                        //                                     window.location.href = data;
-                        //                                 }
-                        //                                 else{
-                        //                                     Models.server_response(data);
-                        //                                 }
-                        //
-                        //                             }
-                        //                             else{
-                        //                                 Models.notify("Pos print setting not found");
-                        //                             }
-                        //                         }
-                        //                     },true,"pos-print",false);
-                        //                 }
-                        //                 else{
-                        //                     Models.notify("Done and connection required for pos print");
-                        //                 }
-                        //
-                        //             }
-                        //         }
-                        //         else{
-                        //             $(".pos-payment-button").text("Failed");
-                        //         }
-                        //     },[],other,$scope);
-                        // };
+                        $scope.payment_requirement = function(cart_actions){
+                            let result = {
+                                bank_id:0,
+                                receiver_id:'',
+                                transaction_number:'',
+                                bank_reconciliation:0,
+                                date:'',
+                                note:'',
+                            };
+
+                            let bank_id_selectize = Models.get_selectize_instance(cart_actions.find(".payment-method-selectize"));
+                            if (bank_id_selectize){
+                                result.bank_id = bank_id_selectize.getValue();
+                                if (result.bank_id === ''){
+                                    result.bank_id = 0;
+                                }
+                            }
+
+                            let receiver_id_selectize = Models.get_selectize_instance(cart_actions.find(".user-selector"));
+                            if (receiver_id_selectize){
+                                result.receiver_id = receiver_id_selectize.getValue();
+                                if (result.receiver_id === ''){
+                                    result.receiver_id = '';
+                                }
+                            }
+
+                            if (cart_actions.find('input.bank_reconciliation').prop('checked')){
+                                result.bank_reconciliation = 1;
+                            }
+                            result.transaction_number = cart_actions.find("[name='transaction_number']").val();
+                            result.date = cart_actions.find("[name='date']").val();
+                            result.note = cart_actions.find("[name='note']").val();
+
+                            return result;
+                        };
+
+                        $scope.submit = function($event){
+                            let logged_user_type = Models.logged_user_type($rootScope);
+                            if (!Models.logged_user_id($rootScope)){
+                                Models.notify("Your are not logged yet!. <a href='login'>Login</a> required, if you want to checkout");
+                                return;
+                            }
+                            let cart_actions = $($event.target).closest(".cart-actions");
+                            let form = cart_actions.find(".checkout-form");
+                            let other = {
+                                form_name:form,
+                                data:{
+                                    type_option:"sale",
+                                    document_type:"invoice",
+                                }
+                            };
+
+
+                            let payment_requirement = $scope.payment_requirement(cart_actions);
+                            Object.assign(other.data,payment_requirement);
+                            if (!payment_requirement.bank_id){
+                                Models.notify("Payment method required");
+                                return;
+                            }
+
+                            if (!payment_requirement.receiver_id){
+                                Models.notify("Customer required");
+                                return;
+                            }
+
+                            let data_list = [];
+                            for (let item of $scope.cart){
+                                let rate = item.selling_price;
+
+                                data_list = data_list.concat([
+                                    {
+                                        name:"branch_item_id[]",
+                                        value: item.branch_item_id
+                                    },
+                                    {
+                                        name:"rate[]",
+                                        value: rate
+                                    },
+                                    {
+                                        name:"quantity[]",
+                                        value: item.quantity
+                                    },
+                                    {
+                                        name:"item_unit[]",
+                                        value: item.default_unit_id
+                                    },
+                                    {
+                                        name:"commission[]",
+                                        value: 0
+                                    },
+
+                                ]);
+
+                            }
+                            other.data_list = data_list;
+                            let discount = $(".calculation").find("[name='discount']").val();
+                            let discount_type = $(".discount-type .uk-active").attr("data-type");
+                            other.data.discount = discount;
+                            other.data.discount_type = discount_type;
+                            $(".pos-payment-button").text("Loading...");
+                            $scope.rootScope = $rootScope;
+                            Models.request_sender($http,"post","order",function (response) {
+                                console.log(response)
+                                if(response.status){
+                                    $(".pos-payment-button").text("Done");
+                                    $scope.clear_cart();
+                                    let net_item_stocks = response.stock_updates;
+
+                                    // $rootScope.bag_switch();
+                                    if (user_selector.length){
+                                        user_selectize.setValue("");
+                                    }
+
+                                    let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
+                                    // if (pos_print_active){
+                                    //     let document_id = response.data.document_id;
+                                    //     let form_data = Models.form_data_maker("",{document_id:document_id});
+                                    //     if (Models.connection){
+                                    //         Models.$http($http,form_data,function (data) {
+                                    //             let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
+                                    //             if (typeof data == "object"){
+                                    //                 Models.informer(data);
+                                    //             }
+                                    //             else{
+                                    //                 if(print_setting){
+                                    //                     if (print_setting.printer_type === "mobile_bluetooth"){
+                                    //                         window.location.href = data;
+                                    //                     }
+                                    //                     else{
+                                    //                         Models.server_response(data);
+                                    //                     }
+                                    //
+                                    //                 }
+                                    //                 else{
+                                    //                     Models.notify("Pos print setting not found");
+                                    //                 }
+                                    //             }
+                                    //         },true,"pos-print",false);
+                                    //     }
+                                    //     else{
+                                    //         Models.notify("Done and connection required for pos print");
+                                    //     }
+                                    //
+                                    // }
+                                }
+                                else{
+                                    $(".pos-payment-button").text("Failed");
+                                }
+                            },[],other);
+                        };
 
 
                         $timeout(function () {

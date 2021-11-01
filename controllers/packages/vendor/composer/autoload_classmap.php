@@ -512,6 +512,7 @@ return array(
     'PageComponent' => $baseDir . '/../system/PageComponent.php',
     'Payment' => $baseDir . '/../app/payment/Payment.php',
     'PaymentType' => $baseDir . '/../app/document/PaymentType.php',
+    'PosOrder' => $baseDir . '/../app/invoice/sale/PosOrder.php',
     'PosPrintItem' => $baseDir . '/../handler/pos-print-helper.php',
     'PrimaryAccount' => $baseDir . '/../app/chart-of-accounts/PrimaryAccount.php',
     'Profile' => $baseDir . '/../app/profile/Profile.php',

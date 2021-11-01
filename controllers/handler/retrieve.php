@@ -209,12 +209,6 @@
 
 
 
-
-
-
-
-
-
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();
             $query_data = $_REQUEST['query_data'] ?? json_encode(array());

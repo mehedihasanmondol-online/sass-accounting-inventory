@@ -651,6 +651,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'PageComponent' => __DIR__ . '/../..' . '/../system/PageComponent.php',
         'Payment' => __DIR__ . '/../..' . '/../app/payment/Payment.php',
         'PaymentType' => __DIR__ . '/../..' . '/../app/document/PaymentType.php',
+        'PosOrder' => __DIR__ . '/../..' . '/../app/invoice/sale/PosOrder.php',
         'PosPrintItem' => __DIR__ . '/../..' . '/../handler/pos-print-helper.php',
         'PrimaryAccount' => __DIR__ . '/../..' . '/../app/chart-of-accounts/PrimaryAccount.php',
         'Profile' => __DIR__ . '/../..' . '/../app/profile/Profile.php',

@@ -69,7 +69,7 @@ class UndeliveredCancel
         if ($search_keyword){
             $sql .= " and 
             ( 
-            sale_person_profile.name like :sale_person_keyword or 
+            creator_profile.name like :sale_person_keyword or 
             customer_profile.name like :customer_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 

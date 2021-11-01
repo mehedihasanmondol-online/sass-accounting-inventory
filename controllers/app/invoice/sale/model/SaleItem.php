@@ -56,6 +56,7 @@ class SaleItemCopyView extends SaleItem {
     public function __construct()
     {
         $this->quantity = "invoice_sale_items.quantity";
+        $this->bonus_quantity = "invoice_sale_items.bonus_quantity";
         $this->branch_item_id = "invoice_sale_items.branch_item_id";
         $this->unit_id = "invoice_sale_items.unit_id";
         $this->rate = "invoice_sale_items.rate";
