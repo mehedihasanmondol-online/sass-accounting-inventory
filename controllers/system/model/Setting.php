@@ -68,4 +68,9 @@ class DocumentSettingPropertyView{
 }
 
 
+class PosSettingPropertyView{
+    public $pos = true;
+}
+
+
 

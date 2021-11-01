@@ -54,6 +54,7 @@
             $setting_instance->update_property();
             $setting_instance->update_branch_types_property();
             $setting_instance->update_required_document_property();
+            $setting_instance->update_pos_property();
             return $setting_instance->get_all_setting();
         }
 
@@ -210,6 +211,24 @@
         function get_default_customer(){
             return (new Customer())->get_default_customer()->conclusion();
         }
+
+        function get_pos_scan_item($keyword){
+            $debugger = new Debugger();
+            $item_instance = new Item();
+            $item_info = $item_instance->get_item_by_barcode($keyword);
+            if ($item_info){
+                $branch_items = (new BranchItem())->estimate_branch_items(array(
+                    "item_ids" => $item_info['item_id']
+                ),1);
+                $debugger->data = $branch_items->data[0] ?? array();
+                if ($debugger->data){
+                    $debugger->status = 1;
+                }
+            }
+
+            return $debugger->conclusion();
+        }
+
 
 
 

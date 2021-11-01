@@ -28,7 +28,6 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);
                                 $scope.item = data;
-                                console.log(data);
                                 let current_date = moment().format("YYYY-MM-DD");
                                 if (data.promotion_start_date === "0000-00-00"){
                                     $scope.item.promotion_start_date = current_date;
@@ -157,22 +156,6 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                     tree._triggerTreeEvent("select");
 
                                                     Models.notify("Add to delivery center done.");
-                                                    if (Models.is_offline_permission($rootScope)){
-                                                        // save the new data into offline database
-                                                        Models.set_offline_connection($rootScope,function (connection) {
-                                                            let prepare_data = {
-                                                                branch_items: data.offline_branch_item_info,
-                                                            };
-
-                                                            Models.insert_offline_data(connection,prepare_data,function (status,error) {
-                                                                if (!status){
-                                                                    Models.notify(error);
-                                                                }
-
-                                                            });
-
-                                                        });
-                                                    }
                                                 }
                                             },[],other_option);
 

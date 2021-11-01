@@ -175,6 +175,15 @@ class ItemConfigView {
 
     }
 }
+class ItemSimpleView {
+    use ItemTrait;
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+
+
+    }
+}
 
 class ItemPropertyView extends ItemView {
     public $item_units = true;

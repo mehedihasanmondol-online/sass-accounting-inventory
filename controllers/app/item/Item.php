@@ -79,6 +79,20 @@ class Item
 
     }
 
+    public function get_item_by_barcode($code){
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSimpleView());
+        $sql = "
+        where items.code = :code or items.barcode = :barcode";
+        $data = array(
+            ":code" => $code,
+            ":barcode" => $code,
+        );
+
+        return $this->assistant->crud->retriever("items",$columns,$sql,$data);
+
+    }
+
+
 
     public function default_unit_id($item_id){
 

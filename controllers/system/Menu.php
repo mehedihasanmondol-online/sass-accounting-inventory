@@ -83,19 +83,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 34,
-//                "menu_name" => "Payment reconciliations",
-//                "parent_id" => 156,
-//                "link" => "payment-reconciliations",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 34,
+                "menu_name" => "Payment reconciliations",
+                "parent_id" => 156,
+                "link" => "payment-reconciliations",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 //            array(
 //                "id" => 39,
 //                "menu_name" => "Transports",
@@ -1534,7 +1534,7 @@ class Menu
                 "menu_name" => "Request",
                 "parent_id" => 0,
                 "link" => "#",
-                "icon" => "<i class='material-icons'>library_books</i>",
+                "icon" => "<i class='material-icons'>edit_attributes</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
                 "admin" => 1,
@@ -1644,6 +1644,7 @@ class Menu
 
         $setting_instance->update_branch_types_property();
         $setting_instance->update_required_document_property();
+        $setting_instance->update_pos_property();
 
         foreach ($setting_instance->branch_types as $branch_type => $value){
             if (!$value){
@@ -1666,6 +1667,12 @@ class Menu
             }
 
 
+        }
+        if (!$setting_instance->pos){
+            $index = $array_instance->index_number_in_array($list,"link","pos");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
         }
 
         foreach ($remove_list as $index){

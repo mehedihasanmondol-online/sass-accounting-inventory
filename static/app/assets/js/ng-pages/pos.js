@@ -675,193 +675,31 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         $(".cart .uk-overflow-container").resize(function () {
                             Models.cart_items_columns_manage();
                         });
-                        // logged_user_id = Models.logged_user_id($rootScope);
-                        // logged_user_type = Models.logged_user_type($rootScope);
-                        // if (logged_user_id && logged_user_type !== "worker"){
-                        //     $rootScope.user_chooser = true;
-                        // }
-                        // $scope.cart_user_search = function(){
-                        //     Models.custom_selectize(".cart-user-search",{
-                        //         searchField: ['label','value','member_id','company_name'],
-                        //         create:function(input) {
-                        //             return {
-                        //                 value: input,
-                        //                 label: input,
-                        //                 name: input,
-                        //                 mobile: $(".new-user-form #mobile").val(),
-                        //             }
-                        //         },
-                        //         onInitialize:function () {
-                        //             let that = this;
-                        //             let instance = this;
-                        //             Models.get_document_save_customers($rootScope,function (data) {
-                        //                 let users = data;
+
                         //
-                        //                 for (let user_info of users){
-                        //                     user_info.label = user_info.name;
-                        //                     user_info.value = user_info.user_id;
-                        //                     that.addOption(user_info);
-                        //                 }
-                        //                 if (!users.length){
-                        //                     let user_type = "customer";
-                        //                     Models.request_sender($http,"get","estimate_customer_vendors",function (data) {
-                        //                         // console.log(data);
-                        //                         let other_user_selectize = null;
-                        //                         let other_user_select = $("select.cart-user-search").not(instance.$input);
-                        //
-                        //                         if (other_user_select.length) {
-                        //                             other_user_selectize = other_user_select.get(0).selectize;
-                        //                         }
-                        //
-                        //                         if (data.find_data !== undefined){
-                        //                             for (let user_info of data.find_data){
-                        //                                 $rootScope.document_save_customers.push(user_info);
-                        //                                 user_info.label = user_info.name;
-                        //                                 user_info.value = user_info.user_id;
-                        //                                 that.addOption(user_info);
-                        //                                 if (other_user_selectize){
-                        //                                     other_user_selectize.addOption(user_info);
-                        //                                 }
-                        //
-                        //                             }
-                        //                             // that.refreshOptions();
-                        //                         }
-                        //
-                        //                     },["'"+user_type+"'","''"]);
-                        //                 }
-                        //             });
-                        //         },
-                        //         onType:function (value) {
-                        //             let that = this;
-                        //             let instance = this;
-                        //             let user_id = "";
-                        //             if (!that.currentResults.total){
-                        //                 let user_type = "customer";
-                        //                 Models.request_sender($http,"get","estimate_customer_vendors",function (data) {
-                        //                     // console.log(data);
-                        //                     let other_user_selectize = null;
-                        //                     let other_user_select = $("select.cart-user-search").not(instance.$input);
-                        //
-                        //                     if (other_user_select.length) {
-                        //                         other_user_selectize = other_user_select.get(0).selectize;
-                        //                     }
-                        //
-                        //                     if (data.find_data !== undefined){
-                        //                         for (let user_info of data.find_data){
-                        //                             $rootScope.document_save_customers.push(user_info);
-                        //                             user_info.label = user_info.name;
-                        //                             user_info.value = user_info.user_id;
-                        //                             that.addOption(user_info);
-                        //                             if (other_user_selectize){
-                        //                                 other_user_selectize.addOption(user_info);
-                        //                             }
-                        //
-                        //                         }
-                        //                         that.refreshOptions();
-                        //                     }
-                        //
-                        //                 },["'"+user_type+"'","'"+value+"'"]);
-                        //             }
-                        //
-                        //         },
-                        //         render: {
-                        //             option: function(data, escape) {
-                        //                 return  '<div class="option">' +
-                        //                     '' + escape(data.name) +
-                        //                     '<span class="uk-display-block mobile-number">' + escape(data.mobile) + '</span>' +
-                        //                     '</div>';
-                        //             },
-                        //             item: function(data, escape) {
-                        //                 return '<div class="item">' +
-                        //                     '' + escape(data.name) +
-                        //                     '<span class="uk-display-block mobile-number">' + escape(data.mobile) + '</span>' +
-                        //                     '</div>';
-                        //             }
-                        //         },
-                        //         onChange:function (value) {
-                        //             let instance = this;
-                        //             let options = Models.get_list_from_selectize(this);
-                        //             let icon_content = '<i class="material-icons">person_add</i>';
-                        //             let filter = Models.filter_in_array(options,{user_id:value});
-                        //
-                        //             let other_user_select = $("select.cart-user-search").not(instance.$input);
-                        //             let cart_action_parent = $(instance.$input).closest(".cart-actions");
-                        //             if (other_user_select.length){
-                        //                 let other_user_selectize = other_user_select.get(0).selectize;
-                        //                 if (filter){
-                        //                     other_user_selectize.addOption(filter);
-                        //                 }
-                        //                 other_user_selectize.setValue(value,"silent");
-                        //             }
-                        //
-                        //             if (value !== ""){
-                        //                 if (filter){
-                        //                     icon_content = "<img src='"+filter.image+"' class='user-search-image'>";
-                        //                 }
-                        //                 Models.add_self_payment_method();
-                        //             }
-                        //             else{
-                        //                 Models.remove_self_payment_method();
-                        //             }
-                        //             $(".add-cart-user").children("span").html(icon_content);
-                        //
-                        //
-                        //             /// new user generate
-                        //             let user_info = Models.custom_filter(options,"user_id",value);
-                        //             if (user_info !== undefined){
-                        //                 let template = $(".user-template").html();
-                        //                 let compile = Handlebars.compile(template)(user_info);
-                        //                 $(".user-info").html(compile);
-                        //                 if (value === ""){
-                        //                     $(".user-info").html("");
-                        //                 }
-                        //
-                        //             }
-                        //             else{
-                        //                 if (value !== ""){
-                        //                     let user_form = cart_action_parent.find(".new-user-form");
-                        //                     user_form.removeClass("uk-hidden");
-                        //                     let name_field = user_form.find("[name='name']");
-                        //                     name_field.val(value);
-                        //                     altair_uikit.reinitialize_grid_margin();
-                        //                     Models.update_inputs();
-                        //                     name_field.focus();
-                        //                     $(".user-info").html("");
-                        //                 }
-                        //
-                        //             }
-                        //             if (value === ""){
-                        //                 $(".user-info").html("");
-                        //             }
-                        //
-                        //             if (value !== ''){
-                        //                 let dropdown_element = cart_action_parent.find(".add-cart-user[data-uk-dropdown]");
-                        //                 UIkit.dropdown(dropdown_element,{pos:'top-right',mode:'click'}).show();
-                        //
-                        //             }
-                        //
-                        //         }
-                        //     });
-                        // };
-                        //
-                        // $(document).pos({
-                        //     scan_dependencies: ".cart"
-                        // });
-                        // $(document).on('scan.pos.barcode', function(event){
-                        //     let barcode = event.code;
-                        //     $("[name='barcode']").val(event.code);
-                        //     Models.request_sender($http,"get","item_info",function (item_info) {
-                        //         let branch_item_id = item_info.branch_item_id;
-                        //         if (branch_item_id !== undefined){
-                        //             Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
-                        //             $("[name='barcode']").val("");
-                        //         }
-                        //     },["'"+barcode+"'",true]);
-                        // });
-                        // // $rootScope.bag_open();
-                        // $timeout(function () {
-                        //     $("[name='barcode']").focus();
-                        // },500);
+
+                        $(document).pos({
+                            scan_dependencies: ".cart"
+                        });
+                        $(document).on('scan.pos.barcode', function(event){
+                            let barcode = event.code;
+                            $("[name='barcode']").val(event.code);
+                            Models.request_sender($http,"get","get_pos_scan_item",function (response) {
+                                if (response.status){
+                                    let item_info = response.data;
+                                    let branch_item_id = item_info.branch_item_id;
+                                    if (branch_item_id !== undefined){
+                                        Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
+                                        $("[name='barcode']").val("");
+                                    }
+                                }
+
+                            },["'"+barcode+"'"]);
+                        });
+                        $rootScope.bag_open();
+                        $timeout(function () {
+                            $("[name='barcode']").focus();
+                        },500);
                         //
                         //
                         altair_secondary_sidebar.init(true,function () {

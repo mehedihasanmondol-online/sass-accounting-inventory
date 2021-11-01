@@ -31,6 +31,7 @@ class Setting
     public $branch_types = array();
     public $required_documents = array();
     public $assigned = 0;
+    public $pos = 0;
 
     public $file = "";
 
@@ -99,6 +100,11 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
+    function update_pos_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
 
 
 
@@ -110,7 +116,8 @@ class Setting
         return array_merge(
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this)
         );
     }
 
