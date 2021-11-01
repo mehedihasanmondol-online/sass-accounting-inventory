@@ -444,4 +444,59 @@ class Customer extends Profile
 
     }
 
+    public function get_default_customer(){
+        $debugger = new Debugger();
+        try{
+            $customer_id = "";
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_properties('software_default_customer','','','');
+            if ($setting_instance->value){
+                $customer_id = $setting_instance->value;
+            }
+            else{
+                $_REQUEST['name'] = "Unknown";
+                $_REQUEST['address_line_1'] = "Unknown";
+                $_REQUEST['contact_person'] = "Unknown";
+                $_REQUEST['second_contact'] = "Unknown";
+                $_REQUEST['active'] = 1;
+                $_REQUEST['mobile'] = "0158745745845874";
+
+                new MysqlTransaction(function ($transaction) use(&$debugger,&$setting_instance,&$customer_id){
+                    $customer_add = $this->add();
+                    if ($customer_add->status){
+                        $setting_instance->value = $this->user_id;
+                        $setting_instance->assign();
+                        $customer_id = $this->user_id;
+                        $transaction->status = 1;
+
+                    }
+                    else{
+                        $debugger->merge_issues_from_other($customer_add);
+                    }
+
+                },function ($transaction) use(&$debugger){
+                    $debugger->add_error($transaction->error);
+                },$this->assistant->crud->connection);
+
+
+
+            }
+
+            $get_customer_info = $this->estimate_customers(array(
+                "user_ids" => $customer_id
+            ),1);
+            $debugger->data = $get_customer_info->data[0] ?? array();
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
 }

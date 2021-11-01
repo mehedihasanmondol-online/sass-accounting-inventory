@@ -67,7 +67,5 @@ class DocumentSettingPropertyView{
     public $required_documents = true;
 }
 
-class ControllerSettingPropertyView{
-    public $pos_layout_type = true;
-}
+
 

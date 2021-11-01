@@ -56,3 +56,8 @@ class ProfileDocumentSalePersonView {
     public $sale_person_mobile = "profiles.mobile as sale_person_mobile";
 
 }
+
+class ControllerSettingPropertyView{
+    public $pos_layout_type = true;
+    public $payment_method = true;
+}

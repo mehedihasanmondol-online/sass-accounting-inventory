@@ -17,6 +17,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
     $rootScope.shortcut_important_list_switch = 1;
     $scope.doc_type = 'invoice';
     $scope.document_sub_type = 'sale';
+    $scope.default_customer_id = "";
 
     Models.pos_resource(function () {
         $scope.$applyAsync(function () {
@@ -34,17 +35,40 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 payment_switch:data.payment_switch,
                                 bank_reconciliation:0,
                             }));
-                            Models.payment_selectize($http,$scope);
+                            Models.payment_selectize($http,$scope,{
+                                onInitialize:function (instance) {
+                                    if ($scope.user_settings.payment_method === ""){
+                                        let options = Models.get_list_from_selectize(instance);
+                                        if (options.length){
+                                            instance.setValue(options[0].value);
+                                        }
+                                    }
+                                    else{
+                                        instance.setValue($scope.user_settings.payment_method);
+                                    }
+                                }
+                            });
 
                         }
 
-                        Models.customer_vendor_finder($http,$rootScope,{
-                            key_name:'customer',
-                            user_type:'customer',
-                            element:".user-selector",
-                            shortcut_tooltip:false,
+                        Models.request_sender($http,"get","get_default_customer",function (response) {
+                            $scope.default_customer_id = response.data.user_id;
+                            Models.customer_vendor_finder($http,$rootScope,{
+                                key_name:'customer',
+                                user_type:'customer',
+                                element:".user-selector",
+                                shortcut_tooltip:false,
+                                onInitialize:function (instance) {
+                                    response.data.label = response.data.name;
+                                    response.data.value = response.data.user_id;
+                                    instance.addOption(response.data);
+                                    instance.setValue(response.data.user_id);
+                                }
 
-                        },$scope);
+                            });
+                        });
+
+
                     };
                     $scope.items_load = function(){
                         $scope.contact_list_init = function(){
@@ -559,16 +583,21 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $(".pos-payment-button").text("Loading...");
                             $scope.rootScope = $rootScope;
                             Models.request_sender($http,"post","order",function (response) {
-                                console.log(response)
                                 if(response.status){
-                                    $(".pos-payment-button").text("Done");
+                                    $(".pos-payment-button").text("Payment");
                                     $scope.clear_cart();
-                                    let net_item_stocks = response.stock_updates;
+                                    $scope.sales_rows.unshift(response.data);
+
+                                    /// update stock by last stock updates from response data
+                                    Models.update_stocks($rootScope,response.stock_updates);
 
                                     // $rootScope.bag_switch();
-                                    if (user_selector.length){
-                                        user_selectize.setValue("");
-                                    }
+                                    $(".procceed-buttons").each(function () {
+                                        let user_selectize = Models.get_selectize_instance($(this).find(".user-selector"));
+                                        if (user_selectize){
+                                            user_selectize.setValue($scope.default_customer_id);
+                                        }
+                                    });
 
                                     let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
                                     // if (pos_print_active){

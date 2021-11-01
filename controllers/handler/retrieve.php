@@ -207,6 +207,10 @@
             return $request_instance->get_report($export)->conclusion();
         }
 
+        function get_default_customer(){
+            return (new Customer())->get_default_customer()->conclusion();
+        }
+
 
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){

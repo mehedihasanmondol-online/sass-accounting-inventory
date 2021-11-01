@@ -135,6 +135,14 @@ class PosOrder
                         else{
                             $delivery->add_property('stock_updates',$delivery->stock_updates);
                         }
+
+                        $_REQUEST['value'] = $this->bank_id;
+                        $_REQUEST['type'] = 'software_payment_method';
+
+                        $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request();
+                        if (!$setting_update->status){
+                            $debugger->merge_issues_from_other($setting_update);
+                        }
                     }
                 }
                 else{

@@ -2299,7 +2299,15 @@ Models.update_user_wise_data = function ($rootScope,user_id,user_wise_data,call_
         call_back();
     });
 };
-Models.payment_selectize = function($http,$rootScope){
+Models.payment_selectize = function($http,$rootScope,options={}){
+    let default_options = {
+        onInitialize:function () {
+
+        }
+    };
+
+    Object.assign(default_options,options);
+
     if (Models.connection){
         $(".reconciliation-box").removeClass("hidden");
     }
@@ -2324,6 +2332,7 @@ Models.payment_selectize = function($http,$rootScope){
                 altair_uikit.reinitialize_grid_margin();
                 Models.init_requirement();
                 altair_md.checkbox_radio();
+                default_options.onInitialize(instance);
             })
 
         },

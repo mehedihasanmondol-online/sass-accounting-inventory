@@ -16,6 +16,7 @@ class SettingsByProfile
     public $type_option = "controller";
 
     public $pos_layout_type = "grid";
+    public $payment_method = "";
 
     function __construct($connection=null)
     {
@@ -51,8 +52,9 @@ class SettingsByProfile
         }
         return true;
     }
+
     function get_setting(){
-        return $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ControllerSettingPropertyView(),$this);
+        return $this->assistant->crud->object_vars_by_model(new \App\Profile\Model\ControllerSettingPropertyView(),$this);
     }
 
     public function form_data_validation(){
