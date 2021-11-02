@@ -9,6 +9,8 @@
 namespace App\SaleChangeOutItem\Model;
 
 
+use App\SaleChange\Model\SaleChangeView;
+
 trait SaleChangeOutItemTrait{
     public $id = "";
     public $document_id = "";
@@ -18,6 +20,7 @@ trait SaleChangeOutItemTrait{
     public $quantity = "";
     public $flat_quantity = "";
     public $rate = "";
+    public $flat_rate = "";
     public $line_total = "";
 
 }
@@ -77,4 +80,26 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
 class SaleChangeOutItemSaleDocumentView extends SaleChangeOutItemDocumentView {
     public $member_id = "documents.member_id";
     public $time = "documents.time";
+}
+
+
+class SaleChangeOutReportView extends SaleChangeOutItem {
+    public $brand = "brand_tag.tag as brand";
+    public $receiver_name = "customer_profile.name as receiver_name";
+    public $receiver_address = "customers.address as receiver_address";
+    public $sale_person_name = "sale_person_profile.name as sale_person_name";
+    public $model_number = "items.model_number";
+    public $item_name = "items.name as item_name";
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
+    public $time = "documents.time";
+    public $document_member_id = "documents.member_id as document_member_id ";
+
+    public function __construct()
+    {
+        $this->flat_rate = "invoice_delivery_change_out_items.flat_rate";
+        $this->flat_quantity = "invoice_delivery_change_out_items.flat_quantity";
+        $this->line_total = "invoice_delivery_change_out_items.flat_rate * invoice_delivery_change_out_items.flat_quantity as line_total";
+        $this->document_id = "invoice_delivery_change_out_items.document_id";
+        
+    }
 }

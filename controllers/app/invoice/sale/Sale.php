@@ -53,6 +53,27 @@ class Sale
         return true;
 
     }
+    public function get_first_entry_date(){
+        $sql = "where type = :type and type_option = :type_option and active != :delete 
+         limit 1";
+        $result = $this->assistant->crud->retriever("documents","date(time) as date",$sql,array(
+            ":type" => 1,
+            ":type_option" => 1,
+            ":delete" => 2
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = "where type = :type and type_option = :type_option and active != :delete 
+         order by time desc limit 1";
+        $result = $this->assistant->crud->retriever("documents","date(time) as date",$sql,array(
+            ":type" => 1,
+            ":type_option" => 1,
+            ":delete" => 2
+        ));
+        return $result['date'] ?? date("Y-m-d");
+    }
 
     public function get_sale(){
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
@@ -313,6 +334,7 @@ class Sale
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+
     public function today_sales(){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDashboardView());
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
@@ -331,6 +353,7 @@ class Sale
 
         return $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
     }
+
 
     public function dashboard_card(){
         $report_instance = new ReportAction();
@@ -519,6 +542,7 @@ class Sale
 
             ///update item fields
             $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
             $this->items[$index]['vat'] = $line_calculation['vat'];
@@ -669,6 +693,7 @@ class Sale
             $sale_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_item_instance->quantity = $item['quantity'];
             $sale_item_instance->flat_quantity = $item['flat_quantity'];
+            $sale_item_instance->flat_rate = $item['flat_rate'];
             $sale_item_instance->rate = $item['rate'];
             $sale_item_instance->line_total = $item['line_total'];
             $sale_item_instance->grand_line_total = $item['grand_total'];

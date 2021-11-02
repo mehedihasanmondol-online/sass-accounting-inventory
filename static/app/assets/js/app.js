@@ -141,7 +141,7 @@ let urls = {
     edit_dynamic_page:{"url":"/edit-dynamic-page/:id","page":"edit-dynamic-page"},
     add_new_video:{"url":"/add-new-video","page":"add-new-video"},
     edit_video:{"url":"/edit-video/:id","page":"edit-video"},
-    sale_report:{"url":"/sales-report","page":"sales-report"},
+    sale_report:{"url":"/sales-report","page":"sale-report"},
     sale_delete_report:{"url":"/sales-delete-report","page":"sales-delete-report"},
     customer_report:{"url":"/customer-report","page":"customer-report"},
     vendor_report:{"url":"/vendor-report","page":"vendor-report"},

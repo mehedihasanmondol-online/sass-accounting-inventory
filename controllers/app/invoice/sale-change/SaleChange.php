@@ -379,6 +379,7 @@ class SaleChange
         $line_total_data = array(
             "change_in_line_total" => 0,
             "change_in_rate" => 0,
+            "change_in_flat_rate" => 0,
             "change_in_quantity" => 0,
             "change_in_flat_quantity" => 0,
             "change_in_grand_total" => 0,
@@ -386,6 +387,7 @@ class SaleChange
             
             "change_out_line_total" => 0,
             "change_out_rate" => 0,
+            "change_out_flat_rate" => 0,
             "change_out_quantity" => 0,
             "change_out_flat_quantity" => 0,
             "change_out_grand_total" => 0,
@@ -536,6 +538,7 @@ class SaleChange
             $sale_change_in_item_instance->branch_item_id = $item['change_in_branch_item_id'];
             $sale_change_in_item_instance->document_id = $this->document_id;
             $sale_change_in_item_instance->rate = $item['change_in_rate'];
+            $sale_change_in_item_instance->flat_rate = $item['change_in_flat_rate'];
             $sale_change_in_item_instance->quantity = $item['change_in_quantity'];
             $sale_change_in_item_instance->flat_quantity = $item['change_in_flat_quantity'];
             $sale_change_in_item_instance->unit_id = $item['change_in_unit_id'];
@@ -546,6 +549,7 @@ class SaleChange
             $sale_change_out_item_instance->branch_item_id = $item['change_out_branch_item_id'];
             $sale_change_out_item_instance->document_id = $this->document_id;
             $sale_change_out_item_instance->rate = $item['change_out_rate'];
+            $sale_change_out_item_instance->flat_rate = $item['change_out_flat_rate'];
             $sale_change_out_item_instance->quantity = $item['change_out_quantity'];
             $sale_change_out_item_instance->flat_quantity = $item['change_out_flat_quantity'];
             $sale_change_out_item_instance->unit_id = $item['change_out_unit_id'];

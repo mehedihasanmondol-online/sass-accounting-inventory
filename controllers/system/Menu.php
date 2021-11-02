@@ -1312,19 +1312,19 @@ class Menu
 //                "system_designer" => 1
 //            ),
 //
-//            array(
-//                "id" => 106,
-//                "menu_name" => "Sales",
-//                "parent_id" => 105,
-//                "link" => "sales-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 106,
+                "menu_name" => "Sales",
+                "parent_id" => 105,
+                "link" => "sales-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
 //            array(
 //                "id" => 141,
 //                "menu_name" => "Sales delete",

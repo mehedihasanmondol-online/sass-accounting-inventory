@@ -111,6 +111,106 @@ class SaleItem
         return $result;
 
     }
+    public function get_sale_report_data($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
+        $sale_person_id = $requirement['sale_person_id'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+
+
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
+        $sql = " left join documents on documents.document_id = invoice_sale_items.document_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_sale_items.document_id 
+        left join user_sales_records on user_sales_records.document_id = invoice_sale_items.document_id 
+        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        left join customers on customers.user_id = documents.receiver_id 
+        left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join item_units on item_units.id = items.default_unit_id 
+        where  documents.active != :delete ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+        if ($start_date){
+            $sql .= " and DATE(documents.time)>=:start_date ";
+            $data[':start_date'] = $start_date;
+
+        }
+
+        if ($end_date){
+            $sql .= " and DATE(documents.time)<=:end_date ";
+            $data[':end_date'] = $end_date;
+
+        }
+
+        if ($receiver_id){
+            $sql .= " and documents.receiver_id = :user_id ";
+            $data[':user_id'] = $receiver_id;
+
+        }
+        if ($sale_person_id){
+            $sql .= " and user_sales_records.user_id = :sale_person_id ";
+            $data[':sale_person_id'] = $sale_person_id;
+
+        }
+
+        if ($branch_id){
+            $sql .= " and documents.branch_id = :branch_id ";
+            $data[':branch_id'] = $branch_id;
+
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
+        $document_type_option = (new Document($this->assistant->crud->connection))->document_type_option_info(1,1);
+
+        $invoice_total = 0;
+        $return_total = 0;
+        $bonus_total = 0;
+        $change_total = 0;
+        $cancel_total = 0;
+
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            $debugger->data[$index]['flat_rate'] = $this->assistant->number->amount($item['flat_rate'],2);
+            $debugger->data[$index]['cancel_amount'] = $this->assistant->number->amount($item['cancel_amount'],2);
+            $debugger->data[$index]['return_amount'] = $this->assistant->number->amount($item['return_amount'],2);
+            $debugger->data[$index]['change_amount'] = $this->assistant->number->amount($item['change_amount'],2);
+            $debugger->data[$index]['flat_quantity'] = $this->assistant->number->amount($item['flat_quantity'],2);
+            $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total'],2);
+            $debugger->data[$index]['bonus_amount'] = $this->assistant->number->amount($item['bonus_amount'],2);
+            $debugger->data[$index]['document_type'] = $document_type_option->type_label;
+            $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
+
+            $invoice_total += $item['line_total'];
+            $return_total += $item['return_amount'];
+            $change_total += $item['change_amount'];
+            $cancel_total += $item['cancel_amount'];
+            $bonus_total += $item['bonus_amount'];
+        }
+
+        $debugger->add_property('invoice_total',$invoice_total);
+        $debugger->add_property('return_total',$return_total);
+        $debugger->add_property('bonus_total',$bonus_total);
+        $debugger->add_property('change_total',$change_total);
+        $debugger->add_property('cancel_total',$cancel_total);
+
+
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", 0 ? 0 : 1);
+        return $debugger;
+
+    }
+
 
 
     public function item_delivered_increment($flat_quantity,$branch_item_id,$document_id){

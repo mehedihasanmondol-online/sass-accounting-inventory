@@ -17,6 +17,7 @@ trait SaleChangeInItemTrait{
     public $quantity = "";
     public $flat_quantity = "";
     public $rate = "";
+    public $flat_rate = "";
     public $line_total = "";
 
 }

@@ -15,6 +15,7 @@ trait SaleItemTrait{
     public $unit_id = "";
     public $quantity = "";
     public $flat_quantity = "";
+    public $flat_rate = "";
     public $rate = "";
     public $line_total = "";
     public $vat = "";
@@ -112,4 +113,30 @@ class SaleItemDocumentCustomPropertyView{
     public $undelivered_bonus_quantity = 0;
     public $selected_unit_adjustable_quantity = 0;
     public $selected_unit_bonus_quantity = 0;
+}
+
+
+class SaleActualReportView extends SaleItem {
+    public $cancel_amount = "invoice_sale_items.flat_rate * invoice_sale_items.canceled_quantity as cancel_amount";
+    public $return_amount = "invoice_sale_items.flat_rate * invoice_sale_items.return_quantity as return_amount";
+    public $change_amount = "invoice_sale_items.flat_rate * invoice_sale_items.changed_quantity as change_amount";
+
+    public $brand = "brand_tag.tag as brand";
+    public $receiver_name = "customer_profile.name as receiver_name";
+    public $receiver_address = "customers.address as receiver_address";
+    public $sale_person_name = "sale_person_profile.name as sale_person_name";
+    public $model_number = "items.model_number";
+    public $item_name = "items.name as item_name";
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
+    public $time = "documents.time";
+    public $document_member_id = "documents.member_id as document_member_id ";
+
+    public function __construct()
+    {
+        $this->flat_rate = "invoice_sale_items.flat_rate";
+        $this->flat_quantity = "invoice_sale_items.flat_quantity";
+        $this->line_total = "invoice_sale_items.line_total";
+        $this->document_id = "invoice_sale_items.document_id";
+        $this->bonus_amount = "invoice_sale_items.flat_rate * invoice_sale_items.bonus_quantity as bonus_amount";
+    }
 }

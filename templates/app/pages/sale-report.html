@@ -53,17 +53,6 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
-                                <select name="area" >
-                                    <option value="">Location</option>
-                                </select>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                </span>
-                            </div>
-                        </div>
 
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
                             <select type="text" class="item-selectize" name="item_id" >
@@ -72,9 +61,9 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Sales person">
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Sales reference">
                             <select class="sales-person-selectize" name="sales_person">
-                                <option value="">Sales person</option>
+                                <option value="">Sales reference</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10">
@@ -85,8 +74,6 @@
                             </div>
                         </div>
 
-
-                        <div class="uk-width-medium-8-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
@@ -190,7 +177,6 @@
                                 <th>Date</th>
                                 <th>Sales person</th>
                                 <th>Customer</th>
-                                <th class="">Location</th>
                                 <th class="">Address</th>
                                 <th class="uk-text-right">Rate</th>
                                 <th class="uk-text-right">Invoice amount</th>
@@ -387,7 +373,7 @@
                     <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
                 </div>
             </div>
-            <div ng-if="!report_switch">
+            <div ng-if="!report_switch" class="uk-margin-large-top">
                 <h3 class="uk-text-center">Loading...</h3>
             </div>
 
@@ -411,20 +397,19 @@
     <tr class="data-row">
         <td>{{item_name}}
         </td>
-        <td>{{brand_name}}</td>
+        <td>{{brand}}</td>
         <td>{{model_number}}</td>
-        <td>{{flat_quantity}} {{unit_name}}</td>
+        <td>{{flat_quantity}} {{default_unit_name}}</td>
         <td><a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">{{document_member_id}}</a> </td>
 
-        <td>{{date}}</td>
+        <td>{{time}}</td>
         <td>{{sales_person_name}}</td>
-        <td>{{company_name}}</td>
-        <td>{{location}}</td>
-        <td>{{english_address}}</td>
-        <td class="uk-text-right">{{rate}} {{currency}}</td>
+        <td>{{receiver_name}}</td>
+        <td>{{receiver_address}}</td>
+        <td class="uk-text-right">{{flat_rate}} {{currency}}</td>
         <td class="uk-text-right">{{line_total}} {{currency}}</td>
-        <td class="uk-text-right">{{return_total}} {{currency}}</td>
-        <td class="uk-text-right">{{cancel_total}} {{currency}}</td>
+        <td class="uk-text-right">{{return_amount}} {{currency}}</td>
+        <td class="uk-text-right">{{cancel_amount}} {{currency}}</td>
         <td class="uk-text-right">{{bonus_amount}} {{currency}}</td>
     </tr>
     {{/each}}
