@@ -102,8 +102,8 @@ class SaleChangeOutItem
 
         $columns = $this->assistant->crud->columns_by_model(new \App\SaleChangeOutItem\Model\SaleChangeOutReportView());
         $sql = " left join documents on documents.document_id = invoice_delivery_change_out_items.document_id 
-        left join delivery_challans on delivery_challans.document_id = invoice_delivery_change_out_items.challan_id 
-        left join invoice_sales on invoice_sales.document_id = delivery_challans.document_id_of  
+        left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_change_out_items.challan_id 
+        left join invoice_sales on invoice_sales.document_id = invoice_delivery_challans.document_id_of  
         left join user_sales_records on user_sales_records.document_id = invoice_delivery_change_out_items.document_id 
         left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id 
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 

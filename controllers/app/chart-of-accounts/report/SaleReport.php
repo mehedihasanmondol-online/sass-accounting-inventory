@@ -150,28 +150,51 @@ class SaleReport
 
             $debugger->add_property('change_out_data',$change_out_data->data);
 
-            $invoice_total = 0;
-            $return_total = 0;
-            $bonus_total = 0;
-            $change_total = 0;
-            $cancel_total = 0;
+            $invoice_total = $sale_data->invoice_total;
+            $return_total = $sale_data->return_total;
+            $bonus_total = $sale_data->bonus_total;
+            $change_total = $sale_data->change_total;
+            $change_out_total = $change_out_data->change_out_total;
+            $cancel_total = $sale_data->cancel_total;
+
+            $net_sale = $invoice_total + $change_out_total - $return_total - $cancel_total - $change_total - $bonus_total;
 
             $debugger->add_property('invoice_total',$invoice_total);
             $debugger->add_property('return_total',$return_total);
             $debugger->add_property('bonus_total',$bonus_total);
-            $debugger->add_property('change_total',$change_total);
+            $debugger->add_property('change_in_total',$change_total);
             $debugger->add_property('cancel_total',$cancel_total);
-
+            $debugger->add_property('change_out_total',$change_out_total);
+            $debugger->add_property('net_sale',$net_sale);
 
             if ($export){
                 $excel_rows = array();
                 if ($debugger->data){
                     $excel_file_instance = new ExcelFile($this->assistant->crud->connection);
                     $excel_rows[] = array("simple_row" => "Sale report");
+
+                    $excel_rows[] = array("simple_row" => "");
+                    $excel_rows[] = array("general_row" => array(
+                        "Invoice","","Change out","","Return","","Cancel","","Change in","","Bonus","","Total sale"
+                    ));
+
+                    $excel_rows[] = array("general_row" => array(
+                        $invoice_total,"+",$change_out_total,"-",$return_total,"-",$cancel_total,"-",$change_total,"-",$bonus_total,"=",$net_sale
+                    ));
+
                     foreach ($report_info_array as $line){
                         $excel_rows[] = array("simple_row" => $line);
                     }
                     $excel_rows[] = $debugger->data;
+
+                    if ($change_out_total){
+                        $excel_rows[] = array("simple_row" => "Change out");
+                        $excel_rows[] = $change_out_data->data;
+
+                    }
+
+
+
 
                     try{
                         $result = $excel_file_instance->excel_file_maker_by_group($excel_rows,"Sale report");

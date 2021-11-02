@@ -23,11 +23,11 @@
                                 <option value="">Select shortcut</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">
-                            <select class="date-type-selectize" name="date_type">
-                                <option value="">Date type</option>
-                            </select>
-                        </div>
+                        <!--<div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">-->
+                            <!--<select class="date-type-selectize" name="date_type">-->
+                                <!--<option value="">Date type</option>-->
+                            <!--</select>-->
+                        <!--</div>-->
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>From</label>
@@ -46,7 +46,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Delivery center">
+                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Delivery center">
 
                             <select class="report-branch-selectize" name="branch_id">
                                 <option value="">Select delivery center</option>
@@ -218,18 +218,16 @@
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold uk-text-right">((invoice_total)) ((currency))</td>
                                 <td class="uk-text-bold uk-text-right">((return_total)) ((currency))</td>
 
                                 <td class="uk-text-right uk-text-bold"> ((cancel_total)) ((currency))</td>
                                 <td class="uk-text-right uk-text-bold"> ((bonus_total)) ((currency))</td>
                             </tr>
-                            <tr ng-if="!change_in_data.length" class="footer-row">
+                            <tr ng-if="!change_out_data.length" class="footer-row">
                                 <td class="uk-text-bold">
                                     Grand Total
                                 </td>
-                                <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
@@ -300,7 +298,7 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="" ng-if="change_in_data.length">
+                        <div class="" ng-if="change_out_data.length">
                             <h4>Change out</h4>
                             <!--Change data-->
                             <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
@@ -314,7 +312,6 @@
                                     <th>Date</th>
                                     <th>Customer</th>
 
-                                    <th class="">Location</th>
                                     <th class="uk-text-right">Rate</th>
                                     <th class="uk-text-right">Change amount</th>
                                 </tr>
@@ -323,15 +320,14 @@
                                 <tr ng-repeat="row in change_out_data">
                                     <td>((row.item_name))
                                     </td>
-                                    <td>((row.brand_name))</td>
+                                    <td>((row.brand))</td>
                                     <td>((row.model_number))</td>
-                                    <td>((row.flat_quantity)) ((row.unit_name))</td>
+                                    <td>((row.flat_quantity)) ((row.default_unit_name))</td>
                                     <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 
-                                    <td>((row.company_name))</td>
-                                    <td>((row.date))</td>
-                                    <td>((row.location))</td>
-                                    <td class="uk-text-right">((row.rate)) ((currency))</td>
+                                    <td>((row.receiver_name))</td>
+                                    <td>((row.time))</td>
+                                    <td class="uk-text-right">((row.flat_rate)) ((currency))</td>
                                     <td class="uk-text-right">((row.line_total)) ((currency))</td>
                                 </tr>
                                 <tr class="footer-row">
@@ -345,11 +341,10 @@
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold uk-text-right">((change_out_total)) ((currency))</td>
                                 </tr>
 
-                                <tr class="footer-row">
+                                <tr class="footer-row"  ng-if="change_out_data.length">
                                     <td class="uk-text-bold">
                                         Grand total
                                     </td>

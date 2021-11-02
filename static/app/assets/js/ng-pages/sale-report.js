@@ -22,7 +22,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             $timeout(function () {
                                 $scope.change_in_data = response.change_in_data;
                                 $scope.change_out_data = response.change_out_data;
-                                $scope.total = response.total;
+                                $scope.total = response.net_sale;
                                 $scope.return_total = response.return_total;
                                 $scope.change_in_total = response.change_in_total;
                                 $scope.change_out_total = response.change_out_total;
