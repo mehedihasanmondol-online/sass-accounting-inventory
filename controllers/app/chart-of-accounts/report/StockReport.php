@@ -113,16 +113,15 @@ class StockReport
             $debugger->add_property('print_time',$footer_text);
 
 
-            $items_data = $item_instance->items_with_stock_value(array(
+            $debugger->data = $item_instance->items_with_stock_value(array(
                 "item_ids" => $this->item_id ? array($this->item_id) : array(),
                 "branch_id" => $this->branch_id,
                 "category" => $this->category,
                 "group" => $this->group,
                 "brand" => $this->brand,
-            ));
+            ))->data;
 
 
-            $debugger->data = $items_data->data;
             if ($export){
                 $excel_rows = array();
                 if ($debugger->data){

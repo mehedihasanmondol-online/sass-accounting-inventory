@@ -69,6 +69,7 @@
             return (new BankCash())->get_bank_cashes($branch_id)->conclusion();
         }
 
+
         function dashboard_data(){
             $debugger = new Debugger();
             $assistant = new CommonAssistant();
@@ -180,6 +181,17 @@
         function ending_balance_dates(){
             $debugger = new Debugger();
             $request_instance = new AccountsEndingBalance();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+        function route_history_dates(){
+            $debugger = new Debugger();
+            $request_instance = new Route();
             $debugger->data = array(
                 'start_date' => $request_instance->get_first_entry_date(),
                 'end_date' => $request_instance->get_last_entry_date(),
@@ -750,6 +762,11 @@
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();
         }
+
+        function route_history_report($export=false){
+            return (new RouteHistoryReport())->get_report($export)->conclusion();
+        }
+
 
 
 

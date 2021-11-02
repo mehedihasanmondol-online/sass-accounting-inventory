@@ -4660,6 +4660,7 @@ Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}
     let template = $(".row-template").html();
     if (template !== undefined){
         let renderer = function () {
+
             let loadable_rows = Models.array_range(rows,skip,limit,$rootScope);
             loaded = loaded + loadable_rows.length;
             let output = Models.compiler(template,loadable_rows);
