@@ -11,6 +11,8 @@ class AboutPageSetting extends Setting
     public $about_page_seo;
     public $about_page_rsc;
     public $about_page_banner_bg;
+    public $about_page_socials;
+    public $about_page_footer_links;
 
     public function __construct($connection = null)
     {
@@ -33,7 +35,32 @@ class AboutPageSetting extends Setting
             "third_line_icon_title" => "",
             "video_title" => "video_title",
         );
+        $this->about_page_socials = array(
+            "facebook" => "",
+            "twitter" => "",
+            "linkedin" => "",
+            "youtube" => ""
+        );
 
+        $this->about_page_banner_bg = "static/app/assets/img/default/no-image.png";
+        $this->about_page_footer_links = array(
+            "link_1" => array(
+                "name" => "",
+                "link" => ""
+            ),
+            "link_2" => array(
+                "name" => "",
+                "link" => ""
+            ),
+            "link_3" => array(
+                "name" => "",
+                "link" => ""
+            ),
+            "link_4" => array(
+                "name" => "",
+                "link" => ""
+            ),
+        );
 
     }
     function update_about_page_property(){
@@ -122,6 +149,31 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+    public function update_socials(){
+        $debugger = new Debugger();
+
+        $debugger->data = array(
+            "facebook" => $_REQUEST['facebook'] ?? '',
+            "twitter" => $_REQUEST['twitter'] ?? '',
+            "linkedin" => $_REQUEST['linkedin'] ?? '',
+            "youtube" => $_REQUEST['youtube'] ?? '',
+        );
+
+        $_REQUEST['type'] = "software_about_page_socials";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
 
 
 }

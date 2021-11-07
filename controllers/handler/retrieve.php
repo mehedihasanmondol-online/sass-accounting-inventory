@@ -30,10 +30,10 @@
             );
             $site_key = "6Lf9OlQUAAAAAMwvhh8jc7PGeBrm5fElUg3imcFU";
             $secret_key = "6Lf9OlQUAAAAACTruTgS9OjT7pWgT4vrLwYlV0Yr";
-            if ($this->common->is_online_host()){
-                $site_key = "6Le4wKgZAAAAAJNbeZ4KKv9cllrrXdPDziDMMYco";
-                $secret_key = "6Le4wKgZAAAAAEYnFi0Dt-VRvFcBZQ85y3-9nfGs";
-            }
+//            if ($this->common->is_online_host()){
+//                $site_key = "6Le4wKgZAAAAAJNbeZ4KKv9cllrrXdPDziDMMYco";
+//                $secret_key = "6Le4wKgZAAAAAEYnFi0Dt-VRvFcBZQ85y3-9nfGs";
+//            }
             $return_object['site_key'] = $site_key;
             $return_object['secret_key'] = $secret_key;
             $recaptcha = 0;

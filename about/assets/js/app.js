@@ -37,17 +37,17 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
 
     $scope.remain_timer = 0;
     let next_otp_retry_time = null;
-    Models.request_sender($http,"get","check_otp_send_exist",function (response) {
-        if (response.status){
-            if (response.otp){
-                next_otp_retry_time = response.next_otp_retry_time;
-                $(".otp-form").addClass("uk-hidden");
-                $(".otp-send-message").removeClass("uk-hidden");
-                $(".retry-button").addClass("disabled");
-                $scope.check_retry_time();
-            }
-        }
-    })
+    // Models.request_sender($http,"get","check_otp_send_exist",function (response) {
+    //     if (response.status){
+    //         if (response.otp){
+    //             next_otp_retry_time = response.next_otp_retry_time;
+    //             $(".otp-form").addClass("uk-hidden");
+    //             $(".otp-send-message").removeClass("uk-hidden");
+    //             $(".retry-button").addClass("disabled");
+    //             $scope.check_retry_time();
+    //         }
+    //     }
+    // })
     $scope.open_otp_form = function(){
         if (!next_otp_retry_time){
             $(".otp-form").removeClass("uk-hidden");
@@ -197,99 +197,99 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
     $("#page_content").on("change keyup",".appointment-form input",function () {
         $(".appointment-alert").addClass("uk-hidden");
     })
-    Models.request_sender($http,"get","customer_vendor_enrol_basic_info",function (data) {
-        if (data.status){
-            let member_id = data.member_id;
-            $scope.member_id = member_id;
-            $scope.main_domain = data.main_domain;
-
-            if ($scope.sub_domain_generator){
-                $("body").on("change keyup blur input","[name='company_name']",function () {
-                    let this_value = $(this).val();
-                    this_value = this_value.toLowerCase();
-                    this_value = this_value.replace(/[^\w\s-]+/gi, '');
-                    this_value = this_value.replace(/[\s]+/gi,"-");
-                    let sub_domain_field = $("#sub_domain");
-                    sub_domain_field.val(this_value).keyup();
-                    altair_md.update_input(sub_domain_field);
-                });
-                $("body").on("change keyup blur input","#sub_domain",function () {
-                    let value = $(this).val();
-                    Models.domain_validation(value);
-                });
-                $scope.domain_check = function (callback=function () {}) {
-                    let value = $("#sub_domain").val();
-                    let status = Models.domain_validation(value);
-                    if (status){
-                        Models.sub_domain_exist($http,value,function (status) {
-                            if (status){
-                                callback(false);
-                            }
-                            else{
-                                callback(true);
-                            }
-                        });
-                    }
-                    else{
-                        callback(false);
-                    }
-                };
-            }
-            $scope.wizard_initiate();
-
-            $scope.registration_request = function(){
-                let warning_html = "<h3>Waring!</h3>";
-                warning_html += "<p>";
-                warning_html += "Please wait and don't close the browser, while your request is processing.";
-                warning_html += "</p>";
-                Models.smart_informer(1,warning_html);
-                let other_data = {
-                    form_name:".new-registration-form",
-                    data:{
-                        registration:$scope.registration,
-                        member_id:$scope.member_id,
-                        area:"",
-                        address_line_2:"",
-                        active:0,
-                        mobile:0,
-
-                    }
-                };
-                Models.request_sender($http,'post',"add_customer_vendor",function (data) {
-                    console.log(data);
-                    if (data.status){
-                        window.location = "registration-success";
-                    }
-                    else{
-                        Models.notify("Failed");
-
-                    }
-
-
-                },["'"+$scope.user_type+"'"],other_data)
-
-            };
-            $scope.submit = function () {
-                if ($scope.sub_domain_generator){
-                    let value = $("#sub_domain").val();
-                    if (value !== ""){
-                        if (Models.domain_validation(value)){
-                            $scope.registration_request();
-                        }
-                        else{
-                            $("#wizard_advanced-t-1").click();
-                        }
-                    }
-                    else{
-                        $scope.registration_request();
-                    }
-                }
-
-            };
-
-        }
-
-    },["'"+$scope.user_type+"'"],customer_other);
+    // Models.request_sender($http,"get","customer_vendor_enrol_basic_info",function (data) {
+    //     if (data.status){
+    //         let member_id = data.member_id;
+    //         $scope.member_id = member_id;
+    //         $scope.main_domain = data.main_domain;
+    //
+    //         if ($scope.sub_domain_generator){
+    //             $("body").on("change keyup blur input","[name='company_name']",function () {
+    //                 let this_value = $(this).val();
+    //                 this_value = this_value.toLowerCase();
+    //                 this_value = this_value.replace(/[^\w\s-]+/gi, '');
+    //                 this_value = this_value.replace(/[\s]+/gi,"-");
+    //                 let sub_domain_field = $("#sub_domain");
+    //                 sub_domain_field.val(this_value).keyup();
+    //                 altair_md.update_input(sub_domain_field);
+    //             });
+    //             $("body").on("change keyup blur input","#sub_domain",function () {
+    //                 let value = $(this).val();
+    //                 Models.domain_validation(value);
+    //             });
+    //             $scope.domain_check = function (callback=function () {}) {
+    //                 let value = $("#sub_domain").val();
+    //                 let status = Models.domain_validation(value);
+    //                 if (status){
+    //                     Models.sub_domain_exist($http,value,function (status) {
+    //                         if (status){
+    //                             callback(false);
+    //                         }
+    //                         else{
+    //                             callback(true);
+    //                         }
+    //                     });
+    //                 }
+    //                 else{
+    //                     callback(false);
+    //                 }
+    //             };
+    //         }
+    //         $scope.wizard_initiate();
+    //
+    //         $scope.registration_request = function(){
+    //             let warning_html = "<h3>Waring!</h3>";
+    //             warning_html += "<p>";
+    //             warning_html += "Please wait and don't close the browser, while your request is processing.";
+    //             warning_html += "</p>";
+    //             Models.smart_informer(1,warning_html);
+    //             let other_data = {
+    //                 form_name:".new-registration-form",
+    //                 data:{
+    //                     registration:$scope.registration,
+    //                     member_id:$scope.member_id,
+    //                     area:"",
+    //                     address_line_2:"",
+    //                     active:0,
+    //                     mobile:0,
+    //
+    //                 }
+    //             };
+    //             Models.request_sender($http,'post',"add_customer_vendor",function (data) {
+    //                 console.log(data);
+    //                 if (data.status){
+    //                     window.location = "registration-success";
+    //                 }
+    //                 else{
+    //                     Models.notify("Failed");
+    //
+    //                 }
+    //
+    //
+    //             },["'"+$scope.user_type+"'"],other_data)
+    //
+    //         };
+    //         $scope.submit = function () {
+    //             if ($scope.sub_domain_generator){
+    //                 let value = $("#sub_domain").val();
+    //                 if (value !== ""){
+    //                     if (Models.domain_validation(value)){
+    //                         $scope.registration_request();
+    //                     }
+    //                     else{
+    //                         $("#wizard_advanced-t-1").click();
+    //                     }
+    //                 }
+    //                 else{
+    //                     $scope.registration_request();
+    //                 }
+    //             }
+    //
+    //         };
+    //
+    //     }
+    //
+    // },["'"+$scope.user_type+"'"],customer_other);
 
 
     // video player
@@ -297,49 +297,49 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
     $scope.calculate_amount = 0;
     $scope.currency = "$";
     $scope.price_calculator = function(){
-        let total_cost = 0;
-        $(".pricing-table tr").each(function () {
-            let row_elem = $(this);
-            let label = row_elem.attr("data-label");
-            let calculate_data = Models.filter_in_array($scope.price_calculation_data,{label:label});
-            if (calculate_data){
-                let default_amount = calculate_data.default_amount;
-                let rate = calculate_data.rate;
-                let charge_from = calculate_data.charge_from;
-                let item_active = row_elem.find("#"+label).prop("checked");
-                if (item_active){
-                    let amount = 0;
-                    if (calculate_data.range){
-                        let range_data = row_elem.find("input.ion-slider").data("ionRangeSlider");
-                        if (range_data !== undefined){
-                            amount = range_data.result.from;
-                        }
-
-                    }
-                    else{
-                        amount = default_amount;
-                    }
-
-                    if (amount >= charge_from){
-                        let net_charge_amount = amount - (charge_from - 1);
-                        total_cost += net_charge_amount * rate;
-                    }
-
-
-
-                }
-            }
-        });
-        $(".pricing_table_price").removeClass("warning-bg danger-bg");
-        if (total_cost == 0){
-            $(".pricing_table_price").addClass("warning-bg");
-        }
-        else if (total_cost > 0){
-            $(".pricing_table_price").addClass("danger-bg");
-        }
-
-        $scope.calculate_amount = Models.number_conversion(total_cost);
-        return total_cost;
+        // let total_cost = 0;
+        // $(".pricing-table tr").each(function () {
+        //     let row_elem = $(this);
+        //     let label = row_elem.attr("data-label");
+        //     let calculate_data = Models.filter_in_array($scope.price_calculation_data,{label:label});
+        //     if (calculate_data){
+        //         let default_amount = calculate_data.default_amount;
+        //         let rate = calculate_data.rate;
+        //         let charge_from = calculate_data.charge_from;
+        //         let item_active = row_elem.find("#"+label).prop("checked");
+        //         if (item_active){
+        //             let amount = 0;
+        //             if (calculate_data.range){
+        //                 let range_data = row_elem.find("input.ion-slider").data("ionRangeSlider");
+        //                 if (range_data !== undefined){
+        //                     amount = range_data.result.from;
+        //                 }
+        //
+        //             }
+        //             else{
+        //                 amount = default_amount;
+        //             }
+        //
+        //             if (amount >= charge_from){
+        //                 let net_charge_amount = amount - (charge_from - 1);
+        //                 total_cost += net_charge_amount * rate;
+        //             }
+        //
+        //
+        //
+        //         }
+        //     }
+        // });
+        // $(".pricing_table_price").removeClass("warning-bg danger-bg");
+        // if (total_cost == 0){
+        //     $(".pricing_table_price").addClass("warning-bg");
+        // }
+        // else if (total_cost > 0){
+        //     $(".pricing_table_price").addClass("danger-bg");
+        // }
+        //
+        // $scope.calculate_amount = Models.number_conversion(total_cost);
+        // return total_cost;
     };
     $scope.custom_price_area_adjustment = function(){
         let pricing_table = $(".pricing-table");
@@ -356,119 +356,119 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
 
     };
     $scope.sticky_off_element_sl = 1;
-    Models.request_sender($http,"get","price_calculation_data",function (data) {
-        // console.log(data);
-        $scope.currency = data.currency;
-        if (data.find_data !== undefined){
-            $scope.price_calculation_data = data.find_data;
-            $timeout(function () {
-                altair_md.checkbox_radio(".label-checkbox");
-                $("#page_content").on("ifChanged",".label-checkbox",function () {
-                    $scope.$apply(function () {
-                        $scope.price_calculator();
-                        $scope.range_switch();
-                        $scope.custom_price_area_adjustment();
-                    });
-                });
-                $("#page_content").on("ifClicked",".label-checkbox",function (e) {
-                    // console.log(this);
-                    let data_required_value = $(this).attr("data-required-value");
-                    let checked_value = $(this).prop("checked");
-                    if (checked_value && Number(data_required_value)){
-
-                    }
-                });
-
-
-
-                Models.rangeSlider({
-                    onChange: function (data) {
-                        // Called every time handle position is changed
-                        let parent_elem = $(data.input).closest(".uk-grid");
-                        let input_elem = parent_elem.find(".range-input");
-                        input_elem.val(data.from);
-                        $scope.$apply(function () {
-                            $scope.price_calculator();
-                        });
-
-                    },
-                    onStart:function (data) {
-                        // Called every time handle position is changed
-                        let parent_elem = $(data.input).closest(".uk-grid");
-                        let input_elem = parent_elem.find(".range-input");
-                        input_elem.val(data.from);
-                        $scope.$apply(function () {
-                            $scope.price_calculator();
-                        });
-                    }
-                });
-                $("#page_content").on("keyup",".range-input",function () {
-                    let parent_elem = $(this).closest(".uk-grid");
-                    let slider_input_elem = parent_elem.find("input.ion-slider");
-                    let instance = slider_input_elem.data("ionRangeSlider");
-                    let val = $(this).val();
-                    let min = $(this).attr("data-min");
-                    let max = $(this).attr("data-max");
-
-                    // validate
-                    if (val < min) {
-                        val = min;
-                    } else if (val > max) {
-                        val = max;
-                    }
-
-                    instance.update({
-                        from: val
-                    });
-                    $scope.$apply(function () {
-                        $scope.price_calculator();
-                    })
-
-                });
-                $scope.range_switch = function(){
-                    $(".pricing-table tr").each(function () {
-                        let row = $(this);
-                        let checkbox = row.find("input[type='checkbox']");
-                        if (checkbox.length){
-                            let status = checkbox.prop("checked");
-                            if (status){
-                                row.find(".range-slider-area,.range-input-area").removeClass("uk-hidden");
-                            }
-                            else{
-                                row.find(".range-slider-area,.range-input-area").addClass("uk-hidden");
-                            }
-                        }
-
-
-                    })
-                };
-                setTimeout(function() {
-                    // reinitialize uikit margin
-                    altair_uikit.reinitialize_grid_margin();
-                    $scope.range_switch();
-                    $scope.custom_price_area_adjustment();
-                    Models.init_requirement();
-
-                },290);
-
-                //// sticky initialize
-                let length_of_data = $scope.price_calculation_data.length;
-                if (length_of_data > 5){
-                    $scope.sticky_off_element_sl = length_of_data - 5;
-                }
-                let calculation_data_by_sticky_off_sl = $scope.price_calculation_data[$scope.sticky_off_element_sl];
-                if (calculation_data_by_sticky_off_sl !== undefined){
-                    let label = calculation_data_by_sticky_off_sl.label;
-                    $("[data-label='"+label+"']").addClass("sticky_off_element");
-                }
-
-                UIkit.sticky(".sticky-element",{ top: 64, media: 300,boundary: '.sticky_off_element' });
-            });
-
-
-        }
-
-    });
+    // Models.request_sender($http,"get","price_calculation_data",function (data) {
+    //     // console.log(data);
+    //     $scope.currency = data.currency;
+    //     if (data.find_data !== undefined){
+    //         $scope.price_calculation_data = data.find_data;
+    //         $timeout(function () {
+    //             altair_md.checkbox_radio(".label-checkbox");
+    //             $("#page_content").on("ifChanged",".label-checkbox",function () {
+    //                 $scope.$apply(function () {
+    //                     $scope.price_calculator();
+    //                     $scope.range_switch();
+    //                     $scope.custom_price_area_adjustment();
+    //                 });
+    //             });
+    //             $("#page_content").on("ifClicked",".label-checkbox",function (e) {
+    //                 // console.log(this);
+    //                 let data_required_value = $(this).attr("data-required-value");
+    //                 let checked_value = $(this).prop("checked");
+    //                 if (checked_value && Number(data_required_value)){
+    //
+    //                 }
+    //             });
+    //
+    //
+    //
+    //             Models.rangeSlider({
+    //                 onChange: function (data) {
+    //                     // Called every time handle position is changed
+    //                     let parent_elem = $(data.input).closest(".uk-grid");
+    //                     let input_elem = parent_elem.find(".range-input");
+    //                     input_elem.val(data.from);
+    //                     $scope.$apply(function () {
+    //                         $scope.price_calculator();
+    //                     });
+    //
+    //                 },
+    //                 onStart:function (data) {
+    //                     // Called every time handle position is changed
+    //                     let parent_elem = $(data.input).closest(".uk-grid");
+    //                     let input_elem = parent_elem.find(".range-input");
+    //                     input_elem.val(data.from);
+    //                     $scope.$apply(function () {
+    //                         $scope.price_calculator();
+    //                     });
+    //                 }
+    //             });
+    //             $("#page_content").on("keyup",".range-input",function () {
+    //                 let parent_elem = $(this).closest(".uk-grid");
+    //                 let slider_input_elem = parent_elem.find("input.ion-slider");
+    //                 let instance = slider_input_elem.data("ionRangeSlider");
+    //                 let val = $(this).val();
+    //                 let min = $(this).attr("data-min");
+    //                 let max = $(this).attr("data-max");
+    //
+    //                 // validate
+    //                 if (val < min) {
+    //                     val = min;
+    //                 } else if (val > max) {
+    //                     val = max;
+    //                 }
+    //
+    //                 instance.update({
+    //                     from: val
+    //                 });
+    //                 $scope.$apply(function () {
+    //                     $scope.price_calculator();
+    //                 })
+    //
+    //             });
+    //             $scope.range_switch = function(){
+    //                 $(".pricing-table tr").each(function () {
+    //                     let row = $(this);
+    //                     let checkbox = row.find("input[type='checkbox']");
+    //                     if (checkbox.length){
+    //                         let status = checkbox.prop("checked");
+    //                         if (status){
+    //                             row.find(".range-slider-area,.range-input-area").removeClass("uk-hidden");
+    //                         }
+    //                         else{
+    //                             row.find(".range-slider-area,.range-input-area").addClass("uk-hidden");
+    //                         }
+    //                     }
+    //
+    //
+    //                 })
+    //             };
+    //             setTimeout(function() {
+    //                 // reinitialize uikit margin
+    //                 altair_uikit.reinitialize_grid_margin();
+    //                 $scope.range_switch();
+    //                 $scope.custom_price_area_adjustment();
+    //                 Models.init_requirement();
+    //
+    //             },290);
+    //
+    //             //// sticky initialize
+    //             let length_of_data = $scope.price_calculation_data.length;
+    //             if (length_of_data > 5){
+    //                 $scope.sticky_off_element_sl = length_of_data - 5;
+    //             }
+    //             let calculation_data_by_sticky_off_sl = $scope.price_calculation_data[$scope.sticky_off_element_sl];
+    //             if (calculation_data_by_sticky_off_sl !== undefined){
+    //                 let label = calculation_data_by_sticky_off_sl.label;
+    //                 $("[data-label='"+label+"']").addClass("sticky_off_element");
+    //             }
+    //
+    //             UIkit.sticky(".sticky-element",{ top: 64, media: 300,boundary: '.sticky_off_element' });
+    //         });
+    //
+    //
+    //     }
+    //
+    // });
 
     $timeout(function () {
         let registration_content_height = $(".registration-form").outerHeight();

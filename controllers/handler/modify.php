@@ -258,6 +258,12 @@
 
         }
 
+        function update_about_socials(){
+            return (new AboutPageSetting())->update_socials()->conclusion();
+
+        }
+
+
 
 
 

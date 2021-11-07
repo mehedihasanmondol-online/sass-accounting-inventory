@@ -557,19 +557,19 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            );
-//            $list[] = array(
-//                "id" => 89,
-//                "menu_name" => "Dynamic page manager",
-//                "parent_id" => 1,
-//                "link" => "dynamic-page-manager",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
+            $list[] = array(
+                "id" => 89,
+                "menu_name" => "Dynamic page manager",
+                "parent_id" => 1,
+                "link" => "dynamic-page-manager",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            );
 //            $list[] = array(
 //                "id" => 90,
 //                "menu_name" => "Video manager",

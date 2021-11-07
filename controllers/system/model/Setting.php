@@ -76,6 +76,8 @@ class AboutPageSettingPropertyView{
     public $about_page_seo = true;
     public $about_page_rsc = true;
     public $about_page_banner_bg = true;
+    public $about_page_socials = true;
+    public $about_page_footer_links = true;
 }
 
 

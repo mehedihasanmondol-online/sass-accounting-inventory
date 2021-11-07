@@ -8,7 +8,10 @@
     $main_domain = $assistant->client->main_domain();
     $root_path = $protocol.'://'.$main_domain.'/';
     $about_page_setting_instance = new AboutPageSetting($assistant->crud->connection);
+    $about_page_setting_instance->update_property();
+    $about_page_setting_instance->update_about_page_property();
     $software_info = array_merge($about_page_setting_instance->get_about_page_setting(),$about_page_setting_instance->get_setting());
+
     $referrer = "";
     if (isset($_REQUEST['referrer'])){
         $referrer = $_REQUEST['referrer'];
@@ -239,8 +242,8 @@
                         <div class="md-card-content">
                             <ul class="md-list md-list-addon md-list-interactive" id="video_player_playlist">
                                 <?php
-                                $videos = $retriever->about_page_videos();
-                                foreach ($videos['find_data'] as $video){
+                                $videos = (new AboutPageVideo($assistant->crud->connection))->get_videos();
+                                foreach ($videos as $video){
                                     ?>
                                     <li data-video-src="<?php echo $video['source_key'] ?>">
                                         <div class="md-list-addon-element">
@@ -264,10 +267,10 @@
         <section class="section attention section_dark md-bg-indigo-700">
             <div class="uk-container uk-container-center animate" data-uk-scrollspy="{cls:'uk-animation-slide-right animated',target:'> *',delay:300}">
                 <h2 class="heading_a heading_light uk-text-center-medium">
-                    <?php echo $software_info['about_page_attention']['big_size'];?>
-                    <span class="sub-heading">
-                        <?php echo $software_info['about_page_attention']['small_size'];?>
-                    </span>
+<!--                    --><?php //echo $software_info['about_page_attention']['big_size'];?>
+<!--                    <span class="sub-heading">-->
+<!--                        --><?php //echo $software_info['about_page_attention']['small_size'];?>
+<!--                    </span>-->
                 </h2>
             </div>
         </section>
@@ -281,23 +284,23 @@
                     <div class="uk-slider-container">
                         <ul class="uk-grid uk-grid-small uk-slider uk-grid-width-medium-1-3 uk-grid-width-large-1-4" id="galleryGrid">
                             <?php
-                            $features = $retriever->features();
-                            foreach ($features['find_data'] as $feature){
-                                ?>
-                                <li>
-                                    <div class="md-card">
-                                        <div class="md-card-content padding-reset">
-                                            <a href="#" class="custom-modal-open uk-display-block" data-image-id="<?php echo $feature['id'] ?>">
-                                                <img title="Click for details" src="<?php echo $root_path.$feature['image'] ?>" alt="<?php echo $root_path.$feature['heading'] ?>">
-                                            </a>
-                                        </div>
-                                        <div class="md-card-footer">
-                                            <h4 class="md-card-footer-head heading two-line-text"><?php echo $feature['heading'] ?></h4>
-                                            <p class="description three-line-text"><?php echo $feature['description'] ?></p>
-                                        </div>
-                                    </div>
-                                </li>
-                            <?php } ?>
+//                            $features = $retriever->features();
+//                            foreach ($features['find_data'] as $feature){
+//                                ?>
+<!--                                <li>-->
+<!--                                    <div class="md-card">-->
+<!--                                        <div class="md-card-content padding-reset">-->
+<!--                                            <a href="#" class="custom-modal-open uk-display-block" data-image-id="--><?php //echo $feature['id'] ?><!--">-->
+<!--                                                <img title="Click for details" src="--><?php //echo $root_path.$feature['image'] ?><!--" alt="--><?php //echo $root_path.$feature['heading'] ?><!--">-->
+<!--                                            </a>-->
+<!--                                        </div>-->
+<!--                                        <div class="md-card-footer">-->
+<!--                                            <h4 class="md-card-footer-head heading two-line-text">--><?php //echo $feature['heading'] ?><!--</h4>-->
+<!--                                            <p class="description three-line-text">--><?php //echo $feature['description'] ?><!--</p>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </li>-->
+<!--                            --><?php //} ?>
 
                         </ul>
                     </div>
@@ -312,7 +315,7 @@
         <section class="section" id="sect-pricing">
             <div class="uk-container uk-container-center">
                 <h2 class="heading_b uk-margin-bottom uk-text-center">
-                    <?php echo $software_info['about_page_price_plan_heading'] ?>
+<!--                    --><?php //echo $software_info['about_page_price_plan_heading'] ?>
                 </h2>
 
                 <div class="uk-grid" data-uk-grid-margin="">
@@ -366,181 +369,181 @@
                         </div>
 
                     </div>
-                    <div class="uk-width-medium-5-10">
-                        <div class="md-card">
-                            <div class="md-card-content">
-                                <table class="uk-table custom-pricing-table">
-                                    <tr>
-                                        <td class="border-none">
-                                            <img src="<?php echo $root_path.$software_info['about_page_custom_price_logo']?>" alt="Custom price image">
-                                            <h3 class="uk-accordion-title uk-text-center uk-margin-top">
-                                                এক্সপার্টের সাথে মিটিং বুক করুন
-                                            </h3>
-                                            <form class="appointment-form" data-ng-submit="submit_appointment()">
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <div class="uk-width-medium-1-1 uk-margin-top">
-                                                        <label>আপনার নাম</label>
-                                                        <input type="text" class="md-input" name="name">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>ফোন</label>
-                                                        <input type="text" class="md-input" name="mobile">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>প্রতিষ্ঠানের নাম</label>
-                                                        <input type="text" class="md-input" name="company_name">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>ঠিকানা</label>
-                                                        <input type="text" class="md-input" name="address">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>আপনার সুবিধাজনক সময় কি?</label>
-                                                        <div class="uk-grid uk-margin-top" data-uk-grid-margin="">
-                                                            <div class="uk-width-medium-3-10">
-                                                                <label for="apoint_date">তারিখ</label>
-                                                                <input value="<?php echo date('Y-m-d');?>" class="md-input" required type="text" id="apoint_date" name="date" data-uk-datepicker="{format:'YYYY-MM-DD'}">
-                                                            </div>
-                                                            <div class="uk-width-medium-7-10">
-                                                                <span class="icheck-inline">
-                                                                    <input type="radio" checked required name="schedule_1" id="schedule_1" data-md-icheck />
-                                                                    <label for="schedule_1" class="inline-label">সকাল ১০ টা খেকে দুপুর ১২</label>
-                                                                </span>
-                                                                <span class="icheck-inline">
-                                                                    <input type="radio" required name="schedule_1" id="schedule_2" data-md-icheck />
-                                                                    <label for="schedule_2" class="inline-label">দুপুর ৩ টা থেকে বিকেল ৫ টা</label>
-                                                                </span>
-                                                            </div>
-
-
-                                                        </div>
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1 uk-text-center uk-margin-top">
-                                                        <div class="recaptcha-area" ng-if="recaptcha_switch">
-                                                            <div class="g-recaptcha" id="recaptcha_element" data-sitekey="{{site_key}}"></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1 uk-text-center">
-                                                        <button class="md-btn md-btn-danger uk-margin-top font-size-18">মিটিং বুক করুন</button>
-                                                    </div>
-
-
-                                                </div>
-                                            </form>
-                                            <div class="uk-alert uk-alert-success appointment-alert uk-hidden" data-uk-alert>
-                                                আপনার আ্যপয়েন্টমেন্টটি গ্রহন করা হয়েছে।
-                                            </div>
-                                        </td>
-                                    </tr>
-
-                                </table>
-                            </div>
-                        </div>
-
-                    </div>
+<!--                    <div class="uk-width-medium-5-10">-->
+<!--                        <div class="md-card">-->
+<!--                            <div class="md-card-content">-->
+<!--                                <table class="uk-table custom-pricing-table">-->
+<!--                                    <tr>-->
+<!--                                        <td class="border-none">-->
+<!--                                            <img src="--><?php //echo $root_path.$software_info['about_page_custom_price_logo']?><!--" alt="Custom price image">-->
+<!--                                            <h3 class="uk-accordion-title uk-text-center uk-margin-top">-->
+<!--                                                এক্সপার্টের সাথে মিটিং বুক করুন-->
+<!--                                            </h3>-->
+<!--                                            <form class="appointment-form" data-ng-submit="submit_appointment()">-->
+<!--                                                <div class="uk-grid" data-uk-grid-margin="">-->
+<!--                                                    <div class="uk-width-medium-1-1 uk-margin-top">-->
+<!--                                                        <label>আপনার নাম</label>-->
+<!--                                                        <input type="text" class="md-input" name="name">-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1">-->
+<!--                                                        <label>ফোন</label>-->
+<!--                                                        <input type="text" class="md-input" name="mobile">-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1">-->
+<!--                                                        <label>প্রতিষ্ঠানের নাম</label>-->
+<!--                                                        <input type="text" class="md-input" name="company_name">-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1">-->
+<!--                                                        <label>ঠিকানা</label>-->
+<!--                                                        <input type="text" class="md-input" name="address">-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1">-->
+<!--                                                        <label>আপনার সুবিধাজনক সময় কি?</label>-->
+<!--                                                        <div class="uk-grid uk-margin-top" data-uk-grid-margin="">-->
+<!--                                                            <div class="uk-width-medium-3-10">-->
+<!--                                                                <label for="apoint_date">তারিখ</label>-->
+<!--                                                                <input value="--><?php //echo date('Y-m-d');?><!--" class="md-input" required type="text" id="apoint_date" name="date" data-uk-datepicker="{format:'YYYY-MM-DD'}">-->
+<!--                                                            </div>-->
+<!--                                                            <div class="uk-width-medium-7-10">-->
+<!--                                                                <span class="icheck-inline">-->
+<!--                                                                    <input type="radio" checked required name="schedule_1" id="schedule_1" data-md-icheck />-->
+<!--                                                                    <label for="schedule_1" class="inline-label">সকাল ১০ টা খেকে দুপুর ১২</label>-->
+<!--                                                                </span>-->
+<!--                                                                <span class="icheck-inline">-->
+<!--                                                                    <input type="radio" required name="schedule_1" id="schedule_2" data-md-icheck />-->
+<!--                                                                    <label for="schedule_2" class="inline-label">দুপুর ৩ টা থেকে বিকেল ৫ টা</label>-->
+<!--                                                                </span>-->
+<!--                                                            </div>-->
+<!---->
+<!---->
+<!--                                                        </div>-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1 uk-text-center uk-margin-top">-->
+<!--                                                        <div class="recaptcha-area" ng-if="recaptcha_switch">-->
+<!--                                                            <div class="g-recaptcha" id="recaptcha_element" data-sitekey="{{site_key}}"></div>-->
+<!--                                                        </div>-->
+<!--                                                    </div>-->
+<!--                                                    <div class="uk-width-medium-1-1 uk-text-center">-->
+<!--                                                        <button class="md-btn md-btn-danger uk-margin-top font-size-18">মিটিং বুক করুন</button>-->
+<!--                                                    </div>-->
+<!---->
+<!---->
+<!--                                                </div>-->
+<!--                                            </form>-->
+<!--                                            <div class="uk-alert uk-alert-success appointment-alert uk-hidden" data-uk-alert>-->
+<!--                                                আপনার আ্যপয়েন্টমেন্টটি গ্রহন করা হয়েছে।-->
+<!--                                            </div>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!---->
+<!--                                </table>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!---->
+<!--                    </div>-->
                 </div>
 
             </div>
         </section>
         <hr>
-        <section class="section" id="sect-faq">
-            <div class="uk-container uk-container-center">
-                <h2 class="heading_b uk-margin-bottom uk-text-center">
-                    জিজ্ঞাসা
-                </h2>
-                <div class="uk-grid" data-uk-grid-margin>
-                    <div class="uk-width-large-1-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-left uk-invisible',delay:400,topoffset:-100}">
-                        <div class="fac-image">
-                            <img src="<?php echo $root_path.$software_info['about_page_faq_image'] ?>">
-                        </div>
-
-                    </div>
-                    <div class="uk-width-large-2-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-right uk-invisible',delay:800,topoffset:-100}">
-                        <div class="uk-accordion" data-uk-accordion>
-                            <?php
-                                $qna_data = $retriever->qna();
-                                $qna = $qna_data['find_data'];
-                                foreach ($qna as $item){
-                            ?>
-                            <h3 class="uk-accordion-title"><?php echo $item['question'] ?></h3>
-                            <div class="uk-accordion-content">
-                                <p><?php echo $item['answer'] ?></p>
-                            </div>
-                            <?php } ?>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!--        <section class="section" id="sect-faq">-->
+<!--            <div class="uk-container uk-container-center">-->
+<!--                <h2 class="heading_b uk-margin-bottom uk-text-center">-->
+<!--                    জিজ্ঞাসা-->
+<!--                </h2>-->
+<!--                <div class="uk-grid" data-uk-grid-margin>-->
+<!--                    <div class="uk-width-large-1-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-left uk-invisible',delay:400,topoffset:-100}">-->
+<!--                        <div class="fac-image">-->
+<!--                            <img src="--><?php //echo $root_path.$software_info['about_page_faq_image'] ?><!--">-->
+<!--                        </div>-->
+<!---->
+<!--                    </div>-->
+<!--                    <div class="uk-width-large-2-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-right uk-invisible',delay:800,topoffset:-100}">-->
+<!--                        <div class="uk-accordion" data-uk-accordion>-->
+<!--                            --><?php
+//                                $qna_data = $retriever->qna();
+//                                $qna = $qna_data['find_data'];
+//                                foreach ($qna as $item){
+//                            ?>
+<!--                            <h3 class="uk-accordion-title">--><?php //echo $item['question'] ?><!--</h3>-->
+<!--                            <div class="uk-accordion-content">-->
+<!--                                <p>--><?php //echo $item['answer'] ?><!--</p>-->
+<!--                            </div>-->
+<!--                            --><?php //} ?>
+<!---->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </section>-->
         <hr>
-        <section class="section md-bg-blue-grey-50" id="sect-team">
-            <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-scale-up uk-invisible',delay:300,topoffset:-100}">
-                <div class="uk-grid uk-margin-large-bottom">
-                    <div class="uk-width-large-3-5 uk-container-center uk-text-center">
-                        <h2 class="heading_b">
-                            সাপোর্ট
-                        </h2>
-                    </div>
-                </div>
-                <?php
-                $teams_data = $retriever->teams();
-                $teams = $teams_data['find_data'];
-                $designations = array();
-                foreach ($teams as $member){
-                    $designations[] = $member['designation_name'];
-                }
-                $designations = array_unique($designations);
-                ?>
-                <div class="uk-tab-center uk-margin-medium-bottom">
-                    <ul class="uk-tab uk-tab-large" data-uk-tab="{connect:'#team_tabbed',animation: 'slide-bottom'}">
-                        <?php
-                        foreach ($designations as $index => $designation){
-                            ?>
-                            <li class="<?php if ($index == 0){?>uk-active<?php } ?>"><a href="#"><?php echo $designation?></a></li>
-                        <?php } ?>
-                    </ul>
-                </div>
-                <ul id="team_tabbed" class="uk-switcher uk-margin">
-                    <?php
-                    foreach ($designations as $designation){
-                        ?>
-                        <li>
-                            <div class="uk-grid uk-grid-medium uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-4" data-uk-grid-margin>
-                                <?php
-                                $filter_keys = array(
-                                    "designation_name" => $designation
-                                );
-                                $members = $common->filter_in_array($teams,$filter_keys,true);
-                                foreach ($members as $member){
-                                    ?>
-                                    <div>
-                                        <div class="md-card">
-                                            <div class="md-card-head">
-                                                <div class="uk-text-center">
-                                                    <img class="md-card-head-avatar" src="<?php echo $root_path.$member['image'];?>" alt="<?php echo $member['name']; ?>"/>
-                                                </div>
-                                                <h3 class="md-card-head-text uk-text-center">
-                                                    <?php echo $member['name']; ?>
-                                                    <span class="uk-text-truncate"><?php if (isset($member[$member['display_field']])){ echo $member[$member['display_field']];} ?></span>
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                <?php } ?>
-                            </div>
-                        </li>
-                    <?php } ?>
-
-                </ul>
-            </div>
-        </section>
+<!--        <section class="section md-bg-blue-grey-50" id="sect-team">-->
+<!--            <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-scale-up uk-invisible',delay:300,topoffset:-100}">-->
+<!--                <div class="uk-grid uk-margin-large-bottom">-->
+<!--                    <div class="uk-width-large-3-5 uk-container-center uk-text-center">-->
+<!--                        <h2 class="heading_b">-->
+<!--                            সাপোর্ট-->
+<!--                        </h2>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--                --><?php
+//                $teams_data = $retriever->teams();
+//                $teams = $teams_data['find_data'];
+//                $designations = array();
+//                foreach ($teams as $member){
+//                    $designations[] = $member['designation_name'];
+//                }
+//                $designations = array_unique($designations);
+//                ?>
+<!--                <div class="uk-tab-center uk-margin-medium-bottom">-->
+<!--                    <ul class="uk-tab uk-tab-large" data-uk-tab="{connect:'#team_tabbed',animation: 'slide-bottom'}">-->
+<!--                        --><?php
+//                        foreach ($designations as $index => $designation){
+//                            ?>
+<!--                            <li class="--><?php //if ($index == 0){?><!--uk-active--><?php //} ?><!--"><a href="#">--><?php //echo $designation?><!--</a></li>-->
+<!--                        --><?php //} ?>
+<!--                    </ul>-->
+<!--                </div>-->
+<!--                <ul id="team_tabbed" class="uk-switcher uk-margin">-->
+<!--                    --><?php
+//                    foreach ($designations as $designation){
+//                        ?>
+<!--                        <li>-->
+<!--                            <div class="uk-grid uk-grid-medium uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-4" data-uk-grid-margin>-->
+<!--                                --><?php
+//                                $filter_keys = array(
+//                                    "designation_name" => $designation
+//                                );
+//                                $members = $common->filter_in_array($teams,$filter_keys,true);
+//                                foreach ($members as $member){
+//                                    ?>
+<!--                                    <div>-->
+<!--                                        <div class="md-card">-->
+<!--                                            <div class="md-card-head">-->
+<!--                                                <div class="uk-text-center">-->
+<!--                                                    <img class="md-card-head-avatar" src="--><?php //echo $root_path.$member['image'];?><!--" alt="--><?php //echo $member['name']; ?><!--"/>-->
+<!--                                                </div>-->
+<!--                                                <h3 class="md-card-head-text uk-text-center">-->
+<!--                                                    --><?php //echo $member['name']; ?>
+<!--                                                    <span class="uk-text-truncate">--><?php //if (isset($member[$member['display_field']])){ echo $member[$member['display_field']];} ?><!--</span>-->
+<!--                                                </h3>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                --><?php //} ?>
+<!--                            </div>-->
+<!--                        </li>-->
+<!--                    --><?php //} ?>
+<!---->
+<!--                </ul>-->
+<!--            </div>-->
+<!--        </section>-->
 
         <section class="section section_dark md-bg-blue-grey-700">
             <div class="uk-container uk-container-center">
                 <div class="uk-grid" data-uk-grid-margin>
                     <div class="uk-width-medium-3-5 uk-text-center-medium">
-                        Copyright &copy; <?php echo date("Y") ?> Page71.org, All rights reserved.
+                        Copyright &copy; <?php echo date("Y") ?> Digit.care, All rights reserved.
                     </div>
                     <div class="uk-width-medium-2-5">
                         <div class="uk-align-medium-right uk-text-center-medium">
@@ -714,7 +717,7 @@
         page_gallery();
     </script>
     <?php
-        echo $software_info['about_page_script'];
+//        echo $software_info['about_page_script'];
     ?>
 </body>
 </html>
