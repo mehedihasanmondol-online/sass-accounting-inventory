@@ -145,6 +145,8 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $classMap = array (
+        'AboutPageSetting' => __DIR__ . '/../..' . '/../system/about-page/AboutPageSetting.php',
+        'AboutPageVideo' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/AboutPageVideo.php',
         'Access' => __DIR__ . '/../..' . '/../system/Access.php',
         'AccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountHead.php',
         'AccountHeadMap' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountHeadMap.php',
@@ -400,6 +402,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemSchema' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
         'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemTrait' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
         'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemView' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
+        'App\\SaleChangeOutItem\\Model\\SaleChangeOutReportView' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
         'App\\SaleChange\\Model\\SaleChange' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChange.php',
         'App\\SaleChange\\Model\\SaleChangeBasicView' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChange.php',
         'App\\SaleChange\\Model\\SaleChangeCustomPropertyView' => __DIR__ . '/../..' . '/../app/invoice/sale-change/model/SaleChange.php',
@@ -759,6 +762,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SupportImage' => __DIR__ . '/../..' . '/../record/SupportImage.php',
         'SupportImageActionTrait' => __DIR__ . '/../..' . '/../share/SupportImageActionTrait.php',
         'SystemDesigner' => __DIR__ . '/../..' . '/../app/profile/SystemDesigner.php',
+        'System\\AboutPageVideo\\Model\\AboutPageVideo' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+        'System\\AboutPageVideo\\Model\\AboutPageVideoSchema' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+        'System\\AboutPageVideo\\Model\\AboutPageVideoTrait' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+        'System\\AboutPageVideo\\Model\\AboutPageVideoView' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
         'System\\Access\\Model\\Access' => __DIR__ . '/../..' . '/../system/model/Access.php',
         'System\\Access\\Model\\AccessListView' => __DIR__ . '/../..' . '/../system/model/Access.php',
         'System\\Access\\Model\\AccessSchema' => __DIR__ . '/../..' . '/../system/model/Access.php',
@@ -775,6 +782,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'System\\LastUpdate\\Model\\LastUpdateSchema' => __DIR__ . '/../..' . '/../system/model/LastUpdate.php',
         'System\\LastUpdate\\Model\\LastUpdateTrait' => __DIR__ . '/../..' . '/../system/model/LastUpdate.php',
         'System\\LastUpdate\\Model\\LastUpdateView' => __DIR__ . '/../..' . '/../system/model/LastUpdate.php',
+        'System\\Setting\\Model\\AboutPageSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\BranchSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\DocumentSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',
         'System\\Setting\\Model\\PosSettingPropertyView' => __DIR__ . '/../..' . '/../system/model/Setting.php',

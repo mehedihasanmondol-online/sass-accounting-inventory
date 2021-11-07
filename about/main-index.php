@@ -1,9 +1,14 @@
 <?php
     require_once "../define.php";
-    $protocol = $common->site_protocol();
-    $main_domain = $common->main_domain();
-    $app_sub_domain = $common->app_sub_domain();
+
+    $server_instance = new Server();
+    $setting_instance = new Setting();
+    $assistant = $setting_instance->assistant;
+    $protocol = $server_instance->site_protocol();
+    $main_domain = $assistant->client->main_domain();
     $root_path = $protocol.'://'.$main_domain.'/';
+    $about_page_setting_instance = new AboutPageSetting($assistant->crud->connection);
+    $software_info = array_merge($about_page_setting_instance->get_about_page_setting(),$about_page_setting_instance->get_setting());
     $referrer = "";
     if (isset($_REQUEST['referrer'])){
         $referrer = $_REQUEST['referrer'];
@@ -30,7 +35,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!-- Remove Tap Highlight on Windows Phone IE -->
     <meta name="msapplication-tap-highlight" content="no"/>
-    <base href="<?php echo project_base;?>"/>
+    <base href="<?php echo PROJECT_BASE;?>"/>
     <link rel="icon" type="image/png" href="<?php echo $root_path.$software_info['favicon']?>">
     <link rel="icon" type="image/png" href="<?php echo $root_path.$software_info['favicon']?>">
 
@@ -72,7 +77,7 @@
                     <img src="<?php echo $root_path.$software_info['about_page_banner_bg']?>" alt="Digit care logo" width="71" height="15">
                 </a>
 
-                <a href="<?php echo $protocol.'://'.$app_sub_domain.'.'.$main_domain.'/' ?>login" class="uk-navbar-flip header_cta uk-margin-left login-button md-btn">লগিন</a>
+                <a href="<?php echo $protocol.'://'.$main_domain.'/' ?>login" class="uk-navbar-flip header_cta uk-margin-left login-button md-btn">লগিন</a>
                 <a href="/" class="md-btn md-btn-success uk-navbar-flip header_cta uk-margin-left try-free">শুরু করুন</a>
 
                 <div class="uk-navbar-flip">

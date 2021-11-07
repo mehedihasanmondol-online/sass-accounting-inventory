@@ -245,6 +245,22 @@
 
         }
 
+        function update_about_seo(){
+            return (new AboutPageSetting())->update_seo()->conclusion();
+
+        }
+        function update_about_rsc(){
+            return (new AboutPageSetting())->update_rsc()->conclusion();
+
+        }
+        function edit_about_page_videos(){
+            return (new AboutPageVideo())->update()->conclusion();
+
+        }
+
+
+
+
 
 
 

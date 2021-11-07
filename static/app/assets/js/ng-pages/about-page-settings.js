@@ -1,4 +1,4 @@
-// about page settings
+0// about page settings
 app.register.controller("about_page_settings",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.set_iframe = function(){
         $("#tab_rsc iframe").attr("src",$scope.software.about_page_rsc.video_link);
@@ -11,79 +11,79 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
     $scope.about_page_videos = [];
     $scope.edit_content = {};
     $scope.edit_switch = 0;
-    // let gallery_2_ready = Models.gallery_2($scope);
-    // let gallery_2_instance = gallery_2_ready.init();
-    //
-    // let gallery_team_2_ready = Models.gallery_team_2($scope);
-    // let gallery_team_2_instance = gallery_team_2_ready.init();
 
 
-    Models.get_basic_info($http,$rootScope,function () {
-        Models.request_sender($http,"get","about_page_data",function (data) {
-            // console.log(data);
-            $scope.software = data.software_info;
-            $scope.teams = data.teams;
-            $scope.features = data.features;
-            $scope.qna = data.qna;
-            $scope.about_page_videos = data.about_page_videos;
-            $scope.price_calculation_data = data.price_calculation_data;
-            $timeout(function () {
-                Models.init_requirement();
-                Models.dropify({});
-                Models.tags_maker(".seo-form [name='keywords']",{
-                    plugins: {
-                        'remove_button': {
-                            label: ''
-                        }
-                    },
-                    placeholder:"Add keywords. Separated by comma(,)",
-                    onInitialize:function () {
-                        let instance = this;
-                        let options = $scope.software.about_page_seo.keywords.split(",");
-                        for(let item of options){
-                            if (item !== ""){
-                                instance.addOption({
-                                    label:item,
-                                    value:item
-                                });
-                                instance.addItem(item);
+    Models.dropify_resource(function () {
+        $scope.$applyAsync(function () {
+            Models.get_basic_info($http,$rootScope,function () {
+                Models.request_sender($http,"get","about_page_data",function (data) {
+                    // console.log(data);
+                    $scope.software = data.software_info;
+                    $scope.teams = data.teams;
+                    $scope.features = data.features;
+                    $scope.qna = data.qna;
+                    $scope.about_page_videos = data.about_page_videos;
+                    $scope.price_calculation_data = data.price_calculation_data;
+                    $timeout(function () {
+                        Models.init_requirement();
+                        Models.dropify({});
+                        Models.tags_maker(".seo-form [name='keywords']",{
+                            plugins: {
+                                'remove_button': {
+                                    label: ''
+                                }
+                            },
+                            placeholder:"Add keywords. Separated by comma(,)",
+                            onInitialize:function () {
+                                let instance = this;
+                                let options = $scope.software.about_page_seo.keywords.split(",");
+                                for(let item of options){
+                                    if (item !== ""){
+                                        instance.addOption({
+                                            label:item,
+                                            value:item
+                                        });
+                                        instance.addItem(item);
+                                    }
+
+                                }
                             }
+                        });
+                        $scope.set_iframe();
 
-                        }
-                    }
-                });
-                $scope.set_iframe();
+                        Models.video_player();
+                        let options = {
+                            type:"team_member_designation",
+                            class_name:".designation-tag-chooser",
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
 
-                Models.video_player();
-                let options = {
-                    type:"team_member_designation",
-                    class_name:".designation-tag-chooser",
-                };
-                Models.tag_chooser($http,$scope,function (element) {
+                        },options);
+                        altair_forms.dynamic_fields_2();
 
-                },options);
-                altair_forms.dynamic_fields_2();
+                        $(".default-price-plan input#"+$scope.software.about_page_default_price_plan).iCheck("check");
+                        $("#page_content").on('ifChecked',".default-price-plan input", function(event){
+                            let value = $(event.target).val();
+                            let other = {
+                                data:{
+                                    value:value,
+                                    type:"software_about_page_default_price_plan"
+                                }
+                            };
+                            Models.request_sender($http,"update","software_info_update",function (response) {
+                                if (response.status){
+                                    Models.notify("Default price plan changed");
+                                    $scope.software.about_page_default_price_plan = value;
+                                }
+                            },[],other);
+                        });
+                    });
 
-                $(".default-price-plan input#"+$scope.software.about_page_default_price_plan).iCheck("check");
-                $("#page_content").on('ifChecked',".default-price-plan input", function(event){
-                    let value = $(event.target).val();
-                    let other = {
-                        data:{
-                            value:value,
-                            type:"software_about_page_default_price_plan"
-                        }
-                    };
-                    Models.request_sender($http,"update","software_info_update",function (response) {
-                        if (response.status){
-                            Models.notify("Default price plan changed");
-                            $scope.software.about_page_default_price_plan = value;
-                        }
-                    },[],other);
                 });
             });
-
-        });
+        })
     });
+
 
     let feature_condition = false;
     let teams_condition = false;
@@ -100,6 +100,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                 before_image:$scope.software.about_page_seo.image
             }
         };
+
         Models.request_sender($http,'update',"update_about_seo",function (data) {
             if (data.status){
                 $scope.software.about_page_seo = data.data;
@@ -111,6 +112,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
 
         },[],other_data)
     };
+
     $scope.seo_edit = function () {
         $scope.edit_switch = 1;
         $(".seo-form [name='image']").attr("data-default-file",$scope.software.about_page_seo.image);

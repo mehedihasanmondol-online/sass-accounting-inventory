@@ -781,6 +781,10 @@
             return (new SaleReport())->get_report($export)->conclusion();
         }
 
+        function about_page_data(){
+            return (new AboutPageSetting())->page_data()->conclusion();
+        }
+
 
 
 

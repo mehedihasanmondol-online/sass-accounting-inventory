@@ -1,0 +1,127 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 11/7/2021
+ * Time: 9:00 AM
+ */
+
+class AboutPageSetting extends Setting
+{
+    public $about_page_seo;
+    public $about_page_rsc;
+    public $about_page_banner_bg;
+
+    public function __construct($connection = null)
+    {
+        parent::__construct($connection);
+
+        $this->about_page_seo = array(
+            "title" => "title",
+            "content" => "",
+            "image" => "",
+            "keywords" => "",
+        );
+
+        $this->about_page_rsc = array(
+            "first_line" => "first_line",
+            "second_line" => "",
+            "third_line" => "",
+            "fourth_line" => "",
+            "video_link" => "",
+            "third_line_icon" => "",
+            "third_line_icon_title" => "",
+            "video_title" => "video_title",
+        );
+
+
+    }
+    function update_about_page_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AboutPageSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
+    function get_about_page_setting(){
+        return array_merge(
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\AboutPageSettingPropertyView(),$this)
+        );
+    }
+
+
+    public function page_data(){
+        $debugger = new Debugger();
+
+        $debugger->add_property('features',array());
+        $debugger->add_property('teams',array());
+        $debugger->add_property('qna',array());
+        $debugger->add_property('about_page_videos',(new AboutPageVideo($this->assistant->crud->connection))->get_videos());
+
+        $this->update_about_page_property();
+
+        $debugger->add_property('software_info',$this->get_about_page_setting());
+
+        $debugger->add_property('price_calculation_data',array());
+
+        return $debugger;
+    }
+
+    public function update_seo(){
+        $debugger = new Debugger();
+        $image_path = $_REQUEST['before_image'] ?? '';
+        $image_upload = (new FileAction())->image_uploader("image","about page seo");
+        if ($image_upload->status){
+            $image_path = $image_upload->data['file_path'];
+        }
+
+        $debugger->data = array(
+            "title" => $_REQUEST['title'] ?? '',
+            "content" => $_REQUEST['content'] ?? '',
+            "keywords" => $_REQUEST['keywords'] ?? '',
+            "image" => $image_path
+        );
+
+        // description update
+        $_REQUEST['type'] = "software_about_page_seo";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->status = 1;
+            $debugger->add_message('Changed has been saved');
+        }
+
+        return $debugger;
+
+    }
+
+    public function update_rsc(){ ///right side content = rsc
+        $debugger = new Debugger();
+
+        $debugger->data = array(
+            "first_line" => $_REQUEST['first_line'] ?? '',
+            "second_line" => $_REQUEST['second_line'] ?? '',
+            "third_line" => $_REQUEST['third_line'] ?? '',
+            "third_line_icon" => $_REQUEST['third_line_icon'] ?? '',
+            "third_line_icon_title" => $_REQUEST['third_line_icon_title'] ?? '',
+            "fourth_line" => $_REQUEST['fourth_line'] ?? '',
+            "video_title" => $_REQUEST['video_title'] ?? '',
+            "video_link" => $_REQUEST['video_link'] ?? ''
+        );
+
+        $_REQUEST['type'] = "software_about_page_rsc";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
+
+}

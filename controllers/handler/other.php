@@ -1101,6 +1101,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "about_page_videos"){
+            $request_instance = new AboutPageVideo();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
         elseif ($table_name == "business_categories"){
             $request_instance = new BusinessType();
             $result = $request_instance->delete($id)->conclusion();

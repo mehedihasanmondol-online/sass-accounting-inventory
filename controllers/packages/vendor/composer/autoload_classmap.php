@@ -6,6 +6,8 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'AboutPageSetting' => $baseDir . '/../system/about-page/AboutPageSetting.php',
+    'AboutPageVideo' => $baseDir . '/../system/about-page/AboutPageVideo/AboutPageVideo.php',
     'Access' => $baseDir . '/../system/Access.php',
     'AccountHead' => $baseDir . '/../app/chart-of-accounts/AccountHead.php',
     'AccountHeadMap' => $baseDir . '/../app/chart-of-accounts/AccountHeadMap.php',
@@ -261,6 +263,7 @@ return array(
     'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemSchema' => $baseDir . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
     'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemTrait' => $baseDir . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
     'App\\SaleChangeOutItem\\Model\\SaleChangeOutItemView' => $baseDir . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
+    'App\\SaleChangeOutItem\\Model\\SaleChangeOutReportView' => $baseDir . '/../app/invoice/sale-change/model/SaleChangeOutItem.php',
     'App\\SaleChange\\Model\\SaleChange' => $baseDir . '/../app/invoice/sale-change/model/SaleChange.php',
     'App\\SaleChange\\Model\\SaleChangeBasicView' => $baseDir . '/../app/invoice/sale-change/model/SaleChange.php',
     'App\\SaleChange\\Model\\SaleChangeCustomPropertyView' => $baseDir . '/../app/invoice/sale-change/model/SaleChange.php',
@@ -620,6 +623,10 @@ return array(
     'SupportImage' => $baseDir . '/../record/SupportImage.php',
     'SupportImageActionTrait' => $baseDir . '/../share/SupportImageActionTrait.php',
     'SystemDesigner' => $baseDir . '/../app/profile/SystemDesigner.php',
+    'System\\AboutPageVideo\\Model\\AboutPageVideo' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+    'System\\AboutPageVideo\\Model\\AboutPageVideoSchema' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+    'System\\AboutPageVideo\\Model\\AboutPageVideoTrait' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
+    'System\\AboutPageVideo\\Model\\AboutPageVideoView' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
     'System\\Access\\Model\\Access' => $baseDir . '/../system/model/Access.php',
     'System\\Access\\Model\\AccessListView' => $baseDir . '/../system/model/Access.php',
     'System\\Access\\Model\\AccessSchema' => $baseDir . '/../system/model/Access.php',
@@ -636,6 +643,7 @@ return array(
     'System\\LastUpdate\\Model\\LastUpdateSchema' => $baseDir . '/../system/model/LastUpdate.php',
     'System\\LastUpdate\\Model\\LastUpdateTrait' => $baseDir . '/../system/model/LastUpdate.php',
     'System\\LastUpdate\\Model\\LastUpdateView' => $baseDir . '/../system/model/LastUpdate.php',
+    'System\\Setting\\Model\\AboutPageSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\BranchSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\DocumentSettingPropertyView' => $baseDir . '/../system/model/Setting.php',
     'System\\Setting\\Model\\PosSettingPropertyView' => $baseDir . '/../system/model/Setting.php',

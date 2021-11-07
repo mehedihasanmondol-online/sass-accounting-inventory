@@ -344,6 +344,10 @@
             $request_instance = new Route();
             return $request_instance->add_routed_history();
         }
+        function add_about_page_videos(){
+            return (new AboutPageVideo())->add()->conclusion();
+        }
+
 
 
     }
