@@ -6,6 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'AboutPageBrand' => $baseDir . '/../system/about-page/about-page-brand/AboutPageBrand.php',
     'AboutPageFeature' => $baseDir . '/../system/about-page/about-page-feature/AboutPageFeature.php',
     'AboutPageSetting' => $baseDir . '/../system/about-page/AboutPageSetting.php',
     'AboutPageTeam' => $baseDir . '/../system/about-page/about-page-team/AboutPageTeam.php',
@@ -432,6 +433,7 @@ return array(
     'CommonAssistant' => $baseDir . '/../share/commonAssistant.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'Connection' => $baseDir . '/../assistant/connection.php',
+    'ContactRequest' => $baseDir . '/../record/ContactRequest.php',
     'ContraReceiveOption' => $baseDir . '/../app/document/document-type-options/receipt-types/ContraReceiveOption.php',
     'Coordinator' => $baseDir . '/../app/document/coordinator/Coordinator.php',
     'CronManager' => $baseDir . '/../assistant/CronManager.php',
@@ -554,6 +556,10 @@ return array(
     'Record\\Activity\\Model\\ActivitySchema' => $baseDir . '/../record/model/Activity.php',
     'Record\\Activity\\Model\\ActivityTrait' => $baseDir . '/../record/model/Activity.php',
     'Record\\Activity\\Model\\ActivityView' => $baseDir . '/../record/model/Activity.php',
+    'Record\\ContactRequest\\Model\\ContactRequest' => $baseDir . '/../record/model/ContactRequest.php',
+    'Record\\ContactRequest\\Model\\ContactRequestSchema' => $baseDir . '/../record/model/ContactRequest.php',
+    'Record\\ContactRequest\\Model\\ContactRequestTrait' => $baseDir . '/../record/model/ContactRequest.php',
+    'Record\\ContactRequest\\Model\\ContactRequestView' => $baseDir . '/../record/model/ContactRequest.php',
     'Record\\Device\\Model\\Device' => $baseDir . '/../record/model/Device.php',
     'Record\\Device\\Model\\DeviceSchema' => $baseDir . '/../record/model/Device.php',
     'Record\\Device\\Model\\DeviceTrait' => $baseDir . '/../record/model/Device.php',
@@ -625,6 +631,10 @@ return array(
     'SupportImage' => $baseDir . '/../record/SupportImage.php',
     'SupportImageActionTrait' => $baseDir . '/../share/SupportImageActionTrait.php',
     'SystemDesigner' => $baseDir . '/../app/profile/SystemDesigner.php',
+    'System\\AboutPageBrand\\Model\\AboutPageBrand' => $baseDir . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+    'System\\AboutPageBrand\\Model\\AboutPageBrandSchema' => $baseDir . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+    'System\\AboutPageBrand\\Model\\AboutPageBrandTrait' => $baseDir . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+    'System\\AboutPageBrand\\Model\\AboutPageBrandView' => $baseDir . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
     'System\\AboutPageFeature\\Model\\AboutPageFeature' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
     'System\\AboutPageFeature\\Model\\AboutPageFeatureSchema' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
     'System\\AboutPageFeature\\Model\\AboutPageFeatureTrait' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',

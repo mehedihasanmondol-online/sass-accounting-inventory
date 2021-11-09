@@ -544,19 +544,19 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            );
-//            $list[] = array(
-//                "id" => 88,
-//                "menu_name" => "Registration requests",
-//                "parent_id" => 1,
-//                "link" => "registration-requests",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
+            $list[] = array(
+                "id" => 88,
+                "menu_name" => "Contact requests",
+                "parent_id" => 156,
+                "link" => "contact-requests",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            );
             $list[] = array(
                 "id" => 89,
                 "menu_name" => "Dynamic page manager",

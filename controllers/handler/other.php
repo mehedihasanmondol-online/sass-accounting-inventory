@@ -1116,6 +1116,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "about_page_brands"){
+            $request_instance = new AboutPageBrand();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
 

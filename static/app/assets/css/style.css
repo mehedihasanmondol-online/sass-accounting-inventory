@@ -2145,3 +2145,6 @@ span.fancytree-title .uk-dropdown p {
 	background: -ms-linear-gradient(to right, rgba(255, 255, 255, 0), white 50%, white);
 	background: linear-gradient(to right, rgba(255, 255, 255, 0), white 50%, white);
 }
+#about_page_content .gallery_grid_image_caption {
+	z-index: 0;
+}

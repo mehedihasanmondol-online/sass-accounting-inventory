@@ -43,7 +43,7 @@ let urls = {
     special_items:{"url":"/special-items","page":"data-table"},
     branch_bank_cashes:{"url":"/branch-bank-cashes","page":"data-table"},
     appointments:{"url":"/appointments","page":"data-table"},
-    registration_requests:{"url":"/registration-requests","page":"data-table"},
+    contact_requests:{"url":"/contact-requests","page":"data-table"},
     dynamic_report_templates:{"url":"/dynamic-report-templates","page":"data-table"},
     bank_reconciliations:{"url":"/payment-reconciliations","page":"data-table"},
     mobile_bank_reconciliations:{"url":"/mobile-bank-reconciliations","page":"data-table"},

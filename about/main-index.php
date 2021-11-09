@@ -263,15 +263,21 @@
 
             </div>
         </section>
+        <h2 class="heading_a uk-text-center-medium uk-text-center" style="padding-top: 15px">
+            <?php echo $software_info['about_page_brand_heading'];?>
 
-        <section class="section attention section_dark md-bg-indigo-700">
-            <div class="uk-container uk-container-center animate" data-uk-scrollspy="{cls:'uk-animation-slide-right animated',target:'> *',delay:300}">
-                <h2 class="heading_a heading_light uk-text-center-medium">
-<!--                    --><?php //echo $software_info['about_page_attention']['big_size'];?>
-<!--                    <span class="sub-heading">-->
-<!--                        --><?php //echo $software_info['about_page_attention']['small_size'];?>
-<!--                    </span>-->
-                </h2>
+        </h2>
+        <section class="section attention  ">
+            <div class="uk-container uk-container-center uk-text-center">
+                <?php
+                    $brands = (new AboutPageBrand($assistant->crud->connection))->get_brands();
+                    foreach ($brands as $brand){
+
+                ?>
+                <div class="about-brand-image uk-display-inline-block">
+                    <img src="<?php echo $root_path.$brand['image']; ?>" alt="<?php echo $brand['heading']; ?>">
+                </div>
+                <?php } ?>
             </div>
         </section>
 
@@ -284,23 +290,23 @@
                     <div class="uk-slider-container">
                         <ul class="uk-grid uk-grid-small uk-slider uk-grid-width-medium-1-3 uk-grid-width-large-1-4" id="galleryGrid">
                             <?php
-//                            $features = $retriever->features();
-//                            foreach ($features['find_data'] as $feature){
-//                                ?>
-<!--                                <li>-->
-<!--                                    <div class="md-card">-->
-<!--                                        <div class="md-card-content padding-reset">-->
-<!--                                            <a href="#" class="custom-modal-open uk-display-block" data-image-id="--><?php //echo $feature['id'] ?><!--">-->
-<!--                                                <img title="Click for details" src="--><?php //echo $root_path.$feature['image'] ?><!--" alt="--><?php //echo $root_path.$feature['heading'] ?><!--">-->
-<!--                                            </a>-->
-<!--                                        </div>-->
-<!--                                        <div class="md-card-footer">-->
-<!--                                            <h4 class="md-card-footer-head heading two-line-text">--><?php //echo $feature['heading'] ?><!--</h4>-->
-<!--                                            <p class="description three-line-text">--><?php //echo $feature['description'] ?><!--</p>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                </li>-->
-<!--                            --><?php //} ?>
+                            $features = (new AboutPageFeature($assistant->crud->connection))->get_features();
+                            foreach ($features as $feature){
+                                ?>
+                                <li>
+                                    <div class="md-card">
+                                        <div class="md-card-content padding-reset">
+                                            <a href="#" class="custom-modal-open uk-display-block" data-image-id="<?php echo $feature['id'] ?>">
+                                                <img title="Click for details" src="<?php echo $root_path.$feature['image'] ?>" alt="<?php echo $root_path.$feature['heading'] ?>">
+                                            </a>
+                                        </div>
+                                        <div class="md-card-footer">
+                                            <h4 class="md-card-footer-head heading two-line-text"><?php echo $feature['heading'] ?></h4>
+                                            <p class="description three-line-text"><?php echo $feature['description'] ?></p>
+                                        </div>
+                                    </div>
+                                </li>
+                            <?php } ?>
 
                         </ul>
                     </div>

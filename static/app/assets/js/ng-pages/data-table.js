@@ -1118,65 +1118,27 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "registration-requests"){
+                        else if (page_name === "contact-requests"){
                             $scope.query_data = {};
-                            $scope.page_title = "Registration requests";
-                            $scope.collection_name = "otp_tokens";
+                            $scope.page_title = "Contact requests";
+                            $scope.collection_name = "contact_requests";
                             $scope.columnDefs = [
-                                {
-                                    targets:0,
-                                    render:function (data,type,row) {
-                                        let result = data;
-                                        if (data.length === 10){
-                                            result = "0"+result;
-                                        }
-                                        return result;
 
-                                    },
-                                },
                                 {
                                     targets:-1,
                                     render:function (data) {
-                                        let main_domain = Models.main_domain($rootScope);
-                                        let site_protocol = Models.site_protocol($rootScope);
-                                        let share_link = site_protocol + "://" + main_domain + "/about/registration/"+data.token;
-                                        let html = $(".registration-link-copy").html();
-                                        let template = Handlebars.compile(html)(share_link);
+                                        let html = $(".contact-request-confirm").html() || '';
+                                        let template = Models.compiler(html,{
+                                            status:data.active
+                                        });
                                         return template;
                                     },
                                     orderable:false
                                 },
                                 {
-                                    targets:2,
-                                    render:function (data,type,row) {
-                                        let status = Number(data);
-                                        let result = "Expired";
-                                        if (status === 1){
-                                            result = "In progress";
-                                        }
-                                        else if (row.user_id){
-                                            result = "Complete";
-                                        }
-                                        return result;
-
-                                    },
-                                },
-                                {
-                                    targets:3,
-                                    render:function (data,type,row) {
-                                        let status = Number(row.active);
-                                        let result = "Expired";
-                                        if (status === 1){
-                                            result = "In progress";
-                                        }
-                                        else if (row.user_id){
-                                            result = "Complete";
-                                        }
-                                        row.status = result;
-
-                                        let html = $(".registration-progress").html();
-                                        let template = Handlebars.compile(html)(row);
-                                        return template;
+                                    targets:1,
+                                    render:function (data) {
+                                        return data === '0' ? 'Pening' : 'Done';
                                     },
                                     orderable:false
                                 }
@@ -1188,19 +1150,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"mobile",
                                     name:"Mobile"
                                 },
-                                {
-                                    label:"expire",
-                                    name:"Expire"
-                                },
+
                                 {
                                     label:"active",
                                     name:"Status"
                                 },
-                                {
-                                    label:null,
-                                    name:"Progress"
-                                },
-
                                 {
                                     label:"time",
                                     name:"Time"
@@ -1792,6 +1746,22 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     });
 
                                 });
+
+                                container.on("click",".contact-request-confirm",function () {
+                                    let this_tr =$(this).closest("tr");
+                                    let row = table.row( this_tr ).data();
+                                    Models.confirm(function () {
+                                        Models.request_sender($http,"update",'contact_request_status_change',function (data) {
+                                            if (data.status){
+                                                Models.notify("Changed has been saved");
+                                                table.draw(false);
+
+                                            }
+                                        },[row.id]);
+                                    });
+
+                                });
+
                                 container.on("ifChanged",".bank-cash-permission-checkbox input",function () {
                                     let check_box = $(this);
                                     let status = check_box.prop("checked");

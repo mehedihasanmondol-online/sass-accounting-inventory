@@ -4,6 +4,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
         $("#tab_rsc iframe").attr("src",$scope.software.about_page_rsc.video_link);
     };
     $scope.features = [];
+    $scope.brands = [];
     $scope.price_plans = [];
     $scope.price_calculation_data = [];
     $scope.teams = [];
@@ -21,6 +22,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                     $scope.software = data.software_info;
                     $scope.teams = data.teams;
                     $scope.features = data.features;
+                    $scope.brands = data.brands;
                     $scope.qna = data.qna;
                     $scope.about_page_videos = data.about_page_videos;
                     $scope.price_calculation_data = data.price_calculation_data;
@@ -86,6 +88,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
 
 
     let feature_condition = false;
+    let brand_condition = false;
     let teams_condition = false;
     let banner_bg_condition = false;
     let qna_condition = false;
@@ -273,14 +276,14 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
             Models.init_requirement();
         });
     };
-    // form heading
-    $scope.form_heading_submit = function () {
+    // brand heading
+    $scope.brand_heading_submit = function () {
         let other_data = {
             form_name:".form-heading-form",
         };
-        Models.request_sender($http,'update',"update_about_form_heading",function (data) {
+        Models.request_sender($http,'update',"update_about_brand_heading",function (data) {
             if (data.status){
-                $scope.software.about_page_form_heading = data.data;
+                $scope.software.about_page_brand_heading = data.data;
                 Models.notify("Update done");
             }
             else{
@@ -289,9 +292,9 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
 
         },[],other_data)
     };
-    $scope.form_heading_edit = function () {
+    $scope.brand_heading_edit = function () {
         $scope.edit_switch = 1;
-        $(".form-heading-form [name='heading']").val($scope.software.about_page_form_heading);
+        $(".form-heading-form [name='heading']").val($scope.software.about_page_brand_heading);
 
         $timeout(function () {
             Models.init_requirement();
@@ -594,6 +597,62 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
         $("#feature_taber .edit").addClass("uk-disabled");
         $scope.edit_switch = 0;
     };
+    
+    // brand
+    $scope.new_brand_submit = function () {
+        let other_data = {
+            form_name:".brand-add-form",
+        };
+        Models.request_sender($http,'post',"add_brand",function (data) {
+            if (data.status){
+                $scope.brands.push(data.data);
+                Models.notify("New brand added");
+                $("[type='reset']").click();
+            }
+
+
+        },[],other_data)
+    };
+    $scope.brand_delete = function ($event) {
+        let id = $($event.target).closest(".gallery_grid_item").find("[data-image-id]").attr("data-image-id");
+        Models.confirm(function () {
+            Models.request_sender($http,"other","deleter",function (response) {
+                if (response.status){
+                    let index = Models.index_number($scope.brands,"id",id);
+                    if (index !== -1){
+                        $scope.brands.splice(index,1);
+                    }
+
+                    $timeout(function () {
+                        $(window).resize();
+                    });
+
+                }
+            },["'about_page_brands'","'"+id+"'"]);
+        })
+
+    };
+    $scope.brand_edit_show = function(){
+        $("#brand_taber .edit").removeClass("uk-disabled").click();
+        $scope.edit_switch = 1;
+        $(".brand-edit-form [name='heading']").val($scope.edit_content.heading);
+        $(".brand-edit-form [name='description']").val($scope.edit_content.description);
+        $(".brand-edit-form [name='image']").attr("data-default-file",$scope.edit_content.image);
+        let dropify_input = $(".brand-edit-form .image");
+        let main_input = dropify_input.find("input[name='image']");
+        dropify_input.empty();
+        dropify_input.html(main_input);
+        $timeout(function () {
+            Models.init_requirement();
+            Models.dropify();
+        });
+
+    };
+    $scope.brand_edit_hide = function(){
+        $("#brand_taber .edit").addClass("uk-disabled");
+        $scope.edit_switch = 0;
+    };
+    
     // qna
     $scope.new_qna_submit = function () {
         let other_data = {
@@ -779,6 +838,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
         let iframe_embed = 'https://www.youtube.com/embed/' + video_source + '?rel=0';
         $("#preview_video_player iframe").attr('src',iframe_embed);
     });
+    
     // feature
     $scope.feature_edit_cancel = function(){
         $scope.feature_edit_hide();
@@ -819,6 +879,49 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
 
         },[],other_data)
     };
+    
+    
+    // brand
+    $scope.brand_edit_cancel = function(){
+        $scope.brand_edit_hide();
+        $("#brand_taber .view").click();
+
+    };
+    $scope.brand_edit = function ($event) {
+        let id = $($event.target).closest(".gallery_grid_item").find("[data-image-id]").attr("data-image-id");
+        let filter_content = Models.filter_in_array($scope.brands,{id:id});
+        if (filter_content){
+            $scope.edit_content = filter_content;
+        }
+        $scope.brand_edit_show();
+    };
+    $scope.edit_brand_submit = function () {
+        let other_data = {
+            form_name:".brand-edit-form",
+            data:{
+                id:$scope.edit_content.id,
+                before_image:$scope.edit_content.image,
+                edit:true,
+            }
+        };
+        Models.request_sender($http,'update',"edit_brand",function (data) {
+            if (data.status){
+                Models.notify("brand updated");
+                let index = Models.index_number($scope.brands,"id",data.id);
+                if (index !== -1){
+                    $scope.brands[index]['heading'] = data.data.heading;
+                    $scope.brands[index]['description'] = data.data.description;
+                    $scope.brands[index]['image'] = data.data.image;
+                }
+                else{
+                    Models.notify("brand info not exist in list");
+                }
+            }
+
+
+        },[],other_data)
+    };
+    
     /// teams
     $scope.new_team_submit = function () {
         let other_data = {
@@ -947,6 +1050,19 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                 feature_condition = true;
             }
         }
+        else if (tab_name === "Brands"){
+            if (!brand_condition){
+                $("#brand_taber").on("change.uk.tab",function (event,active) {
+                    let sub_tab_name = active.find("a").text();
+                    if (sub_tab_name !== "Edit"){
+                        $scope.brand_edit_hide();
+
+                    }
+                });
+                brand_condition = true;
+            }
+        }
+        
 
         else if (tab_name === "Teams"){
             if (!teams_condition){

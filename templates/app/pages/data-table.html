@@ -304,6 +304,17 @@
 
     </script>
 
+    <script class="contact-request-confirm" type="dataTableData">
+
+        {{#ifCond status '==' 0}}
+        <button class="md-btn contact-request-confirm">Done</button>
+
+        {{/ifCond}}
+
+
+    </script>
+
+
     <script class="bank-cash-permission" type="dataTableData">
         <span class="bank-cash-permission-checkbox">
             <input type="checkbox" class="" not-allow-offline {{#ifCond status '==' 1}} checked {{/ifCond}} data-md-icheck value="1" />

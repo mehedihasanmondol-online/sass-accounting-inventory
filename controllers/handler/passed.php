@@ -353,6 +353,14 @@
         function add_feature(){
             return (new AboutPageFeature())->add()->conclusion();
         }
+        function add_brand(){
+            return (new AboutPageBrand())->add()->conclusion();
+        }
+        function send_contact_request(){
+            return (new ContactRequest())->save_record()->conclusion();
+        }
+
+
 
 
 

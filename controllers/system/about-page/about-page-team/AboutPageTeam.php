@@ -92,6 +92,7 @@ class AboutPageTeam
         $this->time = $this->assistant->time->current_time_stamp();
 
         $this->designation_id = $this->designation;
+        $this->active = 1;
         return true;
     }
     public function save_images(){
@@ -99,7 +100,7 @@ class AboutPageTeam
         $file_instance = new FileAction();
 
         //upload profile image
-        $upload_profile_image = $file_instance->image_uploader("image","team profile",'no_image');
+        $upload_profile_image = $file_instance->image_uploader("image","team profile");
         if ($upload_profile_image->status){
             $upload_data = $upload_profile_image->data;
             $this->image = $upload_data['file_path'];

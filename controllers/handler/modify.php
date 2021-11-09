@@ -253,6 +253,12 @@
             return (new AboutPageSetting())->update_rsc()->conclusion();
 
         }
+
+        function update_about_brand_heading(){
+            return (new AboutPageSetting())->update_brand_heading()->conclusion();
+
+        }
+
         function edit_about_page_videos(){
             return (new AboutPageVideo())->update()->conclusion();
 
@@ -270,6 +276,18 @@
             return (new AboutPageFeature())->update()->conclusion();
 
         }
+
+        function edit_brand(){
+            return (new AboutPageBrand())->update()->conclusion();
+
+        }
+        function contact_request_status_change($id){
+            return (new ContactRequest())->request_confirm($id)->conclusion();
+
+        }
+
+
+
 
 
 

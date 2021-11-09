@@ -13,12 +13,13 @@
                 <li><a href="#">Socials</a></li>
                 <li><a href="#">Footer links</a></li>
                 <li><a href="#">Script</a></li>
-                <li><a href="#">Form heading</a></li>
                 <li><a href="#" data-uk-tooltip="" title="Question and answer">QNA</a></li>
                 <li><a href="#">Price plan heading</a></li>
                 <li><a href="#">Price plans</a></li>
                 <li><a href="#">Videos</a></li>
-                <li class="uk-active"><a href="#">FAQ Image</a></li>
+                <li><a href="#">FAQ Image</a></li>
+                <li class="uk-active"><a href="#">Brand heading</a></li>
+                <li><a href="#">Brands</a></li>
             </ul>
             <ul id="about_page_content" class="uk-switcher uk-margin">
                 <!-- SEO --->
@@ -962,49 +963,7 @@
                         </div>
                     </div>
                 </li>
-                <!-- Form heading --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_form_heading" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <ul class="md-list">
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Heading</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_form_heading))</span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <form class="form-heading-form uk-margin-top uk-margin-bottom" data-ng-submit="form_heading_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Heading</label>
-                                                <input class="md-input" type="text" name="heading" value="((software.about_page_form_heading))">
-                                            </div>
 
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_form_heading'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="form_heading_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
                 <!-- QNA --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -1419,6 +1378,163 @@
                             <ul class="uk-tab uk-tab-right" id="faq_image_taber" data-uk-tab="{connect:'#tab_faq_image'}">
                                 <li class="uk-active"><a href="#">View</a></li>
                                 <li class=""><a href="#" data-ng-click="faq_image_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Brand heading --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_brand_heading" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Heading</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_brand_heading))</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="form-heading-form uk-margin-top uk-margin-bottom" data-ng-submit="brand_heading_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-1">
+                                                <label>Heading</label>
+                                                <input class="md-input" type="text" name="heading" value="((software.about_page_brand_heading))">
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_brand_heading'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="brand_heading_edit()">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- brands --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_brands" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <div class="uk-grid uk-margin-top uk-margin-bottom" data-uk-grid-margin="" id="galleryGrid">
+                                        <div class="uk-width-medium-1-4" ng-repeat="brand in brands">
+                                            <div class="md-card md-card-hover">
+                                                <div class="gallery_grid_item md-card-content">
+                                                    <a href="#" class="custom-modal-open" data-image-id="((brand.id))">
+                                                        <img data-ng-src="((brand.image))" alt="((brand.heading))">
+                                                    </a>
+                                                    <div class="gallery_grid_image_caption">
+                                                        <div class="gallery_grid_image_menu" data-uk-dropdown="{pos:'top-right',mode:'click'}">
+                                                            <i class="md-icon material-icons">&#xE5D4;</i>
+                                                            <div class="uk-dropdown uk-dropdown-small">
+                                                                <ul class="uk-nav">
+                                                                    <li><a href="#" data-ng-click="brand_edit($event)"><i class="material-icons uk-margin-small-right">&#xE150;</i> Edit</a></li>
+                                                                    <li><a href="#" data-ng-click="brand_delete($event)"><i class="material-icons uk-margin-small-right">&#xE872;</i> Remove</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                        <span class="gallery_image_title uk-text-truncate">((brand.heading))</span>
+                                                        <span class="uk-text-muted uk-text-small">((brand.description))</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <form class="brand-add-form uk-margin-top uk-margin-bottom" data-ng-submit="new_brand_submit()" id="form">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Heading</label>
+                                                        <input class="md-input" type="text" name="heading">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Descriptions</label>
+                                                        <textarea class="md-input" type="text" name="description"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1  parsley-row">
+                                                        <div class="image">
+                                                            <input type="file" class="dropify" name="image" accept="image/*">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save_and_new">Save</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+                                <li>
+                                    <form class="brand-edit-form uk-margin-top uk-margin-bottom" data-ng-submit="edit_brand_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Heading</label>
+                                                        <input class="md-input" type="text" name="heading" value="((edit_content.heading))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Descriptions</label>
+                                                        <textarea class="md-input" type="text" name="description">((edit_content.description))</textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1  parsley-row">
+                                                        <div class="image" ng-if="edit_switch">
+                                                            <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((edit_content.image))">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button type="button"  class="md-btn md-btn-info" data-ng-click="brand_edit_cancel()">Cancel</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" id="brand_taber" data-uk-tab="{connect:'#tab_brands'}">
+                                <li class="uk-active view"><a href="#">View</a></li>
+                                <li><a href="#">Add new</a></li>
+                                <li class="uk-disabled edit"><a href="#">Edit</a></li>
                             </ul>
                         </div>
                     </div>

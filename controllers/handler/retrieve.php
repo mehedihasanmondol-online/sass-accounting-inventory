@@ -435,6 +435,15 @@
 
 
             }
+            elseif ($table_name == "contact_requests"){
+                if ($data_table_request){
+                    $request_instance = new ContactRequest();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
             elseif ($table_name == "bank_cashes"){
                 if ($data_table_request){
                     $request_instance = new AccountHead();

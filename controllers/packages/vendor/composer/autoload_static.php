@@ -145,6 +145,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $classMap = array (
+        'AboutPageBrand' => __DIR__ . '/../..' . '/../system/about-page/about-page-brand/AboutPageBrand.php',
         'AboutPageFeature' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/AboutPageFeature.php',
         'AboutPageSetting' => __DIR__ . '/../..' . '/../system/about-page/AboutPageSetting.php',
         'AboutPageTeam' => __DIR__ . '/../..' . '/../system/about-page/about-page-team/AboutPageTeam.php',
@@ -571,6 +572,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'CommonAssistant' => __DIR__ . '/../..' . '/../share/commonAssistant.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Connection' => __DIR__ . '/../..' . '/../assistant/connection.php',
+        'ContactRequest' => __DIR__ . '/../..' . '/../record/ContactRequest.php',
         'ContraReceiveOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/receipt-types/ContraReceiveOption.php',
         'Coordinator' => __DIR__ . '/../..' . '/../app/document/coordinator/Coordinator.php',
         'CronManager' => __DIR__ . '/../..' . '/../assistant/CronManager.php',
@@ -693,6 +695,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Record\\Activity\\Model\\ActivitySchema' => __DIR__ . '/../..' . '/../record/model/Activity.php',
         'Record\\Activity\\Model\\ActivityTrait' => __DIR__ . '/../..' . '/../record/model/Activity.php',
         'Record\\Activity\\Model\\ActivityView' => __DIR__ . '/../..' . '/../record/model/Activity.php',
+        'Record\\ContactRequest\\Model\\ContactRequest' => __DIR__ . '/../..' . '/../record/model/ContactRequest.php',
+        'Record\\ContactRequest\\Model\\ContactRequestSchema' => __DIR__ . '/../..' . '/../record/model/ContactRequest.php',
+        'Record\\ContactRequest\\Model\\ContactRequestTrait' => __DIR__ . '/../..' . '/../record/model/ContactRequest.php',
+        'Record\\ContactRequest\\Model\\ContactRequestView' => __DIR__ . '/../..' . '/../record/model/ContactRequest.php',
         'Record\\Device\\Model\\Device' => __DIR__ . '/../..' . '/../record/model/Device.php',
         'Record\\Device\\Model\\DeviceSchema' => __DIR__ . '/../..' . '/../record/model/Device.php',
         'Record\\Device\\Model\\DeviceTrait' => __DIR__ . '/../..' . '/../record/model/Device.php',
@@ -764,6 +770,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SupportImage' => __DIR__ . '/../..' . '/../record/SupportImage.php',
         'SupportImageActionTrait' => __DIR__ . '/../..' . '/../share/SupportImageActionTrait.php',
         'SystemDesigner' => __DIR__ . '/../..' . '/../app/profile/SystemDesigner.php',
+        'System\\AboutPageBrand\\Model\\AboutPageBrand' => __DIR__ . '/../..' . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+        'System\\AboutPageBrand\\Model\\AboutPageBrandSchema' => __DIR__ . '/../..' . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+        'System\\AboutPageBrand\\Model\\AboutPageBrandTrait' => __DIR__ . '/../..' . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
+        'System\\AboutPageBrand\\Model\\AboutPageBrandView' => __DIR__ . '/../..' . '/../system/about-page/about-page-brand/model/AboutPageBrand.php',
         'System\\AboutPageFeature\\Model\\AboutPageFeature' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
         'System\\AboutPageFeature\\Model\\AboutPageFeatureSchema' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
         'System\\AboutPageFeature\\Model\\AboutPageFeatureTrait' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',

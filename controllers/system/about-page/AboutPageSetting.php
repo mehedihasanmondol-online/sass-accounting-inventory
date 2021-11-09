@@ -13,6 +13,7 @@ class AboutPageSetting extends Setting
     public $about_page_banner_bg;
     public $about_page_socials;
     public $about_page_footer_links;
+    public $about_page_brand_heading;
 
     public function __construct($connection = null)
     {
@@ -81,6 +82,7 @@ class AboutPageSetting extends Setting
         $debugger->add_property('features',(new AboutPageFeature($this->assistant->crud->connection))->get_features());
         $debugger->add_property('teams',(new AboutPageTeam($this->assistant->crud->connection))->get_teams());
         $debugger->add_property('qna',array());
+        $debugger->add_property('brands',(new AboutPageBrand($this->assistant->crud->connection))->get_brands());
         $debugger->add_property('about_page_videos',(new AboutPageVideo($this->assistant->crud->connection))->get_videos());
 
         $this->update_about_page_property();
@@ -120,6 +122,26 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+    public function update_brand_heading(){
+        $debugger = new Debugger();
+
+        $debugger->data = $_REQUEST['heading'] ?? '';
+
+        // description update
+        $_REQUEST['type'] = "software_about_page_brand_heading";
+        $_REQUEST['value'] = $debugger->data;
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->status = 1;
+            $debugger->add_message('Changed has been saved');
+        }
+
+        return $debugger;
+
+    }
+
+
 
     public function update_rsc(){ ///right side content = rsc
         $debugger = new Debugger();

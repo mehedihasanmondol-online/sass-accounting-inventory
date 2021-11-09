@@ -102,14 +102,11 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
         let other = {
             form_name: ".otp-form"
         };
-        Models.request_sender($http,"post","send_registration_otp",function (response) {
+        Models.request_sender($http,"post","send_contact_request",function (response) {
             if (response.status){
-                $(".otp-form").addClass("uk-hidden");
-                $(".otp-send-message").removeClass("uk-hidden");
-                $(".retry-button").addClass("disabled");
-                next_otp_retry_time = response.next_otp_retry_time;
-                $scope.check_retry_time();
+                $('.submit-button-action').html(response.message);
             }
+
         },[],other);
     };
     $scope.focus_otp = function(){
