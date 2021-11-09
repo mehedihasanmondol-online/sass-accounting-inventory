@@ -445,99 +445,71 @@
 
             </div>
         </section>
+
         <hr>
-<!--        <section class="section" id="sect-faq">-->
-<!--            <div class="uk-container uk-container-center">-->
-<!--                <h2 class="heading_b uk-margin-bottom uk-text-center">-->
-<!--                    জিজ্ঞাসা-->
-<!--                </h2>-->
-<!--                <div class="uk-grid" data-uk-grid-margin>-->
-<!--                    <div class="uk-width-large-1-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-left uk-invisible',delay:400,topoffset:-100}">-->
-<!--                        <div class="fac-image">-->
-<!--                            <img src="--><?php //echo $root_path.$software_info['about_page_faq_image'] ?><!--">-->
-<!--                        </div>-->
-<!---->
-<!--                    </div>-->
-<!--                    <div class="uk-width-large-2-3 uk-invisible" data-uk-scrollspy="{cls:'uk-animation-slide-right uk-invisible',delay:800,topoffset:-100}">-->
-<!--                        <div class="uk-accordion" data-uk-accordion>-->
-<!--                            --><?php
-//                                $qna_data = $retriever->qna();
-//                                $qna = $qna_data['find_data'];
-//                                foreach ($qna as $item){
-//                            ?>
-<!--                            <h3 class="uk-accordion-title">--><?php //echo $item['question'] ?><!--</h3>-->
-<!--                            <div class="uk-accordion-content">-->
-<!--                                <p>--><?php //echo $item['answer'] ?><!--</p>-->
-<!--                            </div>-->
-<!--                            --><?php //} ?>
-<!---->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </section>-->
-        <hr>
-<!--        <section class="section md-bg-blue-grey-50" id="sect-team">-->
-<!--            <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-scale-up uk-invisible',delay:300,topoffset:-100}">-->
-<!--                <div class="uk-grid uk-margin-large-bottom">-->
-<!--                    <div class="uk-width-large-3-5 uk-container-center uk-text-center">-->
-<!--                        <h2 class="heading_b">-->
-<!--                            সাপোর্ট-->
-<!--                        </h2>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                --><?php
-//                $teams_data = $retriever->teams();
-//                $teams = $teams_data['find_data'];
-//                $designations = array();
-//                foreach ($teams as $member){
-//                    $designations[] = $member['designation_name'];
-//                }
-//                $designations = array_unique($designations);
-//                ?>
-<!--                <div class="uk-tab-center uk-margin-medium-bottom">-->
-<!--                    <ul class="uk-tab uk-tab-large" data-uk-tab="{connect:'#team_tabbed',animation: 'slide-bottom'}">-->
-<!--                        --><?php
-//                        foreach ($designations as $index => $designation){
-//                            ?>
-<!--                            <li class="--><?php //if ($index == 0){?><!--uk-active--><?php //} ?><!--"><a href="#">--><?php //echo $designation?><!--</a></li>-->
-<!--                        --><?php //} ?>
-<!--                    </ul>-->
-<!--                </div>-->
-<!--                <ul id="team_tabbed" class="uk-switcher uk-margin">-->
-<!--                    --><?php
-//                    foreach ($designations as $designation){
-//                        ?>
-<!--                        <li>-->
-<!--                            <div class="uk-grid uk-grid-medium uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-4" data-uk-grid-margin>-->
-<!--                                --><?php
-//                                $filter_keys = array(
-//                                    "designation_name" => $designation
-//                                );
-//                                $members = $common->filter_in_array($teams,$filter_keys,true);
-//                                foreach ($members as $member){
-//                                    ?>
-<!--                                    <div>-->
-<!--                                        <div class="md-card">-->
-<!--                                            <div class="md-card-head">-->
-<!--                                                <div class="uk-text-center">-->
-<!--                                                    <img class="md-card-head-avatar" src="--><?php //echo $root_path.$member['image'];?><!--" alt="--><?php //echo $member['name']; ?><!--"/>-->
-<!--                                                </div>-->
-<!--                                                <h3 class="md-card-head-text uk-text-center">-->
-<!--                                                    --><?php //echo $member['name']; ?>
-<!--                                                    <span class="uk-text-truncate">--><?php //if (isset($member[$member['display_field']])){ echo $member[$member['display_field']];} ?><!--</span>-->
-<!--                                                </h3>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                --><?php //} ?>
-<!--                            </div>-->
-<!--                        </li>-->
-<!--                    --><?php //} ?>
-<!---->
-<!--                </ul>-->
-<!--            </div>-->
-<!--        </section>-->
+        <section class="section md-bg-blue-grey-50" id="sect-team">
+            <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-scale-up uk-invisible',delay:300,topoffset:-100}">
+                <div class="uk-grid uk-margin-large-bottom">
+                    <div class="uk-width-large-3-5 uk-container-center uk-text-center">
+                        <h2 class="heading_b">
+                            সাপোর্ট
+                        </h2>
+                    </div>
+                </div>
+                <?php
+                $array_instance = new ArrayAction();
+                $teams = (new AboutPageTeam($assistant->crud->connection))->get_teams();
+
+                $designations = array();
+                foreach ($teams as $member){
+                    $designations[] = $member['designation'];
+                }
+                $designations = $array_instance->remove_empty_elements(array_unique($designations));
+
+                ?>
+                <div class="uk-tab-center uk-margin-medium-bottom">
+                    <ul class="uk-tab uk-tab-large" data-uk-tab="{connect:'#team_tabbed',animation: 'slide-bottom'}">
+                        <?php
+                        foreach ($designations as $index => $designation){
+                            ?>
+                            <li class="<?php if ($index == 0){?>uk-active<?php } ?>"><a href="#"><?php echo $designation?></a></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+                <ul id="team_tabbed" class="uk-switcher uk-margin">
+                    <?php
+                    foreach ($designations as $designation){
+                        ?>
+                        <li>
+                            <div class="uk-grid uk-grid-medium uk-grid-width-small-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-4" data-uk-grid-margin>
+                                <?php
+
+                                $members = $array_instance->query_in_array($teams,array(
+                                        "designation" => $designation
+                                ),true);
+                                foreach ($members as $member){
+                                    ?>
+                                    <div>
+                                        <div class="md-card">
+                                            <div class="md-card-head">
+                                                <div class="uk-text-center">
+                                                    <img class="md-card-head-avatar" src="<?php echo $root_path.$member['image'];?>" alt="<?php echo $member['name']; ?>"/>
+                                                </div>
+                                                <h3 class="md-card-head-text uk-text-center">
+                                                    <?php echo $member['name']; ?>
+                                                    <span class="uk-text-truncate"><?php if (isset($member[$member['display_field']])){ echo $member[$member['display_field']];} ?></span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                            </div>
+                        </li>
+                    <?php } ?>
+
+                </ul>
+            </div>
+        </section>
 
         <section class="section section_dark md-bg-blue-grey-700">
             <div class="uk-container uk-container-center">

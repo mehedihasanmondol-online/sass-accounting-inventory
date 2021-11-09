@@ -1106,6 +1106,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "teams"){
+            $request_instance = new AboutPageTeam();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
         elseif ($table_name == "business_categories"){
             $request_instance = new BusinessType();

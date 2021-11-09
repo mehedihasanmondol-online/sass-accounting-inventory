@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'AboutPageSetting' => $baseDir . '/../system/about-page/AboutPageSetting.php',
+    'AboutPageTeam' => $baseDir . '/../system/about-page/about-page-team/AboutPageTeam.php',
     'AboutPageVideo' => $baseDir . '/../system/about-page/AboutPageVideo/AboutPageVideo.php',
     'Access' => $baseDir . '/../system/Access.php',
     'AccountHead' => $baseDir . '/../app/chart-of-accounts/AccountHead.php',
@@ -623,6 +624,10 @@ return array(
     'SupportImage' => $baseDir . '/../record/SupportImage.php',
     'SupportImageActionTrait' => $baseDir . '/../share/SupportImageActionTrait.php',
     'SystemDesigner' => $baseDir . '/../app/profile/SystemDesigner.php',
+    'System\\AboutPageTeam\\Model\\AboutPageTeam' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
+    'System\\AboutPageTeam\\Model\\AboutPageTeamSchema' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
+    'System\\AboutPageTeam\\Model\\AboutPageTeamTrait' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
+    'System\\AboutPageTeam\\Model\\AboutPageTeamView' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
     'System\\AboutPageVideo\\Model\\AboutPageVideo' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
     'System\\AboutPageVideo\\Model\\AboutPageVideoSchema' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',
     'System\\AboutPageVideo\\Model\\AboutPageVideoTrait' => $baseDir . '/../system/about-page/AboutPageVideo/model/AboutPageVideo.php',

@@ -347,6 +347,10 @@
         function add_about_page_videos(){
             return (new AboutPageVideo())->add()->conclusion();
         }
+        function add_team(){
+            return (new AboutPageTeam())->add()->conclusion();
+        }
+
 
 
 

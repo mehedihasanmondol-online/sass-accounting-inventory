@@ -877,7 +877,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
             let options = {
                 type:"team_member_designation",
                 class_name:".edit-designation-tag-chooser",
-                default_value:$scope.edit_content.designation
+                default_value:$scope.edit_content.designation_id
             };
             Models.tag_chooser($http,$scope,function (element) {
 

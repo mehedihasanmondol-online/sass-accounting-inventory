@@ -262,6 +262,11 @@
             return (new AboutPageSetting())->update_socials()->conclusion();
 
         }
+        function edit_team(){
+            return (new AboutPageTeam())->update()->conclusion();
+
+        }
+
 
 
 
