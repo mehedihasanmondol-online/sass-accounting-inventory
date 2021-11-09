@@ -369,78 +369,7 @@
                         </div>
 
                     </div>
-<!--                    <div class="uk-width-medium-5-10">-->
-<!--                        <div class="md-card">-->
-<!--                            <div class="md-card-content">-->
-<!--                                <table class="uk-table custom-pricing-table">-->
-<!--                                    <tr>-->
-<!--                                        <td class="border-none">-->
-<!--                                            <img src="--><?php //echo $root_path.$software_info['about_page_custom_price_logo']?><!--" alt="Custom price image">-->
-<!--                                            <h3 class="uk-accordion-title uk-text-center uk-margin-top">-->
-<!--                                                এক্সপার্টের সাথে মিটিং বুক করুন-->
-<!--                                            </h3>-->
-<!--                                            <form class="appointment-form" data-ng-submit="submit_appointment()">-->
-<!--                                                <div class="uk-grid" data-uk-grid-margin="">-->
-<!--                                                    <div class="uk-width-medium-1-1 uk-margin-top">-->
-<!--                                                        <label>আপনার নাম</label>-->
-<!--                                                        <input type="text" class="md-input" name="name">-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1">-->
-<!--                                                        <label>ফোন</label>-->
-<!--                                                        <input type="text" class="md-input" name="mobile">-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1">-->
-<!--                                                        <label>প্রতিষ্ঠানের নাম</label>-->
-<!--                                                        <input type="text" class="md-input" name="company_name">-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1">-->
-<!--                                                        <label>ঠিকানা</label>-->
-<!--                                                        <input type="text" class="md-input" name="address">-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1">-->
-<!--                                                        <label>আপনার সুবিধাজনক সময় কি?</label>-->
-<!--                                                        <div class="uk-grid uk-margin-top" data-uk-grid-margin="">-->
-<!--                                                            <div class="uk-width-medium-3-10">-->
-<!--                                                                <label for="apoint_date">তারিখ</label>-->
-<!--                                                                <input value="--><?php //echo date('Y-m-d');?><!--" class="md-input" required type="text" id="apoint_date" name="date" data-uk-datepicker="{format:'YYYY-MM-DD'}">-->
-<!--                                                            </div>-->
-<!--                                                            <div class="uk-width-medium-7-10">-->
-<!--                                                                <span class="icheck-inline">-->
-<!--                                                                    <input type="radio" checked required name="schedule_1" id="schedule_1" data-md-icheck />-->
-<!--                                                                    <label for="schedule_1" class="inline-label">সকাল ১০ টা খেকে দুপুর ১২</label>-->
-<!--                                                                </span>-->
-<!--                                                                <span class="icheck-inline">-->
-<!--                                                                    <input type="radio" required name="schedule_1" id="schedule_2" data-md-icheck />-->
-<!--                                                                    <label for="schedule_2" class="inline-label">দুপুর ৩ টা থেকে বিকেল ৫ টা</label>-->
-<!--                                                                </span>-->
-<!--                                                            </div>-->
-<!---->
-<!---->
-<!--                                                        </div>-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1 uk-text-center uk-margin-top">-->
-<!--                                                        <div class="recaptcha-area" ng-if="recaptcha_switch">-->
-<!--                                                            <div class="g-recaptcha" id="recaptcha_element" data-sitekey="{{site_key}}"></div>-->
-<!--                                                        </div>-->
-<!--                                                    </div>-->
-<!--                                                    <div class="uk-width-medium-1-1 uk-text-center">-->
-<!--                                                        <button class="md-btn md-btn-danger uk-margin-top font-size-18">মিটিং বুক করুন</button>-->
-<!--                                                    </div>-->
-<!---->
-<!---->
-<!--                                                </div>-->
-<!--                                            </form>-->
-<!--                                            <div class="uk-alert uk-alert-success appointment-alert uk-hidden" data-uk-alert>-->
-<!--                                                আপনার আ্যপয়েন্টমেন্টটি গ্রহন করা হয়েছে।-->
-<!--                                            </div>-->
-<!--                                        </td>-->
-<!--                                    </tr>-->
-<!---->
-<!--                                </table>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!---->
-<!--                    </div>-->
+
                 </div>
 
             </div>

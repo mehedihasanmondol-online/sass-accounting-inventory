@@ -78,7 +78,7 @@ class AboutPageSetting extends Setting
     public function page_data(){
         $debugger = new Debugger();
 
-        $debugger->add_property('features',array());
+        $debugger->add_property('features',(new AboutPageFeature($this->assistant->crud->connection))->get_features());
         $debugger->add_property('teams',(new AboutPageTeam($this->assistant->crud->connection))->get_teams());
         $debugger->add_property('qna',array());
         $debugger->add_property('about_page_videos',(new AboutPageVideo($this->assistant->crud->connection))->get_videos());

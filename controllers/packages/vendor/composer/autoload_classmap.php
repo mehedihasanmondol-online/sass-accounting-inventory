@@ -6,6 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'AboutPageFeature' => $baseDir . '/../system/about-page/about-page-feature/AboutPageFeature.php',
     'AboutPageSetting' => $baseDir . '/../system/about-page/AboutPageSetting.php',
     'AboutPageTeam' => $baseDir . '/../system/about-page/about-page-team/AboutPageTeam.php',
     'AboutPageVideo' => $baseDir . '/../system/about-page/AboutPageVideo/AboutPageVideo.php',
@@ -624,6 +625,10 @@ return array(
     'SupportImage' => $baseDir . '/../record/SupportImage.php',
     'SupportImageActionTrait' => $baseDir . '/../share/SupportImageActionTrait.php',
     'SystemDesigner' => $baseDir . '/../app/profile/SystemDesigner.php',
+    'System\\AboutPageFeature\\Model\\AboutPageFeature' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+    'System\\AboutPageFeature\\Model\\AboutPageFeatureSchema' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+    'System\\AboutPageFeature\\Model\\AboutPageFeatureTrait' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+    'System\\AboutPageFeature\\Model\\AboutPageFeatureView' => $baseDir . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
     'System\\AboutPageTeam\\Model\\AboutPageTeam' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
     'System\\AboutPageTeam\\Model\\AboutPageTeamSchema' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
     'System\\AboutPageTeam\\Model\\AboutPageTeamTrait' => $baseDir . '/../system/about-page/about-page-team/model/AboutPageTeam.php',

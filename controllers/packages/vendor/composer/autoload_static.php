@@ -145,6 +145,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $classMap = array (
+        'AboutPageFeature' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/AboutPageFeature.php',
         'AboutPageSetting' => __DIR__ . '/../..' . '/../system/about-page/AboutPageSetting.php',
         'AboutPageTeam' => __DIR__ . '/../..' . '/../system/about-page/about-page-team/AboutPageTeam.php',
         'AboutPageVideo' => __DIR__ . '/../..' . '/../system/about-page/AboutPageVideo/AboutPageVideo.php',
@@ -763,6 +764,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SupportImage' => __DIR__ . '/../..' . '/../record/SupportImage.php',
         'SupportImageActionTrait' => __DIR__ . '/../..' . '/../share/SupportImageActionTrait.php',
         'SystemDesigner' => __DIR__ . '/../..' . '/../app/profile/SystemDesigner.php',
+        'System\\AboutPageFeature\\Model\\AboutPageFeature' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+        'System\\AboutPageFeature\\Model\\AboutPageFeatureSchema' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+        'System\\AboutPageFeature\\Model\\AboutPageFeatureTrait' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
+        'System\\AboutPageFeature\\Model\\AboutPageFeatureView' => __DIR__ . '/../..' . '/../system/about-page/about-page-feature/model/AboutPageFeature.php',
         'System\\AboutPageTeam\\Model\\AboutPageTeam' => __DIR__ . '/../..' . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
         'System\\AboutPageTeam\\Model\\AboutPageTeamSchema' => __DIR__ . '/../..' . '/../system/about-page/about-page-team/model/AboutPageTeam.php',
         'System\\AboutPageTeam\\Model\\AboutPageTeamTrait' => __DIR__ . '/../..' . '/../system/about-page/about-page-team/model/AboutPageTeam.php',

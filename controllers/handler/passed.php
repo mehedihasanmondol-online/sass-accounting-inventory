@@ -350,6 +350,10 @@
         function add_team(){
             return (new AboutPageTeam())->add()->conclusion();
         }
+        function add_feature(){
+            return (new AboutPageFeature())->add()->conclusion();
+        }
+
 
 
 

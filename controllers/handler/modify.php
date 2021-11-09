@@ -266,6 +266,10 @@
             return (new AboutPageTeam())->update()->conclusion();
 
         }
+        function edit_feature(){
+            return (new AboutPageFeature())->update()->conclusion();
+
+        }
 
 
 
