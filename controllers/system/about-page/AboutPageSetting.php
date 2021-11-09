@@ -14,6 +14,7 @@ class AboutPageSetting extends Setting
     public $about_page_socials;
     public $about_page_footer_links;
     public $about_page_brand_heading;
+    public $about_page_call_to_action;
 
     public function __construct($connection = null)
     {
@@ -42,6 +43,11 @@ class AboutPageSetting extends Setting
             "linkedin" => "",
             "youtube" => ""
         );
+        $this->about_page_call_to_action = array(
+            "heading" => "",
+            "number" => "",
+        );
+
 
         $this->about_page_banner_bg = "static/app/assets/img/default/no-image.png";
         $this->about_page_footer_links = array(
@@ -81,6 +87,7 @@ class AboutPageSetting extends Setting
 
         $debugger->add_property('features',(new AboutPageFeature($this->assistant->crud->connection))->get_features());
         $debugger->add_property('teams',(new AboutPageTeam($this->assistant->crud->connection))->get_teams());
+        $debugger->add_property('price_facilities',(new AboutPagePriceFacility($this->assistant->crud->connection))->get_price_facilities());
         $debugger->add_property('qna',array());
         $debugger->add_property('brands',(new AboutPageBrand($this->assistant->crud->connection))->get_brands());
         $debugger->add_property('about_page_videos',(new AboutPageVideo($this->assistant->crud->connection))->get_videos());
@@ -122,6 +129,7 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+
     public function update_brand_heading(){
         $debugger = new Debugger();
 
@@ -195,6 +203,30 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+
+    public function update_call_to_action(){
+        $debugger = new Debugger();
+
+        $debugger->data = array(
+            "heading" => $_REQUEST['heading'] ?? '',
+            "number" => $_REQUEST['number'] ?? '',
+        );
+
+        $_REQUEST['type'] = "software_about_page_call_to_action";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
 
 
 

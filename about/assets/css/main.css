@@ -7077,3 +7077,15 @@ body > .content-preloader.preloader-active {
 .about-brand-image img {
   height: 100px;
 }
+
+.call-action-component {
+  padding: 25px;
+  color: white;
+  font-weight: bold;
+  font-size: 30px;
+}
+#form.otp-form .submit-button-action .message {
+  border: 5px double #81ca44;
+  padding: 10px;
+  font-size: 18px;
+}

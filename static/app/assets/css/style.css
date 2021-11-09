@@ -2148,3 +2148,7 @@ span.fancytree-title .uk-dropdown p {
 #about_page_content .gallery_grid_image_caption {
 	z-index: 0;
 }
+
+.price_facility-item {
+	min-height: 90px !important;
+}

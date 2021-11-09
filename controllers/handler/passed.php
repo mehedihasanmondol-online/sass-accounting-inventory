@@ -359,6 +359,10 @@
         function send_contact_request(){
             return (new ContactRequest())->save_record()->conclusion();
         }
+        function add_price_facility(){
+            return (new AboutPagePriceFacility())->add()->conclusion();
+        }
+
 
 
 

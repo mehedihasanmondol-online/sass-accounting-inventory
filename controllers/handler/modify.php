@@ -268,6 +268,11 @@
             return (new AboutPageSetting())->update_socials()->conclusion();
 
         }
+        function update_about_call_to_action(){
+            return (new AboutPageSetting())->update_call_to_action()->conclusion();
+
+        }
+
         function edit_team(){
             return (new AboutPageTeam())->update()->conclusion();
 
@@ -281,10 +286,17 @@
             return (new AboutPageBrand())->update()->conclusion();
 
         }
+        function edit_price_facility(){
+            return (new AboutPagePriceFacility())->update()->conclusion();
+
+        }
+
+
         function contact_request_status_change($id){
             return (new ContactRequest())->request_confirm($id)->conclusion();
 
         }
+
 
 
 

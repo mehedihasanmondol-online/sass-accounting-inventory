@@ -9,6 +9,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
     $scope.price_calculation_data = [];
     $scope.teams = [];
     $scope.qna = [];
+    $scope.price_facilities = [];
     $scope.about_page_videos = [];
     $scope.edit_content = {};
     $scope.edit_switch = 0;
@@ -24,11 +25,29 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                     $scope.features = data.features;
                     $scope.brands = data.brands;
                     $scope.qna = data.qna;
+                    $scope.price_facilities = data.price_facilities;
                     $scope.about_page_videos = data.about_page_videos;
                     $scope.price_calculation_data = data.price_calculation_data;
                     $timeout(function () {
                         Models.init_requirement();
                         Models.dropify({});
+                        Models.custom_selectize(".price-facility-type-selectize",{
+                            options:[
+                                {
+                                    label:"Custom",
+                                    value:"Custom",
+                                },
+                                {
+                                    label:"Default",
+                                    value:"Default",
+                                },
+
+                            ],
+                            onInitialize:function () {
+                                this.setValue("Default");
+                            }
+                        });
+
                         Models.tags_maker(".seo-form [name='keywords']",{
                             plugins: {
                                 'remove_button': {
@@ -92,6 +111,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
     let teams_condition = false;
     let banner_bg_condition = false;
     let qna_condition = false;
+    let price_facilities_condition = false;
     let about_page_videos_condition = false;
     let price_plan_condition = false;
 
@@ -276,6 +296,33 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
             Models.init_requirement();
         });
     };
+
+    // call_to_action
+    $scope.call_to_action_submit = function () {
+        let other_data = {
+            form_name:".call_to_action-form",
+        };
+        Models.request_sender($http,'update',"update_about_call_to_action",function (data) {
+            if (data.status){
+                $scope.software.about_page_call_to_action = data.data;
+                Models.notify("Update done");
+            }
+            else{
+                Models.notify("Update failed");
+            }
+
+        },[],other_data)
+    };
+    $scope.call_to_action_edit = function () {
+        $scope.edit_switch = 1;
+        $(".call_to_action-form [name='heading']").val($scope.software.about_page_call_to_action.heading);
+        $(".call_to_action-form [name='number']").val($scope.software.about_page_call_to_action.number);
+
+        $timeout(function () {
+            Models.init_requirement();
+        });
+    };
+    
     // brand heading
     $scope.brand_heading_submit = function () {
         let other_data = {
@@ -740,6 +787,103 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
         $("#qna_taber .view").click();
 
     };
+    
+    // price_facility
+    $scope.new_price_facility_submit = function () {
+        let other_data = {
+            form_name:".price_facility-add-form",
+        };
+        Models.request_sender($http,'post',"add_price_facility",function (data) {
+            if (data.status){
+                $scope.price_facilities.push(data.data);
+                Models.notify("New price facility added");
+                $("[type='reset']").click();
+            }
+
+
+        },[],other_data)
+    };
+    $scope.price_facility_delete = function ($event) {
+        let id = $($event.target).closest(".price_facility-item" +
+            "").attr("data-image-id");
+        Models.confirm(function () {
+            Models.request_sender($http,"other","deleter",function (response) {
+                if (response.status){
+                    let index = Models.index_number($scope.price_facilities,"id",id);
+                    if (index !== -1){
+                        $scope.price_facilities.splice(index,1);
+                    }
+
+                    $timeout(function () {
+                        $(window).resize();
+                    });
+
+                }
+            },["'price_facility'","'"+id+"'"]);
+        })
+
+    };
+    $scope.price_facility_edit_show = function(){
+        $("#price_facility_taber .edit").removeClass("uk-disabled").click();
+        $scope.edit_switch = 1;
+        $(".price_facility-edit-form [name='heading']").val($scope.edit_content.heading);
+        $(".price_facility-edit-form [name='description']").val($scope.edit_content.description);
+        $(".price_facility-edit-form [name='type']").val($scope.edit_content.type);
+        $(".price_facility-edit-form [name='icon_name']").val($scope.edit_content.icon_name);
+        $timeout(function () {
+            Models.init_requirement();
+        });
+
+
+    };
+    $scope.price_facility_edit_hide = function(){
+        $("#price_facility_taber .edit").addClass("uk-disabled");
+        $scope.edit_switch = 0;
+    };
+    $scope.price_facility_edit = function ($event) {
+        let id = $($event.target).closest(".price_facility-item").attr("data-image-id");
+        let filter_content = Models.filter_in_array($scope.price_facilities,{id:id});
+        if (filter_content){
+            $scope.edit_content = filter_content;
+            let facility_type_instance = Models.get_selectize_instance(".price-facility-type-selectize");
+            if (facility_type_instance){
+                facility_type_instance.setValue(filter_content.type);
+            }
+        }
+        $scope.price_facility_edit_show();
+    };
+    $scope.edit_price_facility_submit = function () {
+        let other_data = {
+            form_name:".price_facility-edit-form",
+            data:{
+                id:$scope.edit_content.id,
+                edit:true,
+            }
+        };
+        Models.request_sender($http,'update',"edit_price_facility",function (data) {
+            if (data.status){
+                Models.notify("price_facility updated");
+                let index = Models.index_number($scope.price_facilities,"id",data.id);
+                if (index !== -1){
+                    $scope.price_facilities[index]['heading'] = data.data.heading;
+                    $scope.price_facilities[index]['description'] = data.data.description;
+                    $scope.price_facilities[index]['type'] = data.data.type;
+                    $scope.price_facilities[index]['icon_name'] = data.data.icon_name;
+                }
+                else{
+                    Models.notify("price facility info not exist in list");
+                }
+            }
+
+
+        },[],other_data)
+    };
+    $scope.price_facility_edit_cancel = function(){
+        $scope.price_facility_edit_hide();
+        $("#price_facility_taber .view").click();
+
+    };
+    
     // about_page_videos
     $scope.new_about_page_videos_submit = function () {
         let other_data = {

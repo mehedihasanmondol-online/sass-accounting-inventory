@@ -104,7 +104,7 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
         };
         Models.request_sender($http,"post","send_contact_request",function (response) {
             if (response.status){
-                $('.submit-button-action').html(response.message);
+                $('.submit-button-action').html("<div class='message'>"+response.message+"</div>");
             }
 
         },[],other);

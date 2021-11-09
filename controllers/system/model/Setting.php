@@ -79,6 +79,7 @@ class AboutPageSettingPropertyView{
     public $about_page_socials = true;
     public $about_page_footer_links = true;
     public $about_page_brand_heading = true;
+    public $about_page_call_to_action = true;
 }
 
 

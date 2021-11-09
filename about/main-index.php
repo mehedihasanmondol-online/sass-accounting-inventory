@@ -81,7 +81,7 @@
                 </a>
 
                 <a href="<?php echo $protocol.'://'.$main_domain.'/' ?>login" class="uk-navbar-flip header_cta uk-margin-left login-button md-btn">লগিন</a>
-                <a href="/" class="md-btn md-btn-success uk-navbar-flip header_cta uk-margin-left try-free">শুরু করুন</a>
+                <a href="#start" class="md-btn md-btn-success uk-navbar-flip header_cta uk-margin-left try-free">শুরু করুন</a>
 
                 <div class="uk-navbar-flip">
                     <ul class="uk-navbar-nav" id="main_navigation">
@@ -208,22 +208,6 @@
                                         </div>
                                     </form>
 
-                                    <div class="otp-send-message uk-hidden">
-                                        <div class="md-card md-card-danger">
-                                            <div class="md-card-content">
-                                                <p class="md-color-orange-800">আমরা আপনার দেওয়া মোবাইল নাম্বারে একটি রেজিস্ট্রেশন লিংক পাঠিয়েছি।</p>
-                                                <p>না পেলে
-                                                    <button data-ng-click="open_otp_form()" class="md-btn md-btn-flat-primary retry-button disabled">
-                                                        <i class="material-icons">replay</i>
-                                                        পুনরায়
-                                                    </button>
-                                                    চেষ্টা করুন
-                                                    <span ng-if="remain_timer" class="time-remaining"> {{remain_time}}  মিনিট পর</span>
-                                                </p>
-                                            </div>
-
-                                        </div>
-                                    </div>
 
                                 </div>
                             </div>
@@ -280,6 +264,15 @@
                 <?php } ?>
             </div>
         </section>
+        <div class="call-action-component md-bg-green-A400">
+            <div class="uk-grid" data-uk-grid-margin="">
+                <div class="uk-width-medium-1-3"></div>
+                <div class="uk-width-medium-1-3 uk-text-center"><?php echo $software_info['about_page_call_to_action']['heading'] ?></div>
+                <div class="uk-width-medium-1-3 ">
+                    <a href="tel:<?php echo $software_info['about_page_call_to_action']['number'] ?>" class="md-btn md-btn-primary"><i class="material-icons">local_phone</i> <?php echo $software_info['about_page_call_to_action']['number'] ?></a>
+                </div>
+            </div>
+        </div>
 
         <section class="section section_gallery md-bg-blue-grey-50" id="sect-features">
             <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-fade uk-invisible',delay:300,topoffset:-150}">
