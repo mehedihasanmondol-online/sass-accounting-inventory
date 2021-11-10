@@ -324,7 +324,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
     /// Custom price logo
     $scope.banner_bg_submit = function () {
         let other_data = {
-            form_name:".custom-price-logo-form",
+            form_name:".banner-bg-form",
             data:{
                 before_image:$scope.software.about_page_custom_price_logo
             }

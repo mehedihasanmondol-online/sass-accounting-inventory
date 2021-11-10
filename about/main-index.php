@@ -77,7 +77,7 @@
             <div class="uk-container uk-container-center">
                 <a href="#" class="uk-float-left" id="mobile_navigation_toggle" data-uk-offcanvas="{target:'#mobile_navigation'}"><i class="material-icons">&#xE5D2;</i></a>
                 <a href="/" class="uk-navbar-brand">
-                    <img src="<?php echo $root_path.$software_info['about_page_banner_bg']?>" alt="Digit care logo" width="71" height="15">
+                    <img src="<?php echo $root_path.$software_info['about_page_custom_price_logo']?>" alt="Digit care logo" width="71" height="15">
                 </a>
 
                 <a href="<?php echo $protocol.'://'.$main_domain.'/' ?>login" class="uk-navbar-flip header_cta uk-margin-left login-button md-btn">লগিন</a>

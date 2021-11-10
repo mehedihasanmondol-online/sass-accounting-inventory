@@ -280,6 +280,11 @@
             return (new AboutPageSetting())->update_thread()->conclusion();
 
         }
+        function update_about_custom_price_logo(){
+            return (new AboutPageSetting())->update_logo()->conclusion();
+
+        }
+
         function branch_priority_update(){
             return (new AboutPageBrand())->branch_priority_update()->conclusion();
 

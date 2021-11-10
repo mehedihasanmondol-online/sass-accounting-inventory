@@ -10,6 +10,7 @@ class AboutPageSetting extends Setting
 {
     public $about_page_seo;
     public $about_page_rsc;
+    public $about_page_custom_price_logo;
     public $about_page_thread;
     public $about_page_price_info;
     public $about_page_banner_bg;
@@ -179,6 +180,30 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+    public function update_logo(){
+        $debugger = new Debugger();
+        $image_path = $_REQUEST['before_image'] ?? '';
+        $image_upload = (new FileAction())->image_uploader("image","about page logo");
+        if ($image_upload->status){
+            $image_path = $image_upload->data['file_path'];
+        }
+
+        $debugger->data = $image_path;
+
+        // description update
+        $_REQUEST['type'] = "software_about_page_custom_price_logo";
+        $_REQUEST['value'] = $debugger->data;
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->status = 1;
+            $debugger->add_message('Changed has been saved');
+        }
+
+        return $debugger;
+
+    }
+
 
 
     public function update_brand_heading(){
