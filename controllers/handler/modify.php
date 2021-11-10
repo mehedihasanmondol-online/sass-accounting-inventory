@@ -286,6 +286,11 @@
             return (new AboutPageBrand())->update()->conclusion();
 
         }
+        function edit_dynamic_page(){
+            return (new DynamicPage())->update()->conclusion();
+
+        }
+
         function edit_price_facility(){
             return (new AboutPagePriceFacility())->update()->conclusion();
 

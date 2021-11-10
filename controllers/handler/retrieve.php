@@ -432,9 +432,14 @@
                     $request_instance = new Payment();
                     $result = $request_instance->data_table_format_list()->data;
                 }
-
-
             }
+            elseif ($table_name == "dynamic_pages"){
+                if ($data_table_request){
+                    $request_instance = new DynamicPage();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+            }
+
             elseif ($table_name == "contact_requests"){
                 if ($data_table_request){
                     $request_instance = new ContactRequest();
@@ -466,6 +471,11 @@
             return $result;
         }
 
+        function dynamic_page_info($id,$label = false){
+            $dynamic_page_instance = new DynamicPage();
+            $dynamic_page_instance->update_properties($id);
+            return $dynamic_page_instance->get_dynamic_page();
+        }
         function estimate_controllers($keyword,$skip=0,$controller_type=null){
             $result = array();
             if ($controller_type == "admin"){

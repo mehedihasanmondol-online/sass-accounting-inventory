@@ -362,6 +362,10 @@
         function add_price_facility(){
             return (new AboutPagePriceFacility())->add()->conclusion();
         }
+        function add_dynamic_page(){
+            return (new DynamicPage())->add()->conclusion();
+        }
+
 
 
 
