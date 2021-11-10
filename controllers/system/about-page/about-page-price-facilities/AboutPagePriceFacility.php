@@ -42,17 +42,23 @@ class AboutPagePriceFacility
         return $this->assistant->crud->object_vars_by_model(new \System\AboutPagePriceFacility\Model\AboutPagePriceFacilityView(),$this);
     }
 
-    public function get_price_facilities(){
+    public function get_price_facilities($type=null){
         $columns = $this->assistant->crud->columns_by_model(new \System\AboutPagePriceFacility\Model\AboutPagePriceFacilityView());
         $sql = "
         where about_page_price_facilities.active != :delete";
         $data = array(
             ":delete" => 2,
         );
+        if ($type){
+            $sql .= " and about_page_price_facilities.type = :type";
+            $data[':type'] = $type;
+        }
         return $this->assistant->crud->retriever("about_page_price_facilities",$columns,$sql,$data,true);
 
 
     }
+
+
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();

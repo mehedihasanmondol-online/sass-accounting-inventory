@@ -272,6 +272,16 @@
             return (new AboutPageSetting())->update_call_to_action()->conclusion();
 
         }
+        function update_about_price_info(){
+            return (new AboutPageSetting())->update_price_info()->conclusion();
+
+        }
+        function update_about_thread(){
+            return (new AboutPageSetting())->update_thread()->conclusion();
+
+        }
+
+
 
         function edit_team(){
             return (new AboutPageTeam())->update()->conclusion();
@@ -301,6 +311,7 @@
             return (new ContactRequest())->request_confirm($id)->conclusion();
 
         }
+
 
 
 

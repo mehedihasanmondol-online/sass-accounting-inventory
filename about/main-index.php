@@ -81,7 +81,7 @@
                 </a>
 
                 <a href="<?php echo $protocol.'://'.$main_domain.'/' ?>login" class="uk-navbar-flip header_cta uk-margin-left login-button md-btn">লগিন</a>
-                <a href="#start" class="md-btn md-btn-success uk-navbar-flip header_cta uk-margin-left try-free">শুরু করুন</a>
+                <a href="#start" class="md-btn md-btn-success uk-navbar-flip header_cta uk-margin-left try-free brand-tertiary-bg">শুরু করুন</a>
 
                 <div class="uk-navbar-flip">
                     <ul class="uk-navbar-nav" id="main_navigation">
@@ -100,11 +100,7 @@
                                খরচ
                             </a>
                         </li>
-                        <li>
-                            <a href="#sect-faq">
-                                জিজ্ঞাসা
-                            </a>
-                        </li>
+
 
                         <li>
                             <a href="#sect-team">
@@ -139,12 +135,7 @@
                         <span class="menu_title">খরচ</span>
                     </a>
                 </li>
-                <li>
-                    <a href="#sect-faq" data-uk-smooth-scroll="{offset: 48}">
-                        <span class="menu_icon"><i class="material-icons">help_outline</i></span>
-                        <span class="menu_title">জিজ্ঞাসা</span>
-                    </a>
-                </li>
+
 
                 <li>
                     <a href="#sect-team" data-uk-smooth-scroll="{offset: 48}">
@@ -184,7 +175,7 @@
                                             <?php echo $software_info['about_page_rsc']['fourth_line'] ?>
                                         </span>
                                     </p>
-                                    <form class="otp-form" data-ng-submit="send_otp()" id="form">
+                                    <form class="contact-request-form" data-ng-submit="send_contact_request($event)" id="form">
                                         <div class="uk-grid" data-uk-grid-margin>
                                             <div class="uk-width-medium-1-1">
                                                 <div class="uk-input-group">
@@ -199,7 +190,7 @@
                                         </div>
                                         <div class="uk-grid" data-uk-grid-margin>
                                             <div class="uk-width-medium-5-10 uk-margin-bottom submit-button-action">
-                                                <button class="md-btn md-btn-success md-btn-block" data-button-name="save" >এখনই শুরু করুন </button>
+                                                <button class="md-btn md-btn-success md-btn-block brand-tertiary-bg" data-button-name="save" >এখনই শুরু করুন </button>
                                             </div>
                                             <div class="uk-width-medium-5-10 uk-margin-bottom charge-button-action">
                                                 <a data-uk-smooth-scroll="{offset: 48}" href="#sect-pricing" class="md-btn md-btn-flat md-btn-block" >খরচের হিসাব <i class="material-icons">preview</i> </a>
@@ -252,26 +243,70 @@
 
         </h2>
         <section class="section attention  ">
-            <div class="uk-container uk-container-center uk-text-center">
-                <?php
-                    $brands = (new AboutPageBrand($assistant->crud->connection))->get_brands();
-                    foreach ($brands as $brand){
+            <div data-uk-slider="{infinite:false,center:true}">
+                <div class="uk-container uk-container-center uk-text-center uk-slider-container">
+                    <ul class="uk-grid uk-grid-small uk-slider uk-grid-width-medium-1-3 uk-grid-width-large-1-4" id="galleryGrid">
+                        <?php
+                        $brands = (new AboutPageBrand($assistant->crud->connection))->get_brands();
+                        foreach ($brands as $brand){
 
-                ?>
-                <div class="about-brand-image uk-display-inline-block">
-                    <img src="<?php echo $root_path.$brand['image']; ?>" alt="<?php echo $brand['heading']; ?>">
+                            ?>
+                            <li>
+
+                                <div class="uk-margin-top">
+                                    <a href="<?php echo $root_path.$brand['link']; ?>">
+                                    <div class="uk-text-center uk-margin-bottom">
+                                        <div class="about-brand-image uk-display-inline-block">
+                                            <img src="<?php echo $root_path.$brand['image']; ?>" alt="<?php echo $brand['heading']; ?>">
+                                        </div>
+                                    </div>
+
+                                    <h3 class="heading_c uk-text-center"><?php echo $brand['heading']; ?></h3>
+                                    </a>
+                                    <p><?php echo $brand['description']; ?></p>
+                                </div>
+
+                            </li>
+
+                        <?php } ?>
+
+                    </ul>
+
                 </div>
-                <?php } ?>
+                <div class="slide_navigation">
+                    <a href="" class="uk-slidenav uk-slidenav-previous" data-uk-slider-item="previous"></a>
+                    <a href="" class="uk-slidenav uk-slidenav-next" data-uk-slider-item="next"></a>
+                </div>
             </div>
+
         </section>
-        <div class="call-action-component md-bg-green-A400">
-            <div class="uk-grid" data-uk-grid-margin="">
-                <div class="uk-width-medium-1-3"></div>
-                <div class="uk-width-medium-1-3 uk-text-center"><?php echo $software_info['about_page_call_to_action']['heading'] ?></div>
-                <div class="uk-width-medium-1-3 ">
-                    <a href="tel:<?php echo $software_info['about_page_call_to_action']['number'] ?>" class="md-btn md-btn-primary"><i class="material-icons">local_phone</i> <?php echo $software_info['about_page_call_to_action']['number'] ?></a>
-                </div>
+
+        <!--        call to action section-->
+        <div class=" brand-primary-bg">
+            <div class="call-action-component">
+                <form class="contact-request-form" data-ng-submit="send_contact_request($event)" id="form">
+                    <div class="uk-grid" data-uk-grid-margin="">
+
+                        <div class="uk-width-medium-1-3 uk-text-center heading">
+                            <h3><?php echo $software_info['about_page_call_to_action']['heading'] ?></h3>
+
+                        </div>
+                        <div class="uk-width-medium-1-3">
+
+                            <div class="uk-input-group brand-secondary-bg">
+                            <span class="uk-input-group-addon country-code">
+                                +880
+                            </span>
+                                <input name="mobile" required placeholder="মোবাইল">
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-3 submit-button-action">
+                            <button  class="md-btn md-btn-primary brand-tertiary-bg"><i class="material-icons">local_phone</i> <?php echo $software_info['about_page_call_to_action']['number'] ?></button>
+                        </div>
+                    </div>
+                </form>
             </div>
+
         </div>
 
         <section class="section section_gallery md-bg-blue-grey-50" id="sect-features">
@@ -281,7 +316,7 @@
                 </h2>
                 <div data-uk-slider="{infinite:false,center:true}">
                     <div class="uk-slider-container">
-                        <ul class="uk-grid uk-grid-small uk-slider uk-grid-width-medium-1-3 uk-grid-width-large-1-4" id="galleryGrid">
+                        <ul class="uk-grid uk-grid-small uk-slider uk-grid-width-medium-1-3 uk-grid-width-large-1-4"  id="galleryGrid">
                             <?php
                             $features = (new AboutPageFeature($assistant->crud->connection))->get_features();
                             foreach ($features as $feature){
@@ -314,57 +349,66 @@
         <section class="section" id="sect-pricing">
             <div class="uk-container uk-container-center">
                 <h2 class="heading_b uk-margin-bottom uk-text-center">
-<!--                    --><?php //echo $software_info['about_page_price_plan_heading'] ?>
+                    <?php echo $software_info['about_page_price_info']['price_plan_heading'] ?>
                 </h2>
+                <hr class="md-hr" style="border-top-width: 1px">
 
-                <div class="uk-grid" data-uk-grid-margin="">
-                    <div class="uk-width-medium-5-10">
-                        <div class="md-card">
-                            <div class="md-card-content padding-reset">
-                                <div class="uk-text-center sticky-element">
-                                    <div class="pricing_table_price">
-                                        <span class="currency">{{currency}}</span><span class="amount">{{calculate_amount}}</span><span class="period">/মাস</span>
+                <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-2">
+                        <h3 class="heading_c uk-margin-large-bottom"><?php echo $software_info['about_page_price_info']['default_price_dialog'] ?></h3>
+                        <p class="uk-margin-large-bottom">
+                            <?php echo $software_info['about_page_price_info']['default_price_description'] ?>
+                        </p>
+                        <?php
+                            $facility_instance = new AboutPagePriceFacility($assistant->crud->connection);
+                            foreach ($facility_instance->get_price_facilities('Default') as $facility){
+
+
+                        ?>
+                        <p>
+                            <i class="material-icons md-24 uk-margin-small-right"><?php echo $facility['icon_name'] ?></i> <?php echo $facility['heading'] ?>
+                        </p>
+                        <?php } ?>
+
+                    </div>
+                    <div class="uk-width-medium-1-2">
+                        <h3 class="heading_c uk-margin-large-bottom"><?php echo $software_info['about_page_price_info']['custom_price_dialog'] ?></h3>
+                        <div class="uk-grid uk-grid-width-1-2 uk-grid-width-medium-1-3 uk-grid-width-large-1-3 animate" data-uk-scrollspy="{cls:'uk-animation-slide-bottom animated',target:'> *',delay:300,topoffset:-100}">
+                            <?php foreach ($facility_instance->get_price_facilities("Custom") as $facility){ ?>
+                            <div class="uk-margin-top">
+                                <div class="uk-text-center uk-margin-bottom">
+                                    <i class="material-icons icon_dark" style="font-size:30px"><?php echo $facility['icon_name'] ?></i>
+                                </div>
+<!--                                <h3 class="heading_c uk-text-center">--><?php //echo $facility['heading'] ?><!--</h3>-->
+                                <p class="uk-text-center"><?php echo $facility['description'] ?></p>
+                            </div>
+                            <?php } ?>
+
+                        </div>
+                        <hr class="md-hr" style="border-top-width:1px">
+
+                        <div class="call-action-component custom-price">
+                            <form class="contact-request-form" data-ng-submit="send_contact_request($event)" id="form">
+                                <div class="uk-grid" data-uk-grid-margin="">
+
+                                    <div class="uk-width-medium-1-1 uk-text-center heading">
+                                        <h3><?php echo $software_info['about_page_call_to_action']['heading'] ?></h3>
+
+                                    </div>
+                                    <div class="uk-width-medium-1-2">
+
+                                        <div class="uk-input-group brand-secondary-bg">
+                                            <span class="uk-input-group-addon country-code">
+                                                +880
+                                            </span>
+                                            <input name="mobile" required placeholder="মোবাইল">
+                                        </div>
+                                    </div>
+                                    <div class="uk-width-medium-1-2 submit-button-action">
+                                        <button class="md-btn md-btn-primary brand-tertiary-bg"><i class="material-icons">local_phone</i> <?php echo $software_info['about_page_price_info']['custom_price_button'] ?></button>
                                     </div>
                                 </div>
-                                <div class="">
-                                    <table class="uk-table pricing-table">
-                                        <tr ng-repeat="row in price_calculation_data" data-label = "{{row.label}}">
-                                            <td class="">
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <div class="uk-width-medium-1-1">
-                                                        <p ng-if="row.required" class="none-pointer-event">
-                                                            <input class="label-checkbox" required="" readonly data-required-value="{{row.required}}" checked type="checkbox" name="{{row.label}}" id="{{row.label}}"  />
-                                                            <label for="{{row.label}}" class="inline-label">{{row.name}}</label>
-                                                        </p>
-                                                        <p ng-if="!row.required">
-                                                            <input class="label-checkbox" data-required-value="{{row.required}}" type="checkbox" name="{{row.label}}" id="{{row.label}}"  />
-                                                            <label for="{{row.label}}" class="inline-label">{{row.name}}</label>
-                                                        </p>
-
-                                                    </div>
-                                                    <div class="uk-width-medium-7-10 range-slider-area" ng-if="row.range">
-                                                        <input type="text" class="ion-slider" name="{{row.label}}" data-min="{{row.range.min}}" data-max="{{row.range.max}}" data-from="{{row.range.from}}" />
-                                                        <span class="uk-form-help-block"></span>
-                                                    </div>
-                                                    <div class="uk-width-medium-3-10 range-input-area" ng-if="row.range">
-                                                        <label>Enter number</label>
-                                                        <input class="md-input range-input">
-                                                    </div>
-
-
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="uk-text-center border-none">
-                                                <a data-uk-smooth-scroll="{offset: 48}" href="#sect-overview" class="md-btn md-btn-warning font-size-18" data-ng-click="focus_otp()">এখনই শুরু করুন</a>
-                                            </td>
-                                        </tr>
-
-                                    </table>
-                                </div>
-
-                            </div>
+                            </form>
                         </div>
 
                     </div>
@@ -374,7 +418,6 @@
             </div>
         </section>
 
-        <hr>
         <section class="section md-bg-blue-grey-50" id="sect-team">
             <div class="uk-container uk-container-center uk-invisible" data-uk-scrollspy="{cls:'uk-animation-scale-up uk-invisible',delay:300,topoffset:-100}">
                 <div class="uk-grid uk-margin-large-bottom">
@@ -438,7 +481,45 @@
                 </ul>
             </div>
         </section>
+        <!--        call to action section-->
+        <div class=" brand-primary-bg">
+            <div class="call-action-component">
+                <form class="contact-request-form" data-ng-submit="send_contact_request($event)" id="form">
+                    <div class="uk-grid" data-uk-grid-margin="">
 
+                        <div class="uk-width-medium-1-3 uk-text-center heading">
+                            <h3><?php echo $software_info['about_page_call_to_action']['heading'] ?></h3>
+
+                        </div>
+                        <div class="uk-width-medium-1-3">
+
+                            <div class="uk-input-group brand-secondary-bg">
+                            <span class="uk-input-group-addon country-code">
+                                +880
+                            </span>
+                                <input name="mobile" required placeholder="মোবাইল">
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-3 submit-button-action">
+                            <button  class="md-btn md-btn-primary brand-tertiary-bg"><i class="material-icons">local_phone</i> <?php echo $software_info['about_page_call_to_action']['number'] ?></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <section class="thread" style="background-image: url(<?php echo $root_path.$software_info['about_page_thread']['image'] ?>)">
+            <div class="uk-container uk-container-center">
+                <h2 class="slide_header"><?php echo $software_info['about_page_thread']['heading'] ?></h2>
+                <p>
+                    <?php echo $software_info['about_page_thread']['description'] ?>
+                </p>
+                <a href="<?php echo $software_info['about_page_thread']['button_link'] ?>" class="md-btn md-btn-large md-btn-danger"><?php echo $software_info['about_page_thread']['button_name'] ?></a>
+
+            </div>
+
+        </section>
         <section class="section section_dark md-bg-blue-grey-700">
             <div class="uk-container uk-container-center">
                 <div class="uk-grid" data-uk-grid-margin>

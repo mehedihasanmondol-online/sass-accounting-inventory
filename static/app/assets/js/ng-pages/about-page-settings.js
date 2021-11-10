@@ -163,6 +163,45 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
             Models.dropify();
         });
     };
+    
+    // thread
+    $scope.thread_submit = function () {
+        let other_data = {
+            form_name:".thread-form",
+            data:{
+                before_image:$scope.software.about_page_thread.image
+            }
+        };
+
+        Models.request_sender($http,'update',"update_about_thread",function (data) {
+            if (data.status){
+                $scope.software.about_page_thread = data.data;
+                Models.notify("Update done");
+            }
+            else{
+                Models.notify("Update failed");
+            }
+
+        },[],other_data)
+    };
+
+    $scope.thread_edit = function () {
+        $scope.edit_switch = 1;
+        $(".thread-form [name='heading']").attr("data-default-file",$scope.software.about_page_thread.heading);
+        $(".thread-form [name='description']").val($scope.software.about_page_thread.description);
+        $(".thread-form [name='button_name']").val($scope.software.about_page_thread.button_name);
+        $(".thread-form [name='button_link']").val($scope.software.about_page_thread.button_link);
+
+        let dropify_input = $(".thread .image");
+        let main_input = dropify_input.find("input[name='image']");
+        dropify_input.empty();
+        dropify_input.html(main_input);
+        $timeout(function () {
+            Models.init_requirement();
+            Models.dropify();
+        });
+    };
+    
 
     /// rsc
     $scope.preview_video = function (event) {
@@ -201,6 +240,40 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
             Models.dropify();
         });
     };
+    
+    $scope.price_info_submit = function () {
+        let other_data = {
+            form_name:".price_info-form",
+        };
+        Models.request_sender($http,'update',"update_about_price_info",function (data) {
+            if (data.status){
+                $scope.software.about_page_price_info = data.data;
+                Models.notify("Update done");
+            }
+            else{
+                Models.notify("Update failed");
+            }
+
+        },[],other_data)
+    };
+    $scope.price_info_edit = function () {
+        $scope.edit_switch = 1;
+        $(".price_info-form [name='first_line']").val($scope.software.about_page_price_info.first_line);
+        $(".price_info-form [name='second_line']").val($scope.software.about_page_price_info.second_line);
+        $(".price_info-form [name='third_line']").val($scope.software.about_page_price_info.third_line);
+        $(".price_info-form [name='third_line_icon']").val($scope.software.about_page_price_info.third_line_icon);
+        $(".price_info-form [name='third_line_icon_title']").val($scope.software.about_page_price_info.third_line_icon_title);
+        $(".price_info-form [name='fourth_line']").val($scope.software.about_page_price_info.fourth_line);
+        $(".price_info-form [name='video_link']").val($scope.software.about_page_price_info.video_link);
+        $(".price_info-form [name='video_title']").val($scope.software.about_page_price_info.video_title);
+        $(".price_info-form .preview_video iframe").attr("src",$scope.software.about_page_price_info.video_link);
+
+        $timeout(function () {
+            Models.init_requirement();
+            Models.dropify();
+        });
+    };
+    
     /// banner bg
     $scope.banner_bg_submit = function () {
         let other_data = {
@@ -684,6 +757,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
         $scope.edit_switch = 1;
         $(".brand-edit-form [name='heading']").val($scope.edit_content.heading);
         $(".brand-edit-form [name='description']").val($scope.edit_content.description);
+        $(".brand-edit-form [name='link']").val($scope.edit_content.link);
         $(".brand-edit-form [name='image']").attr("data-default-file",$scope.edit_content.image);
         let dropify_input = $(".brand-edit-form .image");
         let main_input = dropify_input.find("input[name='image']");
@@ -1055,6 +1129,7 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                 if (index !== -1){
                     $scope.brands[index]['heading'] = data.data.heading;
                     $scope.brands[index]['description'] = data.data.description;
+                    $scope.brands[index]['link'] = data.data.link;
                     $scope.brands[index]['image'] = data.data.image;
                 }
                 else{

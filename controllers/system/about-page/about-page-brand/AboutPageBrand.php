@@ -82,6 +82,7 @@ class AboutPageBrand
     public function form_data_collection(){
         $this->description = $_REQUEST['description'] ?? $this->description;
         $this->heading = $_REQUEST['heading'] ?? $this->heading;
+        $this->link = $_REQUEST['link'] ?? $this->link;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->active = 1;
 

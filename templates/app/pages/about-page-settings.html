@@ -3,25 +3,21 @@
     <div class="md-card">
         <div class="md-card-content">
             <ul class="uk-tab" data-uk-tab="{connect:'#about_page_content'}" id="tabs_1">
-                <li ><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
+                <li class="uk-active"><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
                 <li><a data-uk-tooltip="" title="Right side content" href="#">RSC</a></li>
                 <li><a data-uk-tooltip="" title="About page logo" href="#">Logo</a></li>
-                <li><a data-uk-tooltip="" title="Custom price image" href="#">Custom price image</a></li>
-                <li><a href="#">Attention text</a></li>
                 <li><a href="#">Call to action</a></li>
                 <li><a href="#">Features</a></li>
                 <li><a href="#">Teams</a></li>
                 <li><a href="#">Socials</a></li>
                 <li><a href="#">Footer links</a></li>
-                <li><a href="#">Script</a></li>
-                <li><a href="#" data-uk-tooltip="" title="Question and answer">QNA</a></li>
-                <li class="uk-active"><a href="#">Price facilities</a></li>
-                <li><a href="#">Price plan heading</a></li>
-                <li><a href="#">Price plans</a></li>
+                <li><a href="#">Price</a></li>
+                <li><a href="#">Price facilities</a></li>
+
                 <li><a href="#">Videos</a></li>
-                <li><a href="#">FAQ Image</a></li>
                 <li><a href="#">Brand heading</a></li>
                 <li><a href="#">Brands</a></li>
+                <li><a href="#">Thread</a></li>
             </ul>
             <ul id="about_page_content" class="uk-switcher uk-margin">
                 <!-- SEO --->
@@ -284,103 +280,7 @@
                         </div>
                     </div>
                 </li>
-                <!-- Custom price page logo --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="custom_price_logo" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <div class="">
-                                        <img data-ng-src="((software.about_page_custom_price_logo))">
-                                    </div>
 
-                                </li>
-                                <li>
-                                    <form class="custom-price-logo-form uk-margin-top uk-margin-bottom" data-ng-submit="banner_bg_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-3-10  parsley-row">
-                                                <div class="image">
-                                                    <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.about_page_custom_price_logo))">
-                                                </div>
-                                            </div>
-
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" id="banner_bg_taber" data-uk-tab="{connect:'#custom_price_logo'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="banner_bg_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
-                
-                <!-- Attention text --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_attention" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <ul class="md-list">
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Big size</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_attention.big_size))</span>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Small size</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_attention.small_size))</span>
-                                            </div>
-                                        </li>
-
-                                    </ul>
-                                </li>
-                                <li>
-                                    <form class="attention-form uk-margin-top uk-margin-bottom" data-ng-submit="attention_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Big size</label>
-                                                <input class="md-input" type="text" name="big_size" value="((software.about_page_attention.big_size))">
-                                            </div>
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Small size</label>
-                                                <input class="md-input" type="text" name="small_size" value="((software.about_page_attention.small_size))">
-                                            </div>
-
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_attention'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="attention_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
                 <!-- Call to action text --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -978,87 +878,79 @@
                         </div>
                     </div>
                 </li>
-                <!-- Script --->
+
+                <!-- Price block text --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
                         <div class="uk-width-medium-8-10">
-                            <ul id="tab_script" class="uk-switcher uk-margin-small-top">
+                            <ul id="tab_price_info" class="uk-switcher uk-margin-small-top">
                                 <li>
                                     <ul class="md-list">
                                         <li>
                                             <div class="md-list-content">
-                                                <span class="md-list-heading">Script</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_script))</span>
+                                                <span class="md-list-heading">Price plan heading</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_price_info.price_plan_heading))</span>
                                             </div>
                                         </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <form class="script-form uk-margin-top uk-margin-bottom" data-ng-submit="script_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Script</label>
-                                                <textarea class="md-input" type="text" name="script" value="((software.about_page_script))"></textarea>
-                                            </div>
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_script'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="script_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- QNA --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_qna" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <ul class="md-list md-list-addon md-list-right">
-                                        <li class="qna-item" ng-repeat="item in qna"  data-image-id="((item.id))">
-                                            <div class="md-list-addon-element" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
-                                                <i class="md-icon material-icons">&#xE5D4;</i>
-                                                <div class="uk-dropdown uk-dropdown-small">
-                                                    <ul class="uk-nav">
-                                                        <li><a href="#" data-ng-click="qna_edit($event)"><i class="material-icons uk-margin-small-right">&#xE150;</i> Edit</a></li>
-                                                        <li><a href="#" data-ng-click="qna_delete($event)"><i class="material-icons uk-margin-small-right">&#xE872;</i> Remove</a></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
+                                        <li>
                                             <div class="md-list-content">
-                                                <span class="md-list-heading">((item.question))</span>
-                                                <span class="uk-text-small uk-text-muted">((item.answer))</span>
+                                                <span class="md-list-heading">Default price dialog</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_price_info.default_price_dialog))</span>
                                             </div>
                                         </li>
+
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Default price description</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">
+                                                    ((software.about_page_price_info.default_price_description))
+                                                </span>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Custom price dialog</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_price_info.custom_price_dialog))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Custom price button</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_price_info.custom_price_button))</span>
+                                            </div>
+                                        </li>
+
+
                                     </ul>
                                 </li>
                                 <li>
-                                    <form class="qna-add-form uk-margin-top uk-margin-bottom" data-ng-submit="new_qna_submit()" id="form">
+                                    <form class="price_info-form uk-margin-top uk-margin-bottom" data-ng-submit="price_info_submit()">
                                         <div class="uk-grid" data-uk-grid-margin="">
                                             <div class="uk-width-medium-1-1">
                                                 <div class="uk-grid" data-uk-grid-margin="">
                                                     <div class="uk-width-medium-1-1">
-                                                        <label>Question</label>
-                                                        <input class="md-input" type="text" name="question">
+                                                        <label>Price plan heading</label>
+                                                        <input class="md-input" type="text" name="price_plan_heading" value="((software.about_page_price_info.price_plan_heading))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
-                                                        <label>answer</label>
-                                                        <textarea class="md-input" type="text" name="answer"></textarea>
+                                                        <label>Default price dialog</label>
+                                                        <input class="md-input" type="text" name="default_price_dialog" value="((software.about_page_price_info.default_price_dialog))">
                                                     </div>
+
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Default price description</label>
+                                                        <input class="md-input" type="text" name="default_price_description" value="((software.about_page_price_info.default_price_description))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Custom price dialog</label>
+                                                        <input class="md-input" type="text" name="custom_price_dialog" value="((software.about_page_price_info.custom_price_dialog))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Custom price button</label>
+                                                        <input class="md-input" type="text" name="custom_price_button" value="((software.about_page_price_info.custom_price_button))">
+                                                    </div>
+
                                                 </div>
                                             </div>
 
@@ -1066,51 +958,23 @@
                                         <div class="uk-grid" data-uk-grid-margin="">
                                             <div class="uk-width-medium-1-2">
                                                 <button type="reset" class="md-btn md-btn-info">Cancel</button>
-                                                <button class="md-btn md-btn-success" data-button-name="save_and_new">Save</button>
+                                                <button class="md-btn md-btn-success" data-button-name="save">Save</button>
                                             </div>
+
                                         </div>
                                     </form>
 
                                 </li>
-                                <li>
-                                    <form class="qna-edit-form uk-margin-top uk-margin-bottom" data-ng-submit="edit_qna_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Question</label>
-                                                        <input class="md-input" type="text" name="question" value="((edit_content.question))">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>answer</label>
-                                                        <textarea class="md-input" type="text" name="answer">((edit_content.answer))</textarea>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button type="button"  class="md-btn md-btn-info" data-ng-click="qna_edit_cancel()">Cancel</button>
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-                                        </div>
-                                    </form>
-
-                                </li>
-
                             </ul>
                         </div>
                         <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" id="qna_taber" data-uk-tab="{connect:'#tab_qna'}">
-                                <li class="uk-active view"><a href="#">View</a></li>
-                                <li><a href="#">Add new</a></li>
-                                <li class="uk-disabled edit"><a href="#">Edit</a></li>
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_price_info'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="price_info_edit()">Edit</a></li>
                             </ul>
                         </div>
                     </div>
                 </li>
-
                 <!-- price facilities --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -1229,170 +1093,7 @@
                     </div>
                 </li>
                 
-                <!-- Price plan heading --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_price_plan_heading" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <ul class="md-list">
-                                        <li>
-                                            <div class="md-list-content">
-                                                <span class="md-list-heading">Heading</span>
-                                                <span class="uk-text-small uk-text-muted">((software.about_page_price_plan_heading))</span>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <form class="form-price-plan-heading uk-margin-top uk-margin-bottom" data-ng-submit="price_plan_heading_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-1">
-                                                <label>Heading</label>
-                                                <input class="md-input" type="text" name="heading" value="((software.about_page_price_plan_heading))">
-                                            </div>
 
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_price_plan_heading'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="price_plan_heading_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
-                <!-- Price plans --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_price_plans" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <ul class="md-list md-list-addon">
-                                        <li class="price-item" data-label="((row.label))" ng-repeat="row in price_calculation_data">
-                                            <div class="md-list-content">
-                                                ((row.name))
-                                                <p>
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary uk-margin-right">Default amount: ((row.default_amount))</span>
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary">Required: ((row.required))</span>
-                                                </p>
-                                                <p>
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary uk-margin-right">Rate: ((row.rate))</span>
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary">Charge from: ((row.charge_from))</span>
-                                                </p>
-                                                <p ng-if="row.range">
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary uk-margin-right">Range: True</span>
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary">Min: ((row.range.min)) , Max: ((row.range.max)) , From: ((row.range.from))</span>
-                                                </p>
-                                                <p ng-if="!row.range">
-                                                    <span class="uk-display-inline-block padding-left-20 md-card-primary uk-margin-right">Range: False</span>
-                                                </p>
-
-                                            </div>
-                                            <div class="md-list-addon-element">
-                                                <div class="md-card-head-menu" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
-                                                    <i class="md-icon material-icons">&#xE5D4;</i>
-                                                    <div class="uk-dropdown uk-dropdown-small">
-                                                        <ul class="uk-nav">
-                                                            <li><a href="#" data-ng-click="price_plan_edit($event)"><i class="material-icons uk-margin-small-right">&#xE150;</i> Edit</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </li>
-                                <li>
-                                    <form class="price-plan-edit-form uk-margin-top uk-margin-bottom" data-ng-submit="edit_price_plan_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <h4>General info</h4>
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <input type="hidden" class="price-label" name="price_label">
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Name</label>
-                                                        <input class="md-input" type="text" name="name">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Rate</label>
-                                                        <input class="md-input" type="text" name="rate">
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Default amount</label>
-                                                        <input class="md-input" type="text" name="default_amount">
-                                                    </div>
-
-                                                    <div class="uk-width-medium-1-1">
-                                                        <label>Charge from</label>
-                                                        <input class="md-input" type="text" name="charge_from">
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <h4>Other info</h4>
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <div class="uk-width-medium-1-1">
-                                                        <input data-switchery class="checkbox" type="checkbox" name="required" id="price_required" value="1">
-                                                        <label for="price_required" class="inline-label">Required</label>
-                                                    </div>
-                                                    <div class="uk-width-medium-1-1">
-                                                        <input data-switchery class="checkbox" type="checkbox" name="range" id="range" value="1">
-                                                        <label for="range" class="inline-label">Range</label>
-                                                        <div class="range-details uk-margin-top uk-hidden">
-                                                            <div class="uk-grid">
-                                                                <div class="uk-width-medium-1-3">
-                                                                    <label>Minimum</label>
-                                                                    <input type="text" class="md-input" name="min">
-                                                                </div>
-                                                                <div class="uk-width-medium-1-3">
-                                                                    <label>Maximum</label>
-                                                                    <input type="text" class="md-input" name="max">
-                                                                </div>
-                                                                <div class="uk-width-medium-1-3">
-                                                                    <label>From</label>
-                                                                    <input type="text" class="md-input" name="from">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-
-
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button type="button"  class="md-btn md-btn-info" data-ng-click="price_plan_edit_cancel()">Cancel</button>
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-                                        </div>
-                                    </form>
-
-                                </li>
-
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" id="price_plan_taber" data-uk-tab="{connect:'#tab_price_plans'}">
-                                <li class="uk-active view"><a href="#">View</a></li>
-                                <li class="uk-disabled edit"><a href="#">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
                 <!-- about_page_videos --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -1518,47 +1219,7 @@
                         </div>
                     </div>
                 </li>
-                <!-- Banner bg --->
-                <li>
-                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
-                        <div class="uk-width-medium-8-10">
-                            <ul id="tab_faq_image" class="uk-switcher uk-margin-small-top">
-                                <li>
-                                    <div class="">
-                                        <img data-ng-src="((software.about_page_faq_image))">
-                                    </div>
 
-                                </li>
-                                <li>
-                                    <form class="faq-image-form uk-margin-top uk-margin-bottom" data-ng-submit="faq_image_submit()">
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-4-10  parsley-row">
-                                                <div class="image">
-                                                    <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.about_page_faq_image))">
-                                                </div>
-                                            </div>
-
-
-                                        </div>
-                                        <div class="uk-grid" data-uk-grid-margin="">
-                                            <div class="uk-width-medium-1-2">
-                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
-                                            </div>
-
-                                        </div>
-                                    </form>
-
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <ul class="uk-tab uk-tab-right" id="faq_image_taber" data-uk-tab="{connect:'#tab_faq_image'}">
-                                <li class="uk-active"><a href="#">View</a></li>
-                                <li class=""><a href="#" data-ng-click="faq_image_edit()">Edit</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </li>
                 <!-- Brand heading --->
                 <li>
                     <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
@@ -1643,9 +1304,14 @@
                                                         <input class="md-input" type="text" name="heading">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
-                                                        <label>Descriptions</label>
+                                                        <label>Description</label>
                                                         <textarea class="md-input" type="text" name="description"></textarea>
                                                     </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Link</label>
+                                                        <textarea class="md-input" type="text" name="link"></textarea>
+                                                    </div>
+
                                                 </div>
                                             </div>
                                             <div class="uk-width-medium-1-2">
@@ -1679,9 +1345,14 @@
                                                         <input class="md-input" type="text" name="heading" value="((edit_content.heading))">
                                                     </div>
                                                     <div class="uk-width-medium-1-1">
-                                                        <label>Descriptions</label>
+                                                        <label>Description</label>
                                                         <textarea class="md-input" type="text" name="description">((edit_content.description))</textarea>
                                                     </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Link</label>
+                                                        <textarea class="md-input" type="text" name="link">((edit_content.link))</textarea>
+                                                    </div>
+
                                                 </div>
                                             </div>
                                             <div class="uk-width-medium-1-2">
@@ -1712,6 +1383,108 @@
                                 <li class="uk-active view"><a href="#">View</a></li>
                                 <li><a href="#">Add new</a></li>
                                 <li class="uk-disabled edit"><a href="#">Edit</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Thread --->
+                <li>
+                    <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                        <div class="uk-width-medium-8-10">
+                            <ul id="tab_thread" class="uk-switcher uk-margin-small-top">
+                                <li>
+                                    <ul class="md-list">
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Heading</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_thread.heading))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Description</span>
+                                                <span class="uk-text-small uk-text-muted uk-text-truncate">((software.about_page_thread.description))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Button name</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_thread.button_name))</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Button link</span>
+                                                <span class="uk-text-small uk-text-muted">((software.about_page_thread.button_link))</span>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            <div class="md-list-content">
+                                                <span class="md-list-heading">Image</span>
+                                                <span class="uk-text-small uk-text-muted">
+                                                    <img data-ng-src="((software.about_page_thread.image))">
+                                                </span>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                                <li>
+                                    <form class="thread-form uk-margin-top uk-margin-bottom" data-ng-submit="thread_submit()">
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Heading</label>
+                                                        <input class="md-input" type="text" name="heading" value="((software.about_page_thread.heading))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>description</label>
+                                                        <textarea class="md-input" type="text" name="description">((software.about_page_thread.description))</textarea>
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Button name</label>
+                                                        <input class="md-input" type="text" name="button_name" value="((software.about_page_thread.button_name))">
+                                                    </div>
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Button link</label>
+                                                        <input class="md-input" type="text" name="button_link" value="((software.about_page_thread.button_link))">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="uk-width-medium-1-2">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+
+                                                    <div class="uk-width-medium-1-1  parsley-row">
+                                                        <div class="image">
+                                                            <input type="file" class="dropify" name="image" accept="image/*" data-default-file="((software.about_page_thread.image))">
+                                                        </div>
+                                                        <p class="uk-text-muted uk-text-center uk-text-small">
+                                                            Height 640px
+                                                        </p>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="uk-grid" data-uk-grid-margin="">
+                                            <div class="uk-width-medium-1-2">
+                                                <button class="md-btn md-btn-success" data-button-name="save">Update</button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <ul class="uk-tab uk-tab-right" data-uk-tab="{connect:'#tab_thread'}">
+                                <li class="uk-active"><a href="#">View</a></li>
+                                <li class=""><a href="#" data-ng-click="thread_edit()">Edit</a></li>
                             </ul>
                         </div>
                     </div>

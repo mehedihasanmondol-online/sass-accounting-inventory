@@ -97,10 +97,10 @@ app.controller("home",['$scope','$http','$rootScope','$timeout',function ($scope
 
     };
     $scope.check_retry_time();
-    $scope.send_otp = function(){
-        let mobile_number = $("[name='mobile']").val();
+    $scope.send_contact_request = function(event){
+        let form = $(event.target);
         let other = {
-            form_name: ".otp-form"
+            form_name: form
         };
         Models.request_sender($http,"post","send_contact_request",function (response) {
             if (response.status){

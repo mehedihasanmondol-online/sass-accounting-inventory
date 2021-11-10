@@ -6294,9 +6294,9 @@ a:active {
   padding: 48px 0;
   position: relative;
 }
-#sect-pricing{
-  background: #eceff1 !important;
-}
+/*#sect-pricing{*/
+  /*background: #eceff1 !important;*/
+/*}*/
 
 .section_large {
   padding: 64px 0;
@@ -7081,11 +7081,68 @@ body > .content-preloader.preloader-active {
 .call-action-component {
   padding: 25px;
   color: white;
-  font-weight: bold;
-  font-size: 30px;
 }
-#form.otp-form .submit-button-action .message {
-  border: 5px double #81ca44;
+.call-action-component h3 {
+  font-size: 30px;
+  color: white;
+  line-height: 30px;
+}
+.call-action-component input {
+  width: 100%;
+  height: 30px;
+  background: transparent;
+  border: 0px;
+  color: white;
+}
+.call-action-component button {
+  font-size: 14px !important;
+  padding: 2px 16px;
+}
+.call-action-component .contact-request-form .submit-button-action .message {
+  border: 4px double red;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+.contact-request-form .submit-button-action .message {
+  border: 5px double red;
   padding: 10px;
   font-size: 18px;
+}
+
+.call-action-component.custom-price div.uk-text-center {
+  text-align: left !important;
+}
+.call-action-component.custom-price .heading h3 {
+  color: initial !important;
+  margin-bottom: 15px;
+}
+.custom-price .contact-request-form .submit-button-action .message {
+  color: initial;
+}
+.brand-primary-bg{
+  background: #D79370;
+  color:white
+}
+
+.brand-primary-bg{
+  background: #D79370;
+  color:white
+}
+.brand-secondary-bg{
+  background: #464852;
+  color:white
+}
+.brand-tertiary-bg{
+  background: red;
+  color:white
+}
+
+
+.thread{
+  background: url("../../assets/img/slider/stats.jpg");
+  height: 640px;
+  background-size: 100% auto;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding-top:50px
 }

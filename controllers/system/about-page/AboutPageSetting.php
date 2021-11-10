@@ -10,6 +10,8 @@ class AboutPageSetting extends Setting
 {
     public $about_page_seo;
     public $about_page_rsc;
+    public $about_page_thread;
+    public $about_page_price_info;
     public $about_page_banner_bg;
     public $about_page_socials;
     public $about_page_footer_links;
@@ -37,6 +39,25 @@ class AboutPageSetting extends Setting
             "third_line_icon_title" => "",
             "video_title" => "video_title",
         );
+
+        $this->about_page_price_info = array(
+            "price_plan_heading" => "Price plan heading",
+            "default_price_dialog" => "Default price dialog",
+            "custom_price_dialog" => "Custom price dialog",
+            "default_price_description" => "Default price description",
+            "custom_price_button" => "Custom price button",
+
+        );
+        $this->about_page_thread = array(
+            "heading" => " heading",
+            "description" => " description",
+            "button_name" => " button_name",
+            "button_link" => " button_link",
+            "image" => "",
+
+        );
+
+
         $this->about_page_socials = array(
             "facebook" => "",
             "twitter" => "",
@@ -129,6 +150,36 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+    public function update_thread(){
+        $debugger = new Debugger();
+        $image_path = $_REQUEST['before_image'] ?? '';
+        $image_upload = (new FileAction())->image_uploader("image","about page thread");
+        if ($image_upload->status){
+            $image_path = $image_upload->data['file_path'];
+        }
+
+        $debugger->data = array(
+            "heading" => $_REQUEST['heading'] ?? '',
+            "description" => $_REQUEST['description'] ?? '',
+            "button_name" => $_REQUEST['button_name'] ?? '',
+            "button_link" => $_REQUEST['button_link'] ?? '',
+            "image" => $image_path
+        );
+
+        // description update
+        $_REQUEST['type'] = "software_about_page_thread";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->status = 1;
+            $debugger->add_message('Changed has been saved');
+        }
+
+        return $debugger;
+
+    }
+
 
     public function update_brand_heading(){
         $debugger = new Debugger();
@@ -179,6 +230,32 @@ class AboutPageSetting extends Setting
         return $debugger;
 
     }
+    public function update_price_info(){
+        $debugger = new Debugger();
+
+        $debugger->data = array(
+            "price_plan_heading" => $_REQUEST['price_plan_heading'] ?? '',
+            "default_price_dialog" => $_REQUEST['default_price_dialog'] ?? '',
+            "default_price_description" => $_REQUEST['default_price_description'] ?? '',
+            "custom_price_dialog" => $_REQUEST['custom_price_dialog'] ?? '',
+            "custom_price_button" => $_REQUEST['custom_price_button'] ?? ''
+        );
+
+        $_REQUEST['type'] = "software_about_page_price_info";
+        $_REQUEST['value'] = json_encode($debugger->data);
+
+
+        $update = $this->update_from_request();
+        if ($update->status){
+            $debugger->add_message('Changed has been saved');
+            $debugger->status = 1;
+
+        }
+
+        return $debugger;
+
+    }
+
     public function update_socials(){
         $debugger = new Debugger();
 
