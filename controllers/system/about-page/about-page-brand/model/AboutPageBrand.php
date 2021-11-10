@@ -16,6 +16,7 @@ trait AboutPageBrandTrait{
     public $link = "";
     public $time = "";
     public $active = "";
+    public $priority = "";
 }
 
 class AboutPageBrand
@@ -44,5 +45,6 @@ class AboutPageBrandView extends AboutPageBrand {
         $this->image = "about_page_brands.image";
         $this->link = "about_page_brands.link";
         $this->heading = "about_page_brands.heading";
+        $this->priority = "about_page_brands.priority";
     }
 }

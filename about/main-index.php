@@ -178,13 +178,16 @@
                                     <form class="contact-request-form" data-ng-submit="send_contact_request($event)" id="form">
                                         <div class="uk-grid" data-uk-grid-margin>
                                             <div class="uk-width-medium-1-1">
-                                                <div class="uk-input-group">
+                                                <div class="">
+                                                    <div class="uk-input-group">
                                                     <span class="uk-input-group-addon country-code">
                                                         +880
                                                     </span>
-                                                    <label>মোবাইল</label>
-                                                    <input class="md-input" name="mobile" required>
+                                                        <label>মোবাইল</label>
+                                                        <input class="md-input" name="mobile" required>
+                                                    </div>
                                                 </div>
+
                                             </div>
 
                                         </div>

@@ -280,6 +280,11 @@
             return (new AboutPageSetting())->update_thread()->conclusion();
 
         }
+        function branch_priority_update(){
+            return (new AboutPageBrand())->branch_priority_update()->conclusion();
+
+        }
+
 
 
 

@@ -98,12 +98,40 @@ app.register.controller("about_page_settings",['$scope','$http','$rootScope','se
                                 }
                             },[],other);
                         });
+
+                        $("#page_content").on("stop.uk.sortable",".uk-sortable",function () {
+                            let other = {
+                                data_list:[]
+                            };
+                            let i = 1;
+                            $(".sortable-handler").each(function () {
+
+                                other.data_list.push(
+                                    {
+                                        name:"id[]",
+                                        value:$(this).find('[data-image-id]').attr("data-image-id")
+                                    },
+                                    {
+                                        name:"priority[]",
+                                        value:i
+                                    },
+
+
+                                );
+                                i++;
+                            });
+                            console.log(other);
+                            Models.request_sender($http,"update",'branch_priority_update',function (response) {
+
+                            },[],other);
+                        });
                     });
 
                 });
             });
         })
     });
+
 
 
     let feature_condition = false;

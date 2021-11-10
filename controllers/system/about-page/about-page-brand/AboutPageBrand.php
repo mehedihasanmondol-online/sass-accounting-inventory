@@ -45,7 +45,7 @@ class AboutPageBrand
     public function get_brands(){
         $columns = $this->assistant->crud->columns_by_model(new \System\AboutPageBrand\Model\AboutPageBrandView());
         $sql = "
-        where about_page_brands.active != :delete";
+        where about_page_brands.active != :delete order by about_page_brands.priority";
         $data = array(
             ":delete" => 2,
         );
@@ -109,6 +109,7 @@ class AboutPageBrand
         return $debugger;
     }
 
+
     public function is_heading_exist(){
         $sql = " where heading = :heading and active != :active ";
 
@@ -129,6 +130,17 @@ class AboutPageBrand
     public function create(){
         return $this->assistant->crud->creator("about_page_brands",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
+    public function update_priority($id,$priority){
+        return $this->assistant->crud->modifier("about_page_brands","where id = :id",array(
+            "updates" => array(
+                "priority" => $priority
+            ),
+            "condition_data" => array(
+                ":id" => $id
+            )
+        ));
+    }
+
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -164,6 +176,7 @@ class AboutPageBrand
                 $this->create();
                 $this->id = $this->assistant->crud->last_insert_id();
 
+                $this->update_priority($this->id,$this->id);
                 $debugger_instance->add_property('id',$this->id);
 
 
@@ -245,6 +258,43 @@ class AboutPageBrand
         }
 
         return $debugger_instance;
+    }
+
+    public function branch_priority_update(){
+        $debugger = new Debugger();
+        try{
+            $list_of_data = array();
+            $ids = $_REQUEST['id'] ?? array();
+            $priorities = $_REQUEST['priority'] ?? array();
+
+            foreach ($ids as $index => $id){
+                $list_of_data[] = array(
+                    "priority" => $priorities[$index] ?? 0,
+                    "id" => $id,
+                );
+            }
+            new MysqlTransaction(function ($transaction) use($list_of_data){
+                $this->assistant->crud->connection = $transaction->connection;
+                foreach ($list_of_data as $item){
+                    $this->update_priority($item['id'],$item['priority']);
+                }
+
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Priority updated");
+        }
+        return $debugger;
     }
 
     public function delete($id){

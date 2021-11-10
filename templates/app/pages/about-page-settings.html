@@ -3,7 +3,7 @@
     <div class="md-card">
         <div class="md-card-content">
             <ul class="uk-tab" data-uk-tab="{connect:'#about_page_content'}" id="tabs_1">
-                <li class="uk-active"><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
+                <li><a data-uk-tooltip="" title="Search engine optimization" href="#">SEO</a></li>
                 <li><a data-uk-tooltip="" title="Right side content" href="#">RSC</a></li>
                 <li><a data-uk-tooltip="" title="About page logo" href="#">Logo</a></li>
                 <li><a href="#">Call to action</a></li>
@@ -16,7 +16,7 @@
 
                 <li><a href="#">Videos</a></li>
                 <li><a href="#">Brand heading</a></li>
-                <li><a href="#">Brands</a></li>
+                <li class="uk-active"><a href="#">Brands</a></li>
                 <li><a href="#">Thread</a></li>
             </ul>
             <ul id="about_page_content" class="uk-switcher uk-margin">
@@ -1269,10 +1269,10 @@
                         <div class="uk-width-medium-8-10">
                             <ul id="tab_brands" class="uk-switcher uk-margin-small-top">
                                 <li>
-                                    <div class="uk-grid uk-margin-top uk-margin-bottom" data-uk-grid-margin="" id="galleryGrid">
-                                        <div class="uk-width-medium-1-4" ng-repeat="brand in brands">
+                                    <div class="uk-grid uk-grid-width-large-1-5 uk-grid-width-medium-1-3 uk-sortable" data-uk-grid-margin data-uk-sortable>
+                                        <div class="sortable-handler" ng-repeat="brand in brands">
                                             <div class="md-card md-card-hover">
-                                                <div class="gallery_grid_item md-card-content">
+                                                <div class="gallery_grid_item md-card-content ">
                                                     <a href="#" class="custom-modal-open" data-image-id="((brand.id))">
                                                         <img data-ng-src="((brand.image))" alt="((brand.heading))">
                                                     </a>
