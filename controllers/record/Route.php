@@ -121,4 +121,17 @@ class Route
         return $debugger;
 
     }
+
+    public function total_user(){
+        $sql = "
+        where routed_history.user_id not like :system_user group by user_id ";
+        $data = array(
+            ":system_user" => (new IdInformation())->id_type('system_designer')."%"
+        );
+
+        return $this->assistant->crud->data_counter("routed_history",$sql,$data);
+
+
+    }
+
 }
