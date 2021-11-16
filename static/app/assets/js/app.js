@@ -167,7 +167,7 @@ let urls = {
     local_purchase_report:{"url":"/local-purchase-report","page":"local-purchase-report"},
     document_elements_in_accounts:{"url":"/document-elements-in-accounts/:business_type_id","page":"document-elements-in-accounts"},
     accounts_mask:{"url":"/accounts-mask/:business_type_id","page":"accounts-mask"},
-
+    app_activation:{"url":"/app-activation","page":"app-activation"},
 
 
 

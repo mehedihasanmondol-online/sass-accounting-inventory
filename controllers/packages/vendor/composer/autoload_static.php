@@ -170,6 +170,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Activity' => __DIR__ . '/../..' . '/../record/Activity.php',
         'ActivityActionTrait' => __DIR__ . '/../..' . '/../share/ActivityActionTrait.php',
         'Admin' => __DIR__ . '/../..' . '/../app/profile/Admin.php',
+        'AppActivation' => __DIR__ . '/../..' . '/../system/app-activation/AppActivation.php',
         'AppRenderRequirement' => __DIR__ . '/../..' . '/../system/AppRenderRequirement.php',
         'App\\AccountHeadMap\\Model\\AccountHeadMap' => __DIR__ . '/../..' . '/../app/chart-of-accounts/model/AccountHeadMap.php',
         'App\\AccountHeadMap\\Model\\AccountHeadMapListView' => __DIR__ . '/../..' . '/../app/chart-of-accounts/model/AccountHeadMap.php',

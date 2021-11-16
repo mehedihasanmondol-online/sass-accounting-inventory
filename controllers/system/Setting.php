@@ -32,6 +32,7 @@ class Setting
     public $required_documents = array();
     public $assigned = 0;
     public $pos = 0;
+    public $app_active_status = 0;
 
     public $file = "";
 

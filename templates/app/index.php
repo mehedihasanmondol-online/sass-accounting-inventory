@@ -15,6 +15,22 @@
 
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
+    if ($setting_instance->assistant->client->logged_user_type() !== 'system_designer' and $setting_instance->assistant->client->logged_user_id()){
+        $non_requirement_pages = array("login","logout");
+        if (!strlen((new ArrayAction())->index_number_in_list($non_requirement_pages,$root_page))){
+            if ($software_info['app_active_status'] == 3){
+                header("location:/suspend-domain.php");
+            }
+            elseif ($software_info['app_active_status'] == 0){
+                header("location:/unregister-domain.php");
+
+
+            }
+        }
+
+    }
+
+
     $software_offline_switch = 0;
     if ($_SERVER['SERVER_NAME'] != "localhost"){
         $https = $software_info['https'];

@@ -57,6 +57,7 @@ class SettingPropertyView{
     public $multiple_branch = true;
     public $business_type_id = true;
     public $stock_business_type_id = true;
+    public $app_active_status = true;
 }
 
 class BranchSettingPropertyView{

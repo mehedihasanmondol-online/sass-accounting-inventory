@@ -50,6 +50,7 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                     window.location = data.redirect_url;
                     return true;
                 }
+
                 $rootScope.basic_info = data.basic_info;
                 $rootScope.main_menus = undefined;
 
@@ -60,6 +61,17 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 service.main_menu_reload();
                 $rootScope.logged_user_type = Models.logged_user_type($rootScope);
 
+                if ($rootScope.logged_user_type !== 'system_designer'){
+                    if ($rootScope.basic_info.software_info.app_active_status == 3){
+                        window.location = '/suspend-domain.php';
+                        return;
+                    }
+                    else if ($rootScope.basic_info.software_info.app_active_status == 0){
+                        window.location = '/unregister-domain.php';
+                        return;
+                    }
+
+                }
 
                 let branch_selectize = $(".branch-selectize").get(0).selectize;
                 let available_branches = $rootScope.basic_info.branches;

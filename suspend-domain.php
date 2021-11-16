@@ -3,9 +3,7 @@
 $software_title = "";
 $software_favicon = "";
 require_once "define.php";
-require_once(project_root."controllers/packages/vendor/autoload.php");
-$info = $retriever;
-$software_info = $info->software_info(false,false,array(),false,true);
+require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 
 $software_title = $software_info['title'];
 $software_favicon = $software_info['favicon'];
@@ -32,7 +30,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     <!-- Remove Tap Highlight on Windows Phone IE -->
     <meta name="msapplication-tap-highlight" content="no"/>
     <title><?php echo $software_title ?></title>
-    <base href="<?php echo project_base;?>"/>
+    <base href="<?php echo PROJECT_BASE;?>"/>
     <link rel="icon" href="<?php echo $software_favicon ?>">
 
     <link href='http://fonts.googleapis.com/css?family=Roboto:300,400,500' rel='stylesheet' type='text/css'>
@@ -52,9 +50,9 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     </div>
     <div class="error_page_content">
         <div class="uk-width-8-10 uk-container-center">
-            <p class="heading_b">Page not found</p>
+            <p class="heading_b">Why ?</p>
             <p class="uk-text-large">
-                The requested URL <span class="uk-text-muted">/some_url</span> was not found on this server.
+                Contact your app provider.
             </p>
 <!--            <a href="#" onclick="history.go(-1);return false;">Go back to previous page</a>-->
         </div>

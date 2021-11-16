@@ -1,0 +1,32 @@
+<div id="page_content_inner" ng-controller="app_activation">
+    <h4>App activation</h4>
+    <div class="md-card">
+        <div class="md-card-content" ng-if="activation_process != 'done'">
+
+            <div class="uk-margin-large uk-margin-large-top uk-text-center"  ng-if="activation_process == 'start'">
+                <button class="md-btn md-btn-large md-btn-primary" data-ng-click="send_activation_request()">Send request</button>
+            </div>
+            <form class="app-activation-form" id="form" data-ng-submit="submit()" ng-if="activation_process == 'pending'">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="parsley-row uk-width-medium-10-10">
+                        <label>Activation key</label>
+                        <input class="md-input" type="text" name="activation_key" required>
+                    </div>
+                    <div class="uk-width-medium-2-10 uk-margin-bottom">
+                        <button class="md-btn md-btn-primary" data-button-name="save" >Confirm</button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+        <div class="md-card-content" ng-if="activation_process == 'done'">
+            <div class="uk-margin-large uk-margin-large-top uk-text-center">
+                <span style="font-size: 40px;">Activated</span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+

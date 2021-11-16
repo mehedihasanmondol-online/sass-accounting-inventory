@@ -673,6 +673,14 @@ class other{
     function items_opening_balance_importer(){
         return (new OpeningBalanceSheetMaker())->make_sheet()->conclusion();
     }
+    function send_activation_request(){
+        return (new AppActivation())->send_activation_request()->conclusion();
+    }
+    function confirm_activation_key(){
+        return (new AppActivation())->confirm_activation_key()->conclusion();
+    }
+
+
 
     function document_types(){
         $debugger = new Debugger();

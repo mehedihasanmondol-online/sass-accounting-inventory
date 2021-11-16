@@ -680,6 +680,19 @@ class Menu
 //            "worker" => 0,
 //            "system_designer" => 1
 //        );
+        $list[] = array(
+            "id" => 169,
+            "menu_name" => "App activation",
+            "parent_id" => 1,
+            "link" => "app-activation",
+            "icon" => "",
+            "active" => 1,
+            "menu_type" => "single",
+            "admin" => 0,
+            "promoter" => 0,
+            "worker" => 0,
+            "system_designer" => 1
+        );
 
         // settings wise menu
         $setting_instance->update_property();
@@ -1649,7 +1662,9 @@ class Menu
         foreach ($setting_instance->branch_types as $branch_type => $value){
             if (!$value){
                 $index = $array_instance->index_number_in_array($list,"link","branches/".$branch_type);
-                $remove_list[] = $index;
+                if (strlen($index)) {
+                    $remove_list[] = $index;
+                }
             }
 
         }

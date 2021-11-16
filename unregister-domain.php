@@ -3,9 +3,7 @@
 $software_title = "";
 $software_favicon = "";
 require_once "define.php";
-require_once(project_root."controllers/packages/vendor/autoload.php");
-$info = new retrieve();
-$software_info = $info->software_info(false,false,array(),false,true);
+require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 
 $software_title = $software_info['title'];
 $software_favicon = $software_info['favicon'];
@@ -32,7 +30,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
     <!-- Remove Tap Highlight on Windows Phone IE -->
     <meta name="msapplication-tap-highlight" content="no"/>
     <title><?php echo $software_title ?></title>
-    <base href="<?php echo project_base;?>"/>
+    <base href="<?php echo PROJECT_BASE;?>"/>
     <link rel="icon" href="<?php echo $software_favicon ?>">
 
     <link href='http://fonts.googleapis.com/css?family=Roboto:300,400,500' rel='stylesheet' type='text/css'>
@@ -45,31 +43,31 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 </head>
 <body class="error_page">
 
-    <div class="error_page_header">
-        <div class="uk-width-8-10 uk-container-center">
-            Unregister domain!
-        </div>
+<div class="error_page_header">
+    <div class="uk-width-8-10 uk-container-center">
+        App not activated
     </div>
-    <div class="error_page_content">
-        <div class="uk-width-8-10 uk-container-center">
-            <p class="heading_b">Page not found</p>
-            <p class="uk-text-large">
-                The requested URL <span class="uk-text-muted">/some_url</span> was not found on this server.
-            </p>
-<!--            <a href="#" onclick="history.go(-1);return false;">Go back to previous page</a>-->
-        </div>
-    </div>
+</div>
+<div class="error_page_content">
+    <div class="uk-width-8-10 uk-container-center">
 
-    <script>
-        // check for theme
-        if (typeof(Storage) !== "undefined") {
-            var root = document.getElementsByTagName( 'html' )[0],
-                theme = localStorage.getItem("altair_theme");
-            if(theme == 'app_theme_dark' || root.classList.contains('app_theme_dark')) {
-                root.className += ' app_theme_dark';
-            }
+        <p class="uk-text-large">
+            Contact administrator
+        </p>
+        
+    </div>
+</div>
+
+<script>
+    // check for theme
+    if (typeof(Storage) !== "undefined") {
+        var root = document.getElementsByTagName( 'html' )[0],
+            theme = localStorage.getItem("altair_theme");
+        if(theme == 'app_theme_dark' || root.classList.contains('app_theme_dark')) {
+            root.className += ' app_theme_dark';
         }
-    </script>
+    }
+</script>
 
 </body>
 </html>
