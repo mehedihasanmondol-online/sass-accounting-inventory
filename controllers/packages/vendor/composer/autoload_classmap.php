@@ -631,6 +631,7 @@ return array(
     'StockOutStatusUpdate' => $baseDir . '/../app/requisition/stock-out/StockOutStatusUpdate.php',
     'StockOutVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockOutVoucherOption.php',
     'StockReport' => $baseDir . '/../app/chart-of-accounts/report/StockReport.php',
+    'StockTransactionReport' => $baseDir . '/../app/chart-of-accounts/report/StockTransactionReport.php',
     'StringAction' => $baseDir . '/../assistant/StringAction.php',
     'SupportImage' => $baseDir . '/../record/SupportImage.php',
     'SupportImageActionTrait' => $baseDir . '/../share/SupportImageActionTrait.php',

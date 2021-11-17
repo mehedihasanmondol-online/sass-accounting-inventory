@@ -161,4 +161,14 @@ class AccountsMask
         }
         return $result;
     }
+
+    public function get_stock_account(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
+        $get_mask_list = $this->get_accounts_mask_list($setting_instance->stock_business_type_id);
+        $stock_account = $this->get_mask_account_id("stock",$get_mask_list);
+        return $stock_account;
+
+    }
 }

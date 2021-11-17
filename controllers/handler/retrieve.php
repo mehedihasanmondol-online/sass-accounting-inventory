@@ -789,6 +789,10 @@
         function transactions_report($export=false){
             return (new TransactionReport())->get_report($export)->conclusion();
         }
+        function stock_transactions_report($export=false){
+            return (new StockTransactionReport())->get_report($export)->conclusion();
+        }
+
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();
         }
@@ -859,6 +863,14 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+        function get_stock_account(){
+            $debugger = new Debugger();
+            $debugger->data = (new AccountsMask())->get_stock_account();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function accounts_head_maps($account_ids,$document_type_id){
             return (new AccountHeadMap())->get_accounts_head_maps($account_ids,$document_type_id)->conclusion();

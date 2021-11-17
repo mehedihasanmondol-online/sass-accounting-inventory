@@ -1,4 +1,4 @@
-// stock report
+// transactions report
 app.register.controller("stock_transactions_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let report_type = $routeParams.transactions_type;
@@ -8,261 +8,192 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
     let account_id = $routeParams.account_id;
     let branch_id = $routeParams.branch_id;
 
-    Models.get_basic_info($http,$rootScope,function () {
-        $scope.update_report = function(call_back = function () {},default_data = {}){
-            $scope.report_switch = 0;
-            let other = {
-                form_name:".report-form"
-            };
-            let required_data = {};
-            Object.assign(required_data,default_data);
-            other.data = required_data;
-            Models.request_sender($http,"get","transactions_report",function (response) {
-                // console.log(response);
-                if (response.status){
-                    $scope.report_data = response.report_data;
-                    let template = $(".report-template").html();
-                    if (template !== undefined){
-                        let data = {
-                            currency:$rootScope.currency,
-                            items:response.report_data
-                        };
-                        let output = Models.compiler(template,data);
-                        $(".report-view-table tbody").html(output);
-                    }
-                }
-                $scope.report_switch = 1;
-                $timeout(function () {
-                    let report_view_type = $(".report-view-type button.uk-active").attr("data-type");
-                    $("."+report_view_type).removeClass("uk-hidden");
-                });
-                call_back();
-            },["'stock'"],other);
-        };
-        $scope.export_as_excel = function(){
-            let other = {
-                form_name:".report-form"
-            };
-            Models.request_sender($http,"get","transactions_report",function (response) {;
-                if (response.status){
-                    Models.file_downloader($http,response,function () {
-
-                    })
-                }
-            },["'stock'",true],other);
-
-        };
-        Models.init_requirement();
-
-        Models.item_selectize($http,$rootScope,function (instance) {
-            let options = Models.get_list_from_selectize(instance);
-            if (options.length){
-                instance.setValue(options[0].item_id);
-                Models.date_shortcut_of_report(function () {
-                    let required_data = {};
-                    let user_selectize = $(".user-selectize").get(0).selectize;
-                    let report_type_selectize = $(".report-type-selectize").get(0).selectize;
-                    let date_shortcut_selectize = $(".date-shortcut-selectize").get(0).selectize;
-                    let accounts_type_selectize = $(".accounts-type-selectize").get(0).selectize;
-                    let branch_selectize = $(".report-branch-selectize").get(0).selectize;
-                    let date_shortcut_options = Models.get_list_from_selectize(date_shortcut_selectize);
-                    if (user_id !== undefined){
-                        user_selectize.setValue(user_id);
-                        required_data.user_id = user_id;
-                    }
-                    if (report_type !== undefined){
-                        report_type_selectize.setValue(report_type);
-                        required_data.report_type = report_type;
-                    }
-                    if (start_date !== undefined){
-                        $("[name='start_date']").val(start_date);
-                        required_data.start_date = start_date;
-                    }
-                    if (end_date !== undefined){
-                        $("[name='end_date']").val(end_date);
-                        required_data.end_date = end_date;
-                    }
-                    let shortcut_option = Models.filter_in_array(date_shortcut_options,{
-                        start_date:start_date,
-                        end_date:end_date,
-                    });
-                    if (shortcut_option){
-                        date_shortcut_selectize.setValue(shortcut_option.value,"silent");
-                    }
-                    else if(start_date !== undefined || end_date !== undefined){
-                        date_shortcut_selectize.setValue("Custom","silent");
-                    }
-                    if (account_id !== undefined){
-                        accounts_type_selectize.setValue(account_id);
-                        required_data.accounts_type = account_id;
-                    }
-                    if (branch_id !== undefined){
-                        branch_selectize.setValue(branch_id);
-                        required_data.branch_id = branch_id;
-                    }
-                    Models.init_requirement();
-
-                    $scope.update_report(function () {
-
-                    },required_data);
-                });
-            }
-
-
-        });
-        Models.custom_selectize(".accounts-type-selectize",{
-            optgroupField:"grand_parent_name",
-            searchField:["label","grand_parent_name"],
-            options:[
-                {
-                    label:"All accounts",
-                    value:"all",
-                    grand_parent_name:"All accounts"
-                }
-            ],
-            onInitialize:function () {
-                let that = this;
-                Models.request_sender($http,"get","accounts_types_data",function (response) {
-                    if (response.find_data !== undefined){
-                        let groups = ["All accounts"];
-                        for (let item_info of response.find_data){
-                            let new_option = {
-                                label:item_info.name,
-                                value:item_info.id,
-                                grand_parent_name:item_info.grand_parent_name,
-
+    Models.item_resource(function () {
+        Models.handlebars_resource(function () {
+            Models.script_load("static/app/assets/js/ng-functions/account_report.js", function () {
+                $scope.$applyAsync(function () {
+                    Models.get_basic_info($http, $rootScope, function () {
+                        $scope.update_report = function (call_back = function () {
+                        }, default_data = {}) {
+                            $scope.report_switch = 0;
+                            let other = {
+                                form_name: ".report-form"
                             };
-                            that.addOption(new_option);
-                            groups.push(item_info.grand_parent_name);
+                            let required_data = {};
+                            Object.assign(required_data, default_data);
+                            other.data = required_data;
+                            Models.request_sender($http, "get", "stock_transactions_report", function (response) {
+                                // console.log(response);
+                                if (response.status) {
+                                    $scope.report_data = response.data;
+                                    let template = $(".report-template").html();
+                                    if (template !== undefined) {
+                                        let data = {
+                                            currency: $rootScope.currency,
+                                            items: response.data
+                                        };
+                                        let output = Models.compiler(template, data);
+                                        $(".report-view-table tbody").html(output);
+                                    }
+                                }
+                                $scope.report_switch = 1;
+                                $timeout(function () {
+                                    let report_view_type = $(".report-view-type button.uk-active").attr("data-type");
+                                    $("." + report_view_type).removeClass("uk-hidden");
+                                });
+                                call_back();
+                            }, [], other);
+                        };
+                        $scope.export_as_excel = function () {
+                            let other = {
+                                form_name: ".report-form"
+                            };
+                            Models.request_sender($http, "get", "stock_transactions_report", function (response) {
+                                console.log(response)
+                                if (response.status) {
+                                    Models.file_downloader($http, response, function () {
 
-                        }
-                        groups = Models.unique_array(groups);
-                        for (let group_name of groups){
-                            that.addOptionGroup(group_name,{
-                                value:group_name,
-                                label:group_name,
-                            });
-                        }
-                        that.setValue("all");
-                        if (account_id !== undefined){
-                            that.setValue(account_id);
-                        }
-                    }
-                },[false]);
-            }
-        });
+                                    });
+                                }
+                            }, [true], other);
 
-        Models.custom_selectize(".report-type-selectize",{
-            options:[
-                {
-                    label:"Accural (Paid and unpaid)",
-                    value:"accural_paid_unpaid"
-                },
-                {
-                    label:"Cash and cash equivalents",
-                    value:"cash_equivalent"
-                },
-                {
-                    label:"Cash only",
-                    value:"cash_only"
-                },
-
-
-            ],
-            onInitialize:function () {
-                this.setValue("accural_paid_unpaid");
-                if (report_type !== undefined){
-                    this.setValue(report_type);
-                }
-            }
-        });
-        Models.custom_selectize(".user-selectize",{
-            optgroupField:"user_type",
-            optgroups: [
-                {
-                    label:"Customer",
-                    value:"Customer",
-                },
-                {
-                    label:"Vendor",
-                    value:"Vendor",
-                },
-                {
-                    label:"All contacts",
-                    value:"all",
-                },
-
-
-            ],
-            searchField:["label","member_id","name","mobile","company_name"],
-            onInitialize:function () {
-                let that = this;
-                that.addOption({
-                    label:"All contacts",
-                    value:"all"
-                });
-                that.setValue("all");
-                Models.request_sender($http,"get","user_search",function (data) {
-                    // console.log(data);
-                    if (data.find_data !== undefined){
-                        for (let user_info of data.find_data){
-                            user_info.label = user_info.name;
-                            user_info.value = user_info.user_id;
-                            that.addOption(user_info);
-                        }
-                    }
-                    if (user_id !== undefined){
-                        that.setValue(user_id);
-                    }
-
-                },["''"]);
-
-            },
-            onType:function (value) {
-                let that = this;
-                if (!that.currentResults.total){
-                    Models.request_sender($http,"get","user_search",function (data) {
-                        // console.log(data);
-                        if (data.find_data !== undefined){
-                            for (let user_info of data.find_data){
-                                user_info.label = user_info.name;
-                                user_info.value = user_info.user_id;
-                                that.addOption(user_info);
+                        };
+                        Models.request_sender($http, "get", "ending_balance_dates", function (response) {
+                            if (response.status) {
+                                $scope.start_date = response.data.start_date;
+                                $scope.end_date = response.data.end_date;
                             }
-                            that.refreshOptions();
-                        }
 
-                    },["'"+value+"'"]);
-                }
 
-            },
-        });
-        Models.custom_selectize(".report-branch-selectize",{
-            onInitialize:function () {
-                let instance = this;
-                instance.addOption({
-                    label:"All branch",
-                    value:"all"
-                });
-                Models.get_branches($http,$rootScope,function (branches) {
-                    for(let branch of branches){
-                        instance.addOption({
-                            value:branch.branch_id,
-                            label:branch.name
+                            Models.custom_selectize(".accounts-type-selectize", {
+                                optgroupField: "grand_parent_name",
+                                searchField: ["label", "grand_parent_name"],
+                                options: [
+                                    {
+                                        label: "All accounts",
+                                        value: "all",
+                                        grand_parent_name: "All accounts"
+                                    }
+                                ],
+                                onInitialize: function () {
+                                    let that = this;
+
+                                    Models.request_sender($http,"get",'get_stock_account',function (stock_account_response) {
+
+                                        Models.request_sender($http, "get", "accounts_types_data", function (response) {
+                                            if (response.data !== undefined) {
+                                                let groups = ["All accounts"];
+                                                for (let item_info of response.data) {
+                                                    let new_option = {
+                                                        label: item_info.name,
+                                                        value: item_info.id,
+                                                        grand_parent_name: item_info.grand_parent_name,
+
+                                                    };
+                                                    that.addOption(new_option);
+                                                    groups.push(item_info.grand_parent_name);
+
+                                                }
+                                                groups = Models.unique_array(groups);
+                                                for (let group_name of groups) {
+                                                    that.addOptionGroup(group_name, {
+                                                        value: group_name,
+                                                        label: group_name,
+                                                    });
+                                                }
+
+                                                that.setValue("all");
+                                                if (account_id !== undefined) {
+                                                    that.setValue(account_id);
+                                                }
+                                                that.setValue(stock_account_response.data);
+                                            }
+                                        }, ["'" + Models.software_setting_by_key('stock_business_type_id', $rootScope) + "'"]);
+                                    });
+
+
+                                }
+                            });
+
+                            Models.transaction_method_selectize({
+                                default_value: report_type || null,
+                            });
+
+
+                            Models.item_finder($http, $rootScope, {
+                                key_name: "only_item",
+                            });
+
+                            Models.branch_finder($http, $rootScope, {
+                                element: ".report-branch-selectize",
+                                onInitialize: function (instance) {
+                                    instance.addOption({
+                                        label: "All branch",
+                                        name: "All branch",
+                                        address: "",
+                                        value: "all",
+                                    });
+
+                                    // instance.setValue('all')
+                                    instance.setValue(Models.logged_branch_id($rootScope));
+                                    if (branch_id !== undefined) {
+                                        instance.setValue(branch_id);
+                                    }
+
+                                }
+                            });
+
+                            Models.date_shortcut_of_report(function (instance) {
+                                let required_data = {};
+                                let date_shortcut_options = Models.get_list_from_selectize(instance);
+                                if (user_id !== undefined) {
+                                    required_data.user_id = user_id;
+                                }
+
+                                if (start_date !== undefined) {
+                                    $("[name='start_date']").val(start_date);
+                                    required_data.start_date = start_date;
+                                }
+                                if (end_date !== undefined) {
+                                    $("[name='end_date']").val(end_date);
+                                    required_data.end_date = end_date;
+                                }
+                                let shortcut_option = Models.filter_in_array(date_shortcut_options, {
+                                    start_date: start_date,
+                                    end_date: end_date,
+                                });
+                                if (shortcut_option) {
+                                    instance.setValue(shortcut_option.value, "silent");
+                                }
+                                else if (start_date !== undefined || end_date !== undefined) {
+                                    instance.setValue("Custom", "silent");
+                                }
+
+                                if (account_id !== undefined) {
+                                    required_data.accounts_id = account_id;
+                                }
+                                if (branch_id !== undefined) {
+                                    required_data.branch_id = branch_id;
+                                }
+
+                                $scope.update_report(function () {
+
+                                }, required_data);
+                            }, {
+                                start_date: response.data.start_date,
+                                end_date: response.data.end_date,
+                                default_value: 'Today'
+                            });
+                            Models.init_requirement();
+
                         });
-                    }
-                    let logged_branch = Models.logged_branch_id($rootScope);
-                    instance.setValue(logged_branch);
-                    if (branch_id !== undefined){
-                        instance.setValue(branch_id);
-                    }
+
+
+                    });
                 });
+            });
 
-            }
         });
-
-
-
-
     });
+
 }]);

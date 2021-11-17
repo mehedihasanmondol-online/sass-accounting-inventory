@@ -91,5 +91,15 @@ class AccountsReportView extends Accounts {
         $this->amount = "accounts.amount";
         $this->time = "accounts.time";
         $this->transaction_type = "accounts.transaction_type";
+        $this->source_id = "accounts.source_id";
     }
 }
+
+class AccountsSourceIdView extends Accounts {
+
+    public function __construct()
+    {
+        $this->source_id = "accounts.source_id";
+    }
+}
+

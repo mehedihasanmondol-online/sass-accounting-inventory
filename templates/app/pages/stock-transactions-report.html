@@ -1,6 +1,6 @@
 <div id="page_content_inner" ng-controller="stock_transactions_report">
-    <h3 class="uk-margin-bottom">Stock flow
-        <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+    <h3 class="uk-margin-bottom"> Stock flow
+        <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
             <button class="md-btn"><i class="material-icons">get_app</i></button>
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav uk-nav-dropdown">
@@ -17,34 +17,22 @@
             <div class="customize-section">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-3-10 uk-hidden" data-uk-tooltip="" title="Accounts type">
-                            <label>Accounts type</label>
-                            <select class="accounts-type-selectize" name="accounts_type">
-                                <option value="">Select accounts type</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-3-10 uk-hidden" data-uk-tooltip="" title="Report type">
-                            <label>Report type</label>
-                            <select class="report-type-selectize" name="report_type">
-                                <option value="">Select report type</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-4-10 uk-hidden" data-uk-tooltip="" title="User">
-                            <label>Contact</label>
-                            <select class="user-selectize" name="user_id">
-                                <option value="">Select user</option>
+                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Item">
+                            <select type="text" class="item-finder" name="source_id" >
+                                <option value="">Select item</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
                         </div>
 
                         <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                            <div class="uk-input-group" data-uk-tooltip="" title="From">
                                 <label>From</label>
-                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
                                 <span class="uk-input-group-addon">
                                         <i class="material-icons md-24">date_range</i>
                                     </span>
@@ -53,19 +41,12 @@
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>To</label>
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((start_date))',maxDate:'((end_date))'}" value="" required>
                                 <span class="uk-input-group-addon">
                                         <i class="material-icons md-24">date_range</i>
                                     </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Item name">
-                            <select type="text" class="item-selectize" name="item_id" >
-                                <option value="">Select item</option>
-
-                            </select>
-                        </div>
-
                         <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Branch">
                             <select class="report-branch-selectize" name="branch_id">
                                 <option value="">Select branch</option>
@@ -73,12 +54,11 @@
                         </div>
 
 
-                        <div class="uk-width-medium-4-10 uk-text-right"></div>
-                        <div class="uk-width-medium-2-10 uk-text-right">
+                        <div class="uk-width-medium-6-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
-                    </div>
 
+                    </div>
                 </form>
 
             </div>
@@ -86,15 +66,15 @@
 
 
             <!--            <div class="" ng-if="report_switch">-->
-            <div class="uk-margin-large-top" id="report_content">
+            <div class="uk-margin-large-top">
                 <div class="details report-view-table">
                     <table class="uk-table uk-table-hover">
                         <thead>
                             <tr>
                                 <th>Date</th>
                                 <th>Description</th>
-                                <th>In</th>
-                                <th>Out</th>
+                                <th>Debit</th>
+                                <th>Credit</th>
                                 <th class="uk-text-right">Balance
                                 </th>
                             </tr>
@@ -140,7 +120,7 @@
         <td></td>
         <td>
             {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{starting_balance}} {{unit_name}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{starting_balance}}</span>
             {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{starting_balance}}</span>
             {{/if}}
@@ -150,29 +130,22 @@
     <tr>
         <td>{{time}}</td>
         <td>
-            {{#ifCond document_status '==' 2}}
-                {{#ifCond event_comment '==' ''}}
-                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}/1/0/1" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>
-                {{/ifCond}}
-                {{#ifCond event_comment '!==' ''}}
-                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}/1/0/1" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>
-                {{/ifCond}}
-            {{/ifCond}}
+            <!--{{#ifCond event_comment '==' ''}}-->
+            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>-->
+            <!--{{/ifCond}}-->
+            <!--{{#ifCond event_comment '!==' ''}}-->
+            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>-->
+            <!--{{/ifCond}}-->
+            <!---->
 
-            {{#ifCond document_status '==' 1}}
-                {{#ifCond event_comment '==' ''}}
-                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>
-                {{/ifCond}}
-                {{#ifCond event_comment '!==' ''}}
-                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>
-                {{/ifCond}}
-            {{/ifCond}}
+            <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{description}}</span> <i class="material-icons">call_made</i> </a>
+
 
         </td>
         {{#if ../stock_account}}
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../unit_name}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../unit_name}}  {{/ifCond}}</td>
-        <td class="uk-text-right line-amount">{{line_balance}} {{../unit_name}}</td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
+        <td class="uk-text-right line-amount">{{../unit_name}} {{line_balance}}</td>
         {{else}}
         <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
         <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
@@ -188,10 +161,10 @@
         </td>
         <td></td>
         {{#if stock_account}}
-        <td class="debit">{{total_debit}} {{unit_name}}</td>
-        <td class="credit">{{total_credit}} {{unit_name}}</td>
+        <td class="debit">{{unit_name}} {{total_debit}}</td>
+        <td class="credit">{{unit_name}} {{total_credit}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{ending_balance}} {{unit_name}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{ending_balance}}</span>
         </td>
         {{else}}
         <td class="debit">{{../currency}} {{total_debit}}</td>
@@ -211,7 +184,7 @@
         <td></td>
         <td>
             {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{account_change}} {{unit_name}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{account_change}}</span>
             {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{account_change}}</span>
             {{/if}}

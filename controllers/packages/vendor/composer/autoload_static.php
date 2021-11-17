@@ -770,6 +770,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'StockOutStatusUpdate' => __DIR__ . '/../..' . '/../app/requisition/stock-out/StockOutStatusUpdate.php',
         'StockOutVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockOutVoucherOption.php',
         'StockReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockReport.php',
+        'StockTransactionReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockTransactionReport.php',
         'StringAction' => __DIR__ . '/../..' . '/../assistant/StringAction.php',
         'SupportImage' => __DIR__ . '/../..' . '/../record/SupportImage.php',
         'SupportImageActionTrait' => __DIR__ . '/../..' . '/../share/SupportImageActionTrait.php',

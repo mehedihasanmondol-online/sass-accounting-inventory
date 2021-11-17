@@ -112,6 +112,42 @@ class BranchItem
 
     }
 
+    public function get_stock_flow_branch_items($branch_item_ids){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockFlowView());
+        $join_branch_items = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        where branch_items.branch_item_id in($join_branch_items) ";
+        $data = array(
+        );
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+    public function get_branch_item_ids($item_id,$branch_ids=array()){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemIdsView());
+
+        $sql = "
+        where  branch_items.item_id = :item_id ";
+        $data = array(
+            ":item_id" => $item_id
+        );
+
+        if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and branch_items.branch_id in($join_branch_ids) ";
+
+        }
+        $branch_item_ids = array();
+
+        foreach ($this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true) as $item){
+            $branch_item_ids[] = $item['branch_item_id'];
+        }
+        return $branch_item_ids;
+
+    }
+
+
 
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
