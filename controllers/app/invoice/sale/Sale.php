@@ -133,6 +133,7 @@ class Sale
         $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
         $sale_document->bonus_total= $this->assistant->number->amount($sale_document->bonus_total,2);
         $sale_document->actual_total_price= $this->assistant->number->amount($sale_document->actual_total_price,2);
+        $sale_document->flat_discount= $this->assistant->number->amount($sale_document->flat_discount,2);
         $sale_document->total_vat= $this->assistant->number->amount($sale_document->total_vat,2);
         $sale_document->total_transport_cost= $this->assistant->number->amount($sale_document->total_transport_cost,2);
         $sale_document->total_labor_cost= $this->assistant->number->amount($sale_document->total_labor_cost,2);
@@ -561,6 +562,15 @@ class Sale
 
         }
 
+        if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
+            $calculated_data['total_vat'] = $this->vat;
+
+            if ($this->vat_type == 'percent'){
+                $calculated_data['total_vat'] = ($calculated_data['actual_total'] * $this->vat ) / 100;
+            }
+            $calculated_data['grand_total'] += $calculated_data['total_vat'];
+        }
+
         $this->grand_total = ($calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost) - $calculated_data['total_bonus_amount'];
         $this->actual_total_price = $calculated_data['actual_total'];
         $this->bonus_total = $calculated_data['total_bonus_amount'];
@@ -660,6 +670,11 @@ class Sale
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
+        
+        $this->vat = $_REQUEST['vat'] ?? $this->vat;
+        $this->vat = empty($this->vat) ? 0 : $this->vat;
+        $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;
+        
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
@@ -701,6 +716,14 @@ class Sale
             // vat
             $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
         }
+
+        /// invoice base vat accounts entry
+        if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
+            // vat
+            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$this->total_vat,"Sale vat ");
+
+        }
+
         $accounts_manager_instance->add_registry($labor_cost_account_id,62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
         $accounts_manager_instance->add_registry($transport_cost_account_id,1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
         $accounts_manager_instance->add_registry($round_amount_account_id,6,$this->receiver_id,$this->round_amount,"Sale Round amount ");

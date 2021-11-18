@@ -1871,6 +1871,10 @@ Models.user_access_menus = function ($rootScope) {
 };
 Models.main_menu_right = function(menu_id,$rootScope){
     let permission = false;
+    if (Models.logged_user_type($rootScope) === "system_designer"){
+        permission = true;
+        return permission;
+    }
     let user_access_menus = Models.user_access_menus($rootScope);
     let get_access_keys = [];
     if ($rootScope.basic_info !== undefined && user_access_menus !== undefined) {
@@ -1889,6 +1893,10 @@ Models.main_menu_right = function(menu_id,$rootScope){
 };
 Models.menu_permission = function(link,$rootScope){
     let permission = false;
+    if (Models.logged_user_type($rootScope) === "system_designer"){
+        permission = true;
+        return permission;
+    }
     let user_access_menus = Models.user_access_menus($rootScope);
     let main_menus = $rootScope.main_menus;
     if (main_menus !== undefined){

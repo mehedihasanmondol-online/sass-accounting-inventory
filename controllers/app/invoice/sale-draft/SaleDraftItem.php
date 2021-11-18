@@ -41,7 +41,7 @@ class SaleDraftItem
             $sale_draft_document_item->quantity = $this->assistant->number->amount($sale_draft_document_item->quantity);
 
             $sale_draft_document_item->rate = $this->assistant->number->amount($sale_draft_document_item->rate, 2);
-            $sale_draft_document_item->vat_amount = $this->assistant->number->amount($sale_draft_document_item->vat_amount, 2);
+            $sale_draft_document_item->flat_vat = $this->assistant->number->amount($sale_draft_document_item->flat_vat, 2);
 
             $result[$index] = $this->assistant->crud->object_vars_by_model(new \App\SaleDraftItem\Model\SaleDraftCopyItemView(),$sale_draft_document_item);
         }

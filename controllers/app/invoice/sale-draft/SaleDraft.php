@@ -31,7 +31,7 @@ class SaleDraft extends Sale
 
     }
 
-    public function get_list($requirement=array(),$limit=0,$skip=0){
+    public function get_list($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
@@ -134,6 +134,7 @@ class SaleDraft extends Sale
             $draft_document->total_labor_cost = $this->assistant->number->amount($draft_document->total_labor_cost,2);
             $draft_document->total_transport_cost = $this->assistant->number->amount($draft_document->total_transport_cost,2);
             $draft_document->discount = $this->assistant->number->amount($draft_document->discount,2);
+            $draft_document->vat = $this->assistant->number->amount($draft_document->vat,2);
             $draft_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
 
             if ($draft_document_custom_property_view->support_images){
@@ -166,6 +167,8 @@ class SaleDraft extends Sale
             $draft_item_instance->unit_id = $item['unit_id'];
             $draft_item_instance->document_id = $this->document_id;
             $draft_item_instance->vat_type = 'flat';
+            $draft_item_instance->vat = $item['vat'];
+            $draft_item_instance->flat_vat = $item['flat_vat'];
 
             $draft_item_instance->create();
         }

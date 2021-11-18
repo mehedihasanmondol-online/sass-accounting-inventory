@@ -13,6 +13,8 @@ trait SaleTrait{
     public $document_id = "";
     public $grand_total = "";
     public $actual_total_price = "";
+    public $vat = "";
+    public $vat_type = "";
     public $total_vat = "";
     public $total_labor_cost = "";
     public $total_transport_cost = "";
@@ -78,6 +80,8 @@ class SaleView extends Sale {
         $this->net_payable_amount = "invoice_sales.net_payable_amount";
         $this->note = "invoice_sales.note";
         $this->round_amount = "invoice_sales.round_amount";
+        $this->vat = "invoice_sales.vat";
+        $this->vat_type = "invoice_sales.vat_type";
         $this->total_vat = "invoice_sales.total_vat";
         $this->total_paid_amount = "invoice_sales.total_paid_amount";
         $this->total_cancel_amount = "invoice_sales.total_cancel_amount";

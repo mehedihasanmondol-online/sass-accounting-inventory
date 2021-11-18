@@ -47,6 +47,8 @@ class SaleDraftView extends SaleDraft {
         $this->net_payable_amount = "invoice_draft_sales.net_payable_amount";
         $this->note = "invoice_draft_sales.note";
         $this->round_amount = "invoice_draft_sales.round_amount";
+        $this->vat = "invoice_draft_sales.vat";
+        $this->vat_type = "invoice_draft_sales.vat_type";
         $this->total_vat = "invoice_draft_sales.total_vat";
         $this->total_paid_amount = "invoice_draft_sales.total_paid_amount";
         $this->total_labor_cost = "invoice_draft_sales.total_labor_cost";

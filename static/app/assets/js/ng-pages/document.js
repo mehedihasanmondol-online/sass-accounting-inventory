@@ -945,13 +945,23 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 }
                                             }
 
+                                            let vat_type = "flat";
+                                            if ($(".vat-type").length){
+                                                let vat_attr = $(".vat-type button.uk-active").attr('data-type');
+                                                if (vat_attr === "percent"){
+                                                    vat_type = "percent";
+                                                }
+                                            }
+                                            
+
 
                                             let other = {
                                                 form_name:$(this).closest("form"),
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     discount_type:discount_type,
-                                                    document_type:$scope.doc_type
+                                                    vat_type:vat_type,
+                                                    document_type:$scope.doc_type,
                                                 }
                                             };
 
@@ -960,6 +970,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (!$("[name='discount']").length){
                                                 other.data.discount = 0;
                                             }
+                                            if (!$("[name='vat']").length){
+                                                other.data.vat = 0;
+                                            }
+
 
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
@@ -1467,6 +1481,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     discount_type = "percent";
                                                 }
                                             }
+                                            let vat_type = "flat";
+                                            if ($(".vat-type").length){
+                                                let vat_attr = $(".vat-type button.uk-active").attr('data-type');
+                                                if (vat_attr === "percent"){
+                                                    vat_type = "percent";
+                                                }
+                                            }
 
 
                                             let other = {
@@ -1474,6 +1495,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 data:{
                                                     type_option:$scope.document_sub_type,
                                                     discount_type:discount_type,
+                                                    vat_type:vat_type,
                                                     document_type:$scope.doc_type,
                                                     document_row_id:edit_data.document_row_id,
                                                     document_id:edit_data.document_id,
@@ -1483,6 +1505,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (!$("[name='discount']").length){
                                                 other.data.discount = 0;
                                             }
+                                            if (!$("[name='vat']").length){
+                                                other.data.vat = 0;
+                                            }
+
 
 
                                             $scope.rootScope = $rootScope;

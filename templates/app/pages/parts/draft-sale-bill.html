@@ -247,6 +247,18 @@
                 </div>
                 <div class="uk-width-medium-1-2">
                     <div class="uk-grid" data-uk-grid-margin="">
+                        {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                        {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'invoice'}}
+                        <div class="uk-width-medium-1-1 uk-position-relative" data-uk-tooltip="" title="Sale reference">
+                            <label>Vat</label>
+                            <input type="text" class="md-input" name="vat" />
+                            <div class="md-btn-group uk-position-top-right vat-type" data-uk-button-radio="{target:'.md-vat-btn'}">
+                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button uk-active" data-type="flat" style="min-width:auto">{{currency}}</button>
+                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button " data-type="percent" style="min-width: auto;">%</button>
+                            </div>
+                        </div>
+                        {{/ifCond}}
+                        {{/ifCond}}
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
                             <select class="sales-person-selectize" name="sale_person">
                                 <option value="">Sale reference</option>
@@ -620,6 +632,19 @@
 
                 <div class="uk-width-medium-1-2">
                     <div class="uk-grid" data-uk-grid-margin="">
+                        {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                        {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'invoice'}}
+                        <div class="uk-width-medium-1-1 uk-position-relative" data-uk-tooltip="" title="Sale reference">
+                            <label>Vat</label>
+                            <input type="text" class="md-input" name="vat"  value="{{vat}}"/>
+                            <div class="md-btn-group uk-position-top-right vat-type" data-uk-button-radio="{target:'.md-vat-btn'}">
+                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button {{#ifCond vat_type '==' 'flat'}} uk-active {{/ifCond}}" data-type="flat" style="min-width:auto">{{currency}}</button>
+                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button {{#ifCond vat_type '==' 'percent'}} uk-active {{/ifCond}}" data-type="percent" style="min-width: auto;">%</button>
+                            </div>
+                        </div>
+                        {{/ifCond}}
+                        {{/ifCond}}
+
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
                             <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
                                 <option value="">Sale reference</option>

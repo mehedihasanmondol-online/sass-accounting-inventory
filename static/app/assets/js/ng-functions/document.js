@@ -1151,12 +1151,24 @@ Models.item_line_total_calculation = function(item_info,$scope=null,service_item
         let vat_amount = item_info.vat_amount;
         return_object.vat_amount = vat_amount;
         let vat_type = item_info.vat_type;
-        if (vat_type === "percent"){
-            vat_amount = (line_total*vat_amount)/100;
+
+        let vat_settings = Models.software_setting_by_key('invoice_optional_inputs',$scope.root);
+        if (vat_settings.vat == 1 && vat_settings.vat_type === 'item'){
+            if (vat_type === "percent"){
+                vat_amount = (line_total*vat_amount)/100;
+            }
+
+        }
+        else{
+            vat_amount = 0;
         }
         vat_amount = Models.amount(vat_amount);
+
         return_object.vat = vat_amount;
         return_object.vat_type = vat_type;
+
+
+
         if (service_item){
             service_item.find("[name='total_vat[]']").val(Models.number_conversion(vat_amount,"e2b"));
         }
@@ -1166,6 +1178,7 @@ Models.item_line_total_calculation = function(item_info,$scope=null,service_item
         if (Models.is_divisional(grand_total,quantity)){
             return_object.rate_per_unit = grand_total / quantity;
         }
+
 
     }
     return return_object;
@@ -1261,6 +1274,20 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
         }
 
+        
+        let vat_settings = Models.software_setting_by_key('invoice_optional_inputs',$scope.root);
+        if (vat_settings.vat == 1 && vat_settings.vat_type === 'invoice'){
+            total_vat = $(".add-document").find("[name='vat']").val();
+            total_vat = Number(total_vat);
+            let vat_type = $(".vat-type .uk-active").attr("data-type");
+            
+            if (vat_type === "percent"){
+                total_vat = (actual_total_price * total_vat) / 100;
+            }
+
+
+        }
+        
 
         // grand total
         grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat) - total_commission - total_bonus_amount;

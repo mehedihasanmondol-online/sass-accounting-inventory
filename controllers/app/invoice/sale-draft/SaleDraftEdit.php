@@ -337,9 +337,15 @@ class SaleDraftEdit
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
+        
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
+        
+        $this->vat = $_REQUEST['vat'] ?? $this->vat;
+        $this->vat = empty($this->vat) ? 0 : $this->vat;
+        $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;
+        
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;

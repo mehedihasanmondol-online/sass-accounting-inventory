@@ -258,9 +258,10 @@ altair_documents  = {
                             default_due_day: default_due_day,
                             discount_permission:Models.permission_of_part("invoice_discount",$scope.root),
                             invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
-                            invoice_draft_switch:Models.menu_permission('invoice/draft',$rootScope)
+                            invoice_draft_switch:Models.menu_permission('invoice/draft',$scope.root)
 
                         });
+
                     }
                     else if ($scope.document_sub_type === "transfer" ||$scope.document_sub_type === "damage"  || $scope.document_sub_type === "contra" || $scope.document_sub_type === "earning-transfer" || $scope.doc_type === "requisition"){
                         Object.assign(context,{
@@ -1546,7 +1547,6 @@ altair_documents  = {
 
 
             altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
-                console.log(document_data);
 
                 document_data.software_info = Models.software_info($scope.root);
                 if ($scope.document_sub_type === "delivery_challan"){
