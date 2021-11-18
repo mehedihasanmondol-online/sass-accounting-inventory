@@ -3022,6 +3022,8 @@ Models.get_branches = function ($http,$rootScope,call_back) {
 
 
 Models.css_load = function (url,call_back) {
+
+    //// if the css file is third pary then use this function
     if ($("link[href='"+url+"']").length){
         let fns = {
             total_loop:0,

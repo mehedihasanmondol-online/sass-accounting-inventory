@@ -81,8 +81,6 @@ class other{
             PROJECT_ROOT."static/app/assets/css/main.css",
             PROJECT_ROOT."static/app/assets/css/themes/themes_combined.min.css",
             PROJECT_ROOT."static/app/assets/css/login_page.min.css",
-            PROJECT_ROOT."static/app/assets/css/print.css",
-            PROJECT_ROOT."static/app/assets/css/style.css"
         );
         $js_source_list = array(
 

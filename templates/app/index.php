@@ -147,7 +147,17 @@
 
         </style>
 
+        <?php else: ?>
+
+            <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
+            <!-- altair admin -->
+            <link rel="stylesheet" href="static/app/assets/css/main.css" media="all">
+            <!-- themes -->
+            <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/login_page.min.css" media="all">
+
         <?php endif ?>
+
         <link rel="manifest" href="manifest.json">
         <?php if ($sub_domain_software_info){?>
 
@@ -277,14 +287,8 @@
 <!--                }-->
 <!--            </script>-->
         <?php else:?>
-        <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
-        <!-- altair admin -->
-        <link rel="stylesheet" href="static/app/assets/css/main.css" media="all">
-        <!-- themes -->
-        <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css" media="all">
-        <link rel="stylesheet" href="static/app/assets/css/login_page.min.css" media="all">
-        <link rel="stylesheet" href="static/app/assets/css/print.css" >
-        <link rel="stylesheet" href="static/app/assets/css/style.css" media="all" >
+
+
         <!-- common functions -->
 
         <script src="static/app/assets/js/common.min.js"></script>
