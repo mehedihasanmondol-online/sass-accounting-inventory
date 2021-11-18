@@ -10,17 +10,12 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                 Models.handlebars_resource(function () {
                     $scope.$applyAsync(function () {
                         Models.get_basic_info($http,$rootScope,function () {
-                            let invoice_bill_options = Models.software_setting_by_key("invoice_bill_options",$rootScope);
-                            if (invoice_bill_options){
-                                if (invoice_bill_options.vat == 1){
+                            let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
+                            if (invoice_optional_inputs){
+                                if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
                                     $scope.vat_switch = 1;
                                 }
-                                if (invoice_bill_options.commission == 1){
-                                    $scope.commission_switch = 1;
-                                }
-                                if (invoice_bill_options.labor_cost == 1){
-                                    $scope.labor_cost_switch = 1;
-                                }
+
 
                             }
 
@@ -483,6 +478,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
         if (!$scope.vat_switch){
             other.data.vat_amount = 0;
         }
+
         if (!$scope.commission_switch){
             other.data.sale_commission_amount = 0;
             other.data.purchase_commission_amount = 0;
@@ -492,49 +488,6 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
             other.data.purchase_labor_cost_amount = 0;
         }
 
-        // sales labor cost type
-        let sale_labor_cost_type = "flat";
-        let sale_labor_cost_data_type = $(".sales-labor-cost-type .uk-active").attr("data-type");
-        if (sale_labor_cost_data_type){
-            if (sale_labor_cost_data_type === "percent"){
-                sale_labor_cost_type = "percent";
-            }
-        }
-
-        other.data.sale_labor_cost_type = sale_labor_cost_type;
-
-        // purchase labor cost type
-        let purchase_labor_cost_type = "flat";
-        let purchase_labor_cost_data_type = $(".purchase-labor-cost-type .uk-active").attr("data-type");
-        if (purchase_labor_cost_data_type){
-            if (purchase_labor_cost_data_type === "percent"){
-                purchase_labor_cost_type = "percent";
-            }
-        }
-
-        other.data.purchase_labor_cost_type = purchase_labor_cost_type;
-
-        // sales commission type
-        let sale_commission_type = "flat";
-        let sale_commission_data_type = $(".sales-commission-type .uk-active").attr("data-type");
-        if (sale_commission_data_type){
-            if (sale_commission_data_type === "percent"){
-                sale_commission_type = "percent";
-            }
-        }
-
-        other.data.sale_commission_type = sale_commission_type;
-
-        // purchase commission type
-        let purchase_commission_type = "flat";
-        let purchase_commission_data_type = $(".purchase-commission-type .uk-active").attr("data-type");
-        if (purchase_commission_data_type){
-            if (purchase_commission_data_type === "percent"){
-                purchase_commission_type = "percent";
-            }
-        }
-
-        other.data.purchase_commission_type = purchase_commission_type;
 
         $scope.rootScope = $rootScope;
         Models.request_sender($http,"update","edit_item",function (data) {

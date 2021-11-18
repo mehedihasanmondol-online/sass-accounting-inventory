@@ -5,17 +5,12 @@ app.register.controller("item",['$scope','$http','$rootScope','service','$locati
     $scope.labor_cost_switch = 0;
     let item_id = $routeParams.item_id;
     Models.get_basic_info($http,$rootScope,function () {
-        let invoice_bill_options = Models.software_setting_by_key("invoice_bill_options",$rootScope);
-        if (invoice_bill_options){
-            if (invoice_bill_options.vat == 1){
+        let invoice_optional_inputs = Models.software_setting_by_key("invoice_optional_inputs",$rootScope);
+        if (invoice_optional_inputs){
+            if (invoice_optional_inputs.vat == 1 && invoice_optional_inputs.vat_type === 'item'){
                 $scope.vat_switch = 1;
             }
-            if (invoice_bill_options.commission == 1){
-                $scope.commission_switch = 1;
-            }
-            if (invoice_bill_options.labor_cost == 1){
-                $scope.labor_cost_switch = 1;
-            }
+
 
         }
 

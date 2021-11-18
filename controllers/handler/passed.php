@@ -344,27 +344,6 @@
             $request_instance = new Route();
             return $request_instance->add_routed_history();
         }
-        function add_about_page_videos(){
-            return (new AboutPageVideo())->add()->conclusion();
-        }
-        function add_team(){
-            return (new AboutPageTeam())->add()->conclusion();
-        }
-        function add_feature(){
-            return (new AboutPageFeature())->add()->conclusion();
-        }
-        function add_brand(){
-            return (new AboutPageBrand())->add()->conclusion();
-        }
-        function send_contact_request(){
-            return (new ContactRequest())->save_record()->conclusion();
-        }
-        function add_price_facility(){
-            return (new AboutPagePriceFacility())->add()->conclusion();
-        }
-        function add_dynamic_page(){
-            return (new DynamicPage())->add()->conclusion();
-        }
 
 
 

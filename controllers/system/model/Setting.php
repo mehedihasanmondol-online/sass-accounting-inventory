@@ -58,6 +58,7 @@ class SettingPropertyView{
     public $business_type_id = true;
     public $stock_business_type_id = true;
     public $app_active_status = true;
+    public $invoice_optional_inputs = true;
 }
 
 class BranchSettingPropertyView{
@@ -72,6 +73,11 @@ class DocumentSettingPropertyView{
 class PosSettingPropertyView{
     public $pos = true;
 }
+
+class InvoiceInputSettingPropertyView{
+    public $invoice_optional_inputs = true;
+}
+
 
 class AboutPageSettingPropertyView{
     public $about_page_seo = true;

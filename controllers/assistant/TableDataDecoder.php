@@ -29,7 +29,7 @@ class TableDataDecoder
             "branch_types",
             "referral_bonus",
             "sms",
-            "invoice_bill_options",
+            "invoice_optional_inputs",
             "required_documents",
             "document_authorization",
             "pos_print_width",

@@ -37,6 +37,15 @@
                                     <label>Purchase price</label>
                                     <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
                                 </div>
+                                <div class="uk-width-medium-1-1 uk-position-relative uk-margin-bottom" ng-if="vat_switch">
+
+                                    <label>Sale Vat</label>
+                                    <input type="text" class="md-input" name="vat" value="((item.vat_amount))"/>
+                                    <div class="md-btn-group uk-position-top-right vat-type" data-uk-button-radio="{target:'.md-btn'}">
+                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button ((item.vat_type | if : 'uk-active' : 'flat'))" data-type="flat" style="min-width:auto">((currency))</button>
+                                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button ((item.vat_type | if : 'uk-active' : 'percent'))" data-type="percent" style="min-width: auto;">%</button>
+                                    </div>
+                                </div>
 
 
                                 <div class="uk-width-medium-1-1 parsley-row">

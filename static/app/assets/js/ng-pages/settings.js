@@ -64,6 +64,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
 
                         }
+
+
                     });
                 });
                 /// update settings
@@ -264,37 +266,22 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             other.data = data;
                         }
 
-                        else if (form_type === 'invoice_bill_options'){
+                        else if (form_type === 'invoice_optional_inputs'){
                             other.form_name = this_form;
                             let vat = 0;
-                            let commission = 0;
-                            let labor_cost = 0;
-                            let special_item = 0;
-                            let transport = 0;
+                            let vat_type = 'item';
 
                             if (this_form.find("input#vat").prop("checked")){
                                 vat = 1;
                             }
-                            if (this_form.find("input#commission").prop("checked")){
-                                commission = 1;
-                            }
-                            if (this_form.find("input#labor_cost").prop("checked")){
-                                labor_cost = 1;
-                            }
-                            if (this_form.find("input#special_item").prop("checked")){
-                                special_item = 1;
-                            }
-                            if (this_form.find("input#transport").prop("checked")){
-                                transport = 1;
-                            }
 
+                            if (this_form.find("input#vat_type_invoice").prop("checked")){
+                                vat_type = 'invoice';
+                            }
 
                             let value_data = {
                                 vat:vat,
-                                commission:commission,
-                                labor_cost:labor_cost,
-                                special_item:special_item,
-                                transport:transport,
+                                vat_type:vat_type
                             };
                             let data = {
                                 type: "software_"+form_type,

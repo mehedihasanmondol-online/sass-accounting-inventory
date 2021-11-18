@@ -33,6 +33,7 @@ class Setting
     public $assigned = 0;
     public $pos = 0;
     public $app_active_status = 0;
+    public $invoice_optional_inputs = 0;
 
     public $file = "";
 
@@ -46,6 +47,12 @@ class Setting
             "date" => date("Y-m-d"),
             "time" => date("H:i"),
         );
+
+        $this->invoice_optional_inputs = array(
+            "vat_type" => "item", // invoice,item
+            "vat_switch" => 0
+        );
+
 
         foreach ((new Branch($this->assistant->crud->connection))->branch_types as $branch_type){
             $this->branch_types[$branch_type['label']] = 1;

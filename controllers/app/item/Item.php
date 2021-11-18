@@ -194,6 +194,7 @@ class Item
     public function get_item(){
         $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
+        $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }
@@ -580,7 +581,7 @@ class Item
         $validation_instance = new DataValidator();
         $rules = [
             'item_name' => 'required',
-            'vat_amount' => 'required|numeric|positive_number',
+            'vat' => 'required|numeric|positive_number',
             'vat_type' => 'required',
             'selling_price' => 'required|numeric|min:1|positive_number',
             'item_unit' => 'required',
@@ -686,7 +687,7 @@ class Item
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;
         $this->bangla_item_name = $_REQUEST['bangla_item_name'] ?? $this->bangla_item_name;
-        $this->vat_amount = $_REQUEST['vat_amount'] ?? $this->vat_amount;
+        $this->vat_amount = $_REQUEST['vat'] ?? $this->vat_amount;
         $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;
         $this->selling_price = $_REQUEST['selling_price'] ?? $this->selling_price;
         $this->purchase_price = $_REQUEST['purchase_price'] ?? $this->purchase_price;

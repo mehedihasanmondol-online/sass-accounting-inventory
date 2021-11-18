@@ -40,6 +40,17 @@
                                                         <span class="uk-text-small uk-text-muted">((item.purchase_price))</span>
                                                     </div>
                                                 </li>
+                                                <li ng-if="vat_switch">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Vat</span>
+                                                        <p class="uk-text-small uk-text-muted uk-padding-remove uk-margin-remove">
+                                                            ((item.vat_amount))
+                                                            <span class="uk-text-small uk-text-muted" ng-if="item.vat_type == 'percent'">%</span>
+                                                        </p>
+
+                                                    </div>
+                                                </li>
+
 
                                                 <li>
                                                     <div class="md-list-content">
