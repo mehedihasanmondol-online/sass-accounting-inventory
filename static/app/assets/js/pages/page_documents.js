@@ -2001,6 +2001,7 @@ altair_documents  = {
 
             Models.get_document($http,$scope,invoice_id,function (data) {
                 data.currency = $scope.root.currency;
+                data.software_info = Models.software_info($scope.root);
 
                 let $invoice_template = $('#document_template');
                 let template_ht = $invoice_template.html();

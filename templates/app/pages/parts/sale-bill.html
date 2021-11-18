@@ -286,8 +286,10 @@
                             <th class="">QTY</th>
                             {{/ifCond}}
 
-                            {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
+                            {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                            {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
                             <th class="">Vat</th>
+                            {{/ifCond}}
                             {{/ifCond}}
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <th class="">Commission</th>
@@ -314,9 +316,12 @@
                             <td>{{quantity}} {{unit_name}}</td>
                             {{/ifCond}}
 
-                            {{#ifCond ../software_info.invoice_bill_options.vat '==' 1}}
-                            <td>{{vat}}</td>
+                            {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
+                            {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                            <td>{{flat_vat}}</td>
                             {{/ifCond}}
+                            {{/ifCond}}
+
                             {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
                             <td>{{commission}}</td>
                             {{/ifCond}}

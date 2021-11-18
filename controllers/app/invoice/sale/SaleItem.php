@@ -72,7 +72,7 @@ class SaleItem
 
             $sale_document_item->rate = $this->assistant->number->amount($sale_document_item->rate,2);
             $sale_document_item->line_total = $this->assistant->number->amount($sale_document_item->line_total,2);
-            $sale_document_item->vat = $this->assistant->number->amount($sale_document_item->vat,2);
+            $sale_document_item->flat_vat = $this->assistant->number->amount($sale_document_item->flat_vat,2);
             $sale_document_item->grand_line_total = $this->assistant->number->amount($sale_document_item->grand_line_total,2);
 
 
