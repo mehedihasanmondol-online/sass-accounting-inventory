@@ -85,18 +85,14 @@ class other{
             PROJECT_ROOT."static/app/assets/css/style.css"
         );
         $js_source_list = array(
-            PROJECT_ROOT."static/app/assets/js/angular.min.js",
-            PROJECT_ROOT."static/app/assets/js/angular-route.min.js",
-            PROJECT_ROOT."static/app/assets/js/angular-sanitize.min.js",
+
             PROJECT_ROOT."static/app/assets/js/common.min.js",
             PROJECT_ROOT."static/app/assets/js/js_jquery.scrollTo-min.js",
             PROJECT_ROOT."static/app/assets/js/uikit_custom.js",
             PROJECT_ROOT."static/app/assets/js/altair_admin_common.js",
             PROJECT_ROOT."static/app/assets/js/custom/uikit_fileinput.min.js",
             PROJECT_ROOT."static/app/bower_components/jquery-ui/jquery-ui.min.js",
-            PROJECT_ROOT."static/app/assets/js/functions.js",
-            PROJECT_ROOT."static/app/assets/js/custom.js",
-            PROJECT_ROOT."static/app/assets/js/app.js",
+
         );
         // Css compress
         // Start with first css element

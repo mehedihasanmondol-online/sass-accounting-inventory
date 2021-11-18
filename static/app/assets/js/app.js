@@ -1,10 +1,12 @@
-let base_path = '';
-let template_dir = base_path+"templates/app/pages/";
-let template_script_dir = base_path+"static/app/assets/js/ng-pages/";
-let static_dir = "static/app/assets/";
-let app = angular.module("heeshab",["ngRoute","ngSanitize"]);
+var base_path = '';
+var template_dir = base_path+"templates/app/pages/";
+var template_script_dir = base_path+"static/app/assets/js/ng-pages/";
+var static_dir = "static/app/assets/";
+var app = angular.module("heeshab",["ngRoute","ngSanitize"]);
+
+
 /// url key for find location / keyword like /home and page is html file for which is content of this page
-let urls = {
+var urls = {
     home:{"url":"/","page":"home","controllers":["home","data-table"]},
     test:{"url":"/test","page":"test"},
     home2:{"url":"/home","page":"home","controllers":["home","data-table"]},
@@ -177,6 +179,9 @@ let urls = {
 app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpProvider','$controllerProvider',function($interpolateProvider,$routeProvider,$locationProvider,$httpProvider,$controllerProvider) {
     $interpolateProvider.startSymbol('((');
     $interpolateProvider.endSymbol('))');
+
+    $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache';
+    $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
 
     $locationProvider.html5Mode(true);
     //provider for csft token security reason
@@ -1264,4 +1269,5 @@ app.controller("help",['$scope','$http','$rootScope','service','$location','$rou
 
 
 
+angular.bootstrap($("html"), ['heeshab']);
 

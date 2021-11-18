@@ -64,10 +64,8 @@
         "accounting-inventory.com",
         "localhost",
     );
-//    if (strlen($common->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-
-
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -76,7 +74,7 @@
 ?>
 
 <!doctype html>
-<html lang=" en" data-ng-app="heeshab">
+<html lang=" en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="initial-scale=1.0,maximum-scale=2.0">
@@ -250,34 +248,34 @@
         ?>
         <?php if ($compress):?>
             <script src="static/app/assets/js/index.js"></script>
-            <script>
-                if (compress){
-                    if("serviceWorker" in navigator){
-                        navigator.serviceWorker.register("sw.js")
-                            .then(function (reg) {
-                                console.log("Service worker registered");
-                                reg.onupdatefound = () => {
-                                    const installingWorker = reg.installing;
-                                    installingWorker.onstatechange = () => {
-                                        if (installingWorker.state === 'installed' &&
-                                            navigator.serviceWorker.controller) {
-                                            // Preferably, display a message asking the user to reload...
-                                            Models.confirm(function () {
-                                                location.reload();
-                                            },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-                                            // reg.active.postMessage('purge_cache');
-                                            // let version = 1;
-
-                                        }
-                                    };
-                                };
-                            }).catch(function (result) {
-                            console.log("Service worker registration failed");
-                            console.log(result);
-                        });
-                    }
-                }
-            </script>
+<!--            <script>-->
+<!--                if (compress){-->
+<!--                    if("serviceWorker" in navigator){-->
+<!--                        navigator.serviceWorker.register("sw.js")-->
+<!--                            .then(function (reg) {-->
+<!--                                console.log("Service worker registered");-->
+<!--                                reg.onupdatefound = () => {-->
+<!--                                    const installingWorker = reg.installing;-->
+<!--                                    installingWorker.onstatechange = () => {-->
+<!--                                        if (installingWorker.state === 'installed' &&-->
+<!--                                            navigator.serviceWorker.controller) {-->
+<!--                                            // Preferably, display a message asking the user to reload...-->
+<!--                                            Models.confirm(function () {-->
+<!--                                                location.reload();-->
+<!--                                            },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");-->
+<!--                                            // reg.active.postMessage('purge_cache');-->
+<!--                                            // let version = 1;-->
+<!---->
+<!--                                        }-->
+<!--                                    };-->
+<!--                                };-->
+<!--                            }).catch(function (result) {-->
+<!--                            console.log("Service worker registration failed");-->
+<!--                            console.log(result);-->
+<!--                        });-->
+<!--                    }-->
+<!--                }-->
+<!--            </script>-->
         <?php else:?>
         <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
         <!-- altair admin -->
@@ -288,9 +286,7 @@
         <link rel="stylesheet" href="static/app/assets/css/print.css" >
         <link rel="stylesheet" href="static/app/assets/css/style.css" media="all" >
         <!-- common functions -->
-        <script src="static/app/assets/js/angular.min.js"></script>
-        <script src="static/app/assets/js/angular-route.min.js"></script>
-        <script src="static/app/assets/js/angular-sanitize.min.js"></script>
+
         <script src="static/app/assets/js/common.min.js"></script>
         <script src="static/app/assets/js/js_jquery.scrollTo-min.js"></script>
         <!-- uikit functions -->
@@ -300,11 +296,10 @@
         <!-- plugins -->
         <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
         <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
+        <script src="static/app/assets/js/run.js"></script>
 
-        <script src="static/app/assets/js/functions.js"></script>
-        <script src="static/app/assets/js/custom.js"></script>
-        <script src="static/app/assets/js/app.js"></script>
         <?php endif ?>
         <style class="dynamic-class"></style>
+        <div class="dynamic-resource"></div>
     </body>
 </html>

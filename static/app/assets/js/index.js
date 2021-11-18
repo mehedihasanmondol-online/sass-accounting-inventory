@@ -14,7 +14,14 @@ window.onload = function(){
     let body = document.getElementsByTagName('body')[0];
         body.appendChild(js_element);
 
-    // js_element.onload = function(){
-    //     document.getElementById("js-load").innerHTML = "JS laod";
-    // };
+    js_element.onload = function(){
+        $.ajax({
+            url: "static/app/assets/js/run.js",
+            dataType: "script",
+            cache: false,
+            success: function() {
+
+            }
+        });
+    };
 };

@@ -1,9 +1,9 @@
-let Models = {};
+var Models = {};
 /// requests and responses for loading image
-let requests = 0;
-let responses = 0;
-let data_sync_from_offline_running = 0;
-let offline_connection;
+var requests = 0;
+var responses = 0;
+var data_sync_from_offline_running = 0;
+var offline_connection;
 Models.connection = 0;
 
 
@@ -3067,84 +3067,14 @@ Models.css_load = function (url,call_back) {
 };
 
 Models.script_load = function (url,call_back) {
-    if ($("script[src='"+url+"']").length){
-        let fns = {
-            total_loop:0,
-            check_load:function(load_call_back) {
-                if (fns.total_loop > 10){
-                    load_call_back();
-                }
-                else{
-                    fns.total_loop += 1;
-                    let loaded = $("script[src='"+url+"']").attr("loaded");
-                    if (loaded !== undefined){
-                        load_call_back();
-                    }
-                    else{
-                        fns.check_load(function () {
-                            load_call_back();
-                        })
-                    }
-                }
-
-            }
-        };
-
-        fns.check_load(function () {
-            call_back();
-
-        })
-    }
-    else{
-        let script = document.createElement('script');
-        script.onload = function () {
-            $("script[src='"+url+"']").attr("loaded",true);
-            call_back();
-        };
-        script.src = url;
-
-        document.body.appendChild(script);
-    }
+    ResouceInitializer.script_load(url,call_back);
 
 };
-jQuery.loadScript = function (url, callback) {
-    jQuery.ajax({
-        url: url,
-        dataType: 'script',
-        success: callback,
-        async: true
-    });
-}
+
+
 
 Models.multiple_script_loader = function(script_list,call_back){
-    let fns = {
-        loader:function (script_list,call_back) {
-            let instance = this;
-            if (script_list.length){
-                let current_script = script_list[0];
-                Models.script_load(current_script,function () {
-                    script_list.shift();
-                    instance.loader(script_list,function () {
-                        call_back();
-                    })
-                })
-            }
-            else{
-                call_back();
-            }
-
-        },
-        init:function (script_list,call_back) {
-            this.loader(script_list,function () {
-                call_back();
-            })
-
-        }
-    };
-    fns.init(script_list,function () {
-        call_back();
-    });
-    return fns;
+    return ResouceInitializer.multiple_script_loader(script_list,call_back);
 };
 
 Models.working_schedule_calendar_init = function () {
