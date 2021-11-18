@@ -56,7 +56,7 @@ class CronReport
             $data[':name'] = "%".$search_keyword."%";
         }
 
-        $sql .= " order by cron_reports.status,cron_reports.active asc limit $skip,$limit ";
+        $sql .= " order by cron_reports.status asc,cron_reports.active asc,cron_reports.time desc limit $skip,$limit ";
         $debugger->data = $this->assistant->crud->retriever("cron_reports",$columns,$sql,$data,true);
         $debugger->status = 1;
         foreach ($debugger->data as $index => $item){
