@@ -544,7 +544,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             );
-            
+
 //            $list[] = array(
 //                "id" => 90,
 //                "menu_name" => "Video manager",

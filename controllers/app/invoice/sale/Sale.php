@@ -29,11 +29,14 @@ class Sale
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
     public $sale_person = "";
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->model = new App\Sale\Model\Sale();
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
 
     }
 
@@ -509,6 +512,8 @@ class Sale
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
+                "vat" => $filter['vat_amount'],
+                "vat_type" => $filter['vat_type'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
@@ -538,6 +543,7 @@ class Sale
             $calculated_data['actual_total'] += $line_calculation['line_total'];
             $calculated_data['grand_total'] += $line_calculation['grand_total'];
             $calculated_data['total_bonus_amount'] += $line_calculation['bonus_amount'];
+            $calculated_data['total_vat'] += $line_calculation['flat_vat'];
 
 
             ///update item fields
@@ -546,6 +552,8 @@ class Sale
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
             $this->items[$index]['vat'] = $line_calculation['vat'];
+            $this->items[$index]['vat_type'] = $line_calculation['vat_type'];
+            $this->items[$index]['flat_vat'] = $line_calculation['flat_vat'];
             $this->items[$index]['bonus_id'] = $line_calculation['bonus_id'];
             $this->items[$index]['bonus_amount'] = $line_calculation['bonus_amount'];
             $this->items[$index]['bonus_quantity'] = $line_calculation['bonus_quantity'];
@@ -556,6 +564,7 @@ class Sale
         $this->grand_total = ($calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost) - $calculated_data['total_bonus_amount'];
         $this->actual_total_price = $calculated_data['actual_total'];
         $this->bonus_total = $calculated_data['total_bonus_amount'];
+        $this->total_vat = $calculated_data['total_vat'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
 
         $this->net_payable_amount = $this->grand_total - $this->flat_discount;
@@ -581,6 +590,8 @@ class Sale
             "labor_cost" => 0,
             "commission" => 0,
             "vat" => 0,
+            "vat_type" => 0,
+            "flat_vat" => 0,
             "grand_total" => 0,
             "discount" => 0,
             "name" => 0,
@@ -606,6 +617,17 @@ class Sale
 
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
 
+        if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'item'){
+            $line_total_data['vat'] = $item['vat'];
+            $line_total_data['vat_type'] = $item['vat_type'];
+            $line_total_data['flat_vat'] = $item['vat'];
+
+            if ($item['vat_type'] == 'percent'){
+                $line_total_data['flat_vat'] = ($line_total_data['line_total'] * $item['vat'])/100;
+            }
+        }
+
+
 
         $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($item,array(
             "flat_quantity" => $line_total_data['flat_quantity'],
@@ -620,7 +642,7 @@ class Sale
             $line_total_data['line_total'] += $bonus_calculation['bonus_amount'];
         }
 
-        $line_total_data['grand_total'] = $line_total_data['line_total'];
+        $line_total_data['grand_total'] = $line_total_data['line_total'] + $line_total_data['flat_vat'];
 
 
 
@@ -677,7 +699,7 @@ class Sale
             // item
             $accounts_manager_instance->add_registry($item_account_id,4,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
             // vat
-            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$item['vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
         }
         $accounts_manager_instance->add_registry($labor_cost_account_id,62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
         $accounts_manager_instance->add_registry($transport_cost_account_id,1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
@@ -702,7 +724,9 @@ class Sale
             $sale_item_instance->bonus_quantity = $item['bonus_quantity'];
             $sale_item_instance->unit_id = $item['unit_id'];
             $sale_item_instance->document_id = $this->document_id;
-            $sale_item_instance->vat_type = 'flat';
+            $sale_item_instance->vat = $item['vat'];
+            $sale_item_instance->vat_type = $item['vat_type'];
+            $sale_item_instance->flat_vat = $item['flat_vat'];
 
             $sale_item_instance->create();
         }

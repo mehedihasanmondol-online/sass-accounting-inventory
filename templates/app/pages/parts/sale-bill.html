@@ -326,7 +326,7 @@
                                             ({{bonus_amount}})
                                     {{/ifCond}}
                                 {{/ifCond}}
-                                {{line_total}}
+                                {{grand_line_total}}
                             </td>
                         </tr>
                         {{#if ../customization}}
@@ -531,7 +531,7 @@
                                 <td>Item value:</td>
                                 <td class="uk-text-right">{{actual_total_price}} {{currency}}</td>
                             </tr>
-                            {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
+                            {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
                                 <td class="uk-text-right">{{total_vat}} {{currency}}</td>

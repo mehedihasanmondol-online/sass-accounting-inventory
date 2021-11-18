@@ -19,7 +19,7 @@ trait SaleItemTrait{
     public $rate = "";
     public $line_total = "";
     public $vat = "";
-    public $vat_amount = "";
+    public $flat_vat = "";
     public $vat_type = "";
     public $grand_line_total = "";
     public $return_quantity = "";
