@@ -31,7 +31,7 @@
                 
             }
             elseif (isset($_SERVER['HTTP_HOST'])){
-                if ($_SERVER['HTTP_HOST'] == "digitcare.xyz" and $this->is_online_host()){
+                if ($_SERVER['HTTP_HOST'] == "digitcaretest.xyz" and $this->is_online_host()){
                     $test_db_info = new online_test_db();
                     $this->host_of_db = $test_db_info->db_host;
                     $this->name_of_db = $test_db_info->db_name;
