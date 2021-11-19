@@ -6,6 +6,7 @@
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^fonts/(.*)$ /static/app/assets/css/fonts/$1 [R=301,NC,L]
 RewriteRule ^install$ controllers/installer/install.php [L]
 RewriteRule ^install$ static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js [L]
 RewriteRule ^unregister-domain$ unregister-domain.php [L]
