@@ -1266,9 +1266,10 @@ app.controller("help",['$scope','$http','$rootScope','service','$location','$rou
         altair_md.video_player();
     });
 }]);
+
 // compress
 
 
 
-angular.bootstrap($("html"), ['heeshab']);
+angular.bootstrap(document, ['heeshab']);
 
