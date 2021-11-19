@@ -64,8 +64,8 @@
         "accounting-inventory.com",
         "localhost",
     );
-//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -259,32 +259,32 @@
         <?php if ($compress):?>
             <script src="static/app/assets/js/index.js"></script>
             <script>
-                if (compress){
-                    if("serviceWorker" in navigator){
-                        navigator.serviceWorker.register("sw.js")
-                            .then(function (reg) {
-                                console.log("Service worker registered");
-                                reg.onupdatefound = () => {
-                                    const installingWorker = reg.installing;
-                                    installingWorker.onstatechange = () => {
-                                        if (installingWorker.state === 'installed' &&
-                                            navigator.serviceWorker.controller) {
-                                            // Preferably, display a message asking the user to reload...
-                                            Models.confirm(function () {
-                                                location.reload();
-                                            },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-                                            // reg.active.postMessage('purge_cache');
-                                            // let version = 1;
-
-                                        }
-                                    };
-                                };
-                            }).catch(function (result) {
-                            console.log("Service worker registration failed");
-                            console.log(result);
-                        });
-                    }
-                }
+                // if (compress){
+                //     if("serviceWorker" in navigator){
+                //         navigator.serviceWorker.register("sw.js")
+                //             .then(function (reg) {
+                //                 console.log("Service worker registered");
+                //                 reg.onupdatefound = () => {
+                //                     const installingWorker = reg.installing;
+                //                     installingWorker.onstatechange = () => {
+                //                         if (installingWorker.state === 'installed' &&
+                //                             navigator.serviceWorker.controller) {
+                //                             // Preferably, display a message asking the user to reload...
+                //                             Models.confirm(function () {
+                //                                 location.reload();
+                //                             },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
+                //                             // reg.active.postMessage('purge_cache');
+                //                             // let version = 1;
+                //
+                //                         }
+                //                     };
+                //                 };
+                //             }).catch(function (result) {
+                //             console.log("Service worker registration failed");
+                //             console.log(result);
+                //         });
+                //     }
+                // }
             </script>
         <?php else:?>
 
