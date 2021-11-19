@@ -1,4 +1,4 @@
-let ResouceInitializer = {
+var ResouceInitializer = {
     script_load: function (url,call_back=function () {}) {
         if ($(".dynamic-resource[src='"+url+"']").length){
             let fns = {
@@ -145,10 +145,9 @@ ResouceInitializer.css_load('static/app/assets/css/print.css',function () {
             'static/app/assets/js/custom.js',
             'static/app/assets/js/app.js',
         ],function () {
-            console.log('script loaded');
         });
     });
 });
-console.log('run loaded')
+
 
 
