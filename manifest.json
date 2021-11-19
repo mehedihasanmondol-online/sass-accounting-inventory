@@ -1,14 +1,14 @@
 {
-  "name": "Mahadi hasansddsdsd  dfdfdsdsdsd",
-  "short_name": "sdfdsf dfdfdf",
+  "name": "Digitcare",
+  "short_name": "Digitcare",
   "lang": "",
   "description": "",
   
   "start_url": "/",
   "Scope": "/",
   "display": "standalone",
-  "background_color": "whtie",
-  "theme_color": "dfdf",
+  "background_color": "white",
+  "theme_color": "#1976d2",
   "icons": [
     { "src": "/static/app/assets/icons/pwa/icon-72.png", "sizes": "72x72", "type": "image/png" }
     ,{ "src": "/static/app/assets/icons/pwa/icon-96.png", "sizes": "96x96", "type": "image/png" }
