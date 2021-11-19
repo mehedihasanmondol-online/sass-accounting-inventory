@@ -1000,6 +1000,8 @@ class other{
                     "db_password" => $schema_update_db_info->db_password,
                 ),
             );
+            echo "<pre>";
+            print_r($requirement);
 
 
 
