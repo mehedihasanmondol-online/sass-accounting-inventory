@@ -18,7 +18,7 @@ window.onload = function(){
         $.ajax({
             url: "static/app/assets/js/run.js",
             dataType: "script",
-            cache: false,
+            cache: true,
             success: function() {
 
             }
