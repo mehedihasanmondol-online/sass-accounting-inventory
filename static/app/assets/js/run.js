@@ -34,6 +34,7 @@ var ResouceInitializer = {
                 dataType: "script",
                 headers: {
                     'Cache-Control': 'max-age=1000',
+                    'Access-Control-Max-Age': 0
                     // 'Pragma': 'no-cache',
                     // 'Expires': 0,
                 },
@@ -117,7 +118,8 @@ var ResouceInitializer = {
             $.ajax({
                 url: url,
                 headers: {
-                    'Cache-Control': 'max-age=1000'
+                    'Cache-Control': 'max-age=1000',
+                    'Access-Control-Max-Age': 0
                 },
                 success: function(response) {
                     if (!$(".dynamic-resource[src='"+url+"']").length){
