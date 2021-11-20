@@ -1,6 +1,6 @@
 var ResouceInitializer = {
     script_load: function (url,call_back=function () {}) {
-        if ($(".dynamic-resource[src='"+url+"']").length){
+        if ($("script[src='"+url+"']").length){
             let fns = {
                 total_loop:0,
                 check_load:function(load_call_back) {
@@ -9,14 +9,14 @@ var ResouceInitializer = {
                     }
                     else{
                         fns.total_loop += 1;
-                        let loaded = $(".dynamic-resource[src='"+url+"']").attr("loaded");
+                        let loaded = $("script[src='"+url+"']").attr("loaded");
                         if (loaded !== undefined){
                             load_call_back();
                         }
                         else{
                             fns.check_load(function () {
                                 load_call_back();
-                            });
+                            })
                         }
                     }
 
@@ -26,25 +26,19 @@ var ResouceInitializer = {
             fns.check_load(function () {
                 call_back();
 
-            });
+            })
         }
         else{
-            $.ajax({
-                url: url,
-                dataType: "script",
-                cache: true,
-                success: function(response) {
-                    $("body").append("<div class='dynamic-resource' src='"+url+"'></div>");
-                    $(".dynamic-resource[src='"+url+"']").attr("loaded",true);
-                    call_back(response);
+            let script = document.createElement('script');
+            script.onload = function () {
+                $("script[src='"+url+"']").attr("loaded",true);
+                call_back();
+            };
+            script.src = url;
 
-                },
-                error:function (xhr,status,error) {
-                    console.log(error)
-                }
-            });
-
+            document.body.appendChild(script);
         }
+
 
     },
     multiple_script_loader: function(script_list,call_back=function () {}){
@@ -80,8 +74,7 @@ var ResouceInitializer = {
         return fns;
     },
     css_load:function (url,call_back=function () {}) {
-        /// if the css file create by self then use this function
-        if ($(".dynamic-resource[src='"+url+"']").length){
+        if ($("link[href='"+url+"']").length){
             let fns = {
                 total_loop:0,
                 check_load:function(load_call_back) {
@@ -89,16 +82,18 @@ var ResouceInitializer = {
                         load_call_back();
                     }
                     else{
-                        fns.total_loop += 1;
-                        let loaded = $(".dynamic-resource[src='"+url+"']").attr("loaded");
-                        if (loaded !== undefined){
-                            load_call_back();
-                        }
-                        else{
-                            fns.check_load(function () {
+                        setTimeout(function () {
+                            fns.total_loop += 1;
+                            let loaded = $("link[href='"+url+"']").attr("loaded");
+                            if (loaded !== undefined){
                                 load_call_back();
-                            });
-                        }
+                            }
+                            else{
+                                fns.check_load(function () {
+                                    load_call_back();
+                                })
+                            }
+                        },1000);
                     }
 
                 }
@@ -107,30 +102,20 @@ var ResouceInitializer = {
             fns.check_load(function () {
                 call_back();
 
-            });
+            })
         }
         else{
-            $.ajax({
-                url: url,
-                cache: true,
-                success: function(response) {
-                    if (!$(".dynamic-resource[src='"+url+"']").length){
-                        $("head").append("<style class='new'>" + response + "</style>");
-                    }
-
-                    $("body").append("<div class='dynamic-resource' src='"+url+"'></div>");
-                    $(".dynamic-resource[src='"+url+"']").attr("loaded",true);
-
-
-                    call_back(response);
-
-                },
-                error:function (xhr,status,error) {
-                    console.log(error)
-                }
-            });
-
+            let script = document.createElement('link');
+            script.onload = function () {
+                $("link[href='"+url+"']").attr("loaded",true);
+                call_back();
+            };
+            script.rel = "stylesheet";
+            script.media = "all";
+            script.href = url;
+            document.head.appendChild(script);
         }
+
     }
 };
 

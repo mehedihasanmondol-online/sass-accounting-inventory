@@ -3022,49 +3022,7 @@ Models.get_branches = function ($http,$rootScope,call_back) {
 
 
 Models.css_load = function (url,call_back) {
-
-    //// if the css file is third pary then use this function
-    if ($("link[href='"+url+"']").length){
-        let fns = {
-            total_loop:0,
-            check_load:function(load_call_back) {
-                if (fns.total_loop > 10){
-                    load_call_back();
-                }
-                else{
-                    setTimeout(function () {
-                        fns.total_loop += 1;
-                        let loaded = $("link[href='"+url+"']").attr("loaded");
-                        if (loaded !== undefined){
-                            load_call_back();
-                        }
-                        else{
-                            fns.check_load(function () {
-                                load_call_back();
-                            })
-                        }
-                    },1000);
-                }
-
-            }
-        };
-
-        fns.check_load(function () {
-            call_back();
-
-        })
-    }
-    else{
-        let script = document.createElement('link');
-        script.onload = function () {
-            $("link[href='"+url+"']").attr("loaded",true);
-            call_back();
-        };
-        script.rel = "stylesheet";
-        script.media = "all";
-        script.href = url;
-        document.head.appendChild(script);
-    }
+    ResouceInitializer.css_load(url,call_back);
 
 };
 
@@ -3072,7 +3030,6 @@ Models.script_load = function (url,call_back) {
     ResouceInitializer.script_load(url,call_back);
 
 };
-
 
 
 Models.multiple_script_loader = function(script_list,call_back){
