@@ -32,12 +32,6 @@ var ResouceInitializer = {
             $.ajax({
                 url: url,
                 dataType: "script",
-                headers: {
-                    'Cache-Control': 'max-age=1000',
-                    'Access-Control-Max-Age': 0
-                    // 'Pragma': 'no-cache',
-                    // 'Expires': 0,
-                },
                 success: function(response) {
                     $("body").append("<div class='dynamic-resource' src='"+url+"'></div>");
                     $(".dynamic-resource[src='"+url+"']").attr("loaded",true);
@@ -117,10 +111,6 @@ var ResouceInitializer = {
         else{
             $.ajax({
                 url: url,
-                headers: {
-                    'Cache-Control': 'max-age=1000',
-                    'Access-Control-Max-Age': 0
-                },
                 success: function(response) {
                     if (!$(".dynamic-resource[src='"+url+"']").length){
                         $("head").append("<style class='new'>" + response + "</style>");
