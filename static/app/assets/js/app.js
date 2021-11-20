@@ -180,8 +180,9 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
     $interpolateProvider.startSymbol('((');
     $interpolateProvider.endSymbol('))');
 
-    $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache';
+    $httpProvider.defaults.headers.common['Cache-Control'] = 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0';
     $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
+    $httpProvider.defaults.headers.common['Expires'] = 0;
 
     $locationProvider.html5Mode(true);
     //provider for csft token security reason
