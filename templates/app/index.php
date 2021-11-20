@@ -156,6 +156,11 @@
             <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css" media="all">
             <link rel="stylesheet" href="static/app/assets/css/login_page.min.css" media="all">
 
+
+
+            <link rel="stylesheet" href="static/app/assets/css/print.css" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/style.css" media="all">
+
         <?php endif ?>
 
         <link rel="manifest" href="manifest.json">
@@ -300,7 +305,13 @@
         <!-- plugins -->
         <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
         <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
-        <script src="static/app/assets/js/run.js"></script>
+<!--        <script src="static/app/assets/js/run.js"></script>-->
+        <script src="static/app/assets/js/angular.min.js"></script>
+        <script src="static/app/assets/js/angular-route.min.js"></script>
+        <script src="static/app/assets/js/angular-sanitize.min.js"></script>
+        <script src="static/app/assets/js/functions.js"></script>
+        <script src="static/app/assets/js/custom.js"></script>
+        <script src="static/app/assets/js/app.js"></script>
 
         <?php endif ?>
         <style class="dynamic-class"></style>

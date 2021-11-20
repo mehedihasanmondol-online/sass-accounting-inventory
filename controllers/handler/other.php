@@ -81,6 +81,8 @@ class other{
             PROJECT_ROOT."static/app/assets/css/main.css",
             PROJECT_ROOT."static/app/assets/css/themes/themes_combined.min.css",
             PROJECT_ROOT."static/app/assets/css/login_page.min.css",
+            PROJECT_ROOT."static/app/assets/css/print.css",
+            PROJECT_ROOT."static/app/assets/css/style.css",
         );
         $js_source_list = array(
 
@@ -90,6 +92,14 @@ class other{
             PROJECT_ROOT."static/app/assets/js/altair_admin_common.js",
             PROJECT_ROOT."static/app/assets/js/custom/uikit_fileinput.min.js",
             PROJECT_ROOT."static/app/bower_components/jquery-ui/jquery-ui.min.js",
+
+            PROJECT_ROOT.'static/app/assets/js/angular.min.js',
+            PROJECT_ROOT.'static/app/assets/js/angular-route.min.js',
+            PROJECT_ROOT.'static/app/assets/js/angular-sanitize.min.js',
+
+            PROJECT_ROOT.'static/app/assets/js/functions.js',
+            PROJECT_ROOT.'static/app/assets/js/custom.js',
+            PROJECT_ROOT.'static/app/assets/js/app.js',
 
         );
         // Css compress
