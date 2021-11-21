@@ -83,19 +83,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-            array(
-                "id" => 34,
-                "menu_name" => "Payment reconciliations",
-                "parent_id" => 156,
-                "link" => "payment-reconciliations",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
+
 //            array(
 //                "id" => 39,
 //                "menu_name" => "Transports",
@@ -352,59 +340,7 @@ class Menu
 //            ),
 //
 //            /// reports
-            array(
-                "id" => 74,
-                "menu_name" => "Profit & Loss",
-                "parent_id" => 105,
-                "link" => "profit-and-loss-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 75,
-                "menu_name" => "Account Transactions",
-                "parent_id" => 105,
-                "link" => "transactions-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
 
-            array(
-                "id" => 84,
-                "menu_name" => "Balance Sheet",
-                "parent_id" => 105,
-                "link" => "balance-sheet-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 76,
-                "menu_name" => "Cash Flow",
-                "parent_id" => 105,
-                "link" => "cash-flow-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
 //            array(
 //                "id" => 77,
 //                "menu_name" => "Sales Tax",
@@ -457,19 +393,7 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            ),
-            array(
-                "id" => 83,
-                "menu_name" => "Trial Balance",
-                "parent_id" => 105,
-                "link" => "trial-balance-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 0,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
+
 
 
 
@@ -531,20 +455,7 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            );
-            $list[] = array(
-                "id" => 88,
-                "menu_name" => "Contact requests",
-                "parent_id" => 156,
-                "link" => "contact-requests",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            );
-
+            
 //            $list[] = array(
 //                "id" => 90,
 //                "menu_name" => "Video manager",
@@ -813,7 +724,7 @@ class Menu
             ),
             array(
                 "id" => 168,
-                "menu_name" => "Pos",
+                "menu_name" => "POS",
                 "parent_id" => 95,
                 "link" => "pos",
                 "icon" => "",
@@ -921,6 +832,19 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 34,
+                "menu_name" => "Reconciliation",
+                "parent_id" => 157,
+                "link" => "payment-reconciliations",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
                 "system_designer" => 1
             ),
 
@@ -1163,288 +1087,6 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 113,
-//                "menu_name" => "Undelivered",
-//                "parent_id" => 105,
-//                "link" => "undelivered-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 130,
-//                "menu_name" => "Sale requisition",
-//                "parent_id" => 105,
-//                "link" => "sales-recognition-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 114,
-//                "menu_name" => "Stock in",
-//                "parent_id" => 105,
-//                "link" => "stock-in-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 138,
-//                "menu_name" => "Stock in delete",
-//                "parent_id" => 105,
-//                "link" => "stock-in-delete-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-//
-//
-//
-//            array(
-//                "id" => 121,
-//                "menu_name" => "Stock out",
-//                "parent_id" => 105,
-//                "link" => "stock-out-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 118,
-//                "menu_name" => "Local purchase",
-//                "parent_id" => 105,
-//                "link" => "local-purchase-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-//            array(
-//                "id" => 122,
-//                "menu_name" => "Delivered",
-//                "parent_id" => 105,
-//                "link" => "delivered-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 140,
-//                "menu_name" => "Delivered delete",
-//                "parent_id" => 105,
-//                "link" => "delivered-delete-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-//            array(
-//                "id" => 132,
-//                "menu_name" => "Promotion delivered",
-//                "parent_id" => 105,
-//                "link" => "promotion-delivered-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 133,
-//                "menu_name" => "Active promotion",
-//                "parent_id" => 105,
-//                "link" => "promotion-item-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-            array(
-                "id" => 106,
-                "menu_name" => "Sales",
-                "parent_id" => 105,
-                "link" => "sales-report",
-                "icon" => "<i class='material-icons'>timeline</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-//            array(
-//                "id" => 141,
-//                "menu_name" => "Sales delete",
-//                "parent_id" => 105,
-//                "link" => "sales-delete-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 145,
-//                "menu_name" => "Sales insight",
-//                "parent_id" => 105,
-//                "link" => "average-sales-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-//            array(
-//                "id" => 125,
-//                "menu_name" => "Sales return",
-//                "parent_id" => 105,
-//                "link" => "sales-return-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 127,
-//                "menu_name" => "Transfer",
-//                "parent_id" => 105,
-//                "link" => "transfer-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 128,
-//                "menu_name" => "Receive",
-//                "parent_id" => 105,
-//                "link" => "receive-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 129,
-//                "menu_name" => "Damage out",
-//                "parent_id" => 105,
-//                "link" => "damage-out-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 139,
-//                "menu_name" => "Audit report",
-//                "parent_id" => 105,
-//                "link" => "audit-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-
-//            array(
-//                "id" => 134,
-//                "menu_name" => "Customers",
-//                "parent_id" => 105,
-//                "link" => "customer-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 135,
-//                "menu_name" => "Vendors",
-//                "parent_id" => 105,
-//                "link" => "vendor-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 136,
-//                "menu_name" => "Items",
-//                "parent_id" => 105,
-//                "link" => "item-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
             array(
                 "id" => 144,
                 "menu_name" => "Stock Flow",
@@ -1458,24 +1100,94 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-//
-//
-//            array(
-//                "id" => 123,
-//                "menu_name" => "Delete",
-//                "parent_id" => 105,
-//                "link" => "delete-report",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
+
+            array(
+                "id" => 106,
+                "menu_name" => "Sales",
+                "parent_id" => 105,
+                "link" => "sales-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 75,
+                "menu_name" => "Account Transactions",
+                "parent_id" => 105,
+                "link" => "transactions-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
+
+
+
+
+            array(
+                "id" => 76,
+                "menu_name" => "Cash Flow",
+                "parent_id" => 105,
+                "link" => "cash-flow-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 74,
+                "menu_name" => "Profit & Loss",
+                "parent_id" => 105,
+                "link" => "profit-and-loss-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 83,
+                "menu_name" => "Trial Balance",
+                "parent_id" => 105,
+                "link" => "trial-balance-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 84,
+                "menu_name" => "Balance Sheet",
+                "parent_id" => 105,
+                "link" => "balance-sheet-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 0,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
             array(
                 "id" => 124,
-                "menu_name" => "Route",
+                "menu_name" => "User flow",
                 "parent_id" => 105,
                 "link" => "route-history-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
@@ -1486,23 +1198,6 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 131,
-//                "menu_name" => "Activities",
-//                "parent_id" => 105,
-//                "link" => "activities",
-//                "icon" => "<i class='material-icons'>timeline</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//
-//
-
-
 
             array(
                 "id" => 40,
@@ -1517,19 +1212,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-            array(
-                "id" => 156,
-                "menu_name" => "Request",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>edit_attributes</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
+//            array(
+//                "id" => 156,
+//                "menu_name" => "Request",
+//                "parent_id" => 0,
+//                "link" => "#",
+//                "icon" => "<i class='material-icons'>edit_attributes</i>",
+//                "active" => 1,
+//                "menu_type" => "multiple",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1
+//            ),
 
 
             array(
@@ -1585,6 +1280,7 @@ class Menu
                 "system_designer" => 1
             ),
 
+
             array(
                 "id" => 112,
                 "menu_name" => "Stock out voucher",
@@ -1598,6 +1294,8 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+
+
 
 
 
