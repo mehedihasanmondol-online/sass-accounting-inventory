@@ -4,7 +4,6 @@ var template_script_dir = base_path+"static/app/assets/js/ng-pages/";
 var static_dir = "static/app/assets/";
 var app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 
-console.log('new updated');
 
 /// url key for find location / keyword like /home and page is html file for which is content of this page
 var urls = {
@@ -227,6 +226,7 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
         redirect: urls.not_found.page
     });
 }]);
+
 app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.currency = "৳";
     $rootScope.cart_switch = 0;
