@@ -172,6 +172,9 @@ class AccountHead
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListView());
         $debugger->data = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['type'] = $document_type_option;
+        }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", 1);

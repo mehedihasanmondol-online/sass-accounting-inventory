@@ -313,7 +313,7 @@ Models.item_units = function($http,item_info,call_back){
 
 Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
-        key_name:"receipt_"+this.type,
+        key_name:"receipt",
         element:".receipt-item-finder",
         type:"collection",
         create:false,
@@ -341,7 +341,9 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             }
         }
     };
+
     Object.assign(default_options,options);
+    default_options.key_name += '_'+default_options.type;
     if ($rootScope[default_options.key_name] === undefined){
         $rootScope[default_options.key_name] = {
             items:[],
@@ -351,6 +353,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     function search(that,keyword,call_back=function () {},default_account_id=null){
         let skip = 0;
         let key_data = $rootScope[default_options.key_name];
+
         let skip_data = key_data.skip;
         let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
         if (keyword_index !== -1){
@@ -383,7 +386,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
                     item.value = item.id;
                     that.addOption(item);
                 }
-                call_back();
+                call_back(response.data);
 
             }
         },["'"+keyword+"'",skip,"'"+default_options.type+"'"],other);
@@ -412,6 +415,12 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             let that = this;
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;
+
+            items = Models.filter_in_array(items,{
+                type:default_options.type
+            },true);
+
+
             if (!items.length){
 
                 if (default_value !== undefined){
@@ -420,14 +429,17 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
 
                         default_options.onInitialize(that);
                     },default_value);
+
                 }
                 else{
                     search(that,"",function (items) {
+
                         if (default_options.set_first){
                             that.setValue(items[0].id);
                         }
                         default_options.onInitialize(that);
                     });
+
                 }
 
 
