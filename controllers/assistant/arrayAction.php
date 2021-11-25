@@ -136,6 +136,13 @@ class ArrayAction
             return $qb->getFirstResult();
         }
     }
+    function array_list_reconstruction($list){
+        $new_list = array();
+        foreach ($list as $item){
+            $new_list[] = $item;
+        }
+        return $new_list;
+    }
     function merge_return_objects($object_data,$object_data_2){
         $status = $object_data['status'];
         $errors = array_merge($object_data['errors'],$object_data_2['errors']);

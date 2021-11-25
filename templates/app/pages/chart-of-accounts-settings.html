@@ -2,6 +2,7 @@
     <h3 class="heading_b uk-margin-bottom uk-text-center">
         <a href="document-elements-in-accounts/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Document elements in accounts" ><i class="material-icons">settings_input_composite</i> </a>
         <a href="accounts-mask/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Accounts mask" ><i class="material-icons">grade</i> </a>
+        <a href="voucher-accounts-mask/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Voucher accounts mask" ><i class="material-icons">star_border</i> </a>
 
         Chart of accounts settings for ((data.name))
 
@@ -270,7 +271,7 @@
                                                 </select>
                                                 <input type="hidden" name="account_id" value="{{this.id}}">
                                             </div>
-                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
+                                            <div class="uk-margin-bottom uk-margin-top" data-uk-tooltip="" title="Transaction type">
                                                 <select class="transaction-type-selectize" data-uk-tooltip="" title="Transaction type" name="transaction_type" data-default-value="{{map.transaction_type}}">
                                                     <option value="">Select transaction type</option>
                                                 </select>
@@ -285,7 +286,7 @@
                                                     <option value="">Select Accounts head</option>
                                                 </select>
                                             </div>
-                                            <div class="uk-margin-bottom" data-uk-tooltip="" title="Transaction type">
+                                            <div class="uk-margin-bottom uk-margin-top" data-uk-tooltip="" title="Transaction type">
                                                 <select class="transaction-type-selectize" name="adjustment_transaction_type" data-default-value="{{map.adjustment_transaction_type}}">
                                                     <option value="">Select transaction type</option>
                                                 </select>

@@ -8,11 +8,32 @@
 
 class ReceiptPaymentOption
 {
+    public $assistant;
+
     use DocumentElementMetaTrait;
-    public function __construct()
+
+    public $document_type_id = 5;
+    public $document_type_option_id = 15;
+
+    public function __construct($connection=null)
     {
-        $this->add_element("item",56,'secondary_account');
-        $this->add_element("payment",57,'secondary_account');
+        $this->assistant = new CommonAssistant($connection);
+
+        $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","payment");
+
+
+        $account_ids = array();
+        foreach ($mask_list as $item){
+            if ($item['accounts_ids'] and $item['mask'] == 'payment'){
+                $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
+            }
+
+        }
+
+        $accounts = (new SecondaryAccount($this->assistant->crud->connection))->get_simple_secondary_accounts_by_ids($account_ids);
+        foreach ($accounts as $account){
+            $this->add_element($account['name'],$this->document_type_id.$this->document_type_option_id.$account['id'],"secondary_account");
+        }
     }
 
    

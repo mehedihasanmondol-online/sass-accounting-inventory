@@ -355,29 +355,23 @@ class ReceiptCollection
     }
 
     public function generate_financial_accounts(){
+        $array_instance = new ArrayAction();
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-        $item_account_id = 0;
-        if ($this->document_type_option_id == 15){
-            $item_account_id = $element_map_instance->get_element_account_id(54,$elements_map);
-        }
-        elseif ($this->document_type_option_id == 16){
-            $item_account_id = $element_map_instance->get_element_account_id(56,$elements_map);
-        }
+
+        $get_accounts_information = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads($this->account_ids);
 
 
 
         foreach ($this->items as $item){
             // item account entry
-            if ($this->document_type_option_id == 15){
-                $accounts_manager_instance->add_registry($item_account_id,54,$this->receiver_id,$item['amount'],"Collection Voucher item ".$item['name'],$item['account_id']);
+            $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));
+            if ($filter){
+                $accounts_manager_instance->add_registry($item['account_id'],$this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Payment Voucher item ".$item['name'],$item['account_id']);
+
             }
-            elseif ($this->document_type_option_id == 16){
-                $accounts_manager_instance->add_registry($item_account_id,56,$this->receiver_id,$item['amount'],"Payment Voucher item ".$item['name'],$item['account_id']);
-            }
+
         }
 
         return $accounts_manager_instance->execute();

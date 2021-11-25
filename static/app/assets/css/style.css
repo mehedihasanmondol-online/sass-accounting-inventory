@@ -2152,3 +2152,10 @@ span.fancytree-title .uk-dropdown p {
 .price_facility-item {
 	min-height: 90px !important;
 }
+
+.receipt-item-finder.selectize-control .selectize-input {
+	min-height: 58px;
+}
+.account-head-selectize .selectize-input.items,.selectize-control.account-head-selectize {
+	min-height: 58px;
+}

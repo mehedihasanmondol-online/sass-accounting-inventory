@@ -477,6 +477,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
         };
         if (!$scope.vat_switch){
             other.data.vat_amount = 0;
+            other.data.vat = 0;
         }
 
         if (!$scope.commission_switch){

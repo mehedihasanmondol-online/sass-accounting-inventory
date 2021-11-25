@@ -58,16 +58,7 @@ class Setting
             $this->branch_types[$branch_type['label']] = 1;
         }
 
-        foreach ((new DocumentType())->document_types as $document_type){
-            $type_option_keys = array();
-            foreach ($document_type['options'] as $option){
-                $type_option_keys[$option['label']] = 1;
-            }
-            if ($document_type['label'] != "opening_balance"){
-                $this->required_documents[$document_type['label']] = $type_option_keys;
-            }
 
-        }
     }
 
     function update_property(){
@@ -106,6 +97,17 @@ class Setting
 
     function update_required_document_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this);
+        foreach ((new DocumentType())->document_types as $document_type){
+            $type_option_keys = array();
+            foreach ($document_type['options'] as $option){
+                $type_option_keys[$option['label']] = 1;
+            }
+            if ($document_type['label'] != "opening_balance"){
+                $this->required_documents[$document_type['label']] = $type_option_keys;
+            }
+
+        }
+
         return $this->property_updater($default_setting);
     }
     function update_pos_property(){

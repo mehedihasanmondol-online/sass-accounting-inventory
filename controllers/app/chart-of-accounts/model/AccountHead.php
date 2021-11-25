@@ -62,6 +62,18 @@ class AccountHeadListView extends AccountHead {
     }
 }
 
+class AccountHeadReceiptSourceView extends AccountHead {
+    public $parent_name = "secondary_accounts.name as parent_name";
+    public $grand_parent_name = "primary_accounts.name as grand_parent_name";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->bank_type = "accounts_heads.bank_type";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
 class AccountHeadListWithParentView extends AccountHead {
     public $parent_name = "parent.name as parent_name";
     public $grand_parent_name = "grand_parent.name as grand_parent_name";

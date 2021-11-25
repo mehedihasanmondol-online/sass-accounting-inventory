@@ -441,42 +441,11 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         }
                     });
 
-                    Models.custom_selectize(".account-head-selectize",{
-                        optgroupField:"grand_parent_name",
-                        searchField:["label","grand_parent_name"],
-                        options:[
-
-                        ],
-                        onInitialize:function () {
-                            let that = this;
-                            let default_account_id = $(that.$input).attr("data-default-value");
-                            let groups = [];
-                            for (let item_info of $scope.accounts_types_data){
-                                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
-                                let new_option = {
-                                    label:item_info.name,
-                                    value:item_info.id,
-                                    grand_parent_name:group_name,
-
-                                };
-                                that.addOption(new_option);
-                                groups.push(group_name);
-
-                            }
-
-                            groups = Models.unique_array(groups);
-                            for (let group_name of groups){
-                                that.addOptionGroup(group_name,{
-                                    value:group_name,
-                                    label:group_name,
-                                });
-                            }
-                            if (default_account_id !== undefined){
-                                that.setValue(default_account_id);
-                            }
-                        }
+                    Models.accounts_selectize({
+                        element:".account-head-selectize",
+                        data: $scope.accounts_types_data
                     });
-                    Models.custom_selectize(".transaction-type-selectize",{
+                     Models.custom_selectize(".transaction-type-selectize",{
                         options:[
                             {
                                 label:"Credit",
@@ -492,6 +461,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                             this.setValue($(this.$input).attr("data-default-value"));
                         }
                     });
+
                 };
                 $scope.bank_type_initiate = function(){
                     Models.custom_selectize(".bank-type-selectize",{
@@ -601,7 +571,7 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                                                     let parent_id = child.id;
 
                                                     Models.request_sender($http,"get","account_source_childes_with_elements",function (response) {
-                                                        console.log(response);
+                                                        // console.log(response);
                                                         if (response.data !== undefined){
                                                             let account_ids = [];
                                                             for(let account of response.data){

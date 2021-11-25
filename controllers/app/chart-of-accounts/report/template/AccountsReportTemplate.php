@@ -18,7 +18,8 @@ class AccountsReportTemplate
     public $account_ids = array();
     public $settings;
     public $templates = array(
-        "cash_flow" => array("operating_activities","investing_activities","financing_activities")
+        "cash_flow" => array("operating_activities","investing_activities","financing_activities"),
+        "voucher_accounts" => array("payment","collection"),
     );
     public $template = "";
     public function __construct($connection=null)
@@ -26,10 +27,12 @@ class AccountsReportTemplate
         $this->model = new App\AccountsReportTemplate\Model\AccountsReportTemplate();
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+
         $this->business_type_id = $this->settings->business_type_id;
     }
 
-    public function get_accounts_mask_list($template){
+    public function get_accounts_mask_list($template,$mask=null){
         $array_instance = new ArrayAction();
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsReportTemplate\Model\AccountsReportTemplateView());
         $sql = "where template = :template and business_type_id = :business_type_id ";
@@ -37,6 +40,11 @@ class AccountsReportTemplate
             ":template" => $template,
             ":business_type_id" => $this->settings->business_type_id,
         );
+
+        if ($mask){
+            $sql .= " and mask = :mask ";
+            $data[':mask'] = $mask;
+        }
 
         $result = $this->assistant->crud->retriever("accounts_report_templates",$columns,$sql,$data,true);
         $model_list = $this->mask_list($template);

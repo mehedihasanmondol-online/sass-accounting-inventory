@@ -137,6 +137,7 @@ var urls = {
     domain_adjustment:{"url":"/domain-adjustment","page":"domain-adjustment"},
     balance_sheet_template_adjustment:{"url":"/balance-sheet-template-adjustment","page":"balance-sheet-template-adjustment"},
     cash_flow_template_adjustment:{"url":"/cash-flow-template-adjustment","page":"cash-flow-template-adjustment"},
+    voucher_accounts_mask:{"url":"/voucher-accounts-mask/:business_type_id","page":"voucher-accounts-mask"},
     sales_taxes_report:{"url":"/sales-taxes-report","page":"sales-taxes-report"},
     account_balances_report:{"url":"/account-balances-report","page":"account-balances-report"},
     add_new_dynamic_page:{"url":"/add-new-dynamic-page","page":"add-new-dynamic-page"},

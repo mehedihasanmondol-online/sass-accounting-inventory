@@ -116,6 +116,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
         };
         if (!$scope.vat_switch){
             other.data.vat_amount = 0;
+            other.data.vat = 0;
         }
         if (!$scope.commission_switch){
             other.data.sale_commission_amount = 0;

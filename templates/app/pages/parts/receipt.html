@@ -248,7 +248,7 @@
 
 <!---------------------------------------------------------New form------------------------------------------------>
 <script id="document_form_template" type="document-template">
-    <form action="" class="uk-form-stacked add-document">
+    <form action="" class="uk-form-stacked add-document receipt-form">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
                 <i class="md-icon material-icons">&#xE161;</i>
@@ -391,10 +391,13 @@
                     </select>
                 </div>
                 <div class="uk-width-medium-5-10">
-                    <label>Amount</label>
-                    <input type="text" class="md-input" name="amount[]" >
-                    <input type="hidden" class="md-input" name="category_name[]" >
-                    <input type="hidden" class="md-input" name="source[]" >
+                    <div class="uk-margin-top">
+                        <label>Amount</label>
+                        <input type="text" class="md-input" name="amount[]" >
+                        <input type="hidden" class="md-input" name="category_name[]" >
+                        <input type="hidden" class="md-input" name="source[]" >
+                    </div>
+
                 </div>
             </div>
         </div>

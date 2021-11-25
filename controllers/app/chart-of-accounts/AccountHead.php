@@ -133,29 +133,43 @@ class AccountHead
 
     public function estimate_account_heads_in_element_match($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
-        $document_element_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $document_type_option = $requirement['type'] ?? '';
 
         $document_element_id = 0;
         $document_type_option_id = 0;
+        $account_ids = array();
+
         if ($document_type_option == "collection"){
-            $document_type_option_id = 15;
-            $document_element_id = 54;
+            $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","collection");
+            $account_ids = array();
+            foreach ($mask_list as $item){
+                if ($item['accounts_ids'] and $item['mask'] == 'collection'){
+                    $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
+                }
+
+            }
         }
         elseif ($document_type_option == "payment"){
-            $document_type_option_id = 16;
-            $document_element_id = 56;
+            $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","payment");
+            $account_ids = array();
+            foreach ($mask_list as $item){
+                if ($item['accounts_ids'] and $item['mask'] == 'payment'){
+                    $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
+                }
+
+            }
         }
 
-        $secondary_account_id = $document_element_instance->get_account_id($setting_instance->business_type_id,$document_type_option_id,$document_element_id);
         $search_keyword = $requirement['search_keyword'] ?? '';
 
         $search_keyword = trim($search_keyword);
 
-        $sql = " 
-         where accounts_heads.active = :active and accounts_heads.secondary_account_id = :secondary_account_id and 
+        $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+        $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
+         where accounts_heads.active = :active and accounts_heads.secondary_account_id in($join_account_ids) and 
         (
             accounts_heads.name like :name_keyword
         ) 
@@ -164,13 +178,12 @@ class AccountHead
 
         $sql_data = array(
             ":active" => 1,
-            ":secondary_account_id" => $secondary_account_id,
             ":name_keyword" => "%".$search_keyword."%",
         );
 
         $sql .= " limit $skip,$limit ";
 
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListView());
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadReceiptSourceView());
         $debugger->data = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['type'] = $document_type_option;

@@ -339,6 +339,31 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             else{
                 instance.setValue(default_value_string);
             }
+        },
+        addOptions:function (instance,options) {
+            console.log(options)
+            let groups = [];
+            for (let item_info of options){
+                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
+                let new_option = {
+                    label:item_info.name,
+                    value:item_info.id,
+                    grand_parent_name:group_name,
+                    name:item_info.name
+
+                };
+                instance.addOption(new_option);
+                groups.push(group_name);
+
+            }
+
+            groups = Models.unique_array(groups);
+            for (let group_name of groups){
+                instance.addOptionGroup(group_name,{
+                    value:group_name,
+                    label:group_name,
+                });
+            }
         }
     };
 
@@ -381,11 +406,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
-                for (let item of response.data){
-                    item.label = item.name;
-                    item.value = item.id;
-                    that.addOption(item);
-                }
+                default_options.addOptions(that,response.data);
                 call_back(response.data);
 
             }
@@ -406,7 +427,8 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
         create: create,
         plugins,
-        searchField:["label",'name'],
+        optgroupField:"grand_parent_name",
+        searchField:["label","grand_parent_name"],
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -451,11 +473,10 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
                 });
 
                 for (let item of items){
-                    item.label = item.name;
-                    item.value = item.id;
-                    that.addOption(item);
                     account_ids.push(item.id);
                 }
+                default_options.addOptions(that,items);
+
 
                 let default_item_available = account_ids.filter(function (value) {
                     let status = false;
@@ -513,6 +534,8 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             },
             item: function(data, escape) {
                 let template = '<div class="item">';
+                template += "<span class='uk-display-block uk-text-small uk-text-muted'>"+escape(data.grand_parent_name)+"</span>";
+
                 template += escape(data.name);
 
                 template += '</div>';

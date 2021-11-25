@@ -8,13 +8,15 @@
 
 class ReceiptType implements DocumentTypeMeta
 {
+    public $assistant;
     use DocumentTypeMetaTrait;
-    public function __construct()
+    public function __construct($connection=null)
     {
+        $this->assistant = new CommonAssistant($connection);
         $this->set_document_meta("Transactions",5,"receipt");
 
-        $this->add_document_option("Income",15,"collection",( new ReceiptCollectionOption())->options,(new ReceiptCollectionOptionSwitch())->switch_list());
-        $this->add_document_option("Expense",16,"payment",( new ReceiptPaymentOption())->options,(new ReceiptPaymentOptionSwitch())->switch_list());
+        $this->add_document_option("Income",15,"collection",( new ReceiptCollectionOption($this->assistant->crud->connection))->options,(new ReceiptCollectionOptionSwitch())->switch_list());
+        $this->add_document_option("Expense",16,"payment",( new ReceiptPaymentOption($this->assistant->crud->connection))->options,(new ReceiptPaymentOptionSwitch())->switch_list());
         $this->add_document_option("Contra voucher",26,"contra",( new ReceiptContraOption())->options,(new ReceiptContraOptionSwitch())->switch_list());
         $this->add_document_option("Contra receive",27,"contra-receive",( new ContraReceiveOption())->options);
     }
