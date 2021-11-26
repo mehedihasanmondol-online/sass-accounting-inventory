@@ -24,36 +24,15 @@ app.register.controller("accounts_report_template",['$scope','$http','$rootScope
                                     $(this).data('selected_items',[]);
                                 });
 
-                                Models.accounts_selectize($http,$scope.business_type_id,{
-                                    secondary_accounts:business_type_response.secondary_accounts,
-                                    multiple:true,
-                                    // onItemAdd:function (value,instance) {
-                                    //     $(instance.$input).data("selected_items").push(value);
-                                    //     console.log($(instance.$input).data("selected_items"));
-                                    // },
-                                    // onItemRemove:function (value,instance) {
-                                    //     let selected_items = $(instance.$input).data("selected_items");
-                                    //     let index = selected_items.indexOf(value);
-                                    //     if (index > -1) {
-                                    //         selected_items.splice(index, 1);
-                                    //     }
-                                    //     console.log($(instance.$input).data("selected_items"));
-                                    //
-                                    // },
+                                Models.request_sender($http,"get","accounts_types_data",function (accounts_response) {
+                                    Models.accounts_selectize({
+                                        data:accounts_response.data,
+                                        secondary_accounts:business_type_response.secondary_accounts,
+                                        multiple:true
+                                    });
+                                },[$scope.business_type_id]);
 
-                                    // onItemAdd:function (value,instance,accounts_heads) {
-                                    //     let current_id = $(instance.$input).attr("id");
-                                    //     $("select.account-head-selectize").each(function () {
-                                    //         if ($(this).attr("id") !== current_id){
-                                    //             let line_instance = Models.get_selectize_instance(this);
-                                    //             if (line_instance){
-                                    //                 line_instance.addItem(value);
-                                    //             }
-                                    //         }
-                                    //     });
-                                    // },
-                                    //
-                                });
+
                             });
                         },[$scope.business_type_id]);
                     },["'"+$scope.template+"'"]);
