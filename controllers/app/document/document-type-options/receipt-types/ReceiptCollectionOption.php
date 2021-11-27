@@ -18,6 +18,7 @@ class ReceiptCollectionOption
     {
         $this->assistant = new CommonAssistant($connection);
 
+        $this->add_element("collection",55,'secondary_account');
         $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","collection");
 
 

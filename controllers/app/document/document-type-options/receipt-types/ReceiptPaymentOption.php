@@ -19,6 +19,8 @@ class ReceiptPaymentOption
     {
         $this->assistant = new CommonAssistant($connection);
 
+        $this->add_element("payment",57,'secondary_account');
+
         $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","payment");
 
 
