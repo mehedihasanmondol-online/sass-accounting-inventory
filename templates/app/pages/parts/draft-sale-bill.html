@@ -8,7 +8,7 @@
                 {{/ifCond}}
 
                 {{#ifCond document_type '==' 'bill'}}
-                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Vendor/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
+                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Supplier/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
 
                 <button data-uk-tooltip="" title="Cancel" type="button" class="transparent-button cancel-button"><i class="md-icon material-icons">cancel_presentation</i></button>
@@ -71,7 +71,7 @@
                                 {{/ifCond}}
 
                                 {{#ifCond document_type '==' 'bill'}}
-                                <option value="">Vendor</option>
+                                <option value="">Supplier</option>
                                 {{/ifCond}}
 
                             </select>
@@ -140,9 +140,9 @@
 
                                                 {{#ifCond document_type '==' 'bill'}}
                                                 <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Vendor type">
+                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Supplier type">
                                                         <select name="ware_house_type" >
-                                                            <option value="">Select vendor type</option>
+                                                            <option value="">Select supplier type</option>
                                                         </select>
                                                         <span class="uk-input-group-addon">
                                                             <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
@@ -172,7 +172,7 @@
 
                 {{#ifCond document_type '==' 'bill'}}
                 <div class="uk-width-medium-2-10 add-new-vendor-button">
-                    <a href="add-vendor" target="_blank" class="md-btn md-btn-small" data-uk-tooltip="" title="Add new vendor"><i class="material-icons">person_add</i> </a>
+                    <a href="add-vendor" target="_blank" class="md-btn md-btn-small" data-uk-tooltip="" title="Add new supplier"><i class="material-icons">person_add</i> </a>
                 </div>
                 {{/ifCond}}
                 <div class="uk-width-medium-2-10 suggest-before-documents uk-hidden">
@@ -297,7 +297,7 @@
                 {{/ifCond}}
 
                 {{#ifCond document_type '==' 'Bill'}}
-                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Vendor/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
+                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Supplier/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
                 {{#if delete}}
                 <a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons md-icon">delete_forever</i></a>
@@ -422,9 +422,9 @@
 
                                                 {{#ifCond document_type '==' 'bill'}}
                                                 <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Vendor type">
+                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Supplier type">
                                                         <select name="ware_house_type" >
-                                                            <option value="">Select vendor type</option>
+                                                            <option value="">Select supplier type</option>
                                                         </select>
                                                         <span class="uk-input-group-addon">
                                                             <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
@@ -454,7 +454,7 @@
 
                 {{#ifCond document_type '==' 'bill'}}
                 <div class="uk-width-medium-2-10 add-new-vendor-button">
-                    <a href="add-vendor" target="_blank" class="md-btn md-btn-small" data-uk-tooltip="" title="Add new vendor"><i class="material-icons">person_add</i> </a>
+                    <a href="add-vendor" target="_blank" class="md-btn md-btn-small" data-uk-tooltip="" title="Add new supplier"><i class="material-icons">person_add</i> </a>
                 </div>
                 {{/ifCond}}
                 <div class="uk-width-medium-2-10 suggest-before-documents uk-hidden">

@@ -6,7 +6,7 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
     $scope.registration = false;
     $scope.referrer_field = false;
     $scope.is_main_domain = false;
-    $scope.page_title = "Add vendor";
+    $scope.page_title = "Add supplier";
     let page_name = Models.page_name($location);
     $scope.rootScope = $rootScope;
     Models.dropify_resource(function () {

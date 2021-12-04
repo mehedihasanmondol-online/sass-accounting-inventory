@@ -210,7 +210,7 @@
                                 {{/ifCond}}
 
                                 {{#ifCond document_type_option '===' '16'}}
-                                Vendor's
+                                Supplier's
                                 {{/ifCond}}
 
                                 signature</p>
@@ -271,30 +271,41 @@
                 </div>
 
             </div>
-            <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
-                <div class="uk-width-medium-8-10">
-                    <div class="uk-input-group">
-                        <span class="uk-input-group-addon">To:</span>
-                        <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment'}} Vendor {{/ifCond}}">
-                            <select class="user-selector" name="receiver_id">
-                                <option value="">{{#ifCond document_type_option '===' 'collection'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment'}} Vendor {{/ifCond}}</option>
-                            </select>
+            <div class="user-selector-area">
+                <div class="uk-grid uk-grid-divider grid-block user-selector-content uk-hidden" data-uk-grid-margin>
+                    <div class="uk-width-medium-8-10">
+                        <div class="uk-input-group">
+                            <span class="uk-input-group-addon">To:</span>
+                            <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment'}} Supplier {{/ifCond}}">
+                                <select class="user-selector" name="receiver_id">
+                                    <option value="">{{#ifCond document_type_option '===' 'collection'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment'}} Supplier {{/ifCond}}</option>
+                                </select>
+                            </div>
                         </div>
+                        <div class="user-info"></div>
                     </div>
-                    <div class="user-info"></div>
-                </div>
-                <div class="uk-width-medium-2-10 suggest-before-prescription">
-                    <!--<a href="" class="suggest-link" target="_blank">-->
-                    <!--<div class="uk-button-dropdown hide" >-->
-                    <!--<div class="uk-badge uk-badge-warning uk-badge-notification">-->
-                    <!--<span class="suggest-number">26</span>-->
-                    <!--<i class="material-icons ">&#xE313;</i>-->
-                    <!--</div>-->
+                    <div class="uk-width-medium-2-10 suggest-before-prescription">
+                        <!--<a href="" class="suggest-link" target="_blank">-->
+                        <!--<div class="uk-button-dropdown hide" >-->
+                        <!--<div class="uk-badge uk-badge-warning uk-badge-notification">-->
+                        <!--<span class="suggest-number">26</span>-->
+                        <!--<i class="material-icons ">&#xE313;</i>-->
+                        <!--</div>-->
 
-                    <!--</div>-->
-                    <!--</a>-->
+                        <!--</div>-->
+                        <!--</a>-->
+                    </div>
                 </div>
+
+                <div class="uk-grid uk-grid-divider grid-block user-selector-button" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        <button type="button" class="md-btn md-btn-success"  data-uk-tooltip="" title="{{#ifCond document_type_option '===' 'collection'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment'}} Supplier {{/ifCond}}"><i class="material-icons">person</i> </button>
+                    </div>
+                </div>
+
+
             </div>
+
             <div class="uk-grid uk-margin-large-top" data-uk-grid-margin>
                 <div class="uk-width-1-1">
                     <div id="form_document_services"></div>
@@ -385,9 +396,9 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Source">
+                <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Account">
                     <select type="text" class="document-service-name receipt-item-finder" name="account_id[]" >
-                        <option value="">Source</option>
+                        <option value="">Account</option>
                     </select>
                 </div>
                 <div class="uk-width-medium-5-10">

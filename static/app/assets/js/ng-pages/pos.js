@@ -11,6 +11,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
     $scope.collection_name = "branch_items";
     $scope.rows = [];
     $scope.rootScope = $rootScope;
+    $scope.root = $rootScope;
     $scope.layout_type = $routeParams.layout;
     $rootScope.search_switch = true;
     /// mobile pos

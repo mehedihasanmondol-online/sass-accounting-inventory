@@ -15,6 +15,9 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
             Models.request_sender($http,"get","customer_vendor_info",function (data) {
                 $scope.user = data;
                 $scope.user_type = Models.id_type_name(data.user_id,$rootScope);
+                if ($scope.user_type === "vendor"){
+                    $scope.page_title = "Edit supplier";
+                }
                 $scope.name = data.name;
                 if (Models.connection){
                     $scope.member_id = data.member_id;

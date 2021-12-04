@@ -370,6 +370,12 @@ altair_documents  = {
                     //
                     altair_documents.append_receipt_service($http,$scope);
                     altair_documents.user_selectize($http,$scope);
+                    $(".user-selector-button button").click(function (e) {
+                        e.stopImmediatePropagation();
+                        $(".user-selector-button").addClass("uk-hidden");
+                        $(".user-selector-content").removeClass("uk-hidden");
+
+                    });
 
                 }
 
