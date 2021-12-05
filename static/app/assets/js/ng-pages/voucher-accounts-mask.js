@@ -26,11 +26,60 @@ app.register.controller("voucher_accounts_mask",['$scope','$http','$rootScope','
 
 
                                 Models.request_sender($http,"get","accounts_types_data",function (accounts_response) {
-                                    Models.accounts_selectize({
-                                        data:accounts_response.data,
-                                        secondary_accounts:business_type_response.secondary_accounts,
-                                        multiple:true
-                                    });
+
+                                    Models.request_sender($http,"get",'get_accounts_report_template_mask_list',function (user_mask_response) {
+
+                                        ///user accounts selectize
+                                        Models.accounts_selectize({
+                                            data:[],
+                                            secondary_accounts:[],
+                                            multiple:true,
+                                            element:".user-account-head-selectize"
+                                        });
+
+                                        Models.accounts_selectize({
+                                            data:accounts_response.data,
+                                            secondary_accounts:business_type_response.secondary_accounts,
+                                            multiple:true,
+                                            onChange:function (values,instance) {
+
+                                                let mask = $(instance.$input).attr("id");
+                                                let user_selectize = Models.get_selectize_instance($("select.user-account-head-selectize#"+mask));
+
+                                                if (user_selectize){
+                                                    user_selectize.clearOptions();
+                                                    let options = [];
+                                                    for (let id of values) {
+                                                        let filter = Models.filter_in_array(business_type_response.secondary_accounts,{
+                                                            id:id
+                                                        });
+                                                        options.push(filter);
+                                                    }
+
+                                                    user_selectize.custom_options.addOptions(options,options,user_selectize,'secondary_account');
+
+                                                    let current_mask_info = Models.filter_in_array(user_mask_response.data,{
+                                                        mask:mask
+                                                    });
+                                                    if (current_mask_info){
+                                                        let selected_ids = current_mask_info.accounts_ids.split(",");
+                                                        for(let id of selected_ids){
+                                                            user_selectize.addItem(id);
+                                                        }
+                                                    }
+                                                }
+
+
+
+
+                                            }
+                                        });
+
+                                    },["'voucher_user_accounts'"]);
+
+
+
+
                                 },[$scope.business_type_id]);
                             });
                         },[$scope.business_type_id]);
@@ -40,6 +89,8 @@ app.register.controller("voucher_accounts_mask",['$scope','$http','$rootScope','
 
 
                 },["'"+$scope.template+"'"]);
+
+
                 $timeout(function () {
                     Models.init_requirement();
                 });
@@ -57,6 +108,21 @@ app.register.controller("voucher_accounts_mask",['$scope','$http','$rootScope','
 
                     },["'"+$scope.template+"'"],other_data);
                 };
+
+                $scope.user_accounts_submit = function () {
+                    let other_data = {
+                        form_name:".document-element-form"
+                    };
+
+                    Models.request_sender($http,'update',"save_accounts_report_template",function (data) {
+                        // console.log(data);
+                        if (data.status){
+                            Models.notify("Changed has been saved");
+                        }
+
+                    },["'voucher_user_accounts'"],other_data);
+                };
+
             });
         });
     });

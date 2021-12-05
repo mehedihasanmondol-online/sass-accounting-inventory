@@ -133,6 +133,7 @@ class AccountHead
 
     public function estimate_account_heads_in_element_match($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
+        $array_instance = new ArrayAction();
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $document_type_option = $requirement['type'] ?? '';
@@ -185,8 +186,21 @@ class AccountHead
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadReceiptSourceView());
         $debugger->data = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
+
+        $user_base_mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_user_accounts");
+
+        $user_base_account_ids = array();
+        foreach ($user_base_mask_list as $item){
+            $user_base_account_ids = array_merge($user_base_account_ids,explode(",",$item['accounts_ids']));
+        }
+
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['type'] = $document_type_option;
+            $user_base_tag = 0;
+            if (strlen($array_instance->index_number_in_list($user_base_account_ids,$item['id']))){
+                $user_base_tag = 1;
+            }
+            $debugger->data[$index]['base_on_user'] = $user_base_tag;
         }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);

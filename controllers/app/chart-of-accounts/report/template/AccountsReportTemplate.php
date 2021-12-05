@@ -20,6 +20,8 @@ class AccountsReportTemplate
     public $templates = array(
         "cash_flow" => array("operating_activities","investing_activities","financing_activities"),
         "voucher_accounts" => array("payment","collection"),
+        "voucher_user_accounts" => array("payment","collection"),
+
     );
     public $template = "";
     public function __construct($connection=null)

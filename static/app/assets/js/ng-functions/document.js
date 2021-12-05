@@ -341,7 +341,6 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             }
         },
         addOptions:function (instance,options) {
-            console.log(options)
             let groups = [];
             for (let item_info of options){
                 let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
@@ -434,6 +433,8 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             Models.selectize_height_reinitialized(this);
         },
         onInitialize:function () {
+            this.custom_options = default_options;
+
             let that = this;
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;

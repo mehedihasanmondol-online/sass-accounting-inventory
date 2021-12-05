@@ -5625,34 +5625,18 @@ Models.accounts_selectize = function(options){
         data:[],
         secondary_accounts:[],
         multiple:false,
-    };
-    Object.assign(default_options,options);
-    let plugins = {};
-    if (default_options.multiple){
-        plugins = {
-            'remove_button': {
-                label: ''
-            }
-        };
-    }
+        onChange:function () {
 
-    Models.custom_selectize(".account-head-selectize",{
-        optgroupField:"grand_parent_name",
-        searchField:["label","grand_parent_name"],
-        options:[
-
-        ],
-        plugins,
-        onInitialize:function () {
-            let that = this;
-            let default_account_id = $(that.$input).attr("data-default-value");
-            let accounts_selection_type = $(that.$input).attr('data-selection-type');
+        },
+        addOptions:function (options,secondary_accounts,instance,accounts_selection_type) {
+            let that = instance;
 
             let groups = [];
-            let option_list = default_options.data;
+            let option_list = options;
             if (accounts_selection_type === 'secondary_account'){
-                option_list = default_options.secondary_accounts;
+                option_list = secondary_accounts;
             }
+
             for (let item_info of option_list){
                 let group_name =  "";
                 if (accounts_selection_type === 'accounts_head'){
@@ -5684,6 +5668,32 @@ Models.accounts_selectize = function(options){
                     label:group_name,
                 });
             }
+        }
+    };
+    Object.assign(default_options,options);
+    let plugins = {};
+    if (default_options.multiple){
+        plugins = {
+            'remove_button': {
+                label: ''
+            }
+        };
+    }
+
+    Models.custom_selectize(default_options.element,{
+        optgroupField:"grand_parent_name",
+        searchField:["label","grand_parent_name"],
+        options:[
+
+        ],
+        plugins,
+        onInitialize:function () {
+            this.custom_options = default_options;
+            let that = this;
+            let default_account_id = $(that.$input).attr("data-default-value");
+            let accounts_selection_type = $(that.$input).attr('data-selection-type');
+
+            default_options.addOptions(default_options.data,default_options.secondary_accounts,that,accounts_selection_type);
 
             if (default_account_id !== undefined){
                 for(let account_id of default_account_id.split(",")){
@@ -5691,8 +5701,9 @@ Models.accounts_selectize = function(options){
                 }
             }
         },
-        onChange:function(){
+        onChange:function(value){
             Models.selectize_height_reinitialized(this);
+            default_options.onChange(value,this);
         },
         render: {
             option: function(data, escape) {
