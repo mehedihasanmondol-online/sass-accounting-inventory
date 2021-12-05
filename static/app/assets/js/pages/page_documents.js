@@ -374,6 +374,14 @@ altair_documents  = {
                         e.stopImmediatePropagation();
                         $(".user-selector-button").addClass("uk-hidden");
                         $(".user-selector-content").removeClass("uk-hidden");
+                        $("select.receipt-item-finder").each(function () {
+                            let instance = Models.get_selectize_instance(this);
+                            if (instance){
+                                let options = Models.get_list_from_selectize(instance);
+                                instance.clearOptions();
+                                instance.custom_options.addOptions(instance,options)
+                            }
+                        })
 
                     });
 

@@ -341,17 +341,33 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             }
         },
         addOptions:function (instance,options) {
+            let user_selector_button_show = $('.user-selector-content.uk-hidden').length;
             let groups = [];
             for (let item_info of options){
-                let group_name = item_info.grand_parent_name+" -> " + item_info.parent_name;
+                let group_name = item_info.grand_parent_name ;
+                if (item_info.parent_name !== ""){
+                    group_name += " -> "+item_info.parent_name
+                }
                 let new_option = {
                     label:item_info.name,
                     value:item_info.id,
+                    id:item_info.id,
+                    base_on_user:item_info.base_on_user,
                     grand_parent_name:group_name,
+                    parent_name:"",
                     name:item_info.name
 
                 };
-                instance.addOption(new_option);
+                if (user_selector_button_show){
+                    instance.addOption(new_option);
+                }
+                else{
+
+                    if (item_info.base_on_user) {
+                        instance.addOption(new_option);
+                    }
+                }
+
                 groups.push(group_name);
 
             }
@@ -374,6 +390,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
             skip:[]
         };
     }
+
     function search(that,keyword,call_back=function () {},default_account_id=null){
         let skip = 0;
         let key_data = $rootScope[default_options.key_name];

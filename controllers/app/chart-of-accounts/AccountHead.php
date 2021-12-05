@@ -194,10 +194,11 @@ class AccountHead
             $user_base_account_ids = array_merge($user_base_account_ids,explode(",",$item['accounts_ids']));
         }
 
+
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['type'] = $document_type_option;
             $user_base_tag = 0;
-            if (strlen($array_instance->index_number_in_list($user_base_account_ids,$item['id']))){
+            if (strlen($array_instance->index_number_in_list($user_base_account_ids,$item['secondary_account_id']))){
                 $user_base_tag = 1;
             }
             $debugger->data[$index]['base_on_user'] = $user_base_tag;
