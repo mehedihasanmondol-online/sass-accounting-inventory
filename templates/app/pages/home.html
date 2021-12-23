@@ -1,7 +1,7 @@
 <div class="dashboard" id="page_content_inner" ng-controller="home">
-    <h3 class="uk-text-center" ng-if="loading && !load_status">Dashboard loading...</h3>
-    <div ng-if="!loading && load_status">
-        <h3>Dashboard</h3>
+    <h3 class="uk-text-center" ng-if="loading && !load_status">Loading...</h3>
+    <div ng-if="!loading && load_status ">
+        <h3 ng-if="page_permission">Dashboard</h3>
         <div class="" ng-if="page_permission">
             <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
             </div>
@@ -13,7 +13,10 @@
             </div>
         </div>
         <div class="" ng-if="!page_permission">
-            <p class="uk-text-center">You are not permitted for this page!</p>
+            <p class="uk-text-center" ng-if="!customer_home">You are not permitted for this page!</p>
+            <div ng-if="customer_home">
+                <ng-include src="'templates/app/pages/customer-home.html'"></ng-include>
+            </div>
         </div>
 
     </div>

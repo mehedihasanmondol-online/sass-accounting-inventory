@@ -8,7 +8,7 @@ app.register.controller("profile",['$scope','$http','$rootScope','service','$loc
             $scope.user = data;
             // reformat joining date for date picker
             let joining_date = $scope.user.joining_date;
-            let split = joining_date.split(" ");
+            let split = joining_date || "0000-00-00 00:00:00".split(" ");
             let date = split[0];
             $scope.user.joining_date = date;
             $scope.user_type = Models.id_type_name($scope.user.user_id,$rootScope);

@@ -7,10 +7,10 @@ var app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 
 /// url key for find location / keyword like /home and page is html file for which is content of this page
 var urls = {
-    home:{"url":"/","page":"home","controllers":["home","data-table"]},
+    home:{"url":"/","page":"home","controllers":["home","data-table",'customer-home']},
     test:{"url":"/test","page":"test"},
-    home2:{"url":"/home","page":"home","controllers":["home","data-table"]},
-    home3:{"url":"/index","page":"home","controllers":["home","data-table"]},
+    home2:{"url":"/home","page":"home","controllers":["home","data-table",'customer-home']},
+    home3:{"url":"/index","page":"home","controllers":["home","data-table",'customer-home']},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
     undefined_branch:{"url":"/branch-error","page":"branch-error"},
@@ -771,6 +771,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
     $scope.basic_info_init = function(){
         $("#sidebar_main,#header_main,.message-box").removeClass("uk-hidden-small");
         $("#page_content").removeClass("left-margin-remove-small");
+        $(".menu_section").addClass("uk-hidden");
         /// When default information available asynchronously
         // Models.estimate_storage(function (space) {
         //     Models.smart_informer(1,"Net storage is "+space+" MB");
@@ -782,9 +783,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 
             let basic_info = data;
+            $rootScope.logged_user_type = Models.logged_user_type($rootScope);
             let logged_user_id = basic_info.logged_user_id;
             if (logged_user_id !== undefined){
-                $(".sidebar_actions").removeClass("uk-hidden");
+                if ($rootScope.logged_user_type !== 'customer'){
+                    $(".sidebar_actions").removeClass("uk-hidden");
+                }
+
             }
             // branch selectize for switch branch for admin/system designer/employee
             $scope.deactive_branch = function(instance){
@@ -808,81 +813,88 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
             $(".branch-selectize").attr("data-default-value",basic_info.logged_branch_id);
 
+
             Models.branch_finder($http,$rootScope,{
                 element:".branch-selectize",
                 onInitialize:function (instance) {
-                    this.add_options(instance,data.branches);
-                    $(document).on("click",".return-normal",function () {
-                        Models.request_sender($http,"other","deactivate_branch",function (response) {
-                            if (response.status){
-                                $scope.deactive_branch(instance);
-                            }
-                        })
-                    });
-
-                    let logged_branch_id = basic_info.logged_branch_id;
-
-                    if (logged_branch_id !== undefined){
-                        instance.setValue(logged_branch_id,"silent");
-                        $timeout(function () {
-                            if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-                                $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
-                            }
-
+                    if ($rootScope.logged_user_type !== 'customer' && $rootScope.logged_user_type){
+                        this.add_options(instance,data.branches);
+                        $(document).on("click",".return-normal",function () {
+                            Models.request_sender($http,"other","deactivate_branch",function (response) {
+                                if (response.status){
+                                    $scope.deactive_branch(instance);
+                                }
+                            })
                         });
 
-                    }
-                    else{
-                        let last_activate_branch = basic_info.last_activate_branch;
-                        instance.setValue(last_activate_branch);
-                    }
-                },
-                onChange:function (value,instance) {
-                    if ($rootScope.basic_info.logged_branch_id !== value){
-                        if (value !== ""){
-                            Models.request_sender($http,"other","activate_branch",function (response) {
-                                if (response.status){
-                                    if (response.basic_info !== undefined){
-                                        $rootScope.basic_info = response.basic_info;
+                        let logged_branch_id = basic_info.logged_branch_id;
 
-                                    }
-                                    else{
-                                        Models.notify("Basic info not found when activate branch");
-                                    }
-
-                                    if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-                                        $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
-                                    }
-                                    let page_name = Models.page_name($location);
-                                    if (page_name === "branch-error") {
-                                        $rootScope.previous_page();
-                                    }
-                                    else{
-                                        $route.reload();
-                                    }
-
-                                    /// empty before branch wise data
-                                    $rootScope.document_save_items = [];
-                                    $rootScope.bank_cashes = undefined;
-
+                        if (logged_branch_id !== undefined){
+                            instance.setValue(logged_branch_id,"silent");
+                            $timeout(function () {
+                                if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                                    $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
                                 }
-                                else{
-                                    Models.notify("Activate failed");
-                                }
-                            },["'"+value+"'"]);
-                        }
-                        else{
-                            $scope.$applyAsync(function () {
-                                $scope.deactive_branch(instance);
+
                             });
 
                         }
-                    }
-                    else{
-                        if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
-                            $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
+                        else{
+                            let last_activate_branch = basic_info.last_activate_branch;
+                            instance.setValue(last_activate_branch);
                         }
                     }
+
+                },
+                onChange:function (value,instance) {
+                    if ($rootScope.logged_user_type !== 'customer'){
+                        if ($rootScope.basic_info.logged_branch_id !== value){
+                            if (value !== ""){
+                                Models.request_sender($http,"other","activate_branch",function (response) {
+                                    if (response.status){
+                                        if (response.basic_info !== undefined){
+                                            $rootScope.basic_info = response.basic_info;
+
+                                        }
+                                        else{
+                                            Models.notify("Basic info not found when activate branch");
+                                        }
+
+                                        if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                                            $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
+                                        }
+                                        let page_name = Models.page_name($location);
+                                        if (page_name === "branch-error") {
+                                            $rootScope.previous_page();
+                                        }
+                                        else{
+                                            $route.reload();
+                                        }
+
+                                        /// empty before branch wise data
+                                        $rootScope.document_save_items = [];
+                                        $rootScope.bank_cashes = undefined;
+
+                                    }
+                                    else{
+                                        Models.notify("Activate failed");
+                                    }
+                                },["'"+value+"'"]);
+                            }
+                            else{
+                                $scope.$applyAsync(function () {
+                                    $scope.deactive_branch(instance);
+                                });
+
+                            }
+                        }
+                        else{
+                            if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                                $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
+                            }
+                        }
+                    }
+
 
 
 
@@ -894,7 +906,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
             // let db_config = Models.db_init($rootScope.basic_info.tables_schema);
-            $rootScope.logged_user_type = Models.logged_user_type($rootScope);
+
             // Get main menus data and initiate main menu
             $scope.menu_init = function(){
                 if ($rootScope.basic_info!== undefined){
@@ -903,6 +915,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         $timeout(function () {
                             Models.active_menu($location);
                             altair_main_sidebar.init();
+                            $(".menu_section").removeClass("uk-hidden");
                             if (Models.offline_switch)
                             {
                                 if(navigator.onLine){

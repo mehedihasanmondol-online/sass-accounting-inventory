@@ -136,10 +136,10 @@ class Login
                             $device->update_properties($user_id);
                             if (!$device->id){
 
-                                if ($this->assistant->client->logged_user_type() != 'system_designer'){
+                                if ($this->assistant->client->logged_user_type() == 'admin'){
                                     $assigned_devices = $device->get_devices($user_id);
                                     ///suspend maximum devices connected
-                                    if (count($assigned_devices) >= $user_info['maximum_device_allow']){
+                                    if (count($assigned_devices) >= ($user_info['maximum_device_allow'] ?? 0)){
                                         (new Admin($this->assistant->crud->connection))->active_status_update(0,$user_id);
                                         (new Profile($this->assistant->crud->connection))->active_status_update(0,$user_id);
 

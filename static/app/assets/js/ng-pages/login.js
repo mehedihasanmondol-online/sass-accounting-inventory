@@ -73,19 +73,30 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
 
                 }
 
-                let branch_selectize = $(".branch-selectize").get(0).selectize;
-                let available_branches = $rootScope.basic_info.branches;
-                branch_selectize.clear("silent");
-                branch_selectize.clearOptions();
+                if ($rootScope.logged_user_type !== 'customer'){
+                    let branch_selectize = $(".branch-selectize").get(0).selectize;
+                    let available_branches = $rootScope.basic_info.branches;
+                    branch_selectize.clear("silent");
+                    branch_selectize.clearOptions();
 
-                for (let branch of available_branches){
-                    branch.label = branch.name;
-                    branch.value = branch.branch_id;
-                    branch_selectize.addOption(branch);
+                    for (let branch of available_branches){
+                        branch.label = branch.name;
+                        branch.value = branch.branch_id;
+                        branch_selectize.addOption(branch);
+                    }
+                    let last_active_branch = $rootScope.basic_info.last_activate_branch;
+                    branch_selectize.setValue(last_active_branch);
                 }
-                let last_active_branch = $rootScope.basic_info.last_activate_branch;
-                branch_selectize.setValue(last_active_branch);
-                $(".sidebar_actions").removeClass("uk-hidden");
+
+
+                if ($rootScope.logged_user_type !== 'customer'){
+                    $(".sidebar_actions").removeClass("uk-hidden");
+                }
+                else{
+                    $(".sidebar_actions").addClass("uk-hidden");
+                }
+
+
 
                 elements.removeClass("uk-hidden");
                 page_content.attr("id","page_content");
@@ -99,15 +110,6 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
 
 
                 altair_main_sidebar.init();
-                $timeout(function () {
-                    let offline_settings = Models.user_setting_by_key("offline",$rootScope);
-                    if (offline_settings && Models.connection && Models.offline_switch){
-                        ///if logged user available then preparing offline notice on
-                        if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-                            Models.main_header_status(1, "Preparing for offline mode...");
-                        }
-                    }
-                });
 
 
             }

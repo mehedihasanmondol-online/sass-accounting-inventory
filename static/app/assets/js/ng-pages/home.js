@@ -3,6 +3,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
     $scope.loading = true;
     $scope.load_status = 0;
     $scope.page_permission = 1;
+    $scope.customer_home = 0;
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
@@ -70,7 +71,13 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                         $scope.loading = 0;
                         $scope.load_status = 1;
                         $scope.page_permission = 0;
+
+                        if (Models.logged_user_type($rootScope) === 'customer'){
+                            $scope.customer_home = 1;
+
+                        }
                     }
+
 
                 }
             });
