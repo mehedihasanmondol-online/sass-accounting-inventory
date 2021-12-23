@@ -111,7 +111,7 @@ app.register.controller("voucher_accounts_mask",['$scope','$http','$rootScope','
 
                 $scope.user_accounts_submit = function () {
                     let other_data = {
-                        form_name:".document-element-form"
+                        form_name:".voucher-document-element-form"
                     };
 
                     Models.request_sender($http,'update',"save_accounts_report_template",function (data) {
