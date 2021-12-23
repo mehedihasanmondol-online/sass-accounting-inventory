@@ -377,7 +377,8 @@ altair_documents  = {
                         $("select.receipt-item-finder").each(function () {
                             let instance = Models.get_selectize_instance(this);
                             if (instance){
-                                let options = Models.get_list_from_selectize(instance);
+                                let key_name = instance.custom_options.key_name;
+                                let options = $scope.root[key_name].items;
                                 instance.clearOptions();
                                 instance.custom_options.addOptions(instance,options)
                             }

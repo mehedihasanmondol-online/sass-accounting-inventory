@@ -358,8 +358,11 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
                     name:item_info.name
 
                 };
+
                 if (user_selector_button_show){
-                    instance.addOption(new_option);
+                    if (!item_info.base_on_user) {
+                        instance.addOption(new_option);
+                    }
                 }
                 else{
 
