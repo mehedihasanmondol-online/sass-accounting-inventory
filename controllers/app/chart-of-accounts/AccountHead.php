@@ -188,20 +188,31 @@ class AccountHead
         $debugger->data = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
 
         $user_base_mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_user_accounts");
+        $other_base_mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_other_accounts");
 
         $user_base_account_ids = array();
         foreach ($user_base_mask_list as $item){
             $user_base_account_ids = array_merge($user_base_account_ids,explode(",",$item['accounts_ids']));
         }
+        
+        $other_base_account_ids = array();
+        foreach ($other_base_mask_list as $item){
+            $other_base_account_ids = array_merge($other_base_account_ids,explode(",",$item['accounts_ids']));
+        }
+        
 
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['type'] = $document_type_option;
-            $user_base_tag = 0;
+            $base_on_tag = '';
             if (strlen($array_instance->index_number_in_list($user_base_account_ids,$item['secondary_account_id']))){
-                $user_base_tag = 1;
+                $base_on_tag = 'user';
             }
-            $debugger->data[$index]['base_on_user'] = $user_base_tag;
+            if (strlen($array_instance->index_number_in_list($other_base_account_ids,$item['secondary_account_id']))){
+                $base_on_tag = 'other';
+            }
+            
+            $debugger->data[$index]['base_on'] = $base_on_tag;
         }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);

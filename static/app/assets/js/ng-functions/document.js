@@ -352,7 +352,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
                     label:item_info.name,
                     value:item_info.id,
                     id:item_info.id,
-                    base_on_user:item_info.base_on_user,
+                    base_on:item_info.base_on,
                     grand_parent_name:group_name,
                     parent_name:"",
                     name:item_info.name
@@ -360,13 +360,13 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
                 };
 
                 if (user_selector_button_show){
-                    if (!item_info.base_on_user) {
+                    if (item_info.base_on === 'other') {
                         instance.addOption(new_option);
                     }
                 }
                 else{
 
-                    if (item_info.base_on_user) {
+                    if (item_info.base_on === 'user') {
                         instance.addOption(new_option);
                     }
                 }
