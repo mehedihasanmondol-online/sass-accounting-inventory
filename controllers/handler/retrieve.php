@@ -235,6 +235,15 @@
             return (new Customer())->get_default_customer()->conclusion();
         }
 
+        function get_customer_last_chat(){
+            return (new CustomerConversation())->customer_last_chat(array(
+                "last_id" => $_REQUEST['last_id'] ?? 0,
+                "sender" => $_REQUEST['sender'] ?? '',
+                "receiver" => $_REQUEST['receiver'] ?? '',
+            ),20)->conclusion();
+        }
+
+
         function get_pos_scan_item($keyword){
             $debugger = new Debugger();
             $item_instance = new Item();
@@ -400,6 +409,13 @@
                     "type" => $query_data['type'] ?? '',
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "customer_conversation"){
+                $request_instance = new CustomerConversation();
+                $result = $request_instance->customer_chat_heads(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                ),$limit,$skip)->conclusion();
+            }
+
 
             elseif ($table_name == "vendors"){
                 if ($data_table_request){

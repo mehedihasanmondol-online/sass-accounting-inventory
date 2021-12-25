@@ -141,7 +141,7 @@ altair_chat_alt = {
                 var $chatbox = $(this).closest('.chatbox'),
                     $chatbox_content = $chatbox.find('.chatbox_content'),
                     conversation_template = Handlebars.compile($("#chatbox_conversation").html());
-                    messages_template = Handlebars.compile($("#chatbox_messages").html());
+                messages_template = Handlebars.compile($("#chatbox_messages").html());
 
                 var context = {
                     conversation: [

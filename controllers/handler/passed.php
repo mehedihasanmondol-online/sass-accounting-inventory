@@ -70,6 +70,11 @@
             }
             return $result;
         }
+        function add_customer_conversation_message(){
+            return (new CustomerConversation())->add()->conclusion();
+
+        }
+
 
         function add_item_to_branch_multiple(){
             return (new ItemEnrollment())->multiple_enrollment()->conclusion();
@@ -79,6 +84,7 @@
             return (new ImportItem())->add()->conclusion();
 
         }
+
 
         function import_chart_of_accounts(){
             return (new ImportAccountsRequirement())->import()->conclusion();
