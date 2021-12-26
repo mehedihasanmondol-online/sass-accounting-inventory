@@ -216,6 +216,7 @@ class CustomerConversation
                 //save message
                 $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
+                $debugger_instance->add_property('file',$this->file);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -262,6 +263,12 @@ class CustomerConversation
             'receiver'                  => 'required',
             'message_category'                  => 'required',
         ];
+
+        if (isset($_FILES['image'])){
+            if ($_FILES['image']['name']){
+                unset($rules['message']);
+            }
+        }
 
         $validation = $validation_instance->validate($rules);
 

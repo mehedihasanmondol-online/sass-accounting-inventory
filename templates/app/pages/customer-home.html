@@ -15,12 +15,24 @@
 
                             </div>
                             <form class="chat_submit_box" id="chat_submit_box" data-ng-submit="chat.send_message()">
+
                                 <div class="uk-input-group">
-                                    <input ng-model="input_text" type="text" class="md-input" name="submit_message" id="submit_message" placeholder="Send message">
                                     <span class="uk-input-group-addon">
-                                                <a href="#"><i class="material-icons md-24">&#xE163;</i></a>
-                                            </span>
+                                        <label for="message_image">
+                                            <i class="material-icons md-24 cursor-pointer">image</i>
+                                        </label>
+                                        <input class="uk-hidden" id="message_image" type="file" accept="image/*" name="image"/>
+                                    </span>
+
+                                    <div class="uk-input-group">
+                                        <input ng-model="input_text" type="text" class="md-input" name="submit_message" id="submit_message" placeholder="Send message">
+                                        <span class="uk-input-group-addon">
+                                            <button class="transparent-button"><i class="material-icons md-24 md-icon">&#xE163;</i></button>
+                                        </span>
+                                    </div>
+
                                 </div>
+
                             </form>
                         </div>
                     </div>
@@ -69,7 +81,13 @@
             {{#each messages }}
 
             <li data-id="{{id}}">
-                {{ text }}
+                {{#ifCond file '!==' '' }}
+                <div href="{{file}}" data-uk-lightbox="{group:'gallery'}">
+                    <a href="#"><img src="{{file}}" style="height: 150px;"></a>
+                </div>
+                {{/ifCond}}
+                <span class="uk-display-block">{{ text }}</span>
+
                 <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
             </li>
             {{/each}}
@@ -87,7 +105,13 @@
     {{#each messages }}
 
     <li data-id="{{id}}">
-        {{ text }}
+        {{#ifCond file '!==' '' }}
+        <div href="{{file}}" data-uk-lightbox="{group:'gallery'}">
+            <a href="#"><img src="{{file}}" style="height: 150px;"></a>
+        </div>
+
+        {{/ifCond}}
+        <span class="uk-display-block">{{ text }}</span>
         <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
     </li>
 

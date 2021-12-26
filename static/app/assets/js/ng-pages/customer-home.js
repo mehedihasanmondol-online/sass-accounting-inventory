@@ -2,6 +2,7 @@
 app.register.controller("customer_home",['$scope','$http','$rootScope','service','$location','$route','$timeout',function ($scope,$http,$rootScope,service,$location,$route,$timeout) {
     $rootScope.document_switch = true;
     $scope.input_text = "";
+    $scope.file = "";
     $scope.logged_user_id = "";
     $scope.chat_heading = "";
     $scope.peer = "";
@@ -101,7 +102,6 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         let timestamp = $(this).attr("data-time-stamp");
                                         $(this).text(moment(timestamp).fromNow());
                                     });
-                                    console.log($(".chat_message_time:visible").length);
                                 },60000);
 
                                 Models.intervals.push({
@@ -120,16 +120,41 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             get_last_message_id:function(){
                                 return this.get_last_message_element().attr("data-id") || 0;
                             },
+                            read_file:function() {
+                                let input = document.getElementById('message_image');
+                                if (input.files && input.files[0]) {
+                                    var reader = new FileReader();
+
+                                    reader.onload = function (e) {
+                                        $scope.file = e.target.result;
+                                        $scope.chat.send_message();
+
+                                    };
+
+                                    reader.readAsDataURL(input.files[0]);
+                                }
+                            },
 
                             send_message:function () {
-                                if($scope.input_text !== '') {
+                                if($scope.input_text !== '' || $scope.file !== '' ) {
+
                                     this.append_new_message();
+                                    let last_message_element = this.get_last_message_element();
                                     Models.request_sender($http,"post","add_customer_conversation_message",function (response) {
                                         if (response.status){
                                             $scope.input_text = "";
+                                            $scope.file = "";
+                                            document.getElementById('message_image').value = '';
+                                            if (response.file !== ''){
+                                                last_message_element.find("div[data-uk-lightbox]").attr('href',response.file);
+                                            }
+                                            last_message_element.attr('data-id',response.id);
+
+
 
                                         }
                                     },[],{
+                                        form_name:".chat_submit_box",
                                         data:{
                                             message:$scope.input_text,
                                             sender:$scope.logged_user_id,
@@ -170,6 +195,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                                     timestamp:moment().format("YYYY-MM-DD HH:mm:ss"),
                                                     text: $scope.input_text,
                                                     id: Number($scope.chat.get_last_message_id()) + 1,
+                                                    file:$scope.file
                                                 }
                                             ],
                                             avatar:Models.logged_user($rootScope).image
@@ -241,6 +267,9 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                                 }
                                 this.time_ago_load_on();
+                                document.getElementById('message_image').onchange = function () {
+                                    $scope.chat.read_file();
+                                }
                             }
                         };
 
