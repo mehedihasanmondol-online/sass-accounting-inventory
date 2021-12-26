@@ -153,7 +153,6 @@ class CustomerConversation
             $message = array(
                 "id" => $item['id'],
                 "text" => $item['message'],
-                "time" => $this->assistant->time->time_elapsed_string($item['time']),
                 "timestamp" => $item['time'],
                 "file" => $item['file']
             );

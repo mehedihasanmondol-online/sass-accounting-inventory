@@ -5,7 +5,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
     $scope.logged_user_id = "";
     $scope.chat_heading = "";
     $scope.peer = "";
-    console.log(moment("2021-12-26 13:01:20").fromNow());
+
     Models.css_load('static/app/assets/css/pages/customer-home.css',function () {
         Models.handlebars_resource(function () {
             Models.script_load("static/app/assets/js/pages/page_chat.js",function () {
@@ -59,7 +59,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             $scope.next_load = 1;
                             $scope.load_data(function (data) {
                                 call_back(data);
-                            })
+                            });
                         };
 
                         altair_md.list_outside(function () {
@@ -80,6 +80,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                         $scope.chat = {
                             new_message_interval:null,
+                            time_ago_interval:null,
                             new_message_load_on:function(){
                                 this.new_message_interval = setInterval(function () {
                                     $scope.chat.get_last_message($scope.chat.get_last_message_id());
@@ -94,6 +95,25 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             new_message_load_off:function(){
                                 clearInterval(this.new_message_interval);
                             },
+                            time_ago_load_on:function(){
+                                this.time_ago_interval = setInterval(function () {
+                                    $(".chat_message_time:visible").each(function () {
+                                        let timestamp = $(this).attr("data-time-stamp");
+                                        $(this).text(moment(timestamp).fromNow());
+                                    });
+                                    console.log($(".chat_message_time:visible").length);
+                                },60000);
+
+                                Models.intervals.push({
+                                    key:"customer_support_time_ago_message",
+                                    id:this.time_ago_interval
+                                });
+
+                            },
+                            time_ago_load_off:function(){
+                                clearInterval(this.time_ago_interval);
+                            },
+                            
                             get_last_message_element:function(){
                                 return $chatbox_content.children('.chat_message_wrapper:last-child').children('ul').find("li:last-child");
                             },
@@ -122,7 +142,6 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             get_last_message:function(last_id=0,callback=function () {}){
                                 let that = this;
                                 Models.request_sender($http,"get","get_customer_last_chat",function (response) {
-                                    console.log(response);
                                     if (response.status){
                                         if (response.data.length){
                                             that.append_new_message(response.data);
@@ -148,6 +167,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                             messages: [
                                                 {
                                                     time:"just now",
+                                                    timestamp:moment().format("YYYY-MM-DD HH:mm:ss"),
                                                     text: $scope.input_text,
                                                     id: Number($scope.chat.get_last_message_id()) + 1,
                                                 }
@@ -159,6 +179,11 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                                 if (conversation_context.length) {
                                     context.conversation = conversation_context;
+                                    for (let item of context.conversation){
+                                        for (let message_item of item.messages){
+                                            message_item.time = moment(message_item.timestamp).fromNow();
+                                        }
+                                    }
                                 }
 
 
@@ -199,7 +224,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 $scope.chat_heading = chat_heading;
                                 $(".chatbox_content").empty();
                                 this.new_message_load_off();
-                                
+
                                 this.get_last_message(0,function () {
                                     $scope.chat.new_message_load_on();
                                 });
@@ -215,6 +240,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                     $(".chatbox_content").html(Models.compiler(empty_template,{}));
 
                                 }
+                                this.time_ago_load_on();
                             }
                         };
 

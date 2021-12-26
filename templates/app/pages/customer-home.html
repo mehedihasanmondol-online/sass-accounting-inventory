@@ -70,7 +70,7 @@
 
             <li data-id="{{id}}">
                 {{ text }}
-                <span class="chat_message_time">{{time}}</span>
+                <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
             </li>
             {{/each}}
             {{/if}}
@@ -88,7 +88,7 @@
 
     <li data-id="{{id}}">
         {{ text }}
-        <span class="chat_message_time">{{time}}</span>
+        <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
     </li>
 
     {{/each}}
