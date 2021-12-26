@@ -238,9 +238,8 @@
         function get_customer_last_chat(){
             return (new CustomerConversation())->customer_last_chat(array(
                 "last_id" => $_REQUEST['last_id'] ?? 0,
-                "sender" => $_REQUEST['sender'] ?? '',
-                "receiver" => $_REQUEST['receiver'] ?? '',
-            ),20)->conclusion();
+                "peer" => $_REQUEST['peer'] ?? '',
+            ),50)->conclusion();
         }
 
 
@@ -410,10 +409,19 @@
                 ),$limit,$skip)->conclusion();
             }
             elseif ($table_name == "customer_conversation"){
+                $support = $query_data['support'] ?? false;
                 $request_instance = new CustomerConversation();
-                $result = $request_instance->customer_chat_heads(array(
-                    "search_keyword" => $query_data['search_keyword'] ?? '',
-                ),$limit,$skip)->conclusion();
+                if ($support){
+                    $result = $request_instance->support_chat_heads(array(
+                        "search_keyword" => $query_data['search_keyword'] ?? '',
+                    ),$limit,$skip)->conclusion();
+                }
+                else{
+                    $result = $request_instance->customer_chat_heads(array(
+                        "search_keyword" => $query_data['search_keyword'] ?? '',
+                    ),$limit,$skip)->conclusion();
+                }
+
             }
 
 

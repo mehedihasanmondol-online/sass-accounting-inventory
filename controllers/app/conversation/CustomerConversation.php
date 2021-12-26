@@ -63,37 +63,83 @@ class CustomerConversation
         return $debugger;
 
     }
+    public function support_chat_heads($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+
+        $multiple_result = true;
+
+
+        $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\SupportConversationChatHeadListView());
+
+        $logged_user_id = $this->assistant->client->logged_user_id();
+        $sql = "left join profiles on profiles.user_id = customers.user_id 
+        left join customer_conversation on customer_conversation.receiver = customers.user_id and customer_conversation.sender = '$logged_user_id' 
+        where customers.active != :delete  ";
+
+        $data = array(
+            ":delete" => 2,
+        );
+        if ($search_keyword){
+            $sql .= " and 
+            ( 
+            profiles.name like :customer_name 
+            )
+            ";
+            $data = array_merge($data,array(
+                ":customer_name" => "%$search_keyword%",
+            ));
+        }
+
+
+        if ($limit){
+            $sql .= " group by customers.user_id order by customer_conversation.time desc  limit $skip,$limit ";
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,$multiple_result);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function customer_last_chat($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $last_id = $requirement['last_id'] ?? 0;
-        $receiver = $requirement['receiver'] ?? '';
-        $sender = $requirement['sender'] ?? '';
+        $peer = $requirement['peer'] ?? '';
+        $sender = $this->assistant->client->logged_user_id();
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatLastView());
 
         $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
         where customer_conversation.active != :delete and customer_conversation.id > :last_id and 
         (
-        (customer_conversation.sender = :incoming_sender  and customer_conversation.receiver = :incoming_receiver) 
+        (customer_conversation.sender = :incoming_sender  and customer_conversation.receiver = :incoming_peer) 
         or 
-        (customer_conversation.sender = :outgoing_sender  and customer_conversation.receiver = :outgoing_receiver)
+        (customer_conversation.sender = :outgoing_sender  and customer_conversation.receiver = :outgoing_peer)
         ) ";
 
         $data = array(
             ":delete" => 2,
             ":last_id" => $last_id,
             ":incoming_sender" => $sender,
-            ":incoming_receiver" => $receiver,
-            ":outgoing_sender" => $receiver,
-            ":outgoing_receiver" => $sender,
+            ":incoming_peer" => $peer,
+            ":outgoing_sender" => $peer,
+            ":outgoing_peer" => $sender,
 
         );
 
         if ($limit){
-            $sql .= " order by customer_conversation.time asc  limit $skip,$limit ";
+            $sql .= " order by customer_conversation.time desc  limit $skip,$limit ";
         }
 
         $debugger->data = $this->assistant->crud->retriever("customer_conversation",$columns,$sql,$data,true);
+
+        array_multisort(array_column($debugger->data, 'time'), SORT_ASC, $debugger->data);
 
 
         $logged_user_id = $this->assistant->client->logged_user_id();
@@ -105,8 +151,10 @@ class CustomerConversation
 
             $own = $logged_user_id == $item['sender'] ? true : false;
             $message = array(
+                "id" => $item['id'],
                 "text" => $item['message'],
                 "time" => $this->assistant->time->time_elapsed_string($item['time']),
+                "timestamp" => $item['time'],
                 "file" => $item['file']
             );
 

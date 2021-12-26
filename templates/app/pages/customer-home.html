@@ -11,7 +11,7 @@
                     </div>
                     <div class="md-card-content padding-reset ">
                         <div class="chat_box_wrapper">
-                            <div class="chat_box touchscroll chat_box_colors_a chatbox_content" id="chat">
+                            <div class="chat_box touchscroll chat_box_colors_a chatbox_content" id="chat" data-active-peer-id="">
 
                             </div>
                             <form class="chat_submit_box" id="chat_submit_box" data-ng-submit="chat.send_message()">
@@ -29,7 +29,7 @@
             <div class="uk-width-large-3-10 uk-visible-large">
                 <div class="md-list-outside-wrapper">
                     <ul class="md-list md-list-addon md-list-outside" id="chat_user_list">
-                        <li class="cursor-pointer" ng-repeat="row in rows" data-ng-click="chat.open_chat_head( ((row.sender)) , ((row.title)) )">
+                        <li class="cursor-pointer" ng-repeat="row in rows" data-ng-click="chat.open_chat_head( ((row.peer)) , ((row.title)) )">
                             <div class="md-list-addon-element">
                                 <span class="element-status element-status-danger"></span>
                                 <img class="md-user-image md-list-addon-avatar" ng-src="((row.avatar))" alt=""/>
@@ -68,7 +68,7 @@
             {{#if messages }}
             {{#each messages }}
 
-            <li>
+            <li data-id="{{id}}">
                 {{ text }}
                 <span class="chat_message_time">{{time}}</span>
             </li>
@@ -86,7 +86,7 @@
     {{#if messages }}
     {{#each messages }}
 
-    <li>
+    <li data-id="{{id}}">
         {{ text }}
         <span class="chat_message_time">{{time}}</span>
     </li>

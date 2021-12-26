@@ -11,6 +11,7 @@ var urls = {
     test:{"url":"/test","page":"test"},
     home2:{"url":"/home","page":"home","controllers":["home","data-table",'customer-home']},
     home3:{"url":"/index","page":"home","controllers":["home","data-table",'customer-home']},
+    customer_support:{"url":"/customer-support","page":"customer-support","controllers":['customer-support','customer-home']},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
     undefined_branch:{"url":"/branch-error","page":"branch-error"},

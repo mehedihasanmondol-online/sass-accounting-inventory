@@ -1705,7 +1705,7 @@ Models.retrieve_data = function ($http, collection_name, query,call_back,option=
     })
 };
 
-Models.request_sender = function ($http,type,function_name,call_back,parameteres = [],other_feature={},$scope=null) {
+Models.request_sender = function ($http,type,function_name,call_back,parameteres = [],other_feature={},$scope=null,loading=true) {
     // let query = JSON.stringify(hidden_data);
     let options = {
         form_name:"",
@@ -1758,7 +1758,7 @@ Models.request_sender = function ($http,type,function_name,call_back,parameteres
         // console.log(execution_time);
 
         call_back(response,status);
-    },true,"request",true,$scope);
+    },loading,"request",true,$scope);
 };
 
 

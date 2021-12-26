@@ -1433,6 +1433,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         function table_load_off(){
                                             clearInterval(table_load_interval);
                                         }
+
                                         table_load_on();
                                         $("#page_content").on("mouseover",".documents-flow-table #page_content_inner",function () {
 

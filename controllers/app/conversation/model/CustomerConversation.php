@@ -55,26 +55,42 @@ class CustomerConversationView extends CustomerConversation {
 class CustomerConversationChatHeadListView extends CustomerConversation {
     public $system_avatar = "";
     public $avatar = "fdfdf";
+    public $peer = "customer_conversation.sender as peer";
     public function __construct()
     {
         $this->title = "customer_conversation.title";
         $this->time = "customer_conversation.time";
-        $this->sender = "customer_conversation.sender";
         $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
 
     }
 }
+
+class SupportConversationChatHeadListView extends CustomerConversation {
+    public $system_avatar = "";
+    public $avatar = "";
+    public $peer = "customers.user_id as peer";
+    public function __construct()
+    {
+        $this->title = "profiles.name as title";
+        $this->time = "customer_conversation.time";
+        $this->avatar = "profiles.image as avatar";
+
+    }
+}
+
 
 class CustomerConversationChatLastView extends CustomerConversation {
     public $system_avatar = "";
     public $avatar = "fdfdf";
     public function __construct()
     {
+        $this->id = "customer_conversation.id";
         $this->message = "customer_conversation.message";
         $this->seen = "customer_conversation.seen";
         $this->file = "customer_conversation.file";
         $this->time = "customer_conversation.time";
         $this->sender = "customer_conversation.sender";
+        $this->receiver = "customer_conversation.receiver";
         $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
 
     }
