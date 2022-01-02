@@ -55,11 +55,12 @@ class CustomerConversationView extends CustomerConversation {
 class CustomerConversationChatHeadListView extends CustomerConversation {
     public $system_avatar = "";
     public $avatar = "fdfdf";
-    public $peer = "customer_conversation.sender as peer";
+    public $peer = "profiles.user_id as peer";
+    public $last_time = "(select max(s_con.time) as last_time from customer_conversation as s_con where (s_con.sender = profiles.user_id or s_con.receiver = profiles.user_id) ) as last_time";
+
     public function __construct()
     {
         $this->title = "customer_conversation.title";
-        $this->time = "customer_conversation.time";
         $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
 
     }
@@ -69,10 +70,10 @@ class SupportConversationChatHeadListView extends CustomerConversation {
     public $system_avatar = "";
     public $avatar = "";
     public $peer = "customers.user_id as peer";
+    public $last_time = "(select max(s_con.time) as last_time from customer_conversation as s_con where (s_con.sender = customers.user_id or s_con.receiver = customers.user_id) ) as last_time";
     public function __construct()
     {
         $this->title = "profiles.name as title";
-        $this->time = "customer_conversation.time";
         $this->avatar = "profiles.image as avatar";
 
     }

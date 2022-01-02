@@ -26,16 +26,34 @@ class CustomerConversation
 
         $multiple_result = true;
 
+        $logged_user_id = $this->assistant->client->logged_user_id();
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatHeadListView());
 
-        $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
-        where customer_conversation.active != :delete and customer_conversation.receiver = :receiver ";
+        $sql = "left join customers on profiles.user_id = customers.user_id 
+        left join customer_conversation on 
+        (
+        (customer_conversation.receiver = profiles.user_id and customer_conversation.sender = '$logged_user_id') 
+        or 
+        (customer_conversation.sender = profiles.user_id and customer_conversation.receiver = '$logged_user_id') 
+        )
+        
+        where customer_conversation.active != :delete 
+        and 
+        (customer_conversation.receiver = :receiver or customer_conversation.sender = :sender) 
+        and 
+        (profiles.user_id like :admin or profiles.user_id like :system_designer) 
+         ";
+
 
         $data = array(
             ":delete" => 2,
             ":receiver" => $this->assistant->client->logged_user_id(),
+            ":sender" => $this->assistant->client->logged_user_id(),
+            ":admin" => (new IdInformation())->id_type("admin")."%",
+            ":system_designer" => (new IdInformation())->id_type("system_designer")."%",
         );
+
         if ($search_keyword){
             $sql .= " and 
             ( 
@@ -52,10 +70,12 @@ class CustomerConversation
             $sql .= " group by customer_conversation.title,customer_conversation.sender order by customer_conversation.time desc  limit $skip,$limit ";
         }
 
-        $debugger->data = $this->assistant->crud->retriever("customer_conversation",$columns,$sql,$data,$multiple_result);
+        $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$data,$multiple_result);
+
+        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
 
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
 
         }
 
@@ -74,7 +94,13 @@ class CustomerConversation
 
         $logged_user_id = $this->assistant->client->logged_user_id();
         $sql = "left join profiles on profiles.user_id = customers.user_id 
-        left join customer_conversation on customer_conversation.receiver = customers.user_id and customer_conversation.sender = '$logged_user_id' 
+        left join customer_conversation on 
+        (
+        (customer_conversation.receiver = customers.user_id and customer_conversation.sender = '$logged_user_id') 
+        or 
+        (customer_conversation.sender = customers.user_id and customer_conversation.receiver = '$logged_user_id') 
+        
+        )
         where customers.active != :delete  ";
 
         $data = array(
@@ -97,8 +123,10 @@ class CustomerConversation
         }
 
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,$multiple_result);
+        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
+
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
 
         }
 
