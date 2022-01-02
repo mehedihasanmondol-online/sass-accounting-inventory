@@ -33,6 +33,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item name"
                                 },
                                 {
+                                    label:"rack",
+                                    name:"Rack"
+                                },
+
+                                {
                                     label:"brand",
                                     name:"Brand name"
                                 },

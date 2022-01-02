@@ -33,7 +33,7 @@ class Setting
     public $assigned = 0;
     public $pos = 0;
     public $app_active_status = 0;
-    public $invoice_optional_inputs = 0;
+    public $invoice_optional_inputs = array();
 
     public $file = "";
 
@@ -50,7 +50,7 @@ class Setting
 
         $this->invoice_optional_inputs = array(
             "vat" => "item", // invoice,item
-            "vat_switch" => 0
+            "vat_switch" => 0,
         );
 
 

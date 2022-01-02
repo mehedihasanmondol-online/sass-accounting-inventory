@@ -41,6 +41,7 @@ class SaleItem
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join tags as rack_tag on rack_tag.id = items.rack_id and rack_tag.active = '1' 
         left join item_units on item_units.id = invoice_sale_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join documents on documents.document_id = invoice_sale_items.document_id 

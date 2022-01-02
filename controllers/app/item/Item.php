@@ -40,6 +40,7 @@ class Item
         left join tags as brand_tag on brand_tag.id = items.brand_id   
         left join tags as group_tag on group_tag.id = items.group_id   
         left join tags as category_tag on category_tag.id = items.category_id   
+        left join tags as rack_tag on rack_tag.id = items.rack_id   
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id    
         where items.item_id = :item_id";
         $data = array(
@@ -206,6 +207,7 @@ class Item
         $data_table = new DataTable("items");
         try{
             $data_table->column_update("brand","brand_tag.tag");
+            $data_table->column_update("rack","rack_tag.tag");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -216,7 +218,10 @@ class Item
         if ($enrolment_data){
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableEnrolmentView());
         }
-        $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id ";
+
+        $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join tags as rack_tag on rack_tag.id = items.rack_id 
+        ";
         if ($enrolment_data){
             $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
         }
@@ -591,6 +596,7 @@ class Item
             'group_id' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
+            'rack_id' => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
@@ -683,6 +689,7 @@ class Item
         $this->promotion_category = $_REQUEST['promotion_category'] ?? $this->promotion_category;
         $this->name = $_REQUEST['item_name'] ?? $this->name;
         $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
+        $this->rack_id = $_REQUEST['rack_id'] ?? $this->rack_id;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;

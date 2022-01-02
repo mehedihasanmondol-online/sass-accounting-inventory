@@ -383,6 +383,16 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                     },options);
 
+                                    options = {
+                                        type:"item_rack",
+                                        class_name:".rack-chooser",
+                                        default_value: $scope.item.rack_id
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
+
                                     setTimeout(function() {
                                         // reinitialize uikit margin
                                         altair_uikit.reinitialize_grid_margin();

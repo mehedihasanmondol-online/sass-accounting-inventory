@@ -79,6 +79,7 @@ class SaleItemView extends SaleItem {
 
 class SaleItemDocumentView extends SaleItem {
     public $brand = "brand_tag.tag as brand";
+    public $rack = "case when rack_tag.id is null then 'Uncategorized' else rack_tag.tag end as rack";
     public $unit_name = "item_units.unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
