@@ -242,6 +242,11 @@
             ),50)->conclusion();
         }
 
+        function check_new_messages(){
+            return (new CustomerConversation())->check_new_messages()->conclusion();
+        }
+
+
 
         function get_pos_scan_item($keyword){
             $debugger = new Debugger();

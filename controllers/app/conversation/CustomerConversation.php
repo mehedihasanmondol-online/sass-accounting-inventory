@@ -22,6 +22,7 @@ class CustomerConversation
 
     public function customer_chat_heads($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
+
         $search_keyword = $requirement['search_keyword'] ?? '';
 
         $multiple_result = true;
@@ -30,7 +31,7 @@ class CustomerConversation
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatHeadListView());
 
-        $sql = "left join customers on profiles.user_id = customers.user_id 
+        $sql = "
         left join customer_conversation on 
         (
         (customer_conversation.receiver = profiles.user_id and customer_conversation.sender = '$logged_user_id') 
@@ -39,8 +40,7 @@ class CustomerConversation
         )
         
         where customer_conversation.active != :delete 
-        and 
-        (customer_conversation.receiver = :receiver or customer_conversation.sender = :sender) 
+        
         and 
         (profiles.user_id like :admin or profiles.user_id like :system_designer) 
          ";
@@ -48,8 +48,6 @@ class CustomerConversation
 
         $data = array(
             ":delete" => 2,
-            ":receiver" => $this->assistant->client->logged_user_id(),
-            ":sender" => $this->assistant->client->logged_user_id(),
             ":admin" => (new IdInformation())->id_type("admin")."%",
             ":system_designer" => (new IdInformation())->id_type("system_designer")."%",
         );
@@ -76,8 +74,25 @@ class CustomerConversation
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
+            $debugger->data[$index]['new_messages'] = 0;
 
         }
+
+        $new_messages = $this->check_new_messages();
+        if ($new_messages->data){
+            $array_instance = new ArrayAction();
+            foreach ($new_messages->data as $item){
+                $filter = $array_instance->filter_in_array($debugger->data,array(
+                    "sender" => $item['sender'],
+                    "title" => $item['title']
+                ),true,false,true);
+
+                foreach ($filter as $index => $fitem){
+                    $debugger->data[$index]['new_messages'] = $item['total'];
+                }
+            }
+        }
+
 
         $debugger->status = 1;
         return $debugger;
@@ -211,6 +226,30 @@ class CustomerConversation
         }
 
         $debugger->data = $conversation;
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function check_new_messages(){
+        $debugger = new Debugger();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationNewMessageView());
+
+        $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
+        where customer_conversation.seen = :new and customer_conversation.receiver = :receiver
+         ";
+
+        $data = array(
+            ":new" => 0,
+            ":receiver" => $this->assistant->client->logged_user_id(),
+
+        );
+
+        $sql .= " group by customer_conversation.sender,customer_conversation.title";
+
+        $debugger->data = $this->assistant->crud->retriever("customer_conversation",$columns,$sql,$data,true);
 
         $debugger->status = 1;
         return $debugger;

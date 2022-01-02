@@ -43,31 +43,31 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                         $scope.next_load = 1;
 
                         // initiate common function
-                        $scope.load_data = function(call_back=function () {}){
+                        $scope.load_data = function(call_back=function () {},loading=true){
                             let keyword_input = $("#invoice-filtering");
                             if(keyword_input.length){
                                 $scope.query_data.search_keyword = keyword_input.val();
                             }
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 call_back(data);
-                            });
+                            },function () {},loading);
 
                         };
-                        $scope.document_list_maker = function(call_back=function () {}){
+                        $scope.document_list_maker = function(call_back=function () {},loading=true){
                             $scope.total = 0;
                             $scope.skip = 0;
                             $scope.rows = [];
                             $scope.next_load = 1;
                             $scope.load_data(function (data) {
                                 call_back(data);
-                            });
+                            },loading);
                         };
 
                         altair_md.list_outside(function () {
                             if ($scope.rows.length){
                                 $scope.load_data(function () {
 
-                                })
+                                });
                             }
                         });
                         $scope.document_list_maker(function (data) {
@@ -81,6 +81,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                         $scope.chat = {
                             new_message_interval:null,
+                            chat_head_interval:null,
                             time_ago_interval:null,
                             new_message_load_on:function(){
                                 this.new_message_interval = setInterval(function () {
@@ -96,6 +97,25 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             new_message_load_off:function(){
                                 clearInterval(this.new_message_interval);
                             },
+                            chat_head_load_on:function(){
+                                this.chat_head_interval = setInterval(function () {
+                                    $scope.chat.check_new_messages(function () {
+                                        $scope.document_list_maker(function () {
+
+                                        },false);
+                                    });
+                                },3000);
+
+                                Models.intervals.push({
+                                    key:"chat_head_loader",
+                                    id:this.chat_head_interval
+                                });
+
+                            },
+                            chat_head_load_off:function(){
+                                clearInterval(this.chat_head_interval);
+                            },
+
                             time_ago_load_on:function(){
                                 this.time_ago_interval = setInterval(function () {
                                     $(".chat_message_time:visible").each(function () {
@@ -119,6 +139,15 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             },
                             get_last_message_id:function(){
                                 return this.get_last_message_element().attr("data-id") || 0;
+                            },
+                            check_new_messages:function(call_back=function () {}){
+                                Models.request_sender($http,"get","check_new_messages",function (response) {
+                                    if (response.status){
+                                        if (response.data.length){
+                                            call_back();
+                                        }
+                                    }
+                                },["'"+$scope.logged_user_id+"'"],{},null,false);
                             },
                             read_file:function() {
                                 let input = document.getElementById('message_image');
@@ -267,9 +296,18 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                                 }
                                 this.time_ago_load_on();
+                                this.chat_head_load_on();
                                 document.getElementById('message_image').onchange = function () {
                                     $scope.chat.read_file();
                                 }
+                                $(".customer-conversation .md-list-outside-wrapper").mouseenter(function () {
+                                    $scope.chat.chat_head_load_off();
+                                });
+                                $(".customer-conversation .md-list-outside-wrapper").mouseleave(function () {
+                                    $scope.chat.chat_head_load_on();
+                                });
+
+
                             }
                         };
 

@@ -1614,7 +1614,7 @@ Models.total_counter = function($http, $scope,call_back){
         call_back(response,status);
     });
 };
-Models.request_data_load = function ($http, $scope, $rootScope, $timeout,call_back,not_more_call_back=function () {}) {
+Models.request_data_load = function ($http, $scope, $rootScope, $timeout,call_back,not_more_call_back=function () {},loading=true) {
     let data = {
         "columns": "*",
         "sql":"",
@@ -1655,7 +1655,7 @@ Models.request_data_load = function ($http, $scope, $rootScope, $timeout,call_ba
                 call_back(response, status);
             });
 
-        });
+        },loading);
     }
 
 };
