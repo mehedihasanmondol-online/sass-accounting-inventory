@@ -42,7 +42,6 @@ trait ItemTrait
     public $promotion_end_time = "";
     public $promotion_category = "";
     public $member_id = "";
-    public $rack_id = "";
 
 }
 
@@ -69,7 +68,6 @@ class ItemView {
     public $category = "category_tag.tag as category";
     public $brand = "brand_tag.tag as brand";
     public $group_name = "group_tag.tag as group_name";
-    public $rack = "rack_tag.tag as rack";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public function __construct()
     {
@@ -99,7 +97,6 @@ class ItemView {
         $this->promotion_start_time = "items.promotion_start_time";
         $this->member_id = "items.member_id";
         $this->active = "items.active";
-        $this->rack_id = "items.rack_id";
 
     }
 }
@@ -197,4 +194,6 @@ class ItemPropertyView extends ItemView {
     public $promotion_start_hour = true;
     public $promotion_end_date = true;
     public $promotion_end_hour = true;
+    public $rack = true;
+    public $rack_ids = true;
 }

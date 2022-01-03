@@ -16,6 +16,7 @@ class Item
     public $category = "";
     public $brand = "";
     public $group_name = "";
+    public $unit_name = "";
     public $default_unit_name = "";
     public $assignable_branches = array();
     public $assigned_branches = array();
@@ -25,6 +26,9 @@ class Item
     public $promotion_start_hour = "";
     public $promotion_end_date = "";
     public $promotion_end_hour = "";
+    public $rack_id = "";
+    public $rack = "";
+    public $rack_ids = array();
 
     public function __construct($connection = null)
     {
@@ -40,7 +44,7 @@ class Item
         left join tags as brand_tag on brand_tag.id = items.brand_id   
         left join tags as group_tag on group_tag.id = items.group_id   
         left join tags as category_tag on category_tag.id = items.category_id   
-        left join tags as rack_tag on rack_tag.id = items.rack_id   
+        
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id    
         where items.item_id = :item_id";
         $data = array(
@@ -58,6 +62,19 @@ class Item
         $this->item_units = $item_unit_instance->get_units($this->item_id);
         $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
         $this->promotion_rules_property_update();
+
+        $racks = (new Rack($this->assistant->crud->connection))->get_racks($this->item_id);
+
+        $rack_names = array();
+        foreach ($racks as $rack){
+            $this->rack_ids[] = $rack['rack_id'];
+            $rack_names[] = $rack['rack_name'];
+        }
+        if (!$rack_names){
+            $rack_names[] = "Uncategorized";
+
+        }
+        $this->rack = join(",",$rack_names);
 
         return true;
 
@@ -202,6 +219,7 @@ class Item
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
+        $array_instance = new ArrayAction();
         $enrolment_data = $requirement['enrolment_data'] ?? 0;
 
         $data_table = new DataTable("items");
@@ -233,6 +251,28 @@ class Item
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $item_ids = array();
+        foreach ($debugger->data['data'] as $item){
+            $item_ids[] = $item['item_id'];
+
+        }
+
+        $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        foreach ($debugger->data['data'] as $index => $item){
+
+            $rack_names = array();
+            $filter = $array_instance->query_in_array($racks,array(
+                "item_id" => $item['item_id']
+            ),true);
+            foreach ($filter as $rack){
+                $rack_names[] = $rack['rack_name'];
+            }
+            if (!$rack_names){
+                $rack_names[] = "Uncategorized";
+            }
+            $rack = join(", ",$rack_names);
+            $debugger->data['data'][$index]['rack'] = $rack;
+        }
         $debugger->status = 1;
         return $debugger;
 
@@ -412,6 +452,10 @@ class Item
 
                 //save unit
                 $this->save_unit();
+
+                //save rack
+                $this->save_rack();
+
                 //save branch item
                 $this->add_to_branch();
 
@@ -477,6 +521,11 @@ class Item
                 /// update default unit name
                 $this->update_default_unit();
 
+                //delete before racks
+                (new Rack($this->assistant->crud->connection))->delete_racks($this->item_id);
+                //save rack
+                $this->save_rack();
+
                 // assign branch item
                 $this->assign_to_branch();
                 //update item
@@ -515,6 +564,18 @@ class Item
         $this->default_unit_id = $unit_instance->id;
         return true;
     }
+    public function save_rack(){
+        $rack_instance =  new Rack($this->assistant->crud->connection);
+        //save rack
+        foreach ($this->rack_ids as $rack_id){
+            $rack_instance->rack_id = $rack_id;
+            $rack_instance->item_id = $this->item_id;
+            $rack_instance->create();
+        }
+
+        return true;
+    }
+
     public function update_default_unit(){
         $unit_instance =  new Unit($this->assistant->crud->connection);
         $unit_instance->id = $this->default_unit_id;
@@ -689,7 +750,7 @@ class Item
         $this->promotion_category = $_REQUEST['promotion_category'] ?? $this->promotion_category;
         $this->name = $_REQUEST['item_name'] ?? $this->name;
         $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
-        $this->rack_id = $_REQUEST['rack_id'] ?? $this->rack_id;
+        $this->rack_ids = $_REQUEST['rack_id'] ?? $this->rack_ids;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;

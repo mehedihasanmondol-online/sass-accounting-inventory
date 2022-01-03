@@ -55,6 +55,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         options = {
                             type:"item_rack",
                             class_name:".rack-chooser",
+                            multiple:true
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 

@@ -41,7 +41,6 @@ class SaleItem
         $sql = " left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
-        left join tags as rack_tag on rack_tag.id = items.rack_id and rack_tag.active = '1' 
         left join item_units on item_units.id = invoice_sale_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join documents on documents.document_id = invoice_sale_items.document_id 
@@ -58,6 +57,7 @@ class SaleItem
         }
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
 
+        $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
         foreach ($result as $index => $item){
             $sale_document_item = new \App\SaleItem\Model\SaleItemDocumentView();
             foreach ($item as $key => $value){
@@ -104,6 +104,17 @@ class SaleItem
             $sale_document_item_custom_view->selected_unit_bonus_quantity = $unit_instance->item_unit_quantity($sale_document_item->bonus_quantity,$sale_document_item->default_unit_id,"default",$array_instance->query_in_array($items_units,array(
                 "item_id" => $sale_document_item->item_id
             ),true),$sale_document_item->default_unit_id);
+
+            $rack_names = array();
+            foreach ($racks as $rack){
+                $rack_names[] = $rack['rack_name'];
+            }
+            if (!$rack_names){
+                $rack_names[] = "Uncategorized";
+
+            }
+            $sale_document_item_custom_view->rack = join(",",$rack_names);
+
 
 
             $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\SaleItem\Model\SaleItemDocumentView(),$sale_document_item),get_object_vars($sale_document_item_custom_view));

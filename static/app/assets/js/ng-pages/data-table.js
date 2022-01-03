@@ -25,7 +25,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return template;
                                     },
                                     orderable:false
-                                }
+                                },
+                                {
+                                    targets:1,
+                                    orderable:false
+                                },
+
                             ];
                             $scope.table_columns_format = [
                                 {
