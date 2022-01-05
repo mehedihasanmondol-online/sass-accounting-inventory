@@ -347,6 +347,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 this.new_message_load_off();
                                 this.message_seen_load_off();
                                 head_info.pair = 1;
+                                head_info.new_messages = 0;
                                 this.get_last_message(0,function (response) {
 
                                     if (!response.data.length){

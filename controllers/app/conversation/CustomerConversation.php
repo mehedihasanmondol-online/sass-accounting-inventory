@@ -66,6 +66,22 @@ class CustomerConversation
 
         }
 
+        $new_messages = $this->check_new_messages();
+        if ($new_messages->data){
+            $array_instance = new ArrayAction();
+            foreach ($new_messages->data as $item){
+                $filter = $array_instance->filter_in_array($debugger->data,array(
+                    "peer" => $item['sender'],
+                    "title" => $item['title']
+                ),true,false,true);
+
+                foreach ($filter as $index => $fitem){
+                    $debugger->data[$index]['new_messages'] = $item['total'];
+                }
+            }
+        }
+
+
 
         $debugger->status = 1;
         return $debugger;
@@ -120,7 +136,22 @@ class CustomerConversation
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
+            $debugger->data[$index]['new_messages'] = 0;
+        }
 
+        $new_messages = $this->check_new_messages();
+        if ($new_messages->data){
+            $array_instance = new ArrayAction();
+            foreach ($new_messages->data as $item){
+                $filter = $array_instance->filter_in_array($debugger->data,array(
+                    "peer" => $item['sender'],
+                    "title" => $item['title']
+                ),true,false,true);
+
+                foreach ($filter as $index => $fitem){
+                    $debugger->data[$index]['new_messages'] = $item['total'];
+                }
+            }
         }
 
         $debugger->status = 1;

@@ -56,6 +56,8 @@
                                 <p class="md-list-heading">
                                     <span ng-if="row.box_type == 'admin'">((row.flag))</span>
                                     <span ng-if="row.box_type == 'customer'">((row.title))</span>
+                                    <span class="uk-badge uk-badge-warning " ng-if="row.new_messages">((row.new_messages)) new message</span>
+
                                 </p>
                                 <span class="uk-text-small uk-text-muted uk-text-truncate">((row.time))</span>
 
