@@ -4,9 +4,13 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
     $scope.input_text = "";
     $scope.file = "";
     $scope.logged_user_id = "";
-    $scope.chat_heading = "";
-    $scope.peer = "";
-    $scope.pair = 0;
+    $scope.head_info = {
+        box_type:'',
+        pair:0,
+        title:0,
+        time:'',
+        peer:'',
+    };
 
     Models.css_load('static/app/assets/css/pages/customer-home.css',function () {
         Models.handlebars_resource(function () {
@@ -84,6 +88,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             new_message_interval:null,
                             chat_head_interval:null,
                             time_ago_interval:null,
+                            message_seen_interval:null,
                             new_message_load_on:function(){
                                 this.new_message_interval = setInterval(function () {
                                     $scope.chat.get_last_message($scope.chat.get_last_message_id());
@@ -98,6 +103,30 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             new_message_load_off:function(){
                                 clearInterval(this.new_message_interval);
                             },
+                            message_seen_load_on:function(){
+                                this.message_seen_interval = setInterval(function () {
+                                    if ($scope.chat.get_last_message_element().closest(".chat_message_wrapper").hasClass('own')){
+                                        $scope.chat.check_message_seen($scope.chat.get_last_message_id(),function () {
+
+                                            $(".chat_message_seen").empty();
+                                            let template = $("#seen_template").html() || "";
+                                            $scope.chat.get_last_message_element().find(".chat_message_seen").html(Models.compiler(template,{}));
+                                            $scope.chat.message_seen_load_off();
+                                        });
+                                    }
+
+                                },3000);
+
+                                Models.intervals.push({
+                                    key:"customer_support_message_seen",
+                                    id:this.message_seen_interval
+                                });
+
+                            },
+                            message_seen_load_off:function(){
+                                clearInterval(this.message_seen_interval);
+                            },
+
                             chat_head_load_on:function(){
                                 this.chat_head_interval = setInterval(function () {
                                     $scope.chat.check_new_messages(function () {
@@ -141,6 +170,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             get_last_message_id:function(){
                                 return this.get_last_message_element().attr("data-id") || 0;
                             },
+
                             check_new_messages:function(call_back=function () {}){
                                 Models.request_sender($http,"get","check_new_messages",function (response) {
                                     if (response.status){
@@ -150,6 +180,16 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                     }
                                 },["'"+$scope.logged_user_id+"'"],{},null,false);
                             },
+                            check_message_seen:function(id,call_back=function () {}){
+                                Models.request_sender($http,"get","check_message_seen",function (response) {
+                                    if (response.status){
+                                        if (Number(response.data)){
+                                            call_back();
+                                        }
+                                    }
+                                },["'"+id+"'"],{},null,false);
+                            },
+
                             read_file:function() {
                                 let input = document.getElementById('message_image');
                                 if (input.files && input.files[0]) {
@@ -179,6 +219,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                                 last_message_element.find("div[data-uk-lightbox]").attr('href',response.file);
                                             }
                                             last_message_element.attr('data-id',response.id);
+                                            $scope.chat.message_seen_load_on();
 
 
 
@@ -188,7 +229,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         data:{
                                             message:$scope.input_text,
                                             sender:$scope.logged_user_id,
-                                            receiver:$scope.peer,
+                                            receiver:$scope.head_info.peer,
                                             message_category:'support'
                                         }
                                     });
@@ -206,7 +247,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                                 },[],{
                                     data:{
-                                        peer:$scope.peer,
+                                        peer:$scope.head_info.peer,
                                         last_id:last_id,
                                     }
                                 },null,false);
@@ -233,6 +274,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         }
                                     ]
                                 };
+
 
                                 if (conversation_context.length) {
                                     context.conversation = conversation_context;
@@ -273,20 +315,37 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                     }
                                 }
 
-
-
-
                                 $chatbox_content.scrollTop($chatbox_content[0].scrollHeight);
+
+
+
+                                ///seen status send
+                                let seen_ids = [];
+                                for (let conversation of context.conversation) {
+                                    if (!conversation.own){
+                                        for (let message of conversation.messages){
+                                            seen_ids.push(message.id);
+                                        }
+                                    }
+                                }
+
+                                Models.request_sender($http,"update","seen_status_update",function (response) {
+                                    if (!response.status){
+                                        Models.notify("Seen status update failed");
+                                    }
+                                },["'"+seen_ids+"'"],{},null,false);
+
 
                             },
                             open_chat_head:function (index) {
                                 let head_info = $scope.rows[index];
+                                $scope.head_info = head_info;
+
                                 let current_pair = Number(head_info.pair);
-                                $scope.peer = head_info.peer;
-                                $scope.chat_heading = head_info.title;
 
                                 $(".chatbox_content").empty();
                                 this.new_message_load_off();
+                                this.message_seen_load_off();
                                 head_info.pair = 1;
                                 this.get_last_message(0,function (response) {
 
@@ -304,12 +363,13 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                             }
                                         },[],{
                                             data:{
-                                                peer:$scope.peer,
-                                                title:$scope.chat_heading
+                                                peer:$scope.head_info.peer,
+                                                title:$scope.head_info.title || "Support"
                                             }
                                         },null,false);
                                     }
                                     $scope.chat.new_message_load_on();
+                                    $scope.chat.message_seen_load_on();
                                 });
 
 

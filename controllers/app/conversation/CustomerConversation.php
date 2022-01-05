@@ -31,31 +31,21 @@ class CustomerConversation
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatHeadListView());
 
-        $sql = "
-        left join customer_conversation on 
-        (
-        (customer_conversation.receiver = profiles.user_id and customer_conversation.sender = '$logged_user_id') 
-        or 
-        (customer_conversation.sender = profiles.user_id and customer_conversation.receiver = '$logged_user_id') 
-        )
-        
-        where customer_conversation.active != :delete 
-        
-        and 
-        (profiles.user_id like :admin or profiles.user_id like :system_designer) 
-         ";
+        $sql = "left join profiles on profiles.user_id = customer_conversation_pairs.peer 
+        where customer_conversation_pairs.active != :delete and customer_conversation_pairs.owner = :owner
+        ";
 
 
         $data = array(
             ":delete" => 2,
-            ":admin" => (new IdInformation())->id_type("admin")."%",
-            ":system_designer" => (new IdInformation())->id_type("system_designer")."%",
+            ":owner" => $logged_user_id,
+
         );
 
         if ($search_keyword){
             $sql .= " and 
             ( 
-            customer_conversation.title like :title 
+            customer_conversation_pairs.title like :title 
             )
             ";
             $data = array_merge($data,array(
@@ -65,32 +55,15 @@ class CustomerConversation
 
 
         if ($limit){
-            $sql .= " group by customer_conversation.title,customer_conversation.sender order by customer_conversation.time desc  limit $skip,$limit ";
+            $sql .= " group by customer_conversation_pairs.title,customer_conversation_pairs.peer order by customer_conversation_pairs.last_time desc  limit $skip,$limit ";
         }
 
-        $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$data,$multiple_result);
-
-        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
+        $debugger->data = $this->assistant->crud->retriever("customer_conversation_pairs",$columns,$sql,$data,$multiple_result);
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
             $debugger->data[$index]['new_messages'] = 0;
 
-        }
-
-        $new_messages = $this->check_new_messages();
-        if ($new_messages->data){
-            $array_instance = new ArrayAction();
-            foreach ($new_messages->data as $item){
-                $filter = $array_instance->filter_in_array($debugger->data,array(
-                    "sender" => $item['sender'],
-                    "title" => $item['title']
-                ),true,false,true);
-
-                foreach ($filter as $index => $fitem){
-                    $debugger->data[$index]['new_messages'] = $item['total'];
-                }
-            }
         }
 
 
@@ -261,6 +234,20 @@ class CustomerConversation
 
     }
 
+    public function update_pair_time(){
+        $customer_conversation_pair_instance = new CustomerConversationPair($this->assistant->crud->connection);
+        ///pair 1
+        $customer_conversation_pair_instance->title = $this->title;
+        $customer_conversation_pair_instance->owner = $this->sender;
+        $customer_conversation_pair_instance->peer = $this->receiver;
+        $customer_conversation_pair_instance->last_time = $this->time;
+        $customer_conversation_pair_instance->update();
+        //pair 2
+        $customer_conversation_pair_instance->owner = $this->receiver;
+        $customer_conversation_pair_instance->peer = $this->sender;
+        $customer_conversation_pair_instance->update();
+
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -285,8 +272,12 @@ class CustomerConversation
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
 
+                //update pair time
+                $this->update_pair_time();
+
                 //save message
                 $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
                 $debugger_instance->add_property('file',$this->file);
                 if (!$debugger_instance->issue_found()){
@@ -368,4 +359,64 @@ class CustomerConversation
         }
         return true;
     }
+
+    public function update_seen($id){
+        return $this->assistant->crud->modifier("customer_conversation","where id = :id",array(
+            "updates" => array(
+                "seen" => 1
+            ),
+            "condition_data" => array(
+                ":id" => $id
+            )
+        ));
+    }
+
+
+    public function update_seen_ids($ids){
+
+        $debugger_instance = new Debugger();
+        try{
+            if (gettype($ids) !== 'array'){
+                $ids = explode(",",$ids);
+            }
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$ids){
+                $this->assistant->crud->connection = $transaction->connection;
+                foreach ($ids as $id){
+                    $this->update_seen($id);
+                }
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function check_message_seen($id){
+
+        $debugger_instance = new Debugger();
+        try{
+            $seen_data = $this->assistant->crud->retriever("customer_conversation","seen","where id = :id",array(
+                ":id" => $id
+            ));
+            $debugger_instance->data = $seen_data['seen'] ?? 0;
+            $debugger_instance->status = 1;
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
 }

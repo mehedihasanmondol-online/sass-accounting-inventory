@@ -26,6 +26,10 @@
         function cron_error_solve($report_id){
             return (new CronReport())->cron_error_solve($report_id)->conclusion();
         }
+        function seen_status_update($ids){
+            return (new CustomerConversation())->update_seen_ids($ids)->conclusion();
+        }
+
 
 
         function branch_bank_assign(){

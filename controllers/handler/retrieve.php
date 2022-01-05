@@ -246,6 +246,11 @@
             return (new CustomerConversation())->check_new_messages()->conclusion();
         }
 
+        function check_message_seen($id){
+            return (new CustomerConversation())->check_message_seen($id)->conclusion();
+        }
+
+
 
 
         function get_pos_scan_item($keyword){

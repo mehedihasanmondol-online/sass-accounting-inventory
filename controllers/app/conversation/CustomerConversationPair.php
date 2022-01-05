@@ -105,6 +105,21 @@ class CustomerConversationPair
         return $save;
     }
 
+    public function update(){
+        return $this->assistant->crud->modifier("customer_conversation_pairs","where owner = :owner and peer = :peer and title = :title",array(
+            "updates" => array(
+                "last_time" => $this->last_time
+            ),
+            "condition_data" => array(
+                ":owner" => $this->owner,
+                ":peer" => $this->peer,
+                ":title" => $this->title
+            )
+        ));
+
+    }
+
+
     public function create_pairs(){
         $this->create();
         $this->owner = $this->peer;
