@@ -242,6 +242,9 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         }
                                     }
                                 }
+                                else{
+                                    $(".initial-message").remove();
+                                }
 
 
                                 if (context.conversation.length){
@@ -286,6 +289,12 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 this.new_message_load_off();
                                 head_info.pair = 1;
                                 this.get_last_message(0,function (response) {
+
+                                    if (!response.data.length){
+                                        let template = $("#initial_message").html() || "";
+                                        $(".chatbox_content").html(Models.compiler(template,{}));
+                                    }
+
 
                                     if (!response.data.length && !current_pair){
                                         Models.request_sender($http,"post","create_new_pair",function (response) {
