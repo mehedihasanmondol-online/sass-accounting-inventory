@@ -12,6 +12,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
         peer:'',
     };
 
+
     Models.css_load('static/app/assets/css/pages/customer-home.css',function () {
         Models.handlebars_resource(function () {
             Models.script_load("static/app/assets/js/pages/page_chat.js",function () {
@@ -334,6 +335,8 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         Models.notify("Seen status update failed");
                                     }
                                 },["'"+seen_ids+"'"],{},null,false);
+
+
 
 
                             },
