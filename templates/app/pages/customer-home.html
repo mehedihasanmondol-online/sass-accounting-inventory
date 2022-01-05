@@ -41,7 +41,7 @@
             <div class="uk-width-large-3-10 uk-visible-large">
                 <div class="md-list-outside-wrapper">
                     <ul class="md-list md-list-addon md-list-outside" id="chat_user_list">
-                        <li class="cursor-pointer" ng-repeat="row in rows" data-ng-click="chat.open_chat_head( ((row.peer)) , ((row.title)) )">
+                        <li class="cursor-pointer" ng-repeat="row in rows" data-ng-click="chat.open_chat_head( $index )">
                             <div class="md-list-addon-element">
                                 <span class="element-status element-status-danger"></span>
                                 <img class="md-user-image md-list-addon-avatar" ng-src="((row.avatar))" alt=""/>

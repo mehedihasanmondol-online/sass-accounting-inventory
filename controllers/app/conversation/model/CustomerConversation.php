@@ -71,7 +71,9 @@ class SupportConversationChatHeadListView extends CustomerConversation {
     public $system_avatar = "";
     public $avatar = "";
     public $peer = "customers.user_id as peer";
-    public $last_time = "(select max(s_con.time) as last_time from customer_conversation as s_con where (s_con.sender = customers.user_id or s_con.receiver = customers.user_id) ) as last_time";
+    public $last_time = "customer_conversation_pairs.last_time";
+    public $customer_time = "customers.time as customer_time";
+    public $pair = "case when customer_conversation_pairs.id is null then 0 else 1 end as pair";
     public function __construct()
     {
         $this->title = "profiles.name as title";

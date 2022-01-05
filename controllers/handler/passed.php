@@ -74,6 +74,11 @@
             return (new CustomerConversation())->add()->conclusion();
 
         }
+        function create_new_pair(){
+            return (new CustomerConversationPair())->add()->conclusion();
+
+        }
+
 
 
         function add_item_to_branch_multiple(){

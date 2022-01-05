@@ -109,13 +109,13 @@ class CustomerConversation
 
         $logged_user_id = $this->assistant->client->logged_user_id();
         $sql = "left join profiles on profiles.user_id = customers.user_id 
-        left join customer_conversation on 
-        (
-        (customer_conversation.receiver = customers.user_id and customer_conversation.sender = '$logged_user_id') 
-        or 
-        (customer_conversation.sender = customers.user_id and customer_conversation.receiver = '$logged_user_id') 
         
-        )
+        left join customer_conversation_pairs on 
+        
+        customer_conversation_pairs.peer = customers.user_id 
+        and 
+        customer_conversation_pairs.owner = '$logged_user_id'
+        
         where customers.active != :delete  ";
 
         $data = array(
@@ -134,10 +134,15 @@ class CustomerConversation
 
 
         if ($limit){
-            $sql .= " group by customers.user_id order by customer_conversation.time desc  limit $skip,$limit ";
+            $sql .= " limit $skip,$limit ";
         }
 
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,$multiple_result);
+
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['last_time'] = $item['last_time'] ? $item['last_time'] : $item['customer_time'];
+
+        }
         array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
 
         foreach ($debugger->data as $index => $item){

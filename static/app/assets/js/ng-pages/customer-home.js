@@ -6,6 +6,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
     $scope.logged_user_id = "";
     $scope.chat_heading = "";
     $scope.peer = "";
+    $scope.pair = 0;
 
     Models.css_load('static/app/assets/css/pages/customer-home.css',function () {
         Models.handlebars_resource(function () {
@@ -200,8 +201,9 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         if (response.data.length){
                                             that.append_new_message(response.data);
                                         }
+                                        callback(response);
                                     }
-                                    callback();
+
                                 },[],{
                                     data:{
                                         peer:$scope.peer,
@@ -274,13 +276,30 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 $chatbox_content.scrollTop($chatbox_content[0].scrollHeight);
 
                             },
-                            open_chat_head:function (peer,chat_heading) {
-                                $scope.peer = peer;
-                                $scope.chat_heading = chat_heading;
+                            open_chat_head:function (index) {
+                                let head_info = $scope.rows[index];
+                                let current_pair = Number(head_info.pair);
+                                $scope.peer = head_info.peer;
+                                $scope.chat_heading = head_info.title;
+
                                 $(".chatbox_content").empty();
                                 this.new_message_load_off();
+                                head_info.pair = 1;
+                                this.get_last_message(0,function (response) {
 
-                                this.get_last_message(0,function () {
+                                    if (!response.data.length && !current_pair){
+                                        Models.request_sender($http,"post","create_new_pair",function (response) {
+                                            if (!response.status){
+                                                head_info.pair = 0;
+                                                Models.notify("Pair create failed");
+                                            }
+                                        },[],{
+                                            data:{
+                                                peer:$scope.peer,
+                                                title:$scope.chat_heading
+                                            }
+                                        },null,false);
+                                    }
                                     $scope.chat.new_message_load_on();
                                 });
 
