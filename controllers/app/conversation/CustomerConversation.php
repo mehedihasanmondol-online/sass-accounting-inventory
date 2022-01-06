@@ -279,6 +279,11 @@ class CustomerConversation
         $customer_conversation_pair_instance->update();
 
     }
+    public function create(){
+        //save message
+        $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -306,8 +311,7 @@ class CustomerConversation
                 //update pair time
                 $this->update_pair_time();
 
-                //save message
-                $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                $this->create();
 
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
                 $debugger_instance->add_property('file',$this->file);

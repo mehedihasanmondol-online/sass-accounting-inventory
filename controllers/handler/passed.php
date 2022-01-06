@@ -74,8 +74,15 @@
             return (new CustomerConversation())->add()->conclusion();
 
         }
+
+
         function create_new_pair(){
             return (new CustomerConversationPair())->add()->conclusion();
+
+        }
+
+        function send_customer_bulk_message(){
+            return (new CustomerBulkMessage())->add()->conclusion();
 
         }
 

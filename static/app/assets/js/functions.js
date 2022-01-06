@@ -657,6 +657,14 @@ Models.add_action = function(response,$location=null,url=""){
         }
     }
 };
+Models.server_success_response = function(response){
+     let status = response.status;
+    if (status){
+        ///First notify a message top bar
+        let message = response.messages;
+            message = Models.notify_message(message);
+    }
+};
 
 Models.information_filter = function(data){
     let messages = Models.unique_array(data.messages);

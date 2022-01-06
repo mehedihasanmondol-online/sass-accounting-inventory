@@ -539,6 +539,17 @@
             return $result;
         }
 
+        function all_customers(){
+
+            $request_instance = new Customer();
+            $result = $request_instance->estimate_customers(array(
+                "search_keyword" => '',
+            ),0,0)->conclusion();
+
+            return $result;
+        }
+
+
         function cart_users($user_ids){
             $request_instance = new Customer();
             $result = $request_instance->estimate_customers(array(
