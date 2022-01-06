@@ -209,6 +209,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             send_message:function () {
                                 if($scope.input_text !== '' || $scope.file !== '' ) {
 
+
                                     this.append_new_message();
                                     let last_message_element = this.get_last_message_element();
                                     Models.request_sender($http,"post","add_customer_conversation_message",function (response) {
@@ -231,9 +232,11 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                             message:$scope.input_text,
                                             sender:$scope.logged_user_id,
                                             receiver:$scope.head_info.peer,
+                                            title:$scope.head_info.title || "Support",
                                             message_category:'support'
                                         }
                                     });
+
                                 }
                             },
                             get_last_message:function(last_id=0,callback=function () {}){
@@ -249,6 +252,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 },[],{
                                     data:{
                                         peer:$scope.head_info.peer,
+                                        title:$scope.head_info.title || "Support",
                                         last_id:last_id,
                                     }
                                 },null,false);
@@ -285,9 +289,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                         }
                                     }
                                 }
-                                else{
-                                    $(".initial-message").remove();
-                                }
+                                $(".initial-message").remove();
 
 
                                 if (context.conversation.length){

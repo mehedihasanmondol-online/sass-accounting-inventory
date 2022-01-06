@@ -250,6 +250,7 @@
             return (new CustomerConversation())->customer_last_chat(array(
                 "last_id" => $_REQUEST['last_id'] ?? 0,
                 "peer" => $_REQUEST['peer'] ?? '',
+                "title" => $_REQUEST['title'] ?? '',
             ),50)->conclusion();
         }
 

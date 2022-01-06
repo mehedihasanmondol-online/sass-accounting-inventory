@@ -163,12 +163,14 @@ class CustomerConversation
         $debugger = new Debugger();
         $last_id = $requirement['last_id'] ?? 0;
         $peer = $requirement['peer'] ?? '';
+        $title = $requirement['title'] ?? '';
         $sender = $this->assistant->client->logged_user_id();
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatLastView());
 
         $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
-        where customer_conversation.active != :delete and customer_conversation.id > :last_id and 
+        where customer_conversation.active != :delete and customer_conversation.id > :last_id
+         and customer_conversation.title = :title and 
         (
         (customer_conversation.sender = :incoming_sender  and customer_conversation.receiver = :incoming_peer) 
         or 
@@ -177,6 +179,7 @@ class CustomerConversation
 
         $data = array(
             ":delete" => 2,
+            ":title" => $title,
             ":last_id" => $last_id,
             ":incoming_sender" => $sender,
             ":incoming_peer" => $peer,
@@ -386,10 +389,12 @@ class CustomerConversation
         $this->message = $_REQUEST['message'] ?? $this->message;
         $this->sender = $_REQUEST['sender'] ?? $this->sender;
         $this->receiver = $_REQUEST['receiver'] ?? $this->receiver;
+        $this->title = $_REQUEST['title'] ?? $this->title;
         $this->message_category = $_REQUEST['message_category'] ?? $this->message_category;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->active = 1;
-        if ($this->message_category == 'support'){
+
+        if (!$this->title){
             $this->title = "Support";
         }
         return true;

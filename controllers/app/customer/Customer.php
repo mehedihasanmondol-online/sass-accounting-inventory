@@ -170,6 +170,7 @@ class Customer extends Profile
         return $debugger;
 
     }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{

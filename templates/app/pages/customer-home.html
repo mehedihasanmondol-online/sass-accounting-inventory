@@ -6,7 +6,8 @@
                     <div class="md-card-toolbar">
 
                         <h3 class="md-card-toolbar-heading-text large" ng-if="head_info.box_type == 'admin'">
-                            <span class="uk-text-muted">((head_info.flag))</span>
+                            <span class="uk-text-muted">((head_info.flag))</span> |
+                            <span class="uk-text-muted uk-text-small">((head_info.title))</span>
                         </h3>
                         <h3 class="md-card-toolbar-heading-text large" ng-if="head_info.box_type == 'customer'">
                             <span class="uk-text-muted">((head_info.title))</span>
@@ -59,7 +60,9 @@
                                     <span class="uk-badge uk-badge-warning " ng-if="row.new_messages && row.peer != head_info.peer && !row.title != head_info.title">((row.new_messages)) new message</span>
 
                                 </p>
+                                <span class="uk-text-small" ng-if="row.box_type == 'admin'">( ((row.title)) )</span>
                                 <span class="uk-text-small uk-text-muted uk-text-truncate">((row.time))</span>
+
 
                             </div>
 
@@ -97,7 +100,7 @@
                     <a href="#"><img src="{{file}}" style="height: 150px;"></a>
                 </div>
                 {{/ifCond}}
-                <span class="uk-display-block">{{ text }}</span>
+                <span class="uk-display-block">{{{ text }}}</span>
 
                 <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
                 <span class="chat_message_seen uk-display-block"></span>
@@ -123,7 +126,7 @@
         </div>
 
         {{/ifCond}}
-        <span class="uk-display-block">{{ text }}</span>
+        <span class="uk-display-block">{{{ text }}}</span>
         <span class="chat_message_time" data-time-stamp="{{timestamp}}">{{time}}</span>
         <span class="chat_message_seen uk-display-block"></span>
     </li>
