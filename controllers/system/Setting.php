@@ -34,6 +34,7 @@ class Setting
     public $pos = 0;
     public $app_active_status = 0;
     public $invoice_optional_inputs = array();
+    public $customer_bulk_message_templates = array();
 
     public $file = "";
 
@@ -51,6 +52,13 @@ class Setting
         $this->invoice_optional_inputs = array(
             "vat" => "item", // invoice,item
             "vat_switch" => 0,
+        );
+
+        $this->customer_bulk_message_templates = array(
+            "due" => "due message template",
+            "overdue" => "overdue message template",
+            "new_year" => "new year message template",
+
         );
 
 
@@ -114,6 +122,11 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
+    function update_customer_bulk_message_template_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\CustomerBulkMessageTemplateSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
 
 
 

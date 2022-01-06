@@ -58,6 +58,17 @@
             return $setting_instance->get_all_setting();
         }
 
+        public function  customer_bulk_message_template(){
+            $debugger = new Debugger();
+            $setting_instance = new Setting();
+            $setting_instance->update_customer_bulk_message_template_property();
+
+            $debugger->data = $setting_instance->assistant->crud->object_vars_by_model(new System\Setting\Model\CustomerBulkMessageTemplateSettingPropertyView(),$setting_instance);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
         function bank_cash_types(){
             $debugger = new Debugger();
             $debugger->data = (new BankCash())->bank_cash_types();
@@ -902,6 +913,14 @@
         function settings_by_controller(){
             return (new SettingsByProfile())->settings_by_controller()->conclusion();
         }
+
+        function customer_bulk_push_pull_template_types(){
+            $debugger = new Debugger();
+            $debugger->data = (new Setting())->customer_bulk_message_templates;
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
 

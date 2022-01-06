@@ -23,6 +23,19 @@
             return (new Setting())->update_from_request()->conclusion();
         }
 
+        function customer_bulk_message_template_update(){
+            $value = $_REQUEST['value'] ?? '';
+            $template_type = $_REQUEST['template_type'] ?? '';
+            $setting_instance = new Setting();
+            $setting_instance->update_customer_bulk_message_template_property();
+            $setting_instance->customer_bulk_message_templates[$template_type] = $value;
+            $_REQUEST['type'] = "software_customer_bulk_message_templates";
+            $_REQUEST['value'] = json_encode($setting_instance->customer_bulk_message_templates);
+
+            return (new Setting())->update_from_request()->conclusion();
+        }
+
+
         function cron_error_solve($report_id){
             return (new CronReport())->cron_error_solve($report_id)->conclusion();
         }

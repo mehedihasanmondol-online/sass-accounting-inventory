@@ -23,6 +23,7 @@ class TableDataDecoder
         );
         $json_params = array(
             "construction_mode",
+            "customer_bulk_message_templates",
             "about_page_call_to_action",
             "about_page_price_info",
             "about_page_thread",

@@ -78,6 +78,10 @@ class InvoiceInputSettingPropertyView{
     public $invoice_optional_inputs = true;
 }
 
+class CustomerBulkMessageTemplateSettingPropertyView{
+    public $customer_bulk_message_templates = true;
+}
+
 
 class AboutPageSettingPropertyView{
     public $about_page_seo = true;
