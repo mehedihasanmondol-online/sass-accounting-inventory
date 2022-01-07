@@ -14,17 +14,15 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
                 value:"{{company_name}}",
             },
             {
-                label:"Company logo",
-                value:"{{company_logo}}",
-            },
-            {
                 label:"Branch name",
                 value:"{{branch_name}}",
             },
             {
-                label:"User name",
-                value:"{{user_name}}",
+                label:"Branch address",
+                value:"{{branch_address}}",
             },
+
+
 
         ];
     };

@@ -16,6 +16,12 @@ class CustomerBulkMessage
     public $customer_ids = array();
     public $selected_customer_ids = array();
 
+    public $template_param_values = array(
+        "company_name" => "",
+        "branch_address" => "",
+        "branch_name" => "",
+    );
+
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -81,6 +87,7 @@ class CustomerBulkMessage
             }
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
+            $this->template_data_set();
 
             if ($this->is_title_exist()){
                 $debugger_instance->add_message("Title exist");
@@ -161,6 +168,27 @@ class CustomerBulkMessage
         $this->sender = $this->assistant->client->logged_user_id();
 
 
+        return true;
+    }
+    public function template_data_set(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $branch_instance = new Branch($this->assistant->crud->connection);
+        $branch_instance->update_properties($this->assistant->client->logged_branch_id());
+
+        $setting_instance->update_property();
+
+        $this->template_param_values['branch_name'] = $branch_instance->name;
+        $this->template_param_values['branch_address'] = $branch_instance->address;
+        $this->template_param_values['company_name'] = $setting_instance->company_name;
+
+        $template_maker = new Mustache_Engine(array(
+            'escape' => function($value) {
+                return $value;
+            }
+        ));
+
+        $this->message = $template_maker->render($this->message,$this->template_param_values);
+
 
         return true;
     }
@@ -206,6 +234,7 @@ class CustomerBulkMessage
         return $debugger;
 
     }
+
     public function update_total_seen($title,$sender,$amount=1){
         $sql = "total_seen = total_seen + :new_amount where title = :title and sender = :sender";
         return $this->assistant->crud->modifier("customer_conversation_bulk",$sql,array(
