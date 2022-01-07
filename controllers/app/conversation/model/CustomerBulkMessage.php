@@ -16,6 +16,7 @@ trait CustomerBulkMessageTrait{
     public $time = "";
     public $active = "";
     public $total_customer = "";
+    public $total_seen = "";
     public $message = "";
 }
 
@@ -47,15 +48,15 @@ class CustomerBulkMessageView extends CustomerBulkMessage {
     }
 }
 
-class CustomerBulkMessageChatHeadListView extends CustomerBulkMessage {
-    public $system_avatar = "";
-    public $avatar = "fdfdf";
+class CustomerBulkMessageDataTableView extends CustomerBulkMessage {
+
     public function __construct()
     {
-        $this->peer = "customer_conversation_pair.peer";
-        $this->title = "customer_conversation_pair.title";
-        $this->last_time = "customer_conversation_pair.last_time";
-        $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
+        $this->title = "customer_conversation_bulk.title";
+        $this->message = "customer_conversation_bulk.message";
+        $this->total_customer = "customer_conversation_bulk.total_customer";
+        $this->total_seen = "customer_conversation_bulk.total_seen";
+        $this->time = "customer_conversation_bulk.time";
 
     }
 }

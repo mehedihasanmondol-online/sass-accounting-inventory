@@ -51,6 +51,16 @@ class CustomerConversationView extends CustomerConversation {
 
     }
 }
+class CustomerConversationSeenView extends CustomerConversation {
+
+    public function __construct()
+    {
+        $this->title = "customer_conversation.title";
+        $this->sender = "customer_conversation.sender";
+
+
+    }
+}
 
 class CustomerConversationChatHeadListView extends CustomerConversation {
     public $avatar = "";

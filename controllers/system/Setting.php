@@ -35,6 +35,7 @@ class Setting
     public $app_active_status = 0;
     public $invoice_optional_inputs = array();
     public $customer_bulk_message_templates = array();
+    public $customer_bulk_promotion_switches = array();
 
     public $file = "";
 
@@ -61,6 +62,9 @@ class Setting
 
         );
 
+        foreach ($this->customer_bulk_message_templates as $key => $value){
+            $this->customer_bulk_promotion_switches[$key] = 0;
+        }
 
         foreach ((new Branch($this->assistant->crud->connection))->branch_types as $branch_type){
             $this->branch_types[$branch_type['label']] = 1;
@@ -126,8 +130,6 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\CustomerBulkMessageTemplateSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
-
-
 
 
 

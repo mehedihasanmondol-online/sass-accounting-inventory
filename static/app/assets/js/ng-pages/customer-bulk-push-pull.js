@@ -5,7 +5,31 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
     $scope.template_types = [];
     $scope.customers = [];
     let ck_instance = {};
+    let promotion_ck_instance = null;
     $scope.default_template = {};
+    Models.promotion_template_params = function(){
+        return [
+            {
+                label:"Company name",
+                value:"{{company_name}}",
+            },
+            {
+                label:"Company logo",
+                value:"{{company_logo}}",
+            },
+            {
+                label:"Branch name",
+                value:"{{branch_name}}",
+            },
+            {
+                label:"User name",
+                value:"{{user_name}}",
+            },
+
+        ];
+    };
+
+
     Models.fancy_tree_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
@@ -30,10 +54,28 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
 
                     Models.request_sender($http,"get","customer_bulk_message_template",function (response) {
                         $scope.templates = response.data.customer_bulk_message_templates;
+                        $scope.switches = response.data.customer_bulk_promotion_switches;
                         let template_params = Models.template_params();
 
                         $timeout(function () {
                             let editor = Models.ck_editor_init();
+                            editor.init({
+                                element:'promotion_message_field',
+                                onInit:function (instance) {
+                                    promotion_ck_instance = instance;
+                                },
+                                template_params_option:true,
+                                template_params:Models.promotion_template_params(),
+                            });
+                            $("#tabs_1").on("change.uk.tab",function (event,active) {
+                                let tab_name = active.find("a").text();
+                                if (tab_name.toLowerCase() === 'settings'){
+                                    $timeout(function () {
+                                        $("#template_tab_handler").find("li.uk-active:visible").click();
+                                    });
+                                }
+                            });
+
                             $("#template_tab_handler").on("change.uk.tab",function (event,active) {
                                 let sub_tab_name = active.find("a").text();
 
@@ -51,15 +93,30 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
 
 
                             });
-                            $timeout(function () {
-                                $("#template_tab_handler").find("li.uk-active").click();
-                            });
-
-
-
-
 
                             Models.init_requirement();
+
+                            $(".switches input[type='checkbox']").change(function (e) {
+                                let status = $(this).prop('checked');
+                                let template_type = $(this).attr("id");
+
+                                let other_data = {
+                                    data:{
+                                        value:status ? 1 : 0,
+                                        template_type
+                                    }
+                                };
+
+                                Models.request_sender($http,'update',"customer_bulk_promotion_switches_update",function (data) {
+                                    if (data.status){
+                                        Models.notify("Updated");
+                                    }
+                                    else{
+                                        Models.notify("Update failed");
+                                    }
+
+                                },[],other_data);
+                            });
 
                         });
 
@@ -97,13 +154,11 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
                     ck_instance[template_type].setData($scope.default_template[template_type]);
                 };
                 $scope.bulk_message_send = function () {
-                    let template_type = $("#template_tab_handler li.uk-active:visible").find("a").eq(0).text();
-
                     let other = {
                         form_name:".fancy-tree-form",
                         data:{
                             title:$("input[name='title']").val(),
-                            message:ck_instance[template_type].getData(),
+                            message:promotion_ck_instance.getData(),
                         },
                         fancy_tree:[
                             {
@@ -116,7 +171,16 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
 
                     Models.request_sender($http,"post","send_customer_bulk_message",function (response) {
                         if (response.status){
+                            promotion_ck_instance.setData("");
+                            $("input[name='title']").val("");
+                            Models.init_requirement();
                             Models.server_success_response(response);
+                            if ($( '#dt_tableHeeshab' ).dataTable !== undefined){
+                                let table = $( '#dt_tableHeeshab' ).dataTable().api();
+                                if (table.context.length){
+                                    table.draw();
+                                }
+                            }
                         }
                     },[],other);
 

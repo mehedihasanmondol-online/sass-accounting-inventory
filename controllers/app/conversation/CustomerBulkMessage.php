@@ -180,4 +180,39 @@ class CustomerBulkMessage
         return $this->assistant->crud->retriever("customer_conversation_bulk","id",$sql,$sql_data);
 
     }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("customer_conversation_bulk");
+        try{
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\CustomerBulkMessage\Model\CustomerBulkMessageDataTableView());
+
+        $sql = " 
+         where  customer_conversation_bulk.active != :delete and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    public function update_total_seen($title,$sender,$amount=1){
+        $sql = "total_seen = total_seen + :new_amount where title = :title and sender = :sender";
+        return $this->assistant->crud->modifier("customer_conversation_bulk",$sql,array(
+            ":new_amount" => $amount,
+            ":title" => $title,
+            ":sender" => $sender
+        ));
+    }
+
 }

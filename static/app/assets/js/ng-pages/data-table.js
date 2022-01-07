@@ -1281,7 +1281,38 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "customer-bulk-push-pull"){
+                            $scope.query_data = {};
+                            $scope.page_title = "Promotions";
+                            $scope.collection_name = "customer_conversation_bulk";
+                            $scope.columnDefs = [
 
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"title",
+                                    name:"Title"
+                                },
+                                {
+                                    label:"message",
+                                    name:"Message"
+                                },
+                                {
+                                    label:"total_customer",
+                                    name:"Total customer"
+                                },
+                                {
+                                    label:"total_seen",
+                                    name:"Total seen"
+                                },
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                            ];
+                        }
 
                         // make table required format
                         $scope.column_format = [];

@@ -411,6 +411,12 @@ class CustomerConversation
         ));
     }
 
+    public function update_total_seen_of_bulk($messages_data){
+        $bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
+        foreach ($messages_data as $item){
+            $bulk_message_instance->update_total_seen($item['title'],$item['sender']);
+        }
+    }
 
     public function update_seen_ids($ids){
 
@@ -419,11 +425,23 @@ class CustomerConversation
             if (gettype($ids) !== 'array'){
                 $ids = explode(",",$ids);
             }
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$ids){
+            //// total seen of bulk message
+            $join_ids = $this->assistant->crud->sql_in_maker($ids);
+            $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationSeenView());
+
+            $get_messages = $this->assistant->crud->retriever("customer_conversation",$columns,"where id in($join_ids)",array(
+                ":id"
+            ),true);
+
+
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$ids,$get_messages){
                 $this->assistant->crud->connection = $transaction->connection;
                 foreach ($ids as $id){
                     $this->update_seen($id);
                 }
+                ///update total seen if bulk message
+                $this->update_total_seen_of_bulk($get_messages);
 
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;

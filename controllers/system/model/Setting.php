@@ -80,6 +80,7 @@ class InvoiceInputSettingPropertyView{
 
 class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_message_templates = true;
+    public $customer_bulk_promotion_switches = true;
 }
 
 
