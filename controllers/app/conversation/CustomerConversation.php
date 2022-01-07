@@ -81,6 +81,8 @@ class CustomerConversation
             }
         }
 
+//        $this->assistant->print_array($debugger->data);
+
 
 
         $debugger->status = 1;
@@ -249,6 +251,9 @@ class CustomerConversation
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationNewMessageView());
 
+        $active_peer_id = $_REQUEST['current_peer_id'] ?? '';
+        $active_title = $_REQUEST['current_title'] ?? '';
+
         $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
         where customer_conversation.seen = :new and customer_conversation.receiver = :receiver
          ";
@@ -258,6 +263,11 @@ class CustomerConversation
             ":receiver" => $this->assistant->client->logged_user_id(),
 
         );
+        if ($active_peer_id and $active_title){
+            $sql .= " and customer_conversation.receiver != :active_peer_id and customer_conversation.title != :active_title ";
+            $data['active_peer_id'] = $active_peer_id;
+            $data['active_title'] = $active_title;
+        }
 
         $sql .= " group by customer_conversation.sender,customer_conversation.title";
 

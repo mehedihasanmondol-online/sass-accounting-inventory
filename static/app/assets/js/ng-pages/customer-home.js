@@ -179,7 +179,12 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                             call_back();
                                         }
                                     }
-                                },["'"+$scope.logged_user_id+"'"],{},null,false);
+                                },["'"+$scope.logged_user_id+"'"],{
+                                    data:{
+                                        current_peer_id:$scope.head_info.peer,
+                                        current_title:$scope.head_info.title
+                                    }
+                                },null,false);
                             },
                             check_message_seen:function(id,call_back=function () {}){
                                 Models.request_sender($http,"get","check_message_seen",function (response) {
