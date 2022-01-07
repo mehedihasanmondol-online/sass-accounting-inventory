@@ -1062,7 +1062,7 @@ class Menu
             ),
             array(
                 "id" => 170,
-                "menu_name" => "Customer support",
+                "menu_name" => "Customer engagement",
                 "parent_id" => 100,
                 "link" => "customer-support",
                 "icon" => "",
