@@ -1060,23 +1060,24 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+
             array(
-                "id" => 170,
-                "menu_name" => "Customer engagement",
-                "parent_id" => 100,
-                "link" => "customer-support",
-                "icon" => "",
+                "id" => 172,
+                "menu_name" => "Engagement",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>control_point</i>",
                 "active" => 1,
-                "menu_type" => "single",
+                "menu_type" => "multiple",
                 "admin" => 1,
                 "promoter" => 0,
-                "worker" => 0,
+                "worker" => 1,
                 "system_designer" => 1
             ),
             array(
                 "id" => 171,
                 "menu_name" => "Promotion",
-                "parent_id" => 100,
+                "parent_id" => 172,
                 "link" => "customer-bulk-push-pull",
                 "icon" => "",
                 "active" => 1,
@@ -1086,6 +1087,34 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+            array(
+                "id" => 170,
+                "menu_name" => "Support",
+                "parent_id" => 172,
+                "link" => "customer-support",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
+            array(
+                "id" => 173,
+                "menu_name" => "Settings",
+                "parent_id" => 172,
+                "link" => "system-notification-settings",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+
 
 
             array(

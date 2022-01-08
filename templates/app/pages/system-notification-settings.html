@@ -1,0 +1,60 @@
+    <div id="page_content_inner" data-ng-controller="system_notification_settings">
+        <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
+        <div class="md-card">
+            <div class="md-card-content">
+                <div class="uk-grid" data-uk-grid-margin>
+                    <div class="uk-width-medium-1-1">
+                        <div class="uk-grid uk-grid-divider" data-uk-grid-margin>
+                            <div class="uk-width-medium-8-10">
+                                <h4 class="heading_c">Template</h4>
+                                <div class="uk-grid uk-grid-medium" data-uk-grid-margin>
+                                    <div class="uk-width-8-10">
+                                        <ul id="tabs_5" class="uk-switcher uk-margin ">
+                                            <li ng-repeat="template_type in template_types">
+                                                <form class="save-document-created" data-ng-submit="submit($event)" data-type="((template_type))">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-10-10">
+                                                            <textarea id="((template_type))" name="value" ng-bind-html="((templates[template_type]))"></textarea>
+                                                        </div>
+                                                        <input type="hidden" name="type" value="software_document_created_template">
+                                                        <div class="uk-width-medium-1-1 uk-margin-bottom submit-button-action">
+                                                            <button class="md-btn md-btn-info md-btn-small uk-margin-bottom" type="button" data-button-name="reset"  data-ng-click="reset($event)"><i class="material-icons">restore</i> Reset template</button>
+                                                            <button class="md-btn md-btn-flat-primary md-btn-small uk-margin-bottom" data-button-name="save" >Save</button>
+                                                        </div>
+
+                                                    </div>
+                                                </form>
+                                            </li>
+
+
+
+                                        </ul>
+                                    </div>
+                                    <div class="uk-width-2-10">
+                                        <ul class="uk-tab  uk-tab-right" data-uk-tab="{connect:'#tabs_5'}" id="template_tab_handler">
+                                            <li class="(($index | if : 'uk-active' : '0' : ''))" ng-repeat="template_type in template_types"><a href="#">((template_type))</a></li>
+
+                                        </ul>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="uk-width-medium-2-10">
+
+                                <div class="switches " style="margin-top: 40px;">
+                                    <div class="uk-form-row" ng-repeat="template_type in template_types">
+                                        <input ng-if="switches[template_type] == 1" type="checkbox" checked data-switchery id="((template_type))" name="((template_type))_switch" value="1">
+                                        <input ng-if="switches[template_type] == 0" type="checkbox" data-switchery id="((template_type))" name="((template_type))_switch" value="1">
+                                        <label for="((template_type))_switch" class="inline-label">((template_type))</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

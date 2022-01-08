@@ -1,6 +1,6 @@
 // customer promotion
 app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.page_title = "Customer push pull message";
+    $scope.page_title = "Promotion";
 
     $scope.template_types = [];
     $scope.customers = [];
@@ -65,92 +65,14 @@ app.register.controller("customer_bulk_push_pull",['$scope','$http','$rootScope'
                                 template_params_option:true,
                                 template_params:Models.promotion_template_params(),
                             });
-                            $("#tabs_1").on("change.uk.tab",function (event,active) {
-                                let tab_name = active.find("a").text();
-                                if (tab_name.toLowerCase() === 'settings'){
-                                    $timeout(function () {
-                                        $("#template_tab_handler").find("li.uk-active:visible").click();
-                                    });
-                                }
-                            });
-
-                            $("#template_tab_handler").on("change.uk.tab",function (event,active) {
-                                let sub_tab_name = active.find("a").text();
-
-                                if (!ck_instance[sub_tab_name]){
-                                    editor.init({
-                                        element:sub_tab_name,
-                                        onInit:function (instance) {
-                                            instance.setData($scope.templates[sub_tab_name]);
-                                            ck_instance[sub_tab_name] = instance;
-                                        },
-                                        template_params_option:true,
-                                        template_params:template_params,
-                                    });
-                                }
-
-
-                            });
-
                             Models.init_requirement();
 
-                            $(".switches input[type='checkbox']").change(function (e) {
-                                let status = $(this).prop('checked');
-                                let template_type = $(this).attr("id");
-
-                                let other_data = {
-                                    data:{
-                                        value:status ? 1 : 0,
-                                        template_type
-                                    }
-                                };
-
-                                Models.request_sender($http,'update',"customer_bulk_promotion_switches_update",function (data) {
-                                    if (data.status){
-                                        Models.notify("Updated");
-                                    }
-                                    else{
-                                        Models.notify("Update failed");
-                                    }
-
-                                },[],other_data);
-                            });
 
                         });
 
                     });
                 });
 
-
-
-                $scope.submit = function ($event) {
-
-                    let form = $($event.target).closest("form");
-                    let template_type = form.attr("data-type");
-
-                    let other_data = {
-                        form_name:form,
-                        data:{
-                            value:ck_instance[template_type].getData(),
-                            template_type
-                        }
-                    };
-
-                    Models.request_sender($http,'update',"customer_bulk_message_template_update",function (data) {
-                        if (data.status){
-                            Models.notify("Updated");
-                        }
-                        else{
-                            Models.notify("Update failed");
-                        }
-
-                    },[],other_data);
-                };
-                $scope.reset = function ($event) {
-                    let form = $($event.target).closest("form");
-                    let template_type = form.attr("data-type");
-                    ck_instance[template_type].setData($scope.default_template[template_type]);
-                };
                 $scope.bulk_message_send = function () {
                     let other = {
                         form_name:".fancy-tree-form",
