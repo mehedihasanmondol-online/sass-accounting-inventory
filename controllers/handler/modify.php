@@ -47,6 +47,10 @@
             return (new Setting())->update_from_request()->conclusion();
         }
 
+        function update_cron_status($cron_type,$status){
+            return (new CronReport())->update_cron_status($cron_type,$status)->conclusion();
+        }
+
 
 
         function cron_error_solve($report_id){

@@ -58,58 +58,33 @@ app.register.controller("crons",['$scope','$http','$rootScope','service','$locat
                 let mailbox_instance = Models.mailbox_init();
                 mailbox_instance.init({});
 
+
                 Models.request_sender($http,"get","cron_status",function (response) {
                     let switch_element = $("#switch");
                     if (response.data){
                         switch_element.iCheck("check");
                     }
-                    switch_element.on("ifChecked",function () {
-                        let other = {
-                            data:{
-                                type: "software_"+$scope.active,
-                                value: JSON.stringify({
-                                    day:1,
-                                    hour:2,
-                                    active:1
-                                }),
-                            }
-                        };
 
-                        switch_element.iCheck("disable");
-                        Models.request_sender($http,"update","software_info_update",function (data) {
+                    $scope.update_status = function(status){
+                        Models.request_sender($http,"update","update_cron_status",function (data) {
                             if (data.status){
-                                Models.notify("Switch on");
+                                Models.notify("Switch " + (status ? 'on' : 'off'));
 
                             }
                             else{
                                 Models.notify("Change failed");
                             }
                             switch_element.iCheck("enable");
-                        },[],other);
+                        },["'"+$scope.active+"'",status]);
+                    };
+
+                    switch_element.on("ifChecked",function () {
+                        switch_element.iCheck("disable");
+                        $scope.update_status(1);
                     });
 
                     switch_element.on("ifUnchecked",function () {
-                        let other = {
-                            data:{
-                                type: "software_"+$scope.active,
-                                value: JSON.stringify({
-                                    day:1,
-                                    hour:2,
-                                    active:0
-                                }),
-                            }
-                        };
-                        switch_element.iCheck("disable");
-                        Models.request_sender($http,"update","software_info_update",function (data) {
-                            if (data.status){
-                                Models.notify("Switch off");
-
-                            }
-                            else{
-                                Models.notify("Change failed");
-                            }
-                            switch_element.iCheck("enable");
-                        },[],other);
+                        $scope.update_status(0);
                     });
 
                 },["'"+$scope.active+"'"]);

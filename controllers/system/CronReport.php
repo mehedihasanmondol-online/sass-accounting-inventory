@@ -28,9 +28,27 @@ class CronReport
                 "name" => 'Ending balance',
                 "label" => 'ending_balance_update',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"'
+                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"',
+                "time" => array(
+                    "day" => "*",
+                    "hour" => 1,
+                    "minute" => 0
+                )
 
             ),
+            array(
+                "name" => 'Overdue reminder',
+                "label" => 'invoice_overdue_reminder',
+                "icon" => "<i class='material-icons'>account_balance</i>",
+                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"',
+                "time" => array(
+                    "day" => "*",
+                    "hour" => 1,
+                    "minute" => 0
+                )
+
+            ),
+
         );
 
     }
@@ -38,6 +56,57 @@ class CronReport
         $result = $this->assistant->crud->creator("cron_reports",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();
         return $result;
+    }
+
+    public function update_cron($cron_type,$status){
+        $array_instance = new ArrayAction();
+        $cron_manager = new CronManager();
+        $cron_info = $array_instance->query_in_array($this->cron_types,array(
+            "label" => $cron_type
+        ));
+
+        if ($cron_info and (new Server())->is_online_host()){
+            $cron_list = $cron_manager->cron_list();
+            if ($array_instance->query_in_array($cron_list,array("CMD" => $cron_info['command']))){
+                $cron_manager->cron_delete($cron_info['command']);
+            }
+
+            if ($status){
+                $cron_manager->cron_add($cron_info['command'],array(
+                    "hour" => $cron_info['time']['hour'],
+                    "day" => $cron_info['time']['day'],
+                    "minute" => 0,
+                ));
+            }
+
+
+        }
+        return true;
+    }
+
+    public function update_cron_status($cron_type,$status){
+        $debugger_instance = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$cron_type,$status){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->update_cron($cron_type,$status);
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message('updated');
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
     }
 
     public function get_cron_reports($requirement=array(),$limit=0,$skip=0){

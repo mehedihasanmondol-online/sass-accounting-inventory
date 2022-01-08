@@ -26,7 +26,7 @@ app.register.controller("system_notification_settings",['$scope','$http','$rootS
                     let editor = Models.ck_editor_init();
 
                     $("#template_tab_handler").on("change.uk.tab",function (event,active) {
-                        let sub_tab_name = active.find("a").text();
+                        let sub_tab_name = active.attr('data-type');
 
                         if (!ck_instance[sub_tab_name]){
                             editor.init({

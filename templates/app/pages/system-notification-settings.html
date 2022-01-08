@@ -32,7 +32,7 @@
                                     </div>
                                     <div class="uk-width-2-10">
                                         <ul class="uk-tab  uk-tab-right" data-uk-tab="{connect:'#tabs_5'}" id="template_tab_handler">
-                                            <li class="(($index | if : 'uk-active' : '0' : ''))" ng-repeat="template_type in template_types"><a href="#">((template_type))</a></li>
+                                            <li data-type="((template_type))" class="(($index | if : 'uk-active' : '0' : ''))" ng-repeat="template_type in template_types"><a href="#">((template_type | readable_text))</a></li>
 
                                         </ul>
                                     </div>
@@ -46,7 +46,7 @@
                                     <div class="uk-form-row" ng-repeat="template_type in template_types">
                                         <input ng-if="switches[template_type] == 1" type="checkbox" checked data-switchery id="((template_type))" name="((template_type))_switch" value="1">
                                         <input ng-if="switches[template_type] == 0" type="checkbox" data-switchery id="((template_type))" name="((template_type))_switch" value="1">
-                                        <label for="((template_type))_switch" class="inline-label">((template_type))</label>
+                                        <label for="((template_type))_switch" class="inline-label">((template_type | readable_text))</label>
                                     </div>
                                 </div>
 

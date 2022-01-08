@@ -56,9 +56,13 @@ class Setting
         );
 
         $this->customer_bulk_message_templates = array(
-            "due" => "due message template",
-            "overdue" => "overdue message template",
-            "new_year" => "new year message template",
+            "welcome" => "Welcome",
+            "wish" => "Wish",
+            "invoice_created" => "Invoice Created",
+            "invoice_delivered" => "Invoice Delivered",
+            "invoice_over_notice" => "Invoice Over Notice",
+            "invoice_payment_reminder" => "Invoice Payment Reminder",
+            "invoice_canceled" => "Invoice Canceled",
 
         );
 
