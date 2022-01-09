@@ -794,6 +794,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                 }
 
             }
+            if (Models.logged_user_id($rootScope)){
+                Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
+                    PushPullNotification.init($http);
+                });
+            }
+
+
             // branch selectize for switch branch for admin/system designer/employee
             $scope.deactive_branch = function(instance){
                 $rootScope.basic_info.logged_branch_id = undefined;

@@ -6,6 +6,7 @@
         "messages" => array(),
         "errors" => array()
     );
+
     extract($_REQUEST);
     if (isset($request_name) and isset($request_type)){
         $class = "";

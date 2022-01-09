@@ -1,4 +1,20 @@
 <?php
+require_once '../../define.php';
+require_once PROJECT_ROOT."api/security.php";
+require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
+$return_object = array(
+    "status" => 0,
+    "errors" => array(),
+    "messages" => array()
+);
+//$login = new Login();
+//$return_object = $login->login();
+//
+//header('Content-Type: application/json');
+//echo json_encode($return_object);
+
+
+
 require_once 'db_create.php';
 $subscription = json_decode(file_get_contents('php://input'), true);
 

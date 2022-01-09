@@ -20,6 +20,7 @@
             return $request_instance->add()->conclusion();
         }
 
+
         function add_customer_vendor($user_type="vendor"){
 
             $result = array();
@@ -85,6 +86,12 @@
             return (new CustomerBulkMessage())->add()->conclusion();
 
         }
+
+        function push_subscription(){
+            return (new PushPullSubscription())->subscription()->conclusion();
+
+        }
+
 
 
 

@@ -1,4 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
+var PushPullNotificationSystem = function () {
+
   const applicationServerKey =
     'BMBlr6YznhYMX3NgcWIDRxZXs0sh7tCv7_YCsWcww0ZCv9WGg-tRCXfMEHTiBPCksSqeve1twlbmVAZFv7GSuj0';
   let isPushEnabled = false;
@@ -42,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  navigator.serviceWorker.register('serviceWorker.js').then(
+  navigator.serviceWorker.register('services/push-pull-notification/PushPullServiceWorker.js').then(
     () => {
       console.log('[SW] Service worker has been registered');
       push_updateSubscription();
@@ -54,29 +55,29 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   function changePushButtonState(state) {
-    switch (state) {
-      case 'enabled':
-        pushButton.disabled = false;
-        pushButton.textContent = 'Disable Push notifications';
-        isPushEnabled = true;
-        break;
-      case 'disabled':
-        pushButton.disabled = false;
-        pushButton.textContent = 'Enable Push notifications';
-        isPushEnabled = false;
-        break;
-      case 'computing':
-        pushButton.disabled = true;
-        pushButton.textContent = 'Loading...';
-        break;
-      case 'incompatible':
-        pushButton.disabled = true;
-        pushButton.textContent = 'Push notifications are not compatible with this browser';
-        break;
-      default:
-        console.error('Unhandled push button state', state);
-        break;
-    }
+    // switch (state) {
+    //   case 'enabled':
+    //     pushButton.disabled = false;
+    //     pushButton.textContent = 'Disable Push notifications';
+    //     isPushEnabled = true;
+    //     break;
+    //   case 'disabled':
+    //     pushButton.disabled = false;
+    //     pushButton.textContent = 'Enable Push notifications';
+    //     isPushEnabled = false;
+    //     break;
+    //   case 'computing':
+    //     pushButton.disabled = true;
+    //     pushButton.textContent = 'Loading...';
+    //     break;
+    //   case 'incompatible':
+    //     pushButton.disabled = true;
+    //     pushButton.textContent = 'Push notifications are not compatible with this browser';
+    //     break;
+    //   default:
+    //     console.error('Unhandled push button state', state);
+    //     break;
+    // }
   }
 
   function urlBase64ToUint8Array(base64String) {
@@ -206,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const token = subscription.getKey('auth');
     const contentEncoding = (PushManager.supportedContentEncodings || ['aesgcm'])[0];
 
-    return fetch('push_subscription.php', {
+    return fetch('services/push-pull-notification/push_subscription.php', {
       method,
       body: JSON.stringify({
         endpoint: subscription.endpoint,
@@ -240,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const contentEncoding = (PushManager.supportedContentEncodings || ['aesgcm'])[0];
         console.log(contentEncoding);
         const jsonSubscription = subscription.toJSON();
-        fetch('send_push_notification.php', {
+        fetch('services/push-pull-notification/send_push_notification.php', {
           method: 'POST',
           body: JSON.stringify(Object.assign(jsonSubscription, { contentEncoding })),
         });
@@ -249,4 +250,4 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * END send_push_notification
    */
-});
+};

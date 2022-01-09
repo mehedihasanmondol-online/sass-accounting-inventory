@@ -732,7 +732,7 @@ Models.is_multiple_form_key = function(str){
     return result;
 };
 
-Models.$http = function($http,data,call_back,loading = true,request_url="request",validation = true,$scope=null){
+Models.$http = function($http,data,call_back,loading = true,request_url="request",validation = true,$scope=null,method="POST"){
     if(loading){
         Models.loading_on();
         /// disable sub button of form
@@ -794,7 +794,7 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
 
         // When connection is on
         $http({
-            method : "POST",
+            method : method,
             url : request_url,
             data : data,
             headers: { 'Content-Type': undefined},
@@ -1721,6 +1721,7 @@ Models.request_sender = function ($http,type,function_name,call_back,parameteres
         images: [],
         fancy_tree:[],
         data_list: [],
+        method:"POST"
     };
     Object.assign(options,other_feature);
     let method = function_name;
@@ -1766,7 +1767,7 @@ Models.request_sender = function ($http,type,function_name,call_back,parameteres
         // console.log(execution_time);
 
         call_back(response,status);
-    },loading,"request",true,$scope);
+    },loading,"request",true,$scope,options.method);
 };
 
 
