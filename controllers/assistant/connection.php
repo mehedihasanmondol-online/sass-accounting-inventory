@@ -17,6 +17,8 @@ class Connection extends db
 
     function __construct()
     {
+        parent::__construct();
+
         // প্রথমেই অনলাইনএর  কানেকশনটা সেট করা হয়েছে।
         $this->host_of_db = $this->db_host;
         $this->name_of_db = $this->db_name;

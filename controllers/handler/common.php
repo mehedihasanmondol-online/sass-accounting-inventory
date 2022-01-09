@@ -3,6 +3,7 @@
     use Rah\Danpu\Import;
     use DeviceDetector\DeviceDetector;
     use DeviceDetector\Parser\Device\DeviceParserAbstract;
+
     class common extends db
     {
         protected $host_of_db;
@@ -39,7 +40,6 @@
                     $this->password_of_user = $test_db_info->db_password;
                 }
             }
-
 
             $this->initial_data = new initial_data();
             /// main domain connection

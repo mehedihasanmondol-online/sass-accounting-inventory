@@ -10,6 +10,18 @@
 	    protected $db_name = "admin_inventory_accounting";
 	    protected $db_user_name = "admin_invent_acc";
 	    protected $db_password = "sIdWL46u9l";
+
+	    public function __construct()
+        {
+            $dotenv = Dotenv\Dotenv::createImmutable(PROJECT_ROOT);
+            $dotenv->load();
+            if(isset($_ENV['DB_NAME'])){
+                $this->db_host = $_ENV['DB_HOST'] ?? '';
+                $this->db_name = $_ENV['DB_NAME'] ?? '';
+                $this->db_user_name = $_ENV['DB_USER_NAME'] ?? '';
+                $this->db_password = $_ENV['DB_USER_PASSWORD'] ?? '';
+            }
+        }
     }
 
     class online_test_db{

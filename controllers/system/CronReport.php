@@ -87,6 +87,13 @@ class CronReport
     public function update_cron_status($cron_type,$status){
         $debugger_instance = new Debugger();
         try{
+            $dotenv = Dotenv\Dotenv::createImmutable(PROJECT_ROOT);
+            $dotenv->load();
+            $this->assistant->print_array($_ENV);
+
+
+            return $debugger_instance;
+
             new MysqlTransaction(function ($transaction) use(&$debugger_instance,$cron_type,$status){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->update_cron($cron_type,$status);

@@ -9,11 +9,17 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     public static $files = array (
         '04c6c5c2f7095ccf6c481d3e53e1776f' => __DIR__ . '/..' . '/mustangostang/spyc/Spyc.php',
         '79f66bc0a1900f77abe4a9a299057a0a' => __DIR__ . '/..' . '/starkbank/ecdsa/src/ellipticcurve.php',
+        '0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
+        'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
+        '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
+            'Symfony\\Polyfill\\Php80\\' => 23,
+            'Symfony\\Polyfill\\Mbstring\\' => 26,
+            'Symfony\\Polyfill\\Ctype\\' => 23,
             'SendGrid\\Stats\\' => 15,
             'SendGrid\\Mail\\' => 14,
             'SendGrid\\EventWebhook\\' => 22,
@@ -27,6 +33,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'P' => 
         array (
             'Picqer\\Barcode\\' => 15,
+            'PhpOption\\' => 10,
         ),
         'O' => 
         array (
@@ -42,12 +49,17 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'Ifsnop\\' => 7,
         ),
+        'G' => 
+        array (
+            'GrahamCampbell\\ResultType\\' => 26,
+        ),
         'E' => 
         array (
             'Ellumilel\\' => 10,
         ),
         'D' => 
         array (
+            'Dotenv\\' => 7,
             'DeviceDetector\\' => 15,
         ),
         'A' => 
@@ -57,6 +69,18 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
     );
 
     public static $prefixDirsPsr4 = array (
+        'Symfony\\Polyfill\\Php80\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
+        ),
+        'Symfony\\Polyfill\\Mbstring\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
+        ),
+        'Symfony\\Polyfill\\Ctype\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
+        ),
         'SendGrid\\Stats\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/stats',
@@ -85,6 +109,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/picqer/php-barcode-generator/src',
         ),
+        'PhpOption\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpoption/phpoption/src/PhpOption',
+        ),
         'OneSheet\\' => 
         array (
             0 => __DIR__ . '/..' . '/nimmneun/onesheet/src/OneSheet',
@@ -106,9 +134,17 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/ifsnop/mysqldump-php/src/Ifsnop',
         ),
+        'GrahamCampbell\\ResultType\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/graham-campbell/result-type/src',
+        ),
         'Ellumilel\\' => 
         array (
             0 => __DIR__ . '/..' . '/ellumilel/php-excel-writer/src',
+        ),
+        'Dotenv\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
         ),
         'DeviceDetector\\' => 
         array (
@@ -263,7 +299,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Coordinator\\Model\\CoordinatorTrait' => __DIR__ . '/../..' . '/../app/document/coordinator/model/Coordinator.php',
         'App\\Coordinator\\Model\\CoordinatorView' => __DIR__ . '/../..' . '/../app/document/coordinator/model/Coordinator.php',
         'App\\CustomerBulkMessage\\Model\\CustomerBulkMessage' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
-        'App\\CustomerBulkMessage\\Model\\CustomerBulkMessageChatHeadListView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
+        'App\\CustomerBulkMessage\\Model\\CustomerBulkMessageDataTableView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
         'App\\CustomerBulkMessage\\Model\\CustomerBulkMessageSchema' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
         'App\\CustomerBulkMessage\\Model\\CustomerBulkMessageTrait' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
         'App\\CustomerBulkMessage\\Model\\CustomerBulkMessageView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerBulkMessage.php',
@@ -277,6 +313,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\CustomerConversation\\Model\\CustomerConversationChatLastView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
         'App\\CustomerConversation\\Model\\CustomerConversationNewMessageView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
         'App\\CustomerConversation\\Model\\CustomerConversationSchema' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
+        'App\\CustomerConversation\\Model\\CustomerConversationSeenView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
         'App\\CustomerConversation\\Model\\CustomerConversationTrait' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
         'App\\CustomerConversation\\Model\\CustomerConversationView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
         'App\\CustomerConversation\\Model\\SupportConversationChatHeadListView' => __DIR__ . '/../..' . '/../app/conversation/model/CustomerConversation.php',
@@ -577,6 +614,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Voucher\\Model\\VoucherView' => __DIR__ . '/../..' . '/../app/receipt/voucher/model/Voucher.php',
         'ArrayAction' => __DIR__ . '/../..' . '/../assistant/arrayAction.php',
         'ArrayQuery\\Filters\\Criterion\\EqualFilter' => __DIR__ . '/../..' . '/customization/query-builder/ArrayQuery.php',
+        'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'BalanceSheetReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/BalanceSheetReport.php',
         'BanglaNumberToWord' => __DIR__ . '/../..' . '/../handler/BanglaNumberToWord.php',
         'BankCash' => __DIR__ . '/../..' . '/../app/bank-cash/BankCash.php',
@@ -790,6 +828,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'StockReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockReport.php',
         'StockTransactionReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockTransactionReport.php',
         'StringAction' => __DIR__ . '/../..' . '/../assistant/StringAction.php',
+        'Stringable' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Stringable.php',
         'SupportImage' => __DIR__ . '/../..' . '/../record/SupportImage.php',
         'SupportImageActionTrait' => __DIR__ . '/../..' . '/../share/SupportImageActionTrait.php',
         'SystemDesigner' => __DIR__ . '/../..' . '/../app/profile/SystemDesigner.php',
@@ -847,7 +886,9 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'UndeliveredCancelOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/UndeliveredCancelOption.php',
         'UndeliveredCancelOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/UndeliveredCancelOptionSwitch.php',
         'UndeliveredSaleOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/UndeliveredSaleOption.php',
+        'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'Unit' => __DIR__ . '/../..' . '/../app/item/Unit.php',
+        'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
         'Vendor' => __DIR__ . '/../..' . '/../app/vendor/Vendor.php',
         'assign_last_update' => __DIR__ . '/../..' . '/../handler/common.php',
         'common' => __DIR__ . '/../..' . '/../handler/common.php',
