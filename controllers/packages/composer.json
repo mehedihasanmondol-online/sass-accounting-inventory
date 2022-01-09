@@ -22,7 +22,7 @@
         "piwik/device-detector": "^3.12",
         "nimmneun/onesheet": "^1.2",
         "mauretto78/array-query": "^1.19",
-        "vlucas/phpdotenv": "^5.4"
+        "m1/env": "^2.2"
     },
     "autoload": {
         "classmap": [
