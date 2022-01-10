@@ -17,6 +17,7 @@ trait CustomerBulkMessageTrait{
     public $active = "";
     public $total_customer = "";
     public $total_seen = "";
+    public $total_push_pull_delivered = "";
     public $message = "";
 }
 
@@ -57,6 +58,7 @@ class CustomerBulkMessageDataTableView extends CustomerBulkMessage {
         $this->total_customer = "customer_conversation_bulk.total_customer";
         $this->total_seen = "customer_conversation_bulk.total_seen";
         $this->time = "customer_conversation_bulk.time";
+        $this->total_push_pull_delivered = "customer_conversation_bulk.total_push_pull_delivered";
 
     }
 }

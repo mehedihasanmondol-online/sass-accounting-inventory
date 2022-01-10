@@ -1307,6 +1307,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Total seen"
                                 },
                                 {
+                                    label:"total_push_pull_delivered",
+                                    name:"Total notification delivered"
+                                },
+
+                                {
                                     label:"time",
                                     name:"Time"
                                 },
