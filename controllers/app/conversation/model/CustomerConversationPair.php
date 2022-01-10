@@ -48,14 +48,13 @@ class CustomerConversationPairView extends CustomerConversationPair {
 }
 
 class CustomerConversationPairChatHeadListView extends CustomerConversationPair {
-    public $system_avatar = "";
-    public $avatar = "fdfdf";
+    public $avatar = "static/app/assets/img/default/notification.png";
     public function __construct()
     {
         $this->peer = "customer_conversation_pair.peer";
         $this->title = "customer_conversation_pair.title";
         $this->last_time = "customer_conversation_pair.last_time";
-        $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
+        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
 
     }
 }

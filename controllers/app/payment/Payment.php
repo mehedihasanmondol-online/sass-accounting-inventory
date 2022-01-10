@@ -20,6 +20,8 @@ class Payment
 
     public $edit_status = 0;
     public $description_text = "Payment";
+    public $receiver_id = "";
+    public $document_memeber_id = "";
 
     public $payment_document_info;
 
@@ -398,6 +400,23 @@ class Payment
     }
 
 
+    public function send_push_pull_message(){
+
+        $this->receiver_id = $this->payment_document_info->receiver_id;
+        $this->document_memeber_id = $this->payment_document_info->member_id;
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_customer_bulk_message_template_property();
+        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+        $message_instance->sender = $this->document_id_of;
+        $message_instance->receiver = $this->receiver_id;
+        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_payment_reminder'] ?? '';
+        $message_instance->message_title = $this->document_memeber_id;
+        $message_instance->notification_title = "Payment reminder";
+        $message_instance->message_category = 'notify';
+        $message_instance->execution();
+    }
+
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -460,6 +479,13 @@ class Payment
             },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
+        }
+
+        if ($debugger_instance->status){
+            try{
+                $this->send_push_pull_message();
+            }catch (Exception $exception){}
+
         }
 
 

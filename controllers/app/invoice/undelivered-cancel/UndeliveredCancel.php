@@ -19,8 +19,10 @@ class UndeliveredCancel
     public $document_type_id = 1;
     public $document_id = '';
     public $sale_document_id = '';
+    public $sale_document_member_id = '';
     public $branch_id = "";
     public $receiver_id = "";
+    public $member_id = "";
     public $table_name = "invoice_undelivered_cancel_records";
 
     public $items = array();
@@ -214,6 +216,7 @@ class UndeliveredCancel
         $this->sale_document_info->update_properties($this->sale_document_id);
         $this->receiver_id = $this->sale_document_info->receiver_id;
         $this->branch_id = $this->sale_document_info->branch_id;
+        $this->sale_document_member_id = $this->sale_document_info->member_id;
 
         return true;
     }
@@ -310,6 +313,18 @@ class UndeliveredCancel
         return $accounts_manager_instance->execute();
     }
 
+    public function send_push_pull_message(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_customer_bulk_message_template_property();
+        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+        $message_instance->sender = $this->sale_document_id;
+        $message_instance->receiver = $this->receiver_id;
+        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_canceled'] ?? '';
+        $message_instance->message_title = $this->sale_document_member_id;
+        $message_instance->notification_title = "Invoice Canceled";
+        $message_instance->message_category = 'notify';
+        $message_instance->execution();
+    }
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -362,6 +377,13 @@ class UndeliveredCancel
             },$this->assistant->crud->connection);
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
+        }
+
+        if ($debugger_instance->status){
+            try{
+                $this->send_push_pull_message();
+            }catch (Exception $exception){}
+
         }
 
 

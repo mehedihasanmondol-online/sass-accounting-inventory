@@ -63,7 +63,7 @@ class CustomerConversationSeenView extends CustomerConversation {
 }
 
 class CustomerConversationChatHeadListView extends CustomerConversation {
-    public $avatar = "";
+    public $avatar = "static/app/assets/img/default/notification.png";
     public $peer = "customer_conversation_pairs.peer";
     public $last_time = "customer_conversation_pairs.last_time";
     public $box_type = "'customer' as box_type";
@@ -78,7 +78,7 @@ class CustomerConversationChatHeadListView extends CustomerConversation {
 }
 
 class SupportConversationChatHeadListView extends CustomerConversation {
-    public $avatar = "";
+    public $avatar = "static/app/assets/img/default/notification.png";
     public $peer = "customers.user_id as peer";
     public $last_time = "customer_conversation_pairs.last_time";
     public $customer_time = "customers.time as customer_time";
@@ -95,8 +95,8 @@ class SupportConversationChatHeadListView extends CustomerConversation {
 
 
 class CustomerConversationChatLastView extends CustomerConversation {
-    public $system_avatar = "";
-    public $avatar = "fdfdf";
+
+    public $avatar = "static/app/assets/img/default/notification.png";
     public function __construct()
     {
         $this->id = "customer_conversation.id";
@@ -106,15 +106,15 @@ class CustomerConversationChatLastView extends CustomerConversation {
         $this->time = "customer_conversation.time";
         $this->sender = "customer_conversation.sender";
         $this->receiver = "customer_conversation.receiver";
-        $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
+        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
 
     }
 }
 
 class CustomerConversationNewMessageView extends CustomerConversation {
-    public $system_avatar = "";
+
     public $peer_name = "profiles.name as peer_name";
-    public $avatar = "fdfdf";
+    public $avatar = "static/app/assets/img/default/notification.png";
     public $total = "count(customer_conversation.id) as total";
     public function __construct()
     {
@@ -125,7 +125,7 @@ class CustomerConversationNewMessageView extends CustomerConversation {
         $this->time = "customer_conversation.time";
         $this->sender = "customer_conversation.sender";
         $this->receiver = "customer_conversation.receiver";
-        $this->avatar = "case when profiles.id is null then '".$this->system_avatar."' else profiles.image end as avatar";
+        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
 
     }
 }

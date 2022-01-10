@@ -28,6 +28,11 @@ class SaleCustomization
 
 
     public function send_push_pull_message(){
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties($this->document_id);
+        $this->receiver_id = $document_instance->receiver_id;
+        $this->invoice_member_id = $document_instance->member_id;
+
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_customer_bulk_message_template_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
@@ -148,10 +153,7 @@ class SaleCustomization
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
 
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_properties($this->document_id);
-        $this->receiver_id = $document_instance->receiver_id;
-        $this->invoice_member_id = $document_instance->member_id;
+
         return true;
     }
 
