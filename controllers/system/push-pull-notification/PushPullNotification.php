@@ -57,12 +57,12 @@ class PushPullNotification
     public function send_notification($subscription_array,$data){
         $result = false;
         $subscription = Subscription::create($subscription_array);
-
-        $public_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/public_key.txt');
-        $private_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/private_key.txt');
+        $server_instance = new Server();
+        $public_key = file_get_contents(PROJECT_ROOT.'static/system/push-pull-secret-keys/public_key.txt');
+        $private_key = file_get_contents(PROJECT_ROOT.'static/system/push-pull-secret-keys/private_key.txt');
         $auth = array(
             'VAPID' => array(
-                'subject' => 'https://github.com/Minishlink/web-push-php-example/',
+                'subject' => $server_instance->site_protocol()."://".$this->assistant->client->main_domain()."/home",
                 'publicKey' => $public_key, // don't forget that your public key also lives in app.js
                 'privateKey' => $private_key, // in the real world, this would be in a secret file
             ),
@@ -81,6 +81,23 @@ class PushPullNotification
         if ($report->isSuccess()) {
             $result = true;
         }
+        else {
+            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
+
+            // also available (to get more info)
+
+            /** @var \Psr\Http\Message\RequestInterface $requestToPushService */
+            $requestToPushService = $report->getRequest();
+
+            /** @var \Psr\Http\Message\ResponseInterface $responseOfPushService */
+            $responseOfPushService = $report->getResponse();
+
+            /** @var string $failReason */
+            $failReason = $report->getReason();
+
+            /** @var bool $isTheEndpointWrongOrExpired */
+            $isTheEndpointWrongOrExpired = $report->isSubscriptionExpired();
+        }
         return $result;
 
     }
@@ -90,6 +107,7 @@ class PushPullNotification
         $notifications = $this->get_undelivered_notifications($campaign_id);
         $customer_bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
         $total_success = 0;
+
         foreach ($notifications as $notification){
             $status = $this->send_notification(array(
                 "endpoint" => $notification['endpoint'],
@@ -99,6 +117,7 @@ class PushPullNotification
             ), array(
                 "message" => $notification['message']
                 ));
+
             if ($status){
                 $this->update_delivered($notification['id']);
                 $total_success++;
@@ -108,6 +127,7 @@ class PushPullNotification
                 $customer_bulk_message_instance->update_total_notification_delivered($notification['campaign_id']);
             }
         }
+
 
         if (count($notifications) == $total_success){
             $result = true;
@@ -134,7 +154,7 @@ class PushPullNotification
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-                if ($this->send_campaign_notifications($this->campaign_id)){
+                if (!$this->send_campaign_notifications($this->campaign_id)){
                     $debugger_instance->add_message('Notification send failed');
                 }
 

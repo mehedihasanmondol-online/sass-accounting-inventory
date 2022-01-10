@@ -15,6 +15,7 @@ trait PushPullSubscriptionTrait{
     public $authToken = "";
     public $contentEncoding = "";
     public $user_id = "";
+    public $device_id = "";
     public $time = "";
     public $active = "";
 }

@@ -26,13 +26,11 @@ class PushPullSubscription
 
     }
 
-    public function update_properties($endpoint,$publicKey,$authToken,$user_id){
+    public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
-        $sql = "where endpoint = :endpoint and publicKey = :publicKey and authToken = :authToken and user_id = :user_id ";
+        $sql = "where device_id = :device_id and user_id = :user_id ";
         $data = array(
-            ":endpoint" => $endpoint,
-            ":publicKey" => $publicKey,
-            ":authToken" => $authToken,
+            ":device_id" => $this->assistant->client->logged_user_device(),
             ":user_id" => $user_id
         );
         $result = $this->assistant->crud->retriever("push_pull_subscriptions",$columns,$sql,$data);
@@ -45,10 +43,6 @@ class PushPullSubscription
         }
         else{
             $this->assigned = 0;
-            $this->endpoint = $endpoint;
-            $this->authToken = $authToken;
-            $this->publicKey = $publicKey;
-            $this->user_id = $user_id;
             $this->active = 1;
         }
         return true;
@@ -63,11 +57,25 @@ class PushPullSubscription
     public function create(){
         return $this->assistant->crud->creator("push_pull_subscriptions",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
+    public function update(){
+        return $this->assistant->crud->modifier("push_pull_subscriptions","where device_id = :device_id and user_id = :user_id",array(
+            "updates" => array(
+                "endpoint" => $this->endpoint,
+                "publicKey" => $this->publicKey,
+                "authToken" => $this->authToken,
+                "contentEncoding" => $this->contentEncoding,
+            ),
+            "condition_data" => array(
+                ":user_id" => $this->user_id,
+                ":device_id" => $this->device_id
+            )
+        ));
+    }
 
     public function assign(){
         $result = false;
         if ($this->assigned){
-
+            $this->update();
         }
         else{
             $result = $this->create();
@@ -88,7 +96,7 @@ class PushPullSubscription
             // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
             // Default value দিয়ে দিলাম
 
-            $this->update_properties($_REQUEST['endpoint'] ?? '',$_REQUEST['publicKey'],$_REQUEST['authToken'],$this->assistant->client->logged_user_id());
+            $this->update_properties($this->assistant->client->logged_user_id());
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
@@ -177,6 +185,7 @@ class PushPullSubscription
         $this->authToken = $_REQUEST['authToken'] ?? $this->authToken;
         $this->contentEncoding = $_REQUEST['contentEncoding'] ?? $this->contentEncoding;
         $this->user_id = $this->assistant->client->logged_user_id();
+        $this->device_id = $this->assistant->client->logged_user_device();
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;
