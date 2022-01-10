@@ -1066,7 +1066,7 @@ class Menu
                 "menu_name" => "Engagement",
                 "parent_id" => 0,
                 "link" => "#",
-                "icon" => "<i class='material-icons'>control_point</i>",
+                "icon" => "<i class='material-icons'>spatial_audio_off</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
                 "admin" => 1,
