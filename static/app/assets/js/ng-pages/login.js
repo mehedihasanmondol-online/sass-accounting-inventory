@@ -102,6 +102,12 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 page_content.attr("id","page_content");
                 body.removeClass("login_page login_page_v2");
 
+                if ($rootScope.logged_user_type === 'customer'){
+                    Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
+                        PushPullNotification.init($http);
+                    });
+                }
+
                 let redirect_page = "/profile/"+member_id;
                 if (data.last_routed_page){
                     redirect_page = data.last_routed_page;

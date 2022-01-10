@@ -5,6 +5,8 @@
  * Date: 1/9/2022
  * Time: 2:06 PM
  */
+use Minishlink\WebPush\WebPush;
+use Minishlink\WebPush\Subscription;
 
 class PushPullSubscription
 {
@@ -23,6 +25,7 @@ class PushPullSubscription
         $this->assistant = new CommonAssistant($connection);
 
     }
+
     public function update_properties($endpoint,$publicKey,$authToken,$user_id){
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
         $sql = "where endpoint = :endpoint and publicKey = :publicKey and authToken = :authToken and user_id = :user_id ";
@@ -50,6 +53,12 @@ class PushPullSubscription
         }
         return true;
 
+    }
+    public function get_subscriptions($customer_ids){
+        $join_customer_ids = $this->assistant->crud->sql_in_maker($customer_ids);
+        $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
+
+        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids)",array(),true);
     }
     public function create(){
         return $this->assistant->crud->creator("push_pull_subscriptions",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -111,14 +120,17 @@ class PushPullSubscription
         return $debugger_instance;
     }
 
-    public function send_notification(){
-        $subscription = Subscription::create(json_decode(file_get_contents('php://input'), true));
+    public function send_notification($subscription_array){
+        $result = false;
+        $subscription = Subscription::create($subscription_array);
 
+        $public_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/public_key.txt');
+        $private_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/private_key.txt');
         $auth = array(
             'VAPID' => array(
                 'subject' => 'https://github.com/Minishlink/web-push-php-example/',
-                'publicKey' => file_get_contents('keys/public_key.txt'), // don't forget that your public key also lives in app.js
-                'privateKey' => file_get_contents('keys/private_key.txt'), // in the real world, this would be in a secret file
+                'publicKey' => $public_key, // don't forget that your public key also lives in app.js
+                'privateKey' => $private_key, // in the real world, this would be in a secret file
             ),
         );
 
@@ -129,14 +141,13 @@ class PushPullSubscription
             "Hello! 👋"
         );
 
-// handle eventual errors here, and remove the subscription from your server if it is expired
+        // handle eventual errors here, and remove the subscription from your server if it is expired
         $endpoint = $report->getRequest()->getUri()->__toString();
 
         if ($report->isSuccess()) {
-            echo "[v] Message sent successfully for subscription {$endpoint}.";
-        } else {
-            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
+            $result = true;
         }
+        return $result;
 
     }
     public function form_data_validation(){
@@ -164,6 +175,7 @@ class PushPullSubscription
         $this->endpoint = $_REQUEST['endpoint'] ?? $this->endpoint;
         $this->publicKey = $_REQUEST['publicKey'] ?? $this->publicKey;
         $this->authToken = $_REQUEST['authToken'] ?? $this->authToken;
+        $this->contentEncoding = $_REQUEST['contentEncoding'] ?? $this->contentEncoding;
         $this->user_id = $this->assistant->client->logged_user_id();
         $this->time = $this->assistant->time->current_time_stamp();
 

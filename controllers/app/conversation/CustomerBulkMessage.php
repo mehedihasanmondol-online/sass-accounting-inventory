@@ -54,6 +54,7 @@ class CustomerBulkMessage
         $conversation_instance_instance = new CustomerConversation($this->assistant->crud->connection);
         $logged_user_id = $this->assistant->client->logged_user_id();
         $current_time = $this->assistant->time->current_time_stamp();
+
         foreach ($this->selected_customer_ids as $customer_id){
             $conversation_instance_instance->title = $this->title;
             $conversation_instance_instance->message = $this->message;
@@ -69,6 +70,34 @@ class CustomerBulkMessage
 
         }
     }
+
+    public function send_push_pull_notifications(){
+        $array_instance = new ArrayAction();
+        $current_time = $this->assistant->time->current_time_stamp();
+        $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions($this->selected_customer_ids);
+        $notification_instance = new PushPullNotification($this->assistant->crud->connection);
+        foreach ($this->selected_customer_ids as $customer_id){
+            $filter_subscriptions = $array_instance->query_in_array($subscriptions,array(
+                "user_id" => $customer_id
+            ),true);
+
+            foreach ($filter_subscriptions as $index => $subscription){
+                $notification_instance->message = $this->message;
+                $notification_instance->subscription_id = $subscription['id'];
+                $notification_instance->time = $current_time;
+                $notification_instance->active = 1;
+                $notification_instance->campaign_id = $this->id;
+                $notification_instance->countable_row = $index ? 0 : 1;
+                $notification_instance->data = json_encode(array(
+                    "title" => $this->title,
+                    "message_category" => 'promotion',
+                    "sender" => $this->sender,
+                ));
+                $notification_instance->create();
+            }
+        }
+    }
+
     public function create(){
         //save message
         $this->assistant->crud->creator("customer_conversation_bulk",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -110,6 +139,8 @@ class CustomerBulkMessage
                 //create bulk record
                 $this->create();
 
+                $this->id = $this->assistant->crud->last_insert_id();
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_message('Bulk message send');
                     $debugger_instance->status = 1;
@@ -123,6 +154,16 @@ class CustomerBulkMessage
 
         }catch (Exception $exception){
             $debugger_instance->add_error($exception->getMessage());
+        }
+
+        if ($debugger_instance->status){
+            ////we don't need to show error for notification send. cause if failed resend option will be available
+            try{
+                $this->send_push_pull_notifications();
+                (new PushPullNotification($this->assistant->crud->connection))->send_campaign_notifications($this->id);
+            }catch (Exception $exception){
+
+            }
         }
 
         return $debugger_instance;
@@ -243,5 +284,13 @@ class CustomerBulkMessage
             ":sender" => $sender
         ));
     }
+    public function update_total_notification_delivered($id,$amount=1){
+        $sql = "total_push_pull_delivered = total_push_pull_delivered + :new_amount where id = :id";
+        return $this->assistant->crud->modifier("customer_conversation_bulk",$sql,array(
+            ":new_amount" => $amount,
+            ":id" => $id,
+        ));
+    }
+
 
 }

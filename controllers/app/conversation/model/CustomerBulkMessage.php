@@ -53,6 +53,7 @@ class CustomerBulkMessageDataTableView extends CustomerBulkMessage {
 
     public function __construct()
     {
+        $this->id = "customer_conversation_bulk.id";
         $this->title = "customer_conversation_bulk.title";
         $this->message = "customer_conversation_bulk.message";
         $this->total_customer = "customer_conversation_bulk.total_customer";

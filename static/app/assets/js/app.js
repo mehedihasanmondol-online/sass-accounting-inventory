@@ -794,7 +794,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                 }
 
             }
-            if (Models.logged_user_id($rootScope)){
+            if ($rootScope.logged_user_type === 'customer'){
                 Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
                     PushPullNotification.init($http);
                 });

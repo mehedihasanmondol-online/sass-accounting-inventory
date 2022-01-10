@@ -22,6 +22,10 @@
         function software_info_update(){
             return (new Setting())->update_from_request()->conclusion();
         }
+        function resend_bulk_push_pull(){
+            return (new PushPullNotification())->send_campaign_notifications_from_request()->conclusion();
+        }
+
 
         function customer_bulk_message_template_update(){
             $value = $_REQUEST['value'] ?? '';

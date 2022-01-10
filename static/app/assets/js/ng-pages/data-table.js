@@ -1286,7 +1286,20 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Promotions";
                             $scope.collection_name = "customer_conversation_bulk";
                             $scope.columnDefs = [
+                                {
+                                    targets: -1,
+                                    render: function (data, type, row) {
+                                        let html = $(".bulk-sms-continue").html();
+                                        let template = data;
+                                        if (html !== undefined) {
+                                            if (row.total_customer !== row.total_push_pull_delivered){
+                                                template = Handlebars.compile(html)(row);
+                                            }
 
+                                        }
+                                        return template;
+                                    },
+                                }
 
                             ];
                             $scope.table_columns_format = [
@@ -1314,6 +1327,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     label:"time",
                                     name:"Time"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
                                 },
 
                             ];
@@ -1638,6 +1655,22 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                                     }
 
+
+                                });
+                                container.on("click", ".bulk-continue", function () {
+                                    let id = $(this).attr("data-id");
+                                    Models.request_sender($http,"update","resend_bulk_push_pull",function (response) {
+                                        if (response.status){
+                                            Models.notify("All message delivered");
+                                        }
+                                        table.draw(false);
+
+
+                                    },["'"+id+"'"],{
+                                        data:{
+                                            campaign_id:id
+                                        }
+                                    });
 
                                 });
                                 container.on("click",".mark-all",function () {
