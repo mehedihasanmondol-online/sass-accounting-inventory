@@ -81,23 +81,23 @@ class PushPullNotification
         if ($report->isSuccess()) {
             $result = true;
         }
-        else {
-            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
-
-            // also available (to get more info)
-
-            /** @var \Psr\Http\Message\RequestInterface $requestToPushService */
-            $requestToPushService = $report->getRequest();
-
-            /** @var \Psr\Http\Message\ResponseInterface $responseOfPushService */
-            $responseOfPushService = $report->getResponse();
-
-            /** @var string $failReason */
-            $failReason = $report->getReason();
-
-            /** @var bool $isTheEndpointWrongOrExpired */
-            $isTheEndpointWrongOrExpired = $report->isSubscriptionExpired();
-        }
+//        else {
+//            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
+//
+//            // also available (to get more info)
+//
+//            /** @var \Psr\Http\Message\RequestInterface $requestToPushService */
+//            $requestToPushService = $report->getRequest();
+//
+//            /** @var \Psr\Http\Message\ResponseInterface $responseOfPushService */
+//            $responseOfPushService = $report->getResponse();
+//
+//            /** @var string $failReason */
+//            $failReason = $report->getReason();
+//
+//            /** @var bool $isTheEndpointWrongOrExpired */
+//            $isTheEndpointWrongOrExpired = $report->isSubscriptionExpired();
+//        }
         return $result;
 
     }

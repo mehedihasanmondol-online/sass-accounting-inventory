@@ -393,6 +393,18 @@ class Sale
         return get_object_vars($change_view);
     }
 
+    public function send_push_pull_message(){
+        $this->settings->update_customer_bulk_message_template_property();
+        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+        $message_instance->sender = $this->document_id;
+        $message_instance->receiver = $this->receiver_id;
+        $message_instance->message = $this->settings->customer_bulk_message_templates['invoice_created'] ?? '';
+        $message_instance->title = "Invoice created";
+        $message_instance->message_category = 'notify';
+        $message_instance->create_pair();
+        $message_instance->send_message();
+    }
+
     public function create(){
         //save invoice sale
         $this->assistant->crud->creator("invoice_sales",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -857,6 +869,9 @@ class Sale
                 "sale_person_id" => $this->sale_person,
                 "customer_id" => $this->receiver_id
             ));
+            try{
+                $this->send_push_pull_message();
+            }catch (Exception $exception){}
 
         }
 

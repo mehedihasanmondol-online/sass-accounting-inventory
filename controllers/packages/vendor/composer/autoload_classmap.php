@@ -627,6 +627,7 @@ return array(
     'SaleReturnOptionSwitch' => $baseDir . '/../app/document/document-type-options/invoice-types/switches/SaleReturnOptionSwitch.php',
     'SaleUndelivered' => $baseDir . '/../app/invoice/sale/SaleUndelivered.php',
     'SecondaryAccount' => $baseDir . '/../app/chart-of-accounts/SecondaryAccount.php',
+    'SendCustomerMessageAndNotification' => $baseDir . '/../share/SendCustomerMessage.php',
     'SendGrid' => $vendorDir . '/sendgrid/sendgrid/lib/SendGrid.php',
     'Server' => $baseDir . '/../assistant/server.php',
     'ServerManagement' => $baseDir . '/../assistant/serverManagement.php',

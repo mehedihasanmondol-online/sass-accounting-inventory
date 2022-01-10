@@ -297,7 +297,22 @@ class CustomerConversation
         $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
-    public function add(){
+
+    public function send_push_notification(){
+        $push_pull_notification_instance = new PushPullNotification($this->assistant->crud->connection);
+        $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions(array($this->receiver));
+        foreach ($subscriptions as $subscription){
+            $status = $push_pull_notification_instance->send_notification(array(
+                "endpoint" => $subscription['endpoint'],
+                "publicKey" => $subscription['publicKey'],
+                "authToken" => $subscription['authToken'],
+                "contentEncoding" => $subscription['contentEncoding'],
+            ), array(
+                "message" => $this->message
+            ));
+        }
+    }
+    public function add($image_upload=true){
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
@@ -309,10 +324,13 @@ class CustomerConversation
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-            $image_upload = $this->save_images();
-            if (!$image_upload->status){
-                $debugger_instance->merge_issues_from_other($image_upload);
+            if ($image_upload){
+                $image_upload = $this->save_images();
+                if (!$image_upload->status){
+                    $debugger_instance->merge_issues_from_other($image_upload);
+                }
             }
+
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -323,9 +341,8 @@ class CustomerConversation
 
                 //update pair time
                 $this->update_pair_time();
-
+                $this->send_push_notification();
                 $this->create();
-
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
                 $debugger_instance->add_property('file',$this->file);
                 if (!$debugger_instance->issue_found()){

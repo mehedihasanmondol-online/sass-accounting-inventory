@@ -858,6 +858,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SaleReturnOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/SaleReturnOptionSwitch.php',
         'SaleUndelivered' => __DIR__ . '/../..' . '/../app/invoice/sale/SaleUndelivered.php',
         'SecondaryAccount' => __DIR__ . '/../..' . '/../app/chart-of-accounts/SecondaryAccount.php',
+        'SendCustomerMessageAndNotification' => __DIR__ . '/../..' . '/../share/SendCustomerMessage.php',
         'SendGrid' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/SendGrid.php',
         'Server' => __DIR__ . '/../..' . '/../assistant/server.php',
         'ServerManagement' => __DIR__ . '/../..' . '/../assistant/serverManagement.php',

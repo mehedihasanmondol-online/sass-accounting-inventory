@@ -48,6 +48,7 @@ class PushPullSubscription
         return true;
 
     }
+
     public function get_subscriptions($customer_ids){
         $join_customer_ids = $this->assistant->crud->sql_in_maker($customer_ids);
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
@@ -128,36 +129,7 @@ class PushPullSubscription
         return $debugger_instance;
     }
 
-    public function send_notification($subscription_array){
-        $result = false;
-        $subscription = Subscription::create($subscription_array);
 
-        $public_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/public_key.txt');
-        $private_key = file_get_contents(PROJECT_ROOT.'static/system/https_keys/private_key.txt');
-        $auth = array(
-            'VAPID' => array(
-                'subject' => 'https://github.com/Minishlink/web-push-php-example/',
-                'publicKey' => $public_key, // don't forget that your public key also lives in app.js
-                'privateKey' => $private_key, // in the real world, this would be in a secret file
-            ),
-        );
-
-        $webPush = new WebPush($auth);
-
-        $report = $webPush->sendOneNotification(
-            $subscription,
-            "Hello! 👋"
-        );
-
-        // handle eventual errors here, and remove the subscription from your server if it is expired
-        $endpoint = $report->getRequest()->getUri()->__toString();
-
-        if ($report->isSuccess()) {
-            $result = true;
-        }
-        return $result;
-
-    }
     public function form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
