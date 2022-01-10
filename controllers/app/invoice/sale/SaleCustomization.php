@@ -18,12 +18,27 @@ class SaleCustomization
 
     public $delivery_items = array();
     public $requisition_items = array();
+    public $receiver_id = "";
+    public $invoice_member_id = "";
 
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
     }
 
+
+    public function send_push_pull_message(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_customer_bulk_message_template_property();
+        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+        $message_instance->sender = $this->document_id;
+        $message_instance->receiver = $this->receiver_id;
+        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_delivered'] ?? '';
+        $message_instance->message_title = $this->invoice_member_id;
+        $message_instance->notification_title = "Delivery challan";
+        $message_instance->message_category = 'notify';
+        $message_instance->execution();
+    }
 
     public function invoice_customization(){
         $debugger_instance = new Debugger();
@@ -69,6 +84,7 @@ class SaleCustomization
                 if ($delivered->status){
                     $debugger_instance->add_property("document_id",$this->document_id);
                     $debugger_instance->add_property("delivery_status",$delivered->delivery_status);
+
                     if (!$debugger_instance->issue_found()){
                         $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
 
@@ -90,7 +106,12 @@ class SaleCustomization
             $debugger_instance->add_error($exception->getMessage());
         }
 
+        if ($debugger_instance->status){
+            try{
+                $this->send_push_pull_message();
+            }catch (Exception $exception){}
 
+        }
 
         return $debugger_instance;
     }
@@ -126,6 +147,11 @@ class SaleCustomization
         foreach ($this->branch_item_ids as $branch_item_id){
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties($this->document_id);
+        $this->receiver_id = $document_instance->receiver_id;
+        $this->invoice_member_id = $document_instance->member_id;
         return true;
     }
 

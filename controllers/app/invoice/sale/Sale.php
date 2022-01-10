@@ -26,6 +26,7 @@ class Sale
     public $item_units = array();
     public $promotion_rules = array();
     public $receiver_id = "";
+    public $member_id = "";
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
     public $sale_person = "";
@@ -399,10 +400,11 @@ class Sale
         $message_instance->sender = $this->document_id;
         $message_instance->receiver = $this->receiver_id;
         $message_instance->message = $this->settings->customer_bulk_message_templates['invoice_created'] ?? '';
-        $message_instance->title = "Invoice created";
+        $message_instance->notification_title = "Invoice created";
+        $message_instance->message_title = $this->member_id;
         $message_instance->message_category = 'notify';
         $message_instance->create_pair();
-        $message_instance->send_message();
+        $message_instance->execution();
     }
 
     public function create(){
@@ -803,6 +805,7 @@ class Sale
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
+                $this->member_id = $document_info->member_id;
 
                 /// save invoice sale information
                 $this->create();
@@ -854,15 +857,6 @@ class Sale
             $debugger_instance->data = $this->get_basic($this->document_id);
 
             $item_updates = array();
-//            foreach ($this->items as $item){
-//                $item_updates[] = array(
-//                    "selling_price" => $item['rate'],
-//                    "sale_unit_id" => $item['unit_id'],
-//                    "model_number" => $item['model_number'],
-//                    "additional_tag" => $item['additional_tag'],
-//                    "branch_item_id" => $item['branch_item_id']
-//                );
-//            }
 
             $debugger_instance->add_property('item_updates',$item_updates);
             $debugger_instance->add_property("customer_update",array(

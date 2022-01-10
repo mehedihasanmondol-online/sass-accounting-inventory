@@ -308,7 +308,8 @@ class CustomerConversation
                 "authToken" => $subscription['authToken'],
                 "contentEncoding" => $subscription['contentEncoding'],
             ), array(
-                "message" => $this->message
+                "message" => $this->message,
+                "title" => $this->title
             ));
         }
     }
