@@ -20,6 +20,12 @@ class SaleCustomization
     public $requisition_items = array();
     public $receiver_id = "";
     public $invoice_member_id = "";
+    public $invoice_due_amount = 0;
+    public $invoice_total_amount = 0;
+    public $invoice_payment_status = 0;
+    public $invoice_issue_date = "0000-00-00";
+    public $invoice_customer_name = "";
+
 
     public function __construct($connection = null)
     {
@@ -28,13 +34,11 @@ class SaleCustomization
 
 
     public function send_push_pull_message(){
-        $document_instance = new Document($this->assistant->crud->connection);
-        $document_instance->update_properties($this->document_id);
-        $this->receiver_id = $document_instance->receiver_id;
-        $this->invoice_member_id = $document_instance->member_id;
 
+        $system_notification_params_instance = new SystemNotificationTemplateParams();
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_customer_bulk_message_template_property();
+        $setting_instance->update_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
         $message_instance->sender = $this->document_id;
         $message_instance->receiver = $this->receiver_id;
@@ -42,6 +46,17 @@ class SaleCustomization
         $message_instance->message_title = $this->invoice_member_id;
         $message_instance->notification_title = "Delivery challan";
         $message_instance->message_category = 'notify';
+
+        $system_notification_params_instance->document_member_id = $this->invoice_member_id;
+        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->invoice_payment_status);
+        $system_notification_params_instance->issue_date = $this->invoice_issue_date;
+        $system_notification_params_instance->user_name = $this->invoice_customer_name;
+        $system_notification_params_instance->company_name = $setting_instance->company_name;
+        $system_notification_params_instance->total_amount = $this->invoice_total_amount;
+        $system_notification_params_instance->due_amount = $this->invoice_due_amount;
+
+        $message_instance->template_render_params = $system_notification_params_instance->get_params();
+
         $message_instance->execution();
     }
 
@@ -63,6 +78,17 @@ class SaleCustomization
             $sale_instance = new Sale($this->assistant->crud->connection);
 
             $sale_data = $sale_instance->get_sale_document($this->document_id);
+            if ($sale_data){
+                $this->invoice_member_id = $sale_data['member_id'];
+                $this->receiver_id = $sale_data['receiver_id'];
+                $this->invoice_due_amount = $sale_data['payment_amount'];
+                $this->invoice_total_amount = $sale_data['net_payable_amount'];
+                $this->invoice_payment_status = $sale_data['payment_status'];
+                $this->invoice_issue_date = $sale_data['date_format_issue_date'];
+                $this->invoice_customer_name = $sale_data['receiver_company_name'];
+            }
+
+
             $customization_switch = $sale_data['customization'] ?? 0;
             if (!$customization_switch){
 //                $debugger_instance->add_message('Customization has been off');
