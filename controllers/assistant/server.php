@@ -11,7 +11,11 @@ class Server
     public $server_address = "";
     function __construct()
     {
-        $this->server_address = $_SERVER['SERVER_ADDR'];
+        $this->server_address = $_SERVER['SERVER_ADDR'] ?? '';
+        if (!$this->server_address){
+            $this->server_address = gethostbyname(gethostname());
+
+        }
     }
 
     function is_localhost(){
@@ -40,6 +44,9 @@ class Server
     }
     function site_protocol(){
         $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
+        if ($protocol == "http" and $this->is_online_host()){
+            $protocol = "https";
+        }
         return $protocol;
     }
     function site_port(){

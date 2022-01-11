@@ -117,6 +117,23 @@ class SaleDocumentView extends SaleView {
     }
 }
 
+class SaleOverDueView extends Sale {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $receiver_id = "documents.receiver_id";
+    public $payment_status = "documents.payment_status";
+    public $customer_name = "customer_profile.name as customer_name";
+    public function __construct()
+    {
+        $this->net_payable_amount = "invoice_sales.net_payable_amount";
+        $this->total_paid_amount = "invoice_sales.total_paid_amount";
+        $this->total_cancel_amount = "invoice_sales.total_cancel_amount";
+        $this->total_return_amount = "invoice_sales.total_return_amount";
+        $this->issue_date = "invoice_sales.issue_date";
+        $this->document_id = "invoice_sales.document_id";
+    }
+}
+
 class SaleDocumentCustomPropertyView{
     public $document_type_option_name = "";
     public $print_date = "";

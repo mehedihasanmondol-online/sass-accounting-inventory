@@ -39,6 +39,7 @@
     /// load autoload for timezone
     require_once PROJECT_ROOT."controllers/packages/vendor/autoload.php";
 
+
     $setting_instance = new Setting();
     $setting_instance->update_property();
     $software_info = $setting_instance->get_setting();
@@ -56,3 +57,4 @@
     else{
         define("TIME_FORMAT","Y-m-d");
     }
+

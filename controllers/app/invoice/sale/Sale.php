@@ -108,6 +108,9 @@ class Sale
 
     }
 
+
+
+
     public function get_sale_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
@@ -263,6 +266,46 @@ class Sale
 
     }
 
+    public function get_overdue_sales($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $due_date = $requirement['due_date'] ?? '';
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleOverDueView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+         ";
+        $sql .= "where documents.active != :delete and documents.payment_status != :payment_status and invoice_sales.due_date = :due_date  ";
+        $data = array(
+            ":delete" => 2,
+            ":due_date" => $due_date,
+            ":payment_status" => 1,
+        );
+
+
+        if ($limit){
+            $sql .= "  limit $limit ";
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
+
+        $status_definition_instance = new DocumentStatusDefinition();
+        foreach ($debugger->data as $index => $item){
+            $this->net_payable_amount = $item['net_payable_amount'];
+            $this->total_paid_amount = $item['total_paid_amount'];
+            $this->total_cancel_amount = $item['total_cancel_amount'];
+            $this->total_return_amount = $item['total_return_amount'];
+
+            $debugger->data[$index]['net_payable_amount'] = $this->assistant->number->amount($item['net_payable_amount']);
+            $debugger->data[$index]['due_amount'] = $this->get_net_payable_amount();
+            $debugger->data[$index]['payment_status'] = $status_definition_instance->get_payment_status($item['payment_status']);
+        }
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
     public function get_list($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
@@ -395,6 +438,10 @@ class Sale
     }
 
     public function send_push_pull_message(){
+        $template_params_instance = new SystemNotificationTemplateParams();
+        $profile_instance = new Profile($this->assistant->crud->connection);
+        $profile_instance->update_properties($this->receiver_id);
+
         $this->settings->update_customer_bulk_message_template_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
         $message_instance->sender = $this->document_id;
@@ -403,7 +450,20 @@ class Sale
         $message_instance->notification_title = "Invoice created";
         $message_instance->message_title = $this->member_id;
         $message_instance->message_category = 'notify';
+
+
+        $template_params_instance->total_amount = $this->net_payable_amount;
+        $template_params_instance->due_amount = $this->get_net_payable_amount();
+        $template_params_instance->company_name = $this->settings->company_name;
+        $template_params_instance->user_name = $profile_instance->name;
+        $template_params_instance->issue_date = $this->issue_date;
+        $template_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status(0);
+        $template_params_instance->document_member_id = $this->member_id;
+
+
+        $message_instance->template_render_params = $template_params_instance->get_params();
         $message_instance->create_pair();
+
         $message_instance->execution();
     }
 
@@ -697,6 +757,17 @@ class Sale
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
         $this->deliverable = 1;
+
+        if (!$this->due_day){
+            $this->due_day = 1;
+        }
+        $this->due_date = $this->assistant->time->due_date($this->issue_date,$this->due_day);
+        $this->notify_date = $this->due_date;
+
+        $this->total_paid_amount = 0;
+        $this->total_return_amount = 0;
+        $this->total_cancel_amount = 0;
+        $this->change_total = 0;
 
         return true;
     }

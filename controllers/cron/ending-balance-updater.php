@@ -29,7 +29,7 @@ $setting_instance->type = $construction_type;
 $setting_instance->value = json_encode($construction_value);
 
 $setting_instance->assign();
-echo "<pre>";
+
 while (true){
     new MysqlTransaction(function ($transaction) use(&$debugger,&$last_sl,$limit,&$continue,$assistant,$ending_balance_instance,$search_date,$current_time){
 
@@ -107,5 +107,7 @@ if ($debugger->status){
     $setting_instance->assign();
 
 }
-
+if ($debugger->status){
+    echo "Ending balance update done";
+}
 ?>

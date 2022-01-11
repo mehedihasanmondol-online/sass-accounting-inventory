@@ -3322,10 +3322,6 @@ Models.template_params = function(){
             value:"{{company_name}}",
         },
         {
-            label:"Company logo",
-            value:"{{company_logo}}",
-        },
-        {
             label:"Total amount",
             value:"{{total_amount}}",
         },
@@ -3337,14 +3333,7 @@ Models.template_params = function(){
             label:"Issue date",
             value:"{{issue_date}}",
         },
-        {
-            label:"DocumentType number",
-            value:"{{document_number}}",
-        },
-        {
-            label:"Branch name",
-            value:"{{branch_name}}",
-        },
+
         {
             label:"User name",
             value:"{{user_name}}",
@@ -3353,18 +3342,15 @@ Models.template_params = function(){
             label:"Payment status",
             value:"{{payment_status}}",
         },
+        // {
+        //     label:"Document preview link",
+        //     value:"{{document_preview_link}}",
+        // },
         {
-            label:"DocumentType type",
-            value:"{{document_type}}",
+            label:"Document id",
+            value:"{{document_member_id}}",
         },
-        {
-            label:"DocumentType sub type",
-            value:"{{document_sub_type}}",
-        },
-        {
-            label:"DocumentType preview link",
-            value:"{{document_preview_link}}",
-        },
+
 
     ];
     return template_params;

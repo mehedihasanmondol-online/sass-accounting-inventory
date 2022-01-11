@@ -17,6 +17,7 @@ class SendCustomerMessageAndNotification
     public $sender = "";
     public $receiver = "";
     public $message_category = "";
+    public $template_render_params = array();
 
     public function __construct($connection=null)
     {
@@ -86,7 +87,21 @@ class SendCustomerMessageAndNotification
         return true;
     }
 
+    public function template_data_set(){
+        $template_maker = new Mustache_Engine(array(
+            'escape' => function($value) {
+                return $value;
+            }
+        ));
+
+        $this->message = $template_maker->render($this->message,$this->template_render_params);
+
+
+        return true;
+    }
+
     public function execution(){
+        $this->template_data_set();
         $this->send_push_notification();
         $this->send_message();
         $this->update_pair_time();
