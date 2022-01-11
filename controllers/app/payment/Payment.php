@@ -434,7 +434,7 @@ class Payment
         $system_notification_params_instance->user_name = $profile_instance->name;
         $system_notification_params_instance->issue_date = $sale_instance->issue_date;
         $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->payment_document_info->payment_status);
-        
+
 
         $message_instance->template_render_params = $system_notification_params_instance->get_params();
 

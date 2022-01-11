@@ -20,6 +20,7 @@ class UndeliveredCancel
     public $document_id = '';
     public $sale_document_id = '';
     public $sale_document_member_id = '';
+    public $sale_document_payment_status = '';
     public $branch_id = "";
     public $receiver_id = "";
     public $member_id = "";
@@ -217,6 +218,7 @@ class UndeliveredCancel
         $this->receiver_id = $this->sale_document_info->receiver_id;
         $this->branch_id = $this->sale_document_info->branch_id;
         $this->sale_document_member_id = $this->sale_document_info->member_id;
+        $this->sale_document_payment_status = $this->sale_document_info->payment_status;
 
         return true;
     }
@@ -314,8 +316,15 @@ class UndeliveredCancel
     }
 
     public function send_push_pull_message(){
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        $sale_instance->update_properties($this->sale_document_id);
+        $profile_instance = new Profile($this->assistant->crud->connection);
+        $profile_instance->update_properties($this->receiver_id);
+        $system_notification_params_instance = new SystemNotificationTemplateParams();
+
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_customer_bulk_message_template_property();
+        $setting_instance->update_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
         $message_instance->sender = $this->sale_document_id;
         $message_instance->receiver = $this->receiver_id;
@@ -323,6 +332,17 @@ class UndeliveredCancel
         $message_instance->message_title = $this->sale_document_member_id;
         $message_instance->notification_title = "Invoice Canceled";
         $message_instance->message_category = 'notify';
+
+
+        $system_notification_params_instance->document_member_id = $this->sale_document_member_id;
+        $system_notification_params_instance->company_name = $setting_instance->company_name;
+        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->sale_document_payment_status);
+        $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
+        $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
+        $system_notification_params_instance->issue_date = $sale_instance->issue_date;
+        $system_notification_params_instance->user_name = $profile_instance->name;
+
+        $message_instance->template_render_params = $system_notification_params_instance->get_params();
         $message_instance->execution();
     }
 
