@@ -33,6 +33,8 @@ while (true){
             $send_message_instance->sender = $item['document_id'];
             $send_message_instance->receiver = $item['receiver_id'];
             $send_message_instance->message_category = "notify";
+            $send_message_instance->icon = $setting_instance->favicon;
+
 
             $template_params_instance->company_name = $setting_instance->company_name;
             $template_params_instance->total_amount = $item['net_payable_amount'];
@@ -41,6 +43,7 @@ while (true){
             $template_params_instance->user_name = $item['customer_name'];
             $template_params_instance->payment_status = $item['payment_status'];
             $template_params_instance->document_member_id = $item['member_id'];
+
 
             $send_message_instance->template_render_params = $template_params_instance->get_params();
 

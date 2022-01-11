@@ -426,6 +426,7 @@ class Payment
         $message_instance->message_title = $this->document_memeber_id;
         $message_instance->notification_title = "Payment reminder";
         $message_instance->message_category = 'notify';
+        $message_instance->icon = $setting_instance->favicon;
 
         $system_notification_params_instance->document_member_id = $this->document_memeber_id;
         $system_notification_params_instance->company_name = $setting_instance->company_name;

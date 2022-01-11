@@ -3,17 +3,20 @@ self.addEventListener('push', function (event) {
         return;
     }
 
-    const sendNotification = body => {
+    const sendNotification = payload => {
         // you could refresh a notification badge here with postMessage API
-        const title = "Web Push example";
 
-        return self.registration.showNotification(title, {
-            body,
+        return self.registration.showNotification(payload.title, {
+            body:payload.message,
+            icon:payload.icon || "",
+            data:payload.data || {},
+            vibrate:payload.vibrate || [],
         });
     };
 
     if (event.data) {
-        const message = event.data.text();
-        event.waitUntil(sendNotification(message));
+        const payload = JSON.parse(event.data.text());
+
+        event.waitUntil(sendNotification(payload));
     }
 });

@@ -261,6 +261,7 @@ class Setting
             if ($this->type == "software_logo"){
                 copy(PROJECT_ROOT.$this->file,PROJECT_ROOT."static/app/assets/img/default/default-logo.png");
             }
+
         }
 
 

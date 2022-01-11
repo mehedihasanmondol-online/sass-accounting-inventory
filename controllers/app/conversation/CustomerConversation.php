@@ -299,6 +299,9 @@ class CustomerConversation
     }
 
     public function send_push_notification(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
         $push_pull_notification_instance = new PushPullNotification($this->assistant->crud->connection);
         $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions(array($this->receiver));
         foreach ($subscriptions as $subscription){
@@ -309,10 +312,12 @@ class CustomerConversation
                 "contentEncoding" => $subscription['contentEncoding'],
             ), array(
                 "message" => $this->message,
-                "title" => $this->title
+                "title" => $this->title,
+                "icon" => $setting_instance->favicon
             ));
         }
     }
+
     public function add($image_upload=true){
         $debugger_instance = new Debugger();
         try{

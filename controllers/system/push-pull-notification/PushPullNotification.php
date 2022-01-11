@@ -72,7 +72,7 @@ class PushPullNotification
 
         $report = $webPush->sendOneNotification(
             $subscription,
-            $data['message'] ?? ''
+            json_encode($data)
         );
 
         // handle eventual errors here, and remove the subscription from your server if it is expired
@@ -107,15 +107,20 @@ class PushPullNotification
         $notifications = $this->get_undelivered_notifications($campaign_id);
         $customer_bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
         $total_success = 0;
+        $setting_instance = new Setting($this->assistant->crud->connection);
 
         foreach ($notifications as $notification){
+            $data = json_decode($notification['data'],true);
             $status = $this->send_notification(array(
                 "endpoint" => $notification['endpoint'],
                 "publicKey" => $notification['publicKey'],
                 "authToken" => $notification['authToken'],
                 "contentEncoding" => $notification['contentEncoding'],
             ), array(
-                "message" => $notification['message']
+                "message" => $notification['message'],
+                "title" => $data['title'] ?? '',
+                "icon" => $setting_instance->favicon,
+                "data" => $data
                 ));
 
             if ($status){

@@ -18,6 +18,9 @@ class SendCustomerMessageAndNotification
     public $receiver = "";
     public $message_category = "";
     public $template_render_params = array();
+    public $icon = "favicon.ico";
+    public $vibrate = array();
+    public $data = array();
 
     public function __construct($connection=null)
     {
@@ -48,7 +51,10 @@ class SendCustomerMessageAndNotification
                 "contentEncoding" => $subscription['contentEncoding'],
             ), array(
                 "message" => $this->message,
-                "title" => $this->notification_title
+                "title" => $this->notification_title,
+                "icon" => $this->icon,
+                "data" => $this->data,
+                "vibrate" => $this->vibrate
             ));
         }
         return true;
