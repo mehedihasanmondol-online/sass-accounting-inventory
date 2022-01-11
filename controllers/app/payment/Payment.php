@@ -405,8 +405,20 @@ class Payment
         $this->receiver_id = $this->payment_document_info->receiver_id;
         $this->document_memeber_id = $this->payment_document_info->member_id;
 
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        $sale_instance->update_properties($this->document_id_of);
+
+        $profile_instance = new Profile($this->assistant->crud->connection);
+        $profile_instance->update_properties($this->receiver_id);
+
+        $system_notification_params_instance = new SystemNotificationTemplateParams();
+
+
+
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_customer_bulk_message_template_property();
+
+        $setting_instance->update_property();
         $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
         $message_instance->sender = $this->document_id_of;
         $message_instance->receiver = $this->receiver_id;
@@ -414,6 +426,18 @@ class Payment
         $message_instance->message_title = $this->document_memeber_id;
         $message_instance->notification_title = "Payment reminder";
         $message_instance->message_category = 'notify';
+
+        $system_notification_params_instance->document_member_id = $this->document_memeber_id;
+        $system_notification_params_instance->company_name = $setting_instance->company_name;
+        $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
+        $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
+        $system_notification_params_instance->user_name = $profile_instance->name;
+        $system_notification_params_instance->issue_date = $sale_instance->issue_date;
+        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->payment_document_info->payment_status);
+        
+
+        $message_instance->template_render_params = $system_notification_params_instance->get_params();
+
         $message_instance->execution();
     }
 
