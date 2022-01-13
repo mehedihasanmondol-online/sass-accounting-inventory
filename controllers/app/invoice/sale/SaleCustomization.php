@@ -46,7 +46,7 @@ class SaleCustomization
         $message_instance->message_title = $this->invoice_member_id;
         $message_instance->notification_title = "Delivery challan";
         $message_instance->message_category = 'notify';
-        $message_instance->icon = $setting_instance->favicon;
+        $message_instance->icon = $setting_instance->logo;
 
         $system_notification_params_instance->document_member_id = $this->invoice_member_id;
         $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->invoice_payment_status);

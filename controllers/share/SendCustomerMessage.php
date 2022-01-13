@@ -18,7 +18,7 @@ class SendCustomerMessageAndNotification
     public $receiver = "";
     public $message_category = "";
     public $template_render_params = array();
-    public $icon = "favicon.ico";
+    public $icon = "static/app/assets/img/default/logo.png";
     public $vibrate = array();
     public $data = array();
 
@@ -43,19 +43,15 @@ class SendCustomerMessageAndNotification
     public function send_push_notification(){
         $push_pull_notification_instance = new PushPullNotification($this->assistant->crud->connection);
         $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions(array($this->receiver));
+        $time = $this->assistant->time->current_time_stamp();
         foreach ($subscriptions as $subscription){
-            $status = $push_pull_notification_instance->send_notification(array(
-                "endpoint" => $subscription['endpoint'],
-                "publicKey" => $subscription['publicKey'],
-                "authToken" => $subscription['authToken'],
-                "contentEncoding" => $subscription['contentEncoding'],
-            ), array(
+            $push_pull_notification_instance->add_notification_in_que($subscription['id'],array(
                 "message" => $this->message,
                 "title" => $this->notification_title,
                 "icon" => $this->icon,
                 "data" => $this->data,
                 "vibrate" => $this->vibrate
-            ));
+            ),$time);
         }
         return true;
     }

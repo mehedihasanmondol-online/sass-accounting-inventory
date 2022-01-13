@@ -450,7 +450,7 @@ class Sale
         $message_instance->notification_title = "Invoice created";
         $message_instance->message_title = $this->member_id;
         $message_instance->message_category = 'notify';
-        $message_instance->icon = $this->settings->favicon;
+        $message_instance->icon = $this->settings->logo;
 
 
         $template_params_instance->total_amount = $this->net_payable_amount;

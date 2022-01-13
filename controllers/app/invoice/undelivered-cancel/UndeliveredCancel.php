@@ -332,7 +332,7 @@ class UndeliveredCancel
         $message_instance->message_title = $this->sale_document_member_id;
         $message_instance->notification_title = "Invoice Canceled";
         $message_instance->message_category = 'notify';
-        $message_instance->icon = $setting_instance->favicon;
+        $message_instance->icon = $setting_instance->logo;
 
 
         $system_notification_params_instance->document_member_id = $this->sale_document_member_id;

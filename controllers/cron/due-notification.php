@@ -8,7 +8,6 @@ require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 $assistant = new CommonAssistant();
 $limit = 500;
 
-$ending_balance_instance = new AccountsEndingBalance($assistant->crud->connection);
 $debugger = new Debugger();
 
 $search_date = date("Y-m-d");

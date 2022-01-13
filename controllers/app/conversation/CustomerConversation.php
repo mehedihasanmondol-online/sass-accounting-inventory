@@ -313,7 +313,7 @@ class CustomerConversation
             ), array(
                 "message" => $this->message,
                 "title" => $this->title,
-                "icon" => $setting_instance->favicon
+                "icon" => $setting_instance->logo
             ));
         }
     }

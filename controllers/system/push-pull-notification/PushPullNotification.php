@@ -27,10 +27,13 @@ class PushPullNotification
     }
 
 
-    public function get_undelivered_notifications($campaign_id){
+    public function get_undelivered_notifications($campaign_id,$limit=0){
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullNotification\Model\PushPullNotificationUndeliveredView());
         $sql = "left join push_pull_subscriptions on push_pull_subscriptions.id = push_pull_notifications.subscription_id 
         where campaign_id = :campaign_id and delivered = :undelivered";
+        if ($limit){
+            $sql .= " limit $limit ";
+        }
 
         return $this->assistant->crud->retriever("push_pull_notifications",$columns,$sql,array(
             ":campaign_id" => $campaign_id,
@@ -53,6 +56,18 @@ class PushPullNotification
 
     }
 
+    public function add_notification_in_que($subscription_id,$data,$time){
+        $notification_instance = new PushPullNotification($this->assistant->crud->connection);
+        $notification_instance->message = $data['message'] ?? '';
+        $notification_instance->subscription_id = $subscription_id;
+        $notification_instance->time = $time;
+        $notification_instance->active = 1;
+        $notification_instance->campaign_id = 0;
+        $notification_instance->countable_row = 0;
+        $notification_instance->data = json_encode($data);
+        $notification_instance->create();
+
+    }
 
     public function send_notification($subscription_array,$data){
         $result = false;
@@ -81,7 +96,7 @@ class PushPullNotification
         if ($report->isSuccess()) {
             $result = true;
         }
-//        else {
+        else {
 //            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
 //
 //            // also available (to get more info)
@@ -97,14 +112,15 @@ class PushPullNotification
 //
 //            /** @var bool $isTheEndpointWrongOrExpired */
 //            $isTheEndpointWrongOrExpired = $report->isSubscriptionExpired();
-//        }
+        }
         return $result;
 
     }
 
-    public function send_campaign_notifications($campaign_id){
+    public function send_campaign_notifications($campaign_id,$limit=0){
         $result = false;
-        $notifications = $this->get_undelivered_notifications($campaign_id);
+        $notifications = $this->get_undelivered_notifications($campaign_id,$limit);
+//        $this->assistant->print_line(count($notifications));
         $customer_bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
         $total_success = 0;
         $setting_instance = new Setting($this->assistant->crud->connection);
@@ -119,8 +135,9 @@ class PushPullNotification
             ), array(
                 "message" => $notification['message'],
                 "title" => $data['title'] ?? '',
-                "icon" => $setting_instance->favicon,
-                "data" => $data
+                "icon" => $setting_instance->logo,
+                "data" => $data,
+                "vibrate" => $data['title'] ?? array()
                 ));
 
             if ($status){
@@ -128,7 +145,7 @@ class PushPullNotification
                 $total_success++;
             }
 
-            if ($status and $notification['countable_row']){
+            if ($status and $notification['countable_row'] and $notification['campaign_id']){
                 $customer_bulk_message_instance->update_total_notification_delivered($notification['campaign_id']);
             }
         }
