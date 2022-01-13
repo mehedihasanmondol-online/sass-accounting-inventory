@@ -53,22 +53,37 @@ class PushPullSubscription
         $join_customer_ids = $this->assistant->crud->sql_in_maker($customer_ids);
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullSubscription\Model\PushPullSubscriptionView());
 
-        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids)",array(),true);
+        return $this->assistant->crud->retriever("push_pull_subscriptions",$columns,"where user_id in($join_customer_ids) and active = :active",array(
+            ":active" => 1
+        ),true);
     }
     public function create(){
         return $this->assistant->crud->creator("push_pull_subscriptions",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
     public function update(){
+        $this->active = 1;
         return $this->assistant->crud->modifier("push_pull_subscriptions","where device_id = :device_id and user_id = :user_id",array(
             "updates" => array(
                 "endpoint" => $this->endpoint,
                 "publicKey" => $this->publicKey,
                 "authToken" => $this->authToken,
                 "contentEncoding" => $this->contentEncoding,
+                "active" => $this->active,
             ),
             "condition_data" => array(
                 ":user_id" => $this->user_id,
                 ":device_id" => $this->device_id
+            )
+        ));
+    }
+
+    public function deactivate_subscription($id){
+        return $this->assistant->crud->modifier("push_pull_subscriptions","where id = :id",array(
+            "updates" => array(
+                "active" => 0,
+            ),
+            "condition_data" => array(
+                ":id" => $id,
             )
         ));
     }

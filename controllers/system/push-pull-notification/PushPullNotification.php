@@ -30,7 +30,7 @@ class PushPullNotification
     public function get_undelivered_notifications($campaign_id,$limit=0){
         $columns = $this->assistant->crud->columns_by_model(new System\PushPullNotification\Model\PushPullNotificationUndeliveredView());
         $sql = "left join push_pull_subscriptions on push_pull_subscriptions.id = push_pull_notifications.subscription_id 
-        where campaign_id = :campaign_id and delivered = :undelivered";
+        where campaign_id = :campaign_id and delivered = :undelivered and push_pull_subscriptions.active = :active";
         if ($limit){
             $sql .= " limit $limit ";
         }
@@ -38,6 +38,7 @@ class PushPullNotification
         return $this->assistant->crud->retriever("push_pull_notifications",$columns,$sql,array(
             ":campaign_id" => $campaign_id,
             ":undelivered" => 0,
+            ":active" => 1,
         ),true);
     }
 
@@ -124,6 +125,8 @@ class PushPullNotification
         $customer_bulk_message_instance = new CustomerBulkMessage($this->assistant->crud->connection);
         $total_success = 0;
         $setting_instance = new Setting($this->assistant->crud->connection);
+        $subscription_instance = new PushPullSubscription($this->assistant->crud->connection);
+
 
         foreach ($notifications as $notification){
             $data = json_decode($notification['data'],true);
@@ -143,6 +146,9 @@ class PushPullNotification
             if ($status){
                 $this->update_delivered($notification['id']);
                 $total_success++;
+            }
+            else{
+                $subscription_instance->deactivate_subscription($notification['subscription_id']);
             }
 
             if ($status and $notification['countable_row'] and $notification['campaign_id']){

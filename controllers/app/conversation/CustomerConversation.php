@@ -303,7 +303,8 @@ class CustomerConversation
         $setting_instance->update_property();
 
         $push_pull_notification_instance = new PushPullNotification($this->assistant->crud->connection);
-        $subscriptions = (new PushPullSubscription($this->assistant->crud->connection))->get_subscriptions(array($this->receiver));
+        $subscription_object = new PushPullSubscription($this->assistant->crud->connection);
+        $subscriptions = $subscription_object->get_subscriptions(array($this->receiver));
         foreach ($subscriptions as $subscription){
             $status = $push_pull_notification_instance->send_notification(array(
                 "endpoint" => $subscription['endpoint'],
@@ -315,6 +316,10 @@ class CustomerConversation
                 "title" => $this->title,
                 "icon" => $setting_instance->logo
             ));
+
+            if (!$status){
+                $subscription_object->deactivate_subscription($subscription['id']);
+            }
         }
     }
 
