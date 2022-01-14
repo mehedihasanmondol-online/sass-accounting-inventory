@@ -85,6 +85,7 @@ class PushPullNotification
         );
 
         $webPush = new WebPush($auth);
+        $webPush->setReuseVAPIDHeaders(true);
 
         $report = $webPush->sendOneNotification(
             $subscription,
@@ -97,8 +98,8 @@ class PushPullNotification
         if ($report->isSuccess()) {
             $result = true;
         }
-        else {
-//            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
+//        else {
+            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
 //
 //            // also available (to get more info)
 //
@@ -113,7 +114,9 @@ class PushPullNotification
 //
 //            /** @var bool $isTheEndpointWrongOrExpired */
 //            $isTheEndpointWrongOrExpired = $report->isSubscriptionExpired();
-        }
+//
+//
+//        }
         return $result;
 
     }

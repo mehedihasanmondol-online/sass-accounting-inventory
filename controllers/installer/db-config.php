@@ -7,8 +7,8 @@
 
 	class db{
 	    protected $db_host = "localhost";
-	    protected $db_name = "admin_inventory_accounting";
-	    protected $db_user_name = "admin_invent_acc";
+	    protected $db_name = "admin_inventory_accountingdfdfdf";
+	    protected $db_user_name = "admin_invent_accdfdf";
 	    protected $db_password = "sIdWL46u9l";
 
 	    public function __construct()
