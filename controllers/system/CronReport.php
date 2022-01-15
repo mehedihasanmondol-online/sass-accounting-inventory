@@ -22,6 +22,8 @@ class CronReport
 
         $this->model = new System\CronReport\Model\CronReport();
         $this->assistant = new CommonAssistant($connection);
+        $vesta_info = (new ServerManagement())->vesta_info();
+        $server_domain = $vesta_info['domain'];
 
         $this->cron_types = array(
             array(
@@ -52,7 +54,7 @@ class CronReport
                 "name" => 'Cron test',
                 "label" => 'test',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => '',
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/test.php',
                 "time" => array(
                     "day" => "*",
                     "hour" => "*",
