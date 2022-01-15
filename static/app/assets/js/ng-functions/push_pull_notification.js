@@ -2,7 +2,6 @@ var PushPullNotification = {
     applicationServerKey:"",
     http:null,
     init:function ($http) {
-        return;
         this.http = $http;
         const applicationServerKey =
             'BMBlr6YznhYMX3NgcWIDRxZXs0sh7tCv7_YCsWcww0ZCv9WGg-tRCXfMEHTiBPCksSqeve1twlbmVAZFv7GSuj0';
