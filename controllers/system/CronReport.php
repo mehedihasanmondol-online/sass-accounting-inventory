@@ -30,7 +30,7 @@ class CronReport
                 "name" => 'Ending balance',
                 "label" => 'ending_balance_update',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"',
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/ending-balance-updater.php',
                 "time" => array(
                     "day" => "*",
                     "hour" => 1,
@@ -42,7 +42,7 @@ class CronReport
                 "name" => 'Overdue reminder',
                 "label" => 'invoice_overdue_reminder',
                 "icon" => "<i class='material-icons'>account_balance</i>",
-                "command" => 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/ending-balance-updater.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"',
+                "command" => 'php /home/admin/web/'.$server_domain.'/public_html/controllers/cron/due-notification.php',
                 "time" => array(
                     "day" => "*",
                     "hour" => 1,
