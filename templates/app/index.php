@@ -64,8 +64,8 @@
         "accounting-inventory.com",
         "localhost",
     );
-//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -269,9 +269,10 @@
                         navigator.serviceWorker.register("sw.js")
                             .then(function (reg) {
                                 console.log("Service worker registered");
+
                                 reg.onupdatefound = () => {
                                     const installingWorker = reg.installing;
-                                    installingWorker.onstatechange = () => {
+                                    installingWorker.onstatechange = (r) => {
                                         if (installingWorker.state === 'installed' &&
                                             navigator.serviceWorker.controller) {
                                             // Preferably, display a message asking the user to reload...

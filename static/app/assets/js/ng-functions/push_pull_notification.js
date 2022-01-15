@@ -2,6 +2,7 @@ var PushPullNotification = {
     applicationServerKey:"",
     http:null,
     init:function ($http) {
+        return;
         this.http = $http;
         const applicationServerKey =
             'BMBlr6YznhYMX3NgcWIDRxZXs0sh7tCv7_YCsWcww0ZCv9WGg-tRCXfMEHTiBPCksSqeve1twlbmVAZFv7GSuj0';
@@ -34,16 +35,8 @@ var PushPullNotification = {
             return;
         }
 
-        navigator.serviceWorker.register('PushPullServiceWorker.js').then(
-            () => {
-                console.log('[SW] Service worker has been registered');
-                PushPullNotification.push_updateSubscription();
-            },
-            e => {
-                console.error('[SW] Service worker registration failed', e);
-                PushPullNotification.changePushButtonState('incompatible');
-            }
-        );
+        console.log('Notification system start');
+        PushPullNotification.push_updateSubscription();
 
     },
     changePushButtonState: function (state) {
