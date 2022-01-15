@@ -48,6 +48,19 @@ class CronReport
                 )
 
             ),
+            array(
+                "name" => 'Cron test',
+                "label" => 'test',
+                "icon" => "<i class='material-icons'>account_balance</i>",
+                "command" => '',
+                "time" => array(
+                    "day" => "*",
+                    "hour" => "*",
+                    "minute" => "*/5"
+                )
+
+            ),
+
 
         );
 
@@ -75,7 +88,7 @@ class CronReport
                 $cron_manager->cron_add($cron_info['command'],array(
                     "hour" => $cron_info['time']['hour'],
                     "day" => $cron_info['time']['day'],
-                    "minute" => 0,
+                    "minute" => $cron_info['time']['minute'],
                 ));
             }
 

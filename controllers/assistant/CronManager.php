@@ -63,6 +63,7 @@ class CronManager
             "week" => "*",
             "month" => "*",
             "wday" => "*",
+            "day" => "*",
         );
 
         $default_time = array_merge($default_time,$time);
@@ -97,7 +98,7 @@ class CronManager
                 'arg1' => $username,
                 'arg2' => $default_time['minute'],
                 'arg3' => $default_time['hour'],
-                'arg4' => $default_time['week'],
+                'arg4' => $default_time['day'],
                 'arg5' => $default_time['month'],
                 'arg6' => $default_time['wday'],
                 'arg7' => $cmd

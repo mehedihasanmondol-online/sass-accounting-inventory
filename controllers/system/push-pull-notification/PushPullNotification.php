@@ -99,7 +99,7 @@ class PushPullNotification
             $result = true;
         }
 //        else {
-            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
+//            echo "[x] Message failed to sent for subscription {$endpoint}: {$report->getReason()}";
 //
 //            // also available (to get more info)
 //
