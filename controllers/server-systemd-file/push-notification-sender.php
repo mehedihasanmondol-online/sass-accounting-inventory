@@ -10,7 +10,7 @@ $limit = 500;
 
 $debugger = new Debugger();
 $push_pull_instance = new PushPullNotification($assistant->crud->connection);
-
+$debugger->status = 1;
 $cron_report_instance = new CronReport($assistant->crud->connection);
 $cron_report_instance->type = 'push_notification_sender';
 $cron_report_instance->status = 1;
