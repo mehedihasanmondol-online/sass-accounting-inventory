@@ -1,12 +1,17 @@
 [Unit]
+
 Description=Push notification sender
 After=network.target
 StartLimitIntervalSec=0
+
+[Service]
+
 Type=simple
 Restart=always
 RestartSec=1
-User=root
-ExecStart=/usr/bin/env php /home/admin/web/digitcare.click/public_html/controllers/cron/test.php
+User=admin
+ExecStart=/usr/bin/php /home/admin/web/digitcare.click/public_html/controllers/cron/test.php
 
 [Install]
+
 WantedBy=multi-user.target
