@@ -504,6 +504,7 @@ return array(
     'DocumentTypeMetaTrait' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentTypeOptionInfoMeta' => $baseDir . '/../interface/DocumentMeta.php',
     'DocumentTypeOptionMetaCreator' => $baseDir . '/../interface/DocumentTypeMeta.php',
+    'DocumentTypeSetter' => $baseDir . '/../share/DocumentTypeSetter.php',
     'EarningTransfer' => $baseDir . '/../app/transfer/earning-transfer/EarningTransfer.php',
     'ExcelFile' => $baseDir . '/../assistant/ExcelFile.php',
     'ExportAccountsRequirement' => $baseDir . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',

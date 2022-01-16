@@ -86,40 +86,31 @@ class DocumentType
                             $this->document_types[] = $document_type;
                         }
                     }
-                    elseif ($document_key == "requisition"){
-                        $document_type = $this->document_type_by_switch($value,(new RequisitionType())->get_meta());
-                        if ($document_type){
-                            $this->document_types[] = $document_type;
-                        }
-                    }
+//                    elseif ($document_key == "requisition"){
+//                        $document_type = $this->document_type_by_switch($value,(new RequisitionType())->get_meta());
+//                        if ($document_type){
+//                            $this->document_types[] = $document_type;
+//                        }
+//                    }
                     elseif ($document_key == "transfer"){
                         $document_type = $this->document_type_by_switch($value,(new TransferType())->get_meta());
                         if ($document_type){
                             $this->document_types[] = $document_type;
                         }
                     }
-                    elseif ($document_key == "manufacture"){
-                        $document_type = $this->document_type_by_switch($value,(new ManufactureType())->get_meta());
-                        if ($document_type){
-                            $this->document_types[] = $document_type;
-                        }
-                    }
+//                    elseif ($document_key == "manufacture"){
+//                        $document_type = $this->document_type_by_switch($value,(new ManufactureType())->get_meta());
+//                        if ($document_type){
+//                            $this->document_types[] = $document_type;
+//                        }
+//                    }
 
 
                 }
             }
         }
         else{
-            $this->document_types[] = (new InvoiceType())->get_meta();
-            $this->document_types[] = (new BillType())->get_meta();
-            $this->document_types[] = (new ReceiptType())->get_meta();
-            $this->document_types[] = (new RequisitionType())->get_meta();
-            $this->document_types[] = (new TransferType())->get_meta();
-            $this->document_types[] = (new ManufactureType())->get_meta();
-            $this->document_types[] = (new OpeningBalanceType())->get_meta();
-
-
-
+            $this->document_types = (new DocumentTypeSetter($this->assistant->crud->connection))->document_types;
 
         }
 

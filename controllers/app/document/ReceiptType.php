@@ -10,13 +10,13 @@ class ReceiptType implements DocumentTypeMeta
 {
     public $assistant;
     use DocumentTypeMetaTrait;
-    public function __construct($connection=null)
+    public function __construct($connection=null,$document_element_and_switch=true)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->set_document_meta("Transactions",5,"receipt");
 
-        $this->add_document_option("Income",15,"collection",( new ReceiptCollectionOption($this->assistant->crud->connection))->options,(new ReceiptCollectionOptionSwitch())->switch_list());
-        $this->add_document_option("Expense",16,"payment",( new ReceiptPaymentOption($this->assistant->crud->connection))->options,(new ReceiptPaymentOptionSwitch())->switch_list());
+        $this->add_document_option("Income",15,"collection",$document_element_and_switch ? ( new ReceiptCollectionOption($this->assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptCollectionOptionSwitch())->switch_list() : array());
+        $this->add_document_option("Expense",16,"payment",$document_element_and_switch ? ( new ReceiptPaymentOption($this->assistant->crud->connection))->options : array(),$document_element_and_switch ? (new ReceiptPaymentOptionSwitch())->switch_list() : array());
         $this->add_document_option("Contra voucher",26,"contra",( new ReceiptContraOption())->options,(new ReceiptContraOptionSwitch())->switch_list());
         $this->add_document_option("Contra receive",27,"contra-receive",( new ContraReceiveOption())->options);
     }

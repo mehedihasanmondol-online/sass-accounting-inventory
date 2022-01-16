@@ -735,6 +735,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentTypeMetaTrait' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentTypeOptionInfoMeta' => __DIR__ . '/../..' . '/../interface/DocumentMeta.php',
         'DocumentTypeOptionMetaCreator' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
+        'DocumentTypeSetter' => __DIR__ . '/../..' . '/../share/DocumentTypeSetter.php',
         'EarningTransfer' => __DIR__ . '/../..' . '/../app/transfer/earning-transfer/EarningTransfer.php',
         'ExcelFile' => __DIR__ . '/../..' . '/../assistant/ExcelFile.php',
         'ExportAccountsRequirement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',

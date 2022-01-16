@@ -12,7 +12,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                 Models.request_sender($http,"get","software_info",function (data) {
                     $scope.software = data;
-                    // console.log(data);
+                    console.log(data);
                     $timeout(function () {
                         Models.init_requirement();
                         let overlay = altair_md.card_overlay();

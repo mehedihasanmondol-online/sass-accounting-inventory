@@ -11,7 +11,10 @@ class OpeningBalanceBankCashOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("balance",61,'secondary_account');
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial") {
+            $this->add_element("balance", 61, 'secondary_account');
+        }
     }
     
 }
