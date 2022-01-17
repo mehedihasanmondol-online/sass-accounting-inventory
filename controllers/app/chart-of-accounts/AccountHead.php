@@ -263,9 +263,12 @@ class AccountHead
         $branch_id = $this->assistant->client->logged_branch_id();
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
         $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
-        document_element.document_type_option_id  = '$document_type_option_id' 
+        document_element.document_type_option_id  = '$document_type_option_id'  and 
+        accounts_heads.business_type_id = document_element.business_type_id 
         left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id' 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id'  and 
+            accounts_heads.business_type_id = group_element.business_type_id 
+        
         left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
          where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id ";
         $data = array(
