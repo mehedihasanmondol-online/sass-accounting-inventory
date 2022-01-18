@@ -107,6 +107,16 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
         },"Are you sure? Your Documents and stock permanently clear.");
 
     };
+    $scope.generated_systemd_file = function () {
+        Models.request_sender($http,'other','generated_systemd_file',function (data,status) {
+            if (data.status){
+                Models.add_action(data,$location);
+            }
+
+        });
+
+    };
+
 
     $scope.stock_fix_by_generated_data = function () {
         Models.confirm(function () {

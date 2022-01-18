@@ -5,7 +5,7 @@
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => 'c2cff6819ac91452005b4c8690908d9ac2d03004',
+        'reference' => '3904c727f547df43d50245db694ebddcf0970b46',
         'name' => 'vendor/packages',
         'dev' => true,
     ),
@@ -328,7 +328,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => 'c2cff6819ac91452005b4c8690908d9ac2d03004',
+            'reference' => '3904c727f547df43d50245db694ebddcf0970b46',
             'dev_requirement' => false,
         ),
         'web-token/jwt-core' => array(

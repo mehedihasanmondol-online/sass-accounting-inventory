@@ -510,6 +510,7 @@ return array(
     'ExportAccountsRequirement' => $baseDir . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',
     'FileAction' => $baseDir . '/../assistant/FileAction.php',
     'FinishedGoodsOption' => $baseDir . '/../app/document/document-type-options/manufacture-types/FinishedGoodsOption.php',
+    'GenerateSystemdFiles' => $baseDir . '/../system/GenerateSystemdFiles.php',
     'HOPTTest' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
     'IdInformation' => $baseDir . '/../assistant/idInformation.php',
     'IdMaker' => $baseDir . '/../system/IdMaker.php',

@@ -664,6 +664,10 @@ class other{
         $debugger->add_message('reset done');
         return $debugger->conclusion();
     }
+    function generated_systemd_file(){
+        return (new GenerateSystemdFiles())->generate()->conclusion();
+    }
+
     function remove_default_map($map_id){
         return (new AccountsDefaultMap())->remove_default_map($map_id)->conclusion();
     }

@@ -741,6 +741,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ExportAccountsRequirement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',
         'FileAction' => __DIR__ . '/../..' . '/../assistant/FileAction.php',
         'FinishedGoodsOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/manufacture-types/FinishedGoodsOption.php',
+        'GenerateSystemdFiles' => __DIR__ . '/../..' . '/../system/GenerateSystemdFiles.php',
         'HOPTTest' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
         'IdInformation' => __DIR__ . '/../..' . '/../assistant/idInformation.php',
         'IdMaker' => __DIR__ . '/../..' . '/../system/IdMaker.php',
