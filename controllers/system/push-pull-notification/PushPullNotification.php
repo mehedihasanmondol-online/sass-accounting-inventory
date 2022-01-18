@@ -87,7 +87,7 @@ class PushPullNotification
         $webPush = new WebPush($auth);
         $webPush->setReuseVAPIDHeaders(true);
 
-        $data['message'] = strip_tags($data['message'] ?? '');
+        $data['message'] = strip_tags(str_replace("&nbsp;"," ",($data['message'] ?? '')));
 
         $report = $webPush->sendOneNotification(
             $subscription,
