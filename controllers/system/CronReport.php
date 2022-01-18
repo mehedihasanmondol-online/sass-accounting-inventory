@@ -22,8 +22,7 @@ class CronReport
 
         $this->model = new System\CronReport\Model\CronReport();
         $this->assistant = new CommonAssistant($connection);
-        $vesta_info = (new ServerManagement())->vesta_info();
-        $server_domain = $vesta_info['domain'];
+        $server_domain = $this->assistant->client->main_domain();
 
         $this->cron_types = array(
             array(
