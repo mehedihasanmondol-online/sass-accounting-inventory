@@ -936,7 +936,9 @@
 
         function customer_bulk_push_pull_template_types(){
             $debugger = new Debugger();
-            $debugger->data = (new Setting())->customer_bulk_message_templates;
+            $request_instance = new Setting();
+            $request_instance->update_customer_bulk_message_template_property();
+            $debugger->data = $request_instance->customer_bulk_message_templates;
             $debugger->status = 1;
             return $debugger->conclusion();
         }

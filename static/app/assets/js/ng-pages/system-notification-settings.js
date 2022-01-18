@@ -11,6 +11,7 @@ app.register.controller("system_notification_settings",['$scope','$http','$rootS
 
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","customer_bulk_push_pull_template_types",function (response) {
+            console.log(response);
             $scope.default_template = response.data;
             for (let index in response.data){
                 $scope.template_types.push(index);
