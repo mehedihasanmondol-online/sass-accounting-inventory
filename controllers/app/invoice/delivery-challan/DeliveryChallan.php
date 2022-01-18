@@ -336,6 +336,7 @@ class DeliveryChallan
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(7,$elements_map);
         $bonus_stock_item_account_id = $element_map_instance->get_element_account_id(63,$elements_map);
+        $item_value_account_id = $element_map_instance->get_element_account_id(80,$elements_map);
 
         foreach ($this->items as $item){
             // item stock account entry
@@ -344,6 +345,10 @@ class DeliveryChallan
                 //bonus item stock account entry
                 $accounts_manager_instance->add_registry($bonus_stock_item_account_id,63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             }
+
+            // item value
+            $accounts_manager_instance->add_registry($item_value_account_id,4,$this->sale_document_info->receiver_id,$item['rate'] * $item['quantity'],"Sale item ".$item['name'],$item['branch_item_id']);
+
         }
 
         return $accounts_manager_instance->execute();
