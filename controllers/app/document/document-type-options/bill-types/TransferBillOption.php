@@ -14,9 +14,9 @@ class TransferBillOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("item",35);
-            $this->add_element("transport cost",37);
-            $this->add_element("round amount",38);
-            $this->add_element("labor amount",65);
+//            $this->add_element("transport cost",37);
+//            $this->add_element("round amount",38);
+//            $this->add_element("labor amount",65);
             $this->add_element("Purchase price",72);
         }
         else{
