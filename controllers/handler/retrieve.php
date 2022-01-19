@@ -366,10 +366,20 @@
                         $request_instance = new ReceiptCollection();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "collection_from_customer"){
+                        $request_instance = new ReceiptCollectionFromCustomer();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "receipt" and $document_type_option == "payment"){
                         $request_instance = new ReceiptPayment();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "receipt" and $document_type_option == "payment_to_supplier"){
+                        $request_instance = new ReceiptPaymentToSupplier();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                     elseif ($document_type == "receipt" and $document_type_option == "contra"){
                         $request_instance = new ReceiptContra();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -725,11 +735,23 @@
                 $request_instance = new ReceiptCollection();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "collection_from_customer" and $document_type == "receipt"){
+
+                $request_instance = new ReceiptCollectionFromCustomer();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+
             elseif ($document_type_option == "payment" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptPayment();
                 $result = $request_instance->get_receipt_document($document_id);
             }
+            elseif ($document_type_option == "payment_to_supplier" and $document_type == "receipt"){
+
+                $request_instance = new ReceiptPaymentToSupplier();
+                $result = $request_instance->get_receipt_document($document_id);
+            }
+
             elseif ($document_type_option == "contra" and $document_type == "receipt"){
 
                 $request_instance = new ReceiptContra();

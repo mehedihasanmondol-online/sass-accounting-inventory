@@ -142,10 +142,24 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     },
                                     {
                                         type: "receipt",
+                                        option:"collection_from_customer",
+                                        resource_url:'templates/app/pages/parts/receipt.html',
+                                        add_button:true,
+                                    },
+
+                                    {
+                                        type: "receipt",
                                         option:"payment",
                                         resource_url:'templates/app/pages/parts/receipt.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "receipt",
+                                        option:"payment_to_supplier",
+                                        resource_url:'templates/app/pages/parts/receipt.html',
+                                        add_button:true,
+                                    },
+
                                     {
                                         type: "receipt",
                                         option:"contra",

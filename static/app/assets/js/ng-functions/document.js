@@ -359,18 +359,7 @@ Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
 
                 };
 
-                if (user_selector_button_show){
-                    if (item_info.base_on === 'other') {
-                        instance.addOption(new_option);
-                    }
-                }
-                else{
-
-                    if (item_info.base_on === 'user') {
-                        instance.addOption(new_option);
-                    }
-                }
-
+                instance.addOption(new_option);
                 groups.push(group_name);
 
             }

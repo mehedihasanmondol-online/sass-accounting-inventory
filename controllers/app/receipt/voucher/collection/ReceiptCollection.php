@@ -118,7 +118,7 @@ class ReceiptCollection
             if ($receipt_document_custom_property_view->payment_amount <= 0){
                 $receipt_document_custom_property_view->payment_switch = 0;
             }
-            if ($this->document_type_option_id == 16){
+            if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30){
                 $receipt_document_custom_property_view->payment_button_text = "Payment";
             }
             
@@ -368,7 +368,7 @@ class ReceiptCollection
             // item account entry
             $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));
             if ($filter){
-                $accounts_manager_instance->add_registry($item['account_id'],$this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Payment Voucher item ".$item['name'],$item['account_id']);
+                $accounts_manager_instance->add_registry($item['account_id'],$this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Voucher item ".$item['name'],$item['account_id']);
 
             }
 

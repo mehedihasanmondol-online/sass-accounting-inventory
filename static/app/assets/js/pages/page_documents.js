@@ -275,6 +275,13 @@ altair_documents  = {
 
                         });
                     }
+                    else if ($scope.document_sub_type === "collection_from_customer" || $scope.document_sub_type === "payment_to_supplier" ){
+                        Object.assign(context,{
+                            user_switch:1
+
+                        });
+                    }
+
 
 
 
@@ -366,25 +373,10 @@ altair_documents  = {
 
                 }
 
-                else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment"){
+                else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "payment_to_supplier" || $scope.document_sub_type === "collection_from_customer"){
                     //
                     altair_documents.append_receipt_service($http,$scope);
                     altair_documents.user_selectize($http,$scope);
-                    $(".user-selector-button button").click(function (e) {
-                        e.stopImmediatePropagation();
-                        $(".user-selector-button").addClass("uk-hidden");
-                        $(".user-selector-content").removeClass("uk-hidden");
-                        $("select.receipt-item-finder").each(function () {
-                            let instance = Models.get_selectize_instance(this);
-                            if (instance){
-                                let key_name = instance.custom_options.key_name;
-                                let options = $scope.root[key_name].items;
-                                instance.clearOptions();
-                                instance.custom_options.addOptions(instance,options)
-                            }
-                        })
-
-                    });
 
                 }
 

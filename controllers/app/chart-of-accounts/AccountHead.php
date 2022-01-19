@@ -142,26 +142,15 @@ class AccountHead
         $document_type_option_id = 0;
         $account_ids = array();
 
-        if ($document_type_option == "collection"){
-            $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","collection");
-            $account_ids = array();
-            foreach ($mask_list as $item){
-                if ($item['accounts_ids'] and $item['mask'] == 'collection'){
-                    $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
-                }
-
+        $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts",$document_type_option);
+        $account_ids = array();
+        foreach ($mask_list as $item){
+            if ($item['accounts_ids'] and $item['mask'] == $document_type_option){
+                $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
             }
-        }
-        elseif ($document_type_option == "payment"){
-            $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts","payment");
-            $account_ids = array();
-            foreach ($mask_list as $item){
-                if ($item['accounts_ids'] and $item['mask'] == 'payment'){
-                    $account_ids = array_merge($account_ids,explode(",",$item['accounts_ids']));
-                }
 
-            }
         }
+
 
         $search_keyword = $requirement['search_keyword'] ?? '';
 
@@ -204,15 +193,6 @@ class AccountHead
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['type'] = $document_type_option;
-            $base_on_tag = '';
-            if (strlen($array_instance->index_number_in_list($user_base_account_ids,$item['secondary_account_id']))){
-                $base_on_tag = 'user';
-            }
-            if (strlen($array_instance->index_number_in_list($other_base_account_ids,$item['secondary_account_id']))){
-                $base_on_tag = 'other';
-            }
-            
-            $debugger->data[$index]['base_on'] = $base_on_tag;
         }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
