@@ -809,6 +809,19 @@ class Menu
                 "system_designer" => 1
             ),
             array(
+                "id" => 160,
+                "menu_name" => "Income",
+                "parent_id" => 157,
+                "link" => "receipt/collection",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
                 "id" => 174,
                 "menu_name" => "Expense to supplier",
                 "parent_id" => 157,
@@ -822,19 +835,7 @@ class Menu
                 "system_designer" => 1
             ),
 
-            array(
-                "id" => 160,
-                "menu_name" => "Income",
-                "parent_id" => 157,
-                "link" => "receipt/collection",
-                "icon" => "<i class='material-icons'>arrow_forward</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
+
             array(
                 "id" => 175,
                 "menu_name" => "Income from customer",
