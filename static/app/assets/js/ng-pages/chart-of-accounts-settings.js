@@ -57,6 +57,8 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
 
                 });
 
+
+
                 $("#page_content").on("click",".default-map-button",function (e) {
                     let that = this;
                     e.preventDefault();
@@ -295,6 +297,39 @@ app.register.controller("chart_of_accounts_settings",['$scope','$http','$rootSco
                         }
                     },["'"+map_id+"'"]);
                 });
+
+                $("#page_content").on("click",".map-remove-element",function (e) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    let map_id = $(this).attr("data-id");
+                    let that = $(this);
+                    let parent_form = that.closest(".map-form");
+
+                    Models.request_sender($http,"other","remove_map",function (response) {
+                        if (response.status){
+                            let transaction_method_selectize = Models.get_selectize_instance(parent_form.find("select.transaction-method-selectize"));
+                            let account_head_selectize = Models.get_selectize_instance(parent_form.find("select.account-head-selectize").eq(1));
+                            if (transaction_method_selectize){
+                                transaction_method_selectize.clear();
+                            }
+                            if (account_head_selectize){
+                                account_head_selectize.clear();
+                            }
+
+                            let transaction_type_selectize = null;
+                            parent_form.find("select.transaction-type-selectize").each(function () {
+                                let transaction_type_selectize = Models.get_selectize_instance(this);
+                                if (transaction_type_selectize){
+                                    transaction_type_selectize.clear();
+                                }
+                            });
+
+
+
+                        }
+                    },["'"+map_id+"'"]);
+                });
+
 
 
 

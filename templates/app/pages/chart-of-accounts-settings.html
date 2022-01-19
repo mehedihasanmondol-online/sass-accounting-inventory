@@ -251,7 +251,11 @@
                             {{#each elements}}
                             <li>
                                 <form class="uk-margin-large-bottom uk-padding-left uk-padding-right map-form">
-                                    <h4>Accounts entry map for {{document_element_name}} in {{name}}</h4>
+                                    <h4>Accounts entry map for {{document_element_name}} in {{name}}
+                                        {{#if map.transaction_method}}
+                                        <span class="uk-float-right map-remove-element" data-id="{{map.id}}" title="Map clear" data-uk-tooltip=""><i class="material-icons md-icon">clear</i></span>
+                                        {{/if}}
+                                    </h4>
                                     <div class="uk-grid uk-grid-divider" data-uk-grid-margin="">
                                         <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Transaction method">
                                             <select class="transaction-method-selectize" name="transaction_method" data-default-value="{{map.transaction_method}}">

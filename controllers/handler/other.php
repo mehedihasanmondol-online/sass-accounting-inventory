@@ -671,6 +671,10 @@ class other{
     function remove_default_map($map_id){
         return (new AccountsDefaultMap())->remove_default_map($map_id)->conclusion();
     }
+    function remove_map($map_id){
+        return (new AccountHeadMap())->remove_map($map_id)->conclusion();
+    }
+
 
     function document_type_options(){
         $debugger = new Debugger();
