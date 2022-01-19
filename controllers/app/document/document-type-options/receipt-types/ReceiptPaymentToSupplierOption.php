@@ -28,7 +28,7 @@ class ReceiptPaymentToSupplierOption
 
             $account_ids = array();
             foreach ($mask_list as $item) {
-                if ($item['accounts_ids'] and $item['mask'] == 'payment') {
+                if ($item['accounts_ids'] and $item['mask'] == 'payment_to_supplier') {
                     $account_ids = array_merge($account_ids, explode(",", $item['accounts_ids']));
                 }
 

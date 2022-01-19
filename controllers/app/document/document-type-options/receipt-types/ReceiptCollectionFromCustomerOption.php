@@ -26,7 +26,7 @@ class ReceiptCollectionFromCustomerOption
 
             $account_ids = array();
             foreach ($mask_list as $item) {
-                if ($item['accounts_ids'] and $item['mask'] == 'collection') {
+                if ($item['accounts_ids'] and $item['mask'] == 'collection_from_customer') {
                     $account_ids = array_merge($account_ids, explode(",", $item['accounts_ids']));
                 }
 
