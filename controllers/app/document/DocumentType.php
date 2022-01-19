@@ -219,9 +219,18 @@ class DocumentType
         elseif ($document_type_option_id == 15){
             $result = ( new ReceiptCollectionOption())->options;
         }
+        elseif ($document_type_option_id == 29){
+            $result = ( new ReceiptCollectionFromCustomerOption())->options;
+        }
+
         elseif ($document_type_option_id == 16){
             $result = ( new ReceiptPaymentOption())->options;
         }
+        elseif ($document_type_option_id == 30){
+            $result = ( new ReceiptPaymentToSupplierOption())->options;
+        }
+
+
         elseif ($document_type_option_id == 23){
             $result = ( new ReceiptPaymentOption())->options;
         }
