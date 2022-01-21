@@ -171,7 +171,8 @@
                             <tr>
                                 <th>Item name</th>
                                 <th>Brand</th>
-                                <th>Model</th>
+                                <th ng-if="item_additional_fields.model_number">Model</th>
+                                <th ng-if="item_additional_fields.parts_number">Parts No.</th>
                                 <th>QTY</th>
                                 <th>Document id</th>
                                 <th>Date</th>
@@ -190,7 +191,8 @@
                                 <td>((row.item_name))
                                 </td>
                                 <td>((row.brand_name))</td>
-                                <td>((row.model_number))</td>
+                                <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
                                 <td>((row.flat_quantity)) ((row.unit_name))</td>
                                 <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 

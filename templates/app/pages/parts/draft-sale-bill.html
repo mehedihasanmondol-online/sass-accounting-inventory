@@ -733,7 +733,7 @@
 
 
                 <!----- new item fields --->
-                <div class="uk-width-medium-3-10 new-item-field">
+                <div class="uk-width-medium-2-10 new-item-field">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
@@ -742,10 +742,39 @@
                     <input type="text" class="md-input" name="new_unit" value="Pcs" />
                 </div>
 
-                <div class="uk-width-large-2-10 new-item-field parsley-row">
+                {{#if software_info.item_additional_fields.rack}}
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
+                        <select name="rack_id[]" multiple>
+                            <option value="">Rack</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.parts_number}}
+                <div class="uk-width-medium-3-10 parsley-row new-item-field">
+                    <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
+                        <select name="part_number_id[]" multiple>
+                            <option value="">Parts No</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                {{else}}
+
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
                 </div>
+                {{/if}}
 
 
 
@@ -773,6 +802,9 @@
                         </span>
                     </div>
                 </div>
+                {{#if software_info.item_additional_fields.rack}}
+
+                {{else}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                         <select name="group_id">
@@ -784,6 +816,7 @@
                         </span>
                     </div>
                 </div>
+                {{/if}}
 
                 <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>

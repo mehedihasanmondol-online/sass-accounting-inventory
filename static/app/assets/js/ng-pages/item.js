@@ -13,6 +13,8 @@ app.register.controller("item",['$scope','$http','$rootScope','service','$locati
 
 
         }
+        $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
 
         Models.request_sender($http,"get","item_info",function (data) {
             $scope.item = data;

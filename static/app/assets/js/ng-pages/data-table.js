@@ -67,6 +67,28 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
 
                             ];
+
+                            let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
+                            if (!item_additional_fields.model_number){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','model_number');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.rack){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','rack');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.parts_number){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','part_number');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
+
                         }
                         else if (page_name === "vendors"){
 

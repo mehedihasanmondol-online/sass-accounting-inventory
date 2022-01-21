@@ -17,7 +17,7 @@
                                             <label>Unit</label>
                                             <input class="md-input" type="text" name="item_unit" required value="Pcs">
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.model_number">
                                             <label>Model number</label>
                                             <input class="md-input" type="text" name="model_number" value="">
                                         </div>
@@ -41,7 +41,7 @@
                                         </div>
 
 
-                                        <div class="uk-width-medium-1-1 parsley-row">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.rack">
                                             <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
                                                 <select name="rack_id[]" multiple>
                                                     <option value="">Rack</option>
@@ -52,7 +52,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-1 parsley-row">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.parts_number">
                                             <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
                                                 <select name="part_number_id[]" multiple>
                                                     <option value="">Parts No</option>
@@ -105,7 +105,7 @@
                                             <label>Item code</label>
                                             <input class="md-input " type="text" name="code"  value="" required>
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.country_of_origin">
                                             <label>Country of origin</label>
                                             <input class="md-input" type="text" name="country_of_origin" value="">
                                         </div>

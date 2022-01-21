@@ -32,10 +32,15 @@ class Item
     public $part_number = "";
     public $part_number_ids = array();
 
+    public $item_additional_fields = array();
+
     public function __construct($connection = null)
     {
         $this->model = new App\Item\Model\Item();
         $this->assistant = new CommonAssistant($connection);
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_item_additional_fields_property();
+        $this->item_additional_fields = $setting_instance->item_additional_fields;
 
 
     }
@@ -65,31 +70,35 @@ class Item
         $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
         $this->promotion_rules_property_update();
 
-        $racks = (new Rack($this->assistant->crud->connection))->get_racks($this->item_id);
-        $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_part_numbers($this->item_id);
+        if ($this->item_additional_fields['rack']){
+            $racks = (new Rack($this->assistant->crud->connection))->get_racks($this->item_id);
+            $rack_names = array();
+            foreach ($racks as $rack){
+                $this->rack_ids[] = $rack['rack_id'];
+                $rack_names[] = $rack['rack_name'];
+            }
+            if (!$rack_names){
+                $rack_names[] = "Uncategorized";
 
-        $rack_names = array();
-        foreach ($racks as $rack){
-            $this->rack_ids[] = $rack['rack_id'];
-            $rack_names[] = $rack['rack_name'];
-        }
-        if (!$rack_names){
-            $rack_names[] = "Uncategorized";
-
-        }
-        $this->rack = join(",",$rack_names);
-
-        $part_names = array();
-        foreach ($part_numbers as $part){
-            $this->part_number_ids[] = $part['part_number_id'];
-            $part_names[] = $part['part_number'];
+            }
+            $this->rack = join(",",$rack_names);
         }
 
-        if (!$part_names){
+        if ($this->item_additional_fields['parts_number']) {
+
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_part_numbers($this->item_id);
+            $part_names = array();
+            foreach ($part_numbers as $part) {
+                $this->part_number_ids[] = $part['part_number_id'];
+                $part_names[] = $part['part_number'];
+            }
+
+            if (!$part_names) {
 //            $part_names[] = "Uncategorized";
 
+            }
+            $this->part_number = join(",", $part_names);
         }
-        $this->part_number = join(",",$part_names);
 
 
         return true;
@@ -241,8 +250,12 @@ class Item
         $data_table = new DataTable("items");
         try{
             $data_table->column_update("brand","brand_tag.tag");
-            $data_table->column_update("rack","rack_tag.tag");
-            $data_table->column_update("part_number","part_number_tag.tag");
+            if ($this->item_additional_fields['rack']){
+                $data_table->column_update("rack","rack_tag.tag");
+            }
+            if ($this->item_additional_fields['parts_number']) {
+                $data_table->column_update("part_number", "part_number_tag.tag");
+            }
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -272,43 +285,52 @@ class Item
         );
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
-        $item_ids = array();
-        foreach ($debugger->data['data'] as $item){
-            $item_ids[] = $item['item_id'];
 
+
+        if ($this->item_additional_fields['rack'] or $this->item_additional_fields['parts_number'] ){
+            $item_ids = array();
+            foreach ($debugger->data['data'] as $item){
+                $item_ids[] = $item['item_id'];
+
+            }
+
+            $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            foreach ($debugger->data['data'] as $index => $item){
+
+                if ($this->item_additional_fields['rack']) {
+                    $rack_names = array();
+                    $filter = $array_instance->query_in_array($racks, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $rack) {
+                        $rack_names[] = $rack['rack_name'];
+                    }
+                    if (!$rack_names) {
+                        $rack_names[] = "Uncategorized";
+                    }
+                    $rack = join(", ", $rack_names);
+                    $debugger->data['data'][$index]['rack'] = $rack;
+                }
+
+                if ($this->item_additional_fields['parts_number']) {
+                    $part_number_names = array();
+                    $filter = $array_instance->query_in_array($part_numbers, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $part_number) {
+                        $part_number_names[] = $part_number['part_number'];
+                    }
+                    if (!$part_number_names) {
+                        $part_number_names[] = "";
+                    }
+                    $part_number = join(", ", $part_number_names);
+                    $debugger->data['data'][$index]['part_number'] = $part_number;
+                }
+
+            }
         }
 
-        $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
-        $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-        foreach ($debugger->data['data'] as $index => $item){
-
-            $rack_names = array();
-            $filter = $array_instance->query_in_array($racks,array(
-                "item_id" => $item['item_id']
-            ),true);
-            foreach ($filter as $rack){
-                $rack_names[] = $rack['rack_name'];
-            }
-            if (!$rack_names){
-                $rack_names[] = "Uncategorized";
-            }
-            $rack = join(", ",$rack_names);
-            $debugger->data['data'][$index]['rack'] = $rack;
-
-            $part_number_names = array();
-            $filter = $array_instance->query_in_array($part_numbers,array(
-                "item_id" => $item['item_id']
-            ),true);
-            foreach ($filter as $part_number){
-                $part_number_names[] = $part_number['part_number'];
-            }
-            if (!$part_number_names){
-                $part_number_names[] = "";
-            }
-            $part_number = join(", ",$part_number_names);
-            $debugger->data['data'][$index]['part_number'] = $part_number;
-
-        }
         $debugger->status = 1;
         return $debugger;
 
@@ -371,28 +393,31 @@ class Item
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
-        $item_ids = array();
-        foreach ($debugger->data as $item){
-            $item_ids[] = $item['item_id'];
 
-        }
+        if ($this->item_additional_fields['parts_number']) {
+            $item_ids = array();
+            foreach ($debugger->data as $item) {
+                $item_ids[] = $item['item_id'];
 
-        $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-        foreach ($debugger->data as $index => $item){
-
-            $part_number_names = array();
-            $filter = $array_instance->query_in_array($part_numbers,array(
-                "item_id" => $item['item_id']
-            ),true);
-            foreach ($filter as $part_number){
-                $part_number_names[] = $part_number['part_number'];
             }
-            if (!$part_number_names){
-                $part_number_names[] = "";
-            }
-            $part_number = join(", ",$part_number_names);
-            $debugger->data[$index]['model_number'] = $part_number;
 
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            foreach ($debugger->data as $index => $item) {
+
+                $part_number_names = array();
+                $filter = $array_instance->query_in_array($part_numbers, array(
+                    "item_id" => $item['item_id']
+                ), true);
+                foreach ($filter as $part_number) {
+                    $part_number_names[] = $part_number['part_number'];
+                }
+                if (!$part_number_names) {
+                    $part_number_names[] = "";
+                }
+                $part_number = join(", ", $part_number_names);
+                $debugger->data[$index]['parts_number'] = $part_number;
+
+            }
         }
 
         $debugger->status = 1;
@@ -462,27 +487,32 @@ class Item
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
+        $item_ids = array();
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
             $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+            $item_ids[] = $item['item_id'];
         }
-        $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-        foreach ($debugger->data as $index => $item){
+        if ($this->item_additional_fields['parts_number']) {
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            foreach ($debugger->data as $index => $item) {
 
-            $part_number_names = array();
-            $filter = $array_instance->query_in_array($part_numbers,array(
-                "item_id" => $item['item_id']
-            ),true);
-            foreach ($filter as $part_number){
-                $part_number_names[] = $part_number['part_number'];
-            }
-            if (!$part_number_names){
-                $part_number_names[] = "";
-            }
-            $part_number = join(", ",$part_number_names);
-            $debugger->data[$index]['model_number'] = $part_number;
+                $part_number_names = array();
+                $filter = $array_instance->query_in_array($part_numbers, array(
+                    "item_id" => $item['item_id']
+                ), true);
+                foreach ($filter as $part_number) {
+                    $part_number_names[] = $part_number['part_number'];
+                }
+                if (!$part_number_names) {
+                    $part_number_names[] = "";
+                }
+                $part_number = join(", ", $part_number_names);
+                $debugger->data[$index]['parts_number'] = $part_number;
 
+            }
         }
+
 
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
@@ -507,7 +537,7 @@ class Item
                 $debugger_instance->add_message("Barcode exist");
             }
             if ($this->is_code_exist()){
-                $debugger_instance->add_message("HS Code exist");
+                $debugger_instance->add_message("Item Code exist");
             }
             if ($this->is_model_number_exist()){
                 $debugger_instance->add_message("Model number exist");
@@ -537,11 +567,15 @@ class Item
                 //save unit
                 $this->save_unit();
 
-                //save rack
-                $this->save_rack();
+                if ($this->item_additional_fields['rack']) {
+                    //save rack
+                    $this->save_rack();
+                }
 
-                //save part number
-                $this->save_part_number();
+                if ($this->item_additional_fields['parts_number']) {
+                    //save part number
+                    $this->save_part_number();
+                }
 
                 //save branch item
                 $this->add_to_branch();
@@ -589,7 +623,7 @@ class Item
                 $debugger_instance->add_message("Barcode exist");
             }
             if ($this->is_code_exist()){
-                $debugger_instance->add_message("HS Code exist");
+                $debugger_instance->add_message("Item Code exist");
             }
             if ($this->is_model_number_exist()){
                 $debugger_instance->add_message("Model number exist");
@@ -608,15 +642,19 @@ class Item
                 /// update default unit name
                 $this->update_default_unit();
 
-                //delete before racks
-                (new Rack($this->assistant->crud->connection))->delete_racks($this->item_id);
-                //save rack
-                $this->save_rack();
+                if ($this->item_additional_fields['rack']) {
+                    //delete before racks
+                    (new Rack($this->assistant->crud->connection))->delete_racks($this->item_id);
+                    //save rack
+                    $this->save_rack();
+                }
 
-                //delete before part number
-                (new PartNumber($this->assistant->crud->connection))->delete_part_numbers($this->item_id);
-                //save part
-                $this->save_part_number();
+                if ($this->item_additional_fields['parts_number']) {
+                    //delete before part number
+                    (new PartNumber($this->assistant->crud->connection))->delete_part_numbers($this->item_id);
+                    //save part
+                    $this->save_part_number();
+                }
 
                 // assign branch item
                 $this->assign_to_branch();
@@ -766,6 +804,13 @@ class Item
         if (isset($_REQUEST['from_document'])){
             unset($rules['group_id']);
         }
+        if (!$this->item_additional_fields['rack']) {
+            unset($rules['rack_id']);
+        }
+        if (!$this->item_additional_fields['model_number']) {
+            unset($rules['model_number']);
+        }
+
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -855,6 +900,7 @@ class Item
         $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
         $this->country_of_origin = $_REQUEST['country_of_origin'] ?? $this->country_of_origin;
         $this->rack_ids = $_REQUEST['rack_id'] ?? $this->rack_ids;
+        $this->part_number_ids = $_REQUEST['part_number_id'] ?? $this->part_number_ids;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;

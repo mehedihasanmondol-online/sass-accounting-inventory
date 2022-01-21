@@ -77,9 +77,11 @@ class SaleReport
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
+            $array_instance = new ArrayAction();
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_property();
+            $setting_instance->update_item_additional_fields_property();
             $company_name = $setting_instance->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
@@ -140,6 +142,31 @@ class SaleReport
             ));
 
             $debugger->data = $sale_data->data;
+            $item_ids = array();
+            foreach ($debugger->data as $item){
+                $item_ids[] = $item['item_id'];
+
+            }
+
+            if ($setting_instance->item_additional_fields['parts_number']) {
+                $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+                foreach ($debugger->data as $index => $item) {
+
+                    $part_number_names = array();
+                    $filter = $array_instance->query_in_array($part_numbers, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $part_number) {
+                        $part_number_names[] = $part_number['part_number'];
+                    }
+                    if (!$part_number_names) {
+                        $part_number_names[] = "";
+                    }
+                    $part_number = join(", ", $part_number_names);
+                    $debugger->data[$index]['parts_number'] = $part_number;
+
+                }
+            }
 
             $change_out_data = (new SaleChangeOutItem($this->assistant->crud->connection))->get_change_out_report_data(array(
                 "branch_id" => $this->branch_id,

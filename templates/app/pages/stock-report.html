@@ -109,7 +109,8 @@
                             <tr>
                                 <th>Item name</th>
                                 <th class="">Brand</th>
-                                <th>Model</th>
+                                <th ng-if="item_additional_fields.model_number">Model</th>
+                                <th ng-if="item_additional_fields.parts_number">Parts No.</th>
                                 <th>Category</th>
 
                                 <th class="">Group</th>
@@ -121,7 +122,8 @@
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
                                 <td>((row.brand_name))</td>
-                                <td>((row.model_number))</td>
+                                <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
                                 <td>((row.category_name))</td>
 
                                 <td>((row.group_name))</td>

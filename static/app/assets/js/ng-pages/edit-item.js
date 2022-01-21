@@ -19,6 +19,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                             }
 
+                            $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
+
                             let item_id = $routeParams.item_id;
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);

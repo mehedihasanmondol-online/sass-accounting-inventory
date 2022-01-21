@@ -98,7 +98,7 @@ class Setting
 
     function update_item_additional_fields_property(){
         $this->item_additional_fields = array(
-            "model" => 1,
+            "model_number" => 1,
             "rack" => 1,
             "parts_number" => 1,
             "country_of_origin" => 1

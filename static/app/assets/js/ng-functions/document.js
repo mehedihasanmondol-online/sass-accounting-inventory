@@ -10,8 +10,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
-        searchField: ['label','alternate_name','item_code','brand_name','group_name','bangla_item_name','category_name'],
-        defaultSearchField:['label','alternate_name','group_name','category_name'],
+        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','model_number'],
+        defaultSearchField:['label','group_name','category_name','model_number'],
         onChange:function () {
 
         },
@@ -118,6 +118,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
         },["'"+keyword+"'",skip],other);
     }
+    let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
     function ready(call_back){
         let elements = $(default_options.element);
         if (elements.length > 1){
@@ -273,9 +274,17 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             render: {
                 option: function(data, escape) {
                     let model_number_string = "";
-                    if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
+                    if (item_additional_fields.model_number){
+                        if (data.model_number !== ""){
+                            model_number_string = " - ("+escape(data.model_number)+")";
+                        }
                     }
+                    if (item_additional_fields.parts_number) {
+                        if (data.parts_number !== "") {
+                            model_number_string = " - (" + escape(data.parts_number) + ")";
+                        }
+                    }
+
                     return  '<div class="option">' +
                         '' + escape(data.name) +
                         '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
@@ -283,8 +292,15 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 },
                 item: function(data, escape) {
                     let model_number_string = "";
-                    if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
+                    if (item_additional_fields.model_number){
+                        if (data.model_number !== ""){
+                            model_number_string = " - ("+escape(data.model_number)+")";
+                        }
+                    }
+                    if (item_additional_fields.parts_number) {
+                        if (data.parts_number !== "") {
+                            model_number_string = " - (" + escape(data.parts_number) + ")";
+                        }
                     }
                     return '<div class="item">' +
                         '' + escape(data.name) +

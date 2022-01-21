@@ -166,6 +166,9 @@ class BranchItem
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.group_id 
+        left join item_part_numbers on item_part_numbers.item_id = items.item_id 
+        left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
+        
          where items.active = :active and branch_items.active = :assign and 
         (
         items.name like :name_keyword or 
@@ -173,7 +176,8 @@ class BranchItem
         items.barcode like :barcode_keyword or
         brand_tag.tag like :brand_keyword or 
         group_tag.tag like :group_keyword or 
-        category_tag.tag like :category_keyword 
+        category_tag.tag like :category_keyword or 
+        part_number_tag.tag like :part_keyword  
         ) and branch_items.branch_id = :branch_id 
         ";
 
@@ -188,6 +192,7 @@ class BranchItem
             ":brand_keyword" => "%".$search_keyword."%",
             ":group_keyword" => "%".$search_keyword."%",
             ":category_keyword" => "%".$search_keyword."%",
+            ":part_keyword" => "%".$search_keyword."%",
         );
 
         if ($branch_item_ids){
@@ -258,6 +263,35 @@ class BranchItem
 
 
         }
+
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_item_additional_fields_property();
+        if ($setting_instance->item_additional_fields['parts_number']) {
+            $item_ids = array();
+            foreach ($debugger->data as $item) {
+                $item_ids[] = $item['item_id'];
+
+            }
+
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            foreach ($debugger->data as $index => $item) {
+
+                $part_number_names = array();
+                $filter = $array_instance->query_in_array($part_numbers, array(
+                    "item_id" => $item['item_id']
+                ), true);
+                foreach ($filter as $part_number) {
+                    $part_number_names[] = $part_number['part_number'];
+                }
+                if (!$part_number_names) {
+                    $part_number_names[] = "";
+                }
+                $part_number = join(", ", $part_number_names);
+                $debugger->data[$index]['parts_number'] = $part_number;
+
+            }
+        }
+
 
 
         $debugger->status = 1;

@@ -819,6 +819,24 @@ altair_documents  = {
 
                 },options);
 
+                options = {
+                    type:"item_rack",
+                    class_name:".rack-chooser",
+                    multiple:true
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
+                options = {
+                    type:"item_part_number",
+                    class_name:".part-number-chooser",
+                    multiple:true
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
 
             }
             altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
@@ -838,6 +856,11 @@ altair_documents  = {
                 let item_create = false;
                 if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'purchase'){
                     item_create = true;
+                }
+
+
+                if (Models.fast_sale_mode()){
+                    item_create = false;
                 }
 
                 altair_documents.item_selectize_requirement(key_name,dropDownAnimation,$http,$scope,stock_required,item_create);

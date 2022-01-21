@@ -503,6 +503,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         },["'"+keyword+"'",skip],other);
     }
 
+    let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
     Models.custom_selectize(default_options.element,{
         searchField: default_options.searchField,
         defaultSearchField:default_options.defaultSearchField,
@@ -588,8 +589,15 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         render: {
             option: function(data, escape) {
                 let model_number_string = "";
-                if (data.model_number !== ""){
-                    model_number_string = " - ("+escape(data.model_number)+")";
+                if (item_additional_fields.model_number){
+                    if (data.model_number !== ""){
+                        model_number_string = " - ("+escape(data.model_number)+")";
+                    }
+                }
+                if (item_additional_fields.parts_number) {
+                    if (data.parts_number !== "") {
+                        model_number_string = " - (" + escape(data.parts_number) + ")";
+                    }
                 }
                 return  '<div class="option">' +
                     '' + escape(data.name) +
@@ -598,8 +606,15 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
             },
             item: function(data, escape) {
                 let model_number_string = "";
-                if (data.model_number !== ""){
-                    model_number_string = " - ("+escape(data.model_number)+")";
+                if (item_additional_fields.model_number){
+                    if (data.model_number !== ""){
+                        model_number_string = " - ("+escape(data.model_number)+")";
+                    }
+                }
+                if (item_additional_fields.parts_number) {
+                    if (data.parts_number !== "") {
+                        model_number_string = " - (" + escape(data.parts_number) + ")";
+                    }
                 }
                 return '<div class="item">' +
                     '' + escape(data.name) +
