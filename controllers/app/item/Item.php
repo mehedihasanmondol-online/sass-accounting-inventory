@@ -268,7 +268,9 @@ class Item
         }
 
         $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
-        left join tags as rack_tag on rack_tag.id = items.rack_id 
+        
+        left join item_racks on item_racks.item_id = items.item_id 
+        left join tags as rack_tag on rack_tag.id = item_racks.rack_id 
         
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
@@ -277,7 +279,7 @@ class Item
         if ($enrolment_data){
             $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
         }
-         $sql .= "where  items.active != :delete and $data_table->like_sql 
+         $sql .= "where  items.active != :delete and $data_table->like_sql group by items.item_id 
          $data_table->order_sql
          ";
         $data = array(
@@ -388,7 +390,7 @@ class Item
             $sql .= " and items.item_id in($join_item_ids) ";
         }
 
-        $sql .= " limit $skip,$limit ";
+        $sql .= " group by items.item_id limit $skip,$limit ";
 
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);

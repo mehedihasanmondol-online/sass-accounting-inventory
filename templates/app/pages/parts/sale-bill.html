@@ -1375,9 +1375,12 @@
                 </div>
                 {{else}}
 
+
                 <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    {{#if software_info.item_additional_fields.model_number}}
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
+                    {{/if}}
                 </div>
                 {{/if}}
 

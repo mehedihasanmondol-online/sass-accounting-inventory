@@ -204,6 +204,8 @@ class BranchItem
             $sql_data[':minimum_stock'] = 1;
         }
 
+        $sql .= " group by branch_items.branch_item_id ";
+
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }

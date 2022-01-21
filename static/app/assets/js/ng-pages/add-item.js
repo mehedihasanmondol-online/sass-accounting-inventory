@@ -13,7 +13,11 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         if (response.data !== undefined){
                             $scope.permission_branches = response.data;
                             $timeout(function () {
-                                altair_tree.tree_a(".access-permission-branches");
+                                let tree = altair_tree.tree_a(".access-permission-branches");
+                                let node = tree.getNodeByKey('all');
+                                if (node){
+                                    node.setSelected(true);
+                                }
                             });
                         }
                     });

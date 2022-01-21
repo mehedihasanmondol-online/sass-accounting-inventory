@@ -666,6 +666,26 @@ altair_documents  = {
                 $(instance.$input).closest('.service-item').find(".new-item-save-button").click(function () {
                     let value = instance.getValue();
                     let this_service = $(instance.$input).closest('.service-item');
+                    let rack_id_selectize = Models.get_selectize_instance(this_service.find("[name='rack_id[]']"));
+                    let part_number_selectize = Models.get_selectize_instance(this_service.find("[name='part_number_id[]']"));
+                    let rack_values = rack_id_selectize.getValue() || [];
+                    let part_number_values = part_number_selectize.getValue() || [];
+                    let data_list = [];
+                    for (let value of rack_values){
+                        data_list.push({
+                            name:"rack_id[]",
+                            value: value
+                        });
+
+                    }
+                    for (let value of part_number_values){
+                        data_list.push({
+                            name:"part_number_id[]",
+                            value: value
+                        });
+
+                    }
+
                     let other = {
                         data:{
                             item_name:value,
@@ -675,8 +695,11 @@ altair_documents  = {
                             category_id:this_service.find("[name='category_id']").val(),
                             group_id:this_service.find("[name='group_id']").val(),
                             brand:this_service.find("[name='brand']").val(),
+                            vat:0,
+                            vat_type:'flat'
 
-                        }
+                        },
+                        data_list
                     };
 
                     if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft'){
@@ -2030,6 +2053,7 @@ altair_documents  = {
             }
 
             Models.get_document($http,$scope,invoice_id,function (data) {
+                console.log(data)
                 data.currency = $scope.root.currency;
                 data.software_info = Models.software_info($scope.root);
 

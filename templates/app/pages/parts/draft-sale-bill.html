@@ -771,8 +771,10 @@
                 {{else}}
 
                 <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    {{#if software_info.item_additional_fields.model_number}}
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
+                    {{/if}}
                 </div>
                 {{/if}}
 
@@ -822,68 +824,6 @@
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>
                 </div>
 
-
-
-
-            </div>
-        </div>
-    </div>
-</script>
-
-<script id="document_form_template_special_item_services" type="document-template">
-    {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
-    <div class="uk-grid special-service-item" data-uk-grid-margin data-service-number="{{service_id}}">
-        <div class="uk-width-medium-1-10 uk-text-center">
-            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-            <p class="uk-text-large">{{service_id}}.</p>
-        </div>
-        <div class="uk-width-medium-9-10">
-            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" >
-                    <select type="text" class="document-special-service-name" name="special_branch_item_id[]" >
-                        <option value="">Select item</option>
-
-                    </select>
-                </div>
-                <div class="uk-width-medium-2-10">
-                    <label>Total quantity</label>
-                    <input type="text" class="md-input" name="special_item_total_quantity[]" readonly/>
-                </div>
-
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="document-special-service-unit" name="special_item_unit[]" >
-                        <option value="">Select unit</option>
-                    </select>
-                </div>
-                <div class="uk-width-medium-2-10">
-                    <label>Total price</label>
-                    <input type="text" class="md-input" name="special_item_total[]" readonly/>
-                </div>
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Vat</label>
-                    <input type="text" class="md-input" name="special_item_vat[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="special_item_vat[]" readonly>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Commission</label>
-                    <input type="text" class="md-input" name="special_item_commission[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden"  name="special_item_commission[]" readonly/>
-                {{/ifCond}}
-                <div class="uk-width-medium-1-1">
-                    <p> </p>
-                    <div class="item-specifications">
-
-                    </div>
-                </div>
 
 
 

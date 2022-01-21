@@ -259,15 +259,13 @@
                             <input type="file" data-default-file="((user.nid))" class="dropify" name="nid" accept="image/*">
                         </div>
                         <h5 class="uk-margin-top">Signature (image)
-                            <input ng-if="user.signature_switch == '1'" type="checkbox" checked data-switchery  name="signature_switch" value="1">
-                            <input ng-if="user.signature_switch !== '1' " type="checkbox" data-switchery name="signature_switch" value="1">
+                            <input ng-if="user.signature_switch == 1" type="checkbox" checked data-switchery  name="signature_switch" value="1">
+                            <input ng-if="user.signature_switch != 1 " type="checkbox" data-switchery name="signature_switch" value="1">
 
                         </h5>
                         <div class="signature-image">
                             <input type="file" data-min-width="119" data-max-width="121" data-min-height="49" data-max-height="51" data-default-file="((user.signature))" class="signature-dropify" name="signature" accept="image/*">
                         </div>
-
-
 
 
                         <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
