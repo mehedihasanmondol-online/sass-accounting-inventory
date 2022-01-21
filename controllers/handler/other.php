@@ -6,9 +6,12 @@
 
 class other{
     public $common;
+    public $assistant;
     public function __construct()
     {
         $this->common = new common();
+        $this->assistant = new CommonAssistant($this->common->connection);
+
     }
 
 
@@ -516,34 +519,36 @@ class other{
 
     }
     function main_database_backup(){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $common = $this->common;
-        if ($common->is_main_domain()){
+        $debugger = new Debugger();
+
+        if ($this->assistant->client->is_main_domain()){
+
             /// generate format backup
             try {
-                $db_info = $common->db_info();
+                $main_domain = $this->assistant->client->main_domain();
+
+                $db_info = (new Connection($this->assistant->crud->connection))->db_info();
                 $db_engine = "mysql";
                 $db_name = $db_info['db_name'];
                 $db_host = $db_info['db_host'];
                 $db_user_name = $db_info['db_user_name'];
                 $db_password = $db_info['db_password'];
                 $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-                $backup_url = "";
-                if ($common->is_online_host()){
-                    $backup_url = PROJECT_ROOT.'initializer/accounting-inventory-production.sql';
+
+                $backup_url = PROJECT_ROOT.'initializer/'.$main_domain;
+                if ((new Server())->is_online_host()){
+                    $backup_url .= '-production.sql';
                 }
                 else{
-                    $backup_url = PROJECT_ROOT.'initializer/accounting-inventory.sql';
+                    $backup_url .= '-development.sql';
                 }
 
-                if (!$common->file_deleter($backup_url)){
+                if (!(new FileAction())->file_deleter($backup_url)){
                     $return_object['errors'][] = "Before file not deleted";
                 }
+
                 $dump->start($backup_url);
+
             } catch (Exception $e) {
                 $return_object['errors'][] = 'Backup generate failed with message: ' . $e->getMessage();
             }
@@ -553,11 +558,11 @@ class other{
             $return_object['messages'][] = "Only allow from main domain";
         }
 
-        if (!$common->error_in_object($return_object)){
-            $return_object['status'] = 1;
-            $return_object['messages'][] = "Database backup done";
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Database backup done");
         }
-        return $return_object;
+        return $debugger->conclusion();
     }
     function accounts_requirement_backup(){
         return (new ExportAccountsRequirement())->export()->conclusion();

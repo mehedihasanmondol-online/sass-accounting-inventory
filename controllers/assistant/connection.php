@@ -15,7 +15,7 @@ class Connection extends db
     protected $db_engine = "mysql";
     public $connection;
 
-    function __construct()
+    function __construct($connection=null)
     {
         parent::__construct();
 
@@ -34,13 +34,28 @@ class Connection extends db
             $this->password_of_user = $local_db_info->db_password;
         }
 
-        try {
-            $pdo = new PDO("mysql:host=$this->host_of_db;dbname=$this->name_of_db", $this->name_of_db_user, $this->password_of_user);
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $this->connection = $pdo;
+        if (!$connection){
+            try {
+                $pdo = new PDO("mysql:host=$this->host_of_db;dbname=$this->name_of_db", $this->name_of_db_user, $this->password_of_user);
+                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+                $this->connection = $pdo;
 
-        } catch (PDOException $e) {
+            } catch (PDOException $e) {
 //                die("connection off");
+            }
         }
+
+
+
+    }
+    function db_info(){
+        $info = array(
+            "db_host" => $this->host_of_db,
+            "db_name" => $this->name_of_db,
+            "db_user_name" => $this->name_of_db_user,
+            "db_password" => $this->password_of_user
+
+        );
+        return $info;
     }
 }

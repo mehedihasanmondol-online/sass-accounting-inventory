@@ -42,6 +42,7 @@ trait ItemTrait
     public $promotion_end_time = "";
     public $promotion_category = "";
     public $member_id = "";
+    public $country_of_origin = "";
 
 }
 
@@ -97,6 +98,7 @@ class ItemView {
         $this->promotion_start_time = "items.promotion_start_time";
         $this->member_id = "items.member_id";
         $this->active = "items.active";
+        $this->country_of_origin = "items.country_of_origin";
 
     }
 }
@@ -196,4 +198,6 @@ class ItemPropertyView extends ItemView {
     public $promotion_end_hour = true;
     public $rack = true;
     public $rack_ids = true;
+    public $part_number = true;
+    public $part_number_ids = true;
 }

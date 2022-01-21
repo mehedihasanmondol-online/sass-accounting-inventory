@@ -3771,6 +3771,23 @@ Models.is_main_domain = function ($rootScope) {
 
     return result;
 };
+Models.is_online_host = function ($rootScope) {
+    let result = false;
+    if ($rootScope.basic_info !== undefined){
+        if ($rootScope.basic_info.is_online_host !== undefined) {
+            result = $rootScope.basic_info.is_online_host;
+        }
+        else{
+            Models.notify("Is main domain undefined");
+        }
+    }
+    else{
+        Models.notify("Basic info undefined");
+    }
+
+
+    return result;
+};
 
 Models.main_domain = function ($rootScope) {
     let result = null;

@@ -49,7 +49,14 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
 
                 let main_domain = Models.main_domain($rootScope);
                 let site_protocol = Models.site_protocol($rootScope);
-                let link = site_protocol + "://" + main_domain + "/initializer/royal-group-production.sql";
+                let link = site_protocol + "://" + main_domain + "/initializer/" + main_domain;
+                if (Models.is_online_host($rootScope)){
+                    link += '-production.sql';
+                }
+                else{
+                    link += '-development.sql';
+                }
+
 
                 Models.file_downloader($http,{
                     file_path:link,

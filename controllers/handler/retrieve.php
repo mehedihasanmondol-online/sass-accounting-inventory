@@ -55,6 +55,7 @@
             $setting_instance->update_branch_types_property();
             $setting_instance->update_required_document_property();
             $setting_instance->update_pos_property();
+            $setting_instance->update_item_additional_fields_property();
             return $setting_instance->get_all_setting();
         }
 

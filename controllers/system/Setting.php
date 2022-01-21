@@ -29,6 +29,7 @@ class Setting
     public $business_type_id = 0;
     public $stock_business_type_id = 0;
     public $branch_types = array();
+    public $item_additional_fields = array();
     public $required_documents = array();
     public $assigned = 0;
     public $pos = 0;
@@ -95,6 +96,19 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_item_additional_fields_property(){
+        $this->item_additional_fields = array(
+            "model" => 1,
+            "rack" => 1,
+            "parts_number" => 1,
+            "country_of_origin" => 1
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
+
     function update_required_document_property(){
         $document_types = (new DocumentTypeSetter($this->assistant->crud->connection,false))->document_types;
 
@@ -148,7 +162,8 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this),
-            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this)
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }
 

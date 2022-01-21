@@ -58,6 +58,17 @@
                                         </span>
                                     </div>
                                 </div>
+                                <div class="uk-width-medium-1-1 parsley-row">
+                                    <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
+                                        <select name="part_number_id[]" multiple>
+                                            <option value="">Parts No</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+                                </div>
 
                                 <div class="uk-width-medium-1-1 parsley-row">
                                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
@@ -98,9 +109,14 @@
                                     <label>Barcode</label>
                                     <input class="md-input" type="text" name="barcode" value="((item.barcode))">
                                 </div>
+
                                 <div class="uk-width-large-1-1 parsley-row">
-                                    <label>HS code</label>
+                                    <label>Item code</label>
                                     <input class="md-input " type="text" name="code"  value="((item.code))">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Country of origin</label>
+                                    <input class="md-input" type="text" name="country_of_origin" value="((item.country_of_origin))">
                                 </div>
 
 

@@ -47,6 +47,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Brand name"
                                 },
                                 {
+                                    label:"part_number",
+                                    name:"Parts No"
+                                },
+                                {
                                     label:"model_number",
                                     name:"Model number"
                                 },

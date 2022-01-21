@@ -13,7 +13,8 @@ class AppRenderRequirement
     public $assistant;
 
     public $is_main_domain = 1;
-    public $main_domain = "royal-group-localhost.com";
+    public $is_online_host = 0;
+    public $main_domain = "digitcare.click";
     public $site_protocol = "http";
     public $sub_domain = null;
     public $company_balance = 1;
@@ -65,6 +66,7 @@ class AppRenderRequirement
 
 
         $this->is_main_domain = $client_instance->is_main_domain();
+        $this->is_online_host = (new Server())->is_online_host();
         $this->main_domain = $client_instance->main_domain();
         $this->id_types = $id_generate_instance->id_type();
         $this->id_type_option = $id_generate_instance->id_type_option();

@@ -21,6 +21,7 @@ class AppRenderRequirement
 
 class AppRenderRequirementPropertyView{
     public $is_main_domain = true;
+    public $is_online_host = true;
     public $main_domain = true;
     public $site_protocol = true;
     public $sub_domain = true;

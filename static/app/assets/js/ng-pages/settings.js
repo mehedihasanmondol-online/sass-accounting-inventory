@@ -309,6 +309,27 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
+                        else if (form_type === 'item_additional_fields'){
+                            other.form_name = this_form;
+                            let value_data = {
+
+                            };
+                            for(let key in $scope.software.item_additional_fields){
+                                if (this_form.find("input#"+key).prop("checked")){
+                                    value_data[key] = 1;
+                                }
+                                else{
+                                    value_data[key] = 0;
+                                }
+                            }
+
+                            let data = {
+                                type: "software_"+form_type,
+                                value: JSON.stringify(value_data),
+                            };
+                            other.data = data;
+                        }
+
                         else if (form_type === 'required_documents'){
                             other.form_name = this_form;
                             let value_data = {
