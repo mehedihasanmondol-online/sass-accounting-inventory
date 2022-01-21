@@ -41,6 +41,7 @@
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
+
     class latest_db_for_schema_update{
 	    public $db_host = "localhost";
 	    public $db_name = "admin_inventory_accounting_schema_updater";
