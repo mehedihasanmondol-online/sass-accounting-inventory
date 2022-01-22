@@ -668,8 +668,14 @@ altair_documents  = {
                     let this_service = $(instance.$input).closest('.service-item');
                     let rack_id_selectize = Models.get_selectize_instance(this_service.find("[name='rack_id[]']"));
                     let part_number_selectize = Models.get_selectize_instance(this_service.find("[name='part_number_id[]']"));
-                    let rack_values = rack_id_selectize.getValue() || [];
-                    let part_number_values = part_number_selectize.getValue() || [];
+                    let rack_values = [];
+                    if (rack_id_selectize){
+                        rack_values = rack_id_selectize.getValue();
+                    }
+                    let part_number_values = [];
+                    if (part_number_selectize){
+                        part_number_values = part_number_selectize.getValue()
+                    }
                     let data_list = [];
                     for (let value of rack_values){
                         data_list.push({
@@ -691,9 +697,9 @@ altair_documents  = {
                             item_name:value,
                             selling_price:this_service.find("[name='new_rate']").val(),
                             item_unit:this_service.find("[name='new_unit']").val(),
-                            model_number:this_service.find("[name='model_number']").val(),
+                            model_number:this_service.find("[name='model_number']").val() || '',
                             category_id:this_service.find("[name='category_id']").val(),
-                            group_id:this_service.find("[name='group_id']").val(),
+                            group_id:this_service.find("[name='group_id']").val() || '',
                             brand:this_service.find("[name='brand']").val(),
                             vat:0,
                             vat_type:'flat'
