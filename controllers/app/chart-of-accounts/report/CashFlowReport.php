@@ -189,19 +189,19 @@ class CashFlowReport
                                 strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
                             ){
                                 if ($account_total < 0){
-                                    $flow_type = "in";
+                                    $flow_type = "out";
 
                                 }
                                 elseif($account_total > 0){
-                                    $flow_type = "out";
+                                    $flow_type = "in";
                                 }
                             }
                             else{
                                 if ($account_total > 0){
-                                    $flow_type = "in";
+                                    $flow_type = "out";
                                 }
                                 elseif($account_total < 0){
-                                    $flow_type = "out";
+                                    $flow_type = "in";
                                 }
 
                             }

@@ -74,10 +74,10 @@ class Accounts
         if ($transaction_method){
             $transaction_methods = array();
             if ($transaction_method == 'cash'){
-                $transaction_methods = array('cash','cash_equivalent');
+                $transaction_methods = array('cash');
             }
             elseif ($transaction_method == 'cash_equivalent'){
-                $transaction_methods = array('cash_equivalent');
+                $transaction_methods = array('cash_equivalent','cash');
             }
 
             if ($transaction_methods){
