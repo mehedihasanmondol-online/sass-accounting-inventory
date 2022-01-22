@@ -31,19 +31,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 10,
-//                "menu_name" => "Employees",
-//                "parent_id" => 1,
-//                "link" => "handlers/worker",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+
             array(
                 "id" => 15,
                 "menu_name" => "Feature settings",
@@ -57,19 +45,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 17,
-//                "menu_name" => "DocumentType source",
-//                "parent_id" => 1,
-//                "link" => "document-source",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+
             array(
                 "id" => 33,
                 "menu_name" => "Bank cashes",
@@ -84,19 +60,6 @@ class Menu
                 "system_designer" => 1
             ),
 
-//            array(
-//                "id" => 39,
-//                "menu_name" => "Transports",
-//                "parent_id" => 1,
-//                "link" => "transports",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
             array(
                 "id" => 51,
                 "menu_name" => "Import items",
@@ -192,211 +155,6 @@ class Menu
             ),
 
 
-
-
-//            array(
-//                "id" => 52,
-//                "menu_name" => "Special items",
-//                "parent_id" => 1,
-//                "link" => "special-items",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 48,
-//                "menu_name" => "Branch bank cashes",
-//                "parent_id" => 1,
-//                "link" => "branch-bank-cashes",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 55,
-//                "menu_name" => "Mobile bank",
-//                "parent_id" => 1,
-//                "link" => "mobile-bank-reconciliations",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 57,
-//                "menu_name" => "Notification templates",
-//                "parent_id" => 1,
-//                "link" => "notification-templates",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 60,
-//                "menu_name" => "Mail templates",
-//                "parent_id" => 1,
-//                "link" => "mail-templates",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 61,
-//                "menu_name" => "SMS templates",
-//                "parent_id" => 1,
-//                "link" => "sms-templates",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 63,
-//                "menu_name" => "SMS recharges",
-//                "parent_id" => 1,
-//                "link" => "sms",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 59,
-//                "menu_name" => "Notifications",
-//                "parent_id" => 1,
-//                "link" => "notifications",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-
-//            array(
-//                "id" => 70,
-//                "menu_name" => "Accounts maps",
-//                "parent_id" => 1,
-//                "link" => "accounts-maps",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 73,
-//                "menu_name" => "Accounts categories",
-//                "parent_id" => 1,
-//                "link" => "accounts-categories",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 85,
-//                "menu_name" => "Domain adjustment",
-//                "parent_id" => 1,
-//                "link" => "domain-adjustment",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//
-//            /// reports
-
-//            array(
-//                "id" => 77,
-//                "menu_name" => "Sales Tax",
-//                "parent_id" => 71,
-//                "link" => "sales-taxes-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 78,
-//                "menu_name" => "Income by Customer",
-//                "parent_id" => 71,
-//                "link" => "income-by-customer-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 80,
-//                "menu_name" => "Expenses by Vendor",
-//                "parent_id" => 71,
-//                "link" => "expense-by-vendor-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 82,
-//                "menu_name" => "Account Balances",
-//                "parent_id" => 71,
-//                "link" => "account-balances-report",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
-
-
-
-
         );
         $client_instance = new Client();
         $setting_instance = new Setting();
@@ -442,33 +200,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             );
-//            $list[] = array(
-//                "id" => 87,
-//                "menu_name" => "Appointments",
-//                "parent_id" => 1,
-//                "link" => "appointments",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
-            
-//            $list[] = array(
-//                "id" => 90,
-//                "menu_name" => "Video manager",
-//                "parent_id" => 1,
-//                "link" => "video-manager",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 0,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
+
 
         }
         else{
@@ -499,73 +231,10 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             );
-//            $list[] = array(
-//                "id" => 50,
-//                "menu_name" => "Payment",
-//                "parent_id" => 0,
-//                "link" => "#",
-//                "icon" => "<i class='material-icons'>payment</i>",
-//                "active" => 1,
-//                "menu_type" => "multiple",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            );
-//            $list[] = array(
-//                "id" => 49,
-//                "menu_name" => "Payment reducer",
-//                "parent_id" => 50,
-//                "link" => "payment-reducer",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            );
-//            $list[] = array(
-//                "id" => 56,
-//                "menu_name" => "Payments",
-//                "parent_id" => 50,
-//                "link" => "payments",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            );
-//            $list[] = array(
-//                "id" => 62,
-//                "menu_name" => "SMS logs",
-//                "parent_id" => 2,
-//                "link" => "sms-logs",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            );
+
 
         }
-//        $list[] = array(
-//            "id" => 69,
-//            "menu_name" => "My company",
-//            "parent_id" => 1,
-//            "link" => "my-company",
-//            "icon" => "",
-//            "active" => 1,
-//            "menu_type" => "single",
-//            "admin" => 0,
-//            "promoter" => 0,
-//            "worker" => 0,
-//            "system_designer" => 1
-//        );
+
         $list[] = array(
             "id" => 169,
             "menu_name" => "App activation",
@@ -891,19 +560,7 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 159,
-//                "menu_name" => "Stock receive receive",
-//                "parent_id" => 157,
-//                "link" => "bill/receive",
-//                "icon" => "<i class='material-icons'>queue_play_next</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
+
             array(
                 "id" => 102,
                 "menu_name" => "Damage memo",
@@ -1203,7 +860,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1
@@ -1221,7 +878,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1
@@ -1234,7 +891,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1
@@ -1247,7 +904,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1
@@ -1260,7 +917,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1

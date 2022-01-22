@@ -41,14 +41,14 @@
             <div class="uk-width-small-2-5">
                 <div class="uk-margin-medium-bottom">
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_company_bangla_name}}</span>
+                        <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_company_name}}</span>
                     </div>
                     <div>
                         <span class="uk-text-muted uk-text-bold"></span> {{receiver_contact_person}}
                     </div>
 
                     <div>
-                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_address_in_english}}
+                        <span class="uk-text-muted uk-text-bold"></span> {{receiver_address}}
                     </div>
                     <div>
                         <span class="uk-text-muted uk-text-bold"></span><span class="uk-text-bold">{{receiver_mobile_number}}</span>
@@ -83,6 +83,7 @@
                 </div>
                 {{/ifCond}}
 
+                {{#if sale_person_name}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Sales person: </span> {{sale_person_name}}
 
@@ -90,6 +91,7 @@
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sale_person_mobile}}
                 </div>
+                {{/if}}
 
             </div>
             <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
