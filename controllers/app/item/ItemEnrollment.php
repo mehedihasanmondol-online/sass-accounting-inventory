@@ -65,6 +65,7 @@ class ItemEnrollment
 
     public function save_items(){
 //        $check_items = (new Item($this->assistant->crud->connection))->get_enrollment_check_items($this->item_ids);
+        $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
 
         $branch_item_instance->branch_id = $this->assistant->client->logged_branch_id();
@@ -79,6 +80,7 @@ class ItemEnrollment
 
             $branch_item_instance->item_id = $item['item_id'];
             $branch_item_instance->assign();
+            $branch_item_size_instance->assign($item['item_id'],$branch_item_instance->branch_id);
         }
     }
     public function multiple_enrollment(){
