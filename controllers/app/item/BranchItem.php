@@ -98,6 +98,20 @@ class BranchItem
 
     }
 
+    public function get_branch_items($item_id,$branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItem());
+        $sql = "
+        where branch_items.branch_id = :branch_id and branch_items.item_id = :item_id ";
+        $data = array(
+            ":branch_id" => $branch_id,
+            ":item_id" => $item_id
+        );
+
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+
     public function get_export_branch_items($branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());
         $sql = "left join items on items.item_id = branch_items.item_id 
@@ -368,9 +382,6 @@ class BranchItem
             $result = true;
         }
         else{
-            $id_maker_instance = new IdMaker($this->assistant->crud->connection);
-            $id_maker_instance->create("branch_item",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$this->item_id);
-            $this->branch_item_id = $id_maker_instance->generated_id;
             $result = $this->add();
         }
         return $result;

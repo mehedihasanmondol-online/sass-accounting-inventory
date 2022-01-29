@@ -12,7 +12,7 @@ trait ItemSizeTrait
 {
     public $id = "";
     public $item_id = "";
-    public $size = "";
+    public $size_id = "";
     public $active = "";
     public $time = "";
 
@@ -40,10 +40,11 @@ class ItemSizeSchema implements \ModelInterface{
 
 class ItemSizeView {
     use ItemSizeTrait;
+    public $size = "size_tag.tag as size";
 
     public function __construct()
     {
-        $this->size = "item_sizes.size";
+        $this->size_id = "item_sizes.size_id";
         $this->id = "item_sizes.id";
 
     }

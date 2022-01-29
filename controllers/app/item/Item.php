@@ -108,7 +108,7 @@ class Item
             $item_sizes = (new ItemSize($this->assistant->crud->connection))->get_item_sizes($this->item_id);
             $size_names = array();
             foreach ($item_sizes as $size) {
-                $this->size_ids[] = $size['id'];
+                $this->size_ids[] = $size['size_id'];
                 $size_names[] = $size['size'];
             }
 
@@ -602,14 +602,16 @@ class Item
                     $this->save_part_number();
                 }
 
-                if ($this->item_additional_fields['size']) {
-                    //save size
-                    $this->save_item_size();
-                }
-
 
                 //save branch item
                 $this->add_to_branch();
+
+                if ($this->item_additional_fields['size']) {
+                    //save size
+                    $this->save_item_size();
+                    //save branch item size
+                    $this->assign_branch_item_size();
+                }
 
                 //save item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -687,14 +689,16 @@ class Item
                     $this->save_part_number();
                 }
 
+                // assign branch item
+                $this->assign_to_branch();
+
                 if ($this->item_additional_fields['size']) {
                     //save size
                     $this->save_item_size();
+                    //save branch item size
+                    $this->assign_branch_item_size();
                 }
 
-
-                // assign branch item
-                $this->assign_to_branch();
                 //update item
                 $sql = "where item_id = :item_id ";
                 $this->assistant->crud->modifier("items",$sql,array(
@@ -762,8 +766,9 @@ class Item
 
         $item_size_instance->delete_item_sizes($this->item_id);
 
+
         foreach ($this->size_ids as $item_size_id){
-            if (!$array_instance->query_in_array($before_sizes,array("id" => $item_size_id))){
+            if (!$array_instance->query_in_array($before_sizes,array("size_id" => $item_size_id))){
                 $new_sizes[] = $item_size_id;
             }
             else{
@@ -773,14 +778,14 @@ class Item
 
         //save new item_size
         foreach ($new_sizes as $item_size_id){
-            $item_size_instance->size = $item_size_id;
+            $item_size_instance->size_id = $item_size_id;
             $item_size_instance->item_id = $this->item_id;
             $item_size_instance->create();
         }
 
         //update item_size
         foreach ($updatable_sizes as $item_size_id){
-            $item_size_instance->active_item_size($item_size_id);
+            $item_size_instance->active_item_size($item_size_id,$this->item_id);
         }
 
         return true;
@@ -806,6 +811,7 @@ class Item
             $branch_item_instance->add();
 
         }
+
         return true;
 
     }
@@ -833,6 +839,15 @@ class Item
         }
         return true;
 
+    }
+    
+    public function assign_branch_item_size(){
+        $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
+        //যেগুলো নাই সেগুলো  Add হবে।
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_size_instance->assign($this->item_id,$branch_id);
+        }
+        return true;
     }
 
 

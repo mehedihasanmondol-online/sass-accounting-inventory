@@ -110,25 +110,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                     altair_forms.dynamic_fields_2(function () {
 
                                     });
-                                    Models.tags_maker("#item-size-selectize",{
-                                        plugins: {
-                                            'remove_button': {
-                                                label: ''
-                                            }
-                                        },
-                                        onChange:function () {
-                                            Models.selectize_height_reinitialized(this);
-                                        },
-                                        onInitialize:function () {
-                                            for (let item of $scope.item.sizes){
-                                                this.addOption({
-                                                    label:item.size,
-                                                    value:item.id
-                                                });
-                                                this.addItem(item.id);
-                                            }
-                                        }
-                                    });
+
 
                                     Models.custom_selectize(".unit-selectize",{
                                         onInitialize:function () {
@@ -415,6 +397,17 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                     Models.tag_chooser($http,$scope,function (element) {
 
                                     },options);
+                                    
+                                    options = {
+                                        type:"item_size",
+                                        class_name:".size-chooser",
+                                        default_value: $scope.item.size_ids,
+                                        multiple:true
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+                                    
                                     options = {
                                         type:"item_part_number",
                                         class_name:".part-number-chooser",

@@ -43,7 +43,7 @@ class ItemSize
 
     public function get_item_sizes($item_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ItemSize\Model\ItemSizeView());
-        $sql = "
+        $sql = "left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where item_sizes.item_id = :item_id and item_sizes.active = :active ";
         $data = array(
             ":active" => 1,
@@ -82,13 +82,14 @@ class ItemSize
         ));
     }
 
-    public function active_item_size($id){
-        return $this->assistant->crud->modifier("item_sizes","where id = :id",array(
+    public function active_item_size($size_id,$item_id){
+        return $this->assistant->crud->modifier("item_sizes","where size_id = :size_id and item_id = :item_id",array(
             "updates" => array(
                 "active" => 1
             ),
             "condition_data" => array(
-                ":id" => $id
+                ":size_id" => $size_id,
+                ":item_id" => $item_id,
             )
         ));
     }

@@ -83,6 +83,7 @@ class IdInformation
             "factory" =>"024",
             "warehouse" =>"025",
             "office" =>"026",
+            "branch_item_size" =>"027",
         );
         if ($type){
             if (isset($data[$type])){
