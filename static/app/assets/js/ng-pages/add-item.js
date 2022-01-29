@@ -36,6 +36,17 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         Models.dropify();
 
                         altair_forms.dynamic_fields_2();
+                        Models.tags_maker("#item-size-selectize",{
+                            plugins: {
+                                'remove_button': {
+                                    label: ''
+                                }
+                            },
+                            onChange:function () {
+                                Models.selectize_height_reinitialized(this);
+                            },
+
+                        });
 
                         setTimeout(function() {
                             // reinitialize uikit margin

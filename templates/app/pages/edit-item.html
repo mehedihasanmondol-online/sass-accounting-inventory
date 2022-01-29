@@ -29,10 +29,18 @@
                                     <label>Model number</label>
                                     <input class="md-input" type="text" name="model_number" value="((item.model_number))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.size">
+                                    <select id="item-size-selectize" class="md-input" name="sizes[]" required multiple>
+                                        <option value="">Sizes</option>
+                                    </select>
+                                </div>
+
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <label>Selling price</label>
                                     <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
                                 </div>
+
+
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <label>Purchase price</label>
                                     <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">

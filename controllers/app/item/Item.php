@@ -31,6 +31,9 @@ class Item
     public $rack_ids = array();
     public $part_number = "";
     public $part_number_ids = array();
+    public $size = "";
+    public $size_ids = array();
+    public $sizes = array();
 
     public $item_additional_fields = array();
 
@@ -99,6 +102,24 @@ class Item
             }
             $this->part_number = join(",", $part_names);
         }
+
+        if ($this->item_additional_fields['size']) {
+
+            $item_sizes = (new ItemSize($this->assistant->crud->connection))->get_item_sizes($this->item_id);
+            $size_names = array();
+            foreach ($item_sizes as $size) {
+                $this->size_ids[] = $size['id'];
+                $size_names[] = $size['size'];
+            }
+
+            if (!$size_names) {
+//            $size_names[] = "Uncategorized";
+
+            }
+            $this->size = join(",", $size_names);
+            $this->sizes = $item_sizes;
+        }
+        
 
 
         return true;
@@ -581,6 +602,12 @@ class Item
                     $this->save_part_number();
                 }
 
+                if ($this->item_additional_fields['size']) {
+                    //save size
+                    $this->save_item_size();
+                }
+
+
                 //save branch item
                 $this->add_to_branch();
 
@@ -660,6 +687,12 @@ class Item
                     $this->save_part_number();
                 }
 
+                if ($this->item_additional_fields['size']) {
+                    //save size
+                    $this->save_item_size();
+                }
+
+
                 // assign branch item
                 $this->assign_to_branch();
                 //update item
@@ -720,6 +753,39 @@ class Item
 
         return true;
     }
+    public function save_item_size(){
+        $array_instance = new ArrayAction();
+        $item_size_instance =  new ItemSize($this->assistant->crud->connection);
+        $before_sizes = $item_size_instance->get_item_sizes($this->item_id);
+        $new_sizes = array();
+        $updatable_sizes = array();
+
+        $item_size_instance->delete_item_sizes($this->item_id);
+
+        foreach ($this->size_ids as $item_size_id){
+            if (!$array_instance->query_in_array($before_sizes,array("id" => $item_size_id))){
+                $new_sizes[] = $item_size_id;
+            }
+            else{
+                $updatable_sizes[] = $item_size_id;
+            }
+        }
+
+        //save new item_size
+        foreach ($new_sizes as $item_size_id){
+            $item_size_instance->size = $item_size_id;
+            $item_size_instance->item_id = $this->item_id;
+            $item_size_instance->create();
+        }
+
+        //update item_size
+        foreach ($updatable_sizes as $item_size_id){
+            $item_size_instance->active_item_size($item_size_id);
+        }
+
+        return true;
+    }
+    
 
     public function update_default_unit(){
         $unit_instance =  new Unit($this->assistant->crud->connection);
@@ -803,6 +869,7 @@ class Item
             'brand' => 'required',
             'model_number' => 'required',
             'rack_id' => 'required',
+            'sizes' => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
@@ -814,6 +881,10 @@ class Item
         if (!$this->item_additional_fields['model_number']) {
             unset($rules['model_number']);
         }
+        if (!$this->item_additional_fields['size']) {
+            unset($rules['sizes']);
+        }
+
 
 
         $validation = $validation_instance->validate($rules,array(
@@ -905,6 +976,7 @@ class Item
         $this->country_of_origin = $_REQUEST['country_of_origin'] ?? $this->country_of_origin;
         $this->rack_ids = $_REQUEST['rack_id'] ?? $this->rack_ids;
         $this->part_number_ids = $_REQUEST['part_number_id'] ?? $this->part_number_ids;
+        $this->size_ids = $_REQUEST['sizes'] ?? $this->size_ids;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;

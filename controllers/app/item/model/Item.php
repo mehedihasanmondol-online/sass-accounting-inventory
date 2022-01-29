@@ -200,4 +200,8 @@ class ItemPropertyView extends ItemView {
     public $rack_ids = true;
     public $part_number = true;
     public $part_number_ids = true;
+    public $size = true;
+    public $size_ids = true;
+    public $sizes = true;
+
 }

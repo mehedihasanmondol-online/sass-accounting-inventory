@@ -21,6 +21,11 @@
                                             <label>Model number</label>
                                             <input class="md-input" type="text" name="model_number" value="">
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.size">
+                                            <select id="item-size-selectize" class="md-input" name="sizes[]" required multiple>
+                                                <option value="">Sizes</option>
+                                            </select>
+                                        </div>
 
                                         <div class="uk-width-large-1-1 parsley-row">
                                             <label>Selling price</label>
