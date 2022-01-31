@@ -197,9 +197,16 @@
                                                         <label>Quantity</label>
                                                         <input type="tel" name="quantity" class="md-input" value="0">
                                                     </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <select name="unit_id" class="unit-selectize">
-                                                            <option value="">Select unit</option>
+
+                                                    <div ng-if="item_additional_fields.size" class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                                                        <select type="text" class="size-selectize" name="branch_item_size_id" >
+                                                            <option value="">Size</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="uk-width-medium-2-10 ((item_additional_fields.size | if : 'uk-hidden'))" data-uk-tooltip="" title="Item unit">
+                                                        <select type="text" class="unit-selectize" name="unit_id" >
+                                                            <option value="">Unit</option>
                                                         </select>
                                                     </div>
 

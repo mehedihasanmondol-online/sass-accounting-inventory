@@ -26,6 +26,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);
                                 $scope.item = data;
+                                console.log(data)
                                 let current_date = moment().format("YYYY-MM-DD");
                                 if (data.promotion_start_date === "0000-00-00"){
                                     $scope.item.promotion_start_date = current_date;
@@ -124,6 +125,23 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             instance.setValue($scope.item.default_unit_id);
                                         }
                                     });
+                                    Models.custom_selectize(".size-selectize",{
+                                        onInitialize:function () {
+                                            let instance = this;
+                                            for(let size of $scope.item.sizes){
+                                                instance.addOption({
+                                                    label:size.size,
+                                                    value:size.id
+                                                });
+                                            }
+
+                                            if ($scope.item.sizes.length){
+                                                instance.setValue($scope.item.sizes[0].id);
+                                            }
+
+                                        }
+                                    });
+
 
 
                                     $(".update-stock-button").click(function () {
@@ -135,12 +153,14 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             let assign = $(".stock-customization [name='assign']").val();
                                             let branch_item_id = $(".stock-customization [name='branch_item_id']").val();
                                             let unit_id = $(".unit-selectize").val();
+                                            let size_id = $(".size-selectize").val();
                                             let date = moment().format("YYYY-MM-DD");
                                             let other_option= {
                                                 data:{
                                                     item_id:item_id,
                                                     quantity:quantity,
                                                     item_unit:unit_id,
+                                                    item_size:size_id || 0,
                                                     date:date,
                                                     assign:assign,
                                                     price:rate,

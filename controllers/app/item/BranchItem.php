@@ -25,14 +25,20 @@ class BranchItem
     public $rate = 0;
     public $purchase_price = 0;
     public $item_name = "";
+    public $branch_item_size_id = 0;
+    public $size_id = 0;
 
     public $document_type_id = 6;
     public $document_type_option_id = 17;
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->model = new App\BranchItem\Model\BranchItem();
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
 
     }
 
@@ -418,8 +424,14 @@ class BranchItem
             'item_unit' => 'required',
             'date' => 'required|date',
             'price' => 'required|numeric|positive_number',
+            "item_size" => "required",
         ];
         $rules = array_merge($rules,$update_rules);
+
+        if (!$this->settings->item_additional_fields['size']){
+            unset($rules['item_size']);
+        }
+
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -437,6 +449,7 @@ class BranchItem
     public function increment_form_data_collection(){
         $this->time = $this->assistant->time->current_time_stamp();
         $this->unit_id = $_REQUEST['item_unit'] ?? $this->unit_id;
+        $this->size_id = $_REQUEST['item_size'] ?? $this->size_id;
         $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->rate = $_REQUEST['price'] ?? $this->rate;
@@ -448,6 +461,10 @@ class BranchItem
         $this->flat_quantity = $unit_instance->item_unit_quantity($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
         $this->flat_rate = $unit_instance->item_unit_price($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
         $this->item_name = $item_instance->name;
+
+        $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
+        $branch_item_size_instance->update_properties($this->item_id,$this->branch_id,$this->size_id);
+        $this->branch_item_size_id = $branch_item_size_instance->branch_item_size_id;
         return true;
     }
 
@@ -467,15 +484,21 @@ class BranchItem
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
+        $size_stock_item_account_id = $element_map_instance->get_element_account_id(95,$elements_map);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+
 
         /// stock
         $accounts_manager_instance->add_registry($stock_item_account_id,59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->flat_rate);
-
+        if ($item_size_field_switch){
+            $accounts_manager_instance->add_registry($size_stock_item_account_id,95,$this->branch_item_size_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_size_id,$this->flat_rate);
+        }
         return $accounts_manager_instance->execute();
     }
 

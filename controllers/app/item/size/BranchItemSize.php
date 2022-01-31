@@ -36,7 +36,22 @@ class BranchItemSize
 
     }
 
+    public function update_properties($item_id,$branch_id,$size_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
+        $sql = "
+        where branch_item_sizes.item_id = :item_id and branch_item_sizes.branch_id = :branch_id and branch_item_sizes.item_size_id = :size_id";
+        $data = array(
+            ":item_id" => $item_id,
+            ":size_id" => $size_id,
+            ":branch_id" => $branch_id
+        );
+        $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
 
+    }
     public function get_branch_item_sizes($item_id,$branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "
