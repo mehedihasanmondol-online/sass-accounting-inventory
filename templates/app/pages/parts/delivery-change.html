@@ -436,11 +436,20 @@
                 </div>
 
 
-                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="change-in-document-service-unit disabled" name="change_in_item_unit[]">
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="change-in-document-service-size disabled" name="change_in_item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="change-in-document-service-unit disabled" name="change_in_item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
+
 
                 {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
                 <div class="uk-width-medium-2-10">
@@ -512,8 +521,16 @@
                 </div>
 
 
-                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="change-out-document-service-unit" name="change_out_item_unit[]">
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="change-out-document-service-size" name="change_out_item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="change-out-document-service-unit disabled" name="change_out_item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>

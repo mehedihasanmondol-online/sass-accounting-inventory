@@ -425,12 +425,20 @@
                     <span class="uk-text-small uk-text-muted returnable-quantity">0</span>
                 </div>
 
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size disabled" name="item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
 
-                <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="document-service-unit disabled" name="item_unit[]">
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit disabled" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
+
 
                 {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
                 <div class="uk-width-medium-2-10">

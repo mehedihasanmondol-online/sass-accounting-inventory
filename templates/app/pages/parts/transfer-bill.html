@@ -263,7 +263,7 @@
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon"><i class="uk-input-group-icon material-icons">add_to_queue</i></span>
                             <select class="from-branch-chooser disabled" data-default-value="{{branch_id}}">
-                                <option value="">From delivery center</option>
+                                <option value="">From</option>
                             </select>
                         </div>
                     </div>
@@ -272,7 +272,7 @@
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon"><i class="uk-input-group-icon material-icons">add_to_queue</i></span>
                             <select name="branch" class="branch-chooser">
-                                <option value="">To delivery center</option>
+                                <option value="">To</option>
                             </select>
                         </div>
                     </div>
@@ -406,7 +406,15 @@
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
 
-                <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Item unit">
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size" name="item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>

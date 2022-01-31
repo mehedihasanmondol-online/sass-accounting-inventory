@@ -144,6 +144,11 @@ class DeliveryChallanItem
         left join branch_items on branch_items.branch_item_id = invoice_delivery_challan_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_delivery_challan_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and 
         documents.branch_id = :branch_id and documents.active != :delete 
         
@@ -216,6 +221,9 @@ class DeliveryChallanItem
         left join branch_items on branch_items.branch_item_id = invoice_delivery_challan_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = invoice_delivery_challan_items.unit_id  
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_delivery_challan_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and documents.branch_id = :branch_id 
         
         ";

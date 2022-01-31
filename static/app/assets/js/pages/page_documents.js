@@ -1049,7 +1049,8 @@ altair_documents  = {
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
             let context = {
-                service_id
+                service_id,
+                software_info:Models.software_info($scope.root),
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1080,6 +1081,12 @@ altair_documents  = {
                     },
 
                 });
+                Models.custom_selectize("#form_document_services .document-service-size",{
+                    onChange:function (value) {
+
+                    },
+
+                });
 
                 Models.custom_selectize("#form_document_services .challan-id-selectize",{
                     dropDownAnimation:dropDownAnimation,
@@ -1088,6 +1095,10 @@ altair_documents  = {
                         let total_adjustable_quantity = 0;
                         let unit_name = '';
                         let unit_id = 0;
+
+                        let size_name = '';
+                        let size_id = 0;
+
                         let rate = 0;
                         let document = Models.filter_in_array(options,{
                             document_id:value
@@ -1096,12 +1107,17 @@ altair_documents  = {
                             total_adjustable_quantity = document.selected_unit_adjustable_quantity;
                             unit_name = document.unit_name;
                             unit_id = document.unit_id;
+                            size_name = document.size;
+                            size_id = document.branch_item_size_id;
+
                             rate = document.rate;
                         }
 
                         $(this.$input).closest(".service-item").find(".returnable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='rate[]']").val(rate);
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
+                        let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
+
                         if (unit_selectize){
                             unit_selectize.clearOptions();
                             unit_selectize.addOption({
@@ -1110,6 +1126,16 @@ altair_documents  = {
                             });
                             unit_selectize.setValue(unit_id);
                         }
+                        
+                        if (size_selectize){
+                            size_selectize.clearOptions();
+                            size_selectize.addOption({
+                                label:size_name,
+                                value:size_id
+                            });
+                            size_selectize.setValue(size_id);
+                        }
+                        
 
                     },
                     sortField:false,
@@ -1214,7 +1240,8 @@ altair_documents  = {
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
             let context = {
-                service_id
+                service_id,
+                software_info:Models.software_info($scope.root),
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1256,6 +1283,23 @@ altair_documents  = {
 
                 });
 
+                Models.custom_selectize("#form_document_services .change-out-document-service-size",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+
+                    },
+
+                });
+
+                Models.custom_selectize("#form_document_services .change-in-document-service-size",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+
+                    },
+
+                });
+
+
 
                 Models.custom_selectize("#form_document_services .challan-id-selectize",{
                     dropDownAnimation:dropDownAnimation,
@@ -1264,27 +1308,48 @@ altair_documents  = {
                         let total_adjustable_quantity = 0;
                         let unit_name = '';
                         let unit_id = 0;
+
+                        let size_name = '';
+                        let size_id = 0;
+
                         let rate = 0;
                         let document = Models.filter_in_array(options,{
                             document_id:value
                         });
+
                         if (document){
                             total_adjustable_quantity = document.selected_unit_adjustable_quantity;
                             unit_name = document.unit_name;
                             unit_id = document.unit_id;
+
+                            size_name = document.size;
+                            size_id = document.branch_item_size_id;
+
                             rate = document.rate;
                         }
 
                         $(this.$input).closest(".service-item").find(".changeable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='change_in_rate[]']").val(rate);
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
+                        let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-size"));
                         if (unit_selectize){
                             unit_selectize.clearOptions();
+
                             unit_selectize.addOption({
                                 label:unit_name,
                                 value:unit_id
                             });
                             unit_selectize.setValue(unit_id);
+
+                        }
+
+                        if (size_selectize){
+                            size_selectize.clearOptions();
+                            size_selectize.addOption({
+                                label:size_name,
+                                value:size_id
+                            });
+                            size_selectize.setValue(size_id);
                         }
 
                     },
@@ -1377,32 +1442,50 @@ altair_documents  = {
                         let item_info = Models.custom_filter(list,"branch_item_id",value);
                         let this_service = $(instance.$input).closest(".service-item");
                         let this_unit_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-unit"));
+                        let this_size_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-size"));
+
                         if (this_unit_selecter){
                             if (item_info !== undefined){
-                                Models.item_units($http,item_info,function (units) {
-                                    //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                                    this_unit_selecter.clearOptions();
-                                    this_unit_selecter.clearOptions();
+                                Models.item_sizes($http,item_info,function (sizes) {
+                                    Models.item_units($http,item_info,function (units) {
+                                        //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                        this_unit_selecter.clearOptions();
+                                        this_unit_selecter.clearOptions();
+                                        this_size_selecter.clearOptions();
+                                        this_size_selecter.clearOptions();
 
-                                    let i=0;
-                                    for (let item of units){
-                                        item.label = item.unit_name;
-                                        item.value = item.id;
-                                        this_unit_selecter.addOption(item);
-                                        if (i===0){
-                                            this_unit_selecter.setValue(item.id,"silent");
+                                        let i=0;
+                                        for (let item of units){
+                                            item.label = item.unit_name;
+                                            item.value = item.id;
+                                            this_unit_selecter.addOption(item);
+                                            if (i===0){
+                                                this_unit_selecter.setValue(item.id,"silent");
+                                            }
+                                            i++;
                                         }
-                                        i++;
-                                    }
+                                        i=0;
 
-                                    setTimeout(function () {
-                                        if (value !== ""){
-                                            this_service.find("[name='change_out_quantity[]']").focus().select();
-                                            this_service.find("[name='change_out_rate[]']").val(item_info.selling_price);
+                                        for (let item of sizes){
+                                            item.label = item.size;
+                                            item.value = item.branch_item_size_id;
+                                            this_size_selecter.addOption(item);
+                                            if (i===0){
+                                                this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                            }
+                                            i++;
                                         }
-                                        change_calculation.calculation();
-                                    },200);
+
+                                        setTimeout(function () {
+                                            if (value !== ""){
+                                                this_service.find("[name='change_out_quantity[]']").focus().select();
+                                                this_service.find("[name='change_out_rate[]']").val(item_info.selling_price);
+                                            }
+                                            change_calculation.calculation();
+                                        },200);
+                                    });
                                 });
+
 
                             }
                         }
@@ -1481,6 +1564,12 @@ altair_documents  = {
             }
         });
 
+        Models.custom_selectize("#form_document_services .document-service-size",{
+            onChange:function (value) {
+
+            },
+
+        });
 
         $scope.http = $http;
         Models.branch_item_finder($http,$scope.root,{
@@ -1494,35 +1583,53 @@ altair_documents  = {
                 let item_info = Models.custom_filter(list,"branch_item_id",value);
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
+
                 if (this_unit_selecter){
                     if (item_info !== undefined){
                         let units = item_info.units;
-                        Models.item_units($http,item_info,function (units) {
-                            //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                            this_unit_selecter.clearOptions();
-                            this_unit_selecter.clearOptions();
+                        Models.item_sizes($http,item_info,function (sizes) {
+                            Models.item_units($http,item_info,function (units) {
+                                //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                this_unit_selecter.clearOptions();
+                                this_unit_selecter.clearOptions();
+                                this_size_selecter.clearOptions();
+                                this_size_selecter.clearOptions();
 
-                            let i=0;
-                            for (let item of units){
-                                item.label = item.unit_name;
-                                item.value = item.id;
-                                this_unit_selecter.addOption(item);
-                                if (i===0){
-                                    this_unit_selecter.setValue(item.id,"silent");
-                                }
-                                i++;
-                            }
-
-                            Models.put_data_in_service($scope,item_info,this_service,function () {
-                                setTimeout(function () {
-                                    if (value !== ""){
-                                        this_service.find("[name='quantity[]']").focus().select();
+                                let i=0;
+                                for (let item of units){
+                                    item.label = item.unit_name;
+                                    item.value = item.id;
+                                    this_unit_selecter.addOption(item);
+                                    if (i===0){
+                                        this_unit_selecter.setValue(item.id,"silent");
                                     }
+                                    i++;
+                                }
+                                i=0;
 
-                                },200);
+                                for (let item of sizes){
+                                    item.label = item.size;
+                                    item.value = item.branch_item_size_id;
+                                    this_size_selecter.addOption(item);
+                                    if (i===0){
+                                        this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                    }
+                                    i++;
+                                }
 
+                                Models.put_data_in_service($scope,item_info,this_service,function () {
+                                    setTimeout(function () {
+                                        if (value !== ""){
+                                            this_service.find("[name='quantity[]']").focus().select();
+                                        }
+
+                                    },200);
+
+                                });
                             });
                         });
+
 
                     }
                 }

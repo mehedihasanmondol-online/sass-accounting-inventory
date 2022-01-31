@@ -441,11 +441,15 @@ class Damage
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(43,$elements_map);
+        $size_stock_item_account_id = $element_map_instance->get_element_account_id(83,$elements_map);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
             // item stock account entry
             $accounts_manager_instance->add_registry($stock_item_account_id,43,$item['branch_item_id'],$item['flat_quantity'],"damage item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
-
+            if ($item_size_field_switch){
+//                $accounts_manager_instance->add_registry($size_stock_item_account_id,83,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+            }
         }
 
         return $accounts_manager_instance->execute();
