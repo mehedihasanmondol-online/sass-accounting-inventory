@@ -588,6 +588,15 @@ altair_documents  = {
             },
 
         });
+
+        Models.custom_selectize("#form_document_services .document-service-size",{
+            dropDownAnimation:dropDownAnimation,
+            onChange:function (value) {
+
+            },
+
+        });
+
         Models.branch_item_finder($http,$scope.root,{
             key_name:key_name,
             document_type:$scope.doc_type,
@@ -601,6 +610,7 @@ altair_documents  = {
                 let item_info = Models.custom_filter(list,"branch_item_id",value);
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+                let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
                 let new_created = false;
                 altair_documents.new_item_field_off(this_service);
                 if (this_unit_selecter){
@@ -611,50 +621,75 @@ altair_documents  = {
                             altair_documents.new_item_field_on(this_service);
                         }
                         else{
-                            Models.item_units($http,item_info,function (units) {
-                                //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                                this_unit_selecter.clearOptions();
-                                this_unit_selecter.clearOptions();
+                            Models.item_sizes($http,item_info,function (sizes) {
+                                Models.item_units($http,item_info,function (units) {
+                                    //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                    this_unit_selecter.clearOptions();
+                                    this_unit_selecter.clearOptions();
+                                    this_size_selecter.clearOptions();
+                                    this_size_selecter.clearOptions();
 
-                                let i=0;
-                                for (let item of units){
-                                    item.label = item.unit_name;
-                                    item.value = item.id;
-                                    this_unit_selecter.addOption(item);
-                                    if (i===0){
-                                        this_unit_selecter.setValue(item.id,"silent");
-                                    }
-                                    i++;
-                                }
-
-                                /// if default value available
-                                if (instance.getValue() === $(instance.$input).attr("data-default-value")){
-                                    let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
-                                    if (default_unit_id !== undefined){
-                                        this_unit_selecter.setValue(default_unit_id,"silent");
-                                    }
-                                }
-
-
-                                Models.put_data_in_service($scope,item_info,this_service,function () {
-                                    setTimeout(function () {
-                                        if (value !== ""){
-                                            this_service.find("[name='quantity[]']").focus().select();
+                                    let i=0;
+                                    for (let item of units){
+                                        item.label = item.unit_name;
+                                        item.value = item.id;
+                                        this_unit_selecter.addOption(item);
+                                        if (i===0){
+                                            this_unit_selecter.setValue(item.id,"silent");
                                         }
+                                        i++;
+                                    }
 
-                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                            if (true){
-                                                setTimeout(function () {
-                                                    invoice_calculation.calculation();
-                                                },500);
+                                    i=0;
+                                    
+                                    for (let item of sizes){
+                                        item.label = item.size;
+                                        item.value = item.branch_item_size_id;
+                                        this_size_selecter.addOption(item);
+                                        if (i===0){
+                                            this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                        }
+                                        i++;
+                                    }
+
+
+                                    /// if default value available
+                                    if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                        let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                        if (default_unit_id !== undefined){
+                                            this_unit_selecter.setValue(default_unit_id,"silent");
+                                        }
+                                        
+                                        let default_size_id = $(this_size_selecter.$input).attr("data-default-value");
+                                        if (default_size_id !== undefined){
+                                            this_size_selecter.setValue(default_size_id,"silent");
+                                        }
+                                        
+                                    }
+                                    
+
+
+                                    Models.put_data_in_service($scope,item_info,this_service,function () {
+                                        setTimeout(function () {
+                                            if (value !== ""){
+                                                this_service.find("[name='quantity[]']").focus().select();
                                             }
 
-                                        }
+                                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                                if (true){
+                                                    setTimeout(function () {
+                                                        invoice_calculation.calculation();
+                                                    },500);
+                                                }
 
-                                    },200);
+                                            }
 
+                                        },200);
+
+                                    });
                                 });
                             });
+
                         }
 
 

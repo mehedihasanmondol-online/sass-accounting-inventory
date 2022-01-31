@@ -715,11 +715,14 @@ class other{
         );
         $common = $this->common;
         $truncate_tables = array();
-        $clear_tables = array("accounts","accounts_last_updates","activities","branch_item_increments","checked_documents","documents",
-            "document_coordinators","invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_bill_item_adjustments",
+        $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities",
+            "bill_damage_outs","bill_damage_out_items","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items","bill_transfers","bill_transfer_items",
+            "branch_item_increments","checked_documents","documents","document_base_stocks","document_coordinators","document_helpers",
+
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
-            "invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records","payments","user_sales_records",
-            "document_base_stocks","accounts_ending_balances"
+            "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
+            "manufactures","manufacture_items","payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
+            "sms_recharges","sms_reports","transfer_earnings","user_sales_records"
         );
         foreach ($clear_tables as $table_name){
             $truncate_tables[] = "TRUNCATE `".$table_name."`";
@@ -733,12 +736,17 @@ class other{
             $bank_balance_empty = $common->modifier("branch_items","stock = :stock",array(
                 ":stock" => 0
             ));
+            $bank_balance_empty = $common->modifier("branch_item_sizes","stock = :stock",array(
+                ":stock" => 0
+            ));
+
             $bank_balance_empty = $common->modifier("customers","balance = :balance",array(
                 ":balance" => 0
             ));
             $bank_balance_empty = $common->modifier("vendors","balance = :balance",array(
                 ":balance" => 0
             ));
+
 
 
             if (!$bank_balance_empty){

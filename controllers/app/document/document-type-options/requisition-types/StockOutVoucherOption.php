@@ -17,7 +17,7 @@ class StockOutVoucherOption
             $this->add_element("Purchase price",75);
         }
         else{
-            $this->add_element("stock item",49);
+            $this->add_element("size stock item",100);
         }
     }
     

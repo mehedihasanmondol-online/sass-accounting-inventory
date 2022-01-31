@@ -50,15 +50,33 @@ class BranchItemSize
 
         return $result;
     }
+    
+    public function get_multiple_branch_item_sizes($branch_item_ids){
+        if (gettype($branch_item_ids) != 'array'){
+            $branch_item_ids = explode(",",$branch_item_ids);
+        }
+        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeBranchItemView());
+        $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id  
+        where branch_item_sizes.branch_item_id in($join_ids) and branch_item_sizes.active = :active ";
+        $data = array(
+            ":active" => 1,
+        );
+        if (!$branch_item_ids){
+            return array();
+        }
+        return $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data,true);
+    }
 
 
-    public function update_stock($branch_item_id,$stock){
-        $this->assistant->crud->modifier("branch_item_sizes","where branch_item_id = :branch_item_id",array(
+    public function update_stock($branch_item_size_id,$stock){
+        $this->assistant->crud->modifier("branch_item_sizes","where branch_item_size_id = :branch_item_size_id",array(
             "updates" => array(
                 "stock" => $stock
             ),
             "condition_data" => array(
-                ":branch_item_id" => $branch_item_id
+                ":branch_item_size_id" => $branch_item_size_id
             )
         ));
         return true;

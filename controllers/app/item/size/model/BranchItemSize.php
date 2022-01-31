@@ -55,3 +55,16 @@ class BranchItemSizeView {
     }
 }
 
+class BranchItemSizeBranchItemView {
+    use BranchItemSizeTrait;
+    public $size = "size_tag.tag as size";
+
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_item_sizes.branch_item_id";
+        $this->branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+        $this->stock = "branch_item_sizes.stock";
+
+    }
+}
+

@@ -22,6 +22,7 @@ trait PurchaseItemTrait{
     public $vat_type = "";
     public $grand_line_total = "";
     public $return_quantity = "";
+    public $branch_item_size_id = "";
 }
 
 class PurchaseItem

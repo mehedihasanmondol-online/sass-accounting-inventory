@@ -225,6 +225,7 @@ class SaleCustomization
                                 "branch_id" => $center_id,
                                 "quantity" => $quantity,
                                 "unit_id" => $sale_item['unit_id'],
+                                "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? '',
                                 "rate" => $sale_item['rate'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
                                 "name" => $sale_item['name'],

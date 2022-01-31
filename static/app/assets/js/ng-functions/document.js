@@ -327,6 +327,15 @@ Models.item_units = function($http,item_info,call_back){
     }
 };
 
+Models.item_sizes = function($http,item_info,call_back){
+    if (item_info.sizes !== undefined){
+        call_back(item_info.sizes);
+    }
+    else{
+        call_back([]);
+    }
+};
+
 Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         key_name:"receipt",

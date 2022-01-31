@@ -21,6 +21,7 @@ class PurchaseReturnOption
         }
         else{
             $this->add_element("stock item",31);
+            $this->add_element("size stock item",85);
         }
 
 

@@ -17,6 +17,7 @@ class OpeningBalanceStockOption
         }
         else{
             $this->add_element("stock",59);
+            $this->add_element("size stock",95);
         }
 
 

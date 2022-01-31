@@ -24,6 +24,10 @@ class DeliveryChangeOption
         else{
             $this->add_element("change in stock item",14);
             $this->add_element("change out stock item",16);
+
+            $this->add_element("change in size stock item",88);
+            $this->add_element("change out size stock item",89);
+
         }
 
     }

@@ -27,11 +27,16 @@ class Purchase
     public $receiver_id = "";
     public $sales_coordinator_ids = array();
     public $edit_purchase_info;
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->model = new App\Purchase\Model\Purchase();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
 
     }
 
@@ -299,7 +304,15 @@ class Purchase
 
             "item_unit" => "array",
             "item_unit.*" => "required",
+
+            "item_size" => "array",
+            "item_size.*" => "required",
         ];
+
+        if (!$this->settings->item_additional_fields['size']){
+            unset($rules['item_size']);
+            unset($rules['item_size.*']);
+        }
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -322,6 +335,7 @@ class Purchase
         foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
             $quantity = $_REQUEST['quantity'][$index];
             $unit_id = $_REQUEST['item_unit'][$index];
+            $item_size = $_REQUEST['item_size'][$index] ?? 0;
             $key = $branch_item_id."_".$unit_id;
             if (isset($merge_data[$key])){
                 $merge_data[$key]['quantity'] += $quantity;
@@ -332,11 +346,13 @@ class Purchase
                     "quantity" => $quantity,
                     "time_of_item" => 1,
                     "unit_id" => $unit_id,
+                    "item_size" => $item_size,
                     "branch_item_id" => $branch_item_id,
                     "rate" => $_REQUEST['rate'][$index],
                 );
             }
         }
+
 
         $_REQUEST['branch_item_id'] = array();
         $_REQUEST['quantity'] = array();
@@ -348,6 +364,7 @@ class Purchase
             $_REQUEST['branch_item_id'][$i] = $item['branch_item_id'];
             $_REQUEST['quantity'][$i] = $item['quantity'];
             $_REQUEST['item_unit'][$i] = $item['unit_id'];
+            $_REQUEST['item_size'][$i] = $item['item_size'];
             $_REQUEST['rate'][$i] = $item['rate'];
 
             $i++;
@@ -366,6 +383,7 @@ class Purchase
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
+        $item_sizes = $_REQUEST['item_size'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -382,6 +400,7 @@ class Purchase
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
+                "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "unit_id" => $item_units[$index],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
@@ -538,15 +557,20 @@ class Purchase
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(27,$elements_map);
-
+        $size_stock_item_account_id = $element_map_instance->get_element_account_id(84,$elements_map);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             // item stock account entry
             $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            if ($item_size_field_switch){
+                $accounts_manager_instance->add_registry($size_stock_item_account_id,84,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+            }
 
         }
 
@@ -558,6 +582,7 @@ class Purchase
         $purchase_item_instance->document_id = $this->document_id;
         foreach ($this->items as $item){
             $purchase_item_instance->branch_item_id = $item['branch_item_id'];
+            $purchase_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $purchase_item_instance->quantity = $item['quantity'];
             $purchase_item_instance->flat_quantity = $item['flat_quantity'];
             $purchase_item_instance->rate = $item['rate'];

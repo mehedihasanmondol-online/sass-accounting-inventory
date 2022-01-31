@@ -21,6 +21,7 @@ class AccountsManager
     public $sources = array();
     public $user_sources = array();
     public $branch_item_sources = array();
+    public $branch_item_size_sources = array();
     public $advance_sources = array();
     public $transaction_methods = array();
 
@@ -65,6 +66,10 @@ class AccountsManager
                 elseif ($id_information->id_type_name($registry['source']) == "branch_item"){
                     $this->branch_item_sources[] = $registry['source'];
                 }
+                elseif ($id_information->id_type_name($registry['source']) == "branch_item_size"){
+                    $this->branch_item_size_sources[] = $registry['source'];
+                }
+
             }
 
 
@@ -77,6 +82,7 @@ class AccountsManager
         $this->advance_sources = array_unique($this->advance_sources);
         $this->user_sources = array_unique($this->user_sources);
         $this->branch_item_sources = array_unique($this->branch_item_sources);
+        $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
 
         $this->sources[] = "";
 
@@ -571,6 +577,30 @@ class AccountsManager
 
             }
         }
+
+        /// item size stock update
+
+        if ($this->branch_item_size_sources and ($this->business_type_id == $setting_instance->stock_business_type_id)){
+            $stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
+            $branch_item_instance = new BranchItemSize($this->assistant->crud->connection);
+            $id_information_instance = new IdInformation();
+            foreach ($this->branch_item_size_sources as $branch_item_source){
+                $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                    "account_id" => $stock_account,
+                    "source_id" => $branch_item_source
+                ));
+
+                if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_size"){
+                    if ($filter_account_balance){
+                        $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
+                    }
+                }
+
+
+            }
+        }
+
 
 
     }

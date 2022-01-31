@@ -111,6 +111,7 @@ class AccountsMask
         if ($business_type_instance->stock_category){
             return array(
                 (new AccountsMaskMeta("stock"))->get_meta(),
+                (new AccountsMaskMeta("size_stock"))->get_meta(),
             );
         }
         else{
@@ -171,4 +172,14 @@ class AccountsMask
         return $stock_account;
 
     }
+    public function get_size_stock_account(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+
+        $get_mask_list = $this->get_accounts_mask_list($setting_instance->stock_business_type_id);
+        $stock_account = $this->get_mask_account_id("size_stock",$get_mask_list);
+        return $stock_account;
+
+    }
+
 }

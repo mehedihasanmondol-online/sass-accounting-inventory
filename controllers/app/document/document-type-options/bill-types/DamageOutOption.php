@@ -18,6 +18,7 @@ class DamageOutOption
         }
         else{
             $this->add_element("stock item",43);
+            $this->add_element("size stock item",83);
         }
 
     }

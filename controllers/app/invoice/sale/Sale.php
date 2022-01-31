@@ -38,6 +38,7 @@ class Sale
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
 
     }
 
@@ -497,7 +498,16 @@ class Sale
 
             "item_unit" => "array",
             "item_unit.*" => "required",
+
+            "item_size" => "array",
+            "item_size.*" => "required",
+
         ];
+
+        if (!$this->settings->item_additional_fields['size']){
+            unset($rules['item_size']);
+            unset($rules['item_size.*']);
+        }
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -521,6 +531,7 @@ class Sale
         foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
             $quantity = $_REQUEST['quantity'][$index];
             $unit_id = $_REQUEST['item_unit'][$index];
+            $item_size = $_REQUEST['item_size'][$index] ?? 0;
             $key = $branch_item_id."_".$unit_id;
             if (isset($merge_data[$key])){
                 $merge_data[$key]['quantity'] += $quantity;
@@ -531,6 +542,7 @@ class Sale
                     "quantity" => $quantity,
                     "time_of_item" => 1,
                     "unit_id" => $unit_id,
+                    "item_size" => $item_size,
                     "branch_item_id" => $branch_item_id,
                     "rate" => $_REQUEST['rate'][$index],
                 );
@@ -548,6 +560,7 @@ class Sale
             $_REQUEST['branch_item_id'][$i] = $item['branch_item_id'];
             $_REQUEST['quantity'][$i] = $item['quantity'];
             $_REQUEST['item_unit'][$i] = $item['unit_id'];
+            $_REQUEST['item_size'][$i] = $item['item_size'];
             $_REQUEST['rate'][$i] = $item['rate'];
 
             $i++;
@@ -566,6 +579,7 @@ class Sale
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
+        $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
@@ -584,6 +598,7 @@ class Sale
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
+                "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -832,6 +847,7 @@ class Sale
             $sale_item_instance->bonus_amount = $item['bonus_amount'];
             $sale_item_instance->bonus_quantity = $item['bonus_quantity'];
             $sale_item_instance->unit_id = $item['unit_id'];
+            $sale_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $sale_item_instance->document_id = $this->document_id;
             $sale_item_instance->vat = $item['vat'];
             $sale_item_instance->vat_type = $item['vat_type'];

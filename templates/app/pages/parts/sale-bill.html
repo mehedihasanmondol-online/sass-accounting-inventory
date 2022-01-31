@@ -1322,11 +1322,20 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item unit">
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size" name="item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
+
 
                 <div class="uk-width-medium-2-10 old-item-field">
                     <label>Total</label>
@@ -1340,10 +1349,7 @@
                     {{#ifCond document_type_option '===' 'purchase'}}<label>Purchase price</label>{{/ifCond}}
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
-                <div class="uk-width-medium-2-10 new-item-field">
-                    <label>Unit</label>
-                    <input type="text" class="md-input" name="new_unit" value="Pcs" />
-                </div>
+
 
 
 

@@ -13,6 +13,7 @@ trait SaleItemTrait{
     public $document_id = "";
     public $branch_item_id = "";
     public $unit_id = "";
+    public $branch_item_size_id = "";
     public $quantity = "";
     public $flat_quantity = "";
     public $flat_rate = "";
@@ -60,6 +61,7 @@ class SaleItemCopyView extends SaleItem {
         $this->bonus_quantity = "invoice_sale_items.bonus_quantity";
         $this->branch_item_id = "invoice_sale_items.branch_item_id";
         $this->unit_id = "invoice_sale_items.unit_id";
+        $this->branch_item_size_id = "invoice_sale_items.branch_item_size_id";
         $this->rate = "invoice_sale_items.rate";
         $this->flat_vat = "invoice_sale_items.flat_vat";
         $this->vat_type = "invoice_sale_items.vat_type";
@@ -89,6 +91,7 @@ class SaleItemDocumentView extends SaleItem {
     public function __construct()
     {
         $this->unit_id = "invoice_sale_items.unit_id";
+        $this->branch_item_size_id = "invoice_sale_items.branch_item_size_id";
         $this->document_id = "invoice_sale_items.document_id";
         $this->quantity = "invoice_sale_items.quantity";
         $this->branch_item_id = "invoice_sale_items.branch_item_id";

@@ -16,7 +16,7 @@ class StockOutReceiveVoucherOption
             $this->add_element("item",68);
         }
         else{
-            $this->add_element("stock item",69);
+            $this->add_element("size stock item",99);
         }
     }
     

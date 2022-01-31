@@ -93,10 +93,10 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             Models.dropify();
                             Models.dropify({
                                 error: {
-                                    'minWidth': 'The image width is too small 50px min.',
-                                    'maxWidth': 'The image width is too big 50px max.',
-                                    'minHeight': 'The image height is too small 120px min).',
-                                    'maxHeight': 'The image height is too big 120px max.',
+                                    'minWidth': 'The image width is too small 120px min.',
+                                    'maxWidth': 'The image width is too big 120px max.',
+                                    'minHeight': 'The image height is too small 50px min).',
+                                    'maxHeight': 'The image height is too big 50px max.',
                                 }
                             },".signature-dropify");
                             Models.dropify({

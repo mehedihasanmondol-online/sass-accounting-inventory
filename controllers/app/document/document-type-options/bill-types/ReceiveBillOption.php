@@ -18,6 +18,7 @@ class ReceiveBillOption
         }
         else{
             $this->add_element("stock item",40);
+            $this->add_element("size stock item",86);
         }
 
 

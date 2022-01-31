@@ -17,6 +17,7 @@ class StockInVoucherOption
         }
         else{
             $this->add_element("stock item",47);
+            $this->add_element("size stock item",98);
         }
 
 
