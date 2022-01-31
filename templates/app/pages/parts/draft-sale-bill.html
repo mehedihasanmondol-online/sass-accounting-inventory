@@ -720,11 +720,20 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item unit">
-                    <select type="text" class="document-service-unit" name="item_unit[]" >
+                {{#if software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size" name="item_size[]" >
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}}old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit" name="new_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
+
 
                 <div class="uk-width-medium-2-10 old-item-field">
                     <label>Total</label>
@@ -737,10 +746,26 @@
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
+
+                {{#if software_info.item_additional_fields.size}}
                 <div class="uk-width-medium-2-10 new-item-field">
+                    <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
+                        <select name="sizes[]" multiple>
+                            <option value="">Size</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} new-item-field {{/if}}">
                     <label>Unit</label>
                     <input type="text" class="md-input" name="new_unit" value="Pcs" />
                 </div>
+
 
                 {{#if software_info.item_additional_fields.rack}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">

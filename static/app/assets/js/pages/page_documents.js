@@ -703,14 +703,25 @@ altair_documents  = {
                     let this_service = $(instance.$input).closest('.service-item');
                     let rack_id_selectize = Models.get_selectize_instance(this_service.find("[name='rack_id[]']"));
                     let part_number_selectize = Models.get_selectize_instance(this_service.find("[name='part_number_id[]']"));
+                    let size_selectize = Models.get_selectize_instance(this_service.find("[name='sizes[]']"));
                     let rack_values = [];
                     if (rack_id_selectize){
                         rack_values = rack_id_selectize.getValue();
                     }
+                    
+                    let size_values = [];
+                    if (size_selectize){
+                        size_values = size_selectize.getValue();
+                    }
+                    
+                    
+                    
                     let part_number_values = [];
                     if (part_number_selectize){
                         part_number_values = part_number_selectize.getValue()
                     }
+                    
+                    
                     let data_list = [];
                     for (let value of rack_values){
                         data_list.push({
@@ -719,6 +730,15 @@ altair_documents  = {
                         });
 
                     }
+                    for (let value of size_values){
+                        data_list.push({
+                            name:"sizes[]",
+                            value: value
+                        });
+
+                    }
+
+
                     for (let value of part_number_values){
                         data_list.push({
                             name:"part_number_id[]",
@@ -891,6 +911,16 @@ altair_documents  = {
                 Models.tag_chooser($http,$scope,function (element) {
 
                 },options);
+
+                options = {
+                    type:"item_size",
+                    class_name:".size-chooser",
+                    multiple:true
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options);
+
 
                 options = {
                     type:"item_part_number",
