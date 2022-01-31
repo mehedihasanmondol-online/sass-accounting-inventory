@@ -13,6 +13,7 @@ trait DamageItemTrait{
     public $id = "";
     public $document_id = "";
     public $branch_item_id = "";
+    public $branch_item_size_id = "";
     public $unit_id = "";
     public $quantity = "";
     public $flat_quantity = "";

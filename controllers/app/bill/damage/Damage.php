@@ -14,6 +14,7 @@ class Damage
     use \App\Damage\Model\DamageTrait;
     use SupportImageActionTrait;
     use ActivityActionTrait;
+    use DocumentDuplicateItemRemover;
 
     public $document_type_option_id = 10;
     public $document_type_id = 2;
@@ -29,11 +30,15 @@ class Damage
     public $sales_coordinator_ids = array();
     public $edit_damage_info;
     public $branch_id = '';
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->model = new App\Damage\Model\Damage();
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
 
     }
 
@@ -232,7 +237,13 @@ class Damage
 
             "item_unit" => "array",
             "item_unit.*" => "required",
+            "item_size" => "array",
+            "item_size.*" => "required",
         ];
+        if (!$this->settings->item_additional_fields['size']){
+            unset($rules['item_size']);
+            unset($rules['item_size.*']);
+        }
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -247,48 +258,7 @@ class Damage
         return $debugger_instance;
     }
 
-    public function duplication_remove_of_request_items(){
-        $array_instance = new ArrayAction();
 
-        /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
-
-        $merge_data = array();
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
-            $quantity = $_REQUEST['quantity'][$index];
-            $unit_id = $_REQUEST['item_unit'][$index];
-            $key = $branch_item_id."_".$unit_id;
-            if (isset($merge_data[$key])){
-                $merge_data[$key]['quantity'] += $quantity;
-                $merge_data[$key]['time_of_item'] += 1;
-            }
-            else{
-                $merge_data[$key] = array(
-                    "quantity" => $quantity,
-                    "time_of_item" => 1,
-                    "unit_id" => $unit_id,
-                    "branch_item_id" => $branch_item_id,
-                    "rate" => $_REQUEST['rate'][$index],
-                );
-            }
-        }
-
-        $_REQUEST['branch_item_id'] = array();
-        $_REQUEST['quantity'] = array();
-        $_REQUEST['item_unit'] = array();
-        $_REQUEST['rate'] = array();
-
-        $i = 0;
-        foreach ($merge_data as $key => $item){
-            $_REQUEST['branch_item_id'][$i] = $item['branch_item_id'];
-            $_REQUEST['quantity'][$i] = $item['quantity'];
-            $_REQUEST['item_unit'][$i] = $item['unit_id'];
-            $_REQUEST['rate'][$i] = $item['rate'];
-
-            $i++;
-        }
-
-        return true;
-    }
 
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
@@ -300,6 +270,7 @@ class Damage
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
+        $item_sizes = $_REQUEST['item_size'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -318,6 +289,7 @@ class Damage
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
+                "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -446,9 +418,9 @@ class Damage
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,43,$item['branch_item_id'],$item['flat_quantity'],"damage item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry($stock_item_account_id,43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-//                $accounts_manager_instance->add_registry($size_stock_item_account_id,83,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry($size_stock_item_account_id,83,$item['branch_item_size_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
             }
         }
 
@@ -462,6 +434,7 @@ class Damage
         $damage_item_instance->document_id = $this->document_id;
         foreach ($this->items as $item){
             $damage_item_instance->branch_item_id = $item['branch_item_id'];
+            $damage_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $damage_item_instance->quantity = $item['quantity'];
             $damage_item_instance->flat_quantity = $item['flat_quantity'];
             $damage_item_instance->rate = $item['rate'];

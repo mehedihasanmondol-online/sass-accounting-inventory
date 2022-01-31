@@ -28,12 +28,16 @@ class SaleReturn
     public $item_ids = array();
     public $branch_item_ids = array();
     public $challan_ids = array();
+    public $settings;
 
 
     public function __construct($connection = null)
     {
         $this->model = new App\SaleReturn\Model\SaleReturn();
         $this->assistant = new CommonAssistant($connection);
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
 
     }
 
@@ -250,7 +254,15 @@ class SaleReturn
             "item_unit" => "array",
             "item_unit.*" => "required",
 
+            "item_size" => "array",
+            "item_size.*" => "required",
+
         ];
+
+        if (!$this->settings->item_additional_fields['size']){
+            unset($rules['item_size']);
+            unset($rules['item_size.*']);
+        }
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -351,6 +363,7 @@ class SaleReturn
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
         $challan_ids = $_REQUEST['challan_id'] ?? array();
+        $item_sizes = $_REQUEST['item_size'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
 
@@ -370,6 +383,7 @@ class SaleReturn
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
+                "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
@@ -424,6 +438,7 @@ class SaleReturn
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $sale_return_item_instance->branch_item_id = $item['branch_item_id'];
+            $sale_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $sale_return_item_instance->document_id = $this->document_id;
             $sale_return_item_instance->rate = $item['rate'];
             $sale_return_item_instance->quantity = $item['quantity'];
@@ -467,16 +482,20 @@ class SaleReturn
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(9,$elements_map);
-
+        $size_stock_item_account_id = $element_map_instance->get_element_account_id(92,$elements_map);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             /// stock item account entry
             $accounts_manager_instance->add_registry($stock_item_account_id,9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_id'],$item['rate']);
-
+            if ($item_size_field_switch){
+                $accounts_manager_instance->add_registry($size_stock_item_account_id,92,$item['branch_item_size_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+            }
         }
 
         return $accounts_manager_instance->execute();
