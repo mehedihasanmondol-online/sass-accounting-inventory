@@ -13,6 +13,7 @@ trait PurchaseReturnItemTrait{
     public $document_id = "";
     public $branch_item_id = "";
     public $unit_id = "";
+    public $branch_item_size_id = "";
     public $quantity = "";
     public $flat_quantity = "";
     public $rate = "";

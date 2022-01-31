@@ -66,6 +66,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";
+        $this->branch_item_size_id = "bill_purchase_items.branch_item_size_id";
         $this->document_id = "bill_purchase_items.document_id";
         $this->quantity = "bill_purchase_items.quantity";
         $this->branch_item_id = "bill_purchase_items.branch_item_id";

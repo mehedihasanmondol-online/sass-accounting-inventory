@@ -348,6 +348,7 @@ class PurchaseReturn
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $purchase_return_item_instance->branch_item_id = $item['branch_item_id'];
+            $purchase_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $purchase_return_item_instance->document_id = $this->document_id;
             $purchase_return_item_instance->rate = $item['rate'];
             $purchase_return_item_instance->quantity = $item['quantity'];
@@ -390,16 +391,20 @@ class PurchaseReturn
     public function generate_stock_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
+        $setting_instance->update_item_additional_fields_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
         $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
         $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
 
         $stock_item_account_id = $element_map_instance->get_element_account_id(31,$elements_map);
-
+        $size_stock_item_account_id = $element_map_instance->get_element_account_id(85,$elements_map);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             /// stock item account entry
             $accounts_manager_instance->add_registry($stock_item_account_id,31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
-
+            if ($item_size_field_switch){
+                $accounts_manager_instance->add_registry($size_stock_item_account_id,85,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+            }
         }
 
         return $accounts_manager_instance->execute();

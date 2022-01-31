@@ -156,6 +156,7 @@ class SaleDraft extends Sale
         $draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $draft_item_instance->branch_item_id = $item['branch_item_id'];
+            $draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $draft_item_instance->quantity = $item['quantity'];
             $draft_item_instance->flat_quantity = $item['flat_quantity'];
             $draft_item_instance->rate = $item['rate'];

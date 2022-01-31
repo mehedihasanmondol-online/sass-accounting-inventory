@@ -93,6 +93,7 @@ class PurchaseCustomization
                         "item_id" => $this->item_ids[$branch_item_index],
                         "quantity" => $quantity,
                         "unit_id" => $purchase_item['unit_id'],
+                        "branch_item_size_id" => $purchase_item['branch_item_size_id'],
                         "rate" => $purchase_item['rate'],
                         "default_unit_id" => $stock_item['default_unit_id'],
                         "name" => $purchase_item['name'],
