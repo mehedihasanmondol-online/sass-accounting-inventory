@@ -4692,11 +4692,15 @@ Models.load_data_by_scroll = function(rows,$rootScope,load_finish=function () {}
     let loaded = 0;
     let load_finish_status = 0;
     let template = $(".row-template").html();
+    let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
     if (template !== undefined){
         let renderer = function () {
 
             let loadable_rows = Models.array_range(rows,skip,limit,$rootScope);
             loaded = loaded + loadable_rows.length;
+            for (let item of loadable_rows){
+                item.item_additional_fields = item_additional_fields;
+            }
             let output = Models.compiler(template,loadable_rows);
 
             let table_body = $(".uk-overflow-container table tbody");

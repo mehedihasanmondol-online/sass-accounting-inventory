@@ -92,9 +92,11 @@ class SaleChangeOutReportView extends SaleChangeOutItem {
     public $sale_person_name = "sale_person_profile.name as sale_person_name";
     public $model_number = "items.model_number";
     public $item_name = "items.name as item_name";
+    public $item_id = "items.item_id";
     public $default_unit_name = "item_units.unit_name as default_unit_name";
     public $time = "documents.time";
     public $document_member_id = "documents.member_id as document_member_id ";
+    public $size = "size_tag.tag as size";
 
     public function __construct()
     {

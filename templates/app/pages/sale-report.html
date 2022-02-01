@@ -170,6 +170,7 @@
                             <thead>
                             <tr>
                                 <th>Item name</th>
+                                <th ng-if="item_additional_fields.size">Size</th>
                                 <th>Brand</th>
                                 <th ng-if="item_additional_fields.model_number">Model</th>
                                 <th ng-if="item_additional_fields.parts_number">Parts No.</th>
@@ -188,8 +189,8 @@
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in rows">
-                                <td>((row.item_name))
-                                </td>
+                                <td>((row.item_name))</td>
+                                <td ng-if="item_additional_fields.size">((row.size))</td>
                                 <td>((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
                                 <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
@@ -208,10 +209,10 @@
                                 <td class="uk-text-right">((row.bonus_amount)) ((currency))</td>
                             </tr>
                             <tr class="footer-row total-row">
-                                <td class="uk-text-bold">
-                                    Total
-                                </td>
-                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold">Total</td>
+                                <td class="uk-text-bold" ng-if="item_additional_fields.size"></td>
+                                <td class="uk-text-bold" ng-if="item_additional_fields.model_number"></td>
+                                <td class="uk-text-bold" ng-if="item_additional_fields.parts_number"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
@@ -230,7 +231,9 @@
                                 <td class="uk-text-bold">
                                     Grand Total
                                 </td>
-                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold" ng-if="item_additional_fields.size"></td>
+                                <td class="uk-text-bold" ng-if="item_additional_fields.model_number"></td>
+                                <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
@@ -256,8 +259,10 @@
                                 <thead>
                                 <tr>
                                     <th>Item name</th>
+                                    <th ng-if="item_additional_fields.size">Size</th>
                                     <th>Brand</th>
-                                    <th>Model</th>
+                                    <th ng-if="item_additional_fields.model_number">Model</th>
+                                    <th ng-if="item_additional_fields.parts_number">Parts number</th>
                                     <th>QTY</th>
                                     <th>Document id</th>
                                     <th>Date</th>
@@ -270,10 +275,11 @@
                                 </thead>
                                 <tbody>
                                 <tr ng-repeat="row in change_in_data">
-                                    <td>((row.item_name))
-                                    </td>
+                                    <td>((row.item_name))</td>
+                                    <td ng-if="item_additional_fields.size">((row.size))</td>
                                     <td>((row.brand_name))</td>
-                                    <td>((row.model_number))</td>
+                                    <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                    <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
                                     <td>((row.flat_quantity)) ((row.unit_name))</td>
                                     <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
 
@@ -287,7 +293,9 @@
                                     <td class="uk-text-bold">
                                         Total
                                     </td>
-                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -307,8 +315,10 @@
                                 <thead>
                                 <tr>
                                     <th>Item name</th>
+                                    <th ng-if="item_additional_fields.size">Size</th>
                                     <th>Brand</th>
-                                    <th>Model</th>
+                                    <th ng-if="item_additional_fields.model_number">Model</th>
+                                    <th ng-if="item_additional_fields.parts_number">Parts No.</th>
                                     <th>QTY</th>
                                     <th>Document id</th>
                                     <th>Date</th>
@@ -322,13 +332,19 @@
                                 <tr ng-repeat="row in change_out_data">
                                     <td>((row.item_name))
                                     </td>
+                                    <td ng-if="item_additional_fields.size">((row.size))</td>
                                     <td>((row.brand))</td>
-                                    <td>((row.model_number))</td>
-                                    <td>((row.flat_quantity)) ((row.default_unit_name))</td>
-                                    <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
+                                    <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                    <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
+                                    <td>((row.flat_quantity))
+                                        <span ng-if="!item_additional_fields.size">((row.default_unit_name))</span>
 
-                                    <td>((row.receiver_name))</td>
+
+                                    </td>
+                                    <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
                                     <td>((row.time))</td>
+                                    <td>((row.receiver_name))</td>
+
                                     <td class="uk-text-right">((row.flat_rate)) ((currency))</td>
                                     <td class="uk-text-right">((row.line_total)) ((currency))</td>
                                 </tr>
@@ -336,7 +352,9 @@
                                     <td class="uk-text-bold">
                                         Total
                                     </td>
-                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -350,7 +368,9 @@
                                     <td class="uk-text-bold">
                                         Grand total
                                     </td>
-                                    <td class="uk-text-bold"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
+                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
                                     <td class="uk-text-bold"></td>
@@ -389,14 +409,30 @@
     </li>
     {{/each}}
 </script>
+
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr class="data-row">
         <td>{{item_name}}
         </td>
+        {{#if item_additional_fields.size}}
+        <td>{{size}}</td>
+        {{/if}}
         <td>{{brand}}</td>
+        {{#if item_additional_fields.model_number}}
         <td>{{model_number}}</td>
-        <td>{{flat_quantity}} {{default_unit_name}}</td>
+        {{/if}}
+
+        {{#if item_additional_fields.parts_number}}
+        <td>{{parts_number}}</td>
+        {{/if}}
+
+        <td>{{flat_quantity}}
+            {{#if item_additional_fields.size}}
+            {{else}}
+            {{default_unit_name}}
+            {{/if}}
+        </td>
         <td><a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">{{document_member_id}}</a> </td>
 
         <td>{{time}}</td>

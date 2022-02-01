@@ -121,6 +121,11 @@ class SaleChangeOutItem
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = items.default_unit_id 
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_delivery_change_out_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         where  documents.active != :delete ";
         $data = array(
             ":delete" => 2,

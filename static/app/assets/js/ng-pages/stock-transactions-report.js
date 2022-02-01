@@ -13,6 +13,8 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
             Models.script_load("static/app/assets/js/ng-functions/account_report.js", function () {
                 $scope.$applyAsync(function () {
                     Models.get_basic_info($http, $rootScope, function () {
+                        $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
                         $scope.update_report = function (call_back = function () {
                         }, default_data = {}) {
                             $scope.report_switch = 0;
@@ -30,7 +32,8 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                     if (template !== undefined) {
                                         let data = {
                                             currency: $rootScope.currency,
-                                            items: response.data
+                                            items: response.data,
+                                            software_info:Models.software_info($rootScope)
                                         };
                                         let output = Models.compiler(template, data);
                                         $(".report-view-table tbody").html(output);

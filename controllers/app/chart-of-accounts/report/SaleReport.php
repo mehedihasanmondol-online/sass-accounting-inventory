@@ -148,6 +148,8 @@ class SaleReport
 
             }
 
+            $part_numbers = array();
+
             if ($setting_instance->item_additional_fields['parts_number']) {
                 $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
                 foreach ($debugger->data as $index => $item) {
@@ -176,6 +178,23 @@ class SaleReport
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
             ));
+            if ($setting_instance->item_additional_fields['parts_number']) {
+                foreach ($change_out_data->data as $index => $item) {
+                    $part_number_names = array();
+                    $filter = $array_instance->query_in_array($part_numbers, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $part_number) {
+                        $part_number_names[] = $part_number['part_number'];
+                    }
+                    if (!$part_number_names) {
+                        $part_number_names[] = "";
+                    }
+                    $part_number = join(", ", $part_number_names);
+                    $change_out_data->data[$index]['parts_number'] = $part_number;
+
+                }
+            }
 
             $debugger->add_property('change_out_data',$change_out_data->data);
 

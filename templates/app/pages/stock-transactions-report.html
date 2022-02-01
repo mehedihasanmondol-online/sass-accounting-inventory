@@ -120,7 +120,13 @@
         <td></td>
         <td>
             {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{starting_balance}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">
+                {{#if ../software_info.item_additional_fields.size}}
+                {{else}}
+                {{unit_name}}
+                {{/if}}
+
+                {{starting_balance}}</span>
             {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{starting_balance}}</span>
             {{/if}}
@@ -143,9 +149,27 @@
 
         </td>
         {{#if ../stock_account}}
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
-        <td class="uk-text-right line-amount">{{../unit_name}} {{line_balance}}</td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}
+            {{#if ../../software_info.item_additional_fields.size}}
+            {{else}}
+            {{../unit_name}}
+            {{/if}}
+
+            {{amount}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}
+
+            {{#if ../../software_info.item_additional_fields.size}}
+            {{else}}
+            {{../unit_name}}
+            {{/if}}
+
+            {{amount}}  {{/ifCond}}</td>
+        <td class="uk-text-right line-amount">
+            {{#if ../../software_info.item_additional_fields.size}}
+            {{else}}
+            {{../unit_name}}
+            {{/if}}
+            {{line_balance}}</td>
         {{else}}
         <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
         <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
@@ -161,10 +185,25 @@
         </td>
         <td></td>
         {{#if stock_account}}
-        <td class="debit">{{unit_name}} {{total_debit}}</td>
-        <td class="credit">{{unit_name}} {{total_credit}}</td>
+        <td class="debit">
+            {{#if ../software_info.item_additional_fields.size}}
+            {{else}}
+            {{unit_name}}
+            {{/if}}
+            {{total_debit}}</td>
+        <td class="credit">
+            {{#if ../software_info.item_additional_fields.size}}
+            {{else}}
+            {{unit_name}}
+            {{/if}}
+            {{total_credit}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{ending_balance}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">
+                {{#if ../software_info.item_additional_fields.size}}
+                {{else}}
+                {{unit_name}}
+                {{/if}}
+                {{ending_balance}}</span>
         </td>
         {{else}}
         <td class="debit">{{../currency}} {{total_debit}}</td>
@@ -184,7 +223,12 @@
         <td></td>
         <td>
             {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{account_change}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">
+                {{#if ../software_info.item_additional_fields.size}}
+                {{else}}
+                {{unit_name}}
+                {{/if}}
+                {{account_change}}</span>
             {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{account_change}}</span>
             {{/if}}
