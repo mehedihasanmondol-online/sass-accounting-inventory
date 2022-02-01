@@ -240,6 +240,7 @@ class UndeliveredCancel
                 $remark = $remarks[$index] ?? '';
                 $this->items[] = array(
                     "branch_item_id" => $branch_item_id,
+                    "branch_item_size_id" => $sale_item['branch_item_size_id'],
                     "quantity" => $quantity,
                     "rate" => $sale_item['rate'],
                     "name" => $sale_item['name'],
@@ -276,6 +277,7 @@ class UndeliveredCancel
         foreach ($this->items as $index => $item){
             $cancel_item_instance->document_id = $this->document_id;
             $cancel_item_instance->branch_item_id = $item['branch_item_id'];
+            $cancel_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $cancel_item_instance->quantity = $item['quantity'];
             $cancel_item_instance->unit_id = $item['unit_id'];
             $cancel_item_instance->rate = $item['rate'];

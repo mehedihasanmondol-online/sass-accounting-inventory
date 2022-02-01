@@ -20,6 +20,7 @@ trait SaleUndeliveredCancelItemTrait{
     public $remarks = "";
     public $document_id = "";
     public $branch_item_id = "";
+    public $branch_item_size_id = "";
 
 }
 

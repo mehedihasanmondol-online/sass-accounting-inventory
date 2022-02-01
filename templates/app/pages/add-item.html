@@ -13,7 +13,7 @@
                                             <input class="md-input item-name-field" type="text" name="item_name" required  value="">
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-large-1-1 parsley-row ((item_additional_fields.size | if : 'uk-hidden'))">
                                             <label>Unit</label>
                                             <input class="md-input" type="text" name="item_unit" required value="Pcs">
                                         </div>
