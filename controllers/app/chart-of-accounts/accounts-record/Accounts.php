@@ -115,6 +115,22 @@ class Accounts
         return $source_ids;
     }
 
+    public function get_branch_item_size_source_ids_by_date($start_date,$end_date){
+        $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
+        $sql = "where  DATE(accounts.time)>=:start_date and DATE(accounts.time)<=:end_date  and accounts.source_id like :source_id group by accounts.source_id";
+        $sql_data = array(
+            ":start_date" => $start_date,
+            ":end_date" => $end_date,
+            ":source_id" => (new IdInformation())->id_type('branch_item_size')."%",
+        );
+        $source_ids = array();
+        foreach ($this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true) as $item){
+            $source_ids[] = $item['source_id'];
+        }
+        return $source_ids;
+    }
+
+
 
 
 

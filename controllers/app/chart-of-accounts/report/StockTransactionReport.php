@@ -26,6 +26,7 @@ class StockTransactionReport
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
     }
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
@@ -59,11 +60,13 @@ class StockTransactionReport
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
 
         if (!$this->account_ids){
-            $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
-        }
+            if ($this->settings->item_additional_fields['size']){
+                $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_size_stock_account();
+            }
+            else{
+                $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
+            }
 
-        if (!$this->account_ids){
-            $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
         }
 
 
@@ -75,13 +78,30 @@ class StockTransactionReport
         }
 
         if (!$this->source_ids){
-            $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_source_ids_by_date($this->start_date,$this->end_date);
+            if ($this->settings->item_additional_fields['size']){
+                $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_size_source_ids_by_date($this->start_date,$this->end_date);
+
+            }
+            else{
+                $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_source_ids_by_date($this->start_date,$this->end_date);
+
+            }
+
         }
         else{
             if (gettype($this->branch_ids) != 'array'){
                 $this->branch_ids = $this->branch_ids ? array($this->branch_ids) : $this->branch_ids;
             }
-            $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_ids($this->source_ids,$this->branch_ids);
+            if ($this->settings->item_additional_fields['size']){
+
+                $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_size_ids($this->source_ids,$this->branch_ids);
+
+            }
+            else{
+                $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_ids($this->source_ids,$this->branch_ids);
+
+            }
+
         }
 
         if ($this->account_ids == 'all'){
@@ -118,6 +138,7 @@ class StockTransactionReport
         $array_instance = new ArrayAction();
         try{
 
+
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -135,6 +156,8 @@ class StockTransactionReport
             }
 
 
+
+
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
             $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
@@ -145,12 +168,23 @@ class StockTransactionReport
             }
 
             $branch_item_ids = array_unique($branch_item_ids);
-            $branch_items = (new BranchItem($this->assistant->crud->connection))->get_stock_flow_branch_items($branch_item_ids);
+            $branch_items = array();
+            if ($this->settings->item_additional_fields['size']){
+                $branch_items = (new BranchItem($this->assistant->crud->connection))->get_size_stock_flow_branch_items($branch_item_ids);
+
+            }
+            else{
+                $branch_items = (new BranchItem($this->assistant->crud->connection))->get_stock_flow_branch_items($branch_item_ids);
+
+            }
 
             //rearrange report data by item id
 
             $rearranged_report_data = array();
             foreach ($branch_items as $item){
+                if ($this->settings->item_additional_fields['size']){
+                    $item['name'] .= " - ".($item['size'] ?? '');
+                }
                 $filter = $array_instance->query_in_array($reports_data,array(
                     "source_id" => $item['branch_item_id']
                 ),true);
@@ -159,6 +193,7 @@ class StockTransactionReport
                     $rearranged_report_data[$item['item_id']] = array(
                         "name" => $item['name'],
                         "unit_name" => $item['unit_name'],
+                        "size" => $item['size'] ?? '',
                         "rows" => array_merge($rearranged_report_data[$item['item_id']]['rows'],$filter)
                     );
                 }
@@ -166,6 +201,7 @@ class StockTransactionReport
                     $rearranged_report_data[$item['item_id']] = array(
                         "name" => $item['name'],
                         "unit_name" => $item['unit_name'],
+                        "size" => $item['size'] ?? '',
                         "rows" => $filter
                     );
                 }
@@ -291,9 +327,8 @@ class StockTransactionReport
             }
 
             $string_instance = new StringAction();
-            $setting_instance = new Setting($this->assistant->crud->connection);
-            $setting_instance->update_property();
-            $company_name = $setting_instance->company_name;
+
+            $company_name = $this->settings->company_name;
             $report_info = "<h4>$company_name</h4>";
             $report_info_array = array($company_name);
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));

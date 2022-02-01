@@ -91,6 +91,19 @@ class BranchItemStockFlowView extends BranchItem {
         $this->item_id = "branch_items.item_id";
     }
 }
+
+class BranchItemSizeStockFlowView extends BranchItem {
+
+    public $unit_name = "default_unit_info.unit_name";
+    public $size = "size_tag.tag as size";
+    public $name = "items.name";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_item_sizes.branch_item_size_id as branch_item_id";
+        $this->item_id = "branch_items.item_id";
+    }
+}
+
 class BranchItemIdsView extends BranchItem {
 
     public function __construct()
