@@ -32,6 +32,11 @@ class DamageItem
         left join item_units on item_units.id = bill_damage_out_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join documents on documents.document_id = bill_damage_out_items.document_id 
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = bill_damage_out_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         where bill_damage_out_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
