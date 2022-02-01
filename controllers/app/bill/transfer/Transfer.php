@@ -24,6 +24,7 @@ class Transfer
     public $table_name = "bill_transfers";
 
     public $items = array();
+    public $receive_items = array();
     public $branch_item_ids = array();
     public $branch_items = array();
     public $item_ids = array();
@@ -327,9 +328,59 @@ class Transfer
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
 
+
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
 
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_item_additional_fields_property();
+
+        // receive branch এ সিলেক্টেড আইটেম গুলোর branch item id,branch item size id assign করা আছে কিনা তা চেক করে নিচ্ছি
+        $branch_items_of_receive_branch = $branch_item_instance->branch_items_of_branch($this->item_ids,$this->branch_id);
+
+        $receive_branch_item_ids = array();
+        foreach ($this->items as $index => $item){
+            $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
+                "item_id" => $item['item_id'],
+            ));
+            if (!$receive_branch_item){
+                throw new Exception("Branch item not assign of item no. ".($index + 1));
+            }
+            else{
+                $receive_branch_item_ids[] = $receive_branch_item['branch_item_id'];
+                $item['branch_item_id'] = $receive_branch_item['branch_item_id'];
+                $this->receive_items[] = $item;
+            }
+        }
+
+        if ($setting_instance->item_additional_fields['size']){
+
+            $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
+            $branch_item_details = $branch_item_size_instance->get_branch_item_size_details($item_sizes);
+
+            $branch_item_sizes_of_receive_branch = $branch_item_size_instance->get_multiple_branch_item_sizes($receive_branch_item_ids);
+
+            foreach ($this->receive_items as $index => $item){
+                $selected_size_details = $array_instance->query_in_array($branch_item_details,array(
+                    "branch_item_size_id" => $item['branch_item_size_id']
+                ));
+                $this->receive_items[$index]['branch_item_size_id'] = 0;
+
+                if ($selected_size_details){
+                    $receive_branch_item_size = $array_instance->query_in_array($branch_item_sizes_of_receive_branch,array(
+                        "branch_item_id" => $item['branch_item_id'],
+                        "item_size_id" => $selected_size_details['item_size_id'],
+                    ));
+                    if ($receive_branch_item_size){
+                        $this->receive_items[$index]['branch_item_size_id'] = $receive_branch_item_size['branch_item_size_id'];
+                    }
+                    else{
+                        throw new Exception("Branch item size not assigned of item no. ".($index + 1));
+                    }
+                }
+
+            }
+        }
 
 
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
@@ -356,6 +407,12 @@ class Transfer
             $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
+
+            $this->receive_items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
+            $this->receive_items[$index]['flat_rate'] = $line_calculation['flat_rate'];
+            $this->receive_items[$index]['line_total'] = $line_calculation['line_total'];
+            $this->receive_items[$index]['grand_total'] = $line_calculation['grand_total'];
+
 
 
         }
@@ -438,7 +495,7 @@ class Transfer
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,35,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($item_account_id,35,$this->receiver_id,$item['line_total'],"Transfer item ".$item['name'],$item['branch_item_id']);
 
         }
 
@@ -459,9 +516,9 @@ class Transfer
 
         $item_account_id = $element_map_instance->get_element_account_id(39,$elements_map);
 
-        foreach ($this->items as $item){
+        foreach ($this->receive_items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,39,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry($item_account_id,39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$item['name'],$item['branch_item_id']);
 
         }
 
@@ -504,7 +561,7 @@ class Transfer
         $stock_item_account_id = $element_map_instance->get_element_account_id(40,$elements_map);
         $size_stock_item_account_id = $element_map_instance->get_element_account_id(86,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
-        foreach ($this->items as $item){
+        foreach ($this->receive_items as $item){
             // item stock account entry
             $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){

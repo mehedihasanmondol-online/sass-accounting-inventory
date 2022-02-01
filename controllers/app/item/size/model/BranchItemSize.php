@@ -63,6 +63,8 @@ class BranchItemSizeBranchItemView {
     {
         $this->branch_item_id = "branch_item_sizes.branch_item_id";
         $this->branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+        $this->item_size_id = "branch_item_sizes.item_size_id";
+        $this->item_id = "branch_item_sizes.item_id";
         $this->stock = "branch_item_sizes.stock";
 
     }

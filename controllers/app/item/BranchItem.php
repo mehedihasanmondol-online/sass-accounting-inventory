@@ -117,6 +117,20 @@ class BranchItem
 
     }
 
+    public function branch_items_of_branch($item_ids,$branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemView());
+        $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+        $sql = "
+        where branch_items.branch_id = :branch_id and branch_items.item_id in($join_item_ids) ";
+        $data = array(
+            ":branch_id" => $branch_id,
+        );
+
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+
 
     public function get_export_branch_items($branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());

@@ -52,6 +52,7 @@ class BranchItemSize
         return true;
 
     }
+
     public function get_branch_item_sizes($item_id,$branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "
@@ -60,6 +61,18 @@ class BranchItemSize
             ":active" => 1,
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
+        );
+        $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data,true);
+
+        return $result;
+    }
+
+    public function get_branch_item_size_details($branch_item_size_ids){
+        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_size_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
+        $sql = "
+        where branch_item_sizes.branch_item_size_id in($join_ids)";
+        $data = array(
         );
         $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data,true);
 
