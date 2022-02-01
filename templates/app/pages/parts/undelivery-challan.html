@@ -94,6 +94,9 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th>Quantity</th>
                         </tr>
@@ -106,11 +109,17 @@
                         <td>
                             <span class="uk-text-bold">{{bangla_item_name}}</span>
                         </td>
-                        <td>
-                            {{brand}}
-                        </td>
+                        {{#if ../software_info.item_additional_fields.size}}
+                        <td>{{size}}</td>
+                        {{/if}}
+                        <td>{{brand}}</td>
 
-                        <td class="uk-text-bold">{{undelivered_quantity}} {{unit_name}}</td>
+                        <td class="uk-text-bold">{{undelivered_quantity}}
+                            {{#if ../software_info.item_additional_fields.size}}
+                            {{else}}
+                            {{unit_name}}
+                            {{/if}}
+                        </td>
 
                     </tr>
                     {{/ifCond}}

@@ -61,6 +61,7 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
     public $bangla_item_name = "items.bangla_item_name";
     public $challan_member_id = "challan_document.member_id as challan_member_id";
     public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
+    public $size = "size_tag.tag as size";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_change_in_items.branch_item_id";

@@ -115,6 +115,9 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Challan</th>
                             <th class="">Return Quantity</th>
@@ -129,10 +132,17 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
-
+                        {{#if ../software_info.item_additional_fields.size}}
+                        <td>{{size}}</td>
+                        {{/if}}
                         <td>{{brand}}</td>
                         <td>{{challan_member_id}}</td>
-                        <td>{{quantity}} {{unit_name}}</td>
+                        <td>{{quantity}}
+                            {{#if ../software_info.item_additional_fields.size}}
+                            {{else}}
+                            {{unit_name}}
+                            {{/if}}
+                        </td>
                         <td>{{rate}} </td>
                         <td class="uk-text-right">{{line_total}} </td>
                     </tr>

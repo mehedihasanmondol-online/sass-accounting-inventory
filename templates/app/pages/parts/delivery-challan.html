@@ -111,6 +111,9 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th>QTY+Bonus</th>
                         </tr>
@@ -122,11 +125,19 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
-                        <td>
-                            {{brand}}
-                        </td>
 
-                        <td class="uk-text-bold">{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                        {{#if ../software_info.item_additional_fields.size}}
+                        <td>{{size}}</td>
+                        {{/if}}
+
+                        <td>{{brand}}</td>
+
+                        <td class="uk-text-bold">{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                            {{#if ../software_info.item_additional_fields.size}}
+                            {{else}}
+                            {{unit_name}}
+                            {{/if}}
+                        </td>
 
                     </tr>
                     {{/each}}

@@ -109,6 +109,9 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Rate</th>
                             <th class="">Quantity</th>
@@ -127,12 +130,18 @@
                             </p>
                             {{/ifCond}}
                         </td>
-                        <td>
-                            {{brand}}
-                        </td>
+                        {{#if ../software_info.item_additional_fields.size}}
+                        <td>{{size}}</td>
+                        {{/if}}
+                        <td>{{brand}}</td>
 
                         <td>{{rate}}</td>
-                        <td>{{quantity}} {{unit_name}}</td>
+                        <td>{{quantity}}
+                            {{#if ../software_info.item_additional_fields.size}}
+                            {{else}}
+                            {{unit_name}}
+                            {{/if}}
+                        </td>
                         <td>{{line_total}}</td>
 
                     </tr>

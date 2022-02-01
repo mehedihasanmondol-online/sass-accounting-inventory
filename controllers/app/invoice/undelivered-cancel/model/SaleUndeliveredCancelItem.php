@@ -62,6 +62,7 @@ class SaleUndeliveredCancelItemDocumentView extends SaleUndeliveredCancelItem {
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
     public $sale_document_id = "invoice_undelivered_cancel_records.document_id_of as sale_document_id";
+    public $size = "size_tag.tag as size";
     public function __construct()
     {
         $this->document_id = "invoice_undelivered_cancel_items.document_id";

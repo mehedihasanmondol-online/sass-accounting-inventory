@@ -33,6 +33,10 @@ class SaleReturnItem
         left join item_units on item_units.id = invoice_sale_return_items.unit_id  
         left join documents as challan_document on challan_document.document_id = invoice_sale_return_items.challan_id 
         
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_sale_return_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_sale_return_items.challan_id 
         where invoice_sale_return_items.document_id = :document_id";
         $data = array(
@@ -66,6 +70,10 @@ class SaleReturnItem
         left join documents as challan_document on challan_document.document_id = invoice_sale_return_items.challan_id 
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_sale_return_items.challan_id 
         left join invoice_sales on invoice_delivery_challans.document_id_of = invoice_sales.document_id  
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_sale_return_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
         
         left join documents on documents.document_id = invoice_sale_return_items.document_id 
         where invoice_sales.document_id = :document_id and documents.active != :delete";
