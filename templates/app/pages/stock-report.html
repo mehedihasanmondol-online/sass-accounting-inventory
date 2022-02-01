@@ -108,6 +108,8 @@
                             <thead>
                             <tr>
                                 <th>Item name</th>
+
+                                <th class="" ng-if="item_additional_fields.size">Size</th>
                                 <th class="">Brand</th>
                                 <th ng-if="item_additional_fields.model_number">Model</th>
                                 <th ng-if="item_additional_fields.parts_number">Parts No.</th>
@@ -121,13 +123,17 @@
                             <tbody>
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
+                                <td ng-if="item_additional_fields.size">((row.size))</td>
                                 <td>((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
                                 <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
                                 <td>((row.category_name))</td>
 
                                 <td>((row.group_name))</td>
-                                <td>((row.total_stock)) ((row.unit_name))</td>
+                                <td>((row.total_stock))
+                                    <span ng-if="!item_additional_fields.size">((row.unit_name))</span>
+
+                                </td>
                                 <td>((row.total_stock_value)) ((currency))</td>
                             </tr>
                             </tbody>

@@ -452,6 +452,7 @@ class Item
     public function items_with_stock_value($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $item_ids = $requirement['item_ids'] ?? '';
@@ -465,11 +466,19 @@ class Item
 
         $item_ids = $array_instance->remove_empty_elements($item_ids);
 
-        $sql = " left join branch_items on branch_items.item_id = items.item_id 
+        $sql = " left join branch_items on branch_items.item_id = items.item_id
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.category_id 
+        
+        
+        
          where items.active = :active and branch_items.active = :assign_active 
         ";
 
@@ -501,15 +510,25 @@ class Item
             $sql .= " and items.group_id = :group_id ";
             $sql_data[':group_id'] = $group;
         }
+        if ($this->item_additional_fields['size']) {
+            $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0";
+        }
+        else{
+            $sql .= "  group by items.item_id having total_assigned > 0";
+        }
 
-        $sql .= "  group by items.item_id having total_assigned > 0";
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
 
-
-        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
+        if ($this->item_additional_fields['size']) {
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeStockValueView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
+        }
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
         $item_ids = array();

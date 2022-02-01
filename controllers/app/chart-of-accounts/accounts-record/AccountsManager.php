@@ -28,12 +28,18 @@ class AccountsManager
     public $accounts_entries = array();
     public $time ;
     public $document_base_stock_update_instance;
+    public $settings;
 
     public $bank_cash_account_ids = array();
 
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
     {
         $this->assistant = new CommonAssistant($connection);
+
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
+
         $this->time = $this->assistant->time->current_time_stamp();
 
         $this->document_id = $document_id;
@@ -98,6 +104,7 @@ class AccountsManager
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
         $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+        $size_stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
         $id_information = new IdInformation();
         $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
 
@@ -140,10 +147,24 @@ class AccountsManager
                         $document_base_stock_instance->active = 1;
                         $document_base_stock_instance->create();
                     }
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'debit'){
+                        $document_base_stock_instance->branch_item_id = $registry['source'];
+                        $document_base_stock_instance->rate = $registry['subjective_amount'];
+                        $document_base_stock_instance->stock = $registry['amount'];
+                        $document_base_stock_instance->document_id = $this->document_id;
+                        $document_base_stock_instance->branch_id = $this->branch_id;
+                        $document_base_stock_instance->active = 1;
+                        $document_base_stock_instance->create();
+                    }
+
 
                     elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'credit'){
                         $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
                     }
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'credit'){
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
+                    }
+
 
                 }
 
@@ -246,14 +267,14 @@ class AccountsManager
 
     public function cogs_accounts_entry(){
         $debugger = new Debugger();
+        $id_information_instance = new IdInformation();
         if ($this->document_base_stock_update_instance->sync_data){
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
-            $setting_instance = new Setting($this->assistant->crud->connection);
-            $setting_instance->update_property();
-            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->branch_id,$this->document_type_option_id);
+
+            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id);
             $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-            $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
+            $elements_map = $element_map_instance->get_element_maps($this->settings->business_type_id,$this->document_type_option_id);
             $purchase_price_account_id = 0;
             $document_element_id = 0;
 
@@ -285,8 +306,12 @@ class AccountsManager
 
 
             foreach ($this->document_base_stock_update_instance->sync_data as $item){
-                // purchase account entry
-                $accounts_manager_instance->add_registry($purchase_price_account_id,$document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
+                ///only branch item not branch item size
+                if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item'){
+                    // purchase account entry
+                    $accounts_manager_instance->add_registry($purchase_price_account_id,$document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
+
+                }
 
             }
             $response = $accounts_manager_instance->execute();
@@ -511,8 +536,6 @@ class AccountsManager
 
     }
     public function user_and_stock_balance_update(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
         $array_instance = new ArrayAction();
         $number_instance = new NumberAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
@@ -521,7 +544,7 @@ class AccountsManager
 
 
         //user financial balance update
-        if ($this->user_sources and ($this->business_type_id != $setting_instance->stock_business_type_id)){
+        if ($this->user_sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
             $accounts_receivable_account = $accounts_mask_instance->get_mask_account_id("accounts_receivable",$get_mask_list);
             $accounts_payable_account = $accounts_mask_instance->get_mask_account_id("accounts_payable",$get_mask_list);
 
@@ -557,7 +580,7 @@ class AccountsManager
 
         /// item stock update
 
-        if ($this->branch_item_sources and ($this->business_type_id == $setting_instance->stock_business_type_id)){
+        if ($this->branch_item_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
             $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
             $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
             $branch_item_instance = new BranchItem($this->assistant->crud->connection);
@@ -580,7 +603,7 @@ class AccountsManager
 
         /// item size stock update
 
-        if ($this->branch_item_size_sources and ($this->business_type_id == $setting_instance->stock_business_type_id)){
+        if ($this->branch_item_size_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
             $stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
             $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
             $branch_item_instance = new BranchItemSize($this->assistant->crud->connection);
