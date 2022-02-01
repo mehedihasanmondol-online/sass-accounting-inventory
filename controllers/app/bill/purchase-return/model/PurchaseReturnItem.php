@@ -59,6 +59,7 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";
+    public $size = "size_tag.tag as size";
     public function __construct()
     {
         $this->branch_item_id = "bill_purchase_return_items.branch_item_id";

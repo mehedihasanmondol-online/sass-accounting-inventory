@@ -63,6 +63,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";
+    public $size = "size_tag.tag as size";
     public function __construct()
     {
         $this->unit_id = "bill_purchase_items.unit_id";

@@ -159,6 +159,7 @@ class SaleUndelivered
                     "undelivered_quantity" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])),
                     "name" => $item['name'],
                     "bangla_item_name" => $item['bangla_item_name'],
+                    "size" => $item['size'],
                     "unit_id" => $item['unit_id'],
                     "default_unit_id" => $item['default_unit_id'],
                     "rate" => $item['rate'],

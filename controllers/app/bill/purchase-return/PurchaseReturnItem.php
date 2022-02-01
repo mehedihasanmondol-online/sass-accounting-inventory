@@ -32,6 +32,10 @@ class PurchaseReturnItem
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = bill_purchase_return_items.unit_id  
         
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = bill_purchase_return_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         where bill_purchase_return_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

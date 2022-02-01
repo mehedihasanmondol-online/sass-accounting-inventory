@@ -277,6 +277,9 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Rate</th>
                             {{#ifCond document_type '==' '1'}}
@@ -309,10 +312,16 @@
                                 </span>
                             </td>
 
+                            {{#if ../software_info.item_additional_fields.size}}
+                            <td>{{size}} </td>
+                            {{/if}}
+
                             <td>{{brand}} </td>
                             <td>{{rate}} </td>
                             {{#ifCond ../document_type '==' '1'}}
-                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                                {{#if ../software_info.item_additional_fields.size}} {{else}}{{unit_name}}{{/if}}
+                            </td>
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '2'}}
@@ -700,6 +709,10 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size}}
+                                            <th>Size</th>
+                                            {{/if}}
+
                                             <th>Brand</th>
                                             <th>QTY+Bonus</th>
                                         </tr>
@@ -712,8 +725,14 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/challan/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+
+                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                                                {{#if ../software_info.item_additional_fields.size}} {{else}} {{unit_name}} {{/if}}
+                                            </td>
                                         </tr>
                                         {{/each}}
 
@@ -730,6 +749,9 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size}}
+                                            <th>Size</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                             <!--<th>Remarks</th>-->
@@ -743,8 +765,16 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+                                            </td>
                                             <!--<td>{{remarks}}</td>-->
                                         </tr>
                                         {{/each}}
@@ -756,8 +786,16 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/bill_return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{item_name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand_name}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+                                            </td>
                                             <td>{{remarks}}</td>
                                         </tr>
                                         {{/each}}
@@ -775,6 +813,9 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size}}
+                                            <th>Size</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -787,8 +828,16 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+                                            </td>
                                         </tr>
                                         {{/each}}
                                         </tbody>
@@ -805,6 +854,9 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size}}
+                                            <th>Size</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -817,6 +869,9 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}} {{unit_name}}</td>
                                         </tr>
@@ -836,6 +891,9 @@
                                                 <th>Date</th>
                                                 <th>Doc ID</th>
                                                 <th>Item</th>
+                                                {{#if software_info.item_additional_fields.size}}
+                                                <th>Size</th>
+                                                {{/if}}
                                                 <th>Brand</th>
                                                 <th>QTY+Bonus</th>
                                             </tr>
@@ -849,8 +907,16 @@
                                                 <td>{{time}}</td>
                                                 <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered/{{document_id}}">{{document_member_id}}</a></td>
                                                 <td>{{name}}</td>
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                <td>{{size}}</td>
+                                                {{/if}}
                                                 <td>{{brand}}</td>
-                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}} {{unit_name}}</td>
+                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
+                                                    {{#if ../software_info.item_additional_fields.size}}
+                                                    {{else}}
+                                                    {{unit_name}}
+                                                    {{/if}}
+                                                </td>
                                             </tr>
 
                                             {{/each}}
@@ -870,6 +936,9 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
+                                            {{#if software_info.item_additional_fields.size}}
+                                            <th>Size</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -882,8 +951,17 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/cancel/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
+                                            {{#if ../software_info.item_additional_fields.size}}
+                                            <td>{{size}}</td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+
+                                            </td>
                                         </tr>
                                         {{/each}}
 
