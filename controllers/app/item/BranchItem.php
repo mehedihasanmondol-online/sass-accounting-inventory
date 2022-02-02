@@ -88,21 +88,7 @@ class BranchItem
         return true;
     }
     
-    public function get_stocks($branch_item_ids,$sale_stock=false){
-        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
-        if ($sale_stock){
-            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockSaleView());
-        }
-        else{
-            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
-        }
-        $sql = "left join items on items.item_id = branch_items.item_id 
-        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
-        where branch_items.branch_item_id in($join_ids) ";
-        $data = array();
-        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
-    }
 
     public function get_branch_items($item_id,$branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItem());
@@ -224,7 +210,45 @@ class BranchItem
     }
 
 
+    public function get_stocks($branch_item_ids,$sale_stock=false){
+        $array_instance = new ArrayAction();
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_item_additional_fields_property();
 
+        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        if ($sale_stock){
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockSaleView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
+        }
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        where branch_items.branch_item_id in($join_ids) ";
+        $data = $this->assistant->crud->retriever("branch_items",$columns,$sql,array(),true);
+
+        $branch_item_ids = array();
+        foreach ($data as $item){
+            $branch_item_ids[] = $item['branch_item_id'];
+        }
+
+        $items_sizes = array();
+        if ($setting_instance->item_additional_fields['size']) {
+            $size_instance = new BranchItemSize($this->assistant->crud->connection);
+            $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
+
+            foreach ($branch_item_ids as $index => $branch_item_id){
+                $data[$index]['sizes'] = $array_instance->query_in_array($items_sizes,array(
+                    "branch_item_id" => $branch_item_id
+                ),true);
+            }
+        }
+
+
+
+        return $data;
+
+    }
 
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
@@ -358,11 +382,13 @@ class BranchItem
 
 
         }
-        
-        foreach ($branch_item_ids as $index => $branch_item_id){
-            $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes,array(
-                "branch_item_id" => $branch_item_id
-            ),true);
+
+        if ($setting_instance->item_additional_fields['size']) {
+            foreach ($branch_item_ids as $index => $branch_item_id) {
+                $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
+                    "branch_item_id" => $branch_item_id
+                ), true);
+            }
         }
         
 

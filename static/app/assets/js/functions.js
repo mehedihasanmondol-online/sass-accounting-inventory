@@ -4564,6 +4564,8 @@ Models.update_stocks = function($rootScope,stock_updates){
                     if (item_index !== -1){
                         if (Number(update_amount)){
                             items[item_index].stock = update_amount;
+                            items[item_index].sizes = stock.sizes || [];
+
                         }
                         else{
                             items.splice(item_index,1);

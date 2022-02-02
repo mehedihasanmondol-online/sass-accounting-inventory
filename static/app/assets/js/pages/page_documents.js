@@ -2211,6 +2211,7 @@ altair_documents  = {
     },
     open_document: function($http,$scope,document_id=false) {
         $rootScope = $scope.root;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
         if ($scope.public_view && document_id){
             let before_public_view_item = $(".md-list li.public-view");
             if (before_public_view_item.length){
@@ -2231,7 +2232,7 @@ altair_documents  = {
             }
 
             Models.get_document($http,$scope,invoice_id,function (data) {
-                console.log(data)
+                // console.log(data)
                 data.currency = $scope.root.currency;
                 data.software_info = Models.software_info($scope.root);
 
@@ -2477,9 +2478,34 @@ altair_documents  = {
                                     let that = instance;
 
                                     let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
+                                    let branch_item_size_id = $(instance.$input).closest(".line-form").attr("data-item-size-id");
+
 
                                     Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
-                                        if (item_info && item_info.stock > 0){
+                                        let possible = false;
+
+                                        let current_stock = 0;
+
+                                        if (size_switch){
+                                            let sizes = item_info.sizes;
+                                            let expected_size = Models.filter_in_array(item_info.sizes,{branch_item_size_id:branch_item_size_id});
+                                            if (expected_size && expected_size.stock > 0){
+                                                possible = true;
+                                                current_stock = expected_size.stock;
+                                            }
+                                            else{
+                                                Models.notify("Size stock not found of "+item_info.name);
+                                            }
+                                        }
+                                        else{
+                                            if (item_info && item_info.stock > 0) {
+                                                possible = true;
+                                                current_stock = item_info.stock;
+                                            }
+                                        }
+
+
+                                        if (possible){
                                             let logged_branch = Models.logged_branch($scope.root);
                                             if (logged_branch){
                                                 instance.addOption({
@@ -2488,7 +2514,7 @@ altair_documents  = {
                                                     name:logged_branch.name,
                                                     label:logged_branch.name,
                                                     address:logged_branch.address,
-                                                    stock:item_info.stock,
+                                                    stock:current_stock,
                                                     item_info
                                                 });
                                                 instance.addItem(logged_branch.branch_id);
