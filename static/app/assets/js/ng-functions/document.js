@@ -1,4 +1,6 @@
 Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null) {
+    let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
+
     let default_options = {
         key_name:null,
         document_type:null,
@@ -16,6 +18,23 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
         },
         onInitialize:function () {
+
+        },
+        addOptions:function (instance,options) {
+
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.branch_item_id;
+                if (default_options.stock_required){
+                    if (item.stock > 0){
+                        instance.addOption(item);
+                    }
+                }
+                else{
+                    instance.addOption(item);
+                }
+
+            }
 
         }
     };
@@ -92,11 +111,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
 
                 if (that){
-                    for (let item of response.data){
-                        item.label = item.name;
-                        item.value = item.branch_item_id;
-                        that.addOption(item);
-                    }
+                    default_options.addOptions(that,response.data);
 
                     if (response.limit_action && keyword.length){
                         that.refreshOptions();
@@ -158,19 +173,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 if (value === ""){
                     if (Models.get_list_from_selectize(this).length <= 1){
                         let key_data = $rootScope[default_options.key_name];
-                        for (let item of key_data.items){
-                            item.label = item.name;
-                            item.value = item.branch_item_id;
-                            if (default_options.stock_required){
-                                if (item.stock > 0){
-                                    this.addOption(item);
-                                }
-                            }
-                            else{
-                                this.addOption(item);
-                            }
-
-                        }
+                        default_options.addOptions(that,key_data.items);
                         this.refreshOptions();
                     }
 
@@ -223,18 +226,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
                         }
                         else{
-                            for (let item of items){
-                                item.label = item.name;
-                                item.value = item.branch_item_id;
-                                if (default_options.stock_required){
-                                    if (item.stock > 0){
-                                        that.addOption(item);
-                                    }
-                                }
-                                else{
-                                    that.addOption(item);
-                                }
-                            }
+                            default_options.addOptions(that,items);
+
                             if (default_options.set_first && items.length){
                                 that.setValue(items[0].branch_item_id);
                             }

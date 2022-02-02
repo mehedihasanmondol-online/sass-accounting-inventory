@@ -559,6 +559,7 @@ altair_documents  = {
     },
     items_loaded:false,
     item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false){
+        let size_switch = Models.software_setting_by_key('item_additional_fields').size;
         Models.custom_selectize("#form_document_services .document-service-unit",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
@@ -626,8 +627,11 @@ altair_documents  = {
                                     //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                     this_unit_selecter.clearOptions();
                                     this_unit_selecter.clearOptions();
-                                    this_size_selecter.clearOptions();
-                                    this_size_selecter.clearOptions();
+                                    if (size_switch){
+                                        this_size_selecter.clearOptions();
+                                        this_size_selecter.clearOptions();
+                                    }
+
 
                                     let i=0;
                                     for (let item of units){
@@ -640,16 +644,18 @@ altair_documents  = {
                                         i++;
                                     }
 
-                                    i=0;
-                                    
-                                    for (let item of sizes){
-                                        item.label = item.size;
-                                        item.value = item.branch_item_size_id;
-                                        this_size_selecter.addOption(item);
-                                        if (i===0){
-                                            this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                    if (size_switch) {
+                                        i = 0;
+
+                                        for (let item of sizes) {
+                                            item.label = item.size;
+                                            item.value = item.branch_item_size_id;
+                                            this_size_selecter.addOption(item);
+                                            if (i === 0) {
+                                                this_size_selecter.setValue(item.branch_item_size_id, "silent");
+                                            }
+                                            i++;
                                         }
-                                        i++;
                                     }
 
 
@@ -659,10 +665,12 @@ altair_documents  = {
                                         if (default_unit_id !== undefined){
                                             this_unit_selecter.setValue(default_unit_id,"silent");
                                         }
-                                        
-                                        let default_size_id = $(this_size_selecter.$input).attr("data-default-value");
-                                        if (default_size_id !== undefined){
-                                            this_size_selecter.setValue(default_size_id,"silent");
+
+                                        if (size_switch) {
+                                            let default_size_id = $(this_size_selecter.$input).attr("data-default-value");
+                                            if (default_size_id !== undefined) {
+                                                this_size_selecter.setValue(default_size_id, "silent");
+                                            }
                                         }
                                         
                                     }
@@ -1262,7 +1270,7 @@ altair_documents  = {
     },
     change_form_requirement:function($scope,$http){
         let change_calculation = Models.change_calculation($scope);
-
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
         altair_documents.user_selectize($http,$scope);
 
         let append_service = function() {
@@ -1373,7 +1381,7 @@ altair_documents  = {
 
                         }
 
-                        if (size_selectize){
+                        if (size_selectize && size_switch){
                             size_selectize.clearOptions();
                             size_selectize.addOption({
                                 label:size_name,
@@ -1481,8 +1489,11 @@ altair_documents  = {
                                         //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                         this_unit_selecter.clearOptions();
                                         this_unit_selecter.clearOptions();
-                                        this_size_selecter.clearOptions();
-                                        this_size_selecter.clearOptions();
+                                        if (size_switch){
+                                            this_size_selecter.clearOptions();
+                                            this_size_selecter.clearOptions();
+                                        }
+
 
                                         let i=0;
                                         for (let item of units){
@@ -1494,17 +1505,24 @@ altair_documents  = {
                                             }
                                             i++;
                                         }
-                                        i=0;
 
-                                        for (let item of sizes){
-                                            item.label = item.size;
-                                            item.value = item.branch_item_size_id;
-                                            this_size_selecter.addOption(item);
-                                            if (i===0){
-                                                this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                        if (size_switch){
+                                            i=0;
+
+                                            for (let item of sizes){
+                                                item.label = item.size;
+                                                item.value = item.branch_item_size_id;
+                                                if (item.stock > 0){
+                                                    this_size_selecter.addOption(item);
+                                                }
+
+                                                if (i===0){
+                                                    this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                                }
+                                                i++;
                                             }
-                                            i++;
                                         }
+
 
                                         setTimeout(function () {
                                             if (value !== ""){
@@ -1542,6 +1560,7 @@ altair_documents  = {
 
     append_required_stock_service: function($http,$scope,edit=false) {
         $rootScope = $scope.root;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
         let $invoice_services = $document_form.find('#form_document_services');
         if (edit){
             $invoice_services = $document_edit_form.find('#form_document_services');
@@ -1623,8 +1642,10 @@ altair_documents  = {
                                 //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                 this_unit_selecter.clearOptions();
                                 this_unit_selecter.clearOptions();
-                                this_size_selecter.clearOptions();
-                                this_size_selecter.clearOptions();
+                                if (size_switch) {
+                                    this_size_selecter.clearOptions();
+                                    this_size_selecter.clearOptions();
+                                }
 
                                 let i=0;
                                 for (let item of units){
@@ -1638,15 +1659,21 @@ altair_documents  = {
                                 }
                                 i=0;
 
-                                for (let item of sizes){
-                                    item.label = item.size;
-                                    item.value = item.branch_item_size_id;
-                                    this_size_selecter.addOption(item);
-                                    if (i===0){
-                                        this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                if (size_switch){
+                                    for (let item of sizes){
+                                        item.label = item.size;
+                                        item.value = item.branch_item_size_id;
+                                        if (item.stock > 0){
+                                            this_size_selecter.addOption(item);
+                                        }
+
+                                        if (i===0){
+                                            this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                        }
+                                        i++;
                                     }
-                                    i++;
                                 }
+
 
                                 Models.put_data_in_service($scope,item_info,this_service,function () {
                                     setTimeout(function () {
@@ -2494,7 +2521,7 @@ altair_documents  = {
                                                 current_stock = expected_size.stock;
                                             }
                                             else{
-                                                Models.notify("Size stock not found of "+item_info.name);
+                                                // Models.notify("Size stock not found of "+item_info.name);
                                             }
                                         }
                                         else{
