@@ -26,6 +26,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                 $scope.pos_switch = false;
                 Models.get_basic_info($http,$rootScope,function (data) {
                     $scope.software_info = Models.software_info($rootScope);
+                    $rootScope.size_switch = $scope.software_info.item_additional_fields.size;
 
                     $scope.payment_selectize_init = function(){
                         let payment_template = $("#payment_form_template").html();
@@ -84,7 +85,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 $timeout(function () {
                                     $scope.first_load = true;
                                     Models.scroll_finish(".products",function () {
-                                        $scope.$apply(function () {
+                                        $scope.$applyAsync(function () {
                                             $scope.contact_list_load(function () {
                                             });
                                         });
@@ -111,11 +112,38 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             }
                             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                                 call_back(data);
+
                             });
                         };
 
                         $scope.contact_list_init();
+                        $scope.size_selectize_init = function(){
+                            $timeout(function () {
+                                Models.custom_selectize(".size-selectize",{
+                                    onInitialize:function () {
+                                        this.setValue($(this.$input).attr("data-default-value"));
+                                    },
+                                    onChange:function (value) {
+                                        if (value === ''){
+                                            Models.notify('Select a size');
+                                        }
+                                        else{
+                                            let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
+                                            let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
+                                            if (index !== -1){
+                                                let item = $scope.cart[index];
+                                                $scope.$applyAsync(function () {
+                                                    Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value);
 
+                                                });
+
+                                            }
+
+                                        }
+                                    }
+                                });
+                            });
+                        };
 
                         $timeout(function () {
                             altair_main_header.init();
@@ -158,6 +186,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 if (item){
                                     let cart_ob = cookies[branch_item_id];
                                     item.quantity = cart_ob.quantity;
+                                    item.branch_item_size_id = cart_ob.branch_item_size_id;
                                     $scope.cart.push(item);
                                 }
                                 else{
@@ -174,11 +203,24 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         },["'"+before_item+"'"]);
 
-                        $scope.add_to_cart = function(branch_item_id,$event=0){
+                        $scope.add_to_cart = function(branch_item_id,$event=null){
+                            let branch_item_size_id = 0;
                             if ($event){
                                 $event.stopImmediatePropagation();
+                                if ($scope.size_switch){
+                                    let size_selectize = Models.get_selectize_instance($($event.target).closest(".products-item").find("select.size-selectize"));
+                                    if (size_selectize){
+                                        branch_item_size_id = size_selectize.getValue();
+                                        if (branch_item_size_id === ''){
+                                            Models.notify("Select a size first");
+                                            return false;
+                                        }
+                                    }
+
+                                }
                             }
-                            Models.add_to_cart($rootScope,$scope, branch_item_id);
+
+                            Models.add_to_cart($rootScope,$scope, branch_item_id,1,false,null,branch_item_size_id);
                             // console.log($scope.products);
                         };
                         $scope.delete_cart_item = function($index,branch_item_id){
@@ -247,7 +289,10 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             let user_id = $(".cart-user-search").val();
                             let items = {};
                             for(let item of $scope.cart){
-                                items[item.branch_item_id] = item.quantity;
+                                items[item.branch_item_id] = {
+                                    quantity:item.quantity,
+                                    branch_item_size_id:item.branch_item_size_id,
+                                };
                             }
                             let hold_data = {
                                 items:items,
@@ -262,8 +307,11 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $scope.clear_cart();
                             Models.notify("Added in hold");
                             $scope.hold_rows_details_data();
-                            let user_selector_1 = $(".cart-user-search").get(0).selectize;
-                            user_selector_1.setValue("");
+                            let user_selector_1 = Models.get_selectize_instance($(".cart-user-search"));
+                            if (user_selector_1){
+                                user_selector_1.setValue("");
+                            }
+
 
                         };
                         $scope.holds = function(){
@@ -292,10 +340,13 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     for(let item of $scope.holds()){
                                         let item_keys = Object.keys(item.items);
                                         let items_data = [];
+
                                         for (let branch_item_id of item_keys){
                                             let item_info = Models.filter_in_array(finds,{branch_item_id:branch_item_id});
                                             item_info.quantity = item.items[branch_item_id];
+                                            item_info.branch_item_size_id = item.items[branch_item_id].branch_item_size_id;
                                             items_data.push(item_info);
+
                                         }
                                         item.items_data = items_data;
                                         let user_info = Models.filter_in_array(users,{user_id:item.user_id});
@@ -334,7 +385,10 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     $(".pos-discount-type button[data-type='"+hold_data.discount_type+"']").addClass("uk-active");
 
                                     for(let cart_item of hold_data.items_data){
-                                        Cookies.set(cart_item.branch_item_id,{"quantity": cart_item.quantity});
+                                        Cookies.set(cart_item.branch_item_id,{
+                                            "quantity": cart_item.quantity,
+                                            "branch_item_size_id": cart_item.branch_item_size_id || 0,
+                                        });
                                     }
                                     $scope.cart = hold_data.items_data;
                                     $scope.calculate();
@@ -495,12 +549,12 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         //     });
                         // });
                         $("#page_content").on("click",".cart .discount-type button",function (e) {
-                            $scope.$apply(function () {
+                            $scope.$applyAsync(function () {
                                 $scope.calculate();
                             });
                         });
                         $("#page_content").on("keyup",".cart [name='discount']",function () {
-                            $scope.$apply(function () {
+                            $scope.$applyAsync(function () {
                                 $scope.calculate();
                             });
                         });
@@ -591,6 +645,11 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         name:"item_unit[]",
                                         value: item.default_unit_id
                                     },
+                                    {
+                                        name:"item_size[]",
+                                        value: item.branch_item_size_id
+                                    },
+
                                     {
                                         name:"commission[]",
                                         value: 0

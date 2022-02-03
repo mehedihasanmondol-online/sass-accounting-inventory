@@ -311,6 +311,19 @@ app.filter('if', [function() {
   };
 }]);
 
+app.filter('item_size', [function() {
+  return function(input,sizes) {
+      let size = Models.filter_in_array(sizes || [],{branch_item_size_id:input});
+      if (size){
+          return size.size || 'Unknown';
+      }
+      else{
+          return "Unknown";
+      }
+
+  };
+}]);
+
 app.filter('time', [function() {
   return function(input) {
       return moment(input).format("MMMM Do YYYY, h:mm:ss a");

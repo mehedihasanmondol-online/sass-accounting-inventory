@@ -60,11 +60,18 @@
                                             <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0">
                                                 <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
                                                 <span class="uk-display-block ">
-                                                                        Price: ((item.bonus_price)) ((currency))
-                                                                    </span>
+                                                    Price: ((item.bonus_price)) ((currency)) ( ((item.branch_item_size_id | item_size : item.sizes)) )
+                                                </span>
+                                                <span ng-if="size_switch" class="uk-display-block ">
+                                                    Size: ((item.branch_item_size_id | item_size : item.sizes))
+                                                </span>
+
                                             </div>
-                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price <= 0">Price:
-                                                ((item.selling_price)) ((currency))
+                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price <= 0">
+                                                Price:((item.selling_price)) ((currency))
+                                                <span ng-if="size_switch" class="uk-display-block ">
+                                                    Size: ((item.branch_item_size_id | item_size : item.sizes))
+                                                </span>
                                             </div>
 
                                         </span>

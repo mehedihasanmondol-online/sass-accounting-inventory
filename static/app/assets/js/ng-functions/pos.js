@@ -32,7 +32,7 @@ Models.cart_items_columns_manage = function () {
 
 };
 
-Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null) {
+Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null,branch_item_size_id=0) {
     let item = Cookies.getJSON(branch_item_id);
     amount = Number(amount);
     if (item){
@@ -64,10 +64,12 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
 
             let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
             $scope.cart[index].quantity = new_amount;
+            $scope.cart[index].branch_item_size_id = branch_item_size_id;
             let before_info = $scope.cart[index];
         }
         Cookies.set(branch_item_id,{
-            "quantity": new_amount
+            "quantity": new_amount,
+            "branch_item_size_id": branch_item_size_id,
         });
     }
     else{
@@ -87,9 +89,11 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
 
         // item_info.quantity = amount;
         Cookies.set(branch_item_id,{
-            "quantity": amount
+            "quantity": amount,
+            "branch_item_size_id": branch_item_size_id,
         });
         let new_object = Models.item_info_for_cart(item_info,1);
+        new_object.branch_item_size_id = branch_item_size_id;
         $scope.cart.push(new_object);
     }
     $scope.calculate();
