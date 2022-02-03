@@ -289,11 +289,36 @@ class Transfer
         return $debugger_instance;
     }
 
+    public function line_calculation($item){
 
+        $number_action = new NumberAction();
+        $line_total_data = array(
+            "line_total" => 0,
+            "rate" => 0,
+            "flat_rate" => 0,
+            "quantity" => 0,
+            "flat_quantity" => 0,
+            "labor_cost" => 0,
+            "grand_total" => 0,
+            "name" => 0,
+        );
+        $line_total_data['rate'] = $item['rate'];
+        $line_total_data['quantity'] = $item['quantity'];
+        $line_total_data['flat_quantity'] = $item['flat_quantity'];
+        $line_total_data['flat_rate'] = $item['flat_rate'];
+
+        $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
+
+        $line_total_data['grand_total'] = $line_total_data['line_total'];
+
+
+        return $line_total_data;
+    }
 
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
         $array_instance = new ArrayAction();
+        $setting_instance = $this->settings;
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
@@ -305,35 +330,99 @@ class Transfer
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
+        $branch_item_sizes = array();
+        if ($setting_instance->item_additional_fields['size']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+        }
+
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
-            //filter branch item
-            $filter = $array_instance->query_in_array($this->branch_items,array(
+
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
                 "branch_item_id" => $branch_item_id
             ));
-            if (!$filter){
+            if (!$stock_item){
                 throw new Exception("Branch item not found");
             }
+
+            $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+
 
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
+                "flat_quantity" => 0,
+                "flat_rate" => 0,
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
-                "default_unit_id" => $filter['default_unit_id'],
-                "name" => $filter['name'],
-                "promotion_status" => $filter['promotion_status'],
-                "promotion_category" => $filter['promotion_category'],
-                "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
-            ); /// flat quantity,line total,grand total,offer total etc added in calculation function
+                "default_unit_id" => $stock_item['default_unit_id'],
+                "name" => $stock_item['name'],
+                "promotion_status" => $stock_item['promotion_status'],
+                "promotion_category" => $stock_item['promotion_category'],
+                "item_id" => $item_id
+            ); /// line total,grand total,offer total etc added in calculation function
 
 
-            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+
+
+            $this->item_ids[] = $item_id;
+        }
+        $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+        foreach ($this->items as $index => $item){
+            $branch_item_id = $item['branch_item_id'];
+            //filter branch item
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
+            }
+
+            $size_stock_item = array();
+            if ($setting_instance->item_additional_fields['size']){
+                $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
+                    "branch_item_size_id" => $item_sizes[$index] ?? 0
+                ));
+            }
+
+            $quantity = $item['quantity'];
+            $unit_id = $item['unit_id'];
+            $rate = $item['rate'];
+            $item_id = $item['item_id'];
+
+            $flat_quantity = $unit_instance->item_unit_quantity($quantity,$unit_id,"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item_id
+                ),true),
+                $stock_item['default_unit_id']
+            );
+
+            $flat_rate = $unit_instance->item_unit_price($rate,$unit_id,"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item_id
+                ),true),
+                $stock_item['default_unit_id']
+            );
+            $this->items[$index]['flat_quantity'] = $flat_quantity;
+            $this->items[$index]['flat_rate'] = $flat_rate;
+
+            if ($setting_instance->item_additional_fields['size']){
+                if ($size_stock_item['stock'] < $flat_quantity){
+                    throw new Exception("Stock out of ".$stock_item['name']." - ".$size_stock_item['size']);
+                }
+            }
+            else{
+                if ($stock_item['stock'] < $flat_quantity){
+                    throw new Exception("Stock out of ".$stock_item['name']);
+                }
+            }
+
         }
 
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_item_additional_fields_property();
+
+
 
         // receive branch এ সিলেক্টেড আইটেম গুলোর branch item id,branch item size id assign করা আছে কিনা তা চেক করে নিচ্ছি
         $branch_items_of_receive_branch = $branch_item_instance->branch_items_of_branch($this->item_ids,$this->branch_id);
@@ -383,7 +472,7 @@ class Transfer
         }
 
 
-        $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
     }
 
     public function calculation(){
@@ -427,43 +516,7 @@ class Transfer
         return $calculated_data;
     }
 
-    public function line_calculation($item){
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $array_instance = new ArrayAction();
-        $number_action = new NumberAction();
-        $line_total_data = array(
-            "line_total" => 0,
-            "rate" => 0,
-            "flat_rate" => 0,
-            "quantity" => 0,
-            "flat_quantity" => 0,
-            "labor_cost" => 0,
-            "grand_total" => 0,
-            "name" => 0,
-        );
-        $line_total_data['rate'] = $item['rate'];
-        $line_total_data['quantity'] = $item['quantity'];
-        $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->item_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-        );
 
-        $line_total_data['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->item_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-        );
-
-        $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
-
-        $line_total_data['grand_total'] = $line_total_data['line_total'];
-
-
-        return $line_total_data;
-    }
 
     public function form_data_collection(){
         $this->duplication_remove_of_request_items();

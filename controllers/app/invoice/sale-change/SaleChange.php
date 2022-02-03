@@ -516,15 +516,39 @@ class SaleChange
         $array_instance = new ArrayAction();
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $changeable_items = $challan_item_instance->get_changeable_items($this->receiver_id,$this->change_in_branch_item_ids,$this->challan_ids);
+
+        $branch_item_sizes = array();
+        if ($this->settings->item_additional_fields['size']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->change_out_branch_item_ids);
+        }
+
         foreach ($this->items as $index => $item){
             $branch_item = $array_instance->query_in_array($this->branch_items,array(
                 "branch_item_id" => $item['change_in_branch_item_id']
             ));
-            if ($branch_item){
-                if ($branch_item['stock'] < $item['change_out_flat_quantity']){
-                    $debugger->add_message("Stock out of ".$item['change_out_name']);
+
+            $size_stock_item = array();
+            if ($this->settings->item_additional_fields['size']){
+                $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
+                    "branch_item_size_id" => $item['change_out_branch_item_size_id'] ?? ''
+                ));
+            }
+
+            if ($this->settings->item_additional_fields['size']){
+                if ($size_stock_item){
+                    if ($size_stock_item['stock'] < $item['change_out_flat_quantity']){
+                        $debugger->add_message("Stock out of ".$item['change_out_name']." - ".$size_stock_item['size']);
+                    }
                 }
             }
+            else{
+                if ($branch_item){
+                    if ($branch_item['stock'] < $item['change_out_flat_quantity']){
+                        $debugger->add_message("Stock out of ".$item['change_out_name']);
+                    }
+                }
+            }
+
             
             $changeable = $array_instance->query_in_array($changeable_items,array(
                 "branch_item_id" => $item['change_in_branch_item_id'],

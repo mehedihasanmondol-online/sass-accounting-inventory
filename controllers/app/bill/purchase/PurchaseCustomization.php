@@ -64,12 +64,20 @@ class PurchaseCustomization
 
     public function form_item_data_collection(){
         $array_instance = new ArrayAction();
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_item_additional_fields_property();
         $item_unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_items = $purchase_item_instance->get_purchase_items($this->document_id);
         $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
         $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
+
+        $branch_item_sizes = array();
+        if ($setting_instance->item_additional_fields['size']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+        }
+
 
         foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
             $purchase_item = $array_instance->query_in_array($purchase_items,array(
@@ -83,6 +91,14 @@ class PurchaseCustomization
                 $stock_item = $array_instance->query_in_array($item_stocks,array(
                     "branch_item_id" => $branch_item_id
                 ));
+
+                $size_stock_item = array();
+                if ($setting_instance->item_additional_fields['size']){
+                    $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
+                        "branch_item_size_id" => $purchase_item['branch_item_size_id'] ?? ''
+                    ));
+                }
+
 
                 if ($stock_item){
                     $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$purchase_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
@@ -102,11 +118,24 @@ class PurchaseCustomization
                     );
 
                     if ($flat_quantity > $purchase_item['returnable_quantity']){
-                        throw new Exception("Too more adjustments in ".$purchase_item['name']);
+                        throw new Exception("Too more adjustments in ".$stock_item['name']);
                     }
+
+                    if ($setting_instance->item_additional_fields['size']){
+                        if ($size_stock_item['stock'] < $flat_quantity){
+                            throw new Exception("Stock out of ".$stock_item['name']." - ".$size_stock_item['size']);
+                        }
+                    }
+                    else{
+                        if ($stock_item['stock'] < $flat_quantity){
+                            throw new Exception("Stock out of ".$stock_item['name']);
+                        }
+                    }
+
+
                 }
                 else{
-                    throw new Exception("Stock item not found of ".$purchase_item['name']);
+                    throw new Exception("Stock item not found of ".$stock_item['name']);
                 }
 
             }

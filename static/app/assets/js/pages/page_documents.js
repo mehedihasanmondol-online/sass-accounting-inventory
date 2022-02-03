@@ -559,7 +559,7 @@ altair_documents  = {
     },
     items_loaded:false,
     item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false){
-        let size_switch = Models.software_setting_by_key('item_additional_fields').size;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
         Models.custom_selectize("#form_document_services .document-service-unit",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
