@@ -867,8 +867,7 @@
                         $latest_db_password = $requirement['latest_db']['db_password'];
                         $latest_connection = new PDO("mysql:host=$latest_db_host;dbname=$latest_db_name", $latest_db_user_name, $latest_db_password);
                         $latest_db_schema = $this->get_db_tables_schema($latest_connection);
-                        echo "<pre>";
-                        print_r($latest_db_schema);
+
                     } catch (PDOException $e) {
                         $return_object['errors'][] = $e->getMessage();
                     }
@@ -880,6 +879,8 @@
                         $old_db_password = $requirement['old_db']['db_password'];
                         $old_connection = new PDO("mysql:host=$old_db_host;dbname=$old_db_name", $old_db_user_name, $old_db_password);
                         $old_db_schema = $this->get_db_tables_schema($old_connection);
+                        echo "<pre>";
+                        print_r($old_db_schema);
 //                        $old_db_auto_increment_data = $this->tables_auto_increment_schema($old_db_name,$old_connection);
 
                     } catch (PDOException $e) {
@@ -900,10 +901,14 @@
                     // compare together and make expected query
                     foreach ($latest_db_schema as $latest_table_schema){
                         $table_name = $latest_table_schema['table_name'];
+
                         $filter_keys = array(
                             "table_name" => $table_name
                         );
                         $old_table_schema = $this->filter_in_array($old_db_schema,$filter_keys,false);
+                        if ($table_name == 'item_sizes'){
+                            print_r($old_table_schema);
+                        }
                         // if old table not found as current table name
                         if (!$old_table_schema){
 
