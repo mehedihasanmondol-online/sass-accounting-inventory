@@ -868,7 +868,7 @@
                         $latest_connection = new PDO("mysql:host=$latest_db_host;dbname=$latest_db_name", $latest_db_user_name, $latest_db_password);
                         $latest_db_schema = $this->get_db_tables_schema($latest_connection);
                         echo "<pre>";
-                        print_r($latest_table_schema);
+                        print_r($latest_db_schema);
                     } catch (PDOException $e) {
                         $return_object['errors'][] = $e->getMessage();
                     }
