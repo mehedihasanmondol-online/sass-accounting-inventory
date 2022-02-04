@@ -564,70 +564,6 @@ class other{
         }
         return $debugger->conclusion();
     }
-    function main_domain_database_update(){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $common = $this->common;
-        if ($common->is_main_domain()){
-            $common->connection = $common->main_domain_connection;
-            $main_db_info = array();
-            try{
-                $main_db_info = (new Connection($this->assistant->crud->connection))->db_info();
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-
-            $schema_update_db_info = new latest_db_for_schema_update();
-
-            $requirement = array(
-                "old_db" => array(
-                    "db_host" => $main_db_info['db_host'],
-                    "db_name" => $main_db_info['db_name'],
-                    "db_user_name" => $main_db_info['db_user_name'],
-                    "db_password" => $main_db_info['db_password'],
-                ),
-                "latest_db" => array(
-                    "db_host" => $schema_update_db_info->db_host,
-                    "db_name" => $schema_update_db_info->db_name,
-                    "db_user_name" => $schema_update_db_info->db_user_name,
-                    "db_password" => $schema_update_db_info->db_password,
-                ),
-            );
-            echo "<pre>";
-            print_r($requirement);
-
-
-
-            try {
-
-                $db_host = $requirement['latest_db']['db_host'];
-                $db_name = $requirement['latest_db']['db_name'];
-                $db_user_name = $requirement['latest_db']['db_user_name'];;
-                $db_password = $requirement['latest_db']['db_password'];;
-                $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-
-            } catch (PDOException $e) {
-                $return_object['errors'][] = "Online localhost database connection error";
-                $return_object['messages'][] = "Upload localhost database";
-            }
-            $update_db = $common->db_schema_update($requirement);
-            $return_object['messages'] = array_merge($update_db['messages'],$return_object['messages']);
-            $return_object['errors'] = array_merge($update_db['errors'],$return_object['errors']);
-
-        }
-        else{
-            $return_object['errors'][] = "This option is only for main domain.";
-        }
-        if (!$common->error_in_object($return_object)){
-            $return_object['status'] = 1;
-            $return_object['messages'][] = "Done";
-        }
-        return $return_object;
-
-    }
     function accounts_requirement_backup(){
         return (new ExportAccountsRequirement())->export()->conclusion();
     }
@@ -1065,7 +1001,67 @@ class other{
         return $return_object;
 
     }
+    function main_domain_database_update(){
+        $return_object = array(
+            "status" => 0,
+            "errors" => array(),
+            "messages" => array()
+        );
+        $common = $this->common;
+        if ($common->is_main_domain()){
+            $common->connection = $common->main_domain_connection;
+            $main_db_info = array();
+            try{
+                $main_db_info = $common->db_info();
+            }catch (Exception $exception){
+                $return_object['errors'][] = $exception->getMessage();
+            }
+            $schema_update_db_info = new latest_db_for_schema_update();
 
+            $requirement = array(
+                "old_db" => array(
+                    "db_host" => $main_db_info['db_host'],
+                    "db_name" => $main_db_info['db_name'],
+                    "db_user_name" => $main_db_info['db_user_name'],
+                    "db_password" => $main_db_info['db_password'],
+                ),
+                "latest_db" => array(
+                    "db_host" => $schema_update_db_info->db_host,
+                    "db_name" => $schema_update_db_info->db_name,
+                    "db_user_name" => $schema_update_db_info->db_user_name,
+                    "db_password" => $schema_update_db_info->db_password,
+                ),
+            );
+
+
+
+            try {
+
+                $db_host = $requirement['latest_db']['db_host'];
+                $db_name = $requirement['latest_db']['db_name'];
+                $db_user_name = $requirement['latest_db']['db_user_name'];;
+                $db_password = $requirement['latest_db']['db_password'];;
+                $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
+
+            } catch (PDOException $e) {
+                $return_object['errors'][] = "Online localhost database connection error";
+                $return_object['messages'][] = "Upload localhost database";
+            }
+            $update_db = $common->db_schema_update($requirement);
+            $return_object['messages'] = array_merge($update_db['messages'],$return_object['messages']);
+            $return_object['errors'] = array_merge($update_db['errors'],$return_object['errors']);
+
+        }
+        else{
+            $return_object['errors'][] = "This option is only for main domain.";
+        }
+        if (!$common->error_in_object($return_object)){
+            $return_object['status'] = 1;
+            $return_object['messages'][] = "Done";
+        }
+        return $return_object;
+
+    }
 
     function logout(){
 
