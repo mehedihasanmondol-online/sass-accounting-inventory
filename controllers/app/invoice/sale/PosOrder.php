@@ -118,41 +118,50 @@ class PosOrder
             else{
                 $this->form_data_collection();
 
-                $sale = $this->add_sale();
-                if ($sale->status){
-                    $debugger->data = $sale->data;
+                new MysqlTransaction(function ($transaction) use(&$debugger){
 
-                    $payment = $this->add_payment();
+                    $sale = $this->add_sale();
+                    if ($sale->status){
+                        $debugger->data = $sale->data;
 
-                    if (!$payment->status){
-                        $debugger->merge_issues_from_other($payment);
-                    }
-                    else{
-                        $delivery = $this->add_delivery();
-                        if (!$delivery->status){
-                            $debugger->merge_issues_from_other($delivery);
+                        $payment = $this->add_payment();
+
+                        if (!$payment->status){
+                            $debugger->merge_issues_from_other($payment);
                         }
                         else{
-                            $delivery->add_property('stock_updates',$delivery->stock_updates);
-                        }
+                            $delivery = $this->add_delivery();
+                            if (!$delivery->status){
+                                $debugger->merge_issues_from_other($delivery);
+                            }
+                            else{
+                                $delivery->add_property('stock_updates',$delivery->stock_updates);
+                            }
 
-                        $_REQUEST['value'] = $this->bank_id;
-                        $_REQUEST['type'] = 'software_payment_method';
+                            $_REQUEST['value'] = $this->bank_id;
+                            $_REQUEST['type'] = 'software_payment_method';
 
-                        $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request();
-                        if (!$setting_update->status){
-                            $debugger->merge_issues_from_other($setting_update);
+                            $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request();
+                            if (!$setting_update->status){
+                                $debugger->merge_issues_from_other($setting_update);
+                            }
                         }
                     }
-                }
-                else{
-                    $debugger->merge_issues_from_other($sale);
-                }
+                    else{
+                        $debugger->merge_issues_from_other($sale);
+                    }
 
-                if (!$debugger->issue_found()){
-                    $debugger->status = 1;
-                    $debugger->add_message('Order done');
-                }
+                    if (!$debugger->issue_found()){
+                        $debugger->status = 1;
+                        $transaction->status = 1;
+                        $debugger->add_message('Order done');
+                    }
+
+
+                },function ($transaction) use(&$debugger){
+                    $debugger->add_error($transaction->error);
+                },$this->assistant->crud->connection);
+
             }
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
