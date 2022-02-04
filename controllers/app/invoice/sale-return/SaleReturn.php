@@ -462,12 +462,16 @@ class SaleReturn
         $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
 
         $item_account_id = $element_map_instance->get_element_account_id(8,$elements_map);
+        $inventory_value_account_id = $element_map_instance->get_element_account_id(105,$elements_map);
         $policy_reduce_account_id = $element_map_instance->get_element_account_id(10,$elements_map);
         $round_account_id = $element_map_instance->get_element_account_id(12,$elements_map);
 
         foreach ($this->items as $item){
             //item amount account entry
             $accounts_manager_instance->add_registry($item_account_id,8,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
+            //item inventory value account entry
+            $accounts_manager_instance->add_registry($inventory_value_account_id,105,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
+
         }
 
         /// policy reduce account entry

@@ -14,7 +14,7 @@ class DelivleryChallanOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("Item",80);
+            $this->add_element("Inventory value",80);
             $this->add_element("Purchase price",73);
 
         }

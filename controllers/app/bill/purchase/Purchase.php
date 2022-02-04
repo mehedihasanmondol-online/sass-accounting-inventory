@@ -484,6 +484,7 @@ class Purchase
         $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
 
         $item_account_id = $element_map_instance->get_element_account_id(26,$elements_map);
+        $inventory_value_account_id = $element_map_instance->get_element_account_id(101,$elements_map);
 
         $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
         $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
@@ -494,6 +495,9 @@ class Purchase
         foreach ($this->items as $item){
             // item account entry
             $accounts_manager_instance->add_registry($item_account_id,26,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+
+            //inventory value
+            $accounts_manager_instance->add_registry($inventory_value_account_id,101,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
             // vat
             $accounts_manager_instance->add_registry($vat_account_id,25,$this->receiver_id,$item['vat'],"Purchase item vat ".$item['name'],$item['branch_item_id']);
         }

@@ -618,6 +618,9 @@ class SaleChange
 
         $change_in_item_account_id = $element_map_instance->get_element_account_id(13,$elements_map);
         $change_out_item_account_id = $element_map_instance->get_element_account_id(15,$elements_map);
+        $change_in_inventory_account_id = $element_map_instance->get_element_account_id(103,$elements_map);
+        $change_out_inventory_account_id = $element_map_instance->get_element_account_id(104,$elements_map);
+
         $payment_round_amount_account_id = $element_map_instance->get_element_account_id(19,$elements_map);
         $collection_round_amount_account_id = $element_map_instance->get_element_account_id(20,$elements_map);
 
@@ -628,6 +631,11 @@ class SaleChange
             $accounts_manager_instance->add_registry($change_in_item_account_id,13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
             // change out account entry
             $accounts_manager_instance->add_registry($change_out_item_account_id,15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            // change in inventory entry
+            $accounts_manager_instance->add_registry($change_in_inventory_account_id,103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            // change out inventory entry
+            $accounts_manager_instance->add_registry($change_out_inventory_account_id,104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+
         }
 
         if ($this->round_amount > 0){

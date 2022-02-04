@@ -18,6 +18,7 @@ class SaleReturnOption
             $this->add_element("policy reduce",10);
             $this->add_element("payment",11,'secondary_account');
             $this->add_element("round amount",12);
+            $this->add_element("Inventory value",105);
         }
         else{
             $this->add_element("stock item",9);

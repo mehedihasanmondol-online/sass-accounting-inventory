@@ -20,6 +20,7 @@ class PurchaseBillOption
             $this->add_element("item",26);
             $this->add_element("Payment",28,'secondary_account');
             $this->add_element("round amount",29);
+            $this->add_element("Inventory value",101);
         }
         else{
             $this->add_element("stock item",27);

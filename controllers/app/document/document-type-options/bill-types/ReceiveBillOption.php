@@ -13,7 +13,7 @@ class ReceiveBillOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("item",39);
+            $this->add_element("Inventory value",39);
 //            $this->add_element("round amount",41);
         }
         else{
