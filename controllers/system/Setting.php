@@ -52,8 +52,8 @@ class Setting
         );
 
         $this->invoice_optional_inputs = array(
-            "vat" => "item", // invoice,item
-            "vat_switch" => 0,
+            "vat_type" => "item", // invoice,item
+            "vat" => 0,
         );
 
     }

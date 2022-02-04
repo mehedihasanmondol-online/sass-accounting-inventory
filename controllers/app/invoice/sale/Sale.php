@@ -128,8 +128,13 @@ class Sale
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
         $sale_document = new \App\Sale\Model\SaleDocumentView();
 
-        foreach ($this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data) as $key => $value){
+        $find = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data);
+        foreach ($find as $key => $value){
             $sale_document->$key = $value;
+        }
+
+        if (!$find){
+            return array();
         }
         $sale_document->net_payable_amount = $this->assistant->number->amount($sale_document->net_payable_amount);
 

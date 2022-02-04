@@ -20,6 +20,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
     $scope.document_sub_type = 'sale';
     $scope.default_customer_id = "";
 
+
     Models.pos_resource(function () {
         $scope.$applyAsync(function () {
             $rootScope.search_bar_init = function(){
@@ -573,6 +574,14 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         if (user_selectize){
                                             user_selectize.setValue($scope.default_customer_id);
                                         }
+                                    });
+
+
+                                    /// temporary solution of pos print
+                                    var myWindow = window.open("default-pos-print.php?document_id="+response.data.document_id, "_blank", "width=400");
+                                    myWindow.print();
+                                    myWindow.addEventListener('afterprint',function () {
+                                        myWindow.close();
                                     });
 
                                     let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
