@@ -51,6 +51,14 @@ class ProfileView extends Profile {
     }
 }
 
+class ProfileWithPasswordView extends ProfileView {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->password = "profiles.password";
+    }
+}
+
 class ProfileDocumentSalePersonView {
     public $sale_person_name = "profiles.name as sale_person_name";
     public $sale_person_mobile = "profiles.mobile as sale_person_mobile";

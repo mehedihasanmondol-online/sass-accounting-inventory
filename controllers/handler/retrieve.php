@@ -246,6 +246,9 @@
         function get_default_customer(){
             return (new Customer())->get_default_customer()->conclusion();
         }
+        function password_checker(){
+            return (new Profile())->password_checker()->conclusion();
+        }
 
         function get_customer_last_chat(){
             return (new CustomerConversation())->customer_last_chat(array(

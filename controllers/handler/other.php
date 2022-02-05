@@ -1285,10 +1285,6 @@ class other{
         }
 
 
-
-
-
-
         return $result;
     }
 

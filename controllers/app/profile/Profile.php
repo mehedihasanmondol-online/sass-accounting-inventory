@@ -33,6 +33,7 @@ class Profile
     }
     public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
+
         $sql = "
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
@@ -44,6 +45,23 @@ class Profile
         }
         return true;
     }
+
+    public function update_properties_with_password($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileWithPasswordView());
+
+        $sql = "
+        where profiles.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("profiles",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        return true;
+    }
+
+
 
 
     public function create($id_type_name){
@@ -73,6 +91,42 @@ class Profile
             )
         ));
 
+    }
+
+    function password_checker(){
+        $debugger = new Debugger();
+        $password = $_REQUEST['password'] ?? '';
+        $reason = $_REQUEST['reason'] ?? '';
+        try{
+            $validation_instance = new DataValidator();
+            $rules = [
+                'password'                  => 'required',
+                'reason'                 => 'required',
+            ];
+
+            $validation = $validation_instance->validate($rules);
+            if (!$validation->status){
+                $debugger->messages = $validation->messages;
+            }
+            else{
+                $this->update_properties_with_password($this->assistant->client->logged_user_id());
+
+                $md5_password = md5($password);
+                $logged_password = $this->password;
+                if ($md5_password == $logged_password){
+                    $debugger->status = 1;
+                }
+                else{
+                    $debugger->add_message("Wrong password");
+                }
+            }
+
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
     }
 
 

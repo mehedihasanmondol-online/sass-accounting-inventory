@@ -1962,7 +1962,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             }
                                                             Models.document_delete_in_offline_by_response(Number(data.document_row_id), $rootScope);
                                                         }
-                                                    }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'"]);
+                                                    }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'","'" + $scope.doc_type + "'"]);
                                                 }
 
                                             },[],password_confirm_data);

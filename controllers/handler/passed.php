@@ -20,6 +20,9 @@
             $request_instance = new PosOrder();
             return $request_instance->add()->conclusion();
         }
+        function add_delete_reason(){
+            return (new DeleteReason())->add()->conclusion();
+        }
 
 
         function add_customer_vendor($user_type="vendor"){
