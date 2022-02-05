@@ -210,6 +210,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         $scope.add_to_cart = function(branch_item_id,$event=null){
                             let branch_item_size_id = 0;
+
                             if ($event){
                                 $event.stopImmediatePropagation();
                                 if ($scope.size_switch){
@@ -221,6 +222,17 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                             return false;
                                         }
                                     }
+                                    else{
+                                        let cookie = Cookies.get(branch_item_id);
+
+                                        if (cookie !== undefined){
+                                            cookie = JSON.parse(cookie);
+                                            branch_item_size_id = cookie.branch_item_size_id;
+                                        }
+                                    }
+
+
+
 
                                 }
                             }
@@ -240,7 +252,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             let before_quantity = item.quantity;
                             let net_quantity = Number(before_quantity)-1;
                             if(net_quantity > 0 ){
-                                Models.add_to_cart($rootScope,$scope, branch_item_id,net_quantity,true);
+                                Models.add_to_cart($rootScope,$scope, branch_item_id,net_quantity,true,null,item.branch_item_size_id);
                             }
                             else{
                                 $scope.delete_cart_item(index,branch_item_id);
