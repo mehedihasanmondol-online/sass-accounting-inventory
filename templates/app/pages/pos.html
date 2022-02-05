@@ -221,7 +221,7 @@
                                     </div>
                                 </div>
                                 <div class="uk-grid" data-uk-grid-margin="">
-                                    <div class="uk-width-medium-1-2">
+                                    <div class="uk-width-medium-1-3">
                                         <div class="sub-heading" ng-if="item.bonus_price > 0">
                                             <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
                                             <span class="uk-display-block ">
@@ -237,13 +237,22 @@
                                             <span class="uk-badge uk-badge-notification" ng-if="item.bonus_quantity == 0">Buy 1 save ((item.bonus_amount)) ((currency))</span>
                                         </div>
                                     </div>
-                                    <div class="uk-width-medium-1-2">
+                                    <div class="uk-width-medium-1-3">
                                         <div class="uk-text-muted uk-text-small uk-margin-bottom">
                                             <span>((item.model_number))</span>
                                             <span ng-if="item.model_number != '' && item.brand != ''"> - </span>
                                             <span>((item.brand))</span>
                                         </div>
                                     </div>
+                                    <div class="uk-width-medium-1-3" ng-if="software_info.item_additional_fields.size" ng-init="size_selectize_init()">
+                                        <div class="uk-margin-left" data-uk-tooltip="" title="Size">
+                                            <select class="size-selectize" data-default-value="((item.sizes[0].branch_item_size_id))">
+                                                <option value="">Size</option>
+                                                <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
                                 </div>
 
 
