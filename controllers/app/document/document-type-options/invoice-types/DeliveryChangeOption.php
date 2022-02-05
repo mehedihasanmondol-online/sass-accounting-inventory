@@ -19,10 +19,10 @@ class DeliveryChangeOption
             $this->add_element("collection",18,'secondary_account');
             $this->add_element("payment round amount",19);
             $this->add_element("collection round amount",20);
-            $this->add_element("Purchase price",74);
+            $this->add_element("Purchase price or change out inventory value",74);
 
             $this->add_element("change in inventory value",103);
-            $this->add_element("change out inventory value",104);
+//            $this->add_element("change out inventory value",104);
         }
         else{
             $this->add_element("change in stock item",14);

@@ -13,8 +13,8 @@ class DamageOutOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("Inventory value",42);
-            $this->add_element("Purchase price",70);
+//            $this->add_element("Inventory value",42);
+            $this->add_element("Purchase price or inventory value",70);
         }
         else{
             $this->add_element("stock item",43);
