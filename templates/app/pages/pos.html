@@ -6,7 +6,7 @@
                     <div class="md-top-bar-actions-left cart-actions">
                         <div class="procceed-buttons  uk-display-inline-block ((cart.length | if : '' : '' : 'uk-hidden')) ">
                             <button type="button" class="md-btn md-btn-success pos-payment-button" data-ng-click="submit($event)">Payment</button>
-                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
+                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'right-top'}">
                                 <i class="material-icons md-icon" data-uk-tooltip="" title="Payment method">more_vert</i>
                                 <div class="uk-dropdown" >
                                     <ul class="uk-nav uk-nav-dropdown">
@@ -18,58 +18,6 @@
                                         </li>
 
                                     </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div ng-if="user_chooser" class="add-cart-user md-fab uk-display-inline-block uk-margin-left  uk-button-dropdown" data-uk-dropdown="{pos:'top-left',mode:'click'}">
-                            <span data-uk-tooltip="" title="Customer selector"><i class="material-icons" >person_add</i></span>
-                            <div class="uk-dropdown" ng-init="cart_user_search()">
-                                <div class="uk-grid">
-                                    <div class="uk-width-medium-1-1">
-                                        <h5>User chooser</h5>
-                                        <select class="cart-user-search" name="pos_user">
-                                            <option value="">Search user</option>
-                                        </select>
-
-                                        <div class="user-info"></div>
-
-                                        <div class="new-user-form uk-hidden">
-                                            <div class="uk-grid " data-uk-grid-margin  >
-                                                <div class="uk-width-medium-10-10">
-                                                    <div class="md-card user_content">
-                                                        <h4 class="heading_c uk-margin-bottom ">New customer</h4>
-                                                        <div class="uk-grid" data-uk-grid-margin>
-                                                            <div class="uk-width-large-1-1 parsley-row">
-                                                                <div class="uk-grid "  data-uk-grid-margin>
-                                                                    <div class="uk-width-medium-1-1 parsley-row">
-                                                                        <label>Name</label>
-                                                                        <input class="md-input" type="text" name="name">
-                                                                    </div>
-                                                                    <div class="uk-width-medium-1-1">
-                                                                        <label for="mobile">Mobile</label>
-                                                                        <input class="md-input" type="text" name="mobile" id="mobile" >
-                                                                    </div>
-
-                                                                    <div class="uk-width-medium-1-1">
-                                                                        <label>Address</label>
-                                                                        <textarea class="md-input" name="address_line_1"></textarea>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="uk-grid">
-                                                            <div class="uk-width-large-1-2">
-                                                                <button type="button" class="md-btn md-btn-success user-save">Save</button>
-                                                                <button type="button" class="md-btn md-btn-info user-cancel">Cancel</button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
                                 </div>
                             </div>
                         </div>
@@ -503,6 +451,41 @@
             <select class="user-selector" name="receiver_id">
                 <option value="">Customer</option>
             </select>
+        </div>
+
+        <div class="uk-width-medium-1-1 new-user-form uk-hidden">
+            <div class="uk-grid " data-uk-grid-margin  >
+                <div class="uk-width-medium-10-10">
+                    <div class="md-card user_content">
+                        <h4 class="heading_c uk-margin-bottom ">New customer</h4>
+                        <div class="uk-grid" data-uk-grid-margin>
+                            <div class="uk-width-medium-1-1 parsley-row">
+                                <div class="uk-grid "  data-uk-grid-margin>
+                                    <div class="uk-width-medium-1-1 parsley-row">
+                                        <label>Name</label>
+                                        <input class="md-input" type="text" name="name">
+                                    </div>
+                                    <div class="uk-width-medium-1-1">
+                                        <label for="mobile">Mobile</label>
+                                        <input class="md-input" type="text" name="mobile" id="mobile" >
+                                    </div>
+
+                                    <div class="uk-width-medium-1-1">
+                                        <label>Address</label>
+                                        <input class="md-input" name="address_line_1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="uk-grid">
+                            <div class="uk-width-medium-1-1">
+                                <button type="button" class="md-btn md-btn-success user-save">Save</button>
+                                <button type="button" class="md-btn md-btn-info user-cancel">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
 

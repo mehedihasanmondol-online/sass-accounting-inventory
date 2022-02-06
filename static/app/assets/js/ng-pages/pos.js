@@ -61,6 +61,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 user_type:'customer',
                                 element:".user-selector",
                                 shortcut_tooltip:false,
+                                create:true,
                                 onInitialize:function (instance) {
                                     if (response.data.user_id !== undefined){
                                         response.data.label = response.data.name;
@@ -68,6 +69,39 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         instance.addOption(response.data);
                                         instance.setValue(response.data.user_id);
                                     }
+
+                                    $(".procceed-buttons .uk-button-dropdown").on("show.uk.dropdown",function (e) {
+                                        setTimeout(function () {
+                                            altair_uikit.reinitialize_grid_margin();
+                                        });
+
+
+
+                                    });
+
+
+                                },
+                                onChange:function (value,instance) {
+
+                                    let button_dropdown = $(instance.$input).closest('.uk-button-dropdown');
+                                    let list = Models.get_list_from_selectize(instance);
+                                    let user_info = Models.filter_in_array(list,{user_id:value});
+
+                                    if(!user_info){
+                                        if (value !== ""){
+
+                                            let user_form = $(instance.$input).closest('.payment-form').find(".new-user-form");
+                                            user_form.removeClass("uk-hidden");
+                                            let name_field = user_form.find("[name='name']");
+                                            name_field.val(value);
+                                            Models.update_inputs();
+                                            name_field.focus();
+                                            UIkit.dropdown(button_dropdown).hide();
+                                            UIkit.dropdown(button_dropdown).show();
+                                        }
+
+                                    }
+
 
                                 }
 
@@ -454,6 +488,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         });
 
 
+
+
                         $("#page_content").on("click",".cart .discount-type button",function (e) {
                             $scope.$applyAsync(function () {
                                 $scope.calculate();
@@ -650,6 +686,83 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             Models.cart_items_columns_manage();
                         });
 
+                        $("#page_content").on("click",".user-save",function (e) {
+                            let user_type = "customer";
+                            if ($scope.doc_type === "bill"){
+                                user_type = "vendor";
+                            }
+                            e.stopImmediatePropagation();
+                            let user_form = $(this).closest(".new-user-form");
+                            let name_field = user_form.find("[name='name']");
+                            let mobile_field = user_form.find("[name='mobile']");
+                            let address_line_1_field = user_form.find("[name='address_line_1']");
+                            let name = name_field.val();
+                            let mobile = mobile_field.val();
+                            let address_line_1 = address_line_1_field.val();
+                            let other = {
+                                data:{
+                                    name:name,
+                                    email:'',
+                                    company_name:name,
+                                    mobile:mobile,
+                                    address_line_1:address_line_1,
+                                    contact_person:name,
+                                    active:1,
+                                    from_pos:1
+                                }
+                            };
+
+
+                            $scope.rootScope = $rootScope;
+                            Models.request_sender($http,"post","add_customer_vendor",function (data) {
+                                if (data.status){
+                                    let member_id = data.member_id;
+                                    let other = {
+
+                                    };
+                                    Models.request_sender($http,"get","customer_vendor_info",function (data) {
+                                        if (data.user_id !== undefined) {
+                                            let user_selectize = user_form.closest('.payment-form').find(".user-selector").get(0).selectize;
+                                            let user_name = data.name;
+                                            data.label = user_name;
+                                            data.value = data.user_id;
+                                            user_selectize.removeOption(user_name);
+                                            user_selectize.addOption(data);
+                                            user_selectize.setValue(data.user_id);
+                                            name_field.val("");
+                                            mobile_field.val("");
+                                            address_line_1_field.val("");
+                                            user_form.addClass("uk-hidden");
+                                            let button_dropdown = $(user_selectize.$input).closest('.uk-button-dropdown');
+                                            UIkit.dropdown(button_dropdown).hide();
+                                            UIkit.dropdown(button_dropdown).show();
+                                        }
+                                        else{
+                                            Models.notify("user info not found");
+                                        }
+                                    },["'"+member_id+"'",true]);
+                                }
+
+                                // console.log(data);
+                            },["'"+user_type+"'"],other,$scope);
+                        });
+
+                        $("#page_content").on("click",".user-cancel",function () {
+                            let user_form = $(this).closest(".new-user-form");
+                            let user_selectize = user_form.closest('.payment-form').find(".user-selector").get(0).selectize;
+                            let options = Models.get_list_from_selectize(user_selectize);
+                            user_selectize.setValue($scope.default_customer_id);
+                            $(".user-info").html("");
+                            for (let item of options){
+                                let user_id = item.user_id;
+                                let value = item.value;
+                                if (user_id === undefined){
+                                    user_selectize.removeOption(value);
+                                }
+                            }
+                            user_form.addClass("uk-hidden");
+                        });
+
                         //
 
                         $(document).pos({
@@ -809,6 +922,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         });
                     });
+
 
 
                 });
