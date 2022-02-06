@@ -152,7 +152,7 @@
                             <div class="details" ng-if="software_info.item_additional_fields.size" ng-init="size_selectize_init()">
                                 <div class="uk-input-group">
                                     <div class="uk-margin-left" data-uk-tooltip="" title="Size">
-                                        <select class="size-selectize" data-default-value="((item.sizes[0].branch_item_size_id))">
+                                        <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
                                             <option value="">Size</option>
                                             <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
                                         </select>
@@ -246,7 +246,7 @@
                                     </div>
                                     <div class="uk-width-medium-1-3" ng-if="software_info.item_additional_fields.size" ng-init="size_selectize_init()">
                                         <div class="uk-margin-right" data-uk-tooltip="" title="Size">
-                                            <select class="size-selectize" data-default-value="((item.sizes[0].branch_item_size_id))">
+                                            <select class="size-selectize" data-default-value="((item.branch_item_id | branch_item_size_id : item.sizes : cart))">
                                                 <option value="">Size</option>
                                                 <option value="((size_data.branch_item_size_id))" ng-repeat="size_data in item.sizes">((size_data.size))</option>
                                             </select>
@@ -550,14 +550,22 @@
                     <td>{{calc @index '+' 1}}. </td>
                     <td>
                         <span class="uk-text-bold">{{name}}</span>
+                        {{#if ../software_info.item_additional_fields.size}}
+                            - {{size}}
+                        {{/if}}
                     </td>
-                    <td>{{quantity}} {{unit_name}}</td>
+                    <td>{{quantity}}
+                        {{#if ../software_info.item_additional_fields.size}}
+                        {{else}}
+                        {{unit_name}}
+                        {{/if}}
+                    </td>
                 </tr>
                 {{/each}}
                 </tbody>
             </table>
             <hr class="hr">
-            Net payable amount: <span class="uk-float-right">{{net_payable_amount}} {{currency}}</span>
+            Net payable amount: <span class="uk-float-right">{{net_payable_amount}} {{software_info.currency}}</span>
 
         </div>
     </div>

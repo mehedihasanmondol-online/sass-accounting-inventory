@@ -125,7 +125,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             $timeout(function () {
                                 Models.custom_selectize(".size-selectize",{
                                     onInitialize:function () {
-                                        this.setValue($(this.$input).attr("data-default-value"));
+                                        this.setValue($(this.$input).attr("data-default-value"),"silent");
                                     },
                                     onChange:function (value) {
                                         if (value === ''){
@@ -708,7 +708,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     $scope.doc_type = "invoice";
                                     $scope.document_sub_type = "sale";
                                     Models.get_document($http,$scope,document_id,function (document) {
-                                        console.log(document);
+                                        document.software_info = Models.software_info($rootScope);
                                         if (document.document_id !== undefined){
                                             let template = $(".sale-info-template").html();
                                             if (template !== undefined){

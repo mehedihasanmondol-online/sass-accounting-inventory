@@ -438,6 +438,7 @@ app.filter('object_line_total', [function() {
 
   };
 }]);
+
 app.filter('object_exist', function() {
     return function(input, objects,key_name, result = 0,else_result='not found') {
         let item = Models.custom_filter(objects,key_name,input);
@@ -472,6 +473,22 @@ app.filter('user_tooltip', function() {
 app.filter('readable_text', function() {
     return function(input) {
         return Models.readable_text(input);
+    };
+});
+
+app.filter('branch_item_size_id', function() {
+    return function(branch_item_id,sizes,cart_items) {
+
+        let branch_item_size_id = 0;
+        let cart_item = Models.filter_in_array(cart_items,{branch_item_id:branch_item_id});
+        if (cart_item){
+            branch_item_size_id = cart_item.branch_item_size_id;
+        }
+        else if (sizes.length) {
+            branch_item_size_id = sizes[0].branch_item_size_id;
+        }
+        return branch_item_size_id;
+
     };
 });
 
