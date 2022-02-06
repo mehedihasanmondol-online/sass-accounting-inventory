@@ -153,6 +153,7 @@ class BranchItemSelectizeView {
     public $vat_amount = "items.vat_amount";
     public $default_unit_id = "items.default_unit_id";
     public $model_number = "items.model_number";
+    public $style = "items.style";
     public $brand = "brand_tag.tag as brand";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
@@ -175,6 +176,7 @@ class BranchItemPosView {
     public $vat_amount = "items.vat_amount";
     public $default_unit_id = "items.default_unit_id";
     public $model_number = "items.model_number";
+    public $style = "items.style";
     public $brand = "brand_tag.tag as brand";
     public $image = "items.image";
     public $promotion_status = "items.promotion_status";

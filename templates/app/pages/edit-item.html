@@ -29,6 +29,11 @@
                                     <label>Model number</label>
                                     <input class="md-input" type="text" name="model_number" value="((item.model_number))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.style">
+                                    <label>Style</label>
+                                    <input class="md-input" type="text" name="style" value="((item.style))">
+                                </div>
+
 
                                 <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size">
                                     <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">

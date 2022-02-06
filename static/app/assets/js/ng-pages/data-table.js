@@ -54,6 +54,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"model_number",
                                     name:"Model number"
                                 },
+                                {
+                                    label:"style",
+                                    name:"Style"
+                                },
+
 
 
                                 {
@@ -75,6 +80,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.style){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','style');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
                             if (!item_additional_fields.rack){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','rack');
                                 if (index_number !== -1){

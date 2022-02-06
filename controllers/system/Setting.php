@@ -100,6 +100,7 @@ class Setting
         $this->item_additional_fields = array(
             "model_number" => 1,
             "size" => 1,
+            "style" => 1,
             "rack" => 1,
             "parts_number" => 1,
             "country_of_origin" => 1

@@ -12,8 +12,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
-        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','model_number'],
-        defaultSearchField:['label','group_name','category_name','model_number'],
+        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','model_number','style'],
+        defaultSearchField:['label','group_name','category_name','model_number','style'],
         onChange:function () {
 
         },
@@ -272,6 +272,13 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                             model_number_string = " - ("+escape(data.model_number)+")";
                         }
                     }
+
+                    if (item_additional_fields.style){
+                        if (data.style !== ""){
+                            model_number_string = " - ("+escape(data.style)+")";
+                        }
+                    }
+
                     if (item_additional_fields.parts_number) {
                         if (data.parts_number !== "") {
                             model_number_string = " - (" + escape(data.parts_number) + ")";
@@ -290,6 +297,12 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                             model_number_string = " - ("+escape(data.model_number)+")";
                         }
                     }
+                    if (item_additional_fields.style){
+                        if (data.style !== ""){
+                            model_number_string = " - ("+escape(data.style)+")";
+                        }
+                    }
+
                     if (item_additional_fields.parts_number) {
                         if (data.parts_number !== "") {
                             model_number_string = " - (" + escape(data.parts_number) + ")";

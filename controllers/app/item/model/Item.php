@@ -43,6 +43,7 @@ trait ItemTrait
     public $promotion_category = "";
     public $member_id = "";
     public $country_of_origin = "";
+    public $style = "";
 
 }
 
@@ -99,6 +100,7 @@ class ItemView {
         $this->member_id = "items.member_id";
         $this->active = "items.active";
         $this->country_of_origin = "items.country_of_origin";
+        $this->style = "items.style";
 
     }
 }
@@ -114,6 +116,7 @@ class ItemSelectizeView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->style = "items.style";
     }
 }
 
@@ -136,6 +139,7 @@ class ItemStockValueView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->style = "items.style";
     }
 }
 
@@ -158,6 +162,7 @@ class ItemSizeStockValueView extends Item{
         $this->name = "items.name";
         $this->code = "items.code as item_code";
         $this->model_number = "items.model_number";
+        $this->style = "items.style";
     }
 }
 
@@ -172,6 +177,7 @@ class ItemDataTableView {
         $this->name = "items.name";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->style = "items.style";
 
     }
 }
@@ -186,6 +192,7 @@ class ItemDataTableEnrolmentView {
         $this->name = "items.name";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
+        $this->style = "items.style";
 
     }
 }

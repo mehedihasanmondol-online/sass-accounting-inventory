@@ -132,6 +132,7 @@ class SaleActualReportView extends SaleItem {
     public $receiver_address = "customers.address as receiver_address";
     public $sale_person_name = "sale_person_profile.name as sale_person_name";
     public $model_number = "items.model_number";
+    public $style = "items.style";
     public $item_name = "items.name as item_name";
     public $item_id = "items.item_id";
     public $default_unit_name = "item_units.unit_name as default_unit_name";

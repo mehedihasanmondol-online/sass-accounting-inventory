@@ -112,6 +112,7 @@
                                 <th class="" ng-if="item_additional_fields.size">Size</th>
                                 <th class="">Brand</th>
                                 <th ng-if="item_additional_fields.model_number">Model</th>
+                                <th ng-if="item_additional_fields.style">Style</th>
                                 <th ng-if="item_additional_fields.parts_number">Parts No.</th>
                                 <th>Category</th>
 
@@ -126,6 +127,7 @@
                                 <td ng-if="item_additional_fields.size">((row.size))</td>
                                 <td>((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.style">((row.style))</td>
                                 <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
                                 <td>((row.category_name))</td>
 

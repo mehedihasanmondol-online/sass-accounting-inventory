@@ -580,6 +580,10 @@ class Item
             if ($this->is_barcode_exist()){
                 $debugger_instance->add_message("Barcode exist");
             }
+            if ($this->is_style_exist()){
+                $debugger_instance->add_message("Style exist");
+            }
+
             if ($this->is_code_exist()){
                 $debugger_instance->add_message("Item Code exist");
             }
@@ -680,6 +684,10 @@ class Item
             if ($this->is_model_number_exist()){
                 $debugger_instance->add_message("Model number exist");
             }
+            if ($this->is_style_exist()){
+                $debugger_instance->add_message("Style exist");
+            }
+
             $image_upload = $this->save_images();
             if (!$image_upload->status){
                 $debugger_instance->merge_issues_from_other($image_upload);
@@ -902,6 +910,7 @@ class Item
             'group_id' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
+            'style' => 'required',
             'rack_id' => 'required',
             'sizes' => 'required',
         ];
@@ -918,6 +927,10 @@ class Item
         if (!$this->item_additional_fields['size']) {
             unset($rules['sizes']);
         }
+        if (!$this->item_additional_fields['style']) {
+            unset($rules['style']);
+        }
+
 
 
 
@@ -954,6 +967,26 @@ class Item
         return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
 
     }
+    public function is_style_exist(){
+        if (!$this->code){
+            return false;
+        }
+        $sql = " where style = :style and active != :active ";
+
+        $sql_data = array(
+            ":style" => $this->style,
+            ":active" => 2,
+        );
+
+        /// editable is true code will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+
     public function is_model_number_exist(){
         if (!$this->model_number){
             return false;
@@ -1014,6 +1047,7 @@ class Item
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;
+        $this->style = $_REQUEST['style'] ?? $this->style;
         $this->bangla_item_name = $_REQUEST['bangla_item_name'] ?? $this->bangla_item_name;
         $this->vat_amount = $_REQUEST['vat'] ?? $this->vat_amount;
         $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;
