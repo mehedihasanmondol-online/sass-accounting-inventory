@@ -19,6 +19,16 @@ class OpeningBalanceSheetMaker extends BranchItem
         "unit_id" => "string"
     );
 
+    public function __construct($connection = null)
+    {
+        parent::__construct($connection);
+        if($this->settings->item_additional_fields['size']){
+            $this->headers['size'] = "string";
+            $this->headers['branch_item_size_id'] = "string";
+        }
+
+    }
+
     public function make_sheet(){
 
         $debugger = new Debugger();

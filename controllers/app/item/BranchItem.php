@@ -119,9 +119,20 @@ class BranchItem
 
 
     public function get_export_branch_items($branch_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());
+        if ($this->settings->item_additional_fields['size']) {
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeExportView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());
+        }
+
         $sql = "left join items on items.item_id = branch_items.item_id 
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
         where branch_items.branch_id = :branch_id and branch_items.active = :assign and items.active = :active ";
         $data = array(
             ":branch_id" => $branch_id,
