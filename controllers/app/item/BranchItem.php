@@ -559,6 +559,7 @@ class BranchItem
         $increment_instance->time = $this->time;
         $increment_instance->quantity = $this->quantity;
         $increment_instance->flat_quantity = $this->flat_quantity;
+        $increment_instance->document_id = $this->document_id;
         $increment_instance->create();
     }
 

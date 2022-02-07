@@ -189,9 +189,14 @@
             $request_instance = new Item();
             return $request_instance->add()->conclusion();
         }
+
         public function payment(){
             return (new Payment())->add()->conclusion();
         }
+        public function bank_balance_increment(){
+            return (new BankCashBalanceIncrement())->balance_increment()->conclusion();
+        }
+
 
 
 

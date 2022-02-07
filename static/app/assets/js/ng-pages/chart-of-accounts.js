@@ -8,6 +8,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                 if (Models.permission_of_part('chart_of_accounts_settings',$rootScope)){
                     $scope.settings_switch = 1;
                 }
+                $scope.logged_user_type = Models.logged_user_type($rootScope);
                 if ($scope.business_type_id !== undefined){
                     $("#page_content").on("click",".add-new-account-button",function (e) {
                         e.preventDefault();

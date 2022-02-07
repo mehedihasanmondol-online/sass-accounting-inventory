@@ -613,6 +613,24 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Bank cashes";
                             $scope.collection_name = "bank_cashes";
                             $scope.columnDefs = [
+                                {
+                                    targets:3,
+                                    render:function (data) {
+                                        let html = $(".bank-cash-new-amount-template").html();
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:4,
+                                    render:function (data) {
+                                        let html = $(".bank-cash-new-balance-button-template").html();
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
 
 
                             ];
@@ -631,6 +649,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"time",
                                     name:"Time"
                                 },
+                                {
+                                    label:null,
+                                    name:"New amount"
+                                },
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
 
                             ];
                         }
@@ -1450,47 +1477,34 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         $(".dataTables_filter [type='search']").attr("placeholder", "Search...");
                                     },500);
 
-                                    if (page_name === 'warehouse-items'){
-                                        let template = $(".ware-house-template").html();
-                                        if (template !== undefined){
-                                            $(".dt_colVis_buttons").append(template);
-                                            Models.custom_selectize(".ware-house-selectize",{
-                                                onInitialize:function () {
-                                                    let instance = this;
-                                                    Models.request_sender($http,"get","ware_houses",function (response) {
-                                                        if (response.find_data !== undefined){
-                                                            let i = 0;
-                                                            for(let item of response.find_data){
-                                                                instance.addOption({
-                                                                    label:item.name,
-                                                                    value:item.user_id
-                                                                });
+                                    if(page_name === 'bank-cashes'){
+                                        let button_template = $(".bank-cash-display-template").html();
+                                        $(".dt_colVis_buttons .btn-group").append(button_template);
 
-                                                                if ($routeParams.ware_house_id === undefined){
-                                                                    if(!i){
-                                                                        instance.setValue(item.user_id,"silent");
-                                                                    }
-                                                                }
-                                                                else{
-                                                                    instance.setValue($routeParams.ware_house_id,"silent");
-                                                                }
-
-                                                                i++;
-                                                            }
-                                                        }
-                                                    })
-                                                },
-                                                onChange:function (value) {
-                                                    if (value !== ''){
-                                                        $scope.$apply(function () {
-                                                            $location.path("/warehouse-items/"+value);
-                                                        });
-
-                                                    }
-                                                }
-                                            });
+                                        let columns_numbers = [3,4];
+                                        function columns_visible(){
+                                            for(let column_number of columns_numbers){
+                                                table.column(column_number).visible(true);
+                                            }
                                         }
+                                        function columns_disable(){
+                                            for(let column_number of columns_numbers){
+                                                table.column(column_number).visible(false);
+                                            }
+                                        }
+                                        columns_disable();
+                                        $("#page_content").on("click",".view-mode",function () {
+                                            columns_disable();
+                                        });
+                                        $("#page_content").on("click",".input-mode",function () {
+                                            columns_visible();
+                                        });
+
+
+
+
                                     }
+
                                     else if(page_name === 'items'){
                                         let button_template = $(".export-branch-items").html();
                                         $(".heading-addition").html(button_template);
@@ -1857,6 +1871,30 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         Models.request_sender($http,"post",request_name,function (data) {
                                             if (data.status){
                                                 Models.notify("Add to delivery center done.");
+                                                table.draw(false);
+
+                                            }
+                                        },[],other_option);
+                                    });
+
+                                });
+                                container.on("click",".bank-cash-new-balance-button",function () {
+                                    let this_tr =$(this).closest("tr");
+                                    let row = table.row( this_tr );
+                                    Models.confirm(function () {
+                                        let data = row.data();
+                                        let bank_id = data.id;
+                                        let amount = this_tr.find("[name='amount']").val();
+                                        let other_option= {
+                                            data:{
+                                                account_id:bank_id,
+                                                amount
+                                            }
+                                        };
+
+                                        Models.request_sender($http,"post",'bank_balance_increment',function (data) {
+                                            if (data.status){
+                                                Models.notify("Bank balance added");
                                                 table.draw(false);
 
                                             }

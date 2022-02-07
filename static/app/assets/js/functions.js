@@ -4030,6 +4030,12 @@ Models.list_of_add_buttons = function () {
             name:"Add item",
             label:"items"
         },
+        {
+            link:"chart-of-accounts",
+            name:"Add Bank cash",
+            label:"bank-cashes"
+        },
+
 
         {
             link:"add-item",

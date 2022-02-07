@@ -114,6 +114,9 @@ class DataTable
 
 
     }
+    public function is_column_exist($column){
+        return (new ArrayAction())->query_in_array($this->request_columns_fields,array("data" => $column));
+    }
 
     public function get_formatted_data($sql,$sql_bind_data,$columns){
         $this->recordsTotal = $this->assistant->crud->data_counter($this->table_name,$sql,$sql_bind_data);

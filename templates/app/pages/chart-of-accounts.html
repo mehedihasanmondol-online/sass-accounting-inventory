@@ -1,6 +1,8 @@
 <div id="page_content_inner" data-ng-controller="chart_of_accounts">
     <h3 class="heading_b uk-margin-bottom">
-        <a href="chart-of-accounts/settings/((data.id))" class="uk-float-right" ng-if="settings_switch"   data-uk-tooltip="" title="Chart of accounts settings" ><i class="material-icons md-icon">settings</i> </a>
+
+        <a ng-if="logged_user_type == 'system_designer'" href="chart-of-accounts/settings/((data.id))" class="uk-float-right" ng-if="settings_switch"   data-uk-tooltip="" title="Chart of accounts settings" ><i class="material-icons md-icon">settings</i> </a>
+
         Chart of accounts for ((data.name))
     </h3>
 

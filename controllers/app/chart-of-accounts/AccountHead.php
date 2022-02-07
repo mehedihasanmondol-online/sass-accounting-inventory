@@ -609,7 +609,7 @@ class AccountHead
         $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
         left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
           where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
-          accounts_heads.secondary_account_id = :secondary_account_id  and $data_table->like_sql 
+          accounts_heads.secondary_account_id = :secondary_account_id  and $data_table->like_sql group by accounts_heads.id 
          $data_table->order_sql
          ";
         $data = array(

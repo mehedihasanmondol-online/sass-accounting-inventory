@@ -9,15 +9,19 @@
 class BankCashBalanceIncrement
 {
     public $assistant;
+    public $model;
 
-    public $amount = 0;
+    use \App\BankCashIncrement\Model\BankCashIncrementTrait;
+
     public $account_id = 0;
     public $document_type_id = 6;
     public $document_type_option_id = 19;
 
+
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
+        $this->model = new App\BankCashIncrement\Model\BankCashIncrement();
     }
 
     public function update_balance_form_data_validation($update_rules=array()){
@@ -49,10 +53,15 @@ class BankCashBalanceIncrement
         return true;
     }
 
+    public function create(){
+        //save
+        $this->assistant->crud->creator("bank_cash_increments",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
     public function generate_accounts_for_balance_update(){
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),'');
-
+        $this->document_id  = $document_instance->document_id;
 
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
@@ -88,8 +97,8 @@ class BankCashBalanceIncrement
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->generate_accounts_for_balance_update();
-//                $this->update_properties($this->user_id);
-//                $debugger_instance->add_property('balance',$this->balance);
+                $this->create();
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;

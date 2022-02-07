@@ -271,10 +271,10 @@ class Item
         $data_table = new DataTable("items");
         try{
             $data_table->column_update("brand","brand_tag.tag");
-            if ($this->item_additional_fields['rack']){
+            if ($this->item_additional_fields['rack'] and $data_table->is_column_exist('rack')){
                 $data_table->column_update("rack","rack_tag.tag");
             }
-            if ($this->item_additional_fields['parts_number']) {
+            if ($this->item_additional_fields['parts_number'] and $data_table->is_column_exist('parts_number')) {
                 $data_table->column_update("part_number", "part_number_tag.tag");
             }
             $data_table->sql_generate();
@@ -300,9 +300,11 @@ class Item
         if ($enrolment_data){
             $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
         }
-         $sql .= "where  items.active != :delete and $data_table->like_sql group by items.item_id 
-         $data_table->order_sql
-         ";
+        $sql .= "where  items.active != :delete ";
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql";
+        }
+        $sql .= " group by items.item_id $data_table->order_sql ";
         $data = array(
             ":delete" => 2,
         );

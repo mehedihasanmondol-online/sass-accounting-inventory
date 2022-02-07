@@ -82,6 +82,8 @@ class AccountsManager
 
         }
 
+        $this->sources[] = "";
+
         $this->account_ids = array_unique($this->account_ids);
         $this->document_element_ids = array_unique($this->document_element_ids);
         $this->sources = array_unique($this->sources);
@@ -90,7 +92,7 @@ class AccountsManager
         $this->branch_item_sources = array_unique($this->branch_item_sources);
         $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
 
-        $this->sources[] = "";
+
 
     }
 
@@ -369,6 +371,11 @@ class AccountsManager
                             "source_id" => $source_id
                         ))){
                             $accounts_last_update_instance->add();
+                            $last_updates[] = array(
+                                "branch_id" => $branch_id,
+                                "account_id" => $account_id,
+                                "source_id" => $source_id,
+                            );
                         }
                     }
 
@@ -390,7 +397,6 @@ class AccountsManager
         $account_alternate_names = new AccountsAlternativeName();
         $assets_names = $account_alternate_names->assets_names;
         $expense_names = $account_alternate_names->expense_names;
-
         foreach ($this->account_ids as $account_id){
             $account = $array_instance->query_in_array($accounts_heads,array(
                 "id" => $account_id
@@ -400,25 +406,31 @@ class AccountsManager
                 foreach ($this->sources as $source){
                     foreach (array_unique(array($this->branch_id,"")) as $branch_id){
                         foreach ($this->transaction_methods as $transaction_method){
-                            $filter_array = array(
-                                "account_id" => $account_id,
-                                "transaction_method" => $transaction_method,
-                            );
 
-                            if ($branch_id){
-                                $filter_array['branch_id'] = $branch_id;
-                            }
-                            if ($source){
-                                $filter_array['source_id'] = $source;
-                            }
-
-                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
-
-//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+                            //policy 1
+//                            $filter_array = array(
 //                                "account_id" => $account_id,
 //                                "transaction_method" => $transaction_method,
-//                                "source_id" => $source
-//                            ),true);
+//                            );
+//
+//                            if ($branch_id){
+//                                $filter_array['branch_id'] = $branch_id;
+//                            }
+//                            if ($source){
+//                                $filter_array['source_id'] = $source;
+//                            }
+//
+//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
+
+
+                            //policy2
+
+                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+                                "account_id" => $account_id,
+                                "transaction_method" => $transaction_method,
+                                "source_id" => $source
+                            ),true);
+
 
                             $total_debit = 0;
                             $total_credit = 0;
@@ -453,6 +465,7 @@ class AccountsManager
 
                                 }
                             }
+
 
                             $accounts_last_update_instance->branch_id = $branch_id;
                             $accounts_last_update_instance->source_id = $source;
