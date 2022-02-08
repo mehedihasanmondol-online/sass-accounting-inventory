@@ -110,6 +110,7 @@ class ProfitLossReport
             $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id);
             $cost_of_goods_sold_account = $accounts_mask_instance->get_mask_account_id("cost_of_goods_sold",$get_mask_list);
             $operating_expense_account = $accounts_mask_instance->get_mask_account_id("operating_expense",$get_mask_list);
+            $operating_expense_other_account = $accounts_mask_instance->get_mask_account_id("operating_expense_other",$get_mask_list);
 
             $account_types_data = (new AccountHead($this->assistant->crud->connection))->accounts_types_data($this->settings->business_type_id);
 
@@ -118,6 +119,11 @@ class ProfitLossReport
                     $this->account_ids[] = $account['id'];
                     $account_ids_by_heads['operating_expense'][] = $account['id'];
                 }
+                if ($account['secondary_account_id'] == $operating_expense_other_account ){
+                    $this->account_ids[] = $account['id'];
+                    $account_ids_by_heads['operating_expense'][] = $account['id'];
+                }
+
 
                 if ($account['secondary_account_id'] == $cost_of_goods_sold_account ){
                     $this->account_ids[] = $account['id'];
