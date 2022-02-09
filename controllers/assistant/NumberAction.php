@@ -144,7 +144,7 @@ class NumberAction
         if ($commas > 1) {
             $commas = $commas - 1;
         }
-        return implode(' ', $words);
+        return implode(' ', $words)." only";
     }
 
     function convertNumberToWord($number){

@@ -2501,13 +2501,25 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
                 }));
 
 
-
-
             }
 
             if (!Number(data.bank_reconciliation)){
+                Models.payment_selectize($http,$rootScope,{
+                    onInitialize:function (instance) {
+                        let user_bank = Models.user_setting_by_key('payment_method',$rootScope);
+                        if (user_bank === ""){
+                            let options = Models.get_list_from_selectize(instance);
+                            if (options.length){
+                                instance.setValue(options[0].value);
+                            }
+                        }
+                        else{
+                            instance.setValue(user_bank);
+                        }
+                    }
+                });
 
-                Models.payment_selectize($http,$rootScope);
+
 
             }
         }
@@ -2561,8 +2573,8 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
 
             $scope.rootScope = $rootScope;
             Models.request_sender($http,"post","payment",function (data) {
-                console.log(data);
                 if (data.status){
+                    $rootScope.basic_info.user_settings.payment_method = data.bank_id;
                     if ($scope.public_view){
                         altair_documents.open_document($http,$scope,document_id);
                     }

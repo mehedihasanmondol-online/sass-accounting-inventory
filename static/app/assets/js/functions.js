@@ -1974,6 +1974,7 @@ Models.user_setting_by_key = function(key,$rootScope){
     let setting = null;
     if ($rootScope.basic_info !== undefined){
         let user_settings = $rootScope.basic_info.user_settings;
+
         if (user_settings !== undefined){
             let estimate_setting = user_settings[key];
             if (estimate_setting !== undefined){

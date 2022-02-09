@@ -290,7 +290,7 @@ class Setting
 
         return $debugger;
     }
-    public function update_from_request(){
+    public function update_from_request($by_user=false){
         $debugger_instance = new Debugger();
         try{
             //প্রথমে  validation করতে হবে। step 1
@@ -304,8 +304,16 @@ class Setting
 
             // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
             // Default value দিয়ে দিলাম
+            $user_id = "";
+            $device = "";
+            $type_option = "";
+            if ($by_user){
+                $user_id = $this->assistant->client->logged_user_id();
+                $device = $this->assistant->client->logged_user_device();
+                $type_option = 'controller';
+            }
 
-            $this->update_properties($_REQUEST['type'] ?? $this->type,"","","");
+            $this->update_properties($_REQUEST['type'] ?? $this->type,$type_option,$user_id,$device);
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();

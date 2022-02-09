@@ -79,6 +79,7 @@ class AppRenderRequirement
         $this->document_types = $document_instance->document_types;
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
+        $this->user_settings = (new SettingsByProfile($this->assistant->crud->connection))->settings_by_controller()->data;
 
         $this->branches = $branch_instance->all_type_branches()->data;
 

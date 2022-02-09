@@ -283,7 +283,11 @@
                             <th>Brand</th>
                             <th class="">Rate</th>
                             {{#ifCond document_type '==' '1'}}
-                            <th class="">QTY+Bonus</th>
+                            <th class="">QTY
+                                {{#ifCond bonus_total '>' 0}}
+                                +Bonus
+                                {{/ifCond}}
+                            </th>
                             {{/ifCond}}
                             {{#ifCond document_type '==' '2'}}
                             <th class="">QTY</th>
@@ -319,7 +323,10 @@
                             <td>{{brand}} </td>
                             <td>{{rate}} </td>
                             {{#ifCond ../document_type '==' '1'}}
-                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                            <td>{{quantity}}
+                                {{#ifCond selected_unit_bonus_quantity '>' '0'}}
+                                + {{selected_unit_bonus_quantity}}
+                                {{/ifCond}}
                                 {{#if ../software_info.item_additional_fields.size}} {{else}}{{unit_name}}{{/if}}
                             </td>
                             {{/ifCond}}

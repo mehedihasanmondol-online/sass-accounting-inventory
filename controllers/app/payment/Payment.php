@@ -506,6 +506,21 @@ class Payment
         $message_instance->execution();
     }
 
+    public function update_user_default_payment_method(){
+        $debugger = new Debugger();
+        $_REQUEST['value'] = $this->bank_id;
+        $_REQUEST['type'] = 'software_payment_method';
+
+        $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request(true);
+        if (!$setting_update->status){
+            $debugger->merge_issues_from_other($setting_update);
+        }
+        else{
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -558,6 +573,7 @@ class Payment
 
 
                 $debugger_instance->add_property("document_id",$this->document_id_of);
+                $debugger_instance->add_property("bank_id",$this->bank_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
@@ -572,6 +588,10 @@ class Payment
 
         if ($debugger_instance->status){
             try{
+                $update_method = $this->update_user_default_payment_method();
+                if (!$update_method->status){
+                    $debugger_instance->merge_issues_from_other($update_method);
+                }
                 $this->send_push_pull_message();
             }catch (Exception $exception){}
 
