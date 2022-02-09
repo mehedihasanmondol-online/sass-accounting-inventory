@@ -872,6 +872,12 @@
 
                                     </div>
 
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.add_item == 1" checked data-switchery id="add_item" name="add_item" value="1">
+                                        <input type="checkbox" ng-if="software.invoice_optional_inputs.add_item == 0" data-switchery id="add_item" name="add_item" value="1">
+                                        <label for="add_item" class="inline-label">Add item</label>
+                                    </div>
+
 
                                     <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
                                 </div>

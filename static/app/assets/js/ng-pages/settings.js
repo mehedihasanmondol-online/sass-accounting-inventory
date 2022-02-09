@@ -284,11 +284,16 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                         else if (form_type === 'invoice_optional_inputs'){
                             other.form_name = this_form;
                             let vat = 0;
+                            let add_item = 0;
                             let vat_type = 'item';
 
                             if (this_form.find("input#vat").prop("checked")){
                                 vat = 1;
                             }
+                            if (this_form.find("input#add_item").prop("checked")){
+                                add_item = 1;
+                            }
+
 
                             if (this_form.find("input#vat_type_invoice").prop("checked")){
                                 vat_type = 'invoice';
@@ -296,6 +301,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                             let value_data = {
                                 vat:vat,
+                                add_item:add_item,
                                 vat_type:vat_type
                             };
                             let data = {

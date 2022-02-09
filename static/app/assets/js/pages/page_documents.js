@@ -965,6 +965,11 @@ altair_documents  = {
                     item_create = false;
                 }
 
+                if (item_create){
+                    let invoice_option_settings = Models.software_setting_by_key('invoice_optional_inputs',$scope.root)
+                    item_create = Number(invoice_option_settings.add_item || 0);
+                }
+
                 altair_documents.item_selectize_requirement(key_name,dropDownAnimation,$http,$scope,stock_required,item_create);
 
 
