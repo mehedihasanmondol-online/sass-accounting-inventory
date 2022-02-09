@@ -251,6 +251,7 @@ class Menu
 
         // settings wise menu
         $setting_instance->update_property();
+        $setting_instance->update_engagement_property();
         $multiple_branch_switch = $setting_instance->multiple_branch;
         if (!$multiple_branch_switch){
 
@@ -596,7 +597,7 @@ class Menu
                 "id" => 172,
                 "menu_name" => "Engagement",
                 "parent_id" => 0,
-                "link" => "#",
+                "link" => "engagement",
                 "icon" => "<i class='material-icons'>spatial_audio_off</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
@@ -1100,6 +1101,14 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+
+        if (!$setting_instance->engagement){
+            $index = $array_instance->index_number_in_array($list,"link","engagement");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         foreach ($remove_list as $index){
             unset($list[$index]);

@@ -19,6 +19,7 @@ class TableDataDecoder
             "due_notification",
             "multiple_branch",
             "pos",
+            "engagement",
             "about_page_default_price_plan",
         );
         $json_params = array(

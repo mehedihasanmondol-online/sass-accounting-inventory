@@ -33,6 +33,7 @@ class Setting
     public $required_documents = array();
     public $assigned = 0;
     public $pos = 0;
+    public $engagement = 0;
     public $app_active_status = 0;
     public $invoice_optional_inputs = array();
     public $customer_bulk_message_templates = array();
@@ -132,6 +133,11 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
+    function update_engagement_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
     function update_customer_bulk_message_template_property(){
         $this->customer_bulk_message_templates = array(
             "welcome" => "Welcome",
@@ -165,6 +171,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }

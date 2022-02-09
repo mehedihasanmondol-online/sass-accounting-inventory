@@ -12,7 +12,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                 Models.request_sender($http,"get","software_info",function (data) {
                     $scope.software = data;
-                    console.log(data);
+                    // console.log(data);
                     $timeout(function () {
                         Models.init_requirement();
                         let overlay = altair_md.card_overlay();
@@ -110,6 +110,21 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
+                        else if (form_type === 'engagement'){
+                            other.form_name = this_form;
+                            let engagement_switch = 0;
+                            let active = $("#engagement").prop("checked");
+                            if (active){
+                                engagement_switch = 1;
+                            }
+
+                            let data = {
+                                type: "software_"+form_type,
+                                value: engagement_switch,
+                            };
+                            other.data = data;
+                        }
+
 
                         else if (form_type === 'business_type_id'){
                             other.form_name = this_form;

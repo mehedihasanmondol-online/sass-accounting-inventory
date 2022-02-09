@@ -73,6 +73,9 @@ class DocumentSettingPropertyView{
 class PosSettingPropertyView{
     public $pos = true;
 }
+class EngagementSettingPropertyView{
+    public $engagement = true;
+}
 
 class InvoiceInputSettingPropertyView{
     public $invoice_optional_inputs = true;
