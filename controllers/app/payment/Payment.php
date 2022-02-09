@@ -102,6 +102,8 @@ class Payment
         $rules = [
             'date' => 'date',
             'document_id' => 'required',
+            'amount' => 'required|numeric',
+            'bank_id' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
