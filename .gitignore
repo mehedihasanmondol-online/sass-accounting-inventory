@@ -4,3 +4,4 @@
 /initializer/chart-of-accounts/accounts-requirement.sql
 /.env
 /static/system/systemd-script/generated/*
+/static/app/assets/icons/pwa/*

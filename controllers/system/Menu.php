@@ -46,6 +46,7 @@ class Menu
                 "system_designer" => 1
             ),
 
+
             array(
                 "id" => 33,
                 "menu_name" => "Bank cashes",
@@ -541,7 +542,7 @@ class Menu
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 0,
+                "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1
@@ -951,19 +952,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-//            array(
-//                "id" => 156,
-//                "menu_name" => "Request",
-//                "parent_id" => 0,
-//                "link" => "#",
-//                "icon" => "<i class='material-icons'>edit_attributes</i>",
-//                "active" => 1,
-//                "menu_type" => "multiple",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 156,
+                "menu_name" => "Request",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>edit_attributes</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
 
 
 //            array(
