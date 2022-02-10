@@ -5,3 +5,4 @@
 /.env
 /static/system/systemd-script/generated/*
 /static/app/assets/icons/pwa/*
+/manifest.json
