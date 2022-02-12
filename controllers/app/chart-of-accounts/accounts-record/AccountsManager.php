@@ -408,28 +408,28 @@ class AccountsManager
                         foreach ($this->transaction_methods as $transaction_method){
 
                             //policy 1
-//                            $filter_array = array(
-//                                "account_id" => $account_id,
-//                                "transaction_method" => $transaction_method,
-//                            );
-//
-//                            if ($branch_id){
-//                                $filter_array['branch_id'] = $branch_id;
-//                            }
-//                            if ($source){
-//                                $filter_array['source_id'] = $source;
-//                            }
-//
-//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
+                            $filter_array = array(
+                                "account_id" => $account_id,
+                                "transaction_method" => $transaction_method,
+                            );
+
+                            if ($branch_id){
+                                $filter_array['branch_id'] = $branch_id;
+                            }
+                            if ($source){
+                                $filter_array['source_id'] = $source;
+                            }
+
+                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
 
 
                             //policy2
 
-                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
-                                "account_id" => $account_id,
-                                "transaction_method" => $transaction_method,
-                                "source_id" => $source
-                            ),true);
+//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
+//                                "account_id" => $account_id,
+//                                "transaction_method" => $transaction_method,
+//                                "source_id" => $source
+//                            ),true);
 
 
                             $total_debit = 0;
@@ -523,18 +523,33 @@ class AccountsManager
 
                             foreach ($transaction_method_names as $method_name){
                                 if ($transaction_method == $method_name){
+                                    /// যদি transaction method cash related হয়। তাহলে accural সহ আপডেট করতে হবে।
 
-                                    $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$transaction_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
+                                    $entry_methods = array($method_name);
+                                    if ($method_name == 'cash_equivalent'){
+                                        $entry_methods[] = 'accural';
+                                    }
+                                    elseif ($method_name == 'cash'){
+                                        $entry_methods = "accural";
+                                        $entry_methods = "cash_equivalent";
+                                    }
+                                    foreach ($entry_methods as $entry_method){
+                                        $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$entry_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
 
-                                    $ending_balance_instance->branch_id = $branch_id;
-                                    $ending_balance_instance->account_id = $account_id;
-                                    $ending_balance_instance->source_id = $source_id;
-                                    $ending_balance_instance->time = $this->time;
-                                    $ending_balance_instance->transaction_method = $method_name;
-                                    $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance']);
-                                    $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit']);
-                                    $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit']);
-                                    $ending_balance_instance->assign();
+                                        $ending_balance_instance->branch_id = $branch_id;
+                                        $ending_balance_instance->account_id = $account_id;
+                                        $ending_balance_instance->source_id = $source_id;
+                                        $ending_balance_instance->time = $this->time;
+                                        $ending_balance_instance->transaction_method = $entry_method;
+                                        $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$entry_method.'_balance']);
+                                        $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$entry_method.'_balance_credit']);
+                                        $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$entry_method.'_balance_debit']);
+                                        $ending_balance_instance->assign();
+                                    }
+
+
+
+
 
 
                                 }

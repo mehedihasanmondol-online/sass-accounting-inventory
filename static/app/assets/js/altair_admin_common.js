@@ -634,35 +634,28 @@
                 priority: 256
             };
         },
-        dynamic_fields: function(parent,resize,fields_on_load) {
-            function add_fields(wrapper,template,index) {
+        dynamic_fields: function(parent,resize,fields_on_load,on_add=function () {}) {
+            function add_fields(wrapper,template,index,data={}) {
 
                 var source   = $("#"+template).html(),
                     tmpl = Handlebars.compile(source),
-                    theCompiledHtml = tmpl({
+                    theCompiledHtml = tmpl(Object.assign({
                         index: index ? index : 0,
                         counter:  index ? '__' + index : '__' + 0
-                    });
+                    },data));
 
                 wrapper.append(theCompiledHtml);
-
-                // initialize inputs
-                altair_md.inputs(wrapper);
-                // initialize checkboxes
-                altair_md.checkbox_radio(wrapper.find('[data-md-icheck]'));
-                // initialize switches
-                altair_forms.switches(wrapper);
-                // initialize selectize
-                altair_forms.select_elements(wrapper);
+                on_add(wrapper.find(".form_section:last-child"));
 
             }
             var $dynamic_fields = parent ? $(parent).find('[data-dynamic-fields]') : $('[data-dynamic-fields]');
             $dynamic_fields.each(function () {
                 var $this = $(this).attr('dynamic-fields-counter',0),
-                    this_template = $this.data('dynamicFields');
+                    this_template = $this.data('dynamicFields'),
+                    json_data = $this.data('jsonString') || {};
 
                 if(!fields_on_load) {
-                    add_fields($this,this_template);
+                    add_fields($this,this_template,0,json_data);
                 }
 
                 $this
@@ -674,7 +667,7 @@
                         var index = parseInt($this.attr('dynamic-fields-counter')) + 1;
                         $this.attr('dynamic-fields-counter',index);
 
-                        add_fields($this,this_template,index);
+                        add_fields($this,this_template,index,json_data);
 
                         if(resize) {
                             $window.resize();

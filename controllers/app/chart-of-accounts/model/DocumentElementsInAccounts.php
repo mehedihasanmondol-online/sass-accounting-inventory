@@ -14,7 +14,9 @@ trait DocumentElementsInAccountsTrait{
     public $document_type_option_id = "";
     public $accounts_id = "";
     public $business_type_id = "";
-    public $generated_by = "";
+    public $account_selection_type = "";
+    public $transaction_method = "";
+    public $transaction_type = "";
 
 }
 class DocumentElementsInAccounts
@@ -42,5 +44,8 @@ class DocumentElementsInAccountsView extends DocumentElementsInAccounts {
         $this->id = "document_elements_in_accounts.id";
         $this->document_element_id = "document_elements_in_accounts.document_element_id";
         $this->accounts_id = "document_elements_in_accounts.accounts_id";
+        $this->account_selection_type = "document_elements_in_accounts.account_selection_type";
+        $this->transaction_method = "document_elements_in_accounts.transaction_method";
+        $this->transaction_type = "document_elements_in_accounts.transaction_type";
     }
 }

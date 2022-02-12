@@ -143,7 +143,9 @@ class CashFlowReport
             $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
             $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
                 $this->start_date == $this->end_date ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00") : $this->start_date);
-
+//
+//            $this->assistant->print_array($end_date_ending_balances);
+//            $this->assistant->print_array($start_date_ending_balances);
             $total_cash_inflow = 0;
             $total_cash_outflow = 0;
             $overview = array(

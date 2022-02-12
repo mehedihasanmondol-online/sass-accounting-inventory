@@ -8,16 +8,62 @@
                 <div ng-repeat="document_type in document_types" class="uk-margin-bottom">
                     <div class="" ng-repeat="document_type_option in document_type.options">
                         <h4 class="heading_a uk-text-primary uk-text-italic">((document_type.name)) -> ((document_type_option.name))</h4>
-                        <div class="uk-grid" data-element-id="((element.id))"  data-uk-grid-margin="" ng-repeat="element in document_type_option.options">
-                            <div class="uk-width-medium-1-2 uk-text-right">
-                                <p class="uk-padding-top">((element.name))</p>
-                                <input type="hidden" name="document_element_ids[]" value="((element.id))">
+                        <div  ng-repeat="element in document_type_option.options">
+                            <div class="uk-grid uk-grid-divider element-item" data-selection-type="((element.accounts_selection_type))" data-element-id="((element.id))"  data-uk-grid-margin="">
+                                <div class="uk-width-medium-2-10 uk-text-right">
+                                    <p class="uk-padding-top">((element.name))</p>
+                                    <input type="hidden" name="document_element_ids[]" value="((element.id))">
+                                </div>
+                                <div class="uk-width-medium-8-10">
+
+                                    <div data-dynamic-fields="field_template_((element.id))" data-json-string='{"element_id":"((element.id))"}'></div>
+                                    <script id="field_template_((element.id))" type="text/x-handlebars-template">
+
+
+                                        <div class="form_section">
+                                            {{#if index}}<hr class="hr">{{/if}}
+                                            <div class="uk-input-group">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-10">{{calc index '+' 1}}.</div>
+                                                    <div class="uk-width-medium-4-10">
+                                                        <label>Account</label>
+                                                        <div class="uk-input-group">
+                                                            <select class="account-head-selectize" name="{{element_id}}_account_ids[]">
+                                                                <option value="">Account</option>
+                                                            </select>
+                                                            <span class="uk-input-group-addon">
+                                                                <input class="account-selection-type" type="hidden" name="{{element_id}}_account_selection_types[]" value="">
+                                                                <a href="#" data-uk-tooltip="" title="" class="account-change-button"><i class="material-icons md-icon">autorenew</i> </a>
+                                                            </span>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="uk-width-medium-2-10">
+                                                        <label>Transaction type</label>
+                                                        <select class="transaction-type-selectize"  name="{{element_id}}_transaction_types[]">
+                                                            <option value="">Transaction type</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="uk-width-medium-3-10">
+                                                        <label>Transaction method</label>
+                                                        <select class="transaction-method-selectize"  name="{{element_id}}_transaction_methods[]">
+                                                            <option value="">Transaction method</option>
+                                                        </select>
+                                                    </div>
+
+                                                </div>
+
+                                                <span class="uk-input-group-addon">
+                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                                            </span>
+                                            </div>
+                                        </div>
+                                    </script>
+
+                                </div>
                             </div>
-                            <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Account head">
-                                <select class="account-head-selectize" name="account_ids[]" data-selection-type="((element.accounts_selection_type))">
-                                    <option value="">Select Account</option>
-                                </select>
-                            </div>
+                            <hr class="hr" ng-if="!$last">
+
                         </div>
                         <hr class="hr" ng-if="!$last">
                     </div>
