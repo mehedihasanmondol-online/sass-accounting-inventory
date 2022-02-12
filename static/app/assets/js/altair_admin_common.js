@@ -658,6 +658,7 @@
                     add_fields($this,this_template,0,json_data);
                 }
 
+
                 $this
                     // add section
                     .on('click','.btnSectionClone',function (e) {

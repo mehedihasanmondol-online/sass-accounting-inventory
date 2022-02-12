@@ -134,11 +134,11 @@ class DocumentElementsInAccounts
                         "type_option_id" => $filter['parent_id'] ?? 0,
                     );
                 }
+
             }
 
-
-
         }
+
         return true;
     }
 
