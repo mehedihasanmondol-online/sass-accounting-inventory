@@ -457,30 +457,32 @@ class ReceiptContra
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
                 $this->update_properties($document_id);
 
-                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_instance->update_properties($document_id);
+                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 
-                $finance = $finance_accounts_adjustment_instance->execute();
-                if (!$finance->status){
-                    $debugger->merge_issues_from_other($finance);
+                if (!$delete_accounts_adjustment->status){
+                    $debugger->merge_issues_from_other($delete_accounts_adjustment);
+                }
+                else{
+                    $document_instance->delete($document_id);
                 }
 
 
                 /// receive reverse accounts entry
-                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$this->receive_document_id,$settings->business_type_id);
+                $document_instance->update_properties($this->receive_document_id);
+                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 
-                $finance = $finance_accounts_adjustment_instance->execute();
-                if (!$finance->status){
-                    $debugger->merge_issues_from_other($finance);
+                if (!$delete_accounts_adjustment->status){
+                    $debugger->merge_issues_from_other($delete_accounts_adjustment);
+                }
+                else{
+                    $document_instance->delete($this->receive_document_id);
+                    $this->save_activity($document_id,"delete");
                 }
 
-                $document_instance = new Document($this->assistant->crud->connection);
-                $document_instance->delete($document_id);
-                $document_instance->delete($this->receive_document_id);
-                $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;
                     $debugger->status = 1;
