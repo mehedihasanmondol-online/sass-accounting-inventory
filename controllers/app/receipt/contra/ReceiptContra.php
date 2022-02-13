@@ -264,9 +264,10 @@ class ReceiptContra
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-
+        $account_head_instance = new AccountHead($this->assistant->crud->connection);
+        $account_head_instance->update_properties($this->bank_id);
         //amount
-        $accounts_manager_instance->add_registry($this->bank_id,76,$this->receiver_id,$this->amount,"Transfer bank cash ");
+        $accounts_manager_instance->add_registry(76,$this->receiver_id,$this->amount,"Transfer bank cash ",'',0,$this->bank_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }
@@ -275,8 +276,10 @@ class ReceiptContra
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
+        $account_head_instance = new AccountHead($this->assistant->crud->connection);
+        $account_head_instance->update_properties($this->bank_id);
 
-        $accounts_manager_instance->add_registry($this->receive_bank_id,77,$this->receiver_id,$this->amount,"Receive bank cash");
+        $accounts_manager_instance->add_registry(77,$this->receiver_id,$this->amount,"Receive bank cash",'',0,$this->receive_bank_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }
