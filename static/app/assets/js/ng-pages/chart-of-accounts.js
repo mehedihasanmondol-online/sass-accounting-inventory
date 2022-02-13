@@ -17,7 +17,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                 let delete_switch = 0;
                 let add_switch = 0;
-                if ($scope.logged_user_type === 'system_designer'){
+                if ($scope.logged_user_type === 'system_designer' || $scope.settings_switch){
                     delete_switch = 1;
                     add_switch = 1;
                 }
@@ -364,7 +364,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                     let output = Models.compiler(template,$scope.data.primary_accounts);
                                     $(".chart-of-accounts-content").html(output);
 
-                                    if($scope.logged_user_type === 'system_designer'){
+                                    if($scope.logged_user_type === 'system_designer' || $scope.settings_switch){
                                         $("#chart_of_accounts_tabs").prepend($(".initial-buttons-template").html() || '');
 
                                     }
