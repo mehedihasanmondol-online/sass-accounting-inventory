@@ -71,7 +71,7 @@ class AccountsManager
         /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
         /** collection,payment, income,expene map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
-        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$subjective_amount,$secondary_alternate_account_id,$tag))->get_meta();
+        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$secondary_alternate_account_id,$subjective_amount,$tag))->get_meta();
     }
 
 
@@ -720,21 +720,19 @@ class AccountsManager
         $debugger = new Debugger();
         $this->prepare_accounts_data();
         new MysqlTransaction(function ($transaction) use(&$debugger){
-            if ($this->account_ids){
-                if (!$this->migration){
-                    $this->insert_document_element_transaction();
-                }
+            if (!$this->migration){
+                $this->insert_document_element_transaction();
+            }
 
-                $this->insert_accounts();
-                $this->cogs_document_base_stock_adjustment();
-                $this->assign_accounts_last_updates();
-                $this->change_accounts_last_updates();
-                $this->insert_accounts_ending_balances();
-                $this->user_and_stock_balance_update();
-                $cogs_result = $this->cogs_accounts_entry();
-                if (!$cogs_result->status){
-                    $debugger->merge_issues_from_other($cogs_result);
-                }
+            $this->insert_accounts();
+            $this->cogs_document_base_stock_adjustment();
+            $this->assign_accounts_last_updates();
+            $this->change_accounts_last_updates();
+            $this->insert_accounts_ending_balances();
+            $this->user_and_stock_balance_update();
+            $cogs_result = $this->cogs_accounts_entry();
+            if (!$cogs_result->status){
+                $debugger->merge_issues_from_other($cogs_result);
             }
 
             if (!$debugger->issue_found()){

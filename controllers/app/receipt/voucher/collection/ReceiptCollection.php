@@ -362,8 +362,6 @@ class ReceiptCollection
 
         $get_accounts_information = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads($this->account_ids);
 
-
-
         foreach ($this->items as $item){
             // item account entry
             $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));

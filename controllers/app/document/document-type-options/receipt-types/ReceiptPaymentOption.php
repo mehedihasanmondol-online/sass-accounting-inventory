@@ -13,7 +13,7 @@ class ReceiptPaymentOption
     use DocumentElementMetaTrait;
 
     public $document_type_id = 5;
-    public $document_type_option_id = 15;
+    public $document_type_option_id = 16;
 
     public function __construct($connection=null)
     {

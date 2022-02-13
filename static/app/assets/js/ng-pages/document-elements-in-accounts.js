@@ -144,7 +144,7 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
                    Models.request_sender($http,'update',"save_document_element_in_accounts",function (data) {
                        // console.log(data);
                        if (data.status){
-                           let url = "/chart-of-accounts/settings/"+$scope.business_type_id;
+                           let url = "/chart-of-accounts/"+$scope.business_type_id;
                            Models.add_action(data,$location,url);
                        }
 
