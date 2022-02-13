@@ -433,6 +433,7 @@ class DeliveryChallan
         try{
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
+                $this->update_properties($document_id);
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->update_properties($document_id);
                 $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();

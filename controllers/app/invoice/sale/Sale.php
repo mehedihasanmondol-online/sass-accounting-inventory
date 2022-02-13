@@ -1106,7 +1106,7 @@ class Sale
         try{
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
-
+                $this->update_properties($document_id);
                 $this->is_delete_possible($document_id);
 
                 $document_instance = new Document($this->assistant->crud->connection);
