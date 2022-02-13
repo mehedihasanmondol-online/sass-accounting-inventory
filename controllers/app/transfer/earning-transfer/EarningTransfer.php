@@ -282,13 +282,8 @@ class EarningTransfer
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $amount_account_id = $element_map_instance->get_element_account_id(79,$elements_map);
-
         //amount
-        $accounts_manager_instance->add_registry($amount_account_id,79,$this->receiver_id,$this->amount,"Earning transfer ");
+        $accounts_manager_instance->add_registry(79,$this->receiver_id,$this->amount,"Earning transfer ");
 
         return $accounts_manager_instance->execute();
     }
