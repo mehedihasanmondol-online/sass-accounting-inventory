@@ -45,13 +45,15 @@ class SecondaryAccount
     public function get_secondary_accounts($business_type_id){
         $debugger = new Debugger();
         $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountListView());
-        $sql = " left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id and primary_accounts.active = :primary_active 
-         left join accounts_default_map on accounts_default_map.secondary_account_id = secondary_accounts.id and accounts_default_map.business_type_id = secondary_accounts.business_type_id 
-         where  secondary_accounts.active != :delete and secondary_accounts.business_type_id = :business_type_id group by secondary_accounts.id having parent_exist > 0 ";
+        $sql = " left join document_elements_in_accounts on document_elements_in_accounts.accounts_id = secondary_accounts.id 
+        and document_elements_in_accounts.business_type_id = :join_business_type_id and document_elements_in_accounts.account_selection_type = :account_selection_type
+        
+        where  secondary_accounts.active != :delete and secondary_accounts.business_type_id = :business_type_id group by secondary_accounts.id  ";
         $data = array(
             ":delete" => 2,
-            ":primary_active" => 1,
+            ":account_selection_type" => 'secondary_account',
             ":business_type_id" => $business_type_id,
+            ":join_business_type_id" => $business_type_id,
         );
 
         $result = $this->assistant->crud->retriever("secondary_accounts",$columns,$sql,$data,true);

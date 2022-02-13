@@ -425,19 +425,20 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                         }
 
                                     });
+
                                     $("#chart_of_accounts_tabs").on("change.uk.tab",function (event,active_item) {
                                         let parent_id = $(active_item).attr("data-id");
                                         let document_type_option_id = $("#document_tabs > li.uk-active:visible").attr("data-document-type-id");
 
                                         let secondary_accounts = Models.filter_in_array($scope.data.secondary_accounts,{
-                                            parent_id: parent_id
+                                            primary_account_id: parent_id
                                         },true);
 
 
                                         let i = 0;
                                         for (let item of secondary_accounts) {
                                             secondary_accounts[i].delete_switch = delete_switch;
-                                            secondary_accounts[i].add_switch = add_switch;
+                                            secondary_accounts[i].add_switch = Number(item.map_exist) || add_switch ? 1 : add_switch;
                                             i++;
                                         }
 
