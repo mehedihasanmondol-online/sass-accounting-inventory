@@ -663,6 +663,38 @@ class other{
         }
         return $return_object;
     }
+    function clear_chart_of_accounts(){
+        $return_object = array(
+            "status" => 0,
+            "errors" => array(),
+            "messages" => array()
+        );
+        $common = $this->common;
+        $truncate_tables = array();
+        $clear_tables = array("accounts_default_map","accounts_heads","accounts_head_map","accounts_mask","accounts_report_templates",
+            "business_categories","document_elements_in_accounts","primary_accounts","secondary_accounts",
+
+        );
+        foreach ($clear_tables as $table_name){
+            $truncate_tables[] = "TRUNCATE `".$table_name."`";
+        }
+        $truncate_sql = join(";",$truncate_tables);
+
+        try{
+
+            $common->connection->exec($truncate_sql);
+
+        }catch (Exception $exception){
+            $return_object['errors'][] = $exception->getMessage();
+        }
+
+        if (!$common->error_in_object($return_object)){
+            $return_object['status'] = 1;
+            $return_object['messages'][] = "Done";
+        }
+        return $return_object;
+    }
+
     function device_reset($user_id){
         $debugger = new Debugger();
         (new Device())->reset_devices($user_id);

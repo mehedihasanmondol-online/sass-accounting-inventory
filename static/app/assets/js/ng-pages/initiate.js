@@ -114,6 +114,18 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
         },"Are you sure? Your Documents and stock permanently clear.");
 
     };
+    $scope.clear_chart_of_accounts = function () {
+        Models.confirm(function () {
+            Models.request_sender($http,'other','clear_chart_of_accounts',function (data,status) {
+                if (data.status){
+                    Models.add_action(data,$location);
+                }
+
+            });
+        },"Are you sure? Your chart of accounts settings permanently clear.");
+
+    };
+
     $scope.generated_systemd_file = function () {
         Models.request_sender($http,'other','generated_systemd_file',function (data,status) {
             if (data.status){

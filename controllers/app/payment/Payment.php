@@ -361,10 +361,6 @@ class Payment
         }
 
 
-
-
-
-
         $accounts_manager_instance->add_registry($account_id,$document_element_id,$this->payment_document_info->receiver_id,$this->amount,$this->description_text);
 
         return $accounts_manager_instance->execute();

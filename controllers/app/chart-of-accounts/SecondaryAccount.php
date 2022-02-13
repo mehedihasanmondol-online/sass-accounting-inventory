@@ -73,6 +73,19 @@ class SecondaryAccount
 
     }
 
+    public function get_secondary_accounts_by_primary($primary_account_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountView());
+        $sql = "  where secondary_accounts.primary_account_id = :primary_account_id ";
+        $data = array(
+            ":primary_account_id" => $primary_account_id,
+        );
+
+        return $this->assistant->crud->retriever("secondary_accounts",$columns,$sql,$data,true);
+
+
+    }
+
+
     public function get_simple_secondary_accounts_by_ids($account_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\SecondaryAccount\Model\SecondaryAccountView());
         $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
@@ -273,7 +286,7 @@ class SecondaryAccount
     public function delete($id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($id){
+            new MysqlTransaction(function ($transaction) use($id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $this->assistant->crud->modifier("secondary_accounts","where id = :id",array(
@@ -284,7 +297,15 @@ class SecondaryAccount
                         ":id" => $id
                     )
                 ));
-                $transaction->status = 1;
+
+                $account_head_delete = (new AccountHead($this->assistant->crud->connection))->delete_by_secondary_account($id);
+                if (!$account_head_delete->status){
+                    $debugger->merge_issues_from_other($account_head_delete);
+                }
+                else{
+                    $transaction->status = 1;
+                }
+
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);
@@ -300,4 +321,49 @@ class SecondaryAccount
         }
         return $debugger;
     }
+    public function delete_by_primary_account($primary_account_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($primary_account_id,&$debugger){
+                $this->assistant->crud->connection = $transaction->connection;
+                $account_head = new AccountHead($this->assistant->crud->connection);
+
+                $secondary_accounts_by_primary = $this->get_secondary_accounts_by_primary($primary_account_id);
+                foreach ($secondary_accounts_by_primary as $item){
+                    $account_head_delete = $account_head->delete_by_secondary_account($item['id']);
+                    if (!$account_head_delete->status){
+                        $debugger->merge_issues_from_other($account_head_delete);
+                    }
+                }
+
+                if ($debugger->issue_found()){
+                    $this->assistant->crud->modifier("secondary_accounts","where primary_account_id = :id",array(
+                        "updates" => array(
+                            "active" => 2
+                        ),
+                        "condition_data" => array(
+                            ":id" => $primary_account_id
+                        )
+                    ));
+                }
+
+
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
 }

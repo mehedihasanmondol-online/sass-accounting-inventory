@@ -158,17 +158,11 @@ class DocumentElementsInAccounts
     public function get_element_maps($business_type_id,$document_type_option_id){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementsInAccounts\Model\DocumentElementsInAccountsView());
         $sql = "left join accounts_heads on accounts_heads.id = document_elements_in_accounts.accounts_id 
-        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
-        
-        where document_elements_in_accounts.business_type_id = :business_type_id and document_elements_in_accounts.document_type_option_id = :document_type_option_id  and accounts_heads.active != :account_head_delete and 
-         secondary_accounts.active != :secondary_account_delete and primary_accounts.active != :primary_account_delete ";
+     
+        where document_elements_in_accounts.business_type_id = :business_type_id and document_elements_in_accounts.document_type_option_id = :document_type_option_id ";
         $data = array(
             ":business_type_id" => $business_type_id,
-            ":document_type_option_id" => $document_type_option_id,
-            ":account_head_delete" => 2,
-            ":primary_account_delete" => 2,
-            ":secondary_account_delete" => 2,
+            ":document_type_option_id" => $document_type_option_id
         );
         return $this->assistant->crud->retriever("document_elements_in_accounts",$columns,$sql,$data,true);
 

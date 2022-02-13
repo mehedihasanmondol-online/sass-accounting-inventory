@@ -562,6 +562,38 @@ class AccountHead
         return $debugger;
     }
 
+    public function delete_by_secondary_account($secondary_account_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($secondary_account_id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assistant->crud->modifier("accounts_heads","where secondary_account_id = :id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":id" => $secondary_account_id
+                    )
+                ));
+                $transaction->status = 1;
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
+
     public function bank_type_heads($branch_id=""){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();

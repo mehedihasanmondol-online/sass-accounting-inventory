@@ -8,7 +8,7 @@
 
 class AccountsRegistryMeta
 {
-    public $account_id = "";
+    public $secondary_alternate_account_id = "";
     public $source = "";
     public $advance_source = "";
     public $description = "";
@@ -16,9 +16,9 @@ class AccountsRegistryMeta
     public $document_element_id = "";
     public $subjective_amount = "";
 
-    public function __construct($account_id,$document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0)
+    public function __construct($document_element_id,$source,$amount,$description,$advance_source="",$secondary_alternate_account_id=0,$subjective_amount=0)
     {
-        $this->account_id = $account_id;
+        $this->secondary_alternate_account_id = $secondary_alternate_account_id;
         $this->source = $source;
         $this->advance_source = $advance_source;
         $this->amount = $amount;

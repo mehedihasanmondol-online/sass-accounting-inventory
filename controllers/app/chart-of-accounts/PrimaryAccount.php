@@ -217,7 +217,7 @@ class PrimaryAccount
     public function delete($id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($id){
+            new MysqlTransaction(function ($transaction) use($id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $this->assistant->crud->modifier("primary_accounts","where id = :id",array(
@@ -228,7 +228,15 @@ class PrimaryAccount
                         ":id" => $id
                     )
                 ));
-                $transaction->status = 1;
+
+                $secondary_account_delete = (new SecondaryAccount($this->assistant->crud->connection))->delete_by_primary_account($id);
+                if (!$secondary_account_delete->status){
+                    $debugger->merge_issues_from_other($secondary_account_delete);
+                }
+                else{
+                    $transaction->status = 1;
+                }
+
 
             },function ($transaction) use(&$debugger){
                 $debugger->add_error($transaction->error);

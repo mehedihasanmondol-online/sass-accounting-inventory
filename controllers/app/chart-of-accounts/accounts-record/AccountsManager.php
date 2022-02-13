@@ -29,12 +29,17 @@ class AccountsManager
     public $time ;
     public $document_base_stock_update_instance;
     public $settings;
+    public $array_instance;
+    public $elements_map = array();
 
     public $bank_cash_account_ids = array();
+    public $business_category_type = "finance";
+    public $migration = false;
 
-    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id)
+    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false)
     {
         $this->assistant = new CommonAssistant($connection);
+        $this->migration = $migration;
 
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
@@ -46,22 +51,42 @@ class AccountsManager
         $this->branch_id = $branch_id;
         $this->document_type_option_id  = $document_type_option_id;
         $this->business_type_id = $business_type_id;
+        $this->array_instance = new ArrayAction();
 
+        $business_category_instance = new BusinessType($this->assistant->crud->connection);
+        $business_category_instance->update_properties($this->business_type_id);
+        if ($business_category_instance->stock_category){
+            $this->business_category_type = 'stock';
+        }
+
+        $this->elements_map = (new DocumentElementsInAccounts($this->assistant->crud->connection))->get_element_maps($this->business_type_id,$this->document_type_option_id);
 
         $this->document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$this->branch_id);
     }
 
-    public function add_registry($account_id,$document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0){
+    public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0){
         /// subjection amount ex:
         /// document base stock item rate
         /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
-        $this->registries[] = (new AccountsRegistryMeta($account_id,$document_element_id,$source,$amount,$description,$advance_source,$subjective_amount))->get_meta();
+        /** collection,payment, income,expene map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
+
+        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$subjective_amount,$secondary_alternate_account_id))->get_meta();
     }
 
-    public function get_process_helping_data(){
+
+    public function prepare_accounts_data(){
+
+        /// document base stock action perform also need this place for optimization
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
+        $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+        $size_stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
         $id_information = new IdInformation();
+        $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
+
+
         foreach ($this->registries as $registry){
-            $this->account_ids[] = $registry['account_id'];
+
             $this->document_element_ids[] = $registry['document_element_id'];
             $this->sources[] = $registry['source'];
             $this->advance_sources[] = $registry['advance_source'];
@@ -80,63 +105,22 @@ class AccountsManager
 
 
 
-        }
+            $get_maps = $this->array_instance->query_in_array($this->elements_map,array(
+                "document_element_id" => $registry['document_element_id']
+            ),true);
 
-        $this->sources[] = "";
+            foreach ($get_maps as $map){
+                $account_id = $map['account_selection_type'] == 'secondary_account' ? $registry['secondary_alternate_account_id'] : $map['accounts_id'];
 
-        $this->account_ids = array_unique($this->account_ids);
-        $this->document_element_ids = array_unique($this->document_element_ids);
-        $this->sources = array_unique($this->sources);
-        $this->advance_sources = array_unique($this->advance_sources);
-        $this->user_sources = array_unique($this->user_sources);
-        $this->branch_item_sources = array_unique($this->branch_item_sources);
-        $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
-
-
-
-    }
-
-    public function prepare_accounts_data(){
-        $array_instance = new ArrayAction();
-        $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
-        $maps = $account_head_map_instance->get_accounts_head_maps($this->account_ids,$this->document_type_option_id,$this->document_element_ids)->data;
-
-
-        /// document base stock action perform also need this place for optimization
-        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
-        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
-        $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
-        $size_stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
-        $id_information = new IdInformation();
-        $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
-
-
-        foreach ($this->registries as $registry){
-            $map = $array_instance->query_in_array($maps,array(
-                "account_id" => $registry['account_id'],
-                "document_element_id" => $registry['document_element_id'],
-            ));
-
-            if ($map){
-                //double entry formula of chart of accounts
-                //entry number 1
                 $this->accounts_entries[] = (new AccountsMeta(
-                    $registry['account_id'],
+                    $account_id,
                     $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
                     $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
                     $map['transaction_type'],
                     1,0,$registry['subjective_amount'],$registry['document_element_id']
                 ))->get_meta();
 
-                //entry number 2
-                $this->accounts_entries[] = (new AccountsMeta(
-                    $map['adjustment_account_id'],
-                    $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
-                    $registry['advance_source'],$this->time,$this->document_id,
-                    $map['transaction_method'],$map['adjustment_transaction_type'],
-                    1,0,$registry['subjective_amount'],$registry['document_element_id']
-                ))->get_meta();
-                $this->account_ids[] = $map['adjustment_account_id'];
+                $this->account_ids[] = $account_id;
                 $this->transaction_methods[] = $map['transaction_method'];
 
                 if ($registry['source']){
@@ -170,11 +154,20 @@ class AccountsManager
 
                 }
 
+
             }
 
-
         }
+
+        $this->sources[] = "";
+
         $this->account_ids = array_unique($this->account_ids);
+        $this->document_element_ids = array_unique($this->document_element_ids);
+        $this->sources = array_unique($this->sources);
+        $this->advance_sources = array_unique($this->advance_sources);
+        $this->user_sources = array_unique($this->user_sources);
+        $this->branch_item_sources = array_unique($this->branch_item_sources);
+        $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
         $this->transaction_methods = array_unique($this->transaction_methods);
     }
 
@@ -274,35 +267,27 @@ class AccountsManager
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
 
-            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id);
-            $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-            $elements_map = $element_map_instance->get_element_maps($this->settings->business_type_id,$this->document_type_option_id);
-            $purchase_price_account_id = 0;
+            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id,$this->migration);
+
             $document_element_id = 0;
 
             if ($this->document_type_option_id == 7){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(71,$elements_map);
                 $document_element_id = 71;
             }
             elseif ($this->document_type_option_id == 8){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(72,$elements_map);
                 $document_element_id = 72;
             }
             elseif ($this->document_type_option_id == 10){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(70,$elements_map);
                 $document_element_id = 70;
 
             }
             elseif ($this->document_type_option_id == 3){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(73,$elements_map);
                 $document_element_id = 73;
             }
             elseif ($this->document_type_option_id == 4){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(74,$elements_map);
                 $document_element_id = 74;
             }
             elseif ($this->document_type_option_id == 13){
-                $purchase_price_account_id = $element_map_instance->get_element_account_id(75,$elements_map);
                 $document_element_id = 75;
             }
 
@@ -311,7 +296,7 @@ class AccountsManager
                 ///only branch item not branch item size
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item'){
                     // purchase account entry
-                    $accounts_manager_instance->add_registry($purchase_price_account_id,$document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
+                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
 
                 }
 
@@ -351,6 +336,29 @@ class AccountsManager
 
         }
     }
+
+    public function insert_document_element_transaction(){
+        $document_element_transaction_instance = new DocumentElementTransaction($this->assistant->crud->connection);
+        foreach ($this->registries as $registry){
+            if ($this->assistant->number->amount($registry['amount'])){
+                $document_element_transaction_instance->document_id = $this->document_id;
+                $document_element_transaction_instance->branch_id = $this->branch_id;
+                $document_element_transaction_instance->time = $this->time;
+                $document_element_transaction_instance->subjective_amount = $this->assistant->number->amount($registry['subjective_amount']);
+                $document_element_transaction_instance->amount = $this->assistant->number->amount($registry['amount']);
+                $document_element_transaction_instance->description = $registry['description'];
+                $document_element_transaction_instance->document_element_id = $registry['document_element_id'];
+                $document_element_transaction_instance->secondary_alternate_account_id = $registry['secondary_alternate_account_id'];
+                $document_element_transaction_instance->source = $registry['source'];
+                $document_element_transaction_instance->advance_source = $registry['advance_source'];
+                $document_element_transaction_instance->business_category_type = $this->business_category_type;
+                $document_element_transaction_instance->document_type_option_id = $this->document_type_option_id;
+                $document_element_transaction_instance->create();
+            }
+
+        }
+    }
+
 
     public function assign_accounts_last_updates(){
         $array_instance = new ArrayAction();
@@ -472,17 +480,15 @@ class AccountsManager
                             $accounts_last_update_instance->account_id = $account_id;
 
                             if ($transaction_method == "accural"){
-                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$total_credit,0,0,$this->assistant->number->amount($total_debit),0,0);
+                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0,0);
                             }
                             elseif ($transaction_method == "cash_equivalent"){
-                                //// accural balance will be updated by oposite amount figure
-                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),0,$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),0,$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),0);
+                                $accounts_last_update_instance->increase_values(0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0);
 //                                $this->bank_cash_account_ids[] = $account_id;
                             }
                             elseif ($transaction_method == "cash"){
-                                //// accural balance will be updated by oposite amount figure
                                 /// cash equivalent will be updated positively
-                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($balance),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_credit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit),$this->assistant->number->amount($total_debit));
+                                $accounts_last_update_instance->increase_values(0,0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit));
 //                                $this->bank_cash_account_ids[] = $account_id;
                             }
 
@@ -523,34 +529,17 @@ class AccountsManager
 
                             foreach ($transaction_method_names as $method_name){
                                 if ($transaction_method == $method_name){
-                                    /// যদি transaction method cash related হয়। তাহলে accural সহ আপডেট করতে হবে।
+                                    $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$method_name,$this->assistant->time->text_date_time("Y-m-d",$this->time));
 
-                                    $entry_methods = array($method_name);
-                                    if ($method_name == 'cash_equivalent'){
-                                        $entry_methods[] = 'accural';
-                                    }
-                                    elseif ($method_name == 'cash'){
-                                        $entry_methods = "accural";
-                                        $entry_methods = "cash_equivalent";
-                                    }
-                                    foreach ($entry_methods as $entry_method){
-                                        $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$entry_method,$this->assistant->time->text_date_time("Y-m-d",$this->time));
-
-                                        $ending_balance_instance->branch_id = $branch_id;
-                                        $ending_balance_instance->account_id = $account_id;
-                                        $ending_balance_instance->source_id = $source_id;
-                                        $ending_balance_instance->time = $this->time;
-                                        $ending_balance_instance->transaction_method = $entry_method;
-                                        $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$entry_method.'_balance']);
-                                        $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$entry_method.'_balance_credit']);
-                                        $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$entry_method.'_balance_debit']);
-                                        $ending_balance_instance->assign();
-                                    }
-
-
-
-
-
+                                    $ending_balance_instance->branch_id = $branch_id;
+                                    $ending_balance_instance->account_id = $account_id;
+                                    $ending_balance_instance->source_id = $source_id;
+                                    $ending_balance_instance->time = $this->time;
+                                    $ending_balance_instance->transaction_method = $method_name;
+                                    $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance']);
+                                    $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit']);
+                                    $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit']);
+                                    $ending_balance_instance->assign();
 
                                 }
                             }
@@ -683,10 +672,13 @@ class AccountsManager
 
     public function execute(){
         $debugger = new Debugger();
-        $this->get_process_helping_data();
         $this->prepare_accounts_data();
         new MysqlTransaction(function ($transaction) use(&$debugger){
             if ($this->account_ids){
+                if (!$this->migration){
+                    $this->insert_document_element_transaction();
+                }
+
                 $this->insert_accounts();
                 $this->cogs_document_base_stock_adjustment();
                 $this->assign_accounts_last_updates();

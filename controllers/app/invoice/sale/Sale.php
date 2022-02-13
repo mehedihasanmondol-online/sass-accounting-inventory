@@ -761,35 +761,24 @@ class Sale
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $item_account_id = $element_map_instance->get_element_account_id(4,$elements_map);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
-        $discount_account_id = $element_map_instance->get_element_account_id(2,$elements_map);
-        $vat_account_id = $element_map_instance->get_element_account_id(3,$elements_map);
-        $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
 
         foreach ($this->items as $item){
             // item
-            $accounts_manager_instance->add_registry($item_account_id,4,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
             // vat
-            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
         }
 
         /// invoice base vat accounts entry
         if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
             // vat
-            $accounts_manager_instance->add_registry($vat_account_id,3,$this->receiver_id,$this->total_vat,"Sale vat ");
-
+            $accounts_manager_instance->add_registry(3,$this->receiver_id,$this->total_vat,"Sale vat ");
         }
 
-        $accounts_manager_instance->add_registry($labor_cost_account_id,62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
-        $accounts_manager_instance->add_registry($transport_cost_account_id,1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
-        $accounts_manager_instance->add_registry($round_amount_account_id,6,$this->receiver_id,$this->round_amount,"Sale Round amount ");
-        $accounts_manager_instance->add_registry($discount_account_id,2,$this->receiver_id,$this->flat_discount,"Sale discount ");
+        $accounts_manager_instance->add_registry(62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(6,$this->receiver_id,$this->round_amount,"Sale Round amount ");
+        $accounts_manager_instance->add_registry(2,$this->receiver_id,$this->flat_discount,"Sale discount ");
 
         return $accounts_manager_instance->execute();
     }
