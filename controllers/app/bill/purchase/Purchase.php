@@ -477,59 +477,40 @@ class Purchase
     }
 
     public function generate_financial_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $item_account_id = $element_map_instance->get_element_account_id(26,$elements_map);
-        $inventory_value_account_id = $element_map_instance->get_element_account_id(101,$elements_map);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
-        $discount_account_id = $element_map_instance->get_element_account_id(2,$elements_map);
-        $vat_account_id = $element_map_instance->get_element_account_id(3,$elements_map);
-        $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,26,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
 
             //inventory value
-            $accounts_manager_instance->add_registry($inventory_value_account_id,101,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
             // vat
-            $accounts_manager_instance->add_registry($vat_account_id,25,$this->receiver_id,$item['vat'],"Purchase item vat ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['vat'],"Purchase item vat ".$item['name'],$item['branch_item_id']);
         }
 
         //labor cost account entry
-        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(64,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
         // transport cost
-        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(23,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
         // round amount account entry
-        $accounts_manager_instance->add_registry($round_amount_account_id,29,$this->receiver_id,$this->round_amount,"Purchase Round amount ");
+        $accounts_manager_instance->add_registry(29,$this->receiver_id,$this->round_amount,"Purchase Round amount ");
         //discount account entry
-        $accounts_manager_instance->add_registry($discount_account_id,24,$this->receiver_id,$this->flat_discount,"Purchase discount ");
+        $accounts_manager_instance->add_registry(24,$this->receiver_id,$this->flat_discount,"Purchase discount ");
 
         return $accounts_manager_instance->execute();
     }
 
     public function generate_stock_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
-
-        $stock_item_account_id = $element_map_instance->get_element_account_id(27,$elements_map);
-        $size_stock_item_account_id = $element_map_instance->get_element_account_id(84,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry($size_stock_item_account_id,84,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(84,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
             }
 
         }
@@ -740,40 +721,33 @@ class Purchase
 
     }
     public function generate_edit_accounts(){
-        $number_instance = new NumberAction();
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $number_instance = $this->assistant->number;
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(64,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(23,$elements_map);
-        $round_amount_account_id = $element_map_instance->get_element_account_id(29,$elements_map);
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_properties($this->document_id);
 
         if ($this->edit_purchase_info['total_labor_cost']){
             //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
+            $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
         }
         if ($this->edit_purchase_info['total_transport_cost']){
             //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
+            $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
         }
 
         if ($this->edit_purchase_info['round_amount']){
             //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
+            $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
         }
 
         // new account entry for labor cost
-        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
-        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
-        $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
+        $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
 
 
         return $accounts_manager_instance->execute();
@@ -870,8 +844,7 @@ class Purchase
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $this->is_delete_possible($document_id);
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
+                $settings = $this->settings;
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 

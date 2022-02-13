@@ -489,17 +489,12 @@ class Damage
     }
 
     public function generate_financial_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $item_account_id = $element_map_instance->get_element_account_id(42,$elements_map);
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,42,$this->receiver_id,$item['line_total'],"damage item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['line_total'],"damage item ".$item['name'],$item['branch_item_id']);
 
         }
 
@@ -508,21 +503,15 @@ class Damage
 
 
     public function generate_stock_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
-
-        $stock_item_account_id = $element_map_instance->get_element_account_id(43,$elements_map);
-        $size_stock_item_account_id = $element_map_instance->get_element_account_id(83,$elements_map);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+       $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry($size_stock_item_account_id,83,$item['branch_item_size_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(83,$item['branch_item_size_id'],$item['flat_quantity'],"Damage item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
             }
         }
 
@@ -727,8 +716,7 @@ class Damage
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
+                $settings = $this->settings;
                 $this->update_properties($document_id);
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);

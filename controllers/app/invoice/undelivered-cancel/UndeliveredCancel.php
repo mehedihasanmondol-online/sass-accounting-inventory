@@ -304,7 +304,7 @@ class UndeliveredCancel
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-       
+
         foreach ($this->items as $item){
             // item amount account entry
             $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$item['name'],$item['branch_item_id']);

@@ -535,43 +535,30 @@ class Transfer
     }
 
     public function generate_financial_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $item_account_id = $element_map_instance->get_element_account_id(35,$elements_map);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(65,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(37,$elements_map);
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,35,$this->receiver_id,$item['line_total'],"Transfer item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$item['name'],$item['branch_item_id']);
 
         }
 
         //labor cost account entry
-        $accounts_manager_instance->add_registry($labor_cost_account_id,65,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(65,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
         // transport cost
-        $accounts_manager_instance->add_registry($transport_cost_account_id,37,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(37,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
         // round amount account entry
 
         return $accounts_manager_instance->execute();
     }
     public function generate_receive_financial_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->receive_document_type_option_id);
-
-        $item_account_id = $element_map_instance->get_element_account_id(39,$elements_map);
 
         foreach ($this->receive_items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry($item_account_id,39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$item['name'],$item['branch_item_id']);
 
         }
 
@@ -582,21 +569,14 @@ class Transfer
 
 
     public function generate_stock_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
-
-        $stock_item_account_id = $element_map_instance->get_element_account_id(36,$elements_map);
-        $size_stock_item_account_id = $element_map_instance->get_element_account_id(87,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry($size_stock_item_account_id,87,$item['branch_item_size_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(87,$item['branch_item_size_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
             }
         }
 
@@ -604,21 +584,14 @@ class Transfer
     }
 
     public function generate_receive_stock_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->receive_document_type_option_id);
-
-        $stock_item_account_id = $element_map_instance->get_element_account_id(40,$elements_map);
-        $size_stock_item_account_id = $element_map_instance->get_element_account_id(86,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry($stock_item_account_id,40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry($size_stock_item_account_id,86,$item['branch_item_size_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(86,$item['branch_item_size_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
             }
         }
 
@@ -939,8 +912,7 @@ class Transfer
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
+                $settings = $this->settings;
                 $this->update_properties($document_id);
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
