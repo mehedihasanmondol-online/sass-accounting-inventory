@@ -157,8 +157,7 @@ class DocumentElementsInAccounts
 
     public function get_element_maps($business_type_id,$document_type_option_id){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementsInAccounts\Model\DocumentElementsInAccountsView());
-        $sql = "left join accounts_heads on accounts_heads.id = document_elements_in_accounts.accounts_id 
-     
+        $sql = "
         where document_elements_in_accounts.business_type_id = :business_type_id and document_elements_in_accounts.document_type_option_id = :document_type_option_id ";
         $data = array(
             ":business_type_id" => $business_type_id,

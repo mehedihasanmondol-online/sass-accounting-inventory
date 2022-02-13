@@ -311,6 +311,8 @@ class Payment
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id_of,$setting_instance->business_type_id,$this->payment_document_info->branch_id,$this->payment_document_info->type_option);
+        $account_head_instance = new AccountHead($this->assistant->crud->connection);
+        $account_head_instance->update_properties($this->bank_id);
 
         $document_element_id = 0;
         $account_id = $this->bank_id;
@@ -361,7 +363,7 @@ class Payment
         }
 
 
-        $accounts_manager_instance->add_registry($account_id,$document_element_id,$this->payment_document_info->receiver_id,$this->amount,$this->description_text);
+        $accounts_manager_instance->add_registry($document_element_id,$this->payment_document_info->receiver_id,$this->amount,$this->description_text,'',0,$account_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }

@@ -64,13 +64,14 @@ class AccountsManager
         $this->document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$this->branch_id);
     }
 
-    public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0){
+    public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0,$tag=null){
+        //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
         /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
         /** collection,payment, income,expene map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
-        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$subjective_amount,$secondary_alternate_account_id))->get_meta();
+        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$subjective_amount,$secondary_alternate_account_id,$tag))->get_meta();
     }
 
 
@@ -119,6 +120,20 @@ class AccountsManager
                     $map['transaction_type'],
                     1,0,$registry['subjective_amount'],$registry['document_element_id']
                 ))->get_meta();
+
+                //// if its cash type payment/collection then extra cash entry required
+
+                if ($registry['tag'] == 'cash' and $map['transaction_method'] == 'cash_equivalent'){
+                    $this->accounts_entries[] = (new AccountsMeta(
+                        $account_id,
+                        $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
+                        $registry['advance_source'],$this->time,$this->document_id,'cash',
+                        $map['transaction_type'],
+                        1,0,$registry['subjective_amount'],$registry['document_element_id']
+                    ))->get_meta();
+                    $this->transaction_methods[] = 'cash';
+
+                }
 
                 $this->account_ids[] = $account_id;
                 $this->transaction_methods[] = $map['transaction_method'];
@@ -353,6 +368,7 @@ class AccountsManager
                 $document_element_transaction_instance->advance_source = $registry['advance_source'];
                 $document_element_transaction_instance->business_category_type = $this->business_category_type;
                 $document_element_transaction_instance->document_type_option_id = $this->document_type_option_id;
+                $document_element_transaction_instance->tag = $registry['tag'];
                 $document_element_transaction_instance->create();
             }
 

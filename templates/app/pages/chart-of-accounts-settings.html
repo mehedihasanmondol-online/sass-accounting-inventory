@@ -186,7 +186,7 @@
 
                 {{/ifCond}}
 
-                {{#if bank_cash_account}}
+                {{#ifCond bank_type '!==' ''}}
                 <div class="uk-text-right uk-margin-top uk-margin-bottom">
                     <p class="uk-display-inline " data-uk-tooltip="" title="Assign to branch">
                         <input type="checkbox" class="branch-bank-assign" {{#ifCond branch_bank_assign '===' '1'}} checked {{/ifCond}} id="checkbox_{{this.id}}" data-md-icheck   />
@@ -194,7 +194,7 @@
                     </p>
                 </div>
 
-                {{/if}}
+                {{/ifCond}}
 
             </div>
             <div class="uk-width-medium-8-10">

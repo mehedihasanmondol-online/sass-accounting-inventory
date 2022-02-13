@@ -21,6 +21,7 @@ trait DocumentElementTransactionTrait{
     public $amount = "";
     public $description = "";
     public $subjective_amount = "";
+    public $tag = "";
     public $time = "";
 
 }

@@ -1,9 +1,17 @@
 <div id="page_content_inner" data-ng-controller="chart_of_accounts">
-    <h3 class="heading_b uk-margin-bottom">
-
-        <a ng-if="logged_user_type == 'system_designer'" href="chart-of-accounts/settings/((data.id))" class="uk-float-right" ng-if="settings_switch"   data-uk-tooltip="" title="Chart of accounts settings" ><i class="material-icons md-icon">settings</i> </a>
-
+    <h3 class="heading_b uk-margin-bottom" ng-if="logged_user_type != 'system_designer'">
         Chart of accounts for ((data.name))
+    </h3>
+
+    <h3 class="heading_b uk-margin-bottom uk-text-center" ng-if="logged_user_type == 'system_designer'">
+        <a href="document-elements-in-accounts/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Document elements in accounts" ><i class="material-icons">settings_input_composite</i> </a>
+        <a href="accounts-mask/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Accounts mask" ><i class="material-icons">grade</i> </a>
+        <a href="voucher-accounts-mask/((data.id))" class="md-btn uk-float-left"   data-uk-tooltip="" title="Voucher accounts mask" ><i class="material-icons">star_border</i> </a>
+
+        Chart of accounts settings for ((data.name))
+
+        <!--<a href="account-source/((data.id))" data-uk-tooltip="" title="Accounts category setup" class="md-btn uk-float-right" ng-if="data.secondary_accounts.length"><i class="material-icons">device_hub</i> </a>-->
+
     </h3>
 
     <div class="uk-grid document-tabs" data-uk-grid-margin="">
@@ -31,8 +39,18 @@
 
 </script>
 
-<script type="chart-of-account-template" class="chart-of-account-template">
+<script type="template" class="initial-buttons-template">
+    <div class="add-new-buttons" data-uk-button-radio="{target:'.md-btn'}">
+        <button class="md-btn md-btn-wave" id="add_type">Add type</button>
+        <button class="md-btn md-btn-wave" id="add_group">Add group</button>
+    </div>
 
+
+</script>
+
+
+
+<script type="chart-of-account-template" class="chart-of-account-template">
     <ul class="uk-tab" data-uk-tab="{connect:'#chart_of_accounts_content'}" id="chart_of_accounts_tabs">
         {{#each this}}
         <li data-id="{{this.id}}" class=" {{#if @index}}  {{else}} uk-active {{/if}} type-tab">
@@ -42,7 +60,9 @@
                 <div class="uk-dropdown uk-dropdown-small">
                     <ul class="uk-nav uk-nav-dropdown">
                         <li><a href="#" class="edit type-action"><i class="material-icons">create</i> Edit</a></li>
-
+                        {{#if delete_switch}}
+                        <li><a href="#" class='delete type-action'><i class="material-icons">delete_forever</i> Delete</a></li>
+                        {{/if}}
                     </ul>
                 </div>
             </div>
@@ -68,7 +88,9 @@
                 <div class="uk-dropdown uk-dropdown-small">
                     <ul class="uk-nav uk-nav-dropdown">
                         <li><a href="#" class="edit group-action"><i class="material-icons">create</i> Edit</a></li>
-
+                        {{#if delete_switch}}
+                        <li><a href="#" class='delete group-action'><i class="material-icons">delete_forever</i> Delete</a></li>
+                        {{/if}}
                     </ul>
                 </div>
             </div>
@@ -80,7 +102,7 @@
                 <div class="uk-width-medium-1-10">
                 </div>
                 <div class="uk-width-medium-9-10">
-                    {{#ifCond map_exist '!==' '0'}}
+                    {{#if add_switch}}
                     <a href="#" class="add-new-account-button">Add new account</a>
                     <form class="new-account-source-form uk-hidden">
                         <div class="uk-grid" data-uk-grid-margin="">
@@ -123,7 +145,7 @@
                         </div>
                     </form>
 
-                    {{/ifCond}}
+                    {{/if}}
 
                 </div>
             </div>
@@ -152,7 +174,7 @@
 
         <div class="uk-grid" data-uk-grid-margin="" style="min-height: 80px">
             <div class="uk-width-medium-1-10">
-                {{#if bank_cash_account}}
+                {{#ifCond bank_type '!==' ''}}
                 <div class="uk-text-right uk-margin-bottom">
                     <p class="uk-display-inline " data-uk-tooltip="" title="Assign to branch">
                         <input type="checkbox" class="branch-bank-assign" {{#ifCond branch_bank_assign '===' '1'}} checked {{/ifCond}} id="checkbox_{{this.id}}" data-md-icheck   />
@@ -160,7 +182,7 @@
                     </p>
                 </div>
 
-                {{/if}}
+                {{/ifCond}}
             </div>
             <div class="uk-width-medium-9-10 account-info">
                 <div class="uk-grid" data-uk-grid-margin="">
@@ -182,7 +204,9 @@
                             <div class="uk-dropdown uk-dropdown-small">
                                 <ul class="uk-nav uk-nav-dropdown">
                                     <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
-
+                                    {{#if delete_switch}}
+                                    <li><a href="#" class='delete'><i class="material-icons">delete_forever</i> Delete</a></li>
+                                    {{/if}}
                                 </ul>
                             </div>
                         </div>

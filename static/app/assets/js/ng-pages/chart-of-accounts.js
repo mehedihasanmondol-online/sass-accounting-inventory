@@ -8,7 +8,20 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                 if (Models.permission_of_part('chart_of_accounts_settings',$rootScope)){
                     $scope.settings_switch = 1;
                 }
+
+                $scope.selected_account_type_tab_load = function(){
+                    $("#chart_of_accounts_tabs > li.uk-active:visible").click();
+                };
+
                 $scope.logged_user_type = Models.logged_user_type($rootScope);
+
+                let delete_switch = 0;
+                let add_switch = 0;
+                if ($scope.logged_user_type === 'system_designer'){
+                    delete_switch = 1;
+                    add_switch = 1;
+                }
+
                 if ($scope.business_type_id !== undefined){
                     $("#page_content").on("click",".add-new-account-button",function (e) {
                         e.preventDefault();
@@ -37,7 +50,6 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                             data:{
                                 secondary_account_id: parent_id,
                                 business_type_id: $scope.business_type_id,
-                                auto_map:true
                             }
                         };
                         Models.request_sender($http,"post","accounts_type_add_from_chart_of_account",function (response) {
@@ -48,13 +60,18 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                 let grand_child_template = $(".grand-child-template").html();
                                 if (grand_child_template !== undefined){
-                                    response.data.document_element_assign = '0';
+                                    response.data.add_switch = add_switch;
+                                    response.data.delete_switch = delete_switch;
                                     let grand_child_output = Models.compiler(grand_child_template,[response.data]);
                                     let parent_container = $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']");
                                     parent_container.append(grand_child_output);
                                     parent_container.find(".empty-message").remove();
-                                    $(grand_child_output).find(".account-info").data("account_info",response.data);
 
+                                    let child_element = $("[data-grand-child-id='"+response.data.id+"']");
+                                    child_element.find(".account-info").data("account_info",response.data);
+                                    console.log(child_element);
+
+                                    altair_md.checkbox_radio();
 
                                 }
 
@@ -180,6 +197,82 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                         item_area.removeClass("active");
                         item_area.find(".edit-content-area").empty()
                     });
+                    $("#page_content").on("click","#add_type",function (e) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        let template = $(".add-type-form-template").html();
+                        if (template !== undefined){
+                            let output = Models.compiler(template,{
+                                heading:"Add type"
+                            });
+                            Models.confirm_positive(output,function (modal) {
+                                let other = {
+                                    data:{
+                                        parent_id:'start',
+                                        business_type_id:$scope.business_type_id,
+                                    },
+                                    form_name:$(modal.dialog).find("form")
+                                };
+
+                                Models.request_sender($http,"post","add_map_source",function (data) {
+                                    if (data.status){
+                                        $scope.render_accounts();
+                                        Models.notify("New type added");
+
+                                    }
+                                },["'account'"],other);
+                            },function () {
+
+                            },{
+                                onModalShow:function (modal) {
+                                    $(modal.dialog).addClass('content-modal');
+                                    Models.init_requirement();
+
+                                    // console.log($scope.business_type_id);
+                                }
+                            });
+                        }
+                    });
+
+                    $("#page_content").on("click","#add_group",function (e) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        let parent_id = $("#chart_of_accounts_tabs > li.uk-active:visible").attr("data-id");
+                        let parent_name = $("#chart_of_accounts_tabs > li.uk-active:visible > a").text();
+
+                        let template = $(".add-type-form-template").html();
+                        if (template !== undefined){
+                            let output = Models.compiler(template,{
+                                heading: "Add group of "+ parent_name
+                            });
+                            Models.confirm_positive(output,function (modal) {
+                                let other = {
+                                    data:{
+                                        parent_id:parent_id,
+                                        business_type_id:$scope.business_type_id,
+                                    },
+                                    form_name:$(modal.dialog).find("form")
+                                };
+
+                                Models.request_sender($http,"post","add_map_source",function (data) {
+                                    if (data.status){
+                                        $scope.data.secondary_accounts.push(data.data);
+                                        $scope.selected_account_type_tab_load();
+                                        Models.notify("New group added");
+
+                                    }
+                                },["'account'"],other);
+                            },function () {
+
+                            },{
+                                onModalShow:function (modal) {
+                                    $(modal.dialog).addClass('content-modal');
+                                    Models.init_requirement();
+
+                                }
+                            });
+                        }
+                    });
 
 
                     $("#page_content").on("submit",".edit-account-source-form",function (e) {
@@ -256,15 +349,25 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                     };
 
                     $scope.render_accounts = function(){
+
                         Models.request_sender($http,"get","settings_business_category",function (data) {
                             // console.log(data);
                             $scope.data = data;
                             if ($scope.data.secondary_accounts.length){
                                 let template = $(".chart-of-account-template").html();
                                 if (template !== undefined){
+                                    let i = 0;
+                                    for (let item of $scope.data.primary_accounts) {
+                                        $scope.data.primary_accounts[i].delete_switch = delete_switch;
+                                        i++;
+                                    }
                                     let output = Models.compiler(template,$scope.data.primary_accounts);
                                     $(".chart-of-accounts-content").html(output);
 
+                                    if($scope.logged_user_type === 'system_designer'){
+                                        $("#chart_of_accounts_tabs").prepend($(".initial-buttons-template").html() || '');
+
+                                    }
 
                                     $("#chart_of_accounts_tabs li .uk-button-dropdown").click(function (e) {
                                         e.stopPropagation();
@@ -329,6 +432,15 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                         let secondary_accounts = Models.filter_in_array($scope.data.secondary_accounts,{
                                             parent_id: parent_id
                                         },true);
+
+
+                                        let i = 0;
+                                        for (let item of secondary_accounts) {
+                                            secondary_accounts[i].delete_switch = delete_switch;
+                                            secondary_accounts[i].add_switch = add_switch;
+                                            i++;
+                                        }
+
                                         let sub_category_template = $(".sub-category-template").html();
                                         if (sub_category_template !== undefined){
                                             let sub_category_output = Models.compiler(sub_category_template,secondary_accounts);
@@ -344,6 +456,12 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                                         let grand_child_template = $(".grand-child-template").html();
                                                         if (grand_child_template !== undefined){
+
+                                                            let i = 0;
+                                                            for (let item of response.data) {
+                                                                response.data[i].delete_switch = delete_switch;
+                                                                i++;
+                                                            }
 
                                                             let grand_child_output = Models.compiler(grand_child_template,response.data);
                                                             $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);
@@ -368,16 +486,18 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                         }
 
-                                        if (!secondary_accounts.length){
-                                            $("#chart_of_accounts_content > li.uk-active:visible").html(Models.compiler($(".empty-group-template").html(),{}));
-                                        }
+                                        setTimeout(function () {
+                                            if (!secondary_accounts.length){
+                                                $("#chart_of_accounts_content > li.uk-active:visible").html(Models.compiler($(".empty-group-template").html(),{}));
+                                            }
+                                        },200)
                                     });
 
 
                                 }
                             }
                             else{
-                                $(container_elem).html(Models.compiler($(".empty-type-template").html(),{id:$scope.data.id}));
+                                $('.chart-of-accounts-content').html(Models.compiler($(".empty-type-template").html(),{id:$scope.data.id}));
                             }
 
 
