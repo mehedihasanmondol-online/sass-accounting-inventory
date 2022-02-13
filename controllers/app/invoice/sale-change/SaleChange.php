@@ -610,42 +610,31 @@ class SaleChange
     }
 
     public function generate_financial_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $change_in_item_account_id = $element_map_instance->get_element_account_id(13,$elements_map);
-        $change_out_item_account_id = $element_map_instance->get_element_account_id(15,$elements_map);
-        $change_in_inventory_account_id = $element_map_instance->get_element_account_id(103,$elements_map);
-        $change_out_inventory_account_id = $element_map_instance->get_element_account_id(104,$elements_map);
-
-        $payment_round_amount_account_id = $element_map_instance->get_element_account_id(19,$elements_map);
-        $collection_round_amount_account_id = $element_map_instance->get_element_account_id(20,$elements_map);
 
         //// (-) for customer's payment and (+) for company's collection
 
         foreach ($this->items as $item){
             // change in account entry
-            $accounts_manager_instance->add_registry($change_in_item_account_id,13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
             // change out account entry
-            $accounts_manager_instance->add_registry($change_out_item_account_id,15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
             // change in inventory entry
-            $accounts_manager_instance->add_registry($change_in_inventory_account_id,103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
             // change out inventory entry
-            $accounts_manager_instance->add_registry($change_out_inventory_account_id,104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
 
         }
 
         if ($this->round_amount > 0){
             /// payment
             if ($this->net_payable_amount > 0){
-                $accounts_manager_instance->add_registry($payment_round_amount_account_id,19,$this->receiver_id,$this->round_amount,"Change payment round amount ");
+                $accounts_manager_instance->add_registry(19,$this->receiver_id,$this->round_amount,"Change payment round amount ");
             }
             /// collection
             else if ($this->net_payable_amount < 0){
-                $accounts_manager_instance->add_registry($collection_round_amount_account_id,20,$this->receiver_id,$this->round_amount,"Change collection round amount ");
+                $accounts_manager_instance->add_registry(20,$this->receiver_id,$this->round_amount,"Change collection round amount ");
             }
 
         }
@@ -654,29 +643,19 @@ class SaleChange
     }
 
     public function generate_stock_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
-
-        $change_in_stock_item_account_id = $element_map_instance->get_element_account_id(14,$elements_map);
-        $change_out_stock_item_account_id = $element_map_instance->get_element_account_id(16,$elements_map);
-
-        $change_in_size_stock_item_account_id = $element_map_instance->get_element_account_id(88,$elements_map);
-        $change_out_size_stock_item_account_id = $element_map_instance->get_element_account_id(89,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             /// in stock account entry
-            $accounts_manager_instance->add_registry($change_in_stock_item_account_id,14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['change_in_flat_rate']);
+            $accounts_manager_instance->add_registry(14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['change_in_flat_rate']);
             // out stock account entry
-            $accounts_manager_instance->add_registry($change_out_stock_item_account_id,16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['change_out_flat_rate']);
+            $accounts_manager_instance->add_registry(16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['change_out_flat_rate']);
             if ($item_size_field_switch){
                 /// in stock account entry
-                $accounts_manager_instance->add_registry($change_in_size_stock_item_account_id,88,$item['change_in_branch_item_size_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_size_id'],$item['change_in_flat_rate']);
+                $accounts_manager_instance->add_registry(88,$item['change_in_branch_item_size_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_size_id'],$item['change_in_flat_rate']);
                 // out stock account entry
-                $accounts_manager_instance->add_registry($change_out_size_stock_item_account_id,89,$item['change_out_branch_item_size_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_size_id'],$item['change_out_flat_rate']);
+                $accounts_manager_instance->add_registry(89,$item['change_out_branch_item_size_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_size_id'],$item['change_out_flat_rate']);
 
             }
         }

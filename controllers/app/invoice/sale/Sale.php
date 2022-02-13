@@ -758,8 +758,7 @@ class Sale
         return true;
     }
     public function generate_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         foreach ($this->items as $item){
@@ -966,40 +965,33 @@ class Sale
 
     }
     public function generate_edit_accounts(){
-        $number_instance = new NumberAction();
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
+        $number_instance = $this->assistant->number;
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-
-        $labor_cost_account_id = $element_map_instance->get_element_account_id(62,$elements_map);
-        $transport_cost_account_id = $element_map_instance->get_element_account_id(1,$elements_map);
-        $round_amount_account_id = $element_map_instance->get_element_account_id(6,$elements_map);
 
         $document_instance = new Document($this->assistant->crud->connection);
         $document_instance->update_properties($this->document_id);
 
         if ($this->edit_sale_info['total_labor_cost']){
             //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry($labor_cost_account_id,62,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
+            $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
         }
         if ($this->edit_sale_info['total_transport_cost']){
             //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry($transport_cost_account_id,1,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
+            $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
         }
 
         if ($this->edit_sale_info['round_amount']){
             //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry($round_amount_account_id,6,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
+            $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
         }
 
         // new account entry for labor cost
-        $accounts_manager_instance->add_registry($labor_cost_account_id,62,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
-        $accounts_manager_instance->add_registry($transport_cost_account_id,1,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
-        $accounts_manager_instance->add_registry($round_amount_account_id,6,$document_instance->receiver_id,$this->round_amount,"Round amount ");
+        $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$this->round_amount,"Round amount ");
 
 
         return $accounts_manager_instance->execute();
@@ -1116,8 +1108,7 @@ class Sale
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $this->is_delete_possible($document_id);
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
+                $settings = $this->settings;
 
                 $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
 
