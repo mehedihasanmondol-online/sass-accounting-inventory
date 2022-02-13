@@ -61,6 +61,7 @@ class DocumentElementTransactionView extends DocumentElementTransaction {
         $this->advance_source = "document_element_transactions.advance_source";
         $this->document_element_id = "document_element_transactions.document_element_id";
         $this->secondary_alternate_account_id = "document_element_transactions.secondary_alternate_account_id";
+        $this->tag = "document_element_transactions.tag";
 
     }
 }

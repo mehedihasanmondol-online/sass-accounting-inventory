@@ -72,19 +72,8 @@ class Accounts
         }
 
         if ($transaction_method){
-            $transaction_methods = array();
-            if ($transaction_method == 'cash'){
-                $transaction_methods = array('cash');
-            }
-            elseif ($transaction_method == 'cash_equivalent'){
-                $transaction_methods = array('cash_equivalent','cash');
-            }
-
-            if ($transaction_methods){
-                $join_transaction_methods = $this->assistant->crud->sql_in_maker($transaction_methods);
-                $sql .= " and accounts.transaction_method in ($join_transaction_methods) ";
-            }
-
+            $sql .= " and accounts.transaction_method = :transaction_method ";
+            $sql_data[':transaction_method'] = $transaction_method;
         }
 
         if ($start_date){

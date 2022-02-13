@@ -26,4 +26,16 @@ class DocumentElementTransaction
 
         return true;
     }
+
+    public function get_transactions_by_document($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+        $sql = "  where document_element_transactions.document_id = :document_id ";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+    }
 }

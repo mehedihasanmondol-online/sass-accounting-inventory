@@ -604,15 +604,13 @@ class AccountHead
         $branch_id = $branch_id ? $branch_id : $this->assistant->client->logged_branch_id();
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
-        $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
-          where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
+        $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+          where  accounts_heads.active != :delete  and 
           accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active 
         group by accounts_heads.id  ";
         $data = array(
             ":delete" => 2,
             ":active" => 1,
-            ":secondary_delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
         );
 

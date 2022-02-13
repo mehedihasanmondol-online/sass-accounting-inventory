@@ -53,6 +53,7 @@ class SecondaryAccountView extends SecondaryAccount {
 
 class SecondaryAccountListView extends SecondaryAccount {
     public $map_exist = "case when document_elements_in_accounts.id is null then 0 else 1 end as map_exist";
+    public $parent_name = "primary_accounts.name as parent_name";
     public function __construct()
     {
         $this->name = "secondary_accounts.name";

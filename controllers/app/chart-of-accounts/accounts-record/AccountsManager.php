@@ -64,7 +64,7 @@ class AccountsManager
         $this->document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$this->branch_id);
     }
 
-    public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0,$tag=null){
+    public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
@@ -139,31 +139,61 @@ class AccountsManager
                 $this->transaction_methods[] = $map['transaction_method'];
 
                 if ($registry['source']){
+                    $stock_create = false;
+                    $stock_update = false;
+
                     if ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'debit'){
-                        $document_base_stock_instance->branch_item_id = $registry['source'];
-                        $document_base_stock_instance->rate = $registry['subjective_amount'];
-                        $document_base_stock_instance->stock = $registry['amount'];
-                        $document_base_stock_instance->document_id = $this->document_id;
-                        $document_base_stock_instance->branch_id = $this->branch_id;
-                        $document_base_stock_instance->active = 1;
-                        $document_base_stock_instance->create();
+                        if ($registry['amount'] > 0){
+                            $stock_create = true;
+                        }
+                        else{
+                            $stock_update = true;
+                        }
+
                     }
                     elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'debit'){
-                        $document_base_stock_instance->branch_item_id = $registry['source'];
-                        $document_base_stock_instance->rate = $registry['subjective_amount'];
-                        $document_base_stock_instance->stock = $registry['amount'];
-                        $document_base_stock_instance->document_id = $this->document_id;
-                        $document_base_stock_instance->branch_id = $this->branch_id;
-                        $document_base_stock_instance->active = 1;
-                        $document_base_stock_instance->create();
+                        if ($registry['amount'] > 0){
+                            $stock_create = true;
+                        }
+                        else{
+                            $stock_update = true;
+                        }
+
                     }
 
 
                     elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'credit'){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
+
+                        if ($registry['amount'] > 0){
+                            $stock_update = true;
+                        }
+                        else{
+                            $stock_create = true;
+                        }
+
                     }
                     elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'credit'){
+
+                        if ($registry['amount'] > 0){
+                            $stock_update = true;
+                        }
+                        else{
+                            $stock_create = true;
+                        }
+                    }
+
+                    if ($stock_create){
+                        $document_base_stock_instance->branch_item_id = $registry['source'];
+                        $document_base_stock_instance->rate = $registry['subjective_amount'];
+                        $document_base_stock_instance->stock = $registry['amount'];
+                        $document_base_stock_instance->document_id = $this->document_id;
+                        $document_base_stock_instance->branch_id = $this->branch_id;
+                        $document_base_stock_instance->active = 1;
+                        $document_base_stock_instance->create();
+                    }
+                    if ($stock_update){
                         $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
+
                     }
 
 

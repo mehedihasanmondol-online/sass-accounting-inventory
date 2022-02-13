@@ -71,7 +71,7 @@ class BankCashBalanceIncrement
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         $document_element_id = 61;
-        
+
         $accounts_manager_instance->add_registry($document_element_id,'',$this->amount,"Balance increment ",'',0,$this->account_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
