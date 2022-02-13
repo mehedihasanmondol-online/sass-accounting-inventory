@@ -433,20 +433,19 @@ class DeliveryChallan
         try{
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
-
-                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
-
-                $stock = $stock_accounts_adjustment_instance->execute();
-                if (!$stock->status){
-                    $debugger->merge_issues_from_other($stock);
-                }
-                $this->decrement_delivered_items($document_id);
-
                 $document_instance = new Document($this->assistant->crud->connection);
-                $document_instance->delete($document_id);
-                $this->save_activity($document_id,"delete");
+                $document_instance->update_properties($document_id);
+                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
+
+                if (!$delete_accounts_adjustment->status){
+                    $debugger->merge_issues_from_other($delete_accounts_adjustment);
+                }
+                else{
+                    $this->decrement_delivered_items($document_id);
+
+                    $document_instance->delete($document_id);
+                    $this->save_activity($document_id,"delete");
+                }
 
                 if (!$debugger->issue_found()){
                     $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));

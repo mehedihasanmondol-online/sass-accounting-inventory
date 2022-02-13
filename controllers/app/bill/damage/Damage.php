@@ -716,7 +716,6 @@ class Damage
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
-                $settings = $this->settings;
                 $this->update_properties($document_id);
 
                 $document_instance = new Document($this->assistant->crud->connection);

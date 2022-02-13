@@ -513,26 +513,19 @@ class UndeliveredCancel
         try{
             new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
-                $settings = new Setting($this->assistant->crud->connection);
-                $settings->update_property();
-
-                $finance_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->business_type_id);
-                $stock_accounts_adjustment_instance = new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$settings->stock_business_type_id);
-
-                $finance = $finance_accounts_adjustment_instance->execute();
-                if ($finance->status){
-                    $debugger->merge_issues_from_other($finance);
-                }
-                $stock = $stock_accounts_adjustment_instance->execute();
-                if ($stock->status){
-                    $stock->merge_issues_from_other($stock);
-                }
-                $this->decrement_cancel_items($document_id);
-
                 $document_instance = new Document($this->assistant->crud->connection);
-                $document_instance->delete($document_id);
+                $document_instance->update_properties($document_id);
+                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 
-                $this->save_activity($document_id,"delete");
+                if (!$delete_accounts_adjustment->status){
+                    $debugger->merge_issues_from_other($delete_accounts_adjustment);
+                }
+                else{
+                    $this->decrement_cancel_items($document_id);
+                    $document_instance->delete($document_id);
+                    $this->save_activity($document_id,"delete");
+                }
+
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;
                     $debugger->status = 1;
