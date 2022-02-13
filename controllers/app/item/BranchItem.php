@@ -223,8 +223,7 @@ class BranchItem
 
     public function get_stocks($branch_item_ids,$sale_stock=false){
         $array_instance = new ArrayAction();
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
 
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
         if ($sale_stock){
@@ -577,22 +576,14 @@ class BranchItem
 
 
     public function generate_accounts(){
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_property();
-        $setting_instance->update_item_additional_fields_property();
+        $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
-
-        $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
-        $size_stock_item_account_id = $element_map_instance->get_element_account_id(95,$elements_map);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
-
         /// stock
-        $accounts_manager_instance->add_registry($stock_item_account_id,59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->flat_rate);
+        $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->flat_rate);
         if ($item_size_field_switch){
-            $accounts_manager_instance->add_registry($size_stock_item_account_id,95,$this->branch_item_size_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_size_id,$this->flat_rate);
+            $accounts_manager_instance->add_registry(95,$this->branch_item_size_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_size_id,$this->flat_rate);
         }
         return $accounts_manager_instance->execute();
     }

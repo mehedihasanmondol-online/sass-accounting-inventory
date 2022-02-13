@@ -47,24 +47,18 @@ trait CustomerVendorBalanceUpdateTrait
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),18);
-        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,18);
 
-        $balance_account_id = 0;
         $document_element_id = 0;
 
         if ($id_information_instance->id_type_name($this->user_id) == "customer"){
             $document_element_id = 60;
-            $balance_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
-
         }
         else{
             $document_element_id = 78;
-            $balance_account_id = $element_map_instance->get_element_account_id($document_element_id,$elements_map);
         }
 
 
-        $accounts_manager_instance->add_registry($balance_account_id,$document_element_id,$this->user_id,$this->amount,"Balance increment ");
+        $accounts_manager_instance->add_registry($document_element_id,$this->user_id,$this->amount,"Balance increment ");
 
         return $accounts_manager_instance->execute();
     }
