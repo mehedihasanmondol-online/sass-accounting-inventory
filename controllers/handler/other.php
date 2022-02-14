@@ -729,6 +729,10 @@ class other{
     function confirm_activation_key(){
         return (new AppActivation())->confirm_activation_key()->conclusion();
     }
+    function accounts_recalculation(){
+        return (new AccountsRecalculation())->execute()->conclusion();
+    }
+
 
 
 

@@ -19,6 +19,15 @@ class DocumentElementTransaction
         $this->assistant = new CommonAssistant($connection);
     }
 
+    public function get_first_entry_date(){
+        $result = $this->assistant->crud->retriever("document_element_transactions","date(time) as date","limit 1");
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $result = $this->assistant->crud->retriever("document_element_transactions","date(time) as date","order by time desc limit 1");
+        return $result['date'] ?? date("Y-m-d");
+    }
 
     public function create(){
         //save
@@ -39,12 +48,16 @@ class DocumentElementTransaction
 
     }
 
-    public function get_transactions_by_document_ids($document_ids){
+    public function get_transactions_by_document_ids($document_ids,$date=null){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
         $join_document_ids = $this->assistant->crud->sql_in_maker($document_ids);
         $sql = "  where document_element_transactions.document_id in($join_document_ids) ";
         $data = array(
         );
+        if ($date){
+            $sql .= " and date(document_element_transactions.time) = :date ";
+            $data[':date'] = $date;
+        }
 
         return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
 
@@ -55,11 +68,18 @@ class DocumentElementTransaction
     public function get_documents($requirement=array(),$limit=0,$skip=0){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionDocumentView());
 
+        $date = $requirement['date'] ?? null;
         $sql = " 
-        group by document_element_transactions.document_id,document_element_transactions.time 
+        
          ";
+
         $data = array(
         );
+        if ($date){
+            $sql .= " where date(document_element_transactions.time) = :date ";
+            $data[':date'] = $date;
+        }
+        $sql .= " group by document_element_transactions.document_id,document_element_transactions.time ";
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

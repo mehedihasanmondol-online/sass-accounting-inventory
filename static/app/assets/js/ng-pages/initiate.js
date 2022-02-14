@@ -126,6 +126,19 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
 
     };
 
+    $scope.accounts_recalculation = function () {
+        Models.confirm(function () {
+            Models.request_sender($http,'other','accounts_recalculation',function (data,status) {
+                if (data.status){
+                    Models.add_action(data,$location);
+                }
+
+            });
+        },"Are you sure? Recalculate your accounts");
+
+    };
+
+
     $scope.generated_systemd_file = function () {
         Models.request_sender($http,'other','generated_systemd_file',function (data,status) {
             if (data.status){
