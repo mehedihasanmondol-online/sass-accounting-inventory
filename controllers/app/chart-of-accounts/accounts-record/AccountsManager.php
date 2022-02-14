@@ -36,7 +36,7 @@ class AccountsManager
     public $business_category_type = "finance";
     public $migration = false;
 
-    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false)
+    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false,$time=null)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->migration = $migration;
@@ -46,6 +46,10 @@ class AccountsManager
         $this->settings->update_item_additional_fields_property();
 
         $this->time = $this->assistant->time->current_time_stamp();
+
+        if ($time){
+            $this->time = $time;
+        }
 
         $this->document_id = $document_id;
         $this->branch_id = $branch_id;

@@ -53,6 +53,7 @@ class AccountsRecalculation
 
         $start_date = $document_element_transaction_instance->get_first_entry_date();
         $end_date = $document_element_transaction_instance->get_last_entry_date();
+        $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
 
         try{
             $this->clear_accounts_data();
@@ -97,7 +98,7 @@ class AccountsRecalculation
                                             "business_category_type" => $type
                                         ),true);
                                         $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-                                        $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true);
+                                        $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time']);
                                         foreach ($element_transactions as $element_transaction){
                                             $accounts_manager->add_registry($element_transaction['document_element_id'],
                                                 $element_transaction['source'],
@@ -140,6 +141,15 @@ class AccountsRecalculation
                         break;
                     }
                 }
+
+                if (!$debugger->issue_found()){
+                    $update_ending_balance = $ending_balance_instance->ending_balance_updater($limit,$start_date);
+                    if (!$update_ending_balance->status){
+                        $debugger->merge_issues_from_other($update_ending_balance);
+                    }
+                }
+
+
 
                 if ($end_date == $start_date){
                     break;
