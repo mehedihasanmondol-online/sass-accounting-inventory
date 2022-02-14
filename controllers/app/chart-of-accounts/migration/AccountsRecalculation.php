@@ -1,0 +1,143 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 2/14/2022
+ * Time: 8:34 AM
+ */
+
+class AccountsRecalculation
+{
+
+    public $assistant;
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function clear_accounts_data(){
+        $truncate_tables = array();
+        $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","document_base_stocks"
+        );
+        foreach ($clear_tables as $table_name){
+            $truncate_tables[] = "TRUNCATE `".$table_name."`";
+        }
+        $truncate_sql = join(";",$truncate_tables);
+
+        $this->assistant->crud->connection->exec($truncate_sql);
+        //// branch items,branch_item_sizes,customer,vendors balance empty
+        $this->assistant->crud->modifier("branch_items","stock = :stock",array(
+            ":stock" => 0
+        ));
+        $this->assistant->crud->modifier("branch_item_sizes","stock = :stock",array(
+            ":stock" => 0
+        ));
+
+        $this->assistant->crud->modifier("customers","balance = :balance",array(
+            ":balance" => 0
+        ));
+        $this->assistant->crud->modifier("vendors","balance = :balance",array(
+            ":balance" => 0
+        ));
+    }
+
+    public function execute(){
+        $debugger = new Debugger();
+        $limit = 500;
+        $last_sl = 0;
+
+        $document_element_transaction_instance = new DocumentElementTransaction($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+
+        try{
+            $this->clear_accounts_data();
+            while (true) {
+                new MysqlTransaction(function ($transaction) use (&$debugger, &$last_sl, $limit, &$continue, $document_element_transaction_instance,$array_instance,$settings) {
+
+                    $offset = $last_sl;
+
+                    $items = $document_element_transaction_instance->get_documents(array(),$limit,$offset);
+
+                    if (!$items) {
+                        $continue = 0;
+                    } else {
+                        $last_sl += $limit;
+                    }
+
+                    $document_ids = array();
+
+                    foreach ($items as $item) {
+                        $document_ids[] = $item['document_id'];
+                    }
+
+                    $get_transactions = $document_element_transaction_instance->get_transactions_by_document_ids($document_ids);
+
+                    foreach ($items as $item){
+                        $filter = $array_instance->query_in_array($get_transactions,array(
+                            "document_id" => $item['document_id'],
+                            "time" => $item['time']
+                        ),true);
+
+                        if ($filter){
+                            foreach (array("stock","finance") as $type){
+                                $transactions = $array_instance->query_in_array($filter,array(
+                                    "business_category_type" => $type
+                                ),true);
+                                $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
+                                $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true);
+                                foreach ($transactions as $transaction){
+                                    $accounts_manager->add_registry($transaction['document_element_id'],
+                                        $transaction['source'],
+                                        $this->assistant->number->negative_number($transaction['amount']),
+                                        "".$transaction['description'],
+                                        $transaction['advance_source'],
+                                        $transaction['subjective_amount'],
+                                        $transaction['secondary_alternate_account_id'],
+                                        $transaction['tag']);
+                                }
+
+                                $generate = $accounts_manager->execute();
+                                if (!$generate->status){
+                                    $debugger->merge_issues_from_other($generate);
+                                }
+
+                            }
+                        }
+
+
+                    }
+                    if (!$debugger->issue_found()){
+                        $transaction->status = 1;
+                    }
+
+
+
+                }, function ($transaction) use (&$debugger) { /// on error call back
+                    $debugger->add_error($transaction->error);
+                }, $this->assistant->crud->connection);
+
+                if ($debugger->issue_found()) {
+                    $continue = 0;
+                }
+
+                if (!$continue) {
+                    break;
+                }
+            }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+
+}

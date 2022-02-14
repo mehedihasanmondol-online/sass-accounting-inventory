@@ -691,30 +691,6 @@ class AccountsManager
 
     }
 
-//    public function bank_cash_balance_update(){
-//
-//        $array_instance = new ArrayAction();
-//        $this->bank_cash_account_ids = array_unique($this->bank_cash_account_ids);
-//        $account_heads_instance = new AccountHead($this->assistant->crud->connection);
-//        $account_heads = $account_heads_instance->get_selected_accounts_heads($this->bank_cash_account_ids);
-//        if ($this->bank_cash_account_ids){
-//            $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
-//            $accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->bank_cash_account_ids,'',array(''),"full");
-//            foreach ($this->bank_cash_account_ids as $account){
-//                $filter_account_balance = $array_instance->query_in_array($accounts_last_updates,array(
-//                    "account_id" => $account['id'],
-//                ));
-//                $balance = 0;
-//                if ($filter_account_balance){
-//                    $balance = $account['bank_type'] == 'cash' ? $filter_account_balance[''];
-//                }
-//
-//
-//            }
-//        }
-//
-//
-//    }
 
     public function execute(){
         $debugger = new Debugger();

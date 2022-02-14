@@ -38,4 +38,36 @@ class DocumentElementTransaction
 
 
     }
+
+    public function get_transactions_by_document_ids($document_ids){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+        $join_document_ids = $this->assistant->crud->sql_in_maker($document_ids);
+        $sql = "  where document_element_transactions.document_id in($join_document_ids) ";
+        $data = array(
+        );
+
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+    }
+
+
+    public function get_documents($requirement=array(),$limit=0,$skip=0){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionDocumentView());
+
+        $sql = " 
+        group by document_element_transactions.document_id,document_element_transactions.time 
+         ";
+        $data = array(
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        return  $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+
+    }
+
 }

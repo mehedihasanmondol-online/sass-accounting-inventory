@@ -65,3 +65,14 @@ class DocumentElementTransactionView extends DocumentElementTransaction {
 
     }
 }
+
+class DocumentElementTransactionDocumentView extends DocumentElementTransaction {
+    public function __construct()
+    {
+        $this->branch_id = "document_element_transactions.branch_id";
+        $this->document_id = "document_element_transactions.document_id";
+        $this->time = "document_element_transactions.time";
+        $this->document_type_option_id = "document_element_transactions.document_type_option_id";
+
+    }
+}
