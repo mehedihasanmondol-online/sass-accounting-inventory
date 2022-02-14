@@ -69,7 +69,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                     let child_element = $("[data-grand-child-id='"+response.data.id+"']");
                                     child_element.find(".account-info").data("account_info",response.data);
-                                    console.log(child_element);
+
 
                                     altair_md.checkbox_radio();
 
@@ -353,7 +353,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                         Models.request_sender($http,"get","settings_business_category",function (data) {
                             // console.log(data);
                             $scope.data = data;
-                            if ($scope.data.secondary_accounts.length){
+                            if ($scope.data.primary_accounts.length){
                                 let template = $(".chart-of-account-template").html();
                                 if (template !== undefined){
                                     let i = 0;
@@ -395,7 +395,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                                             Models.request_sender($http,"update","edit_map_source",function (data) {
                                                                 if (data.status){
-                                                                    $scope.first_document_option_tab_load();
+                                                                    $scope.render_accounts();
                                                                     Models.notify("Type updated");
 
                                                                 }
@@ -419,7 +419,14 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                             Models.deleter($http,$rootScope,'primary_accounts',account_id,function (response) {
                                                 if (response.status){
                                                     Models.add_action(response);
-                                                    $scope.first_document_option_tab_load();
+                                                    if (target.hasClass('group-action')){
+                                                        $scope.selected_account_type_tab_load();
+                                                    }
+                                                    if (target.hasClass('type-action')){
+                                                        $scope.render_accounts();
+                                                    }
+
+
                                                 }
                                             })
                                         }

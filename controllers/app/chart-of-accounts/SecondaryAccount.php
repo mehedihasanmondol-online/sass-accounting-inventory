@@ -340,7 +340,7 @@ class SecondaryAccount
                     }
                 }
 
-                if ($debugger->issue_found()){
+                if (!$debugger->issue_found()){
                     $this->assistant->crud->modifier("secondary_accounts","where primary_account_id = :id",array(
                         "updates" => array(
                             "active" => 2
