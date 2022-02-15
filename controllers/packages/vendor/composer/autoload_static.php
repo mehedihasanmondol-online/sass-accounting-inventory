@@ -712,6 +712,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'BranchItemIncrement' => __DIR__ . '/../..' . '/../app/item/BranchItemIncrement.php',
         'BranchItemSize' => __DIR__ . '/../..' . '/../app/item/size/BranchItemSize.php',
         'BusinessType' => __DIR__ . '/../..' . '/../app/chart-of-accounts/BusinessType.php',
+        'CashBookReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CashBookReport.php',
         'CashFlowReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CashFlowReport.php',
         'CheckDocument' => __DIR__ . '/../..' . '/../app/document/check-document/CheckDocument.php',
         'Client' => __DIR__ . '/../..' . '/../assistant/client.php',

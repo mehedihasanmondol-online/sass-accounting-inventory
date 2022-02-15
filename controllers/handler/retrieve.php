@@ -863,6 +863,11 @@
         function transactions_report($export=false){
             return (new TransactionReport())->get_report($export)->conclusion();
         }
+
+        function cash_book_report($export=false){
+            return (new CashBookReport())->get_report($export)->conclusion();
+        }
+
         function stock_transactions_report($export=false){
             return (new StockTransactionReport())->get_report($export)->conclusion();
         }

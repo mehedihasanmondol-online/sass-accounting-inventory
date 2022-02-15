@@ -873,6 +873,19 @@ class Menu
 
 
             array(
+                "id" => 176,
+                "menu_name" => "Cash Book",
+                "parent_id" => 105,
+                "link" => "cash-book-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
                 "id" => 76,
                 "menu_name" => "Cash Flow",
                 "parent_id" => 105,
@@ -885,6 +898,7 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
+
             array(
                 "id" => 74,
                 "menu_name" => "Profit & Loss",

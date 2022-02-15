@@ -481,6 +481,7 @@ return array(
     'BranchItemIncrement' => $baseDir . '/../app/item/BranchItemIncrement.php',
     'BranchItemSize' => $baseDir . '/../app/item/size/BranchItemSize.php',
     'BusinessType' => $baseDir . '/../app/chart-of-accounts/BusinessType.php',
+    'CashBookReport' => $baseDir . '/../app/chart-of-accounts/report/CashBookReport.php',
     'CashFlowReport' => $baseDir . '/../app/chart-of-accounts/report/CashFlowReport.php',
     'CheckDocument' => $baseDir . '/../app/document/check-document/CheckDocument.php',
     'Client' => $baseDir . '/../assistant/client.php',
