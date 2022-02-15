@@ -317,36 +317,36 @@ class Payment
         $document_element_id = 0;
         $account_id = $this->bank_id;
         if ($this->payment_document_info->type_option == 1){//sale
-            $this->description_text = "Collection";
+            $this->description_text = "Collection"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 5;
         }
         elseif ($this->payment_document_info->type_option == 2){//sale return
-            $this->description_text = "Payment";
+            $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 11;
         }
         elseif ($this->payment_document_info->type_option == 6){ //purchase
-            $this->description_text = "Payment";
+            $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 28;
         }
         elseif ($this->payment_document_info->type_option == 7){ //purchase return
-            $this->description_text = "Collection";
+            $this->description_text = "Collection"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 33;
         }
         elseif ($this->payment_document_info->type_option == 15){ // receipt collection
-            $this->description_text = "Collection";
+            $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of);
             $document_element_id = 55;
         }
         elseif ($this->payment_document_info->type_option == 29){ // receipt collection from cutstomer
-            $this->description_text = "Collection";
+            $this->description_text = "Collection"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 81;
         }
 
         elseif ($this->payment_document_info->type_option == 16){ // receipt payment
-            $this->description_text = "Payment";
+            $this->description_text = "Payment"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of);
             $document_element_id = 57;
         }
         elseif ($this->payment_document_info->type_option == 30){ // receipt payment to supplier
-            $this->description_text = "Payment";
+            $this->description_text = "Payment"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 82;
         }
 
@@ -354,9 +354,11 @@ class Payment
             //// description text was set by payment validation method
             if ($this->description_text == "Collection"){
                 $document_element_id = 18;
+                $this->description_text .=" - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             }
             elseif ($this->description_text == "Payment"){
                 $document_element_id = 17;
+                $this->description_text .=" - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             }
 
 
@@ -464,44 +466,48 @@ class Payment
 
     public function send_push_pull_message(){
 
-        $this->receiver_id = $this->payment_document_info->receiver_id;
-        $this->document_memeber_id = $this->payment_document_info->member_id;
+        /// if sale
+        if ($this->payment_document_info->type_option == 1){
+            $this->receiver_id = $this->payment_document_info->receiver_id;
+            $this->document_memeber_id = $this->payment_document_info->member_id;
 
-        $sale_instance = new Sale($this->assistant->crud->connection);
-        $sale_instance->update_properties($this->document_id_of);
+            $sale_instance = new Sale($this->assistant->crud->connection);
+            $sale_instance->update_properties($this->document_id_of);
 
-        $profile_instance = new Profile($this->assistant->crud->connection);
-        $profile_instance->update_properties($this->receiver_id);
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->receiver_id);
 
-        $system_notification_params_instance = new SystemNotificationTemplateParams();
-
-
-
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_customer_bulk_message_template_property();
-
-        $setting_instance->update_property();
-        $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
-        $message_instance->sender = $this->document_id_of;
-        $message_instance->receiver = $this->receiver_id;
-        $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_payment_reminder'] ?? '';
-        $message_instance->message_title = $this->document_memeber_id;
-        $message_instance->notification_title = "Payment reminder";
-        $message_instance->message_category = 'notify';
-        $message_instance->icon = $setting_instance->favicon;
-
-        $system_notification_params_instance->document_member_id = $this->document_memeber_id;
-        $system_notification_params_instance->company_name = $setting_instance->company_name;
-        $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
-        $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
-        $system_notification_params_instance->user_name = $profile_instance->name;
-        $system_notification_params_instance->issue_date = $sale_instance->issue_date;
-        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->payment_document_info->payment_status);
+            $system_notification_params_instance = new SystemNotificationTemplateParams();
 
 
-        $message_instance->template_render_params = $system_notification_params_instance->get_params();
 
-        $message_instance->execution();
+            $setting_instance = new Setting($this->assistant->crud->connection);
+            $setting_instance->update_customer_bulk_message_template_property();
+
+            $setting_instance->update_property();
+            $message_instance = new SendCustomerMessageAndNotification($this->assistant->crud->connection);
+            $message_instance->sender = $this->document_id_of;
+            $message_instance->receiver = $this->receiver_id;
+            $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_payment_reminder'] ?? '';
+            $message_instance->message_title = $this->document_memeber_id;
+            $message_instance->notification_title = "Payment reminder";
+            $message_instance->message_category = 'notify';
+            $message_instance->icon = $setting_instance->favicon;
+
+            $system_notification_params_instance->document_member_id = $this->document_memeber_id;
+            $system_notification_params_instance->company_name = $setting_instance->company_name;
+            $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
+            $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
+            $system_notification_params_instance->user_name = $profile_instance->name;
+            $system_notification_params_instance->issue_date = $sale_instance->issue_date;
+            $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->payment_document_info->payment_status);
+
+
+            $message_instance->template_render_params = $system_notification_params_instance->get_params();
+
+            $message_instance->execution();
+        }
+
     }
 
     public function update_user_default_payment_method(){

@@ -18,6 +18,7 @@ class Profile
         $this->assistant = new CommonAssistant($connection);
         $this->model = new App\Profile\Model\Profile();
     }
+
     public function update_properties_by_member_id($member_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileView());
         $sql = "
@@ -59,6 +60,11 @@ class Profile
             $this->$key = $value;
         }
         return true;
+    }
+
+    public function accounts_description($user_id){
+        $this->update_properties($user_id);
+        return $this->name."(".$this->member_id.")";
     }
 
 

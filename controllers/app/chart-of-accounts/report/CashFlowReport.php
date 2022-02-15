@@ -220,7 +220,7 @@ class CashFlowReport
 
 
                                 }
-                                
+
                                 if ($account_debit > 0){
                                     $flow_types[] = array(
                                         "flow_type" => "out",

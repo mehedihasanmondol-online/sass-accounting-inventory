@@ -102,7 +102,7 @@ altair_documents  = {
         let ware_house_types = null;
 
         let user_type = "customer";
-        if ($scope.doc_type === "bill" || $scope.document_sub_type === "payment"){
+        if ($scope.doc_type === "bill" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "payment_to_supplier"){
             user_type = "vendor";
             key_name = "vendor";
         }

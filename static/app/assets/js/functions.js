@@ -5065,6 +5065,28 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         },
         get_instance:function () {
             return current_instance;
+        },
+        addOptions:function (instance,options) {
+            let groups = [];
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.user_id;
+                instance.addOption(item);
+                if (default_options.group_option_field){
+                    groups.push(item.user_type);
+                }
+
+            }
+
+            if (default_options.group_option_field){
+                groups = Models.unique_array(groups);
+                for (let group_name of groups){
+                    instance.addOptionGroup(group_name,{
+                        value:group_name,
+                        label:Models.readable_text(group_name),
+                    });
+                }
+            }
         }
     };
     Object.assign(default_options,options);
@@ -5108,26 +5130,8 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
-                let groups = [];
-                for (let item of response.data){
-                    item.label = item.name;
-                    item.value = item.user_id;
-                    that.addOption(item);
-                    if (default_options.group_option_field){
-                        groups.push(item.user_type);
-                    }
+                default_options.addOptions(that,response.data);
 
-                }
-
-                if (default_options.group_option_field){
-                    groups = Models.unique_array(groups);
-                    for (let group_name of groups){
-                        that.addOptionGroup(group_name,{
-                            value:group_name,
-                            label:Models.readable_text(group_name),
-                        });
-                    }
-                }
 
                 if (response.limit_action && keyword.length){
                     that.refreshOptions();
@@ -5184,28 +5188,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
             }
             else{
-                let groups = [];
-
-                for (let item of items){
-                    item.label = item.name;
-                    item.value = item.user_id;
-                    that.addOption(item);
-
-                    if (default_options.group_option_field){
-                        groups.push(item.user_type);
-                    }
-
-                }
-
-                if (default_options.group_option_field){
-                    groups = Models.unique_array(groups);
-                    for (let group_name of groups){
-                        that.addOptionGroup(group_name,{
-                            value:group_name,
-                            label:Models.readable_text(group_name),
-                        });
-                    }
-                }
+                default_options.addOptions(that,items);
 
                 that.setValue(default_value);
                 default_options.onInitialize(that,default_options);

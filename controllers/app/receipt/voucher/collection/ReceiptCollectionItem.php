@@ -47,4 +47,12 @@ class ReceiptCollectionItem
         return $result;
 
     }
+
+    public function accounts_payment_description($document_id){
+        $heads = array();
+        foreach ($this->get_receipt_items($document_id) as $item){
+            $heads[] = $item['account_name'];
+        }
+        return join(", ",$heads);
+    }
 }
