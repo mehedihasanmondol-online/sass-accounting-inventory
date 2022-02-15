@@ -761,6 +761,7 @@ altair_documents  = {
                             selling_price:this_service.find("[name='new_rate']").val(),
                             item_unit:this_service.find("[name='new_unit']").val(),
                             model_number:this_service.find("[name='model_number']").val() || '',
+                            style:this_service.find("[name='style']").val() || '',
                             category_id:this_service.find("[name='category_id']").val(),
                             group_id:this_service.find("[name='group_id']").val() || '',
                             brand:this_service.find("[name='brand']").val(),
