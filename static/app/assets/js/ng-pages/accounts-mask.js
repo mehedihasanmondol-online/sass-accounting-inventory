@@ -44,7 +44,7 @@ app.register.controller("accounts_mask",['$scope','$http','$rootScope','service'
             Models.request_sender($http,'update',"save_accounts_mask",function (data) {
                 // console.log(data);
                 if (data.status){
-                    let url = "/chart-of-accounts/settings/"+$scope.business_type_id;
+                    let url = "/chart-of-accounts/"+$scope.business_type_id;
                     Models.add_action(data,$location,url);
                 }
 

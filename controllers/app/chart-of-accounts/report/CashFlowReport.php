@@ -182,55 +182,86 @@ class CashFlowReport
                             ));
 
                             $start_amount = $filter_start_data['amount'] ?? 0;
+
+
                             $account_total = $last_amount - $start_amount;
 
-                            $flow_type = "in";
+                            $account_debit = ($filter_last_data['total_debit'] ?? 0) - ($filter_start_data['total_debit'] ?? 0);
+                            $account_credit = ($filter_last_data['total_credit'] ?? 0) - ($filter_start_data['total_credit'] ?? 0);
+
+                            $flow_types = array();
 
                             if (
                                 strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
                                 strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
                             ){
-                                if ($account_total < 0){
-                                    $flow_type = "out";
+                                if ($account_debit > 0){
+                                    $flow_types[] = array(
+                                        "flow_type" => "in",
+                                        "amount" => $account_debit
+                                    );
 
                                 }
-                                elseif($account_total > 0){
-                                    $flow_type = "in";
+                                if ($account_credit > 0){
+                                    $flow_types[] = array(
+                                        "flow_type" => "out",
+                                        "amount" => $account_credit
+                                    );
                                 }
+
+
                             }
                             else{
-                                if ($account_total > 0){
-                                    $flow_type = "out";
+                                if ($account_credit > 0){
+                                    $flow_types[] = array(
+                                        "flow_type" => "in",
+                                        "amount" => $account_credit
+                                    );
+
+
                                 }
-                                elseif($account_total < 0){
-                                    $flow_type = "in";
+                                
+                                if ($account_debit > 0){
+                                    $flow_types[] = array(
+                                        "flow_type" => "out",
+                                        "amount" => $account_debit
+                                    );
+
+
                                 }
 
-                            }
-
-                            if ($flow_type == "in"){
-                                $total_cash_inflow += $this->assistant->number->positive_number($account_total);
-                            }
-                            else{
-                                $total_cash_outflow += $this->assistant->number->positive_number($account_total);
-                            }
 
 
-                            $account_total = ($flow_type == "in" and $account_total < 0) ? $this->assistant->number->positive_number($account_total) : $account_total;
+
+                            }
+
+                            foreach ($flow_types as $flow){
+                                if ($flow['flow_type'] == "in"){
+                                    $total_cash_inflow += $flow['amount'];
+
+                                    $secondary_data[] = array(
+                                        "id" =>  $account['id'],
+                                        "amount" => $flow['amount'],
+                                        "name" => $account_info['name']
+                                    );
+
+                                }
+                                else{
+                                    $total_cash_outflow += $flow['amount'];
+                                    $secondary_data[] = array(
+                                        "id" =>  $account['id'],
+                                        "amount" => $this->assistant->number->negative_number($flow['amount']),
+                                        "name" => $account_info['name']
+                                    );
+                                }
+
+
+                            }
+
 
                             $secondary_total += $account_total;
                             $net_mask_total += $account_total;
 
-
-
-
-                            if ($account_total){
-                                $secondary_data[] = array(
-                                    "id" =>  $account['id'],
-                                    "amount" => $account_total,
-                                    "name" => $account_info['name']
-                                );
-                            }
                         }
 
                         $get_template_mask_list[$m_index]['secondary_accounts'][$s_index] = array(

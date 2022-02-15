@@ -146,7 +146,7 @@ class AccountsManager
                     $stock_create = false;
                     $stock_update = false;
 
-                    if ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'debit'){
+                    if ($id_information->id_type_name($registry['source']) == 'branch_item' and $account_id == $stock_account and $map['transaction_type'] == 'debit'){
                         if ($registry['amount'] > 0){
                             $stock_create = true;
                         }
@@ -155,7 +155,7 @@ class AccountsManager
                         }
 
                     }
-                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'debit'){
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $account_id == $size_stock_account and $map['transaction_type'] == 'debit'){
                         if ($registry['amount'] > 0){
                             $stock_create = true;
                         }
@@ -166,7 +166,7 @@ class AccountsManager
                     }
 
 
-                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $registry['account_id'] == $stock_account and $map['transaction_type'] == 'credit'){
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $account_id == $stock_account and $map['transaction_type'] == 'credit'){
 
                         if ($registry['amount'] > 0){
                             $stock_update = true;
@@ -176,7 +176,7 @@ class AccountsManager
                         }
 
                     }
-                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $registry['account_id'] == $size_stock_account and $map['transaction_type'] == 'credit'){
+                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $account_id == $size_stock_account and $map['transaction_type'] == 'credit'){
 
                         if ($registry['amount'] > 0){
                             $stock_update = true;
