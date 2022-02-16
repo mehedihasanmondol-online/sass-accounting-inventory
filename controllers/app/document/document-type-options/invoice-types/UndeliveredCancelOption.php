@@ -11,8 +11,10 @@ class UndeliveredCancelOption
     use DocumentElementMetaTrait;
     public function __construct()
     {
-        $this->add_element("item",21);
-//        $this->add_element("round amount",22);
+        $session_manager = new SessionManager();
+        if ($session_manager->document_elements_type() == "financial"){
+            $this->add_element("item",21);
+        }
     }
 
 }

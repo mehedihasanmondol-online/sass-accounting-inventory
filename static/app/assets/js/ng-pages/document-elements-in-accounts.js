@@ -69,8 +69,10 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
                                            let element_id = $(this).attr('data-element-id');
                                            let wraper = $(this).find("[data-dynamic-fields]");
                                            let template = $("#field_template_"+element_id).html() || '';
+
                                            let i = 0;
                                            let map_items  =Models.filter_in_array(maps.data,{document_element_id:element_id},true);
+
                                            for (let item of map_items){
                                                 let output = Models.compiler(template,{
                                                     element_id,

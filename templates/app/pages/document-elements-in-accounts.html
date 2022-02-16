@@ -36,7 +36,7 @@
                                                             </select>
                                                             <span class="uk-input-group-addon">
                                                                 <input class="account-selection-type" type="hidden" name="{{element_id}}_account_selection_types[]" value="{{account_selection_type}}">
-                                                                <a href="#" data-uk-tooltip="" title="" class="account-change-button"><i class="material-icons md-icon">autorenew</i> </a>
+                                                                <a href="#" data-uk-tooltip="" title="{{#ifCond account_selection_type '==' 'accounts_head'}} Get accounts group {{/ifCond}} {{#ifCond account_selection_type '==' 'secondary_account'}} Get accounts heads {{/ifCond}}" class="account-change-button"><i class="material-icons md-icon">autorenew</i> </a>
                                                             </span>
 
                                                         </div>

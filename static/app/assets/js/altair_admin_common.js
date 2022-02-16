@@ -657,6 +657,11 @@
                 if(!fields_on_load) {
                     add_fields($this,this_template,0,json_data);
                 }
+                else{
+                    $dynamic_fields.find(".form_section").each(function () {
+                        on_add(this);
+                    })
+                }
 
 
                 $this
