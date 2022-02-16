@@ -970,7 +970,7 @@ class Item
 
     }
     public function is_style_exist(){
-        if (!$this->code){
+        if (!$this->style){
             return false;
         }
         $sql = " where style = :style and active != :active ";
