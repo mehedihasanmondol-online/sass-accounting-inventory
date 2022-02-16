@@ -5635,6 +5635,7 @@ Models.accounts_selectize = function(options){
         data:[],
         secondary_accounts:[],
         multiple:false,
+        dropDownAnimation:true,
         onChange:function () {
 
         },
@@ -5693,6 +5694,7 @@ Models.accounts_selectize = function(options){
     Models.custom_selectize(default_options.element,{
         optgroupField:"grand_parent_name",
         searchField:["label","grand_parent_name"],
+        dropDownAnimation:default_options.dropDownAnimation,
         options:[
 
         ],

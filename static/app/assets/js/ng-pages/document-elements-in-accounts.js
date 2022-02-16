@@ -92,9 +92,13 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
 
                                            altair_forms.dynamic_fields($(this),null,map_items.length,function (element) {
                                                let selection_type = $(element).closest('.element-item').attr('data-selection-type');
-                                               $(element).find('select.account-head-selectize').attr('data-selection-type',selection_type);
-                                               $(element).find('.account-change-button').attr('title',$scope.change_title[selection_type]);
-                                               $(element).find('.account-selection-type').val(selection_type);
+                                               let before_data_selection_type = $(element).find('select.account-head-selectize').attr('data-selection-type') || '';
+                                               if (before_data_selection_type === ''){
+                                                   $(element).find('select.account-head-selectize').attr('data-selection-type',selection_type);
+                                                   $(element).find('.account-change-button').attr('title',$scope.change_title[selection_type]);
+                                                   $(element).find('.account-selection-type').val(selection_type);
+
+                                               }
 
                                                $scope.map_selectize_initiate();
                                            });
