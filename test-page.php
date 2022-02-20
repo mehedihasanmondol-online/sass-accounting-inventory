@@ -1,7 +1,7 @@
 <?php
-//require_once 'define.php';
-//$assistant = new CommonAssistant();
-//print_r($assistant->time->current_time_stamp());
+require_once 'define.php';
+$assistant = new CommonAssistant();
+print_r($assistant->time->current_time_stamp());
 
 function UTCTimeToLocalTime($time, $tz = '', $FromDateFormat = 'Y-m-d H:i:s', $ToDateFormat = 'Y-m-d H:i:s')
 {
@@ -16,6 +16,6 @@ function UTCTimeToLocalTime($time, $tz = '', $FromDateFormat = 'Y-m-d H:i:s', $T
     return $local_datetime->format($ToDateFormat);
 }
 
-echo UTCTimeToLocalTime(date("Y-m-d H:i:s"),'Asia/Dhaka')."\n";
-echo date_default_timezone_get();
+//echo UTCTimeToLocalTime(date("Y-m-d H:i:s"),'Asia/Dhaka')."\n";
+//echo date_default_timezone_get();
 ?>

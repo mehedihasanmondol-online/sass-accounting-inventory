@@ -135,4 +135,17 @@ class Time
         if (!$full) $string = array_slice($string, 0, 1);
         return $string ? implode(', ', $string) . ' ago' : 'just now';
     }
+    function UTCTimeToLocalTime($time, $tz = '', $FromDateFormat = 'Y-m-d H:i:s', $ToDateFormat = 'Y-m-d H:i:s')
+    {
+        if ($tz == '')
+            $tz = date_default_timezone_get();
+
+        $utc_datetime = DateTime::createFromFormat($FromDateFormat, $time, new
+        DateTimeZone('UTC'));
+        $local_datetime = $utc_datetime;
+
+        $local_datetime->setTimeZone(new DateTimeZone($tz));
+        return $local_datetime->format($ToDateFormat);
+    }
+
 }
