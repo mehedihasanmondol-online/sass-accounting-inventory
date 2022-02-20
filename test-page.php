@@ -1,10 +1,6 @@
 <?php
 
-
-$i = 0;
-while(true){
-    echo $i."\n";
-    $i++;
-}
-
+require_once 'controllers/packages/vendor/autoload.php';
+$assistant = new CommonAssistant();
+print_r($assistant->time->current_time_stamp());
 ?>
