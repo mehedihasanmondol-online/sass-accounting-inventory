@@ -67,8 +67,9 @@ class CronReport
         //// convert hour to server timezone if hour and minute available
         foreach ($this->cron_types as $index => $cron_type){
             if ($cron_type['time']['hour'] !== '*' and $cron_type['time']['minute'] !== '*'){
-                $server_time = $this->assistant->time->UTCTimeToLocalTime($this->assistant->time->current_time_stamp(),date_default_timezone_get());
-                $this->cron_types[$index]['time']['hour'] = $this->assistant->time->text_date_time("H",$server_time);
+                $cron_time = date("Y-m-d ").str_pad($cron_type['time']['hour'],2,0,STR_PAD_LEFT).":".str_pad($cron_type['time']['minute'],2,0,STR_PAD_LEFT).":00";
+                $server_time = $this->assistant->time->UTCTimeToLocalTime($cron_time,date_default_timezone_get());
+                $this->cron_types[$index]['time']['hour'] = $this->assistant->time->text_date_time("G",$server_time);
 
             }
         }
