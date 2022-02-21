@@ -64,6 +64,14 @@ class CronReport
 
 
         );
+        //// convert hour to server timezone if hour and minute available
+        foreach ($this->cron_types as $index => $cron_type){
+            if ($cron_type['time']['hour'] !== '*' and $cron_type['time']['minute'] !== '*'){
+                $server_time = $this->assistant->time->UTCTimeToLocalTime($this->assistant->time->current_time_stamp(),date_default_timezone_get());
+                $cron_type['time']['hour'] = $this->assistant->time->text_date_time("H",$server_time);
+
+            }
+        }
 
     }
     public function create(){
