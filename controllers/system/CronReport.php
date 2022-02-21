@@ -33,7 +33,7 @@ class CronReport
                 "time" => array(
                     "day" => "*",
                     "hour" => 1,
-                    "minute" => 0
+                    "minute" => 1
                 )
 
             ),
@@ -45,7 +45,7 @@ class CronReport
                 "time" => array(
                     "day" => "*",
                     "hour" => 1,
-                    "minute" => 0
+                    "minute" => 1
                 )
 
             ),
