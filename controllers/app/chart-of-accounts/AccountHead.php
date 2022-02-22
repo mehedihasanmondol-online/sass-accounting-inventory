@@ -617,6 +617,31 @@ class AccountHead
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
     }
 
+    public function bank_type_head($bank_id = 0, $branch_id=""){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+        $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
+
+        $branch_id = $branch_id ? $branch_id : $this->assistant->client->logged_branch_id();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
+        $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+          where  accounts_heads.active != :delete and accounts_heads.id = :account_id and 
+          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active 
+        ";
+        $data = array(
+            ":delete" => 2,
+            ":active" => 1,
+            ":secondary_account_id" => $bank_cash_account,
+            ":account_id" => $bank_id,
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data);
+    }
+
+
     public function data_table_format_bank_cash_list($requirement=array()){
         $debugger = new Debugger();
         $setting_instance = new Setting($this->assistant->crud->connection);

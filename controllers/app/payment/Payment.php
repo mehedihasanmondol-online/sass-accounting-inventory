@@ -149,6 +149,7 @@ class Payment
 
     public function payment_validation(){
         $net_payable_amount = 0;
+        $information_instance = null;
 
         if ($this->payment_document_info->type_option == 1){///sale
             $information_instance = new Sale($this->assistant->crud->connection);
@@ -242,17 +243,13 @@ class Payment
         }
 
 
-
-
-
-
-
         if ($net_payable_amount < $this->amount ){
             throw new Exception("Payment amount not more than ".$net_payable_amount);
         }
         elseif ($this->amount < 1){
             throw new Exception("At least 1 required");
         }
+
     }
 
     public function increment_paid_amount_field(){
@@ -306,6 +303,19 @@ class Payment
 
 
     }
+    public function bank_balance_validation(){
+        $bank_info = (new AccountHead($this->assistant->crud->connection))->bank_type_head($this->bank_id);
+        if (!$bank_info){
+            throw new Exception("Bank not found or assigned");
+        }
+        else{
+            $current_balance = $bank_info['balance'] ?? 0;
+            if ($current_balance < $this->amount){
+                throw new Exception("Insufficient balance and not more than ".$current_balance);
+            }
+        }
+        return true;
+    }
 
     public function generate_accounts(){
         $setting_instance = new Setting($this->assistant->crud->connection);
@@ -323,10 +333,12 @@ class Payment
         elseif ($this->payment_document_info->type_option == 2){//sale return
             $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 11;
+            $this->bank_balance_validation();
         }
         elseif ($this->payment_document_info->type_option == 6){ //purchase
             $this->description_text = "Payment"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 28;
+            $this->bank_balance_validation();
         }
         elseif ($this->payment_document_info->type_option == 7){ //purchase return
             $this->description_text = "Collection"." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
@@ -344,10 +356,12 @@ class Payment
         elseif ($this->payment_document_info->type_option == 16){ // receipt payment
             $this->description_text = "Payment"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of);
             $document_element_id = 57;
+            $this->bank_balance_validation();
         }
         elseif ($this->payment_document_info->type_option == 30){ // receipt payment to supplier
             $this->description_text = "Payment"." - ".(new ReceiptCollectionItem($this->assistant->crud->connection))->accounts_payment_description($this->document_id_of)." - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
             $document_element_id = 82;
+            $this->bank_balance_validation();
         }
 
         elseif ($this->payment_document_info->type_option == 4){ // delivery change
@@ -359,6 +373,7 @@ class Payment
             elseif ($this->description_text == "Payment"){
                 $document_element_id = 17;
                 $this->description_text .=" - ".(new Profile($this->assistant->crud->connection))->accounts_description($this->payment_document_info->receiver_id);
+                $this->bank_balance_validation();
             }
 
 
