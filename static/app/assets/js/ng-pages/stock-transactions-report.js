@@ -63,8 +63,8 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                         };
                         Models.request_sender($http, "get", "ending_balance_dates", function (response) {
                             if (response.status) {
-                                $scope.start_date = response.data.start_date;
-                                $scope.end_date = response.data.end_date;
+                                $scope.date_range_start_date = response.data.start_date;
+                                $scope.date_range_end_date = response.data.end_date;
                             }
 
 

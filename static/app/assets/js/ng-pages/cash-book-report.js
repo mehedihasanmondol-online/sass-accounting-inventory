@@ -42,7 +42,7 @@ app.register.controller("cash_book_report",['$scope','$http','$rootScope','servi
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","cash_book_report",function (response) {
-                            console.log(response)
+                            // console.log(response)
                             if (response.status){
                                 Models.file_downloader($http,response,function () {
 
@@ -53,8 +53,8 @@ app.register.controller("cash_book_report",['$scope','$http','$rootScope','servi
                     };
                     Models.request_sender($http,"get","ending_balance_dates",function (response) {
                         if (response.status) {
-                            $scope.start_date = response.data.start_date;
-                            $scope.end_date = response.data.end_date;
+                            $scope.date_range_start_date = response.data.start_date;
+                            $scope.date_range_end_date = response.data.end_date;
                         }
 
 
