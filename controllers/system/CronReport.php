@@ -68,7 +68,7 @@ class CronReport
         foreach ($this->cron_types as $index => $cron_type){
             if ($cron_type['time']['hour'] !== '*' and $cron_type['time']['minute'] !== '*'){
                 $cron_time = date("Y-m-d ").str_pad($cron_type['time']['hour'],2,0,STR_PAD_LEFT).":".str_pad($cron_type['time']['minute'],2,0,STR_PAD_LEFT).":00";
-                $server_time = $this->assistant->time->UTCTimeToLocalTime($cron_time,date_default_timezone_get());
+                $server_time = $this->assistant->time->time_convert_by_zone($cron_time);
                 $this->cron_types[$index]['time']['hour'] = $this->assistant->time->text_date_time("G",$server_time);
 
             }
