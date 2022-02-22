@@ -1,4 +1,5 @@
 <?php
+echo date_default_timezone_get()."<br>";
 require_once 'define.php';
 $assistant = new CommonAssistant();
 $assistant->print_line(date_default_timezone_get());
