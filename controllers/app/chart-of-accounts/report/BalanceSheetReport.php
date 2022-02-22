@@ -253,7 +253,7 @@ class BalanceSheetReport
                 }
 
                 elseif (strlen($array_instance->index_number_in_list($account_alternative_names->income_names,strtolower($account['grand_parent_name'])))){
-                    $details_data[1]['groups'][1]['account_ids'][] = $account['id'];
+                    $details_data[1]['groups'][0]['account_ids'][] = $account['id'];
 
                 }
 
