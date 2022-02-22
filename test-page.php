@@ -1,5 +1,6 @@
 <?php
 require_once 'define.php';
 $assistant = new CommonAssistant();
-$assistant->print_array((new CronReport($assistant->crud->connection))->cron_types);
+echo $assistant->time->UTCTimeToLocalTime('2022-02-22 01:01:00',date_default_timezone_get());
+
 ?>
