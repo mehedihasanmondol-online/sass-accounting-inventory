@@ -83,7 +83,7 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                     },{
                         start_date:response.data.start_date,
                         end_date:response.data.end_date,
-                        default_value:'This month'
+                        default_value:'Today'
                     });
                     Models.init_requirement();
                 });

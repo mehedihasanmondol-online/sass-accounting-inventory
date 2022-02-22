@@ -124,7 +124,7 @@ app.register.controller("cash_flow_report",['$scope','$http','$rootScope','servi
                         },{
                             start_date:response.data.start_date,
                             end_date:response.data.end_date,
-                            default_value:'This month'
+                            default_value:'Today'
                         });
                         Models.init_requirement();
                     });

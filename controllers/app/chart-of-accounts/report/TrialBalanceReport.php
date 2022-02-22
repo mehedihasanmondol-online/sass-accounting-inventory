@@ -50,8 +50,9 @@ class TrialBalanceReport
 
     public function form_data_collection(){
 
-        $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
+//        $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
+        $this->start_date = $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->end_date." 00:00:00");
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
 
