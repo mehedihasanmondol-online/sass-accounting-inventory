@@ -367,56 +367,6 @@ class Damage
         }
 
 
-
-        // receive branch এ সিলেক্টেড আইটেম গুলোর branch item id,branch item size id assign করা আছে কিনা তা চেক করে নিচ্ছি
-        $branch_items_of_receive_branch = $branch_item_instance->branch_items_of_branch($this->item_ids,$this->branch_id);
-
-        $receive_branch_item_ids = array();
-        foreach ($this->items as $index => $item){
-            $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
-                "item_id" => $item['item_id'],
-            ));
-            if (!$receive_branch_item){
-                throw new Exception("Branch item not assign of item no. ".($index + 1));
-            }
-            else{
-                $receive_branch_item_ids[] = $receive_branch_item['branch_item_id'];
-                $item['branch_item_id'] = $receive_branch_item['branch_item_id'];
-                $this->receive_items[] = $item;
-            }
-        }
-
-        if ($setting_instance->item_additional_fields['size']){
-
-            $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
-            $branch_item_details = $branch_item_size_instance->get_branch_item_size_details($item_sizes);
-
-            $branch_item_sizes_of_receive_branch = $branch_item_size_instance->get_multiple_branch_item_sizes($receive_branch_item_ids);
-
-            foreach ($this->receive_items as $index => $item){
-                $selected_size_details = $array_instance->query_in_array($branch_item_details,array(
-                    "branch_item_size_id" => $item['branch_item_size_id']
-                ));
-                $this->receive_items[$index]['branch_item_size_id'] = 0;
-
-                if ($selected_size_details){
-                    $receive_branch_item_size = $array_instance->query_in_array($branch_item_sizes_of_receive_branch,array(
-                        "branch_item_id" => $item['branch_item_id'],
-                        "item_size_id" => $selected_size_details['item_size_id'],
-                    ));
-                    if ($receive_branch_item_size){
-                        $this->receive_items[$index]['branch_item_size_id'] = $receive_branch_item_size['branch_item_size_id'];
-                    }
-                    else{
-                        throw new Exception("Branch item size not assigned of item no. ".($index + 1));
-                    }
-                }
-
-            }
-        }
-
-
-
     }
 
     public function calculation(){

@@ -47,9 +47,165 @@ class Payment
         return true;
     }
 
+    public function get_payment_document($document_id){
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentDocumentView());
+        $sql = " left join documents on documents.document_id = payments.document_id 
+        left join documents as root_document on root_document.document_id = payments.document_id_of 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
+        left join accounts_heads on accounts_heads.id = payments.bank_id 
+         where payments.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
+        $payment_document = new \App\Payment\Model\PaymentDocumentView();
+
+
+        foreach ($this->assistant->crud->retriever("payments",$columns,$sql,$data) as $key => $value){
+            $payment_document->$key = $value;
+        }
+        $payment_document->amount = $this->assistant->number->amount($payment_document->amount,2);
+
+        $payment_document->date = $payment_document->date == '0000-00-00' ? '' : $this->assistant->time->text_date_time(TIME_FORMAT,$payment_document->date." 00:00:00");
+
+
+        $payment_document_custom_property_view = new \App\Payment\Model\PaymentCustomPropertyView();
+        $payment_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$payment_document->time);
+
+        $payment_document_custom_property_view->document_type_option_name = "Money receipt";
+        $payment_document_custom_property_view->root_document_type_option_name = (new DocumentType($this->assistant->crud->connection))->document_type_option_name($payment_document->root_document_type,$payment_document->root_document_type_option);
+
+        $payment_document_custom_property_view->amount_as_words = $this->assistant->number->convertNumberToWordEn($this->assistant->number->amount($payment_document->amount));
+
+
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($payment_document->receiver_id,$payment_document->creator_id,'','',$payment_document->branch_id);
+
+
+        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Payment\Model\PaymentDocumentView(),$payment_document),
+            get_object_vars($payment_document_custom_property_view),
+            $maintainer_info);
+
+
+    }
+
+    public function get_list($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $document_id = $requirement['document_id'] ?? '';
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $document_type_option = $requirement['document_type_option'] ?? '';
+        $document_type_option_id = 0;
+        if ($document_type_option == 'invoice_money_receipt'){
+            $document_type_option_id = 1;
+        }
+        elseif ($document_type_option == 'change_money_receipt'){
+            $document_type_option_id = 4;
+        }
+        elseif ($document_type_option == 'sale_return_money_receipt'){
+            $document_type_option_id = 2;
+        }
+        elseif ($document_type_option == 'bill_money_receipt'){
+            $document_type_option_id = 6;
+        }
+        elseif ($document_type_option == 'bill_return_money_receipt'){
+            $document_type_option_id = 7;
+        }
+        elseif ($document_type_option == 'collection_money_receipt'){
+            $document_type_option_id = 15;
+        }
+        elseif ($document_type_option == 'payment_money_receipt'){
+            $document_type_option_id = 16;
+        }
+        elseif ($document_type_option == 'collection_from_customer_money_receipt'){
+            $document_type_option_id = 29;
+        }
+        elseif ($document_type_option == 'payment_to_supplier_money_receipt'){
+            $document_type_option_id = 30;
+        }
+
+
+
+
+        $multiple_result = true;
+        if ($document_id){
+            $multiple_result = false;
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentBasicView());
+        $sql = "left join documents on documents.document_id = payments.document_id 
+        left join documents as root_document on root_document.document_id = payments.document_id_of 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
+       
+        where documents.active = :active ";
+        $data = array(
+            ":active" => 1,
+        );
+
+        if ($document_id){
+            $sql .= ' and payments.document_id = :document_id ';
+            $data[':document_id'] = $document_id;
+        }
+
+        if ($document_type_option_id){
+            $sql .= ' and root_document.type_option = :type_option ';
+            $data[':type_option'] = $document_type_option_id;
+        }
+
+
+        if (!$document_id){
+            $sql .= '  and documents.branch_id = :branch_id ';
+            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+        }
+
+        if ($search_keyword){
+            $sql .= " and 
+            ( 
+            creator_profile.name like :sale_person_keyword or 
+            customer_profile.name like :customer_keyword or 
+            root_document.member_id like :member_keyword or 
+            documents.time like :time_keyword 
+            )
+            ";
+            $data = array_merge($data,array(
+                ":sale_person_keyword" => "%$search_keyword%",
+                ":customer_keyword" => "%$search_keyword%",
+                ":member_keyword" => "%$search_keyword%",
+                ":time_keyword" => "%$search_keyword%",
+            ));
+        }
+
+        if ($limit and !$document_id){
+            $sql .= " order by payments.id desc limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("payments",$columns,$sql,$data,$multiple_result);
+
+        if ($multiple_result){
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+            }
+        }
+        elseif($debugger->data){
+            $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
     public function get_payments_basic($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentBasicView());
-        $sql = "
+        $sql = "left join documents on documents.document_id = payments.document_id 
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
+       
         where payments.document_id_of = :document_id ";
         return $this->assistant->crud->retriever("payments",$columns,$sql,array(
             ":document_id" => $document_id

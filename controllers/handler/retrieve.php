@@ -346,6 +346,24 @@
                         $request_instance = new SaleChange();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type_option == "invoice_money_receipt"
+                        or $document_type_option == "change_money_receipt"
+                        or $document_type_option == "sale_return_money_receipt"
+                        or $document_type_option == "bill_money_receipt"
+                        or $document_type_option == "bill_return_money_receipt"
+                        or $document_type_option == "collection_money_receipt"
+                        or $document_type_option == "payment_money_receipt"
+                        or $document_type_option == "collection_from_customer_money_receipt"
+                        or $document_type_option == "payment_to_supplier_money_receipt"
+                    ){
+                        $request_instance = new Payment();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "document_type_option" => $document_type_option,
+                            "search_keyword" => $keyword
+                        ),$limit,$skip)->conclusion();
+                    }
+
 
                     elseif ($document_type == "bill" and $document_type_option == "purchase"){
                         $request_instance = new Purchase();
@@ -709,6 +727,19 @@
             elseif ($document_type_option == "change" and $document_type == "invoice"){
                 $request_instance = new SaleChange();
                 $result = $request_instance->get_change_document($document_id);
+            }
+            elseif ($document_type_option == "invoice_money_receipt"
+                or $document_type_option == "change_money_receipt"
+                or $document_type_option == "sale_return_money_receipt"
+                or $document_type_option == "bill_money_receipt"
+                or $document_type_option == "bill_return_money_receipt"
+                or $document_type_option == "collection_money_receipt"
+                or $document_type_option == "payment_money_receipt"
+                or $document_type_option == "collection_from_customer_money_receipt"
+                or $document_type_option == "payment_to_supplier_money_receipt"
+            ){
+                $request_instance = new Payment();
+                $result = $request_instance->get_payment_document($document_id);
             }
 
             elseif ($document_type_option == "purchase" and $document_type == "bill"){

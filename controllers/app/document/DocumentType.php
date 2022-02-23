@@ -143,11 +143,11 @@ class DocumentType
     function document_type_option_name($document_type,$type_option){
         $result = "";
         $array_instance = new ArrayAction();
-        $document_type_info = $this->document_types($document_type);
+        $document_type_info = $array_instance->query_in_array($this->document_types,array("id" => $document_type));
         if ($document_type_info){
             $options = $document_type_info['options'];
             $keys = array(
-                "label"=> $type_option
+                "id"=> $type_option
             );
             $option_info = $array_instance->filter_in_array($options,$keys,false);
             if ($option_info){
@@ -159,7 +159,8 @@ class DocumentType
 
     function document_type_name($document_type){
         $result = "";
-        $document_type_info = $this->document_types($document_type);
+        $array_instance = new ArrayAction();
+        $document_type_info = $array_instance->query_in_array($this->document_types,array("id" => $document_type));
         if ($document_type_info){
             $name = $document_type_info['name'];
             $result = $name;

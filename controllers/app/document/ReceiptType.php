@@ -21,6 +21,12 @@ class ReceiptType implements DocumentTypeMeta
 
         $this->add_document_option("Contra voucher",26,"contra",( new ReceiptContraOption())->options,(new ReceiptContraOptionSwitch())->switch_list());
         $this->add_document_option("Contra receive",27,"contra-receive",( new ContraReceiveOption())->options);
+
+        $this->add_document_option("Income money receipt",36,"collection_money_receipt",array(),array());
+        $this->add_document_option("Expense money receipt",37,"payment_money_receipt",array(),array());
+        $this->add_document_option("Income from customer money receipt",38,"collection_from_customer_money_receipt",array(),array());
+        $this->add_document_option("Expense to supplier money receipt",39,"payment_to_supplier_money_receipt",array(),array());
+
     }
 
     function set_document_meta($name, $id,$label)

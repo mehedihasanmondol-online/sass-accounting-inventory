@@ -105,6 +105,26 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         add_button:true,
                                     },
                                     {
+                                        type: "invoice",
+                                        option:"invoice_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "invoice",
+                                        option:"change_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "invoice",
+                                        option:"sale_return_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+
+
+                                    {
                                         type: "bill",
                                         option:"purchase",
                                         resource_url:'templates/app/pages/parts/sale-bill.html',
@@ -134,6 +154,19 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/damage-out.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "bill",
+                                        option:"bill_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "bill",
+                                        option:"bill_return_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+
                                     {
                                         type: "receipt",
                                         option:"collection",
@@ -166,6 +199,31 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/contra.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "receipt",
+                                        option:"collection_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "receipt",
+                                        option:"payment_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "receipt",
+                                        option:"collection_from_customer_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "receipt",
+                                        option:"payment_to_supplier_money_receipt",
+                                        resource_url:'templates/app/pages/parts/cash-memo.html',
+                                        add_button:false,
+                                    },
+
 
                                     {
                                         type: "requisition",
