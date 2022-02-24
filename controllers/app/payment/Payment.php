@@ -210,9 +210,10 @@ class Payment
         
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
        
-        where payments.document_id_of = :document_id ";
+        where payments.document_id_of = :document_id and payments.active = :active ";
         $data = $this->assistant->crud->retriever("payments",$columns,$sql,array(
-            ":document_id" => $document_id
+            ":document_id" => $document_id,
+            ":active" => 1
         ),true);
         $document_types = (new DocumentType($this->assistant->crud->connection))->document_types;
         $flip_money_receipt_reference = array_flip($this->money_receipt_reference);

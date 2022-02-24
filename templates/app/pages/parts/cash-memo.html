@@ -60,7 +60,7 @@
                 Tk: <span class="line-content dotted-border">{{amount}}</span> <span style="margin-left:15px"> Amount in words:</span> <span class="line-content dotted-border">{{amount_as_words}}</span> <span style="margin-left:15px">By</span> {{bank_name}}
             </p>
             <p >
-                {{#ifCond transaction_number '!==' ''}} TrxID/Check: <span class="line-content dotted-border">{{transaction_number}}</span> {{/ifCond}} {{#ifCond date '!==' ''}} At {{date}} {{/ifCond}}
+                {{#ifCond transaction_number '!==' ''}} TrxID/Check: <span class="line-content dotted-border">{{transaction_number}}</span> {{/ifCond}} {{#ifCond date '!==' ''}} At {{date}} {{/ifCond}} <span style="margin-left:15px">{{#ifCond note '!==' ''}}  {{note}} {{/ifCond}}</span>
             </p>
 
 
