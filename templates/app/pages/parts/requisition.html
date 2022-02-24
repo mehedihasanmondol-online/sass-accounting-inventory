@@ -251,12 +251,16 @@
                 <div class="uk-margin-top hidden-print">
                     {{#each support_images}}
                     {{#ifCond @index '==' '0'}}
-                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">Support document preview</button>
+                    <button class="md-btn md-btn-mini" href="{{image}}" data-uk-lightbox="{group:'gallery'}">
+                        Document
+                        <span class="uk-badge uk-badge-success uk-badge-notification">{{../support_images.length}}</span></button>
+
                     {{/ifCond}}
                     {{#ifCond @index '>' '0'}}
                     <span class="uk-hidden" href="{{image}}" data-uk-lightbox="{group:'gallery'}"></span>
                     {{/ifCond}}
                     {{/each}}
+
 
                 </div>
                 {{/if}}
