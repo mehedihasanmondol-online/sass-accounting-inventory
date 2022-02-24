@@ -962,7 +962,7 @@ class Sale
                 throw new Exception("Rounding discount not more that ".$this->net_payable_amount);
             }
             $this->net_payable_amount -= $this->adjustment_discount;
-            
+
 
             $round_figure = $this->assistant->number->round($this->net_payable_amount);
             $this->round_amount = $round_figure['round_amount'];

@@ -1052,7 +1052,10 @@ altair_documents  = {
         Models.branch_finder($http,$scope.root,{
             element:".branch-chooser",
             onInitialize:function (that) {
-                that.removeOption(Models.logged_branch_id($scope.root));
+                if ($scope.document_sub_type !== 'contra'){
+                    that.removeOption(Models.logged_branch_id($scope.root));
+                }
+
             },
             onChange:function (value,instance) {
                 default_options.OnToBranchChange(value,instance);
