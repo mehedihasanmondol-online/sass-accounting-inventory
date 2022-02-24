@@ -276,11 +276,6 @@ class BalanceSheetReport
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
             $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
-                $this->start_date == $this->end_date ? $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00") : $this->start_date);
-
-
-
 
 
             foreach ($details_data as $p_index => $primary_account){
@@ -298,12 +293,7 @@ class BalanceSheetReport
 
                         $last_amount = $filter_last_data['amount'] ?? 0;
 
-                        $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                            "account_id" => $account_id
-                        ));
-                        $start_amount = $filter_start_data['amount'] ?? 0;
-
-                        $account_total = $last_amount - $start_amount;
+                        $account_total = $this->assistant->number->amount($last_amount);
                         $primary_total += $account_total;
                         $group_total += $account_total;
 
@@ -331,12 +321,7 @@ class BalanceSheetReport
 
                     $last_amount = $filter_last_data['amount'] ?? 0;
 
-                    $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                        "account_id" => $equation_item['id']
-                    ));
-                    $start_amount = $filter_start_data['amount'] ?? 0;
-
-                    $account_total = $last_amount - $start_amount;
+                    $account_total = $this->assistant->number->amount($last_amount);
                     $equation_data[$key]['amount'] = $account_total;
 
                 }
