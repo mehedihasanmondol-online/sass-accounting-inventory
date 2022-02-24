@@ -168,32 +168,33 @@ class CashBookReport
             $total_starting_balance = 0;
             $total_ending_balance = 0;
 
+            /*
+              rules of in/out flow
+                assets -> (+) -> debit -> outflow
+                assets -> (-) -> credit -> inflow
+                liabilities -> (+) -> credit -> inflow
+                liabilities -> (-) -> debit -> inflow
+
+
+            */
+
             foreach ($account_heads_by_parent as $account){
 
                 $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
                     "account_id" => $account['id']
                 ));
-
+                $ending_balance = 0;
                 if ($ending_balance_data){
-                    if (
-                        strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                        strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                    ){
-                        $total_starting_in_flow += $ending_balance_data['total_debit'];
-                        $total_starting_out_flow += $ending_balance_data['total_credit'];
+                    $ending_balance = $ending_balance_data['total_credit'] - $ending_balance_data['total_debit'];
 
-                    }
-                    else{
-                        $total_starting_in_flow += $ending_balance_data['total_credit'];
-                        $total_starting_out_flow += $ending_balance_data['total_debit'];
-                    }
+                    $total_starting_in_flow += $ending_balance_data['total_credit'];
+                    $total_starting_out_flow += $ending_balance_data['total_debit'];
                 }
 
 
-
-                $ending_balance = $ending_balance_data['amount'] ?? 0;
                 $ending_balance = $this->assistant->number->amount($ending_balance,2);
                 $starting_balance = $ending_balance;
+
                 $total_starting_balance += $starting_balance;
 
                 $account_change = 0;
@@ -216,54 +217,26 @@ class CashBookReport
 
                     $item['amount'] = $this->assistant->number->amount($item['amount'],2);
 
-                    if (
-                        strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                        strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                    ){
-                        if ($item['transaction_type'] == "debit"){
-                            $ending_balance += $item['amount'];
-                            $total_debit += $item['amount'];
-                            $account_change += $item['amount'];
+                    if ($item['transaction_type'] == "credit"){
+                        $ending_balance += $item['amount'];
+                        $total_credit += $item['amount'];
+                        $account_change += $item['amount'];
 
-                            $transactions['inflow'][] = array(
-                                "description" => $item['description'],
-                                "amount" => $item['amount'],
-                            );
-                            $total_in_flow += $item['amount'];
-                        }
-                        else{
-                            $ending_balance -= $item['amount'];
-                            $account_change -= $item['amount'];
-                            $total_credit += $item['amount'];
-                            $transactions['outflow'][] = array(
-                                "description" => $item['description'],
-                                "amount" => $item['amount'],
-                            );
-                            $total_out_flow += $item['amount'];
-                        }
+                        $transactions['inflow'][] = array(
+                            "description" => $item['description'],
+                            "amount" => $item['amount'],
+                        );
+                        $total_in_flow += $item['amount'];
                     }
                     else{
-                        if ($item['transaction_type'] == "credit"){
-                            $ending_balance += $item['amount'];
-                            $account_change += $item['amount'];
-                            $total_credit += $item['amount'];
-                            $transactions['inflow'][] = array(
-                                "description" => $item['description'],
-                                "amount" => $item['amount'],
-                            );
-                            $total_in_flow += $item['amount'];
-                        }
-                        else{
-                            $ending_balance -= $item['amount'];
-                            $account_change -= $item['amount'];
-                            $total_debit += $item['amount'];
-
-                            $transactions['outflow'][] = array(
-                                "description" => $item['description'],
-                                "amount" => $item['amount'],
-                            );
-                            $total_out_flow += $item['amount'];
-                        }
+                        $ending_balance -= $item['amount'];
+                        $account_change -= $item['amount'];
+                        $total_debit += $item['amount'];
+                        $transactions['outflow'][] = array(
+                            "description" => $item['description'],
+                            "amount" => $item['amount'],
+                        );
+                        $total_out_flow += $item['amount'];
                     }
 
 
