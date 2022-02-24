@@ -144,10 +144,11 @@ class Sale
         $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
         $sale_document->bonus_total= $this->assistant->number->amount($sale_document->bonus_total,2);
         $sale_document->actual_total_price= $this->assistant->number->amount($sale_document->actual_total_price,2);
-        $sale_document->flat_discount= $this->assistant->number->amount($sale_document->flat_discount,2);
+        $sale_document->flat_discount= $this->assistant->number->amount($sale_document->flat_discount + $sale_document->adjustment_discount,2);
         $sale_document->total_vat= $this->assistant->number->amount($sale_document->total_vat,2);
         $sale_document->total_transport_cost= $this->assistant->number->amount($sale_document->total_transport_cost,2);
         $sale_document->total_labor_cost= $this->assistant->number->amount($sale_document->total_labor_cost,2);
+        $sale_document->adjustment_discount= $this->assistant->number->amount($sale_document->adjustment_discount,2);
 
 
         $sale_document_custom_property_view = new \App\Sale\Model\SaleDocumentCustomPropertyView();
@@ -942,6 +943,8 @@ class Sale
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
+        $this->adjustment_discount = $_REQUEST['adjustment_discount'] ?? $this->adjustment_discount;
+        $this->adjustment_discount = empty($this->adjustment_discount) ? 0 : $this->adjustment_discount;
 
         return true;
     }
@@ -954,6 +957,12 @@ class Sale
         if ($this->document_id){
             $this->grand_total = $sale_instance->grand_total - ($sale_instance->total_labor_cost + $sale_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
             $this->net_payable_amount = $this->grand_total - $sale_instance->flat_discount;
+
+            if ($this->net_payable_amount < $this->adjustment_discount){
+                throw new Exception("Rounding discount not more that ".$this->net_payable_amount);
+            }
+            $this->net_payable_amount -= $this->adjustment_discount;
+            
 
             $round_figure = $this->assistant->number->round($this->net_payable_amount);
             $this->round_amount = $round_figure['round_amount'];
@@ -988,12 +997,20 @@ class Sale
             $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
         }
 
+        if ($this->edit_sale_info['adjustment_discount']){
+            //reverse accounts entry for adjustment_discount
+            $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['adjustment_discount']),"Adjustment discount reverse");
+        }
+
+
         // new account entry for labor cost
         $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
         $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
         $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$this->round_amount,"Round amount ");
+        // new account entry for adjustment_discount
+        $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,$this->adjustment_discount,"Adjustment discount amount ");
 
 
         return $accounts_manager_instance->execute();
@@ -1007,6 +1024,7 @@ class Sale
                 "round_amount" => $this->round_amount,
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
+                "adjustment_discount" => $this->adjustment_discount,
                 "note" => $this->note,
                 "memo_number" => $this->memo_number
             ),

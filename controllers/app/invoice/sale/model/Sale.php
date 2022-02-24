@@ -44,6 +44,7 @@ trait SaleTrait{
     public $total_cancel_amount = "";
     public $deliverable = "";
     public $bonus_total = "";
+    public $adjustment_discount = "";
 }
 class Sale
 {
@@ -88,6 +89,7 @@ class SaleView extends Sale {
         $this->total_return_amount = "invoice_sales.total_return_amount";
         $this->total_labor_cost = "invoice_sales.total_labor_cost";
         $this->total_transport_cost = "invoice_sales.total_transport_cost";
+        $this->adjustment_discount = "invoice_sales.adjustment_discount";
         $this->due_day = "invoice_sales.due_day";
     }
 }

@@ -1304,19 +1304,24 @@
         </div>
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-4-10">
                     <label>{{document_type_option_name}} number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-2-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">
                 </div>
 
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-2-10">
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
+                <div class="uk-width-medium-2-10">
+                    <label>Rounding discount</label>
+                    <input name="adjustment_discount" class="md-input" value="{{adjustment_discount}}">
+                </div>
+
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">
                     <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
                         <option value="">Sale reference</option>
