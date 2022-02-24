@@ -434,10 +434,12 @@ class Sale
         $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
         $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
         $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
+        $change_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
+
         if ($change_view->undelivered_items){
             $change_view->undelivered_available = 1;
         }
-        if ($change_view->delivered_items or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items){
+        if ($change_view->delivered_items or $change_view->payments or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items){
             $change_view->all_change_available = 1;
         }
 

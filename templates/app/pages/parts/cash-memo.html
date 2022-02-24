@@ -50,17 +50,17 @@
         <div>
             <p>
                 <span class="uk-float-left">MR. No: {{member_id}}</span>
-                <span class="uk-float-right"></span>
+                <span class="uk-float-right">MR. Date: {{document_time}}</span>
                 <span class="clearfix"></span>
             </p>
-            <p class="line-content dotted-border">
-                Received from {{receiver_company_name}} <span style="margin:0px 15px">against</span>  {{root_document_type_option_name}} No. {{root_member_id}} <span style="margin-left:15px">Dated</span> {{document_time}}
+            <p >
+                Received from <span class="line-content dotted-border">{{receiver_company_name}}</span> <span style="margin:0px 15px">against</span>  {{root_document_type_option_name}} No. <span class="line-content dotted-border">{{root_member_id}}</span> <span style="margin-left:15px" >Dated</span> {{document_time}}
             </p>
-            <p class="line-content dotted-border">
-                Sum of taka: {{amount_as_words}}
+            <p class="">
+                Tk: <span class="line-content dotted-border">{{amount}}</span> <span style="margin-left:15px"> Amount in words:</span> <span class="line-content dotted-border">{{amount_as_words}}</span> <span style="margin-left:15px">By</span> {{bank_name}}
             </p>
-            <p class="line-content dotted-border">
-                Tk: {{amount}} <span style="margin-left:15px">By</span> {{bank_name}} {{#ifCond transaction_number '!==' ''}} Which TrxID: {{transaction_number}} {{/ifCond}} {{#ifCond date '!==' ''}} At {{date}} {{/ifCond}}
+            <p >
+                {{#ifCond transaction_number '!==' ''}} TrxID: <span class="line-content dotted-border">{{transaction_number}}</span> {{/ifCond}} {{#ifCond date '!==' ''}} At {{date}} {{/ifCond}}
             </p>
 
 
@@ -68,7 +68,7 @@
         <div class="uk-grid signature-line uk-margin-large-top">
             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
 
-                <span class="uk-text-bold"> Total Tk. {{amount}} </span>
+                <span class="uk-text-bold"> Total Tk. {{amount}} {{currency}} </span>
             </div>
             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
 

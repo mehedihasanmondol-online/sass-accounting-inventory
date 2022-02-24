@@ -197,6 +197,8 @@ class SaleChange
             }
             if ($change_document->payment_type == "collection"){
                 $change_document_custom_property_view->payment_button_text = "Collection";
+                $change_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($change_document->document_id);
+
             }
             elseif ($change_document->payment_type == "payment"){
                 $change_document_custom_property_view->payment_button_text = "Payment";

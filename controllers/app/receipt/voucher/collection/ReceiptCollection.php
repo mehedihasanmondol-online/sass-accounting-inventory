@@ -121,6 +121,9 @@ class ReceiptCollection
             if ($this->document_type_option_id == 16 or $this->document_type_option_id == 30){
                 $receipt_document_custom_property_view->payment_button_text = "Payment";
             }
+            if ($this->document_type_option_id == 29){
+                $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
+            }
             
 
         }

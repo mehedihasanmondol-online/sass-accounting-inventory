@@ -775,7 +775,6 @@ ul.tree > li[class="child"] > .tree-user .exchange_action {
 .line-content {
 	display: inline-block;
 	position: relative;
-	width: 100%;
 	margin-top: 0px;
 }
 .line-content.dotted-border::after {

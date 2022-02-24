@@ -21,9 +21,10 @@ class Payment
     public $edit_status = 0;
     public $description_text = "Payment";
     public $receiver_id = "";
-    public $document_memeber_id = "";
+    public $document_member_id = "";
 
     public $payment_document_info;
+    public $money_receipt_reference = array();
 
     public function __construct($connection=null)
     {
@@ -31,6 +32,23 @@ class Payment
         $this->model = new App\Payment\Model\Payment();
         $this->payment_document_info = new Document($this->assistant->crud->connection);
         $this->date = date("Y-m-d");
+        $this->set_money_receipt_reference();
+    }
+    
+    public function set_money_receipt_reference(){
+        $this->money_receipt_reference = array(
+            "invoice_money_receipt" => 1,
+            "change_money_receipt" => 4,
+            "sale_return_money_receipt" => 2,
+            "bill_money_receipt" => 6,
+            "bill_return_money_receipt" => 7,
+            "collection_money_receipt" => 15,
+            "payment_money_receipt" => 16,
+            "collection_from_customer_money_receipt" => 29,
+            "payment_to_supplier_money_receipt" => 30,
+        );
+
+        return true;
     }
 
     public function update_properties($document_id){
@@ -91,42 +109,15 @@ class Payment
 
 
     }
+    
+    
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
         $document_type_option = $requirement['document_type_option'] ?? '';
-        $document_type_option_id = 0;
-        if ($document_type_option == 'invoice_money_receipt'){
-            $document_type_option_id = 1;
-        }
-        elseif ($document_type_option == 'change_money_receipt'){
-            $document_type_option_id = 4;
-        }
-        elseif ($document_type_option == 'sale_return_money_receipt'){
-            $document_type_option_id = 2;
-        }
-        elseif ($document_type_option == 'bill_money_receipt'){
-            $document_type_option_id = 6;
-        }
-        elseif ($document_type_option == 'bill_return_money_receipt'){
-            $document_type_option_id = 7;
-        }
-        elseif ($document_type_option == 'collection_money_receipt'){
-            $document_type_option_id = 15;
-        }
-        elseif ($document_type_option == 'payment_money_receipt'){
-            $document_type_option_id = 16;
-        }
-        elseif ($document_type_option == 'collection_from_customer_money_receipt'){
-            $document_type_option_id = 29;
-        }
-        elseif ($document_type_option == 'payment_to_supplier_money_receipt'){
-            $document_type_option_id = 30;
-        }
-
-
+        $document_type_option_id = $this->money_receipt_reference[$document_type_option] ?? 0;
 
 
         $multiple_result = true;
@@ -202,16 +193,42 @@ class Payment
     public function get_payments_basic($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentBasicView());
         $sql = "left join documents on documents.document_id = payments.document_id 
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         
-        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
-       
         where payments.document_id_of = :document_id ";
         return $this->assistant->crud->retriever("payments",$columns,$sql,array(
             ":document_id" => $document_id
         ),true);
 
     }
+
+    public function get_payment_records($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentRecordView());
+        $sql = "left join documents on documents.document_id = payments.document_id 
+        left join documents as root_document on root_document.document_id = payments.document_id_of 
+        
+        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        
+        left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
+       
+        where payments.document_id_of = :document_id ";
+        $data = $this->assistant->crud->retriever("payments",$columns,$sql,array(
+            ":document_id" => $document_id
+        ),true);
+        $document_types = (new DocumentType($this->assistant->crud->connection))->document_types;
+        $flip_money_receipt_reference = array_flip($this->money_receipt_reference);
+        $array_instance = new ArrayAction();
+        foreach ($data as $index => $item){
+            $data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            $data[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+            $document_type = $array_instance->query_in_array($document_types,array("id" => $item['root_type']));
+            $data[$index]['root_type_label'] = $document_type['label'] ?? '';
+            $data[$index]['root_type_option_label'] = $flip_money_receipt_reference[$item['root_type_option']] ?? '';
+
+        }
+        return $data;
+
+    }
+
 
 
     public function data_table_format_list($requirement=array()){
@@ -640,7 +657,7 @@ class Payment
         /// if sale
         if ($this->payment_document_info->type_option == 1){
             $this->receiver_id = $this->payment_document_info->receiver_id;
-            $this->document_memeber_id = $this->payment_document_info->member_id;
+            $this->document_member_id = $this->payment_document_info->member_id;
 
             $sale_instance = new Sale($this->assistant->crud->connection);
             $sale_instance->update_properties($this->document_id_of);
@@ -660,12 +677,12 @@ class Payment
             $message_instance->sender = $this->document_id_of;
             $message_instance->receiver = $this->receiver_id;
             $message_instance->message = $setting_instance->customer_bulk_message_templates['invoice_payment_reminder'] ?? '';
-            $message_instance->message_title = $this->document_memeber_id;
+            $message_instance->message_title = $this->document_member_id;
             $message_instance->notification_title = "Payment reminder";
             $message_instance->message_category = 'notify';
             $message_instance->icon = $setting_instance->favicon;
 
-            $system_notification_params_instance->document_member_id = $this->document_memeber_id;
+            $system_notification_params_instance->document_member_id = $this->document_member_id;
             $system_notification_params_instance->company_name = $setting_instance->company_name;
             $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
             $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);

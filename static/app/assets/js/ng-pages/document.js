@@ -1323,6 +1323,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     $timeout(function () {
                                                         altair_documents.open_document($http, $scope);
                                                     });
+                                                    /// update stock by last stock updates from response data
+                                                    Models.update_stocks($rootScope,data.stock_updates);
                                                 }
                                             },[],other);
 
@@ -1339,6 +1341,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     $timeout(function () {
                                                         altair_documents.open_document($http, $scope);
                                                     });
+                                                    /// update stock by last stock updates from response data
+                                                    Models.update_stocks($rootScope,data.stock_updates);
                                                 }
                                             },[],other);
 

@@ -407,9 +407,9 @@ class SaleReturn
                 "branch_item_id" => $item['branch_item_id']
             ));
             if ($branch_item){
-                if ($branch_item['stock'] < $item['flat_quantity']){
-                    $debugger->add_message("Stock out of ".$item['name']);
-                }
+//                if ($branch_item['stock'] < $item['flat_quantity']){
+//                    $debugger->add_message("Stock out of ".$item['name']);
+//                }
             }
             $returnable = $array_instance->query_in_array($returnable_items,array(
                 "branch_item_id" => $item['branch_item_id'],

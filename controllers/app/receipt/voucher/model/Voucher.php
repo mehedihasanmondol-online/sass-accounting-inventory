@@ -95,6 +95,7 @@ class VoucherDocumentCustomPropertyView{
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Collection';
+    public $payments = array();
 }
 
 class VoucherBasicView extends Voucher {

@@ -19,9 +19,10 @@ class SaleChangeViewMeta
     public $return_items = array();
     public $change_in_items = array();
     public $change_out_items = array();
+    public $payments = array();
 
-    public $undelivered_available = array();
-    public $all_change_available = array();
+    public $undelivered_available = 0;
+    public $all_change_available = 0;
 
 }
 

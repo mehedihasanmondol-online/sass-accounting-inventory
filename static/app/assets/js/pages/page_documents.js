@@ -1207,7 +1207,7 @@ altair_documents  = {
                     key_name:key_name,
                     document_type:$scope.doc_type,
                     dropDownAnimation:dropDownAnimation,
-                    stock_required:true,
+                    stock_required:false,
                     shortcut_tooltip:false,
                     onChange:function (value,instance) {
                         let user_selectize = Models.get_selectize_instance(".user-selector");
@@ -2629,44 +2629,6 @@ altair_documents  = {
                             });
 
 
-
-                            $(".changed-view-type button").click(function (e) {
-                                function all_close() {
-                                    $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table").addClass("uk-hidden");
-                                }
-                                let type = $(this).attr("data-type");
-                                if (type === 'delivered'){
-                                    all_close();
-                                    $(".delivered-items-table").removeClass("uk-hidden");
-                                }
-                                else if (type === 'returned'){
-                                    all_close();
-                                    $(".returned-items-table").removeClass("uk-hidden");
-                                }
-                                else if (type === 'change_in'){
-                                    all_close();
-                                    $(".change-in-items-table").removeClass("uk-hidden");
-                                }
-                                else if (type === 'change_out'){
-                                    all_close();
-                                    $(".change-out-items-table").removeClass("uk-hidden");
-                                }
-
-                                else if (type === 'undelivered'){
-                                    all_close();
-                                    $(".undelivered-items-table").removeClass("uk-hidden");
-                                }
-                                else if (type === 'undelivered_cancel'){
-                                    all_close();
-                                    $(".undelivered-cancel-items-table").removeClass("uk-hidden");
-                                }
-
-
-                            });
-                            info_helper_width(".invoice-changed-info-helper");
-                            $(".changed-view-type button:nth-of-type(1)").click();
-
-
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
@@ -3017,6 +2979,65 @@ altair_documents  = {
                     })
 
                 }
+
+                /// payments record view
+                let payment_records = data.payments || [];
+                if (payment_records.length){
+                    $(".invoice-changed-info-helper").removeClass("uk-hidden");
+                    let payment_record_template = $("#payments-records").html() || '';
+                    let payment_record_button_template = $("#payment-record-button").html() || '';
+                    let change_view_button_group = $(".changed-view-type");
+                    let change_view_content = $(".change-view-content");
+
+                    change_view_button_group.append(Models.compiler(payment_record_button_template,{}));
+
+                    change_view_content.append(Models.compiler(payment_record_template,payment_records));
+
+
+                }
+
+                $(".changed-view-type button").click(function (e) {
+                    function all_close() {
+                        $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table").addClass("uk-hidden");
+                    }
+                    let type = $(this).attr("data-type");
+                    if (type === 'delivered'){
+                        all_close();
+                        $(".delivered-items-table").removeClass("uk-hidden");
+                    }
+                    else if (type === 'returned'){
+                        all_close();
+                        $(".returned-items-table").removeClass("uk-hidden");
+                    }
+                    else if (type === 'change_in'){
+                        all_close();
+                        $(".change-in-items-table").removeClass("uk-hidden");
+                    }
+                    else if (type === 'change_out'){
+                        all_close();
+                        $(".change-out-items-table").removeClass("uk-hidden");
+                    }
+
+                    else if (type === 'undelivered'){
+                        all_close();
+                        $(".undelivered-items-table").removeClass("uk-hidden");
+                    }
+                    else if (type === 'undelivered_cancel'){
+                        all_close();
+                        $(".undelivered-cancel-items-table").removeClass("uk-hidden");
+                    }
+                    else if (type === 'payments'){
+                        all_close();
+                        $(".payment-table").removeClass("uk-hidden");
+                    }
+
+
+
+                });
+
+                info_helper_width(".invoice-changed-info-helper");
+                $(".changed-view-type button:nth-of-type(1)").click();
+
 
             },extra_data);
 
