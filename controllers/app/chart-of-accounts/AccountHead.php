@@ -626,19 +626,25 @@ class AccountHead
 
         $branch_id = $branch_id ? $branch_id : $this->assistant->client->logged_branch_id();
 
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashBalanceView());
         $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
+          left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
+         
           where  accounts_heads.active != :delete and accounts_heads.id = :account_id and 
-          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active 
+          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active group by accounts_heads.id 
         ";
         $data = array(
             ":delete" => 2,
             ":active" => 1,
             ":secondary_account_id" => $bank_cash_account,
             ":account_id" => $bank_id,
+            ":source_id" => '',
+            ":branch_id" => '',
         );
 
-        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data);
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data);
+        $result['balance'] = $this->assistant->number->amount($result['balance']) ?? 0;
+        return $result;
     }
 
 

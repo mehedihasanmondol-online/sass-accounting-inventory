@@ -96,9 +96,22 @@ class AccountHeadBankCashView extends AccountHead {
         $this->description = "accounts_heads.description";
     }
 }
+
+class AccountHeadBankCashBalanceView extends AccountHead {
+    public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else accounts_last_updates.cash_equivalent_balance end as balance ";
+    public $bank_cash_assign = " case when branch_bank_cashes.id is null then 0 else 1 end as bank_cash_assign ";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.bank_type";
+        $this->description = "accounts_heads.description";
+    }
+}
+
 class AccountHeadBankCashDataTableView extends AccountHead {
-//    public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else cash_equivalent_balance end as balance ";
-    public $balance = "case when accounts_last_updates.cash_equivalent_balance then accounts_last_updates.cash_equivalent_balance else 0 end as balance ";
+    public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else accounts_last_updates.cash_equivalent_balance end as balance ";
+//    public $balance = "case when accounts_last_updates.cash_equivalent_balance then accounts_last_updates.cash_equivalent_balance else 0 end as balance ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";
