@@ -190,50 +190,20 @@ class CashFlowReport
                             $account_credit = ($filter_last_data['total_credit'] ?? 0) - ($filter_start_data['total_credit'] ?? 0);
 
                             $flow_types = array();
-
-                            if (
-                                strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                                strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                            ){
-                                if ($account_debit > 0){
-                                    $flow_types[] = array(
-                                        "flow_type" => "in",
-                                        "amount" => $account_debit
-                                    );
-
-                                }
-                                if ($account_credit > 0){
-                                    $flow_types[] = array(
-                                        "flow_type" => "out",
-                                        "amount" => $account_credit
-                                    );
-                                }
-
-
+                            if ($account_credit ){
+                                $flow_types[] = array(
+                                    "flow_type" => "in",
+                                    "amount" => $account_credit
+                                );
                             }
-                            else{
-                                if ($account_credit > 0){
-                                    $flow_types[] = array(
-                                        "flow_type" => "in",
-                                        "amount" => $account_credit
-                                    );
 
-
-                                }
-
-                                if ($account_debit > 0){
-                                    $flow_types[] = array(
-                                        "flow_type" => "out",
-                                        "amount" => $account_debit
-                                    );
-
-
-                                }
-
-
-
-
+                            if ($account_debit ){
+                                $flow_types[] = array(
+                                    "flow_type" => "out",
+                                    "amount" => $account_debit
+                                );
                             }
+
 
                             foreach ($flow_types as $flow){
                                 if ($flow['flow_type'] == "in"){

@@ -189,14 +189,14 @@ class AccountsManager
                     if ($stock_create){
                         $document_base_stock_instance->branch_item_id = $registry['source'];
                         $document_base_stock_instance->rate = $registry['subjective_amount'];
-                        $document_base_stock_instance->stock = $registry['amount'];
+                        $document_base_stock_instance->stock = abs($registry['amount']);
                         $document_base_stock_instance->document_id = $this->document_id;
                         $document_base_stock_instance->branch_id = $this->branch_id;
                         $document_base_stock_instance->active = 1;
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],$registry['amount']);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']));
 
                     }
 
@@ -228,6 +228,7 @@ class AccountsManager
                 $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
                     "branch_item_id" => $item['branch_item_id']
                 ),true);
+
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
 
 
@@ -239,14 +240,14 @@ class AccountsManager
                             "id" => $dc_item['id'],
                             "amount" => $item['expected_amount']
                         );
-                        $item['expected_amount'] = 0;
 
-                        $have_pending = 0;
 
                         $this->document_base_stock_update_instance->total_adjusted++;
                         $purchase_price += $dc_item['rate'] * $item['expected_amount'];
 
+                        $item['expected_amount'] = 0;
 
+                        $have_pending = 0;
 
                     }
                     else{
@@ -312,6 +313,7 @@ class AccountsManager
     public function cogs_accounts_entry(){
         $debugger = new Debugger();
         $id_information_instance = new IdInformation();
+
         if ($this->document_base_stock_update_instance->sync_data){
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
@@ -345,7 +347,7 @@ class AccountsManager
                 ///only branch item not branch item size
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item'){
                     // purchase account entry
-                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Purchase price");
+                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Cost of goods sold price");
 
                 }
 
