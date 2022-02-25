@@ -184,10 +184,12 @@ class CashFlowReport
                             $start_amount = $filter_start_data['amount'] ?? 0;
 
 
-                            $account_total = $last_amount - $start_amount;
+
 
                             $account_debit = ($filter_last_data['total_debit'] ?? 0) - ($filter_start_data['total_debit'] ?? 0);
                             $account_credit = ($filter_last_data['total_credit'] ?? 0) - ($filter_start_data['total_credit'] ?? 0);
+
+                            $account_total = $account_credit - $account_debit;
 
                             $flow_types = array();
                             if ($account_credit ){
