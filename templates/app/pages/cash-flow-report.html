@@ -1,6 +1,6 @@
 <div id="page_content_inner" ng-controller="cash_flow_report">
     <h3 class="uk-margin-bottom"> Cash flow report
-        <a ng-if="logged_user_type == 'system_designer'" href="cash-flow-template-adjustment" data-uk-tooltip="" title="Balance sheet template adjustment"><i class="material-icons md-icon">settings_input_svideo</i> </a>
+        <a class="hidden-print" ng-if="logged_user_type == 'system_designer'" href="cash-flow-template-adjustment" data-uk-tooltip="" title="Balance sheet template adjustment"><i class="material-icons md-icon">settings_input_svideo</i> </a>
 
 
         <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
@@ -17,7 +17,7 @@
 
     <div class="md-card">
         <div class="md-card-content">
-            <div class="customize-section">
+            <div class="customize-section hidden-print">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
 
@@ -105,8 +105,7 @@
                         <thead>
                             <tr>
                                 <th>Cash inflow and outflow</th>
-                                <th class="uk-text-right">((date_range_string))
-                                </th>
+                                <th class="uk-text-right">((date_range_string))</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -180,20 +179,20 @@
         <td>{{name}}</td>
         <td class="uk-text-right"></td>
     </tr>
-        {{#each secondary_accounts}}
-        <tr class="">
-            <td>{{name}}</td>
-            <td class="uk-text-right">{{../../currency}} {{total}}</td>
-        </tr>
-        {{/each}}
+    {{#each secondary_accounts}}
+    <tr>
+        <td>{{name}}</td>
+        <td class="uk-text-right">{{../../currency}} {{total}}</td>
+    </tr>
+    {{/each}}
 
     <tr class="uk-text-bold">
         <td>Net cash from {{name}}</td>
         <td class="uk-text-right">{{../currency}} {{total}}</td>
     </tr>
     <tr class="empty-row">
-        <td class=""> </td>
-        <td class=""> </td>
+        <td> </td>
+        <td> </td>
     </tr>
 
     {{/each}}
