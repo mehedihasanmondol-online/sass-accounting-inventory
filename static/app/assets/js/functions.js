@@ -4212,7 +4212,7 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
 
     /// today shortcut
     date_options.push({
-        label:'Today',
+        label:'Last date',
         value:'Today',
         start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
         end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
