@@ -60,6 +60,39 @@
 
             </div>
 
+            <div class="uk-text-center md-bg-grey-100 uk-margin-top">
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">Starting</span>
+                    <span class="uk-display-block md-24">((currency))((calculation.total_starting))</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom"> </span>
+                    <span class="uk-display-block md-24">+</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">Received</span>
+                    <span class="uk-display-block md-24">((currency))((calculation.total_inflow))</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom"> </span>
+                    <span class="uk-display-block md-24">-</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">Payment</span>
+                    <span class="uk-display-block md-24">((currency))((calculation.total_outflow))</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom"> </span>
+                    <span class="uk-display-block md-24">=</span>
+                </div>
+                <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                    <span class="uk-display-block uk-margin-bottom">Current </span>
+                    <span class="uk-display-block md-24">((currency))((calculation.net_balance))</span>
+                </div>
+
+
+            </div>
+
 
 
             <!--            <div class="" ng-if="report_switch">-->
@@ -122,40 +155,7 @@
 
 
                     </div>
-                    <hr class="md-hr">
-                    <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-1-2">
-                            <table class="uk-table">
-                                <tbody>
-                                <tr>
-                                    <td class="uk-text-right">Total received of dated ((other_data.start_date)) to ((other_data.end_date))</td>
-                                    <td class="uk-text-right">((calculation.total_inflow)) ((currency))</td>
-                                </tr>
-                                <tr>
-                                    <td class="uk-text-right">Opening balance of dated ((other_data.start_date)) (+</td>
-                                    <td class="uk-text-right">((calculation.total_starting)) ((currency))</td>
-                                </tr>
-                                <tr>
-                                    <td class="uk-text-right">Total amount of dated ((other_data.end_date)) (:</td>
-                                    <td class="uk-text-right">((calculation.total_balance)) ((currency))</td>
-                                </tr>
-                                <tr>
-                                    <td class="uk-text-right">Total payment of dated ((other_data.end_date)) (-</td>
-                                    <td class="uk-text-right">((calculation.total_outflow)) ((currency))</td>
-                                </tr>
-                                <tr>
-                                    <td class="uk-text-right">Balance of dated ((other_data.end_date)) =</td>
-                                    <td class="uk-text-right">((calculation.net_balance)) ((currency))</td>
-                                </tr>
 
-
-
-
-                                </tbody>
-
-                            </table>
-                        </div>
-                    </div>
 
                 </div>
             </div>

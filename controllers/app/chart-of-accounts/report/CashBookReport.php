@@ -301,15 +301,15 @@ class CashBookReport
             );
 
             $calculation = array(
-                "total_inflow" => $this->assistant->number->amount($total_in_flow,2),
-                "total_outflow" => $this->assistant->number->amount($total_out_flow,2),
+                "total_inflow" => $this->assistant->number->amount($total_in_flow),
+                "total_outflow" => $this->assistant->number->amount($total_out_flow),
                 "total_starting_outflow" => $this->assistant->number->amount($total_starting_out_flow,2),
                 "total_starting_inflow" => $this->assistant->number->amount($total_starting_in_flow,2),
 
-                "total_starting" => $this->assistant->number->amount($total_starting_balance,2),
-                "total_ending" => $this->assistant->number->amount($total_ending_balance,2),
+                "total_starting" => $this->assistant->number->amount($total_starting_balance),
+                "total_ending" => $this->assistant->number->amount($total_ending_balance),
                 "total_balance" => $this->assistant->number->amount($total_starting_balance + $total_in_flow,2),
-                "net_balance" => $this->assistant->number->amount($total_starting_balance + $total_in_flow - $total_out_flow,2),
+                "net_balance" => $this->assistant->number->amount($total_starting_balance + $total_in_flow - $total_out_flow),
 
             );
             $debugger->add_property('calculation',$calculation);
