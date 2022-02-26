@@ -121,4 +121,8 @@
         visibility: inherit !important;
     }
 
+    .customize-section.hidden-print + div.uk-margin-large-top {
+        margin-top: 0px !important;
+    }
+
 }

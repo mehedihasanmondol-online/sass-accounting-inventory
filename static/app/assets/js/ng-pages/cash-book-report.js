@@ -24,6 +24,8 @@ app.register.controller("cash_book_report",['$scope','$http','$rootScope','servi
                             // console.log(response);
                             if (response.status){
                                 $scope.report_data = response.data;
+                                $scope.report_info = response.report_info;
+                                $scope.print_time = response.print_time;
                                 $scope.other_data = {
                                     start_date:response.start_date,
                                     end_date:response.end_date,

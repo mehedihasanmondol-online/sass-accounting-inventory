@@ -11,9 +11,11 @@ app.register.controller("trial_balance_report",['$scope','$http','$rootScope','s
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","trial_balance_report_data",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             if (response.status){
                                 $scope.date_range_string = response.date_range_string;
+                                $scope.report_info = response.report_info;
+                                $scope.print_time = response.print_time;
                             }
                             $scope.report_switch = 1;
                             $timeout(function () {

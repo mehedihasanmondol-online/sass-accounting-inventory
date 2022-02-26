@@ -19,7 +19,7 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                     Object.assign(required_data,default_data);
                     other.data = required_data;
                     Models.request_sender($http,"get","profit_and_loss_report_data",function (response) {
-                        console.log(response);
+                        // console.log(response);
                         if (response.status){
                             $scope.equation = response.data;
                             $scope.details = response.details;
@@ -28,6 +28,8 @@ app.register.controller("profit_and_loss_report",['$scope','$http','$rootScope',
                             $scope.end_date = response.end_date;
                             $scope.report_type = response.report_type;
                             $scope.branch_id = response.branch_id;
+                            $scope.report_info = response.report_info;
+                            $scope.print_time = response.print_time;
                         }
                         $scope.report_switch = 1;
                         $timeout(function () {

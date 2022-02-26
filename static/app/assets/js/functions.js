@@ -5069,6 +5069,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         addOptions:function (instance,options) {
             let groups = [];
             for (let item of options){
+                item.user_type = item.user_type === 'vendor' ? 'supplier' : item.user_type;
                 item.label = item.name;
                 item.value = item.user_id;
                 instance.addOption(item);

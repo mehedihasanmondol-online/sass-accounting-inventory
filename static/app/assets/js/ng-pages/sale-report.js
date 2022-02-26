@@ -19,7 +19,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","sale_report",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             $scope.report_switch = 1;
                             $timeout(function () {
                                 $scope.change_in_data = response.change_in_data;

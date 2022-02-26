@@ -100,6 +100,12 @@
                 </div>
             </div>
             <div class="" ng-if="report_switch">
+                <div >
+                    <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                    </div>
+                </div>
+
                 <div class="summary in-out-flow report-view-table uk-hidden">
                     <table class="uk-table uk-table-hover">
                         <thead>
@@ -161,6 +167,8 @@
 
                     </table>
                 </div>
+                <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+
 
             </div>
             <div ng-if="!report_switch">

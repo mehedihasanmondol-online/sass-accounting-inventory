@@ -28,6 +28,8 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                 // console.log(response);
                                 if (response.status) {
                                     $scope.report_data = response.data;
+                                    $scope.report_info = response.report_info;
+                                    $scope.print_time = response.print_time;
                                     let template = $(".report-template").html();
                                     if (template !== undefined) {
                                         let data = {

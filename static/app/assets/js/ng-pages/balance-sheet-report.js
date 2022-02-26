@@ -11,12 +11,13 @@ app.register.controller("balance_sheet_report",['$scope','$http','$rootScope','s
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","balance_sheet_report_data",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             if (response.status){
                                 $scope.details = response.data;
                                 $scope.equation = response.equation;
                                 $scope.date_range_string = response.date_range_string;
-
+                                $scope.report_info = response.report_info;
+                                $scope.print_time = response.print_time;
 
                             }
                             $scope.report_switch = 1;

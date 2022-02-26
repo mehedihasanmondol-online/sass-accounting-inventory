@@ -12,8 +12,10 @@ app.register.controller("cash_flow_report",['$scope','$http','$rootScope','servi
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","cash_flow_report_data",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             if (response.status){
+                                $scope.report_info = response.report_info;
+                                $scope.print_time = response.print_time;
                                 $scope.details = response.data;
                                 $scope.equation = response.equation;
                                 $scope.date_range_string = response.date_range_string;
