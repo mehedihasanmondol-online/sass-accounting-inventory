@@ -32,7 +32,7 @@ class DocumentBaseStockUpdate
 
     }
 
-    public function add_item_requirement($branch_item_id,$amount){
+    public function add_item_requirement($branch_item_id,$amount,$document_element_id){
         $this->sync_data[] = array(
             "offset" => 0,
             "limit" => $this->item_per_line,
@@ -40,6 +40,7 @@ class DocumentBaseStockUpdate
             "branch_item_id" => $branch_item_id,
             "expected_amount" => $amount,
             "purchase_price" => $amount,
+            "document_element_id" => $document_element_id,
             "adjustment_items" => array(),
         );
     }

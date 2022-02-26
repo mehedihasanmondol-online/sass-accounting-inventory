@@ -35,11 +35,13 @@ class AccountsManager
     public $bank_cash_account_ids = array();
     public $business_category_type = "finance";
     public $migration = false;
+    public $cogs_generate = true;
 
-    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false,$time=null)
+    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false,$time=null,$cogs_generate=true)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->migration = $migration;
+        $this->cogs_generate = $cogs_generate;
 
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
@@ -196,7 +198,7 @@ class AccountsManager
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']));
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']),$registry['document_element_id']);
 
                     }
 
@@ -314,7 +316,8 @@ class AccountsManager
         $debugger = new Debugger();
         $id_information_instance = new IdInformation();
 
-        if ($this->document_base_stock_update_instance->sync_data){
+        if ($this->document_base_stock_update_instance->sync_data  and $this->cogs_generate){
+            $array_instance = new ArrayAction();
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
 
@@ -343,11 +346,26 @@ class AccountsManager
             }
 
 
+
             foreach ($this->document_base_stock_update_instance->sync_data as $item){
                 ///only branch item not branch item size
-                if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item'){
+                if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item' and $document_element_id){
                     // purchase account entry
                     $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Cost of goods sold price");
+
+                }
+
+                //// subjective amount replace by purchase price update of document element record for cost goods sold when delete reverse
+                foreach ($array_instance->filter_in_array($this->registries,array(
+                    "document_element_id" => $item['document_element_id'],
+                    "source" => $item['branch_item_id']
+                ),true,false,true) as $index => $map_item){
+
+                    $subjective_amount = 0;
+                    if($this->assistant->number->is_divisional($item['purchase_price'],$item['expected_amount'])){
+                        $subjective_amount = $item['purchase_price'] / $item['expected_amount'];
+                    }
+                    $this->registries[$index]['subjective_amount'] = $subjective_amount;
 
                 }
 
@@ -702,9 +720,7 @@ class AccountsManager
         $debugger = new Debugger();
         $this->prepare_accounts_data();
         new MysqlTransaction(function ($transaction) use(&$debugger){
-            if (!$this->migration){
-                $this->insert_document_element_transaction();
-            }
+
 
             $this->insert_accounts();
             $this->cogs_document_base_stock_adjustment();
@@ -713,6 +729,10 @@ class AccountsManager
             $this->insert_accounts_ending_balances();
             $this->user_and_stock_balance_update();
             $cogs_result = $this->cogs_accounts_entry();
+
+            if (!$this->migration){
+                $this->insert_document_element_transaction();
+            }
             if (!$cogs_result->status){
                 $debugger->merge_issues_from_other($cogs_result);
             }

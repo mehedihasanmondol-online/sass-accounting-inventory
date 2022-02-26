@@ -79,7 +79,7 @@ class DocumentElementTransaction
             $sql .= " where date(document_element_transactions.time) = :date ";
             $data[':date'] = $date;
         }
-        $sql .= " group by document_element_transactions.document_id,document_element_transactions.time ";
+        $sql .= " group by document_element_transactions.document_id,document_element_transactions.time order by document_element_transactions.time asc ";
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
