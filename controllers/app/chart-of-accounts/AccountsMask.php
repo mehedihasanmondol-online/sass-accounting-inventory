@@ -122,6 +122,8 @@ class AccountsMask
                 (new AccountsMaskMeta("accounts_receivable"))->get_meta(),
                 (new AccountsMaskMeta("accounts_payable"))->get_meta(),
                 (new AccountsMaskMeta("bank_cash","secondary_account"))->get_meta(),
+                (new AccountsMaskMeta("sale"))->get_meta(),
+                (new AccountsMaskMeta("purchase"))->get_meta(),
             );
         }
 

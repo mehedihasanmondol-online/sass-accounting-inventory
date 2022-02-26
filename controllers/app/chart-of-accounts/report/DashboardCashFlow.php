@@ -22,6 +22,7 @@ class DashboardCashFlow
     {
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id);
         $this->secondary_account_id = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
@@ -37,6 +38,10 @@ class DashboardCashFlow
             "out_flow_data" => array(),
             "cash_inflow" => 0,
             "cash_outflow" => 0,
+        );
+        $card_data = array(
+            "inflow" => array(),
+            "outflow" => array()
         );
 
         try{
@@ -94,14 +99,14 @@ class DashboardCashFlow
 
                 if ($account['amount']){
                     if ($flow_type == "in"){
-                        $overview['in_flow_data'] = array(
-                            "amount" => $account['amount'],
+                        $overview['in_flow_data'][] = array(
+                            "amount" => $this->assistant->number->amount($account['amount']),
                             "date" => $this->assistant->time->text_date_time("H",$account['time']),
                         );
                     }
                     else{
-                        $overview['out_flow_data'] = array(
-                            "amount" => $account['amount'],
+                        $overview['out_flow_data'][] = array(
+                            "amount" => $this->assistant->number->amount($account['amount']),
                             "date" => $this->assistant->time->text_date_time("H",$account['time']),
                         );
                     }
@@ -110,10 +115,21 @@ class DashboardCashFlow
             }
 
 
+
+
+            $report_instance = new ReportAction();
+            $report_data = $report_instance->make_peity_visitor_data($overview['in_flow_data']);
+
+            $card_data['inflow'] = (new DashboardCardMeta("Cash inflow",$report_data->data,$report_data->total))->get_meta();
+
+            $report_data = $report_instance->make_peity_visitor_data($overview['out_flow_data']);
+            $card_data['outflow'] = (new DashboardCardMeta("Cash outflow",$report_data->data,$report_data->total))->get_meta();
+
+
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
         }
-        $debugger->data = $overview;
+        $debugger->data = $card_data;
         $debugger->status = 1;
 
         return $debugger;
