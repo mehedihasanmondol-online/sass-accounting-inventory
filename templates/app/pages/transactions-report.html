@@ -17,30 +17,31 @@
             <div class="customize-section">
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
-                        <div class="uk-width-medium-8-10">
-                            <div class="uk-grid" data-uk-grid-margin="">
-                                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Accounts type">
-                                    <label>Accounts type</label>
-                                    <select class="accounts-type-selectize" name="accounts_id">
-                                        <option value="">Select accounts type</option>
-                                    </select>
-                                </div>
-                                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Report type">
-                                    <label>Report type</label>
-                                    <select class="report-type-selectize" name="transaction_method">
-                                        <option value="">Select report type</option>
-                                    </select>
-                                </div>
-                                <div class="uk-width-medium-4-10" data-uk-tooltip="" title="User">
-                                    <label>Contact</label>
-                                    <select class="end-user-finder" name="user_id">
-                                        <option value="">Select user</option>
-                                    </select>
-                                </div>
-                            </div>
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
+                            <select class="report-branch-selectize" name="branch_id">
+                                <option value="">Select branch</option>
+                            </select>
                         </div>
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Accounts type">
+
+                            <select class="accounts-type-selectize double-selectize-height" name="accounts_id">
+                                <option value="">Select accounts type</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Report type">
+                            <select class="report-type-selectize double-selectize-height" name="transaction_method">
+                                <option value="">Select report type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="User">
+                            <select class="end-user-finder double-selectize-height" name="user_id">
+                                <option value="">Select user</option>
+                            </select>
+                        </div>
+
+
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <label>Date shortcut</label>
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
@@ -64,13 +65,8 @@
                                     </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Branch">
-                            <select class="report-branch-selectize" name="branch_id">
-                                <option value="">Select branch</option>
-                            </select>
-                        </div>
 
-
+                        <div class="uk-width-medium-2-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>

@@ -18,21 +18,22 @@
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Report type">
-                            <label>Report type</label>
-                            <select class="report-type-selectize" name="transaction_method">
-                                <option value="">Select report type</option>
-                            </select>
-                        </div>
                         <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Branch">
-                            <label>Branch</label>
-                            <select class="report-branch-selectize" name="branch_id">
+
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
                                 <option value="">Select branch</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Report type">
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Shortcut range">
-                            <label>Date shortcut</label>
+                            <select class="report-type-selectize double-selectize-height" name="transaction_method">
+                                <option value="">Select report type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-1"></div>
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
@@ -42,21 +43,17 @@
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>From</label>
                                 <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
+
                             </div>
                         </div>
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>To</label>
                                 <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
+
                             </div>
                         </div>
-                        <div class="uk-width-medium-4-10 uk-text-right">
+                        <div class="uk-width-medium-2-10 uk-text-right">
                         </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>

@@ -5456,6 +5456,7 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
             else{
                 default_options.onInitialize(that);
             }
+            Models.selectize_height_reinitialized(this);
 
 
             $(that.$wrapper).on("keyup","input",function (e) {

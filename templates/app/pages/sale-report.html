@@ -18,62 +18,55 @@
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
 
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize" >
-                                <option value="">Select shortcut</option>
-                            </select>
-                        </div>
-                        <!--<div class="uk-width-medium-1-10" data-uk-tooltip="" title="Date type">-->
-                            <!--<select class="date-type-selectize" name="date_type">-->
-                                <!--<option value="">Date type</option>-->
-                            <!--</select>-->
-                        <!--</div>-->
-                        <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <label>From</label>
-                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                        <i class="material-icons md-24">date_range</i>
-                                    </span>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <label>To</label>
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Delivery center">
 
-                            <select class="report-branch-selectize" name="branch_id">
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Branch">
+
+                            <select class="report-branch-selectize double-selectize-height" name="branch_id">
                                 <option value="">Select delivery center</option>
                             </select>
                         </div>
 
 
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Item name">
-                            <select type="text" class="item-selectize" name="item_id" >
+                            <select type="text" class="item-selectize double-selectize-height" name="item_id" >
                                 <option value="">Select item</option>
 
                             </select>
                         </div>
 
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Sales reference">
-                            <select class="sales-person-selectize" name="sales_person">
+                            <select class="sales-person-selectize double-selectize-height" name="sales_person">
                                 <option value="">Sales reference</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10">
-                            <div >
-                                <select class="user-selector" name="customer_id">
+                            <div  data-uk-tooltip="" title="Customer">
+                                <select class="user-selector double-selectize-height" name="customer_id">
                                     <option value="">Customer</option>
                                 </select>
                             </div>
                         </div>
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
+                            <select class="date-shortcut-selectize " >
+                                <option value="">Select shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
 
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-2-10">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>To</label>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-2-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
