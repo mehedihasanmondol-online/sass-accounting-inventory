@@ -77,7 +77,11 @@ class AccountsManager
         /// vat required amount like sale 100, 10% vat 10 now the subjective amount here is 100
         /** collection,payment, income,expene map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
-        $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$secondary_alternate_account_id,$subjective_amount,$tag))->get_meta();
+        if ($amount){
+            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$secondary_alternate_account_id,$subjective_amount,$tag))->get_meta();
+
+        }
+
     }
 
 
