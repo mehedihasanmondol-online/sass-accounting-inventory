@@ -303,6 +303,34 @@ class CashBookReport
             $debugger->add_property('print_time',$footer_text);
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00"));
 
+            /// transaction with distinct by description
+            $flow_distinct_descriptions = array(
+                "inflow" => array(),
+                "outflow" => array()
+            );
+
+            foreach ($transactions as $flow_type => $data){
+                foreach ($data as $item){
+                    $default_info = array(
+                        "description" => $item['description'],
+                        "amount" => 0,
+                    );
+                    $before_info = $flow_distinct_descriptions[$flow_type][$item['description']] ?? $default_info;
+                    $flow_distinct_descriptions[$flow_type][$item['description']] = array_merge($before_info,array(
+                        "amount" => $before_info['amount'] + $item['amount']
+                    ));
+
+                }
+            }
+            $transactions = array(
+                "inflow" => array(),
+                "outflow" => array()
+            );
+            foreach ($flow_distinct_descriptions as $flow_type => $data){
+                foreach ($data as $key => $item){
+                    $transactions[$flow_type][] = $item;
+                }
+            }
 
             $debugger->data = array(
                 "summery" => $summery,
