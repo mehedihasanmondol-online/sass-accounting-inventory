@@ -208,14 +208,14 @@ class CashBookReport
                 ),true);
                 array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                 foreach ($filter_data as $index => $item){
-                    $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+                    $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
                     $document_type = $array_instance->filter_in_array($document_types,array('id' => $item['document_type']),false);
                     $filter_data[$index]['document_type'] = $document_type['label'] ?? '';
 
                     $document_type_option = $array_instance->query_in_array($document_type_options,array('id' => $item['document_type_option']));
                     $filter_data[$index]['document_type_option'] = $document_type_option['label'] ?? '';
 
-                    $item['amount'] = $this->assistant->number->amount($item['amount'],2);
+                    $item['amount'] = $this->assistant->number->amount($item['amount']);
 
                     if ($item['transaction_type'] == "credit"){
                         $ending_balance += $item['amount'];

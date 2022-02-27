@@ -255,13 +255,13 @@ class CashFlowReport
                     "account_id" => $account['id']
                 ));
 
-                $last_amount = $this->assistant->number->amount($filter_last_data['amount'] ?? 0,2);
+                $last_amount = $this->assistant->number->amount($filter_last_data['amount'] ?? 0);
 
                 $filter_start_data = $array_instance->query_in_array($start_date_ending_balances, array(
                     "account_id" => $account['id']
                 ));
 
-                $start_amount = $this->assistant->number->amount($filter_start_data['amount'] ?? 0,2);
+                $start_amount = $this->assistant->number->amount($filter_start_data['amount'] ?? 0);
 
                 if ($account['secondary_account_id'] == $bank_cash_account){
                     $overview['data'][] = array(

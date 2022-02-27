@@ -143,7 +143,7 @@ class TransactionReport
                     "account_id" => $account['id']
                 ));
                 $ending_balance = $ending_balance_data['amount'] ?? 0;
-                $ending_balance = $this->assistant->number->amount($ending_balance,2);
+                $ending_balance = $this->assistant->number->amount($ending_balance);
                 $starting_balance = $ending_balance;
 
                 $account_change = 0;
@@ -157,14 +157,14 @@ class TransactionReport
                 ),true);
                 array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                 foreach ($filter_data as $index => $item){
-                    $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount'],2);
+                    $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
                     $document_type = $array_instance->filter_in_array($document_types,array('id' => $item['document_type']),false);
                     $filter_data[$index]['document_type'] = $document_type['label'] ?? '';
 
                     $document_type_option = $array_instance->query_in_array($document_type_options,array('id' => $item['document_type_option']));
                     $filter_data[$index]['document_type_option'] = $document_type_option['label'] ?? '';
 
-                    $item['amount'] = $this->assistant->number->amount($item['amount'],2);
+                    $item['amount'] = $this->assistant->number->amount($item['amount']);
 
                     if (
                         strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or

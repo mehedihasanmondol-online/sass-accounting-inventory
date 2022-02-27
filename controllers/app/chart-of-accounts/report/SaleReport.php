@@ -198,12 +198,12 @@ class SaleReport
 
             $debugger->add_property('change_out_data',$change_out_data->data);
 
-            $invoice_total = $sale_data->invoice_total;
-            $return_total = $sale_data->return_total;
-            $bonus_total = $sale_data->bonus_total;
-            $change_total = $sale_data->change_total;
-            $change_out_total = $change_out_data->change_out_total;
-            $cancel_total = $sale_data->cancel_total;
+            $invoice_total = $this->assistant->number->amount($sale_data->invoice_total,2);
+            $return_total = $this->assistant->number->amount($sale_data->return_total,2);
+            $bonus_total = $this->assistant->number->amount($sale_data->bonus_total,2);
+            $change_total = $this->assistant->number->amount($sale_data->change_total,2);
+            $change_out_total = $this->assistant->number->amount($change_out_data->change_out_total,2);
+            $cancel_total = $this->assistant->number->amount($sale_data->cancel_total,2);
 
             $net_sale = $invoice_total + $change_out_total - $return_total - $cancel_total - $change_total - $bonus_total;
 
@@ -213,7 +213,7 @@ class SaleReport
             $debugger->add_property('change_in_total',$change_total);
             $debugger->add_property('cancel_total',$cancel_total);
             $debugger->add_property('change_out_total',$change_out_total);
-            $debugger->add_property('net_sale',$net_sale);
+            $debugger->add_property('net_sale',$this->assistant->number->amount($net_sale,2));
 
             if ($export){
                 $excel_rows = array();
