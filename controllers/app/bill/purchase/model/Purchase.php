@@ -118,6 +118,7 @@ class PurchaseDocumentCustomPropertyView{
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Payment';
+    public $payments = array();
 }
 
 class PurchaseBasicView extends Purchase {

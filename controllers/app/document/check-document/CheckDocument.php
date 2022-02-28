@@ -12,9 +12,14 @@ class CheckDocument
     public $assistant;
 
     use \App\CheckDocument\Model\CheckDocumentTrait;
+    use ActivityActionTrait;
 
     public $status_type = "";
     public $other_status = 0;
+
+    public $document_type_option_id = 0;
+    public $document_type_id = 0;
+    public $table_name = "checked_documents";
 
     public $assigned = 0;
     public function __construct($connection = null)
@@ -109,6 +114,7 @@ class CheckDocument
                 $this->assign();
                 $this->set_document_check_status();
 
+                $this->save_activity($this->document_id,"check");
                 $debugger->add_property('check_status',$this->status == 'verified' ? 'Verified' : 'Doubtful');
                 if (!$debugger->issue_found()){
 
@@ -162,6 +168,12 @@ class CheckDocument
                 throw new Exception("Reason required");
             }
         }
+
+        $document_instance = new Document($this->assistant->crud->connection);
+        $document_instance->update_properties($this->document_id);
+        $this->document_type_id = $document_instance->type;
+        $this->document_type_option_id = $document_instance->type_option;
+
 
         return true;
     }

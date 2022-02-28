@@ -66,6 +66,25 @@ class Purchase
         return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount));
     }
 
+    public function get_activities($document_id){
+        $returns = (new PurchaseReturn($this->assistant->crud->connection))->get_return_basic_records($document_id);
+        $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
+        $affected_ids = array($document_id);
+        foreach ($returns as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+
+        foreach ($payment_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+
+        $affected_ids = array_unique($affected_ids);
+
+        return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;
+
+
+    }
+
     public function get_purchase_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
@@ -147,6 +166,10 @@ class Purchase
             if ($purchase_document_custom_property_view->payment_amount <= 0){
                 $purchase_document_custom_property_view->payment_switch = 0;
             }
+            $purchase_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
+
+            $purchase_document_custom_property_view->activities = $this->get_activities($document_id);
+
 
         }
 

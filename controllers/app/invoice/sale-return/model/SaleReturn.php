@@ -82,6 +82,7 @@ class SaleReturnCustomPropertyView{
     public $different_date = "";
     public $issue_date = "";
     public $items = array();
+    public $activities = array();
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;
@@ -89,6 +90,7 @@ class SaleReturnCustomPropertyView{
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Payment';
+    public $payments = array();
 }
 
 

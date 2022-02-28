@@ -95,6 +95,7 @@ class SaleChangeCustomPropertyView{
     public $payment_switch = 0;
     public $payment_button_text = 'Collection';
     public $payments = array();
+    public $activities = array();
 }
 
 class SaleChangeBasicView extends SaleChange {

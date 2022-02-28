@@ -63,6 +63,20 @@ class Damage
         return $this->assistant->crud->object_vars_by_model(new App\Damage\Model\DamageView(),$this);
     }
 
+    public function get_activities($document_id){
+        $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
+        $affected_ids = array($document_id);
+        foreach ($payment_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+
+        $affected_ids = array_unique($affected_ids);
+
+        return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;
+
+
+    }
+
 
     public function get_damage_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Damage\Model\DamageDocumentView());
@@ -125,6 +139,7 @@ class Damage
             if ($damage_document_custom_property_view->support_images){
                 $damage_document_custom_property_view->support_image_available = 1;
             }
+            $damage_document_custom_property_view->activities = $this->get_activities($document_id);
 
         }
 

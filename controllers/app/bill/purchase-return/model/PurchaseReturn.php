@@ -90,6 +90,8 @@ class PurchaseReturnCustomPropertyView{
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Collection';
+    public $activities = array();
+    public $payments = array();
 }
 
 class PurchaseReturnBasicView extends PurchaseReturn {
@@ -114,4 +116,9 @@ class PurchaseReturnDeleteView extends PurchaseReturn {
         $this->note = "bill_purchase_returns.note";
 
     }
+}
+
+class PurchaseReturnActivityBasicView {
+    public $document_id = "bill_purchase_returns.document_id";
+
 }

@@ -984,6 +984,28 @@
 
                         </div>
                     </div>
+                    {{else}}
+                    <div class="uk-width-medium-1-1 ">
+
+                        <div class="uk-grid uk-margin-top invoice-changed-info-helper uk-margin-bottom uk-hidden" data-uk-grid-margin="">
+                            <div class="uk-width-medium-4-10 hr-line">
+                                <hr class="uk-grid-divider">
+                            </div>
+                            <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                                <div class="md-btn-group uk-margin-small-top changed-view-type" data-uk-button-radio="{target:'.md-btn'}">
+
+                                </div>
+                            </div>
+                            <div class="uk-width-medium-4-10 hr-line">
+                                <hr class="uk-grid-divider">
+                            </div>
+                            <div class="uk-width-medium-1-1 change-view-content">
+
+
+                            </div>
+
+                        </div>
+                    </div>
                     {{/if}}
 
                     {{#if related_links.length}}
@@ -998,29 +1020,10 @@
 
                     </div>
                     {{/if}}
-                    {{#ifCond document_type '==' '1'}}
-                        <div class="uk-width-medium-7-10 hidden-print">
+                    <div class="uk-width-medium-7-10 activities hidden-print uk-hidden">
 
-                            <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
-                            <div class="">
-                                <ul class="md-list md-list-addon">
-                                    {{#each activities}}
-                                    <li>
-                                        <div class="md-list-addon-element">
-                                            <i class='material-icons'>{{icon}}</i>
-                                        </div>
-                                        <div class="md-list-content">
-                                            <span class="md-list-heading">{{user_name}}</span>
-                                            <span class="uk-text-small uk-text-muted">{{{description}}}</span>
-                                            <span class="uk-text-small">{{time}}</span>
-                                        </div>
-                                    </li>
-                                    {{/each}}
+                    </div>
 
-                                </ul>
-                            </div>
-                        </div>
-                    {{/ifCond}}
 
                 </div>
             </div>

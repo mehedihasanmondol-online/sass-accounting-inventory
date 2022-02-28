@@ -127,7 +127,19 @@ class SaleReturn
     public function get_net_payable_amount(){
         return $this->assistant->number->amount($this->net_payable_amount - $this->total_paid_amount);
     }
+    public function get_activities($document_id){
+        $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
+        $affected_ids = array($document_id);
+        foreach ($payment_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
 
+        $affected_ids = array_unique($affected_ids);
+
+        return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;
+
+
+    }
     public function get_return_document($document_id){
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleReturn\Model\SaleReturnDocumentView());
@@ -189,7 +201,7 @@ class SaleReturn
             if ($return_document_custom_property_view->payment_amount <= 0){
                 $return_document_custom_property_view->payment_switch = 0;
             }
-
+            $return_document_custom_property_view->activities = $this->get_activities($document_id);
 
         }
 

@@ -89,4 +89,5 @@ class SaleUndeliveredCancelCustomPropertyView{
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;
+    public $activities = array();
 }

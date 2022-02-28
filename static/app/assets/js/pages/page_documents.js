@@ -2999,6 +2999,17 @@ altair_documents  = {
 
 
                 }
+                
+                /// activities record view
+                let activities_records = data.activities || [];
+                if (activities_records.length){
+                    $(".activities").removeClass("uk-hidden");
+                    let activities_record_template = $("#activities_template").html() || '';
+                    $(".activities").append(Models.compiler(activities_record_template,activities_records));
+
+                }
+                
+                
 
                 $(".changed-view-type button").click(function (e) {
                     function all_close() {

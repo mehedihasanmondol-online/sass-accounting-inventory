@@ -201,3 +201,24 @@
     {{/ifCond}}
 
 </script>
+
+<script id="activities_template" type="activities-template">
+    <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
+    <div class="">
+        <ul class="md-list md-list-addon">
+            {{#each this}}
+            <li>
+                <div class="md-list-addon-element">
+                    <i class='material-icons'>{{icon}}</i>
+                </div>
+                <div class="md-list-content">
+                    <span class="md-list-heading">{{user_name}}</span>
+                    <span class="uk-text-small uk-text-muted">{{{description}}}</span>
+                    <span class="uk-text-small">{{time}}</span>
+                </div>
+            </li>
+            {{/each}}
+
+        </ul>
+    </div>
+</script>

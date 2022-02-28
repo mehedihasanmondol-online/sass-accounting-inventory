@@ -57,6 +57,19 @@ class ReceiptCollection
         return $this->assistant->number->amount($this->net_payable_amount - $this->total_paid_amount);
     }
 
+    public function get_activities($document_id){
+       $payment_records = (new Payment($this->assistant->crud->connection))->get_payments_basic($document_id);
+        $affected_ids = array($document_id);
+        foreach ($payment_records as $item){
+            $affected_ids[] = $item['document_id'];
+        }
+
+        $affected_ids = array_unique($affected_ids);
+
+        return (new Activity($this->assistant->crud->connection))->get_list(array('affected_ids'=>$affected_ids))->data;
+
+
+    }
 
     public function get_receipt_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Voucher\Model\VoucherDocumentView());
@@ -124,6 +137,7 @@ class ReceiptCollection
             if ($this->document_type_option_id == 29){
                 $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
             }
+            $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
             
 
         }
