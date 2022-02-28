@@ -137,10 +137,11 @@ class AccountsEndingBalance
         $continue = 1;
         $assistant = $this->assistant;
         $ending_balance_instance = $this;
+        $just_time = date("H:i:s");
 
         try{
             while (true){
-                new MysqlTransaction(function ($transaction) use(&$debugger,&$last_sl,$limit,&$continue,$assistant,$ending_balance_instance,$search_date){
+                new MysqlTransaction(function ($transaction) use(&$debugger,&$last_sl,$limit,&$continue,$assistant,$ending_balance_instance,$search_date,$just_time){
 
                     $offset = $last_sl;
 
@@ -169,15 +170,16 @@ class AccountsEndingBalance
                             $ending_balance_instance->branch_id = $item['branch_id'];
                             $ending_balance_instance->source_id = $item['source_id'];
                             if (!$ending_balance_instance->assigned){
-                                $ending_balance_instance->time = $search_date." 00:00:01";
+                                $ending_balance_instance->time = $search_date." ".$just_time;
+                                $ending_balance_instance->transaction_method = $method;
+                                $ending_balance_instance->amount = $assistant->number->amount($item[$method.'_balance']);
+                                $ending_balance_instance->total_credit = $assistant->number->amount($item['total_'.$method.'_balance_credit']);
+                                $ending_balance_instance->total_debit = $assistant->number->amount($item['total_'.$method.'_balance_debit']);
+
+                                $ending_balance_instance->assign();
                             }
 
-                            $ending_balance_instance->transaction_method = $method;
-                            $ending_balance_instance->amount = $assistant->number->amount($item[$method.'_balance']);
-                            $ending_balance_instance->total_credit = $assistant->number->amount($item['total_'.$method.'_balance_credit']);
-                            $ending_balance_instance->total_debit = $assistant->number->amount($item['total_'.$method.'_balance_debit']);
 
-                            $ending_balance_instance->assign();
                         }
                     }
                     $transaction->status = 1;
