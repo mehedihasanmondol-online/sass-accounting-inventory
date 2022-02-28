@@ -60,12 +60,10 @@ class Sale
 
     }
     public function get_first_entry_date(){
-        $sql = "where type = :type and type_option = :type_option and active != :delete 
+        $sql = " order by issue_date asc 
          limit 1";
-        $result = $this->assistant->crud->retriever("documents","date(time) as date",$sql,array(
-            ":type" => 1,
-            ":type_option" => 1,
-            ":delete" => 2
+        $result = $this->assistant->crud->retriever("invoice_sales","date(issue_date) as date",$sql,array(
+
         ));
         return $result['date'] ?? date("Y-m-d");
     }

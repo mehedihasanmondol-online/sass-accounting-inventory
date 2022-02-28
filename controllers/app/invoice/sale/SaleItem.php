@@ -135,6 +135,7 @@ class SaleItem
         $receiver_id = $requirement['receiver_id'] ?? '';
         $sale_person_id = $requirement['sale_person_id'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
+        $date_type = $requirement['date_type'] ?? '';
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
@@ -158,17 +159,35 @@ class SaleItem
             ":delete" => 2,
         );
 
-        if ($start_date){
-            $sql .= " and DATE(documents.time)>=:start_date ";
-            $data[':start_date'] = $start_date;
+        if ($date_type == 'issue_date'){
+            if ($start_date){
+                $sql .= " and DATE(invoice_sales.issue_date)>=:start_date ";
+                $data[':start_date'] = $start_date;
 
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(invoice_sales.issue_date)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
+        }
+        else{
+            if ($start_date){
+                $sql .= " and DATE(documents.time)>=:start_date ";
+                $data[':start_date'] = $start_date;
+
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(documents.time)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
         }
 
-        if ($end_date){
-            $sql .= " and DATE(documents.time)<=:end_date ";
-            $data[':end_date'] = $end_date;
 
-        }
+
 
         if ($receiver_id){
             $sql .= " and documents.receiver_id = :user_id ";
@@ -200,7 +219,12 @@ class SaleItem
         $cancel_total = 0;
 
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            if ($date_type == 'issue_date'){
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['issue_date']);
+            }
+            else{
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            }
             $debugger->data[$index]['flat_rate'] = $this->assistant->number->amount($item['flat_rate'],2);
             $debugger->data[$index]['cancel_amount'] = $this->assistant->number->amount($item['cancel_amount'],2);
             $debugger->data[$index]['return_amount'] = $this->assistant->number->amount($item['return_amount'],2);

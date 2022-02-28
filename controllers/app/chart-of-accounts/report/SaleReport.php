@@ -139,6 +139,7 @@ class SaleReport
                 "receiver_id" => $this->receiver_id,
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
+                "date_type" => $this->date_type,
             ));
 
             $debugger->data = $sale_data->data;

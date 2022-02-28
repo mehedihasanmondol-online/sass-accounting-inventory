@@ -137,6 +137,7 @@ class SaleActualReportView extends SaleItem {
     public $item_id = "items.item_id";
     public $default_unit_name = "item_units.unit_name as default_unit_name";
     public $time = "documents.time";
+    public $issue_date = "invoice_sales.issue_date";
     public $document_member_id = "documents.member_id as document_member_id ";
     public $size = "size_tag.tag as size";
 

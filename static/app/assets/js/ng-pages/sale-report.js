@@ -130,11 +130,14 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                         },[true],other);
 
                     };
+
                     Models.request_sender($http,"get","sale_dates",function (response) {
                         if (response.status) {
                             $scope.date_range_start_date = response.data.start_date;
                             $scope.date_range_end_date = response.data.end_date;
                         }
+
+                        Models.date_type_selectize();
 
                         Models.date_shortcut_of_report(function () {
                             Models.controller_finder($http,$rootScope,{
