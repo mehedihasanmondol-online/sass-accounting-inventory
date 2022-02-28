@@ -42,3 +42,15 @@ class CheckDocumentView extends CheckDocument {
         $this->status = "checked_documents.status";
     }
 }
+
+class CheckDocumentReportView extends CheckDocument {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $document_type = "documents.type";
+    public $type_option = "documents.type_option";
+    public function __construct()
+    {
+        $this->status = "checked_documents.status";
+        $this->document_id = "documents.document_id";
+    }
+}

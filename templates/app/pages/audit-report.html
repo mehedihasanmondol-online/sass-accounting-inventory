@@ -26,19 +26,15 @@
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>From</label>
-                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                        <i class="material-icons md-24">date_range</i>
-                                    </span>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
                             </div>
                         </div>
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>To</label>
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-24">date_range</i>
-                                </span>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
                             </div>
                         </div>
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Delivery center">
@@ -50,12 +46,12 @@
 
 
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Type">
-                            <select class="document-type-selectize">
+                            <select class="document-type-selectize" name="document_type">
                                 <option value="">Type</option>
                             </select>
                         </div>
                         <div class="uk-width-medium-3-10 " data-uk-tooltip="" title="Option">
-                            <select class="document-sub-type-selectize" name="document_sub_type">
+                            <select class="document-sub-type-selectize" name="document_type_option">
                                 <option value="">Option</option>
                             </select>
                         </div>
@@ -113,18 +109,13 @@
                             <tr ng-repeat="row in rows">
                                 <td><a target="_blank" href="((row.type))/((row.type_option))/((row.document_id))">((row.member_id))</a> </td>
                                 <td>((row.status))</td>
-                                <td>((row.date))</td>
+                                <td>((row.time))</td>
 
                             </tr>
                             <tr class="footer-row total-row"></tr>
                             </tbody>
                             <tfoot>
-<!--                            <tr class="report-heading-row">-->
-<!--                                <td class="uk-text-bold" colspan="4">-->
-<!--                                    Total Sale-->
-<!--                                </td>-->
-<!--                                <td class=" uk-text-bold"> ((total)) ((currency))</td>-->
-<!--                            </tr>-->
+
                             </tfoot>
 
                         </table>
@@ -160,7 +151,7 @@
     <tr ng-repeat="row in rows">
         <td><a target="_blank" href="{{type}}/{{type_option}}/{{document_id}}">{{member_id}}</a> </td>
         <td>{{status}}</td>
-        <td>{{date}}</td>
+        <td>{{time}}</td>
 
 
     </tr>

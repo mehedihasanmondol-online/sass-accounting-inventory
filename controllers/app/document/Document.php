@@ -35,6 +35,19 @@ class Document
 
     }
 
+    public function get_first_entry_date(){
+        $sql = " limit 1";
+        $result = $this->assistant->crud->retriever("documents","date(documents.time) as date",$sql);
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $sql = "  order by documents.time desc limit 1";
+
+        $result = $this->assistant->crud->retriever("documents","date(documents.time) as date",$sql);
+        return $result['date'] ?? date("Y-m-d");
+    }
+
 
 
     public function data_table_format_list($requirement=array()){

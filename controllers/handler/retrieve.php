@@ -227,6 +227,17 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function audit_dates(){
+            $debugger = new Debugger();
+            $request_instance = new Document();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
         function get_earning_transfer_data(){
@@ -919,8 +930,9 @@
             return (new SaleReport())->get_report($export)->conclusion();
         }
 
-
-
+        function audit_report($export=false){
+            return (new AuditReport())->get_report($export)->conclusion();
+        }
 
 
 
