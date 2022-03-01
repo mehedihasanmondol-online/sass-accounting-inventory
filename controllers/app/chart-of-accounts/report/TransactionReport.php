@@ -55,8 +55,9 @@ class TransactionReport
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->account_ids = $_REQUEST['accounts_id'] ?? $this->account_ids;
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;
-        $this->source_ids = $_REQUEST['source_id'] ?? $this->source_ids;
+        $this->source_ids = $_REQUEST['user_id'] ?? $this->source_ids;
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
+
 
         if (!$this->account_ids){
             $this->account_ids = 'all';
@@ -116,6 +117,8 @@ class TransactionReport
             foreach ($document_types as $document_type){
                 $document_type_options = array_merge($document_type_options,$document_type['options']);
             }
+            
+
 
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
