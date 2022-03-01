@@ -68,7 +68,7 @@
             <div class="uk-text-center md-bg-grey-100 uk-margin-top">
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Income</span>
-                    <span class="uk-display-block md-24">((currency))((equation.total_income))</span>
+                    <span class="uk-display-block md-24">((equation.total_income)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -76,7 +76,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Cost of Goods Sold</span>
-                    <span class="uk-display-block md-24">((currency))((equation.total_cogs))</span>
+                    <span class="uk-display-block md-24">((equation.total_cogs)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -84,7 +84,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Operating Expenses</span>
-                    <span class="uk-display-block md-24">((currency))((equation.total_operating_expense))</span>
+                    <span class="uk-display-block md-24">((equation.total_operating_expense)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -92,7 +92,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Net Profit</span>
-                    <span class="uk-display-block md-24">((currency))((equation.net_profit))</span>
+                    <span class="uk-display-block md-24">((equation.net_profit)) ((currency))</span>
                 </div>
 
 
@@ -129,11 +129,11 @@
                         <tbody>
                         <tr>
                             <td>Income</td>
-                            <td class="uk-text-right">((currency)) ((equation.total_income))</td>
+                            <td class="uk-text-right">((equation.total_income)) ((currency)) </td>
                         </tr>
                         <tr>
                             <td>Cost of Goods Sold</td>
-                            <td class="uk-text-right">((currency)) ((equation.total_cogs))</td>
+                            <td class="uk-text-right">((equation.total_cogs)) ((currency)) </td>
                         </tr>
                         <tr class="report-heading-row">
                             <td>
@@ -141,13 +141,13 @@
                                 <span>As a percentage of Total Income</span>
                             </td>
                             <td class="uk-text-right">
-                                <span class="uk-display-block uk-text-bold">((currency)) ((equation.gross_profit))</span>
+                                <span class="uk-display-block uk-text-bold">((equation.gross_profit)) ((currency)) </span>
                                 <span>((equation.gross_profit_percent))</span>
                             </td>
                         </tr>
                         <tr>
                             <td>Operating Expenses</td>
-                            <td class="uk-text-right">((currency)) ((equation.total_operating_expense))</td>
+                            <td class="uk-text-right">((equation.total_operating_expense)) ((currency)) </td>
                         </tr>
                         <tr class="report-heading-row">
                             <td>
@@ -155,7 +155,7 @@
                                 <span>As a percentage of Total Income</span>
                             </td>
                             <td class="uk-text-right">
-                                <span class="uk-display-block uk-text-bold">((currency)) ((equation.net_profit))</span>
+                                <span class="uk-display-block uk-text-bold">((equation.net_profit)) ((currency)) </span>
                                 <span>((equation.net_profit_percent))</span>
                             </td>
                         </tr>
@@ -183,7 +183,7 @@
                             <td>
                                 <a target="_blank" href="transactions-report/((report_type))/all/((start_date))/((end_date))/((item.id))/((branch_id))"><span class="uk-text-bold">((item.name))</span> <i class="material-icons">call_made</i> </a>
                             </td>
-                            <td class="uk-text-right">((currency)) ((item.amount))</td>
+                            <td class="uk-text-right">((item.amount)) ((currency)) </td>
                         </tr>
                         <tr class="empty-row">
                             <td class=""> </td>
@@ -194,7 +194,7 @@
                             <td class="uk-text-bold">
                                 Total Income
                             </td>
-                            <td class="uk-text-right uk-text-bold">((currency))((equation.total_income))</td>
+                            <td class="uk-text-right uk-text-bold">((equation.total_income)) ((currency))</td>
                         </tr>
                         <tr class="empty-row">
                             <td class=""> </td>
@@ -209,7 +209,7 @@
                             <td>
                                 <a target="_blank" href="transactions-report/((report_type))/all/((start_date))/((end_date))/((item.id))/((branch_id))"><span class="uk-text-bold">((item.name))</span> <i class="material-icons">call_made</i> </a>
                             </td>
-                            <td class="uk-text-right">((currency)) ((item.amount))</td>
+                            <td class="uk-text-right">((item.amount)) ((currency)) </td>
                         </tr>
                         <tr class="empty-row">
                             <td> </td>
@@ -219,7 +219,7 @@
                             <td class="uk-text-bold">
                                 Total Cost of Goods Sold
                             </td>
-                            <td class="uk-text-right uk-text-bold">((currency)) ((equation.total_cogs))</td>
+                            <td class="uk-text-right uk-text-bold">((equation.total_cogs)) ((currency)) </td>
                         </tr>
                         <tr class="empty-row">
                             <td> </td>
@@ -232,7 +232,7 @@
                                 <span>As a percentage of Total Income</span>
                             </td>
                             <td class="uk-text-right">
-                                <span class="uk-display-block uk-text-bold">((currency)) ((equation.gross_profit))</span>
+                                <span class="uk-display-block uk-text-bold">((equation.gross_profit)) ((currency)) </span>
                                 <span>((equation.gross_profit_percent))</span>
                             </td>
                         </tr>
@@ -248,11 +248,11 @@
                             <td>
                                 <a target="_blank" href="transactions-report/((report_type))/all/((start_date))/((end_date))/((item.id))/((branch_id))"><span class="uk-text-bold">((item.name))</span> <i class="material-icons">call_made</i> </a>
                             </td>
-                            <td class="uk-text-right">((currency)) ((item.amount))</td>
+                            <td class="uk-text-right">((item.amount)) ((currency)) </td>
                         </tr>
                         <tr class="report-heading-row">
                             <td class="uk-text-bold">Total Operating Expenses</td>
-                            <td class="uk-text-right">((currency)) ((equation.total_operating_expense))</td>
+                            <td class="uk-text-right">((equation.total_operating_expense)) ((currency)) </td>
                         </tr>
                         <tr class="empty-row">
                             <td> </td>
@@ -264,7 +264,7 @@
                                 <span>As a percentage of Total Income</span>
                             </td>
                             <td class="uk-text-right">
-                                <span class="uk-display-block uk-text-bold">((currency)) ((equation.net_profit))</span>
+                                <span class="uk-display-block uk-text-bold">((equation.net_profit)) ((currency)) </span>
                                 <span>((equation.net_profit_percent))</span>
                             </td>
                         </tr>

@@ -51,18 +51,14 @@
                             <div class="uk-input-group" data-uk-tooltip="" title="From">
                                 <label>From</label>
                                 <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                        <i class="material-icons md-24">date_range</i>
-                                    </span>
+
                             </div>
                         </div>
                         <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>To</label>
                                 <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-                                <span class="uk-input-group-addon">
-                                        <i class="material-icons md-24">date_range</i>
-                                    </span>
+
                             </div>
                         </div>
 
@@ -141,7 +137,7 @@
             {{#if stock_account}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{starting_balance}}</span>
             {{else}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{starting_balance}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{starting_balance}} {{../currency}}</span>
             {{/if}}
         </td>
     </tr>
@@ -166,9 +162,9 @@
         <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
         <td class="uk-text-right line-amount">{{../unit_name}} {{line_balance}}</td>
         {{else}}
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../../currency}} {{amount}}  {{/ifCond}}</td>
-        <td class="uk-text-right line-amount">{{../../currency}} {{line_balance}}</td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../../currency}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../../currency}} {{/ifCond}}</td>
+        <td class="uk-text-right line-amount"> {{line_balance}} {{../../currency}}</td>
         {{/if}}
 
     </tr>
@@ -186,10 +182,10 @@
             <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{ending_balance}}</span>
         </td>
         {{else}}
-        <td class="debit">{{../currency}} {{total_debit}}</td>
-        <td class="credit">{{../currency}} {{total_credit}}</td>
+        <td class="debit">{{total_debit}} {{../currency}}</td>
+        <td class="credit">{{total_credit}} {{../currency}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{ending_balance}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{ending_balance}} {{../currency}}</span>
         </td>
         {{/if}}
     </tr>
@@ -205,7 +201,7 @@
             {{#if stock_account}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{account_change}}</span>
             {{else}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{../currency}} {{account_change}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{account_change}} {{../currency}}</span>
             {{/if}}
         </td>
     </tr>

@@ -107,15 +107,15 @@
     <tr class="">
         <td><a href="transactions-report/{{../../report_type}}/all/{{../../start_date}}/{{../../end_date}}/{{id}}/{{../../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
 
-        <td class="uk-text-right">{{../../currency}} {{debit}}</td>
-        <td class="uk-text-right">{{../../currency}} {{credit}}</td>
+        <td class="uk-text-right">{{debit}} {{../../currency}} </td>
+        <td class="uk-text-right">{{credit}} {{../../currency}} </td>
     </tr>
     {{/each}}
 
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{../currency}} {{total_debit}}</td>
-        <td class="uk-text-right">{{../currency}} {{total_credit}}</td>
+        <td class="uk-text-right">{{total_debit}} {{../currency}} </td>
+        <td class="uk-text-right">{{total_credit}} {{../currency}} </td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>
@@ -125,8 +125,8 @@
     {{/each}}
     <tr class="uk-text-bold">
         <td class="">Total for all accounts</td>
-        <td class="uk-text-right">{{currency}} {{total_debit}}</td>
-        <td class="uk-text-right">{{currency}} {{total_credit}}</td>
+        <td class="uk-text-right">{{total_debit}} {{currency}} </td>
+        <td class="uk-text-right">{{total_credit}} {{currency}} </td>
     </tr>
 </script>
 

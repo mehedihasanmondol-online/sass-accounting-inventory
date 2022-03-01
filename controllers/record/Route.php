@@ -109,6 +109,8 @@ class Route
             $data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
         }
 
+        $sql .= " order by routed_history.time desc ";
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

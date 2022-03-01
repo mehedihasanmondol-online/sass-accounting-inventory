@@ -115,6 +115,8 @@ class CheckDocument
 
         }
 
+        $sql .= " order by documents.time desc ";
+
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }

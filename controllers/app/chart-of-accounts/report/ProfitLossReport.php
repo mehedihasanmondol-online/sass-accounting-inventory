@@ -213,7 +213,7 @@ class ProfitLossReport
 
             if ($this->assistant->number->is_divisional($gross_profit,$total_income)){
                 $gross_profit_percent = ($gross_profit / $total_income) * 100;
-                $gross_profit_percent = $this->assistant->number->amount($gross_profit_percent);
+                $gross_profit_percent = $this->assistant->number->amount($gross_profit_percent,2);
                 $gross_profit_percent .= "%";
             }
             /// percent of net profit
@@ -221,7 +221,7 @@ class ProfitLossReport
 
             if ($this->assistant->number->is_divisional($net_profit,$total_income)){
                 $net_profit_percent = ($net_profit / $total_income) * 100;
-                $net_profit_percent = $this->assistant->number->amount($net_profit_percent);
+                $net_profit_percent = $this->assistant->number->amount($net_profit_percent,2);
                 $net_profit_percent .= "%";
             }
 

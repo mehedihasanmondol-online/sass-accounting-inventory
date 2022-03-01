@@ -18,7 +18,32 @@
                 <form class="report-form" data-ng-submit="update_report()">
                     <div class="uk-grid" data-uk-grid-margin="">
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Shortcut range">
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Delivery center">
+
+                            <select class="report-branch-selectize" name="branch_id">
+                                <option value="">Select delivery center</option>
+                            </select>
+                        </div>
+
+
+
+
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Type">
+                            <select class="document-type-selectize" name="document_type">
+                                <option value="">Type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-3-10 " data-uk-tooltip="" title="Option">
+                            <select class="document-sub-type-selectize" name="document_type_option">
+                                <option value="">Option</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10 " data-uk-tooltip="" title="Status type">
+                            <select class="status-type-selectize" name="status_type">
+                                <option value="">Status type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
                             <select class="date-shortcut-selectize">
                                 <option value="">Select shortcut</option>
                             </select>
@@ -37,30 +62,8 @@
 
                             </div>
                         </div>
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Delivery center">
 
-                            <select class="report-branch-selectize" name="branch_id">
-                                <option value="">Select delivery center</option>
-                            </select>
-                        </div>
-
-
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Type">
-                            <select class="document-type-selectize" name="document_type">
-                                <option value="">Type</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-3-10 " data-uk-tooltip="" title="Option">
-                            <select class="document-sub-type-selectize" name="document_type_option">
-                                <option value="">Option</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-3-10 " data-uk-tooltip="" title="Status type">
-                            <select class="status-type-selectize" name="status_type">
-                                <option value="">Status type</option>
-                            </select>
-                        </div>
-
+                        <div class="uk-width-medium-2-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>

@@ -61,7 +61,7 @@
             <div class="uk-text-center md-bg-grey-100 uk-margin-top">
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Starting</span>
-                    <span class="uk-display-block md-24">((currency))((calculation.total_starting))</span>
+                    <span class="uk-display-block md-24">((calculation.total_starting)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -69,7 +69,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Received</span>
-                    <span class="uk-display-block md-24">((currency))((calculation.total_inflow))</span>
+                    <span class="uk-display-block md-24">((calculation.total_inflow)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -77,7 +77,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Payment</span>
-                    <span class="uk-display-block md-24">((currency))((calculation.total_outflow))</span>
+                    <span class="uk-display-block md-24">((calculation.total_outflow)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -85,7 +85,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Current </span>
-                    <span class="uk-display-block md-24">((currency))((calculation.net_balance))</span>
+                    <span class="uk-display-block md-24">((calculation.net_balance)) ((currency))</span>
                 </div>
 
 
@@ -121,7 +121,7 @@
                         <tfoot>
                         <tr>
                             <td>Total received of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right">((calculation.total_inflow))</td>
+                            <td class="uk-text-right uk-text-bold">((calculation.total_inflow))</td>
                         </tr>
                         </tfoot>
 
@@ -143,7 +143,7 @@
                         <tfoot>
                         <tr>
                             <td>Total payment of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right">((calculation.total_outflow))</td>
+                            <td class="uk-text-right uk-text-muted">((calculation.total_outflow))</td>
                         </tr>
                         </tfoot>
 
