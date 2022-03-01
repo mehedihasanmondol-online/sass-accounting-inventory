@@ -116,6 +116,9 @@ class Route
             $sql .= " limit $skip,$limit ";
         }
         $debugger->data = $this->assistant->crud->retriever("routed_history",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
         $debugger->status = 1;
 
         $debugger->add_property("limit", $limit);

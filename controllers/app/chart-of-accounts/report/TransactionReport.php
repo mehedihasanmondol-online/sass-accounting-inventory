@@ -63,6 +63,11 @@ class TransactionReport
             $this->account_ids = 'all';
         }
 
+        if ($this->source_ids == 'all'){
+            $this->source_ids = '';
+        }
+
+
         if ($this->branch_ids == 'all'){
             $this->branch_ids = array();
         }
