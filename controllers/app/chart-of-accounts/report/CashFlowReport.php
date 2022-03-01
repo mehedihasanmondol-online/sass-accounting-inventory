@@ -116,11 +116,6 @@ class CashFlowReport
 
             $secondary_accounts = (new SecondaryAccount($this->assistant->crud->connection))->get_simple_secondary_accounts($this->settings->business_type_id);
 
-            $account_alternate_names = new AccountsAlternativeName();
-            $assets_names = $account_alternate_names->assets_names;
-            $expense_names = $account_alternate_names->expense_names;
-
-
             foreach ($get_template_mask_list as $m_index => $mask_item){
                 foreach (explode(",",$mask_item['accounts_ids']) as $s_index => $secondary_account_id){
                     foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $secondary_account_id),true) as $account){
@@ -143,9 +138,7 @@ class CashFlowReport
             $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
             $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
                 $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00"));
-//
-//            $this->assistant->print_array($end_date_ending_balances);
-//            $this->assistant->print_array($start_date_ending_balances);
+
             $total_cash_inflow = 0;
             $total_cash_outflow = 0;
             $overview = array(
@@ -174,65 +167,68 @@ class CashFlowReport
                             $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
                                 "account_id" => $account['id']
                             ));
+                            if ($filter_last_data){
+                                $last_amount = $filter_last_data['amount'] ?? 0;
 
-                            $last_amount = $filter_last_data['amount'] ?? 0;
+                                $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
+                                    "account_id" =>  $account['id']
+                                ));
 
-                            $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                                "account_id" =>  $account['id']
-                            ));
-
-                            $start_amount = $filter_start_data['amount'] ?? 0;
-
-
+                                $start_amount = $filter_start_data['amount'] ?? 0;
 
 
-                            $account_debit = ($filter_last_data['total_debit'] ?? 0) - ($filter_start_data['total_debit'] ?? 0);
-                            $account_credit = ($filter_last_data['total_credit'] ?? 0) - ($filter_start_data['total_credit'] ?? 0);
-
-                            $account_total = $account_credit - $account_debit;
-
-                            $flow_types = array();
-                            if ($account_credit ){
-                                $flow_types[] = array(
-                                    "flow_type" => "in",
-                                    "amount" => $account_credit
-                                );
-                            }
-
-                            if ($account_debit ){
-                                $flow_types[] = array(
-                                    "flow_type" => "out",
-                                    "amount" => $account_debit
-                                );
-                            }
 
 
-                            foreach ($flow_types as $flow){
-                                if ($flow['flow_type'] == "in"){
-                                    $total_cash_inflow += $flow['amount'];
+                                $account_debit = ($filter_last_data['total_debit'] ?? 0) - ($filter_start_data['total_debit'] ?? 0);
+                                $account_credit = ($filter_last_data['total_credit'] ?? 0) - ($filter_start_data['total_credit'] ?? 0);
 
-                                    $secondary_data[] = array(
-                                        "id" =>  $account['id'],
-                                        "amount" => $flow['amount'],
-                                        "name" => $account_info['name']
+                                $account_total = $account_credit - $account_debit;
+
+                                $flow_types = array();
+                                if ($account_credit ){
+                                    $flow_types[] = array(
+                                        "flow_type" => "in",
+                                        "amount" => $account_credit
                                     );
-
                                 }
-                                else{
-                                    $total_cash_outflow += $flow['amount'];
-                                    $secondary_data[] = array(
-                                        "id" =>  $account['id'],
-                                        "amount" => $this->assistant->number->negative_number($flow['amount']),
-                                        "name" => $account_info['name']
+
+                                if ($account_debit ){
+                                    $flow_types[] = array(
+                                        "flow_type" => "out",
+                                        "amount" => $account_debit
                                     );
                                 }
 
 
+                                foreach ($flow_types as $flow){
+                                    if ($flow['flow_type'] == "in"){
+                                        $total_cash_inflow += $flow['amount'];
+
+                                        $secondary_data[] = array(
+                                            "id" =>  $account['id'],
+                                            "amount" => $flow['amount'],
+                                            "name" => $account_info['name']
+                                        );
+
+                                    }
+                                    else{
+                                        $total_cash_outflow += $flow['amount'];
+                                        $secondary_data[] = array(
+                                            "id" =>  $account['id'],
+                                            "amount" => $this->assistant->number->negative_number($flow['amount']),
+                                            "name" => $account_info['name']
+                                        );
+                                    }
+
+
+                                }
+
+
+                                $secondary_total += $account_total;
+                                $net_mask_total += $account_total;
                             }
 
 
-                            $secondary_total += $account_total;
-                            $net_mask_total += $account_total;
 
                         }
 
@@ -313,10 +309,8 @@ class CashFlowReport
                 $report_info .= "<p>Branch: All";
                 $report_info_array[] = "Branch: All";
             }
-
-//            $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
-//            $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
-//
+            $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
 
             $debugger->add_property('report_info',$report_info);

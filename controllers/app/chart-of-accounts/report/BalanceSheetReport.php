@@ -274,9 +274,12 @@ class BalanceSheetReport
 
             }
 
-            $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
-            $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
 
+            $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->start_date);
+
+            $account_balance_calculator = new AccountBalanceCalculator($this->assistant);
 
             foreach ($details_data as $p_index => $primary_account){
                 $primary_total = 0;
@@ -287,13 +290,24 @@ class BalanceSheetReport
                             "id" => $account_id
                         ));
 
-                        $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
+                        $filter_last_data = $array_instance->query_in_array($start_date_ending_balances,array(
                             "account_id" => $account_id
                         ));
 
                         $last_amount = $filter_last_data['amount'] ?? 0;
 
                         $account_total = $this->assistant->number->amount($last_amount);
+
+                        /// last date data calculate
+                        $filter_data = $array_instance->query_in_array($reports_data,array(
+                            "account_id" => $account_id
+                        ),true);
+
+
+                        $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
+                        $account_total = $calculate['ending'];
+
+
                         $primary_total += $account_total;
                         $group_total += $account_total;
 
@@ -315,13 +329,22 @@ class BalanceSheetReport
             $equation_data['bank_cash']['amount'] = $details_data[0]['groups'][0]['total'];
             foreach ($equation_data as $key => $equation_item){
                 if ($equation_item['id']){
-                    $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
+                    $filter_last_data = $array_instance->query_in_array($start_date_ending_balances,array(
                         "account_id" => $equation_item['id']
                     ));
 
                     $last_amount = $filter_last_data['amount'] ?? 0;
 
                     $account_total = $this->assistant->number->amount($last_amount);
+
+                    /// last date data calculate
+                    $filter_data = $array_instance->query_in_array($reports_data,array(
+                        "account_id" => $equation_item['id']
+                    ),true);
+
+                    $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
+                    $account_total = $calculate['ending'];
+
                     $equation_data[$key]['amount'] = $account_total;
 
                 }
@@ -362,6 +385,10 @@ class BalanceSheetReport
 
             $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
             $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+
+            $report_info .= "<p>Date: ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = "Date: ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
 
 
 

@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Access' => $baseDir . '/../system/Access.php',
+    'AccountBalanceCalculator' => $baseDir . '/../share/AccountBalanceCalculator.php',
     'AccountHead' => $baseDir . '/../app/chart-of-accounts/AccountHead.php',
     'AccountHeadMap' => $baseDir . '/../app/chart-of-accounts/AccountHeadMap.php',
     'Accounts' => $baseDir . '/../app/chart-of-accounts/accounts-record/Accounts.php',

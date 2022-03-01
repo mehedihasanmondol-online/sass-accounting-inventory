@@ -132,9 +132,10 @@ class TransactionReport
 
             $arranged_data = array();
 
+            $account_alternate_name_instance = new AccountsAlternativeName();
 
-            $assets_names = array("assets","asset");
-            $expense_names = array("expenses","expense");
+            $assets_names = $account_alternate_name_instance->assets_names;
+            $expense_names =$account_alternate_name_instance->expense_names;
 
             foreach ($account_heads_by_parent as $account){
 
@@ -155,6 +156,7 @@ class TransactionReport
                 $filter_data = $array_instance->query_in_array($reports_data,array(
                     "account_id" => $account['id']
                 ),true);
+
                 array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                 foreach ($filter_data as $index => $item){
                     $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
@@ -247,6 +249,10 @@ class TransactionReport
                 $report_info .= "<p>Contact: ".$profile_instance->name;
                 $report_info_array[] = "Contact: ".$profile_instance->name;
             }
+
+            $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
 
             $debugger->add_property('report_info',$report_info);
 

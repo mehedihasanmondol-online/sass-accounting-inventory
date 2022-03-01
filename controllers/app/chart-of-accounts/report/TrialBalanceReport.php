@@ -133,32 +133,35 @@ class TrialBalanceReport
                         $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
                             "account_id" => $account['id']
                         ));
+                        if ($filter_last_data){
+                            $last_total_debit = $filter_last_data['total_debit'] ?? 0;
+                            $last_total_credit = $filter_last_data['total_credit'] ?? 0;
 
-                        $last_total_debit = $filter_last_data['total_debit'] ?? 0;
-                        $last_total_credit = $filter_last_data['total_credit'] ?? 0;
+                            $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
+                                "account_id" => $account['id']
+                            ));
+                            $start_total_debit = $filter_start_data['total_debit'] ?? 0;
+                            $start_total_credit = $filter_start_data['total_credit'] ?? 0;
 
-                        $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                            "account_id" => $account['id']
-                        ));
-                        $start_total_debit = $filter_start_data['total_debit'] ?? 0;
-                        $start_total_credit = $filter_start_data['total_credit'] ?? 0;
-                        
-                        $account_total_debit = $last_total_debit - $start_total_debit;
-                        $account_total_credit = $last_total_credit - $start_total_credit;
+                            $account_total_debit = $last_total_debit - $start_total_debit;
+                            $account_total_credit = $last_total_credit - $start_total_credit;
 
-                        $total_primary_debit += $account_total_debit;
-                        $total_primary_credit += $account_total_credit;
+                            $total_primary_debit += $account_total_debit;
+                            $total_primary_credit += $account_total_credit;
 
-                        $total_debit += $account_total_debit;
-                        $total_credit += $account_total_credit;
+                            $total_debit += $account_total_debit;
+                            $total_credit += $account_total_credit;
 
-                        if ($account_total_debit or $account_total_credit){
-                            $account['debit'] = $account_total_debit;
-                            $account['credit'] = $account_total_credit;
+                            if ($account_total_debit or $account_total_credit){
+                                $account['debit'] = $account_total_debit;
+                                $account['credit'] = $account_total_credit;
 
-                            $primary_accounts[$p_index]['items'][] = $account;
+                                $primary_accounts[$p_index]['items'][] = $account;
 
+                            }
                         }
+
+
                     }
                 }
                 $primary_accounts[$p_index]['total_debit'] = $total_primary_debit;
@@ -198,6 +201,11 @@ class TrialBalanceReport
 
             $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
             $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+
+            $report_info .= "<p>Date: ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = "Date: ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+
+
 
 
 

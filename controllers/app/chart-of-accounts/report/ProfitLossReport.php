@@ -167,22 +167,25 @@ class ProfitLossReport
                     $filter_last_data = $array_instance->query_in_array($end_date_ending_balances,array(
                         "account_id" => $account_id
                     ));
+                    if ($filter_last_data){
+                        $last_amount = $filter_last_data['amount'] ?? 0;
 
-                    $last_amount = $filter_last_data['amount'] ?? 0;
-
-                    $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
-                        "account_id" => $account_id
-                    ));
-                    $start_amount = $filter_start_data['amount'] ?? 0;
-                    $account_total = $last_amount - $start_amount;
-                    $head_total += $account_total;
-                    if ($account_total){
-                        $details_data[$head][] = array(
-                            "id" => $account_id,
-                            "amount" => $account_total,
-                            "name" => $account_info['name']
-                        );
+                        $filter_start_data = $array_instance->query_in_array($start_date_ending_balances,array(
+                            "account_id" => $account_id
+                        ));
+                        $start_amount = $filter_start_data['amount'] ?? 0;
+                        $account_total = $last_amount - $start_amount;
+                        $head_total += $account_total;
+                        if ($account_total){
+                            $details_data[$head][] = array(
+                                "id" => $account_id,
+                                "amount" => $account_total,
+                                "name" => $account_info['name']
+                            );
+                        }
                     }
+
+
 
                 }
                 $summery_data[$head] = $head_total;
@@ -254,6 +257,9 @@ class ProfitLossReport
 
             $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
             $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+
+            $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
+            $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
 
 

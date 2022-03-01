@@ -4,8 +4,6 @@ let assets = [
     "static/app/assets/img/default/no-image.png",
 
     "static/app/assets/js/index.js",
-    // "static/app/assets/css/compress.min.css",
-    // "static/app/assets/js/compress.min.js",
 ];
 
 function messageHandler(event) {
