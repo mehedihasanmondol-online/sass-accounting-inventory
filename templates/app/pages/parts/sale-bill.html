@@ -1323,10 +1323,12 @@
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
+                {{#ifCond document_type_option '==' 1}}
                 <div class="uk-width-medium-2-10">
                     <label>Rounding discount</label>
                     <input name="adjustment_discount" class="md-input" value="{{adjustment_discount}}">
                 </div>
+                {{/ifCond}}
 
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">
                     <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
