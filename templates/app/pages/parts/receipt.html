@@ -32,7 +32,7 @@
     <div class="md-card-content invoice_content print_bg">
         <div class="uk-grid" data-uk-grid-margin>
             <div class="uk-width-small-2-5">
-                {{#ifCond document_type_option '===' '15'}}
+                {{#ifCond document_type_option '===' '29'}}
                 <div class="uk-margin-medium-bottom">
                     <address>
                         <p><strong>{{receiver_company_name}}</strong></p>
@@ -43,7 +43,7 @@
 
                 </div>
                 {{/ifCond}}
-                {{#ifCond document_type_option '===' '16'}}
+                {{#ifCond document_type_option '===' '30'}}
                 <div class="uk-margin-medium-bottom">
                     <address>
                         <p><strong>{{sender_company_name}}</strong></p>
@@ -54,6 +54,20 @@
 
                 </div>
                 {{/ifCond}}
+
+                {{#if reference}}
+                {{#ifCond sale_person_name '!==' ''}}
+                <div class="uk-margin-medium-bottom">
+                    <address>
+                        Assign by
+                        <p><strong>{{sale_person_name}}</strong></p>
+                        <p>{{sale_person_mobile}}</p>
+                    </address>
+
+                </div>
+                {{/ifCond}}
+                {{/if}}
+
 
 
             </div>
@@ -349,15 +363,32 @@
                     </div>
                 </div>
             </div>
+
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
                 <div class="uk-width-medium-1-2">
-                    <label>Note</label>
-                    <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
+                    <div class="uk-grid" data-uk-grid-margin="">
 
+                        <div class="uk-width-medium-1-1">
+                            <label>Note</label>
+                            <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
+
+                        </div>
+                        {{#if reference}}
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Assign by">
+                            <select class="sales-person-selectize" name="reference_profile_id">
+                                <option value="">Assign by</option>
+                            </select>
+                        </div>
+                        {{/if}}
+
+                    </div>
                 </div>
+
+
+
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
@@ -381,6 +412,17 @@
 
         </div>
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
+
+            <div class="uk-grid" data-uk-grid-margin>
+
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Assign by">
+                    <select class="sales-person-selectize" name="reference_profile_id"  data-default-value="{{reference_profile_id}}">
+                        <option value="">Assign by</option>
+                    </select>
+                </div>
+
+            </div>
+            <hr class="md-hr">
 
             <h3 class="support-document-heading">Support documents</h3>
             {{#if support_image_available}}

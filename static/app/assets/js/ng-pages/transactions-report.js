@@ -113,7 +113,9 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                         });
 
 
-                        Models.end_user_finder($http,$rootScope,{
+                        Models.profile_finder($http,$rootScope,{
+                            element:".end-user-finder",
+                            group_option_field:'user_type',
                             onInitialize:function (instance) {
                                 instance.addOption({
                                     label:"All",

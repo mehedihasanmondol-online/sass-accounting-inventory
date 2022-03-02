@@ -597,6 +597,17 @@
             return $result;
         }
 
+        function estimate_profiles($keyword,$skip=0,$user_type=null){
+            $request_instance = new Profile();
+            return $request_instance->estimate_profiles(array(
+                "search_keyword" => $keyword,
+                "user_ids" => $_REQUEST['user_ids'] ?? '',
+                "profile_type" => $user_type
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function all_customers(){
 
             $request_instance = new Customer();

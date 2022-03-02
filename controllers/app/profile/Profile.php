@@ -67,6 +67,59 @@ class Profile
         return $this->name."(".$this->member_id.")";
     }
 
+    public function estimate_profiles($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $profile_type = $requirement['profile_type'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $user_ids = $requirement['user_ids'] ?? '';
+        if (gettype($user_ids) != 'array'){
+            $user_ids = explode(",",$user_ids);
+        }
+        $user_ids = $array_instance->remove_empty_elements($user_ids);
+
+        $sql = " 
+         where profiles.active = :active and 
+        (
+            profiles.name like :name_keyword or 
+            profiles.mobile like :mobile_keyword or 
+            profiles.member_id like :member_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+            ":mobile_keyword" => "%".$search_keyword."%",
+            ":member_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and profiles.user_id in($join_user_ids) ";
+        }
+        if ($profile_type){
+            $sql .= " and profiles.type = :type ";
+            $sql_data[':type'] = $profile_type;
+        }
+
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $user_ids ? 0 : 1);
+
+        return $debugger;
+    }
+
 
 
 

@@ -224,6 +224,13 @@ altair_documents  = {
         },$scope);
 
     },
+    receipt_reference_requirement:function($http,$rootScope){
+        Models.controller_finder($http,$rootScope,{
+            element:".sales-person-selectize",
+            controller_type:'admin',
+            tag:'sale reference',
+        });
+    },
     add_new: function($http,$scope) {
         $rootScope = $scope.root;
         let invoice_calculation = null;
@@ -281,6 +288,13 @@ altair_documents  = {
 
                         });
                     }
+                    else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" ){
+                        Object.assign(context,{
+                            reference:1
+
+                        });
+                    }
+
 
 
 
@@ -377,9 +391,9 @@ altair_documents  = {
                     //
                     altair_documents.append_receipt_service($http,$scope);
                     altair_documents.user_selectize($http,$scope);
+                    altair_documents.receipt_reference_requirement($http,$scope.root);
 
                 }
-
 
 
 
@@ -1847,7 +1861,10 @@ altair_documents  = {
                             });
 
                         }
-                        if ($scope.document_sub_type === 'delivery_challan'){
+                        else if ($scope.document_sub_type === 'collection' || $scope.document_sub_type === 'payment' ){
+                            altair_documents.receipt_reference_requirement($http,$scope.root);
+                        }
+                        else if ($scope.document_sub_type === 'delivery_challan'){
                             let change_calculator = Models.change_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {
                                 let total_status = 0;
@@ -2021,7 +2038,7 @@ altair_documents  = {
                             });
 
                         }
-                        if ($scope.document_sub_type === 'delivery_challan'){
+                        else if ($scope.document_sub_type === 'delivery_challan'){
                             let return_calculator = Models.return_calculation($scope);
                             $(".decision-row [type='checkbox']").on("ifChanged",function () {
                                 let total_status = 0;
@@ -2052,6 +2069,8 @@ altair_documents  = {
 
                             return_calculator.calculation();
                         }
+
+
 
                         Models.init_requirement();
                         //note

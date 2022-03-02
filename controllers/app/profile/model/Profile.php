@@ -51,6 +51,21 @@ class ProfileView extends Profile {
     }
 }
 
+class ProfileListSelectizeView extends Profile {
+
+    public $user_type = "profiles.type as user_type";
+
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->member_id = "profiles.member_id";
+        $this->name = "profiles.name";
+        $this->mobile = "profiles.mobile";
+
+    }
+}
+
+
 class ProfileWithPasswordView extends ProfileView {
     public function __construct()
     {

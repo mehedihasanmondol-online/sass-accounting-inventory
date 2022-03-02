@@ -163,12 +163,16 @@ class ReceiptCollection
             $receipt_document_custom_property_view->payment_switch = 0;
         }
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,"",$receipt_document->branch_id);
+
+        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($receipt_document->receiver_id,$receipt_document->creator_id,$receipt_document->check_user_id,$receipt_document->reference_profile_id,$receipt_document->branch_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Voucher\Model\VoucherDocumentView(),
             $receipt_document),
             get_object_vars($receipt_document_custom_property_view),
             $maintainer_info,
             $document_action_instance->get_action_data(),
+            array(
+                "reference" => $this->document_type_option_id == 15 or $this->document_type_option_id == 16
+            ),
             $document_action_permissions);
     }
 
@@ -364,8 +368,13 @@ class ReceiptCollection
         $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+
+//        if ($this->reference_profile_id){
+//            $this->reference_profile_id = $this->assistant->client->logged_user_id();
+//        }
 
 
         return true;
@@ -383,7 +392,7 @@ class ReceiptCollection
             // item account entry
             $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));
             if ($filter){
-                $accounts_manager_instance->add_registry($this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Voucher item ".$item['name'],$item['account_id'],0,$item['account_id']);
+                $accounts_manager_instance->add_registry($this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Voucher item ".$item['name'],$this->reference_profile_id,0,$item['account_id']);
 
             }
 
@@ -504,6 +513,7 @@ class ReceiptCollection
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->reference_profile_id = $_REQUEST['reference_profile_id'] ?? $this->reference_profile_id;
         return true;
     }
 
@@ -512,6 +522,7 @@ class ReceiptCollection
         return $this->assistant->crud->modifier("receipts","where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
+                "reference_profile_id" => $this->reference_profile_id,
                 "memo_number" => $this->memo_number
             ),
             "condition_data" => array(

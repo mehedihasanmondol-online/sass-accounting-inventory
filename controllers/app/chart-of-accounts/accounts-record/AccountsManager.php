@@ -218,8 +218,8 @@ class AccountsManager
 
         $this->account_ids = array_unique($this->account_ids);
         $this->document_element_ids = array_unique($this->document_element_ids);
-        $this->sources = array_unique($this->sources);
         $this->advance_sources = array_unique($this->advance_sources);
+        $this->sources = array_unique(array_merge($this->sources,$this->advance_sources));
         $this->user_sources = array_unique($this->user_sources);
         $this->branch_item_sources = array_unique($this->branch_item_sources);
         $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);

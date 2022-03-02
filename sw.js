@@ -1,8 +1,7 @@
-let AppVersion = 'digitcare-0.4';
+let AppVersion = 'digitcare-0.6';
 let assets = [
     "templates/app/pages/offline.html",
     "static/app/assets/img/default/no-image.png",
-
     "static/app/assets/js/index.js",
 ];
 
@@ -16,6 +15,7 @@ function messageHandler(event) {
 
     }
 }
+
 self.addEventListener('message', (event) => {
     messageHandler(event);
 });
