@@ -55,7 +55,6 @@
                 </div>
                 {{/ifCond}}
 
-                {{#if reference}}
                 {{#ifCond sale_person_name '!==' ''}}
                 <div class="uk-margin-medium-bottom">
                     <address>
@@ -66,9 +65,6 @@
 
                 </div>
                 {{/ifCond}}
-                {{/if}}
-
-
 
             </div>
             <div class="uk-width-small-1-5">
@@ -376,13 +372,11 @@
                             <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
 
                         </div>
-                        {{#if reference}}
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Assign by">
                             <select class="sales-person-selectize" name="reference_profile_id">
                                 <option value="">Assign by</option>
                             </select>
                         </div>
-                        {{/if}}
 
                     </div>
                 </div>
@@ -411,6 +405,7 @@
             <h4 class="document-fixed-total-amount uk-hidden document-heading uk-text-success net_payable_amount">Net payable amount: <span></span> {{currency}}</h4>
 
         </div>
+
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
 
             <div class="uk-grid" data-uk-grid-margin>

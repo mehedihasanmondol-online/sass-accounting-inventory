@@ -1861,7 +1861,7 @@ altair_documents  = {
                             });
 
                         }
-                        else if ($scope.document_sub_type === 'collection' || $scope.document_sub_type === 'payment' ){
+                        else if ($scope.doc_type === 'receipt'){
                             altair_documents.receipt_reference_requirement($http,$scope.root);
                         }
                         else if ($scope.document_sub_type === 'delivery_challan'){

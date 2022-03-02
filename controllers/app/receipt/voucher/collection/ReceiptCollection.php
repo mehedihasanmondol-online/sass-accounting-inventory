@@ -170,9 +170,6 @@ class ReceiptCollection
             get_object_vars($receipt_document_custom_property_view),
             $maintainer_info,
             $document_action_instance->get_action_data(),
-            array(
-                "reference" => $this->document_type_option_id == 15 or $this->document_type_option_id == 16
-            ),
             $document_action_permissions);
     }
 

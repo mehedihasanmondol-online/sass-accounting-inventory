@@ -1870,8 +1870,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                         /// end damage out condition
 
-                                        /// edit receipt out
-                                        else if ($scope.document_sub_type === "collection" || $scope.document_sub_type === "payment" || $scope.document_sub_type === "contra"){
+                                        /// edit receipt
+                                        else if ($scope.doc_type === "receipt"  || $scope.document_sub_type === "contra"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),

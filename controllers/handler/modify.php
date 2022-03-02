@@ -222,6 +222,16 @@
                 $request_instance = new ReceiptPayment();
                 $result = $request_instance->edit()->conclusion();
             }
+            elseif ($document_type_option == "payment_to_supplier"){
+                $request_instance = new ReceiptPaymentToSupplier();
+                $result = $request_instance->edit()->conclusion();
+            }
+            elseif ($document_type_option == "collection_from_customer"){
+                $request_instance = new ReceiptCollectionFromCustomer();
+                $result = $request_instance->edit()->conclusion();
+            }
+
+
             elseif ($document_type_option == "contra"){
                 $request_instance = new ReceiptContra();
                 $result = $request_instance->edit()->conclusion();
