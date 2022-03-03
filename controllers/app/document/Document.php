@@ -301,6 +301,7 @@ class Document
             "check_user_signature_switch" => 0,
 
             "creator_user_name" => "",
+            "creator_user_mobile" => "",
             "creator_user_signature" => "",
             "creator_user_signature_switch" => 0,
 

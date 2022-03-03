@@ -65,21 +65,7 @@
                                                 <br>
                                                 ((user.designation))
                                             </div>
-                                            <div class="uk-width-medium-1-2" ng-if="user.designation=='MPO'">
-                                                <label ><b>Territory</b></label>
-                                                <br>
-                                                ((user.territory_names))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label ><b>Basic salary</b></label>
-                                                <br>
-                                                ((user.basic_salary))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Joining date</b></label>
-                                                <br>
-                                                ((user.joining_date))
-                                            </div>
+
                                             <div class="uk-width-medium-1-2" ng-if="user_type!=='admin' && user_type !== 'system_designer'">
                                                 <label ><b>Department</b></label>
                                                 <br>
@@ -95,6 +81,12 @@
                                                 <br>
                                                 ((user.maximum_device_allow))
                                             </div>
+                                            <div class="uk-width-medium-1-2 uk-margin-top" ng-if="user_type=='admin'">
+                                                <label ><b>Tag</b></label>
+                                                <br>
+                                                ((user.tag_names))
+                                            </div>
+
                                             <div class="uk-width-medium-1-2">
                                                 <label ><b>Blood group</b></label>
                                                 <br>

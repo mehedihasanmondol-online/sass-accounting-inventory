@@ -50,4 +50,5 @@ class AppRenderRequirementPropertyView{
     public $logged_branch = true;
     public $status = true;
     public $document_status_list = true;
+    public $profile_tag_types = true;
 }

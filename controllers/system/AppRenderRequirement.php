@@ -42,6 +42,7 @@ class AppRenderRequirement
     public $logged_branch;
     public $status = 0;
     public $document_status_list = array();
+    public $profile_tag_types = array();
 
     public function __construct($connection=null)
     {
@@ -71,6 +72,7 @@ class AppRenderRequirement
         $this->id_types = $id_generate_instance->id_type();
         $this->id_type_option = $id_generate_instance->id_type_option();
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
+        $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
 
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();

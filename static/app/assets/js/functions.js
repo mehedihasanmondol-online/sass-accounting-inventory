@@ -5941,6 +5941,14 @@ Models.accounts_selectize = function(options){
     });
 };
 
+Models.admin_tag_recommend = function($rootScope){
+    let profile_tag_types = [];
+    for(let key in $rootScope.basic_info.profile_tag_types){
+        profile_tag_types.push($rootScope.basic_info.profile_tag_types[key]);
+    }
+
+    return profile_tag_types.join(", ");
+};
 
 Models.fancy_tree_resource = function(call_back){
     Models.multiple_script_loader([

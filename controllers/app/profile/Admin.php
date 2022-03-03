@@ -18,6 +18,8 @@ class Admin extends Profile
     public $access_menus = array();
     public $access_branches = array();
     public $access_page_components = array();
+    public $tag_names = '';
+    public $tag_ids = array();
     public $new_password = "";
 
     public function __construct($connection=null)
@@ -34,7 +36,6 @@ class Admin extends Profile
         $sql = "left join profiles on admins.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
         left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
-        left join tags as admin_tag on admin_tag.id = admins.tag 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("admins",$columns,$sql,array(
             ":user_id" => $user_id
@@ -43,10 +44,23 @@ class Admin extends Profile
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
+
         $this->login_schedule = json_decode($this->login_schedule,true);
         $this->access_menus = $access_instance->get_accesses($this->user_id,"access_menu","admin");
         $this->access_page_components = $access_instance->get_accesses($this->user_id,"permission_part","admin");
         $this->access_branches = $access_instance->get_accesses($this->user_id,"permission_branch","admin");
+
+        $admin_tags = (new ProfileTag($this->assistant->crud->connection))->get_tags($user_id);
+        $admin_tag_names = array();
+        $admin_tag_ids = array();
+        foreach ($admin_tags as $admin_tag){
+            $admin_tag_names[] = $admin_tag['tag_name'];
+            $admin_tag_ids[] = $admin_tag['tag_id'];
+        }
+
+        $this->tag_names = join(", ",$admin_tag_names);
+        $this->tag_ids = $admin_tag_ids;
+
 
         return true;
     }
@@ -91,7 +105,8 @@ class Admin extends Profile
 
         $sql = " left join profiles on profiles.user_id = admins.user_id  
         left join tags as designation_tag on designation_tag.id = admins.designation 
-        left join tags as admin_tag on admin_tag.id = admins.tag 
+        left join profile_tags on profile_tags.user_id = admins.user_id 
+        left join tags as admin_tag on admin_tag.id = profile_tags.tag_id  
                  where profiles.active = :active and 
                 (
                 profiles.name like :name_keyword or 
@@ -122,7 +137,7 @@ class Admin extends Profile
             $sql_data[':tag'] = $tag;
         }
 
-        $sql .= " limit $skip,$limit ";
+        $sql .= " group by admins.user_id limit $skip,$limit ";
 
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminSelectView());
         $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
@@ -152,6 +167,16 @@ class Admin extends Profile
 
     }
 
+    public function save_tags(){
+        $profile_tag_instance = new ProfileTag($this->assistant->crud->connection);
+
+        foreach ($this->tag_ids as $tag_id){
+            $profile_tag_instance->tag_id = $tag_id;
+            $profile_tag_instance->user_id = $this->user_id;
+            $profile_tag_instance->create();
+        }
+        return true;
+    }
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -210,6 +235,7 @@ class Admin extends Profile
                 if (!$save){
                     $debugger_instance->add_error("Admin data save failed");
                 }
+                $this->save_tags();
                 /// save access
                 $this->save_access_menu();
                 $this->save_access_branch();
@@ -296,6 +322,8 @@ class Admin extends Profile
                         ":user_id" => $this->user_id
                     )
                 ));
+                $this->clear_before_tags();
+                $this->save_tags();
 
                 if ($this->user_id != $this->assistant->client->logged_user_id()){
                     ///clear before accesses
@@ -332,6 +360,13 @@ class Admin extends Profile
         ),array("admin"));
 
     }
+
+    public function clear_before_tags(){
+        $instance = new ProfileTag($this->assistant->crud->connection);
+        return $instance->delete_tags($this->user_id);
+
+    }
+
     public function save_access_menu(){
 
         $access_instance = new Access($this->assistant->crud->connection);
@@ -374,6 +409,7 @@ class Admin extends Profile
         }
         return true;
     }
+
     public function save_images(){
         $debugger = new Debugger();
         $file_instance = new FileAction();
@@ -473,8 +509,7 @@ class Admin extends Profile
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
-        $this->tag = $_REQUEST['tag'] ?? $this->tag;
-
+        $this->tag_ids = $_REQUEST['tag'] ?? $this->tag_ids;
 
         /// password encripted by md5
         $this->password = md5($this->password);

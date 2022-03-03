@@ -228,7 +228,7 @@ altair_documents  = {
         Models.controller_finder($http,$rootScope,{
             element:".sales-person-selectize",
             controller_type:'admin',
-            tag:'sale reference',
+            tag:$rootScope.basic_info.profile_tag_types.assign_by,
         });
     },
     add_new: function($http,$scope) {
@@ -861,14 +861,14 @@ altair_documents  = {
         Models.controller_finder($http,$rootScope,{
             element:".coordinator-selectize",
             controller_type:'admin',
-            tag:'coordinator',
+            tag:$scope.root.basic_info.profile_tag_types.coordinator,
             multiple:true
         });
 
         Models.controller_finder($http,$rootScope,{
             element:".sales-person-selectize",
             controller_type:'admin',
-            tag:'sale reference',
+            tag:$scope.root.basic_info.profile_tag_types.sale_reference,
         });
 
 
@@ -1850,14 +1850,14 @@ altair_documents  = {
                             Models.controller_finder($http,$rootScope,{
                                 element:".coordinator-selectize",
                                 controller_type:'admin',
-                                tag:'coordinator',
+                                tag:$scope.root.basic_info.profile_tag_types.coordinator,
                                 multiple:true
                             });
 
                             Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",
                                 controller_type:'admin',
-                                tag:'sale reference',
+                                tag:$scope.root.basic_info.profile_tag_types.sale_reference,
                             });
 
                         }

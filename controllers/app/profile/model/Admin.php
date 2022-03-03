@@ -26,7 +26,6 @@ trait AdminTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
-    public $tag = "";
 }
 class Admin{
     use AdminTrait;
@@ -47,7 +46,7 @@ class AdminSchema implements \ModelInterface
 class AdminView extends Admin {
     public $designation_id = "designation_tag.tag as designation";
     public $blood_group_id = "blood_group_tag.tag as blood_group";
-    public $tag_id = "admin_tag.tag as tag";
+
     public $name = "profiles.name";
     public $image = "profiles.image";
     public $member_id = "profiles.member_id";
@@ -64,7 +63,6 @@ class AdminView extends Admin {
         $this->basic_salary = "admins.basic_salary";
         $this->designation = "admins.designation as designation_id ";
         $this->blood_group = "admins.blood_group as blood_group_id";
-        $this->tag = "admins.tag as tag_id";
         $this->address = "admins.address";
         $this->active = "admins.active";
         $this->maximum_device_allow = "admins.maximum_device_allow";
@@ -84,6 +82,8 @@ class AdminPropertyView extends AdminView {
     public $access_menus = true;
     public $access_branches = true;
     public $access_page_components = true;
+    public $tag_names = true;
+    public $tag_ids = true;
 }
 
 
@@ -120,6 +120,7 @@ class AdminDocumentCheckView {
 
 class AdminDocumentCreatorView {
     public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
     public $creator_user_signature = "admins.signature as creator_user_signature";
     public $creator_user_signature_switch = "admins.signature_switch as creator_user_signature_switch";
 

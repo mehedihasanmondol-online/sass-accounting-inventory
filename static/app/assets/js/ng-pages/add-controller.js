@@ -41,6 +41,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
         Models.fancy_tree_resource(function () {
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
+                    $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
                     if ($scope.controller_type){
 
                         if ($scope.controller_type === "admin"){
@@ -149,7 +150,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             options = {
                                 type:"tag",
                                 class_name:".admin-tag-chooser",
-                                editable:tag_editable
+                                editable:tag_editable,
+                                multiple:true,
                             };
                             Models.tag_chooser($http,$scope,function (element) {
 

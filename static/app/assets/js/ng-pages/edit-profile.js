@@ -9,6 +9,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                     let controller_type = Models.id_type_name(user_id,$rootScope);
                     $scope.controller_type = controller_type;
                     $scope.mpo_switch = 0;
+                    $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
 
 
                     Models.request_sender($http,"get",'controller_info',function (data) {
@@ -78,11 +79,13 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             if (Models.logged_user_type($rootScope) === "system_designer"){
                                 tag_editable = true;
                             }
+
                             options = {
                                 type:"tag",
-                                default_value:data.tag_id,
+                                default_value:data.tag_ids,
                                 class_name:".admin-tag-chooser",
-                                editable:tag_editable
+                                editable:tag_editable,
+                                multiple:true
                             };
                             Models.tag_chooser($http,$scope,function (element) {
 

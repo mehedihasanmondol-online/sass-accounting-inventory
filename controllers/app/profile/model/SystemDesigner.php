@@ -100,6 +100,7 @@ class SystemDesignerDocumentCheckView {
 
 class SystemDesignerDocumentCreatorView {
     public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
     public $creator_user_signature = "system_designers.signature as creator_user_signature";
     public $creator_user_signature_switch = "system_designers.signature_switch as creator_user_signature_switch";
 

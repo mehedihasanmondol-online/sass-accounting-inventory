@@ -62,6 +62,7 @@
                 </div>
                 {{/ifCond}}
 
+                {{#if reference}}
                 {{#ifCond sale_person_name '!==' ''}}
                 <div class="uk-margin-medium-bottom">
                     <address>
@@ -72,6 +73,18 @@
 
                 </div>
                 {{/ifCond}}
+                {{#ifCond sale_person_name '===' ''}}
+                <div class="uk-margin-medium-bottom">
+                    <address>
+                        Prepared by
+                        <p><strong>{{creator_user_name}}</strong></p>
+                        <p>{{creator_user_mobile}}</p>
+                    </address>
+
+                </div>
+                {{/ifCond}}
+
+                {{/if}}
 
             </div>
             <div class="uk-width-small-1-5">
@@ -379,11 +392,13 @@
                             <textarea cols="30" rows="1" name="note" class="md-input"></textarea>
 
                         </div>
-                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Assign by">
+                        {{#if reference}}
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Assign to">
                             <select class="sales-person-selectize" name="reference_profile_id">
-                                <option value="">Assign by</option>
+                                <option value="">Assign to</option>
                             </select>
                         </div>
+                        {{/if}}
 
                     </div>
                 </div>
@@ -415,17 +430,19 @@
 
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
 
+            {{#if reference}}
             <div class="uk-grid" data-uk-grid-margin>
 
-                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Assign by">
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Assign to">
                     <select class="sales-person-selectize" name="reference_profile_id"  data-default-value="{{reference_profile_id}}">
-                        <option value="">Assign by</option>
+                        <option value="">Assign to</option>
                     </select>
                 </div>
 
             </div>
-            <hr class="md-hr">
 
+            <hr class="md-hr">
+            {{/if}}
             <h3 class="support-document-heading">Support documents</h3>
             {{#if support_image_available}}
             <div class="uk-grid" data-uk-grid-margin>
