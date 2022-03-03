@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-0.1';
+let AppVersion = 'digitcare-0.3';
 let assets = [
     "templates/app/pages/offline.html",
     "static/app/assets/img/default/no-image.png",
@@ -9,9 +9,14 @@ function messageHandler(event) {
         caches.keys().then(cache_names => {
             Promise.all(cache_names.map(function (cache_name) {
                 return caches.delete(cache_name);
-            }))
+            }));
         });
 
+    }
+    else if(event.data === 'GetVersion'){
+        event.source.postMessage({
+            version:AppVersion
+        });
     }
 }
 

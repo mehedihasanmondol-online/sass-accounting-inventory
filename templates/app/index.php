@@ -257,26 +257,37 @@
         <script type="offline-symbol" class="offline-pin-symbol">
             <li class="offline-symbol"><a data-uk-tooltip="" title="Offline activated" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">offline_pin</i></a></li>
         </script>
+        <script>
+            var AppVersion = 'digitcare-0.0';
+        </script>
 
         <?php
-            echo "<script> let compress = $compress;  let offline_switch = $software_offline_switch; </script>";
+            echo "<script> let compress = $compress;  let offline_switch = $software_offline_switch;  </script>";
         ?>
         <?php if ($compress):?>
 <!--            <script src="static/app/assets/js/index.js"></script>-->
             <script>
                 if (compress){
                     if("serviceWorker" in navigator){
+                        navigator.serviceWorker.ready.then( registration => {
+                            registration.active.postMessage("GetVersion");
+                        });
+
+                        navigator.serviceWorker.addEventListener('message', event => {
+                            AppVersion = event.data.version;
+
+                            /// initial load
+                            let js_element = document.createElement("script");
+                            js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
+                            let body = document.getElementsByTagName('body')[0];
+                            body.appendChild(js_element);
+                            /// initial load end
+
+                        });
+
                         navigator.serviceWorker.register("sw.js")
                             .then(function (reg) {
                                 console.log("Service worker registered");
-
-                                /// initial load
-                                let js_element = document.createElement("script");
-                                js_element.src =  "static/app/assets/js/index.js";
-                                let body = document.getElementsByTagName('body')[0];
-                                body.appendChild(js_element);
-                                /// initial load end
-
 
                                 reg.onupdatefound = () => {
                                     const installingWorker = reg.installing;
@@ -287,8 +298,7 @@
                                             Models.confirm(function () {
                                                 location.reload();
                                             },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-                                            // reg.active.postMessage('purge_cache');
-                                            // let version = 1;
+
 
                                         }
 

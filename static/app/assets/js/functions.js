@@ -12,6 +12,7 @@ Models.intervals = [];
 
 var ResouceInitializer = {
     script_load: function (url,call_back=function () {}) {
+        url += "?version="+AppVersion;
         if ($("script[src='"+url+"']").length){
             let fns = {
                 total_loop:0,
@@ -86,6 +87,7 @@ var ResouceInitializer = {
         return fns;
     },
     css_load:function (url,call_back=function () {}) {
+        url += "?version="+AppVersion;
         if ($("link[href='"+url+"']").length){
             let fns = {
                 total_loop:0,

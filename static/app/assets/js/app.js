@@ -206,7 +206,7 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
 
         $routeProvider
             .when(url, {
-                templateUrl : template_dir+page+".html",
+                templateUrl : template_dir+page+".html?version="+AppVersion,
                 resolve:{
                     script_load:function () {
                         return new Promise(function (resolve,reject) {
@@ -235,7 +235,7 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
 app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.currency = "৳";
     $rootScope.cart_switch = 0;
-   $rootScope.site_logo = "/base/media/default/om-bazar-logo.png";
+   $rootScope.site_logo = "static/app/assets/img/default/logo.png?version="+AppVersion;
    $rootScope.rows = [];
    $rootScope.require = function(){
 
