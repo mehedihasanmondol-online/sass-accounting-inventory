@@ -83,9 +83,7 @@ class Sale
         return $this->assistant->crud->object_vars_by_model(new App\Sale\Model\SaleView(),$this);
     }
 
-    public function get_net_payable_amount(){
-        return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount + $this->total_cancel_amount));
-    }
+
 
     public function get_user_documents($user_id){
         $debugger = new Debugger();
@@ -110,8 +108,11 @@ class Sale
 
 
 
+    public function get_net_payable_amount(){
+        return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount + $this->total_cancel_amount));
+    }
 
-    public function get_sale_document($document_id){
+    public function get_sale_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
         
@@ -127,6 +128,7 @@ class Sale
         $sale_document = new \App\Sale\Model\SaleDocumentView();
 
         $find = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data);
+        $this->update_properties($document_id);
         foreach ($find as $key => $value){
             $sale_document->$key = $value;
         }
@@ -164,7 +166,10 @@ class Sale
         if ($filter){
             $sale_document_custom_property_view->document_type_option_name = $filter['name'];
         }
-        if ($sale_document->document_id){
+        $document_action_permissions = array();
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+
+        if (!$only_calculation_fields){
             $sale_document_custom_property_view->different_date = 0;
             $sale_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$sale_document->time);
             $sale_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$sale_document->issue_date);
@@ -188,59 +193,72 @@ class Sale
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
+
+
+            $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+
+
+            foreach ($document_action_permissions as $action => $value){
+                $document_action_instance->$action = $value;
+            }
+
+            $document_action_instance->delivery = 0;
+            $document_action_instance->payment = 0;
+
+            /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
+            আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
+            document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
+             যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
+            */
+
+            if (!$sale_document_custom_property_view->stock_customization){
+                $document_action_instance->cancel = 0;
+            }
+
+            if (!($document_action_permissions['payment'] ?? 0)){
+                $sale_document_custom_property_view->payment_switch = 0;
+            }
+
             if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 0),false,">")){
                 $sale_document_custom_property_view->stock_customization = 1;
             }
 
-//            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
-//                $sale_document_custom_property_view->return_adjustment = 1;
-//            }
             if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
                 $sale_document_custom_property_view->customization = 1;
             }
             $sale_document_custom_property_view->activities = $this->get_activities($document_id);
-            $sale_document_custom_property_view->payment_amount = $this->assistant->number->amount($sale_document->net_payable_amount - ($sale_document->total_paid_amount + $sale_document->total_return_amount + $sale_document->total_cancel_amount));
-            $sale_document_custom_property_view->payment_switch = 1;
-            if ($sale_document_custom_property_view->payment_amount <= 0){
-                $sale_document_custom_property_view->payment_switch = 0;
-            }
+
 
         }
 
-        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
-
-
-        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        foreach ($document_action_permissions as $action => $value){
-            $document_action_instance->$action = $value;
-        }
-
-        $document_action_instance->delivery = 0;
-        $document_action_instance->payment = 0;
-
-        /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
-        আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
-        document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
-         যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
-        */
-
-        if (!$sale_document_custom_property_view->stock_customization){
-            $document_action_instance->cancel = 0;
-        }
-
-        if (!($document_action_permissions['payment'] ?? 0)){
+        $sale_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
+        $sale_document_custom_property_view->payment_switch = 1;
+        if ($sale_document_custom_property_view->payment_amount <= 0){
             $sale_document_custom_property_view->payment_switch = 0;
         }
 
 
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
-            get_object_vars($sale_document_custom_property_view),
-            $this->document_change_view_data($document_id),
-            $maintainer_info,
-            $document_action_instance->get_action_data(),
-            $document_action_permissions);
+        $result = array();
+        if ($only_calculation_fields){
+            $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
+                get_object_vars($sale_document_custom_property_view)
+            );
+        }
+        else{
+            $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
+
+
+            $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
+                get_object_vars($sale_document_custom_property_view),
+                $this->document_change_view_data($document_id),
+                $maintainer_info,
+                $document_action_instance->get_action_data(),
+                $document_action_permissions);
+        }
+        return $result;
+
     }
     public function get_activities($document_id){
         $challan_records = (new DeliveryChallan($this->assistant->crud->connection))->get_challan_basic_records($document_id,false);

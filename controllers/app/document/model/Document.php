@@ -58,6 +58,16 @@ class DocumentView extends Document {
         $this->requisition_status = "documents.requisition_status";
     }
 }
+
+class DocumentUnpaidView extends Document {
+    public function __construct()
+    {
+        $this->document_id = "documents.document_id";
+        $this->receiver_id = "documents.receiver_id";
+        $this->payment_status = "documents.payment_status";
+    }
+}
+
 class UserDocumentView extends Document {
     public function __construct()
     {

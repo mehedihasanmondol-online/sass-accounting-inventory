@@ -85,7 +85,7 @@ class Purchase
 
     }
 
-    public function get_purchase_document($document_id){
+    public function get_purchase_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
         
@@ -97,6 +97,8 @@ class Purchase
 
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
         $purchase_document = new \App\Purchase\Model\PurchaseDocumentView();
+
+        $this->update_properties($document_id);
 
         foreach ($this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data) as $key => $value){
             $purchase_document->$key = $value;
@@ -129,7 +131,12 @@ class Purchase
         if ($filter){
             $purchase_document_custom_property_view->document_type_option_name = $filter['name'];
         }
-        if ($purchase_document->document_id){
+
+        $document_action_permissions = array();
+
+        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+
+        if (!$only_calculation_fields){
             $purchase_document_custom_property_view->different_date = 0;
             $purchase_document_custom_property_view->document_time = $this->assistant->time->text_date_time(TIME_FORMAT,$purchase_document->time);
             $purchase_document_custom_property_view->date_format_issue_date = $this->assistant->time->text_date_time("Y-m-d",$purchase_document->issue_date);
@@ -161,29 +168,32 @@ class Purchase
             if ($purchase_document_custom_property_view->return_adjustment){
                 $purchase_document_custom_property_view->customization = 1;
             }
-            $purchase_document_custom_property_view->payment_amount = $this->assistant->number->amount($purchase_document->net_payable_amount - ($purchase_document->total_paid_amount + $purchase_document->total_return_amount));
-            $purchase_document_custom_property_view->payment_switch = 1;
-            if ($purchase_document_custom_property_view->payment_amount <= 0){
-                $purchase_document_custom_property_view->payment_switch = 0;
-            }
+
             $purchase_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
 
             $purchase_document_custom_property_view->activities = $this->get_activities($document_id);
 
+            $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
+            foreach ($document_action_permissions as $action => $value){
+                $document_action_instance->$action = $value;
+            }
+
+            $document_action_instance->payment = 0;
+            $document_action_instance->return = 0;
+
 
         }
 
-
-        $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
-
-
-        $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
-        foreach ($document_action_permissions as $action => $value){
-            $document_action_instance->$action = $value;
+        $purchase_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
+        $purchase_document_custom_property_view->payment_switch = 1;
+        if ($purchase_document_custom_property_view->payment_amount <= 0){
+            $purchase_document_custom_property_view->payment_switch = 0;
         }
 
-        $document_action_instance->payment = 0;
-        $document_action_instance->return = 0;
+
+
+
 
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
         আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
@@ -191,14 +201,23 @@ class Purchase
          যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
         */
 
+        $result = array();
+        if ($only_calculation_fields){
+            $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(), $purchase_document),
+                get_object_vars($purchase_document_custom_property_view));
+        }
+        else{
+            $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($purchase_document->receiver_id,$purchase_document->creator_id,$purchase_document->check_user_id,"",$purchase_document->branch_id);
 
-        $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($purchase_document->receiver_id,$purchase_document->creator_id,$purchase_document->check_user_id,"",$purchase_document->branch_id);
-        return array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
-            $purchase_document),
-            get_object_vars($purchase_document_custom_property_view),
-            $maintainer_info,
-            $document_action_instance->get_action_data(),
-            $document_action_permissions);
+            $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\purchase\Model\purchaseDocumentView(),
+                $purchase_document),
+                get_object_vars($purchase_document_custom_property_view),
+                $maintainer_info,
+                $document_action_instance->get_action_data(),
+                $document_action_permissions);
+        }
+
+        return $result;
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){

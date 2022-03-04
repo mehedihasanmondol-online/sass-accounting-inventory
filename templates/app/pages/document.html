@@ -62,6 +62,9 @@
                         <label>Amount</label>
                         <input class="md-input" name="amount" type="text" value="{{payment_amount}}" >
                     </div>
+
+
+
                     <div class="uk-width-medium-1-1 uk-margin-top uk-hidden reconciliation-box">
                         <div class="bank-details uk-hidden">
                             <p>
@@ -86,6 +89,17 @@
 
 
                     </div>
+                    {{#if advance_payment_adjustment}}
+                    <div class="uk-width-medium-1-1">
+                        <p>
+                            <input type="checkbox" name="advance_payment_adjustment" id="advance_payment_adjustment" value="1" data-md-icheck />
+                            <label for="advance_payment_adjustment" class="inline-label">
+                                {{#ifCond document_type_option '==' 29}} Invoice{{/ifCond}}
+                                {{#ifCond document_type_option '==' 30}} Purchase{{/ifCond}}
+                                Adjustment</label>
+                        </p>
+                    </div>
+                    {{/if}}
 
                     <div class="uk-width-medium-1-1">
                         <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>

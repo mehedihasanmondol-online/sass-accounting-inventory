@@ -35,6 +35,28 @@ class Document
 
     }
 
+    public function get_unpaid_documents($receiver_id,$document_type_option_id=0){
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentUnpaidView());
+        $join_unpaid_ids = $this->assistant->crud->sql_in_maker(array(0,2));
+        $sql = "
+        where documents.receiver_id = :receiver_id and documents.branch_id = :branch_id and documents.active = :active and documents.payment_status in($join_unpaid_ids)";
+        $data = array(
+            ":active" => 1,
+            ":receiver_id" => $receiver_id,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+        );
+
+        if ($document_type_option_id){
+            $sql .= " and type_option = :type_option ";
+            $data[':type_option'] = $document_type_option_id;
+        }
+
+        return $this->assistant->crud->retriever("documents",$columns,$sql,$data,true);
+
+
+    }
+
+
     public function get_first_entry_date(){
         $sql = " limit 1";
         $result = $this->assistant->crud->retriever("documents","date(documents.time) as date",$sql);

@@ -2497,7 +2497,9 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
                     payment_amount:data.payment_amount,
                     payment_switch:data.payment_switch,
                     bank_reconciliation:data.bank_reconciliation,
-                    bank_reconciliation_type:data.bank_reconciliation_type
+                    bank_reconciliation_type:data.bank_reconciliation_type,
+                    document_type_option:data.document_type_option,
+                    advance_payment_adjustment:data.document_type_option === '29' || data.document_type_option === '30',
                 }));
 
 

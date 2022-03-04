@@ -594,7 +594,7 @@ class AccountHead
     }
 
 
-    public function bank_type_heads($branch_id=""){
+    public function bank_type_heads($branch_id="",$with_assign=true){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
@@ -606,13 +606,19 @@ class AccountHead
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
         $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
           where  accounts_heads.active != :delete  and 
-          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active 
+          accounts_heads.secondary_account_id = :secondary_account_id 
         group by accounts_heads.id  ";
         $data = array(
             ":delete" => 2,
-            ":active" => 1,
             ":secondary_account_id" => $bank_cash_account,
         );
+
+        if ($with_assign){
+            $sql .= ' and branch_bank_cashes.active = :active ';
+            $data[':active'] = 1;
+        }
+
+
 
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
     }

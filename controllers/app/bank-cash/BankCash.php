@@ -24,10 +24,10 @@ class BankCash
                 "name" => "Cash",
                 "label" => "cash",
             ),
-//            array(
-//                "name" => "Wallet",
-//                "label" => "self",
-//            ),
+            array(
+                "name" => "Wallet",
+                "label" => "self",
+            ),
 //            array(
 //                "name" => "Cash on delivery",
 //                "label" => "cash_on_delivery",
