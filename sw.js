@@ -1,7 +1,7 @@
-let AppVersion = 'digitcare-0.6';
+let AppVersion = 'digitcare-0.7';
 let assets = [
-    "templates/app/pages/offline.html",
-    "static/app/assets/img/default/no-image.png",
+    "templates/app/pages/offline.html?version="+AppVersion,
+    "static/app/assets/img/default/no-image.png?version="+AppVersion,
 ];
 
 function messageHandler(event) {

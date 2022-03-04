@@ -2,7 +2,7 @@
 app.register.controller("document",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.timeout = $timeout;
     $rootScope.document_switch = 1;
-    $scope.document_resource_url = 'templates/app/pages/parts/loading.html';
+    $scope.document_resource_url = 'templates/app/pages/parts/loading.html?version='+$rootScope.AppVersion;
     Models.multiple_script_loader([
         "static/app/assets/js/pages/page_documents.js",
         "static/app/assets/js/ng-functions/document.js",
@@ -323,7 +323,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         option:option
                                     });
                                     if (filter){
-                                        $scope.document_resource_url = filter.resource_url;
+                                        $scope.document_resource_url = filter.resource_url + '?version='+$rootScope.AppVersion;
                                     }
                                     else{
                                         Models.notify("resource url not found");

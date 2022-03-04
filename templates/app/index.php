@@ -218,11 +218,11 @@
             </div>
         </div>
         <div id="page_content" class="left-margin-remove-small" ng-if="!page_access && logged">
-            <ng-include ng-if="denied_page_switch" src="'templates/app/pages/505.html?version=((AppVersion))'"></ng-include>
+            <div ng-if="denied_page_switch" ng-include="'templates/app/pages/505.html?version=((AppVersion))'"></div>
         </div>
 
         <div ng-if="!logged && !denied_page_switch" >
-            <ng-include src="'templates/app/pages/login-recommend.html?version=((AppVersion))'" onload="login_init()"></ng-include>
+            <div ng-include="'templates/app/pages/login-recommend.html?version=((AppVersion))'" onload="login_init()"></div>
         </div>
 
         <!-- message box error -->

@@ -29,7 +29,7 @@
         </div>
     </div>
     <div>
-        <ng-include src="((document_resource_url))?version=((AppVersion))" onload="templates_init()" ng-if="document_resource_url"></ng-include>
+        <div ng-include="((document_resource_url))" onload="templates_init()" ng-if="document_resource_url"></div>
     </div>
 </div>
 <!---------------------------------------------------------Empty form------------------------------------------------>

@@ -3100,7 +3100,6 @@ Models.get_bank_cashes = function ($http,$rootScope,call_back,branch_id=null,cus
         }
         else{
             Models.request_sender($http,"get","bank_cashes",function (data) {
-                console.log(data)
                 if (data.data !== undefined){
                     let bank_cashes = data.data;
                     if (!self_account){
