@@ -178,20 +178,20 @@
         <!-- main header -->
         <header id="header_main" class="uk-hidden-small">
             <div class="header_main_content">
-                <nav class="uk-navbar" ng-if="nav_switch"  ng-include="'templates/app/body-parts/nav.html'" onload="nav_init()">
+                <nav class="uk-navbar" ng-if="nav_switch"  ng-include="'templates/app/body-parts/nav.html?version=((AppVersion))'" onload="nav_init()">
                     <!-- nav bar -->
                 </nav>
             </div>
-            <div class="header_main_search_form" ng-if="search_switch" ng-include="'templates/app/body-parts/search-bar.html'" onload="search_bar_init()">
+            <div class="header_main_search_form" ng-if="search_switch" ng-include="'templates/app/body-parts/search-bar.html?version=((AppVersion))'" onload="search_bar_init()">
 
             </div>
         </header><!-- main header end -->
         <!-- main sidebar -->
         <aside id="sidebar_main" class="uk-hidden-small">
-            <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="'templates/app/body-parts/main-header.html'" onload="main_header_init()">
+            <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="'templates/app/body-parts/main-header.html?version=((AppVersion))'" onload="main_header_init()">
                 <!-- side bar main -->
             </div>
-            <div class="menu_section" ng-if="main_menu_switch" ng-include="'templates/app/body-parts/main-menu.html'" onload="main_menu_init()">
+            <div class="menu_section" ng-if="main_menu_switch" ng-include="'templates/app/body-parts/main-menu.html?version=((AppVersion))'" onload="main_menu_init()">
                 <!-- main menu -->
             </div>
 
@@ -212,17 +212,17 @@
                 </div>
 
                 <div class="uk-float-left">
-                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif" alt="Loading image">
+                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif?version=((AppVersion))" alt="Loading image">
                 </div>
 
             </div>
         </div>
         <div id="page_content" class="left-margin-remove-small" ng-if="!page_access && logged">
-            <ng-include ng-if="denied_page_switch" src="'templates/app/pages/505.html'"></ng-include>
+            <ng-include ng-if="denied_page_switch" src="'templates/app/pages/505.html?version=((AppVersion))'"></ng-include>
         </div>
 
         <div ng-if="!logged && !denied_page_switch" >
-            <ng-include src="'templates/app/pages/login-recommend.html'" onload="login_init()"></ng-include>
+            <ng-include src="'templates/app/pages/login-recommend.html?version=((AppVersion))'" onload="login_init()"></ng-include>
         </div>
 
         <!-- message box error -->
@@ -265,7 +265,6 @@
             echo "<script> let compress = $compress;  let offline_switch = $software_offline_switch;  </script>";
         ?>
         <?php if ($compress):?>
-<!--            <script src="static/app/assets/js/index.js"></script>-->
             <script>
                 if (compress){
                     if("serviceWorker" in navigator){

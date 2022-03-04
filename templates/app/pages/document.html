@@ -8,7 +8,7 @@
                     <div id="document_edit_form"></div>
                 </div>
             </div>
-            <div class="uk-width-large-3-10 hidden-print uk-visible-large" ng-include="'templates/app/pages/parts/document-list.html'">
+            <div class="uk-width-large-3-10 hidden-print uk-visible-large" ng-include="'templates/app/pages/parts/document-list.html?version=((AppVersion))'">
 
             </div>
         </div>
@@ -24,12 +24,12 @@
 
 
     <div id="sidebar_secondary">
-        <div class="sidebar_secondary_wrapper uk-margin-remove" ng-include="'templates/app/pages/parts/document-list.html'">
+        <div class="sidebar_secondary_wrapper uk-margin-remove" ng-include="'templates/app/pages/parts/document-list.html?version=((AppVersion))'">
 
         </div>
     </div>
     <div>
-        <ng-include src="((document_resource_url))" onload="templates_init()" ng-if="document_resource_url"></ng-include>
+        <ng-include src="((document_resource_url))?version=((AppVersion))" onload="templates_init()" ng-if="document_resource_url"></ng-include>
     </div>
 </div>
 <!---------------------------------------------------------Empty form------------------------------------------------>

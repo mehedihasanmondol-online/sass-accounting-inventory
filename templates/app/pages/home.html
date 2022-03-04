@@ -7,7 +7,7 @@
             </div>
             <div class="uk-grid" data-uk-grid-margin="">
                 <div class="uk-width-medium-1-1 documents-flow-table">
-                    <ng-include src="'templates/app/pages/data-table.html'"></ng-include>
+                    <ng-include src="'templates/app/pages/data-table.html?version=((AppVersion))'"></ng-include>
                 </div>
 
             </div>
@@ -15,7 +15,7 @@
         <div class="" ng-if="!page_permission">
             <p class="uk-text-center" ng-if="!customer_home">You are not permitted for this page!</p>
             <div ng-if="customer_home">
-                <ng-include src="'templates/app/pages/customer-home.html'"></ng-include>
+                <ng-include src="'templates/app/pages/customer-home.html?version=((AppVersion))'"></ng-include>
             </div>
         </div>
 
