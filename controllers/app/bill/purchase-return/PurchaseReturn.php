@@ -638,13 +638,13 @@ class PurchaseReturn
         $this->update_properties($document_id);
         $status = 0;
 
-        if ($this->total_paid_amount < $this->net_payable_amount ){
-            if ($this->assistant->number->amount($this->total_paid_amount)){
-                $status = 2;
-            }
-        }
-        elseif ($this->total_paid_amount == $this->net_payable_amount ){
+        $net_payable_amount = $this->get_net_payable_amount();
+
+        if ($net_payable_amount <= 0){
             $status = 1;
+        }
+        else if ($net_payable_amount > 0 and $this->total_paid_amount > 0){
+            $status = 2;
         }
 
         (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);

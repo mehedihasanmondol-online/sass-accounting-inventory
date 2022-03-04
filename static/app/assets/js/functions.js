@@ -3100,6 +3100,7 @@ Models.get_bank_cashes = function ($http,$rootScope,call_back,branch_id=null,cus
         }
         else{
             Models.request_sender($http,"get","bank_cashes",function (data) {
+                console.log(data)
                 if (data.data !== undefined){
                     let bank_cashes = data.data;
                     if (!self_account){
@@ -5174,7 +5175,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             let default_value = $(that.$input).attr("data-default-value");
             let items  = $rootScope[default_options.key_name].items;
             items = Models.filter_in_array(items,{
-                user_type:default_options.user_type
+                user_type: default_options.user_type === 'vendor' ? 'supplier' : default_options.user_type
             },true);
 
             if (!items.length){

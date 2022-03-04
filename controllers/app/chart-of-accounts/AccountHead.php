@@ -599,6 +599,7 @@ class AccountHead
         $setting_instance->update_property();
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+
         $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
 
         $branch_id = $branch_id ? $branch_id : $this->assistant->client->logged_branch_id();
@@ -607,7 +608,7 @@ class AccountHead
         $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
           where  accounts_heads.active != :delete  and 
           accounts_heads.secondary_account_id = :secondary_account_id 
-        group by accounts_heads.id  ";
+        ";
         $data = array(
             ":delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
@@ -618,7 +619,7 @@ class AccountHead
             $data[':active'] = 1;
         }
 
-
+        $sql .= ' group by accounts_heads.id  ';
 
         return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
     }
@@ -637,11 +638,10 @@ class AccountHead
           left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
          
           where  accounts_heads.active != :delete and accounts_heads.id = :account_id and 
-          accounts_heads.secondary_account_id = :secondary_account_id and branch_bank_cashes.active = :active group by accounts_heads.id 
+          accounts_heads.secondary_account_id = :secondary_account_id  group by accounts_heads.id 
         ";
         $data = array(
             ":delete" => 2,
-            ":active" => 1,
             ":secondary_account_id" => $bank_cash_account,
             ":account_id" => $bank_id,
             ":source_id" => '',
@@ -649,7 +649,7 @@ class AccountHead
         );
 
         $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data);
-        $result['balance'] = $this->assistant->number->amount($result['balance']) ?? 0;
+        $result['balance'] = $this->assistant->number->amount($result['balance'] ?? 0 );
         return $result;
     }
 

@@ -87,7 +87,7 @@ class AccountHeadListWithParentView extends AccountHead {
 }
 
 class AccountHeadBankCashView extends AccountHead {
-    public $bank_cash_assign = " case when branch_bank_cashes.id is null then 0 else 1 end as bank_cash_assign ";
+    public $bank_cash_assign = " case when branch_bank_cashes.active = 1 then 1 else 0 end as bank_cash_assign ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";
@@ -100,7 +100,7 @@ class AccountHeadBankCashView extends AccountHead {
 
 class AccountHeadBankCashBalanceView extends AccountHead {
     public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else accounts_last_updates.cash_equivalent_balance end as balance ";
-    public $bank_cash_assign = " case when branch_bank_cashes.id is null then 0 else 1 end as bank_cash_assign ";
+    public $bank_cash_assign = " case when branch_bank_cashes.active = 1 then 1 else 0 end as bank_cash_assign ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";

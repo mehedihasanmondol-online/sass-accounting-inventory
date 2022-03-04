@@ -195,6 +195,7 @@ class Purchase
 
 
 
+
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
         আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
         document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
@@ -680,14 +681,13 @@ class Purchase
     public function assign_payment_status($document_id){
         $this->update_properties($document_id);
         $status = 0;
+        $net_payable_amount = $this->get_net_payable_amount();
 
-        if ($this->total_paid_amount < $this->net_payable_amount - ($this->total_return_amount)){
-            if ($this->assistant->number->amount($this->total_paid_amount)){
-                $status = 2;
-            }
-        }
-        elseif ($this->total_paid_amount == $this->net_payable_amount - ($this->total_return_amount)){
+        if ($net_payable_amount <= 0){
             $status = 1;
+        }
+        else if ($net_payable_amount > 0 and $this->total_paid_amount > 0){
+            $status = 2;
         }
 
         (new Document($this->assistant->crud->connection))->update_payment_status($document_id,$status);
