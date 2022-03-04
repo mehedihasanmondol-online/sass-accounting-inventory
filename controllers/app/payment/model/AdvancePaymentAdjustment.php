@@ -38,5 +38,6 @@ class AdvancePaymentAdjustmentView extends AdvancePaymentAdjustment {
     {
         $this->document_id = "advance_payment_adjustments.document_id";
         $this->active = "advance_payment_adjustments.active";
+        $this->remain_amount = "advance_payment_adjustments.remain_amount";
     }
 }

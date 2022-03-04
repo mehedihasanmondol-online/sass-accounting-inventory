@@ -86,6 +86,7 @@ class ReceiptCollection
         foreach ($this->assistant->crud->retriever("receipts",$columns,$sql,$data) as $key => $value){
             $receipt_document->$key = $value;
         }
+        $this->update_properties($document_id);
         $receipt_document->net_payable_amount = $this->assistant->number->amount($receipt_document->net_payable_amount);
         $receipt_document->grand_total = $this->assistant->number->amount($receipt_document->grand_total,2);
 
@@ -126,7 +127,7 @@ class ReceiptCollection
                 $receipt_document_custom_property_view->support_image_available = 1;
             }
 
-            $receipt_document_custom_property_view->payment_amount = $this->assistant->number->amount($receipt_document->net_payable_amount - $receipt_document->total_paid_amount);
+            $receipt_document_custom_property_view->payment_amount = $this->assistant->number->amount($this->get_net_payable_amount());
             $receipt_document_custom_property_view->payment_switch = 1;
             if ($receipt_document_custom_property_view->payment_amount <= 0){
                 $receipt_document_custom_property_view->payment_switch = 0;
@@ -138,6 +139,15 @@ class ReceiptCollection
                 $receipt_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($receipt_document->document_id);
             }
             $receipt_document_custom_property_view->activities = $this->get_activities($document_id);
+
+
+            $remain_adjustments = (new AdvancePaymentAdjustment($this->assistant->crud->connection))->get_remain_adjustments($document_id);
+
+            $net_remain = 0;
+            foreach ($remain_adjustments as $item){
+                $net_remain += $item['remain_amount'];
+            }
+            $receipt_document_custom_property_view->remain_adjustment_amount = $net_remain;
             
 
         }

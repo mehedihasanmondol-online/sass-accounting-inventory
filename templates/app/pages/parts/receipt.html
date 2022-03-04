@@ -184,6 +184,18 @@
                 <div class="payment-form uk-hidden"></div>
                 {{/if}}
 
+                <div class="uk-margin-top">
+                {{#if remain_adjustment_amount}}
+                <button class="md-btn md-btn-flat-primary md-btn-mini hidden-print adjustment-payment-adjustment">
+                    {{#ifCond document_type_option '==' 29}} Invoice{{/ifCond}}
+                    {{#ifCond document_type_option '==' 30}} Purchase{{/ifCond}}
+
+                    adjustment ({{remain_adjustment_amount}} {{currency}})</button>
+
+                {{/if}}
+                </div>
+
+
                 {{#if support_image_available}}
                 <div class="uk-margin-top hidden-print">
                     {{#each support_images}}

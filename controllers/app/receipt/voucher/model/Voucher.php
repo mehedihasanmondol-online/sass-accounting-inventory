@@ -94,6 +94,7 @@ class VoucherDocumentCustomPropertyView{
     public $support_image_available = 0;
     public $date_format_issue_date = "";
     public $activities = array();
+    public $remain_adjustment_amount = 0;
     public $payment_amount = 0;
     public $payment_switch = 0;
     public $payment_button_text = 'Collection';

@@ -2319,6 +2319,17 @@ altair_documents  = {
 
                 $window.resize();
                 Models.payment_form("",$http,$scope);
+                
+                if (Number(data.document_type_option) === 29 || Number(data.document_type_option) === 30){
+                    $(".adjustment-payment-adjustment").click(function () {
+                        Models.request_sender($http,"update","advance_payment_adjustment",function (response) {
+                            if (response.status){
+                                Models.add_action(response);
+                                altair_documents.open_document($http,$scope,data.document_id);
+                            }
+                        },["'"+data.document_id+"'"])
+                    });
+                }
 
                 setTimeout(function() {
                     // reinitialize uikit margin

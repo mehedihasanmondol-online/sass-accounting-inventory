@@ -22,6 +22,11 @@
         function software_info_update(){
             return (new Setting())->update_from_request()->conclusion();
         }
+
+        function advance_payment_adjustment($document_id){
+            return (new AdvancePaymentAdjustment())->payments_adjustment($document_id)->conclusion();
+        }
+
         function resend_bulk_push_pull(){
             return (new PushPullNotification())->send_campaign_notifications_from_request()->conclusion();
         }
