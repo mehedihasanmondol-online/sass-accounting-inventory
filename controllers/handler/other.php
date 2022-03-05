@@ -1298,6 +1298,15 @@ class other{
             $request_instance = new ReceiptPayment();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "payment_to_supplier" and $document_type == "receipt"){
+            $request_instance = new ReceiptPaymentToSupplier();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "collection_from_customer" and $document_type == "receipt"){
+            $request_instance = new ReceiptCollectionFromCustomer();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
         elseif ($document_sub_type == "contra" and $document_type == "receipt"){
             $request_instance = new ReceiptContra();
             $result = $request_instance->delete($document_id)->conclusion();

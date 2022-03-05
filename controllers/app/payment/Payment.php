@@ -978,4 +978,10 @@ class Payment
 
         return $debugger_instance;
     }
+
+    public function delete($document_id){
+        return $this->assistant->crud->deleter("payments","where document_id=:document_id",array(
+            ":document_id" => $document_id
+        ));
+    }
 }

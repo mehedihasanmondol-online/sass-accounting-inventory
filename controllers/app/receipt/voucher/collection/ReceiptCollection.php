@@ -382,11 +382,6 @@ class ReceiptCollection
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
 
-//        if ($this->reference_profile_id){
-//            $this->reference_profile_id = $this->assistant->client->logged_user_id();
-//        }
-
-
         return true;
     }
 
@@ -592,6 +587,44 @@ class ReceiptCollection
         return $debugger_instance;
     }
 
+
+    public function reverse_sale_payment($receipt_document_id){
+        $payment_instance = new Payment($this->assistant->crud->connection);
+        $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
+        $payments = $auto_payment_instance->get_payments($receipt_document_id);
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        foreach ($payments as $item){
+            $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
+            $sale_instance->assign_payment_status($item['document_id']);
+            $sale_instance->update_reconciliation_status($item['document_id'],0);
+            $payment_instance->delete($item['payment_document_id']);
+
+        }
+
+        return $auto_payment_instance->delete_by_receipt_id($receipt_document_id);
+
+    }
+
+    public function reverse_purchase_payment($receipt_document_id){
+        $payment_instance = new Payment($this->assistant->crud->connection);
+        $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
+        $payments = $auto_payment_instance->get_payments($receipt_document_id);
+        $sale_instance = new Purchase($this->assistant->crud->connection);
+        foreach ($payments as $item){
+            $sale_instance->paid_amount_increment($this->assistant->number->negative_number($item['amount']),$item['document_id']);
+            $sale_instance->assign_payment_status($item['document_id']);
+            $sale_instance->update_reconciliation_status($item['document_id'],0);
+            $payment_instance->delete($item['payment_document_id']);
+
+        }
+
+        return $auto_payment_instance->delete_by_receipt_id($receipt_document_id);
+
+    }
+
+
+
+
     public function delete($document_id){
         $debugger = new Debugger();
         try{
@@ -602,6 +635,15 @@ class ReceiptCollection
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->update_properties($document_id);
+
+                if ($document_instance->type_option == 29){
+                    $this->reverse_sale_payment($document_id);
+                }
+                elseif ($document_instance->type_option == 30){
+                    $this->reverse_purchase_payment($document_id);
+                }
+
+
                 $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
 
                 if (!$delete_accounts_adjustment->status){

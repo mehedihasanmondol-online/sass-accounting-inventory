@@ -121,6 +121,8 @@ class AdvancePaymentAdjustment
             $payment_instance->accounts_entry_switch = 0;
             $payment_instance->update_properties($payment_document_id);
 
+            $auto_payment_instance = new AutoPayment($this->assistant->crud->connection);
+
 
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($payment_instance->document_id_of);
@@ -165,6 +167,12 @@ class AdvancePaymentAdjustment
                             if (!$payment->status){
                                 $debugger_instance->merge_issues_from_other($payment);
                             }
+                            else{
+                                $auto_payment_instance->document_id = $document['document_id'];
+                                $auto_payment_instance->payment_document_id = $payment_instance->document_id;
+                                $auto_payment_instance->receipt_document_id = $document_instance->document_id;
+                                $auto_payment_instance->create();
+                            }
 
                         }
 
@@ -202,12 +210,18 @@ class AdvancePaymentAdjustment
                             $_REQUEST['date'] = date("Y-m-d");
                             $_REQUEST['document_id'] = $document['document_id'];
                             $_REQUEST['amount'] = $payment_amount;
-                            $_REQUEST['bank_id'] = $wallet_account['id'];
+                            $_REQUEST['bank_id'] = $payment_instance->bank_id;
 
                             $payment = $payment_instance->add();
 
                             if (!$payment->status){
                                 $debugger_instance->merge_issues_from_other($payment);
+                            }
+                            else{
+                                $auto_payment_instance->document_id = $document['document_id'];
+                                $auto_payment_instance->payment_document_id = $payment_instance->document_id;
+                                $auto_payment_instance->receipt_document_id = $document_instance->document_id;
+                                $auto_payment_instance->create();
                             }
 
                         }
@@ -215,7 +229,6 @@ class AdvancePaymentAdjustment
                         if ($adjustment_amount == 0){
                             break;
                         }
-
 
                     }
                 }
