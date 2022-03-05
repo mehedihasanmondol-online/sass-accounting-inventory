@@ -355,16 +355,19 @@
                         <div class="user-info"></div>
 
                     </div>
-                    <div class="uk-width-medium-2-10 suggest-before-prescription">
-                        <!--<a href="" class="suggest-link" target="_blank">-->
-                        <!--<div class="uk-button-dropdown hide" >-->
-                        <!--<div class="uk-badge uk-badge-warning uk-badge-notification">-->
-                        <!--<span class="suggest-number">26</span>-->
-                        <!--<i class="material-icons ">&#xE313;</i>-->
-                        <!--</div>-->
+                    <div class="uk-width-medium-2-10 suggest-before-documents uk-hidden">
+                        <div class="uk-button-dropdown" data-uk-tooltip="" title="Previous documents">
+                            <div class="uk-button-dropdown uk-badge-warning" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <span class="number-of-suggest"></span> <i class="material-icons  ">&#xE313;</i>
+                                <div class="uk-dropdown uk-dropdown-small uk-dropdown-scrollable">
+                                    <ul class="uk-nav uk-nav-dropdown">
 
-                        <!--</div>-->
-                        <!--</a>-->
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="suggestion-description uk-margin-top"></div>
                     </div>
                 </div>
                 {{/if}}
@@ -527,7 +530,7 @@
         <div>
             <!--<p class="uk-text-small">Email: {{email}}</p>-->
             <p class="uk-text-small">{{address}}</p>
-            <p class="uk-text-small">{{address_line_2}}</p>
+            <div class="uk-text-small">{{contact_person}}</div>
         </div>
     </div>
 </script>
