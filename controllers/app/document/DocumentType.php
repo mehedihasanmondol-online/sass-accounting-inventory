@@ -120,7 +120,7 @@ class DocumentType
         foreach ($this->document_types as $document_type){
             foreach ($document_type['options'] as $type_option){
                 $name = $document_type['name']." ".$type_option['name'];
-                $this->document_type_options[] = (new DocumentTypeOptionMetaCreator($name,$type_option['id'],$document_type['id']))->get_meta();
+                $this->document_type_options[] = (new DocumentTypeOptionMetaCreator($name,$type_option['id'],$document_type['id'],$type_option['label']))->get_meta();
             }
         }
         return $this->document_type_options;

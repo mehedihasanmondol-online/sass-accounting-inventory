@@ -118,7 +118,9 @@ class AdvancePaymentAdjustment
 
         try{
             $payment_instance = new Payment($this->assistant->crud->connection);
+            $payment_instance->accounts_entry_switch = 0;
             $payment_instance->update_properties($payment_document_id);
+
 
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($payment_instance->document_id_of);
@@ -129,104 +131,93 @@ class AdvancePaymentAdjustment
             $adjustment_amount = $this->assistant->number->amount($advance_payment_instance->remain_amount);
 
             if ($adjustment_amount > 0){
-                $bank_accounts = (new AccountHead($this->assistant->crud->connection))->bank_type_heads("",false);
-                $wallet_account = $array_instance->query_in_array($bank_accounts,array(
-                    "bank_type" => 'self'
-                ));
+                if ($document_instance->type_option == 29){ /// collection from customer
+                    $invoice_type_option = $array_instance->query_in_array((new InvoiceType())->options,array("label" => 'sale'));
+                    $sale_instance = new Sale($this->assistant->crud->connection);
+                    $unpaid_sale_documents = $document_instance->get_unpaid_documents($document_instance->receiver_id,1);
+                    foreach ($unpaid_sale_documents as $document){
+                        $payment_instance->advance_payment_adjustment = 0;
+                        $sale = $sale_instance->get_sale_document($document['document_id'],true);
+                        $payable_amount = $sale['payment_amount'] ?? 0;
+                        if ($payable_amount > 0){
+                            $payment_amount = 0;
 
-                if (!$wallet_account){
-                    $debugger_instance->add_message('Wallet account not found');
+                            if ($adjustment_amount >= $payable_amount ){
+                                $payment_amount = $payable_amount;
+                                $adjustment_amount -= $payable_amount;
+
+                            }
+                            else{
+                                $payment_amount = $adjustment_amount;
+                                $adjustment_amount = 0;
+                            }
+
+                            $_REQUEST['type_option'] = 'sale';
+                            $_REQUEST['document_type'] = 'invoice';
+                            $_REQUEST['note'] = ($invoice_type_option['name'] || 'Invoice').' adjustment';
+                            $_REQUEST['date'] = date("Y-m-d");
+                            $_REQUEST['document_id'] = $document['document_id'];
+                            $_REQUEST['amount'] = $payment_amount;
+                            $_REQUEST['bank_id'] = $payment_instance->bank_id;
+
+                            $payment = $payment_instance->add();
+
+                            if (!$payment->status){
+                                $debugger_instance->merge_issues_from_other($payment);
+                            }
+
+                        }
+
+                        if ($adjustment_amount == 0){
+                            break;
+                        }
+
+
+                    }
                 }
-                else{
-                    if ($document_instance->type_option == 29){ /// collection from customer
-                        $invoice_type_option = $array_instance->query_in_array((new InvoiceType())->options,array("label" => 'sale'));
-                        $sale_instance = new Sale($this->assistant->crud->connection);
-                        $unpaid_sale_documents = $document_instance->get_unpaid_documents($document_instance->receiver_id,1);
-                        foreach ($unpaid_sale_documents as $document){
-                            $payment_instance->advance_payment_adjustment = 0;
-                            $sale = $sale_instance->get_sale_document($document['document_id'],true);
-                            $payable_amount = $sale['payment_amount'] ?? 0;
-                            if ($payable_amount > 0){
-                                $payment_amount = 0;
+                elseif ($document_instance->type_option == 30){ /// expense to supplier
+                    $bill_type_option = $array_instance->query_in_array((new BillType())->options,array("label" => 'purchase'));
+                    $sale_instance = new Purchase($this->assistant->crud->connection);
+                    $unpaid_sale_documents = $document_instance->get_unpaid_documents($document_instance->receiver_id,6);
+                    foreach ($unpaid_sale_documents as $document){
+                        $payment_instance->advance_payment_adjustment = 0;
+                        $sale = $sale_instance->get_purchase_document($document['document_id'],true);
+                        $payable_amount = $sale['payment_amount'] ?? 0;
+                        if ($payable_amount > 0){
+                            $payment_amount = 0;
 
-                                if ($adjustment_amount >= $payable_amount ){
-                                    $payment_amount = $payable_amount;
-                                    $adjustment_amount -= $payable_amount;
-
-                                }
-                                else{
-                                    $payment_amount = $adjustment_amount;
-                                    $adjustment_amount = 0;
-                                }
-
-                                $_REQUEST['type_option'] = 'sale';
-                                $_REQUEST['document_type'] = 'invoice';
-                                $_REQUEST['note'] = ($invoice_type_option['name'] || 'Invoice').' adjustment';
-                                $_REQUEST['date'] = date("Y-m-d");
-                                $_REQUEST['document_id'] = $document['document_id'];
-                                $_REQUEST['amount'] = $payment_amount;
-                                $_REQUEST['bank_id'] = $wallet_account['id'];
-
-                                $payment = $payment_instance->add();
-
-                                if (!$payment->status){
-                                    $debugger_instance->merge_issues_from_other($payment);
-                                }
+                            if ($adjustment_amount >= $payable_amount ){
+                                $payment_amount = $payable_amount;
+                                $adjustment_amount -= $payable_amount;
 
                             }
-
-                            if ($adjustment_amount == 0){
-                                break;
+                            else{
+                                $payment_amount = $adjustment_amount;
+                                $adjustment_amount = 0;
                             }
 
+                            $_REQUEST['type_option'] = 'purchase';
+                            $_REQUEST['document_type'] = 'bill';
+                            $_REQUEST['note'] = ($bill_type_option['name'] || 'Bill' ).' adjustment';
+                            $_REQUEST['date'] = date("Y-m-d");
+                            $_REQUEST['document_id'] = $document['document_id'];
+                            $_REQUEST['amount'] = $payment_amount;
+                            $_REQUEST['bank_id'] = $wallet_account['id'];
+
+                            $payment = $payment_instance->add();
+
+                            if (!$payment->status){
+                                $debugger_instance->merge_issues_from_other($payment);
+                            }
 
                         }
-                    }
-                    elseif ($document_instance->type_option == 30){ /// expense to supplier
-                        $bill_type_option = $array_instance->query_in_array((new BillType())->options,array("label" => 'purchase'));
-                        $sale_instance = new Purchase($this->assistant->crud->connection);
-                        $unpaid_sale_documents = $document_instance->get_unpaid_documents($document_instance->receiver_id,6);
-                        foreach ($unpaid_sale_documents as $document){
-                            $payment_instance->advance_payment_adjustment = 0;
-                            $sale = $sale_instance->get_purchase_document($document['document_id'],true);
-                            $payable_amount = $sale['payment_amount'] ?? 0;
-                            if ($payable_amount > 0){
-                                $payment_amount = 0;
 
-                                if ($adjustment_amount >= $payable_amount ){
-                                    $payment_amount = $payable_amount;
-                                    $adjustment_amount -= $payable_amount;
-
-                                }
-                                else{
-                                    $payment_amount = $adjustment_amount;
-                                    $adjustment_amount = 0;
-                                }
-
-                                $_REQUEST['type_option'] = 'purchase';
-                                $_REQUEST['document_type'] = 'bill';
-                                $_REQUEST['note'] = ($bill_type_option['name'] || 'Bill' ).' adjustment';
-                                $_REQUEST['date'] = date("Y-m-d");
-                                $_REQUEST['document_id'] = $document['document_id'];
-                                $_REQUEST['amount'] = $payment_amount;
-                                $_REQUEST['bank_id'] = $wallet_account['id'];
-
-                                $payment = $payment_instance->add();
-
-                                if (!$payment->status){
-                                    $debugger_instance->merge_issues_from_other($payment);
-                                }
-
-                            }
-
-                            if ($adjustment_amount == 0){
-                                break;
-                            }
-
-
+                        if ($adjustment_amount == 0){
+                            break;
                         }
-                    }
 
+
+                    }
                 }
 
                 if (!$debugger_instance->issue_found()){

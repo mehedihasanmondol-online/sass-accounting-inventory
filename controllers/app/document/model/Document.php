@@ -67,6 +67,15 @@ class DocumentUnpaidView extends Document {
         $this->payment_status = "documents.payment_status";
     }
 }
+class DocumentSuggestView extends Document {
+    public function __construct()
+    {
+        $this->document_id = "documents.document_id";
+        $this->receiver_id = "documents.receiver_id";
+        $this->member_id = "documents.member_id";
+        $this->time = "documents.time";
+    }
+}
 
 class UserDocumentView extends Document {
     public function __construct()

@@ -56,6 +56,52 @@ class Document
 
     }
 
+    public function get_user_documents($receiver_id,$document_type_option,$document_type){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $document_type_instance = new DocumentType();
+        $document_type_option_data = $array_instance->query_in_array($document_type_instance->get_type_options(),array(
+            "label" => $document_type_option
+        ));
+        $document_type_option_id = $document_type_option_data['id'] ?? 0;
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentSuggestView());
+        $sql = "
+        where documents.receiver_id = :receiver_id and documents.branch_id = :branch_id and documents.active = :active ";
+        $data = array(
+            ":active" => 1,
+            ":receiver_id" => $receiver_id,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+        );
+
+        $sql .= " and type_option = :type_option ";
+        $data[':type_option'] = $document_type_option_id;
+
+        $debugger->data = $this->assistant->crud->retriever("documents",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['type_option'] = $document_type_option;
+            $debugger->data[$index]['type'] = $document_type;
+        }
+
+        $description = "";
+        if ($debugger->data){
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_properties($receiver_id);
+            if ($customer_instance->balance >= 0){
+                $description .= "Balance: ".$customer_instance->balance;
+            }
+            else{
+                $description .= "Due: ".abs($customer_instance->balance);
+            }
+
+        }
+        $debugger->add_property('description',$description);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+
 
     public function get_first_entry_date(){
         $sql = " limit 1";

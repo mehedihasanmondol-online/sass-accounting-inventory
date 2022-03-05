@@ -15,6 +15,7 @@ class Payment
     use ActivityActionTrait;
 
     public $document_type_option_id = 22;
+    public $accounts_entry_switch= 1;
     public $document_type_id = 7;
     public $table_name = "payments";
 
@@ -760,9 +761,11 @@ class Payment
                 $this->create();
                 if (!$this->reconciliation_payment){
                     $this->increment_paid_amount_field();
-                    $generate_accounts = $this->generate_accounts();
-                    if (!$generate_accounts->status){
-                        $debugger_instance->merge_issues_from_other($generate_accounts);
+                    if ($this->accounts_entry_switch){
+                        $generate_accounts = $this->generate_accounts();
+                        if (!$generate_accounts->status){
+                            $debugger_instance->merge_issues_from_other($generate_accounts);
+                        }
                     }
 
                     $debugger_instance->add_property('payment_status',$this->assign_payment_status());
@@ -937,10 +940,13 @@ class Payment
                 $this->basic_update();
                 if ($this->edit_status == 1){
                     $this->increment_paid_amount_field();
-                    $generate_accounts = $this->generate_accounts();
-                    if (!$generate_accounts->status){
-                        $debugger_instance->merge_issues_from_other($generate_accounts);
+                    if ($this->accounts_entry_switch){
+                        $generate_accounts = $this->generate_accounts();
+                        if (!$generate_accounts->status){
+                            $debugger_instance->merge_issues_from_other($generate_accounts);
+                        }
                     }
+
 
                     $this->assign_payment_status();
 

@@ -78,11 +78,13 @@ class DocumentTypeOptionMetaCreator{
     public $id = "";
     public $name = "";
     public $parent_id = "";
-    public function __construct($name,$id,$parent_id)
+    public $label = "";
+    public function __construct($name,$id,$parent_id,$label)
     {
         $this->id = $id;
         $this->name = $name;
         $this->parent_id = $parent_id;
+        $this->label = $label;
     }
 
     public function get_meta(){

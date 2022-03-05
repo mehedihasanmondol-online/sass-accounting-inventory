@@ -176,6 +176,7 @@ altair_documents  = {
                                 if (response.data !== undefined){
                                     if (response.data.length){
                                         $(".number-of-suggest").text(response.data.length);
+                                        $(".suggestion-description").html("<span class='uk-text-small uk-text-muted'>"+response.description+" "+$scope.root.currency+"</span>");
                                         let suggest_elem = $(".suggest-before-documents");
                                         suggest_elem.removeClass("uk-hidden");
                                         let list_template = $(".suggest-document-items-template").html();
@@ -193,7 +194,7 @@ altair_documents  = {
                                 else{
                                     $(".add-new-vendor-button").removeClass("uk-hidden");
                                 }
-                            },["'"+value+"'"]);
+                            },["'"+value+"'","'"+$scope.document_sub_type+"'","'"+$scope.doc_type+"'"]);
                         }
 
 

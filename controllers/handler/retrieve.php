@@ -719,8 +719,9 @@
             return $request_instance->get_branch_item();
         }
 
-        function get_user_documents($user_id){
-            return (new Sale())->get_user_documents($user_id)->conclusion();
+        function get_user_documents($user_id,$document_type_option,$document_type){
+
+            return (new Document())->get_user_documents($user_id,$document_type_option,$document_type)->conclusion();
         }
 
 

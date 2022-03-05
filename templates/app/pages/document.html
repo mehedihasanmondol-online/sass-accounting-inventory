@@ -236,3 +236,8 @@
         </ul>
     </div>
 </script>
+<script type="suggest-document-items-template" class="suggest-document-items-template">
+    {{#each this}}
+    <li><a target="_blank" href="{{type}}/{{type_option}}/{{document_id}}" class='not-allow-offline'>{{member_id}}</a></li>
+    {{/each}}
+</script>
