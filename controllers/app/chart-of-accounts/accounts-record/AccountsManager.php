@@ -78,7 +78,7 @@ class AccountsManager
         /** collection,payment, income,expene map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
         if ($amount){
-            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$amount,$description,$advance_source,$secondary_alternate_account_id,$subjective_amount,$tag))->get_meta();
+            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$source,$this->assistant->number->amount($amount,2),$description,$advance_source,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag))->get_meta();
 
         }
 

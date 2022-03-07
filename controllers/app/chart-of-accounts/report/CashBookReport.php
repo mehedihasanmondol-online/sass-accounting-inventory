@@ -349,8 +349,8 @@ class CashBookReport
             );
 
             $calculation = array(
-                "total_inflow" => $this->assistant->number->amount($total_in_flow),
-                "total_outflow" => $this->assistant->number->amount($total_out_flow),
+                "total_inflow" => $this->assistant->number->amount($this->assistant->number->amount($total_in_flow,2)),
+                "total_outflow" => $this->assistant->number->amount($this->assistant->number->amount($total_out_flow,2)),
                 "total_starting_outflow" => $this->assistant->number->amount($total_starting_out_flow,2),
                 "total_starting_inflow" => $this->assistant->number->amount($total_starting_in_flow,2),
 

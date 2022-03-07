@@ -785,16 +785,6 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
     }
 
     if (Models.connection){
-        // console.log("http request");
-        // console.log(data.get("request_name") + "\n\n");
-
-        // for (let entry of data.entries()) {
-        //     let key = entry[0];
-        //     let value = entry[1];
-        //     console.log(key+": "+value);
-        // }
-
-
         // When connection is on
         $http({
             method : method,
@@ -836,37 +826,32 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
             })
     }
     else{
-        if (Models.offline_switch && Number(offline_switch)){
-            Models.offline_request_response(data,function (response) {
-                $http({
-                    method : "POST",
-                    url : request_url,
-                    data : data,
-                    headers: { 'Content-Type': undefined},
-                }).then(
-                    function () {
-                        if (loading){
-                            Models.loading_off();
-                            $("form button").removeClass("disabled");
+        Models.offline_request_response(data,function (response) {
+            $http({
+                method : "POST",
+                url : request_url,
+                data : data,
+                headers: { 'Content-Type': undefined},
+            }).then(
+                function () {
+                    if (loading){
+                        Models.loading_off();
+                        $("form button").removeClass("disabled");
+                    }
+                    call_back(response);
+                    if (validation){
+                        Models.informer(response);
+                        if (typeof data !== "object"){
+                            Models.server_response(response);
                         }
-                        call_back(response);
-                        if (validation){
-                            Models.informer(response);
-                            if (typeof data !== "object"){
-                                Models.server_response(response);
-                            }
-                        }
+                    }
 
-                    },
-                    function(response) {
+                },
+                function(response) {
 
 
-                    })
-            },$scope);
-        }
-        else{
-            Models.smart_informer(1,"Your connection has been lost");
-        }
+                })
+        },$scope);
 
 
 
@@ -6024,6 +6009,20 @@ Models.item_resource = function(call_back){
     Models.script_load("static/app/assets/js/ng-functions/item.js",function () {
         call_back();
     });
+};
+
+Models.offline_db_init = function($scope,$http,call_back){
+    if (Models.offline_connection){
+        call_back();
+    }
+    else{
+        Models.script_load("static/app/assets/js/offline.js",function () {
+            offline_instance.init($scope,$http,function () {
+                call_back();
+            })
+        });
+    }
+
 };
 
 Models.clip_board_resource = function(call_back){

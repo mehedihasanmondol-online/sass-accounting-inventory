@@ -817,10 +817,37 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             // console.log(data);
             let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 
-            // Models.script_load("static/app/assets/js/offline.js",function () {
-            //     offline_instance.init($scope,$http,function () {
+            // Models.offline_db_init($scope,$http,function () {
             //
-            //     })
+            //     Models.offline_connection.remove({
+            //         from:"server_responses",
+            //         where:{
+            //             method_name:'basic_info'
+            //         }
+            //     }).then(function (delete_rows) {
+            //         Models.offline_connection.insert({
+            //             into:"server_responses",
+            //             values:[
+            //                 {
+            //                     response:{
+            //                         status:1,
+            //                         messages:[],
+            //                         errors:[],
+            //                         data:{
+            //                             basic_info:data
+            //                         }
+            //                     },
+            //                     method_name:'basic_info'
+            //                 }
+            //             ]
+            //         }).then(function (inserted_rows) {
+            //             if (!inserted_rows){
+            //                 console.log("Basic info save failed");
+            //             }
+            //
+            //         })
+            //     });
+            //
             // });
 
 

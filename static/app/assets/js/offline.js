@@ -19,6 +19,12 @@ var offline_instance = {
                             notNull: true,
                             dataType: 'object'
                         },
+                        {
+                            name:'method_name',
+                            notNull: true,
+                            dataType: 'string'
+                        },
+
                     ]
                 }
             ]

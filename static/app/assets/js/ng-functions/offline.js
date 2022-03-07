@@ -17,31 +17,14 @@ Models.offline_request_handler = function(form_data,call_back,$scope=null){
             let skip = 0;
             let count = false;
             if(just_name_of_request === "basic_info"){
-                connection.select({
-                    from:"basic_requirements",
+                Models.offline_connection.select({
+                    from:"server_responses",
                     where:{
-                        type:"basic_info"
+                        method_name:"basic_info"
                     }
                 }).then(function (result) {
                     if (result.length){
-                        let basic_info = result[0].data;
-                        let logged_user_id = Cookies.get("logged_user_id");
-                        if (logged_user_id === undefined){
-                            let keys = Object.keys(basic_info);
-                            let not_need = ["logged_user_id","logged_user","logged_branch","logged_branch_id","last_activate_branch"];
-                            let new_basic_info = {};
-                            for(let key of keys){
-                                let index = not_need.indexOf(key);
-                                if (index === -1){
-                                    new_basic_info[key] = basic_info[key];
-                                }
-                            }
-                            basic_info = new_basic_info;
-                        }
-
-                        return_object.basic_info = basic_info;
-                        return_object.status = 1;
-                        call_back(return_object);
+                        call_back(result[0].response);
                     }
                     else{
                         return_object.errors.push("Basic info not found");
@@ -233,7 +216,6 @@ Models.offline_payment = function(connection,form_data,$scope,call_back){
                                                             edited: 0,
                                                             deleted: 0,
                                                         };
-
 
                                                         /// insert all data
 
