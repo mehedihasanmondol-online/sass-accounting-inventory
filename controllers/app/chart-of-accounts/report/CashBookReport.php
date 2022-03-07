@@ -286,6 +286,13 @@ class CashBookReport
                 $report_info_array[] = "Bank type: ".$string_instance->readable_text($this->bank_type);
             }
 
+            if (count($this->account_ids) == 1){
+                $bank = $array_instance->query_in_array($account_heads_by_parent,array("id" => $this->account_ids[0]));
+                $report_info .= "<p>Bank name: ".$bank['name'] ?? '';
+                $report_info_array[] = "Bank name: ".$bank['name'] ?? '';
+            }
+
+
             $profile_instance = new Profile($this->assistant->crud->connection);
             if ($this->source_ids){
                 $profile_instance->update_properties($this->source_ids[0]);
