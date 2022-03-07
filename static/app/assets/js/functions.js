@@ -735,6 +735,13 @@ Models.is_multiple_form_key = function(str){
     return result;
 };
 
+Models.offline_request_response = function(data,call_back,$scope=null){
+    Models.offline_request_handler(Models.offline_connection,data,function (response) {
+        call_back(response);
+    },$scope);
+};
+
+
 Models.$http = function($http,data,call_back,loading = true,request_url="request",validation = true,$scope=null,method="POST"){
     if(loading){
         Models.loading_on();

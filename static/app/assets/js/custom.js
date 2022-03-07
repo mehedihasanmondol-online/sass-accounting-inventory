@@ -92,6 +92,7 @@ window.addEventListener("beforeprint", function(event) {
 
 
 function setConnected(isConnected){
+    console.log('con')
     let offline_links = ["pos","invoice","items","#list","branch-items","#","customers","companies"];
     if( isConnected ){
         Models.connection = 1;

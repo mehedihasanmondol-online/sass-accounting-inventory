@@ -16,6 +16,7 @@ var urls = {
     system_notification_settings:{"url":"/system-notification-settings","page":"system-notification-settings"},
     logout:{"url":"/logout","page":"logout"},
     not_found:{"url":"/404","page":"404"},
+    offline:{"url":"/offline","page":"offline"},
     undefined_branch:{"url":"/branch-error","page":"branch-error"},
     login:{"url":"/login","page":"login"},
     initiate:{"url":"/initiate","page":"initiate"},
@@ -688,6 +689,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "forgot-password",
         "login-info-helper",
         "branch-error",
+        "offline",
     ];
 
     let public_pages = [
