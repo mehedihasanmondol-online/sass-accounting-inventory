@@ -553,6 +553,10 @@ class AccountsManager
                             $accounts_last_update_instance->source_id = $source;
                             $accounts_last_update_instance->account_id = $account_id;
 
+                            $balance = $this->assistant->number->amount($balance,2);
+                            $total_credit = $this->assistant->number->amount($total_credit,2);
+                            $total_debit = $this->assistant->number->amount($total_debit,2);
+
                             if ($transaction_method == "accural"){
                                 $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0,0);
                             }
@@ -610,9 +614,9 @@ class AccountsManager
                                     $ending_balance_instance->source_id = $source_id;
                                     $ending_balance_instance->time = $this->time;
                                     $ending_balance_instance->transaction_method = $method_name;
-                                    $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance']);
-                                    $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit']);
-                                    $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit']);
+                                    $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance'],2);
+                                    $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit'],2);
+                                    $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit'],2);
                                     $ending_balance_instance->assign();
 
                                 }
