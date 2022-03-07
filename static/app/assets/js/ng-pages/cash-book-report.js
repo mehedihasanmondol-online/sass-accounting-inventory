@@ -66,17 +66,9 @@ app.register.controller("cash_book_report",['$scope','$http','$rootScope','servi
                                 optgroupField:"grand_parent_name",
                                 searchField:["label","grand_parent_name"],
                                 options:[
-                                    {
-                                        label:"All accounts",
-                                        value:"all",
-                                        grand_parent_name:"All accounts"
-                                    }
+
                                 ],
-                                onInitialize:function () {
-                                    let that = this;
 
-
-                                }
                             });
 
 
