@@ -12,6 +12,7 @@ class CashBookReport
     public $assistant;
     public $start_date = "";
     public $end_date = "";
+    public $bank_type = "";
     public $account_ids = array();
     public $source_ids = array();
     public $branch_ids = array();
@@ -58,6 +59,7 @@ class CashBookReport
         $array_instance = new ArrayAction();
         $this->start_date = $_REQUEST['start_date'] ?? $this->start_date;
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
+        $this->bank_type = $_REQUEST['bank_type'] ?? $this->bank_type;
         $this->account_ids = $_REQUEST['accounts_id'] ?? $this->account_ids;
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;
         $this->source_ids = $_REQUEST['source_id'] ?? $this->source_ids;
@@ -85,18 +87,20 @@ class CashBookReport
 
             //// input bank cash account ids
             foreach ($array_instance->query_in_array($account_types_data,array("secondary_account_id" => $this->bank_cash_account),true) as $account){
-                $this->bank_cash_account_ids[] = $account['id'];
-            }
-
-            $this->bank_cash_account_ids = array_unique($this->bank_cash_account_ids);
-
-
-            foreach ($account_types_data as $account){
-                if ($account['secondary_account_id'] != $this->bank_cash_account){
+                $account_id_valid = false;
+                if ($this->bank_type and $this->bank_type == $account['bank_type']){
+                    $account_id_valid = true;
+                }
+                elseif (!$this->bank_type){
+                    $account_id_valid = true;
+                }
+                if($account_id_valid){
                     $this->account_ids[] = $account['id'];
                 }
 
+
             }
+
         }
 
         if (gettype($this->account_ids) != 'array'){
@@ -181,10 +185,10 @@ class CashBookReport
                 ));
                 $ending_balance = 0;
                 if ($ending_balance_data){
-                    $ending_balance = $ending_balance_data['total_credit'] - $ending_balance_data['total_debit'];
+                    $ending_balance = $ending_balance_data['total_debit'] - $ending_balance_data['total_credit'];
 
-                    $total_starting_in_flow += $ending_balance_data['total_credit'];
-                    $total_starting_out_flow += $ending_balance_data['total_debit'];
+                    $total_starting_in_flow += $ending_balance_data['total_debit'];
+                    $total_starting_out_flow += $ending_balance_data['total_credit'];
                 }
 
 
@@ -213,9 +217,9 @@ class CashBookReport
 
                     $item['amount'] = $this->assistant->number->amount($item['amount']);
 
-                    if ($item['transaction_type'] == "credit"){
+                    if ($item['transaction_type'] == "debit"){
                         $ending_balance += $item['amount'];
-                        $total_credit += $item['amount'];
+                        $total_debit += $item['amount'];
                         $account_change += $item['amount'];
 
                         $transactions['inflow'][] = array(
@@ -227,7 +231,7 @@ class CashBookReport
                     else{
                         $ending_balance -= $item['amount'];
                         $account_change -= $item['amount'];
-                        $total_debit += $item['amount'];
+                        $total_credit += $item['amount'];
                         $transactions['outflow'][] = array(
                             "description" => $item['description'],
                             "amount" => $item['amount'],
@@ -277,9 +281,10 @@ class CashBookReport
                 $report_info .= "<p>Branch: All";
                 $report_info_array[] = "Branch: All";
             }
-
-//            $report_info .= "<p>Report type: ".$string_instance->readable_text($this->transaction_method);
-//            $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
+            if ($this->bank_type){
+                $report_info .= "<p>Bank type: ".$string_instance->readable_text($this->bank_type);
+                $report_info_array[] = "Bank type: ".$string_instance->readable_text($this->bank_type);
+            }
 
             $profile_instance = new Profile($this->assistant->crud->connection);
             if ($this->source_ids){

@@ -66,7 +66,7 @@ class Activity
         $debugger->data = $this->assistant->crud->retriever("activities",$columns,$sql,$data,true);
 
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d, F, Y H:i A",$item['time']);
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
             $debugger->data[$index]['icon'] = $this->get_icon($item['action']);
         }
 

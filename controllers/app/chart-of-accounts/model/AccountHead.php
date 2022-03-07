@@ -167,6 +167,7 @@ class AccountTypesView extends AccountHead {
     public function __construct()
     {
         $this->name = "accounts_heads.name";
+        $this->bank_type = "accounts_heads.bank_type";
         $this->id = "accounts_heads.id";
         $this->secondary_account_id = "accounts_heads.secondary_account_id";
     }

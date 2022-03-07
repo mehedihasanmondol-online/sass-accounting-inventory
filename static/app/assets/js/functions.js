@@ -4,7 +4,8 @@ var requests = 0;
 var responses = 0;
 var data_sync_from_offline_running = 0;
 var offline_connection;
-Models.connection = 0;
+Models.connection = null;
+Models.offline_connection = null;
 
 
 Models.intervals = [];

@@ -88,7 +88,7 @@ class Time
             $date_time = date("Y-m-d H:i:s");
         }
         if (!$format){
-            $format = "M j Y g:i A";
+            $format = "j M, Y g:i A";
         }
         return date($format, strtotime($date_time));
     }

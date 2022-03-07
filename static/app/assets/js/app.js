@@ -817,6 +817,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             // console.log(data);
             let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 
+            // Models.script_load("static/app/assets/js/offline.js",function () {
+            //     offline_instance.init($scope,$http,function () {
+            //
+            //     })
+            // });
+
+
             let basic_info = data;
             $rootScope.logged_user_type = Models.logged_user_type($rootScope);
             let logged_user_id = basic_info.logged_user_id;
