@@ -1,5 +1,12 @@
+Models.offline_request_response = function(data,call_back,$scope=null){
+    Models.offline_request_handler(data,function (response) {
+        call_back(response);
+    },$scope);
+};
+
 Models.offline_request_handler = function(form_data,call_back,$scope=null){
     let request_name = form_data.get("request_name");
+
     let return_object = {
         status:1,
         messages:[],
@@ -23,6 +30,7 @@ Models.offline_request_handler = function(form_data,call_back,$scope=null){
                         method_name:"basic_info"
                     }
                 }).then(function (result) {
+
                     if (result.length){
                         call_back(result[0].response);
                     }
@@ -34,10 +42,33 @@ Models.offline_request_handler = function(form_data,call_back,$scope=null){
                 }).catch(function (error) {
                     return_object.errors.push(error.message);
                     call_back(return_object);
+                    console.log(error)
                 });
             }
+            else if(just_name_of_request === "main_menus"){
+                Models.offline_connection.select({
+                    from:"server_responses",
+                    where:{
+                        method_name:"main_menus"
+                    }
+                }).then(function (result) {
+
+                    if (result.length){
+                        call_back(result[0].response);
+                    }
+                    else{
+                        return_object.errors.push("Basic info not found");
+                        call_back(return_object);
+                    }
+
+                }).catch(function (error) {
+                    return_object.errors.push(error.message);
+                    call_back(return_object);
+                    console.log(error)
+                });
+            }
+
             else{
-                console.log(just_name_of_request);
                 return_object.messages.push("This request only allow for online mode.");
                 call_back(return_object);
             }
@@ -48,5 +79,6 @@ Models.offline_request_handler = function(form_data,call_back,$scope=null){
         return_object.errors.push("Request name undefined");
         call_back(return_object);
     }
+
 
 };

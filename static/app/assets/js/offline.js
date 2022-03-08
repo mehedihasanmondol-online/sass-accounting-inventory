@@ -1,4 +1,4 @@
-var offline_instance = {
+Models.offline_instance = {
     $scope:null,
     $http:null,
     db_structure:{},
@@ -33,14 +33,10 @@ var offline_instance = {
     init:function ($scope,$http,call_back=function () {}) {
         this.$scope = $scope;
         this.$http = $http;
-        Models.script_load("static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js",function () {
-            Models.script_load("static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker-fixed.js",function () {
-                Models.offline_connection = new JsStore.Instance();
-                offline_instance.open_db();
-                call_back();
-            });
+        Models.offline_connection = new JsStore.Instance();
+        Models.offline_instance.open_db();
+        call_back();
 
-        });
 
     },
 
@@ -52,7 +48,7 @@ var offline_instance = {
                 return Models.offline_connection.openDb(db_name);
 
             } else {
-                return Models.offline_connection.createDb(offline_instance.db_structure);
+                return Models.offline_connection.createDb(Models.offline_instance.db_structure);
             }
         }).catch(function(err) {
             console.error(err);

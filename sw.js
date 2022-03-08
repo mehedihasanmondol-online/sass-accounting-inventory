@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-0.4';
+let AppVersion = 'digitcare-0.1';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
@@ -61,81 +61,80 @@ self.addEventListener("fetch",function (event) {
         caches.open(AppVersion).then(function (cache) {
             return cache.match(event.request).then(function (res) {
 
-                // if (res !== undefined){
-                //     return res;
-                // }
-                // else{
-                //
-                //     let url =  new URL(event.request.url);
-                //     let extension = extentionOfUrl(url.pathname);
-                //
-                //     if (!navigator.onLine){
-                //         let image_extensions = ["png","jpg","gif","jpeg"];
-                //         if (image_extensions.indexOf(extension) !== -1){
-                //             return caches.match("static/app/assets/img/default/no-image.png?version="+AppVersion);
-                //         }
-                //         else if (extension === "html"){
-                //             return caches.match("templates/app/pages/offline.html?version="+AppVersion);
-                //         }
-                //         else if (extension === "request"){
-                //             console.log('request')
-                //             let resolve_response = new Response();
-                //             let config = {
-                //                 data:event.request.formData(),
-                //                 url:event.request.url,
-                //                 method:event.request.method,
-                //
-                //             };
-                //             resolve_response.data = {};
-                //             resolve_response.status = 200;
-                //             resolve_response.statusText = "OK";
-                //             resolve_response.xhrStatus = "complete";
-                //             resolve_response.config = config;
-                //             return new Promise(function (resolve,reject) {
-                //                 resolve(resolve_response);
-                //             });
-                //
-                //         }
-                //
-                //     }
-                //
-                //     return fetch(event.request).then(response => {
-                //
-                //         let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
-                //
-                //         let extension_allow = 0;
-                //         if (cacheables_extensions.indexOf(extension) !== -1){
-                //             extension_allow = 1;
-                //         }
-                //         if (event.request.method.toLowerCase() !== "post" && response.status === 200 && extension_allow){
-                //             cache.put(event.request, response.clone());
-                //         }
-                //
-                //         // console.log(event.request.url);
-                //         return response;
-                //     });
-                // }
+                if (res !== undefined){
+                    return res;
+                }
+                else{
 
-
-
-
-                return res || fetch(event.request).then(response => {
-
-                    let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
-                    const url =  new URL(event.request.url);
+                    let url =  new URL(event.request.url);
                     let extension = extentionOfUrl(url.pathname);
 
-                    let extension_allow = 0;
-                    if (cacheables_extensions.indexOf(extension) !== -1){
-                        extension_allow = 1;
-                    }
-                    if (event.request.method.toLowerCase() !== "post" && response.status === 200 && extension_allow){
-                        cache.put(event.request, response.clone());
+                    if (!navigator.onLine){
+                        let image_extensions = ["png","jpg","gif","jpeg"];
+                        if (image_extensions.indexOf(extension) !== -1){
+                            return caches.match("static/app/assets/img/default/no-image.png?version="+AppVersion);
+                        }
+                        else if (extension === "html"){
+                            return caches.match("templates/app/pages/offline.html?version="+AppVersion);
+                        }
+                        else if (extension === "request"){
+                            let resolve_response = new Response();
+                            let config = {
+                                data:event.request.formData(),
+                                url:event.request.url,
+                                method:event.request.method,
+
+                            };
+                            resolve_response.data = {};
+                            resolve_response.status = 200;
+                            resolve_response.statusText = "OK";
+                            resolve_response.xhrStatus = "complete";
+                            resolve_response.config = config;
+                            return new Promise(function (resolve,reject) {
+                                resolve(resolve_response);
+                            });
+
+                        }
+
                     }
 
-                    // console.log(event.request.url);
-                    return response;
-                });
+                    return fetch(event.request).then(response => {
+
+                        let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
+
+                        let extension_allow = 0;
+                        if (cacheables_extensions.indexOf(extension) !== -1){
+                            extension_allow = 1;
+                        }
+                        if (event.request.method.toLowerCase() !== "post" && response.status === 200 && extension_allow){
+                            cache.put(event.request, response.clone());
+                        }
+
+                        // console.log(event.request.url);
+                        return response;
+                    });
+                }
+
+
+
+
+                // return res || fetch(event.request).then(response => {
+                //
+                //     let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
+                //     const url =  new URL(event.request.url);
+                //     let extension = extentionOfUrl(url.pathname);
+                //
+                //     let extension_allow = 0;
+                //     if (cacheables_extensions.indexOf(extension) !== -1){
+                //         extension_allow = 1;
+                //     }
+                //     if (event.request.method.toLowerCase() !== "post" && response.status === 200 && extension_allow){
+                //         cache.put(event.request, response.clone());
+                //     }
+                //
+                //     // console.log(event.request.url);
+                //     return response;
+                // });
             })
         }).catch(function (error) {
             console.info(error);

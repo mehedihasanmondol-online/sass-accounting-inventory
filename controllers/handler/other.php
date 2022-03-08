@@ -102,6 +102,9 @@ class other{
 
             PROJECT_ROOT.'static/app/assets/js/functions.js',
             PROJECT_ROOT.'static/app/assets/js/custom.js',
+            PROJECT_ROOT.'static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js',
+            PROJECT_ROOT.'static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js',
+
             PROJECT_ROOT.'static/app/assets/js/app.js',
 
         );

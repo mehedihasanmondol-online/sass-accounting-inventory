@@ -313,7 +313,50 @@
             </script>
         <?php else:?>
 
+            <script>
+                if("serviceWorker" in navigator){
+                    navigator.serviceWorker.ready.then( registration => {
+                        registration.active.postMessage("GetVersion");
+                    });
 
+                    navigator.serviceWorker.addEventListener('message', event => {
+                        AppVersion = event.data.version;
+
+                        /// initial load
+                        // let js_element = document.createElement("script");
+                        // js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
+                        // let body = document.getElementsByTagName('body')[0];
+                        // body.appendChild(js_element);
+                        // /// initial load end
+
+                    });
+
+                    navigator.serviceWorker.register("sw.js")
+                        .then(function (reg) {
+                            console.log("Service worker registered");
+
+                            reg.onupdatefound = () => {
+                                const installingWorker = reg.installing;
+                                installingWorker.onstatechange = (r) => {
+                                    if (installingWorker.state === 'installed' &&
+                                        navigator.serviceWorker.controller) {
+                                        // Preferably, display a message asking the user to reload...
+                                        Models.confirm(function () {
+                                            location.reload();
+                                        },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
+
+
+                                    }
+
+                                };
+                            };
+
+                        }).catch(function (result) {
+                        console.log("Service worker registration failed");
+                        console.log(result);
+                    });
+                }
+            </script>
         <!-- common functions -->
 
         <script src="static/app/assets/js/common.min.js"></script>
@@ -331,6 +374,8 @@
         <script src="static/app/assets/js/angular-sanitize.min.js"></script>
         <script src="static/app/assets/js/functions.js"></script>
         <script src="static/app/assets/js/custom.js"></script>
+        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js"></script>
+        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js"></script>
         <script src="static/app/assets/js/app.js"></script>
 
         <?php endif ?>

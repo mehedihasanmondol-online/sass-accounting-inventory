@@ -92,18 +92,17 @@ window.addEventListener("beforeprint", function(event) {
 
 
 function setConnected(isConnected){
-    console.log('con')
-    let offline_links = ["pos","invoice","items","#list","branch-items","#","customers","companies"];
+    // let offline_links = ["pos","invoice","items","#list","branch-items","#","customers","companies"];
+    let offline_links = [];
     if( isConnected ){
         Models.connection = 1;
         $("[href]").each(function () {
             $(this).removeClass("disabled");
         });
         $(".not-allow-offline").removeClass("disabled");
-        if(Models.offline_switch){
-            $(".notification-signal").removeClass("uk-hidden");
-            $(".offline-symbol").remove();
-        }
+
+        $(".notification-signal").removeClass("uk-hidden");
+        $(".offline-symbol").remove();
 
 
 
@@ -118,16 +117,15 @@ function setConnected(isConnected){
         });
         $(".not-allow-offline").addClass("disabled");
 
-        if (Models.offline_switch){
-            $(".notification-signal").addClass("uk-hidden");
-            let offline_template = $(".offline-pin-symbol").html();
-            if (offline_template !== undefined && !$(".offline-symbol").length){
-                $(".uk-navbar-nav.user_actions").prepend(offline_template);
-            }
+        $(".notification-signal").addClass("uk-hidden");
+        let offline_template = $(".offline-pin-symbol").html();
+        if (offline_template !== undefined && !$(".offline-symbol").length){
+            $(".uk-navbar-nav.user_actions").prepend(offline_template);
         }
 
     }
 }
+
 $(window).bind('online', function(){
     // set the connection status to true
     setConnected(true);
@@ -144,5 +142,5 @@ if(navigator.onLine){
     setConnected(false);
 }
 
-Models.connection = 1;
+// Models.connection = 1;
 //

@@ -4,7 +4,7 @@ var requests = 0;
 var responses = 0;
 var data_sync_from_offline_running = 0;
 var offline_connection;
-Models.connection = null;
+Models.connection = 0;
 Models.offline_connection = null;
 
 
@@ -735,11 +735,7 @@ Models.is_multiple_form_key = function(str){
     return result;
 };
 
-Models.offline_request_response = function(data,call_back,$scope=null){
-    Models.offline_request_handler(Models.offline_connection,data,function (response) {
-        call_back(response);
-    },$scope);
-};
+
 
 
 Models.$http = function($http,data,call_back,loading = true,request_url="request",validation = true,$scope=null,method="POST"){
@@ -6024,10 +6020,14 @@ Models.offline_db_init = function($scope,$http,call_back){
     }
     else{
         Models.script_load("static/app/assets/js/offline.js",function () {
-            offline_instance.init($scope,$http,function () {
-                call_back();
-            })
+            Models.script_load("static/app/assets/js/ng-functions/offline.js",function () {
+                Models.offline_instance.init($scope,$http,function () {
+                    call_back();
+                })
+
+            });
         });
+
     }
 
 };
