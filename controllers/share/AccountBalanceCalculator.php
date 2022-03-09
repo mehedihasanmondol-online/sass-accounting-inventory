@@ -67,7 +67,7 @@ class AccountBalanceCalculator
                 }
             }
             if ($data_generate){
-                $entries[$index]['line_balance'] = $result['ending'];
+                $entries[$index]['line_balance'] = $this->assistant->number->amount($result['ending']);
             }
         }
 

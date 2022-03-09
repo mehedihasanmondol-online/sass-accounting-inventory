@@ -143,8 +143,8 @@ class TrialBalanceReport
                             $start_total_debit = $filter_start_data['total_debit'] ?? 0;
                             $start_total_credit = $filter_start_data['total_credit'] ?? 0;
 
-                            $account_total_debit = $last_total_debit - $start_total_debit;
-                            $account_total_credit = $last_total_credit - $start_total_credit;
+                            $account_total_debit = $this->assistant->number->amount($last_total_debit - $start_total_debit);
+                            $account_total_credit = $this->assistant->number->amount($last_total_credit - $start_total_credit);
 
                             $total_primary_debit += $account_total_debit;
                             $total_primary_credit += $account_total_credit;
