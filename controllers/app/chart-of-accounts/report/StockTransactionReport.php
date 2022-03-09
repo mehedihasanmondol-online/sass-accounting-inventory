@@ -313,7 +313,7 @@ class StockTransactionReport
                             "path" => "Under: ".$account['grand_parent_name']." > ".$account['parent_name'],
                             "total_debit" => $total_debit,
                             "total_credit" => $total_credit,
-                            "ending_balance" => $ending_balance,
+                            "ending_balance" => $this->assistant->number->amount($ending_balance),
                             "starting_balance" => $starting_balance,
                             "account_change" => $account_change,
                             "rows" => $filter_data,
