@@ -299,7 +299,7 @@ class StockTransactionReport
                         }
 
 
-                        $filter_data[$index]['line_balance'] = $ending_balance;
+                        $filter_data[$index]['line_balance'] = $this->assistant->number->amount($ending_balance);
 
                         $filter_data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
 
