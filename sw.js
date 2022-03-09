@@ -1,7 +1,13 @@
-let AppVersion = 'digitcare-0.2';
+let AppVersion = 'digitcare-0.5';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
+    "static/app/assets/css/fonts/Roboto-Regular.ttf?version="+AppVersion,
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff2?version="+AppVersion,
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff?version="+AppVersion,
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf?version="+AppVersion,
+    "manifest.json?version="+AppVersion,
+    "static/app/assets/img/spinners/spinner.gif?version="+AppVersion,
     "/"
 ];
 
@@ -60,16 +66,26 @@ self.addEventListener("fetch",function (event) {
     event.respondWith(
         caches.open(AppVersion).then(function (cache) {
             return cache.match(event.request).then(function (res) {
+                let url =  new URL(event.request.url);
+                let extension = extentionOfUrl(url.pathname);
+                if (!navigator.onLine){
+                    if (extension === "html"){
+                        let path_arr = url.pathname.split('/');
+                        let pages_path = path_arr[path_arr.length - 2] || '';
+                        if (pages_path === 'pages'){
+                            return caches.match("templates/app/pages/offline.html?version="+AppVersion);
+                        }
+
+                    }
+                }
 
                 if (res !== undefined){
                     return res;
                 }
                 else{
 
-                    let url =  new URL(event.request.url);
-                    let extension = extentionOfUrl(url.pathname);
-
                     if (!navigator.onLine){
+
                         let image_extensions = ["png","jpg","gif","jpeg"];
                         if (image_extensions.indexOf(extension) !== -1){
                             return caches.match("static/app/assets/img/default/no-image.png?version="+AppVersion);
