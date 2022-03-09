@@ -35,24 +35,19 @@ class NumberAction
         return preg_replace('/\D/', '', $string);
     }
 
-    function amount($amount,$decimal_digit=0,$separator=""){
+    function amount($amount,$decimal_digit_required=0,$separator=""){
 
         if (!$amount){
             $amount = 0;
         }
 
-        $v = number_format($amount,10,'.','');
-        $explode = explode(".",$v);
-        $amount = $explode[0];
-        $decimal = $explode[1] ?? 0;
-        if (intval($decimal)){
-            $amount .= ".".$decimal;
+        $amount = number_format($amount,2,'.',$separator);
+        if (!$decimal_digit_required){
+            $amount += 0 ;
         }
 
-        if ($decimal_digit){
-            $amount = number_format($amount,$decimal_digit,".",$separator);
-        }
         return $amount;
+
     }
 
     function number($amount){
