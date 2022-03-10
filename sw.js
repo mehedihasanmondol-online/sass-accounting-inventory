@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-0.4';
+let AppVersion = 'digitcare-0.5';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
@@ -112,6 +112,9 @@ self.addEventListener("fetch",function (event) {
                                 resolve(resolve_response);
                             });
 
+                        }
+                        else{
+                            return caches.match("/");
                         }
 
                     }
