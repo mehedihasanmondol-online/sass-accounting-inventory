@@ -1,13 +1,14 @@
-let AppVersion = 'digitcare-0.3';
+let AppVersion = 'digitcare-0.4';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
-    "static/app/assets/css/fonts/Roboto-Regular.ttf?version="+AppVersion,
-    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff2?version="+AppVersion,
-    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff?version="+AppVersion,
-    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf?version="+AppVersion,
-    "manifest.json?version="+AppVersion,
-    "static/app/assets/img/spinners/spinner.gif?version="+AppVersion,
+
+    "static/app/assets/css/fonts/Roboto-Regular.ttf",
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff2",
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff",
+    "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf",
+    "manifest.json",
+    "static/app/assets/img/spinners/spinner.gif",
     "/"
 ];
 
