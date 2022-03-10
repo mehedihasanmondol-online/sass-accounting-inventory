@@ -278,9 +278,17 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
    $rootScope.branch_undo_switch = 0;
    $rootScope.previous_page_url = "";
    $rootScope.redirectable_url = "";
-    $rootScope.notification_informer = function () {
-        
-    }
+   $rootScope.notification_informer = function () {}
+   $rootScope.index_resources = {
+       nav_url:'templates/app/body-parts/nav.html?version='+AppVersion,
+       search_bar_url:'templates/app/body-parts/search-bar.html?version='+AppVersion,
+       main_header_url:'templates/app/body-parts/main-header.html?version='+AppVersion,
+       main_menu_url:'templates/app/body-parts/main-menu.html?version='+AppVersion,
+       loading_image_url:'static/app/assets/img/spinners/dotted.gif?version='+AppVersion,
+       denied_url:'templates/app/pages/505.html?version='+AppVersion,
+       login_recommended_url:'templates/app/pages/login-recommend.html?version='+AppVersion,
+   };
+
 }]);
 
 app.filter('range', [function() {

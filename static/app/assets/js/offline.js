@@ -34,9 +34,9 @@ Models.offline_instance = {
         this.$scope = $scope;
         this.$http = $http;
         Models.offline_connection = new JsStore.Instance();
-        Models.offline_instance.open_db();
-        call_back();
-
+        Models.offline_instance.open_db().then(function () {
+            call_back();
+        });
 
     },
 

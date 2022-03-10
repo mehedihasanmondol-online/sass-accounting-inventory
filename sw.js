@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-0.5';
+let AppVersion = 'digitcare-0.2';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
@@ -22,7 +22,8 @@ function messageHandler(event) {
     }
     else if(event.data === 'GetVersion'){
         event.source.postMessage({
-            version:AppVersion
+            version:AppVersion,
+            type:event.data
         });
     }
 }

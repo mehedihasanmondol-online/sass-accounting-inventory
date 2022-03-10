@@ -64,8 +64,8 @@
         "accounting-inventory.com",
         "localhost",
     );
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -178,20 +178,20 @@
         <!-- main header -->
         <header id="header_main" class="uk-hidden-small">
             <div class="header_main_content">
-                <nav class="uk-navbar" ng-if="nav_switch"  ng-include="'templates/app/body-parts/nav.html?version=((AppVersion))'" onload="nav_init()">
+                <nav class="uk-navbar" ng-if="nav_switch"  ng-include="index_resources.nav_url" onload="nav_init()">
                     <!-- nav bar -->
                 </nav>
             </div>
-            <div class="header_main_search_form" ng-if="search_switch" ng-include="'templates/app/body-parts/search-bar.html?version=((AppVersion))'" onload="search_bar_init()">
+            <div class="header_main_search_form" ng-if="search_switch" ng-include="index_resources.search_bar_url" onload="search_bar_init()">
 
             </div>
         </header><!-- main header end -->
         <!-- main sidebar -->
         <aside id="sidebar_main" class="uk-hidden-small">
-            <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="'templates/app/body-parts/main-header.html?version=((AppVersion))'" onload="main_header_init()">
+            <div class="sidebar_main_header" ng-if="main_header_switch" ng-include="index_resources.main_header_url" onload="main_header_init()">
                 <!-- side bar main -->
             </div>
-            <div class="menu_section" ng-if="main_menu_switch" ng-include="'templates/app/body-parts/main-menu.html?version=((AppVersion))'" onload="main_menu_init()">
+            <div class="menu_section" ng-if="main_menu_switch" ng-include="index_resources.main_menu_url" onload="main_menu_init()">
                 <!-- main menu -->
             </div>
 
@@ -212,17 +212,17 @@
                 </div>
 
                 <div class="uk-float-left">
-                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif?version=((AppVersion))" alt="Loading image">
+                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif" alt="Loading image">
                 </div>
 
             </div>
         </div>
         <div id="page_content" class="left-margin-remove-small" ng-if="!page_access && logged">
-            <div ng-if="denied_page_switch" ng-include="'templates/app/pages/505.html?version=((AppVersion))'"></div>
+            <div ng-if="denied_page_switch" ng-include="index_resources.denied_url"></div>
         </div>
 
         <div ng-if="!logged && !denied_page_switch" >
-            <div ng-include="'templates/app/pages/login-recommend.html?version=((AppVersion))'" onload="login_init()"></div>
+            <div ng-include="index_resources.login_recommended_url" onload="login_init()"></div>
         </div>
 
         <!-- message box error -->
@@ -258,7 +258,7 @@
             <li class="offline-symbol"><a data-uk-tooltip="" title="Offline activated" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">offline_pin</i></a></li>
         </script>
         <script>
-            var AppVersion = 'digitcare-0.0';
+            var AppVersion = 0;
         </script>
 
         <?php
@@ -273,7 +273,9 @@
                         });
 
                         navigator.serviceWorker.addEventListener('message', event => {
-                            AppVersion = event.data.version;
+                            if (event.data.type === 'GetVersion') {
+                                AppVersion = event.data.version;
+                            }
 
                             /// initial load
                             let js_element = document.createElement("script");
@@ -320,7 +322,10 @@
                     });
 
                     navigator.serviceWorker.addEventListener('message', event => {
-                        AppVersion = event.data.version;
+                        if (event.data.type === 'GetVersion') {
+                            AppVersion = event.data.version;
+                        }
+
 
                         /// initial load
                         // let js_element = document.createElement("script");
