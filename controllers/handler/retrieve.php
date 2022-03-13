@@ -941,6 +941,10 @@
         function sale_report($export=false){
             return (new SaleReport())->get_report($export)->conclusion();
         }
+        function customer_balance_report($export=false){
+            return (new CustomerBalanceReport())->get_report($export)->conclusion();
+        }
+
 
         function audit_report($export=false){
             return (new AuditReport())->get_report($export)->conclusion();

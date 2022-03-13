@@ -150,6 +150,7 @@ var urls = {
     add_new_video:{"url":"/add-new-video","page":"add-new-video"},
     edit_video:{"url":"/edit-video/:id","page":"edit-video"},
     sale_report:{"url":"/sales-report","page":"sale-report"},
+    customer_balance_report:{"url":"/customer-balance-report","page":"customer-balance-report"},
     sale_delete_report:{"url":"/sales-delete-report","page":"sales-delete-report"},
     customer_report:{"url":"/customer-report","page":"customer-report"},
     vendor_report:{"url":"/vendor-report","page":"vendor-report"},

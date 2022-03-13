@@ -108,6 +108,18 @@ class CustomerListDataTableView extends Customer {
     }
 }
 
+class CustomerBalanceReportView extends Customer {
+    public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
+
+    public function __construct()
+    {
+
+        $this->balance = "customers.balance";
+
+    }
+}
+
 class CustomerDocumentView extends Customer {
 
     public $receiver_company_name = "profiles.name as receiver_company_name";
