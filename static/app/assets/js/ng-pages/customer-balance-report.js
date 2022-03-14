@@ -121,6 +121,34 @@ app.register.controller("customer_balance_report",['$scope','$http','$rootScope'
 
                 };
 
+                Models.customer_vendor_finder($http,$rootScope,{
+                    key_name:'customer',
+                    user_type:'customer',
+                    element:".user-selector",
+                },$scope);
+
+                Models.custom_selectize(".amount-type-selectize",{
+                    options:[
+                        {
+                            label:"Without zero",
+                            value:'without_zero',
+                        },
+                        {
+                            label:"Zero",
+                            value:'zero',
+                        },
+                        {
+                            label:"All",
+                            value:'all',
+                        },
+
+                    ],
+                    onInitialize:function () {
+                        this.setValue('without_zero');
+                        Models.selectize_height_reinitialized(this);
+                    },
+                });
+
                 Models.custom_selectize(".status-selectize",{
                     options:[
                         {
@@ -142,6 +170,9 @@ app.register.controller("customer_balance_report",['$scope','$http','$rootScope'
                         $scope.update_report();
                     },
                 });
+
+
+
 
                 Models.init_requirement();
                 Models.report_content_copier();

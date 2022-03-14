@@ -12,6 +12,8 @@ class CustomerBalanceReport
     public $assistant;
 
     public $active = 1;
+    public $amount_type = 'without_zero';
+    public $user_id = '';
 
     public function __construct($connection = null)
     {
@@ -42,6 +44,8 @@ class CustomerBalanceReport
     public function form_data_collection(){
 
         $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->amount_type = $_REQUEST['amount_type'] ?? $this->amount_type;
+        $this->user_id = $_REQUEST['customer_id'] ?? $this->user_id;
 
         return true;
     }
@@ -59,7 +63,7 @@ class CustomerBalanceReport
 
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
-
+            $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_property();
             $company_name = $setting_instance->company_name;
@@ -71,6 +75,17 @@ class CustomerBalanceReport
             );
             $report_info .= "<p>Status: ".$status_names[$this->active];
             $report_info_array[] = "Status: ".$status_names[$this->active];
+
+            $report_info .= "<p>Amount type: ".$string_instance->readable_text($this->amount_type);
+            $report_info_array[] = "Amount type: ".$string_instance->readable_text($this->amount_type);
+
+            $profile = new Profile($this->assistant->crud->connection);
+            if ($this->user_id){
+                $profile->update_properties($this->user_id);
+
+                $report_info .= "<p>Customer: ".$profile->name;
+                $report_info_array[] = "Customer: ".$profile->name;
+            }
 
 
             $debugger->add_property('report_info',$report_info);
@@ -94,6 +109,22 @@ class CustomerBalanceReport
                 $sql .= " and customers.active = :active ";
                 $sql_data[':active'] = $this->active;
             }
+
+            if ($this->user_id){
+                $sql .= " and customers.user_id = :user_id ";
+                $sql_data[':user_id'] = $this->user_id;
+            }
+
+            if ($this->amount_type == 'without_zero'){
+                $sql .= " and customers.balance != :zero ";
+                $sql_data[':zero'] = 0;
+            }
+            elseif ($this->amount_type == 'zero'){
+                $sql .= " and customers.balance = :zero ";
+                $sql_data[':zero'] = 0;
+            }
+
+
 
             $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
 

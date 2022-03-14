@@ -19,7 +19,7 @@
                     <div class="uk-grid" data-uk-grid-margin="">
 
 
-                        <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Branch">
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
                             <select class="report-branch-selectize" name="branch_id">
                                 <option value="">Select branch</option>
                             </select>
@@ -123,15 +123,15 @@
                         <tbody>
                         <tr>
                             <td class="uk-text-center">Opening balance as on ((other_data.start_date))</td>
-                            <td class="uk-text-right">((calculation.total_starting))</td>
+                            <td class="uk-text-right">((calculation.total_starting)) ((currency))</td>
                         </tr>
                         <tr ng-repeat="transaction in report_data.transactions.inflow">
                             <td>(($index + 1)). ((transaction.description))</td>
-                            <td class="uk-text-right">((transaction.amount))</td>
+                            <td class="uk-text-right">((transaction.amount)) ((currency))</td>
                         </tr>
                         <tr>
                             <td class="uk-text-bold">Total received of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right uk-text-bold">((calculation.total_inflow))</td>
+                            <td class="uk-text-right uk-text-bold">((calculation.total_inflow)) ((currency))</td>
                         </tr>
                         </tbody>
 
@@ -147,11 +147,11 @@
 
                         <tr ng-repeat="transaction in report_data.transactions.outflow">
                             <td>(($index + 1)). ((transaction.description))</td>
-                            <td class="uk-text-right">((transaction.amount))</td>
+                            <td class="uk-text-right">((transaction.amount)) ((currency))</td>
                         </tr>
                         <tr>
                             <td class="uk-text-bold">Total payment of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right uk-text-bold">((calculation.total_outflow))</td>
+                            <td class="uk-text-right uk-text-bold">((calculation.total_outflow)) ((currency))</td>
                         </tr>
                         </tbody>
 

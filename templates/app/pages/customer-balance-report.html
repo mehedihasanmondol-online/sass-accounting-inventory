@@ -20,12 +20,25 @@
 
 
                         <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Status">
-                            <select class="status-selectize" name="active">
+                            <select class="status-selectize double-selectize-height" name="active">
                                 <option value="">Status</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Amount type">
+                            <select class="amount-type-selectize double-selectize-height" name="amount_type">
+                                <option value="">Amount type</option>
+                            </select>
+                        </div>
 
-                        <div class="uk-width-medium-5-10"></div>
+                        <div class="uk-width-medium-4-10">
+                            <div  data-uk-tooltip="" title="Customer">
+                                <select class="user-selector double-selectize-height" name="customer_id">
+                                    <option value="">Customer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-8-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
@@ -63,7 +76,7 @@
                     <div class="uk-text-center md-bg-grey-100 uk-margin-top calculation-summery">
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Due</span>
-                            <span class="uk-display-block md-24">((equation.total_due))</span>
+                            <span class="uk-display-block md-24">((equation.total_due)) ((currency))</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"> </span>
@@ -71,7 +84,7 @@
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Advance</span>
-                            <span class="uk-display-block md-24">((equation.total_advance))</span>
+                            <span class="uk-display-block md-24">((equation.total_advance)) ((currency))</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"></span>
@@ -79,7 +92,7 @@
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom">Net</span>
-                            <span class="uk-display-block md-24">((equation.net_balance))</span>
+                            <span class="uk-display-block md-24">((equation.net_balance)) ((currency))</span>
                         </div>
 
 
@@ -91,7 +104,8 @@
                         <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                             <thead>
                             <tr>
-                                <th>Customer name</th>
+                                <th>Name</th>
+                                <th>Contact person</th>
                                 <th>Mobile</th>
                                 <th class="uk-text-right">Balance</th>
 
@@ -100,13 +114,15 @@
                             <tbody>
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
+                                <td>((row.contact_person))</td>
                                 <td>((row.mobile))</td>
                                 <td class="uk-text-right">((row.balance)) ((currency))</td>
                             </tr>
                             <tr class="footer-row total-row">
                                 <td class="uk-text-bold">Total</td>
                                 <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold uk-text-right">((equation.net_balance))</td>
+                                <td class="uk-text-bold"></td>
+                                <td class="uk-text-bold uk-text-right">((equation.net_balance)) ((currency))</td>
 
 
                             </tr>
@@ -145,6 +161,7 @@
     {{#each this}}
     <tr class="data-row">
         <td>{{name}}</td>
+        <td>{{contact_person}}</td>
         <td>{{mobile}}</td>
         <td class="uk-text-right">{{balance}} {{currency}}</td>
     </tr>

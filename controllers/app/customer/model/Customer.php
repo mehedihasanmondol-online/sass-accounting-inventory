@@ -116,6 +116,7 @@ class CustomerBalanceReportView extends Customer {
     {
 
         $this->balance = "customers.balance";
+        $this->contact_person = "customers.contact_person";
 
     }
 }
