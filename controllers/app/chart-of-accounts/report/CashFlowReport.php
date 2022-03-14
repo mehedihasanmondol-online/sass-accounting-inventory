@@ -280,6 +280,14 @@ class CashFlowReport
             $overview['gross_cash_outflow'] = $total_cash_outflow;
             $overview['net_cash_change'] = $total_cash_inflow - $total_cash_outflow;
 
+
+            foreach ($overview as $key => $amount){
+                if ($key != 'data'){
+                    $overview[$key] = $this->assistant->number->amount($amount);
+                }
+
+            }
+
             $debugger->data = $get_template_mask_list;
             $debugger->add_property('equation',$overview);
 
