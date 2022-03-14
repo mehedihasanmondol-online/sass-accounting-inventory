@@ -120,7 +120,7 @@ class PurchaseDocumentCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $return_adjustment = 0;
-    public $lc = 0;
+    public $lc_available = 0;
     public $customization = 0;
     public $date_format_issue_date = "";
     public $activities = array();

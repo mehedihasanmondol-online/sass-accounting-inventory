@@ -17,5 +17,6 @@ class PurchaseBillOptionSwitch extends \App\Document\Model\DocumentActionSwitch
         $this->check = 1;
         $this->payment = 1;
         $this->return = 1;
+        $this->lc = 1;
     }
 }

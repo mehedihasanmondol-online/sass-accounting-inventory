@@ -2203,6 +2203,7 @@ altair_documents  = {
 
     },
 
+
     append_service: function($http,$scope,context_data,call_back=function () {}) {
 
         let $invoice_services = $document_form.find('#form_document_services');
@@ -2266,9 +2267,10 @@ altair_documents  = {
         return services;
 
     },
-    open_document: function($http,$scope,document_id=false) {
+    open_document: function($http,$scope,document_id=false,other_data={}) {
         $rootScope = $scope.root;
         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
+
         if ($scope.public_view && document_id){
             let before_public_view_item = $(".md-list li.public-view");
             if (before_public_view_item.length){
@@ -2288,8 +2290,9 @@ altair_documents  = {
                 extra_data.from_main_db = true;
             }
 
+
             Models.get_document($http,$scope,invoice_id,function (data) {
-                // console.log(data)
+
                 data.currency = $scope.root.currency;
                 data.software_info = Models.software_info($scope.root);
 
@@ -3116,17 +3119,39 @@ altair_documents  = {
                 $(document_list_class).find('a').eq(0).click();
             }
 
-        } else {
-            // if ($invoice_add_btn.filter(":visible").length){
-            //     // open form
-            //     $invoice_add_btn.trigger('click');
-            // }
-            // else{
-            //     altair_documents.open_empty_document($http,$scope);
-            // }
+        }
+        else {
             altair_documents.open_empty_document($http,$scope);
 
         }
+
+    },
+    lc_view: function($http,$scope,document_id) {
+        $rootScope = $scope.root;
+
+        // show invoice form on animation complete
+        let show_document = function(call_back=function () {}) {
+
+            Models.get_document($http,$scope,document_id,function (data) {
+                let $invoice_template = $('#document_template');
+                let template_ht = $invoice_template.html();
+
+                template_ht = Handlebars.compile(template_ht)(data);
+                $document_preview.html(template_ht);
+                $document_form.html('');
+                $document_edit_form.html('');
+
+
+                setTimeout(function() {
+                    // reinitialize uikit margin
+                    altair_uikit.reinitialize_grid_margin();
+                },560); //2 x animation duration
+
+            },{lc:true});
+
+        };
+
+        altair_md.card_show_hide($document_card,undefined,show_document,$(this));
 
     },
     prepare_required_branch_items: function($http,$rootScope,branch_item_ids,call_back){

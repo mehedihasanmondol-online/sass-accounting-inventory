@@ -17,6 +17,9 @@
             {{/if}}
 
             {{#if total_available_action}}
+            {{#if lc_available}}
+
+            {{else}}
             <div class="md-card-dropdown" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                 <i class="md-icon material-icons">&#xE5D4;</i>
                 <div class="uk-dropdown uk-dropdown-small">
@@ -30,13 +33,13 @@
                         {{/if}}
 
                         {{#if delete}}
-                            <li><a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
+                        <li><a href="#" class="uk-text-danger document-delete not-allow-offline" data-id={{document_id}}><i class="material-icons">delete_forever</i> Delete</a></li>
                         {{/if}}
 
 
 
                         {{#if software_info.pos}}
-                            <li><a href="#" class="uk-text-danger pos-print not-allow-offline" data-id={{document_id}}><i class="material-icons">print</i> Pos print</a></li>
+                        <li><a href="#" class="uk-text-danger pos-print not-allow-offline" data-id={{document_id}}><i class="material-icons">print</i> Pos print</a></li>
                         {{/if}}
 
                         {{#if check}}
@@ -44,15 +47,19 @@
                         {{/if}}
 
                         {{#if stock_customization}}
-                            {{#if cancel}}
-                            <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
-                            {{/if}}
+                        {{#if cancel}}
+                        <li><a href="#" class="uk-text-success document-undelivered-cancel not-allow-offline" data-id={{document_id}}><i class="material-icons">clear</i> Cancel</a></li>
+                        {{/if}}
                         {{/if}}
 
+                        {{#if lc}}
+                        <li><a href="#" class="uk-text-info document-lc-view not-allow-offline" data-id={{document_id}}><i class="material-icons">info</i> LC</a></li>
+                        {{/if}}
 
                     </ul>
                 </div>
             </div>
+            {{/if}}
             {{/if}}
 
         </div>
@@ -124,6 +131,24 @@
                     <span class="uk-text-muted  uk-text-bold">Date:</span> {{document_time}}
                 </div>
                 {{/if}}
+
+                {{#if lc_available}}
+
+                {{#ifCond lc_number '!==' ''}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
+                </div>
+                {{/ifCond}}
+
+                {{#ifCond lc_date '!==' ''}}
+                <div>
+                    <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
+                </div>
+                {{/ifCond}}
+
+                {{/if}}
+
+
 
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
@@ -557,34 +582,34 @@
                             <tr>
                                 <td>Item value:</td>
                                 <td class="uk-text-right">{{actual_total_price}}
-                                    {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
+                                    {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
                                 </td>
                             </tr>
                             {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
-                                <td class="uk-text-right">{{total_vat}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_vat}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond total_labor_cost '>' 0}}
                             <tr>
                                 <td>Labor cost:</td>
-                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond  total_transport_cost '>' 0}}
                             <tr>
                                 <td>Transport cost:</td>
-                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
                                 <td>Commission:</td>
-                                <td class="uk-text-right">{{total_commission}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_commission}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -593,30 +618,30 @@
                             {{#ifCond bonus_total '>' 0}}
                             <tr>
                                 <td>Promotional discount:</td>
-                                <td class="uk-text-right">{{bonus_total}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{bonus_total}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             <tr>
                                 <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{grand_total}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{#ifCond flat_discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{flat_discount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{flat_discount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
                                 <td>Rounding:</td>
-                                <td class="uk-text-right">{{round_amount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{round_amount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
-                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                         </table>
 

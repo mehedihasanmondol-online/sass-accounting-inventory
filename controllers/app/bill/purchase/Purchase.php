@@ -93,7 +93,7 @@ class Purchase
         return $price;
     }
 
-    public function get_purchase_document($document_id,$only_calculation_fields=false,$lc=false){
+    public function get_purchase_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
         
@@ -115,7 +115,12 @@ class Purchase
         $purchase_document->exchange_rate = $this->assistant->number->amount($purchase_document->exchange_rate);
         $purchase_document->lc_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
 
-        $lc = true;
+        if ($purchase_document->lc_date){
+            $this->assistant->time->text_date_time("j M, Y ",$purchase_document->lc_date." 00:00:00");
+        }
+
+//        $this->assistant->print_array($_REQUEST);
+        $lc = $_REQUEST['lc'] ?? false;
 
         if ($only_calculation_fields){
             $lc = false;
@@ -194,7 +199,6 @@ class Purchase
                     $purchase_document_custom_property_view->items[$index]['grand_line_total'] = $this->lc_price($item['grand_line_total'],$purchase_document->exchange_rate);
                 }
 
-                $purchase_document_custom_property_view->lc = 1;
             }
             $purchase_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($purchase_document->net_payable_amount);
             $purchase_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
@@ -216,12 +220,25 @@ class Purchase
 
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
+
+
             foreach ($document_action_permissions as $action => $value){
                 $document_action_instance->$action = $value;
             }
 
+
+            if ($purchase_document->exchange_rate  and $document_action_permissions['lc'] and $lc){
+                $purchase_document_custom_property_view->lc_available = 1;
+            }
+            else{
+                $purchase_document_custom_property_view->lc_available = 0;
+            }
+
+
+
             $document_action_instance->payment = 0;
             $document_action_instance->return = 0;
+
 
 
         }
@@ -232,11 +249,11 @@ class Purchase
             $purchase_document_custom_property_view->payment_switch = 0;
         }
 
-
-
-
-
-
+        if ($lc){
+            $purchase_document_custom_property_view->payment_switch = 0;
+            $purchase_document_custom_property_view->return_adjustment = 0;
+            $purchase_document_custom_property_view->payments = array();
+        }
 
 
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।

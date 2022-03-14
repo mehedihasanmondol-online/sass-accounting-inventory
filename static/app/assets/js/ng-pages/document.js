@@ -2069,6 +2069,14 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     altair_documents.open_document($http,$scope,document_id);
                                 });
 
+                                /// lc view
+                                $("#page_content").on("click",".document-lc-view",function () {
+                                    let document_id = $(this).attr("data-id");
+                                    altair_documents.lc_view($http,$scope,document_id);
+
+                                });
+
+
                                 $("#page_content").on("click","#document .cancel-button",function () {
                                     if ($scope.rows.length){
                                         altair_documents.open_document($http,$scope);
