@@ -320,7 +320,7 @@ class BalanceSheetReport
                         }
                     }
 
-                    $details_data[$p_index]['groups'][$g_index]['total'] = $group_total;
+                    $details_data[$p_index]['groups'][$g_index]['total'] = $this->assistant->number->amount($group_total);
                 }
                 $details_data[$p_index]['total'] = $primary_total;
 
@@ -352,9 +352,11 @@ class BalanceSheetReport
 
             $equation_data['net'] = $equation_data['bank_cash']['amount'] + $equation_data['account_receivable']['amount'] - $equation_data['account_payable']['amount'];
 
+//            $this->assistant->print_array($equation_data);
 
             $debugger->data = $details_data;
             $debugger->add_property('equation',$equation_data);
+
 
             $debugger->add_property('date_range_string',$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00"));
             $debugger->add_property('start_date',$this->start_date);
