@@ -556,33 +556,35 @@
                         <table class="uk-table">
                             <tr>
                                 <td>Item value:</td>
-                                <td class="uk-text-right">{{actual_total_price}} {{currency}}</td>
+                                <td class="uk-text-right">{{actual_total_price}}
+                                    {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
+                                </td>
                             </tr>
                             {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
-                                <td class="uk-text-right">{{total_vat}} {{currency}}</td>
+                                <td class="uk-text-right">{{total_vat}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond total_labor_cost '>' 0}}
                             <tr>
                                 <td>Labor cost:</td>
-                                <td class="uk-text-right">{{total_labor_cost}} {{currency}}</td>
+                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond  total_transport_cost '>' 0}}
                             <tr>
                                 <td>Transport cost:</td>
-                                <td class="uk-text-right">{{total_transport_cost}} {{currency}}</td>
+                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
                                 <td>Commission:</td>
-                                <td class="uk-text-right">{{total_commission}} {{currency}}</td>
+                                <td class="uk-text-right">{{total_commission}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -591,30 +593,30 @@
                             {{#ifCond bonus_total '>' 0}}
                             <tr>
                                 <td>Promotional discount:</td>
-                                <td class="uk-text-right">{{bonus_total}} {{currency}}</td>
+                                <td class="uk-text-right">{{bonus_total}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             <tr>
                                 <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{currency}}</td>
+                                <td class="uk-text-right">{{grand_total}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{#ifCond flat_discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{flat_discount}} {{currency}}</td>
+                                <td class="uk-text-right">{{flat_discount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
                                 <td>Rounding:</td>
-                                <td class="uk-text-right">{{round_amount}} {{currency}}</td>
+                                <td class="uk-text-right">{{round_amount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
-                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{currency}}</td>
+                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                         </table>
 
@@ -1226,6 +1228,28 @@
                     <input name="labor_cost" class="md-input">
                 </div>
 
+                {{#ifCond document_type '==' 'bill'}}
+
+                <div class="uk-width-medium-3-10">
+                    <label>LC number</label>
+                    <input name="lc_number" class="md-input" >
+                </div>
+                <div class="uk-width-medium-3-10">
+                    <label>LC date</label>
+                    <input name="lc_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                </div>
+                <div class="uk-width-medium-2-10">
+                    <label>Exchange rate</label>
+                    <input name="exchange_rate" class="md-input" >
+                </div>
+                <div class="uk-width-medium-2-10">
+                    <label>Currency</label>
+                    <input name="exchange_currency" class="md-input">
+                </div>
+
+
+                {{/ifCond}}
+
 
 
             </div>
@@ -1330,6 +1354,28 @@
                     <label>Rounding discount</label>
                     <input name="adjustment_discount" class="md-input" value="{{adjustment_discount}}">
                 </div>
+                {{/ifCond}}
+
+                {{#ifCond document_type_option '==' 6}}
+
+                <div class="uk-width-medium-3-10">
+                    <label>LC number</label>
+                    <input name="lc_number" class="md-input" value="{{lc_number}}">
+                </div>
+                <div class="uk-width-medium-3-10">
+                    <label>LC date</label>
+                    <input name="lc_date" class="md-input" value="{{lc_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                </div>
+                <div class="uk-width-medium-2-10">
+                    <label>Exchange rate</label>
+                    <input name="exchange_rate" class="md-input" value="{{exchange_rate}}">
+                </div>
+                <div class="uk-width-medium-2-10">
+                    <label>Currency</label>
+                    <input name="exchange_currency" class="md-input" value="{{exchange_currency}}">
+                </div>
+
+
                 {{/ifCond}}
 
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">

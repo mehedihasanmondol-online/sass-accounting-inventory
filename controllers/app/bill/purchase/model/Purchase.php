@@ -32,6 +32,10 @@ trait PurchaseTrait{
     public $bank_reconciliation = "";
     public $notify_date = "";
     public $memo_number = "";
+    public $lc_number = "";
+    public $lc_date = "";
+    public $exchange_rate = "";
+    public $exchange_currency = "";
 }
 
 class Purchase
@@ -96,6 +100,10 @@ class PurchaseDocumentView extends PurchaseView {
     public function __construct()
     {
         parent::__construct();
+        $this->exchange_currency = 'bill_purchases.exchange_currency';
+        $this->exchange_rate = 'bill_purchases.exchange_rate';
+        $this->lc_date = 'bill_purchases.lc_date';
+        $this->lc_number = 'bill_purchases.lc_number';
     }
 }
 
@@ -112,6 +120,7 @@ class PurchaseDocumentCustomPropertyView{
     public $support_images = "";
     public $support_image_available = 0;
     public $return_adjustment = 0;
+    public $lc = 0;
     public $customization = 0;
     public $date_format_issue_date = "";
     public $activities = array();

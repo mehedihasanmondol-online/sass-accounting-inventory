@@ -85,7 +85,15 @@ class Purchase
 
     }
 
-    public function get_purchase_document($document_id,$only_calculation_fields=false){
+    public function lc_price($amount,$exchange_rate){
+        $price = 0;
+        if ($this->assistant->number->is_divisional($amount,$exchange_rate)){
+            $price = $amount / $exchange_rate;
+        }
+        return $price;
+    }
+
+    public function get_purchase_document($document_id,$only_calculation_fields=false,$lc=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
         
@@ -103,6 +111,30 @@ class Purchase
         foreach ($this->assistant->crud->retriever("bill_purchases",$columns,$sql,$data) as $key => $value){
             $purchase_document->$key = $value;
         }
+
+        $purchase_document->exchange_rate = $this->assistant->number->amount($purchase_document->exchange_rate);
+        $purchase_document->lc_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
+
+        $lc = true;
+
+        if ($only_calculation_fields){
+            $lc = false;
+        }
+
+        if ($lc){
+            $purchase_document->net_payable_amount = $this->lc_price($purchase_document->net_payable_amount,$purchase_document->exchange_rate);
+            $purchase_document->total_paid_amount = $this->lc_price($purchase_document->total_paid_amount,$purchase_document->exchange_rate);
+            $purchase_document->grand_total = $this->lc_price($purchase_document->grand_total,$purchase_document->exchange_rate);
+            $purchase_document->round_amount = $this->lc_price($purchase_document->round_amount,$purchase_document->exchange_rate);
+            $purchase_document->flat_discount = $this->lc_price($purchase_document->flat_discount,$purchase_document->exchange_rate);
+            $purchase_document->actual_total_price = $this->lc_price($purchase_document->actual_total_price,$purchase_document->exchange_rate);
+            $purchase_document->total_vat = $this->lc_price($purchase_document->total_vat,$purchase_document->exchange_rate);
+            $purchase_document->total_transport_cost = $this->lc_price($purchase_document->total_transport_cost,$purchase_document->exchange_rate);
+            $purchase_document->total_labor_cost = $this->lc_price($purchase_document->total_labor_cost,$purchase_document->exchange_rate);
+        }
+
+
+
         $purchase_document->net_payable_amount = $this->assistant->number->amount($purchase_document->net_payable_amount);
 
 
@@ -155,6 +187,15 @@ class Purchase
             $purchase_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id,$coordinators);
             $purchase_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
             $purchase_document_custom_property_view->items = $purchase_item_instance->get_purchase_items($document_id);
+            if ($lc){
+                foreach ($purchase_document_custom_property_view->items as $index => $item){
+                    $purchase_document_custom_property_view->items[$index]['rate'] = $this->lc_price($item['rate'],$purchase_document->exchange_rate);
+                    $purchase_document_custom_property_view->items[$index]['line_total'] = $this->lc_price($item['line_total'],$purchase_document->exchange_rate);
+                    $purchase_document_custom_property_view->items[$index]['grand_line_total'] = $this->lc_price($item['grand_line_total'],$purchase_document->exchange_rate);
+                }
+
+                $purchase_document_custom_property_view->lc = 1;
+            }
             $purchase_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($purchase_document->net_payable_amount);
             $purchase_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($purchase_document_custom_property_view->support_images){
@@ -190,6 +231,8 @@ class Purchase
         if ($purchase_document_custom_property_view->payment_amount <= 0){
             $purchase_document_custom_property_view->payment_switch = 0;
         }
+
+
 
 
 
@@ -514,6 +557,12 @@ class Purchase
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
+        $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
+        $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+        $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
+        $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
+        $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
+        $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
 
 
         return true;
@@ -739,6 +788,13 @@ class Purchase
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
 
+        $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
+        $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+        $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
+        $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
+        $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
+        $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
+
         return true;
     }
 
@@ -804,7 +860,11 @@ class Purchase
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
-                "memo_number" => $this->memo_number
+                "memo_number" => $this->memo_number,
+                "lc_number" => $this->lc_number,
+                "lc_date" => $this->lc_date,
+                "exchange_rate" => $this->exchange_rate,
+                "exchange_currency" => $this->exchange_currency,
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id
