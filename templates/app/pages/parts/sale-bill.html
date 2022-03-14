@@ -53,7 +53,9 @@
                         {{/if}}
 
                         {{#if lc}}
-                        <li><a href="#" class="uk-text-info document-lc-view not-allow-offline" data-id={{document_id}}><i class="material-icons">info</i> LC</a></li>
+                            {{#if exchange_rate}}
+                            <li><a href="#" class="uk-text-info document-lc-view not-allow-offline" data-id={{document_id}}><i class="material-icons">info</i> LC</a></li>
+                            {{/if}}
                         {{/if}}
 
                     </ul>
