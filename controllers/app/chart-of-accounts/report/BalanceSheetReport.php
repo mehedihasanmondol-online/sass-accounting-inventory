@@ -343,7 +343,7 @@ class BalanceSheetReport
                     ),true);
 
                     $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
-                    $account_total = $calculate['ending'];
+                    $account_total = $this->assistant->number->amount($calculate['ending']);
 
                     $equation_data[$key]['amount'] = $account_total;
 
