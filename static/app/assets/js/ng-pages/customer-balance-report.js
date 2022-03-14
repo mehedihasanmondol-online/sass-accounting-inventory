@@ -156,7 +156,7 @@ app.register.controller("customer_balance_report",['$scope','$http','$rootScope'
                             value:1,
                         },
                         {
-                            label:"Deactivate",
+                            label:"Inactive",
                             value:0,
                         },
                         {
