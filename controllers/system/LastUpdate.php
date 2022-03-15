@@ -63,6 +63,17 @@ class LastUpdate
 
     }
 
+    public function lc_update(){
+        $debugger = new Debugger();
+        $this->update_properties("lc","bill");
+        if ($this->assigned){
+            $debugger->data = json_decode($this->get_last_update()['value'],true);
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
+
     public function get_last_update(){
         return $this->assistant->crud->object_vars_by_model(new System\LastUpdate\Model\LastUpdateView(),$this);
     }

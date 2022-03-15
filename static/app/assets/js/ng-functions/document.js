@@ -601,6 +601,21 @@ Models.get_receipt_sources = function ($http,$rootScope,call_back) {
 
 };
 
+Models.get_lc_last_update = function ($http,$rootScope,call_back) {
+    if ($rootScope.get_lc_last_update !== undefined){
+        call_back($rootScope.get_lc_last_update);
+    }
+    else{
+        Models.request_sender($http,"get","get_lc_last_update",function (data) {
+            if (data.status){
+                call_back(data.data);
+                // $rootScope.get_lc_last_update = data.data;
+            }
+        })
+    }
+
+};
+
 Models.get_branch_item = function ($http,$rootScope,branch_item_id,call_back) {
     Models.get_stock_required_branch_items($rootScope,function (items) {
         let item_info = Models.filter_in_array(items, {branch_branch_item_id: branch_item_id});

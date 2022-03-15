@@ -227,11 +227,15 @@ class Purchase
             }
 
 
-            if ($purchase_document->exchange_rate  and $document_action_permissions['lc'] and $lc){
+            if ($purchase_document->exchange_rate and $document_action_permissions['lc']){
                 $purchase_document_custom_property_view->lc_available = 1;
             }
             else{
                 $purchase_document_custom_property_view->lc_available = 0;
+            }
+
+            if ($lc){
+                $purchase_document_custom_property_view->lc_view = 1;
             }
 
 
@@ -655,6 +659,22 @@ class Purchase
         }
     }
 
+    public function lc_last_update(){
+
+        if ($this->exchange_rate == ''){
+            return true;
+        }
+
+        $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+        $last_update_instance->update_properties("lc",'bill');
+        $last_update_instance->value = json_encode(array(
+            "exchange_rate" => $this->exchange_rate,
+            "exchange_currency" => $this->exchange_currency,
+        ));
+
+        return $last_update_instance->assign();
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -713,6 +733,8 @@ class Purchase
 
                 $this->save_activity($this->document_id,"add");
 
+                $this->lc_last_update();
+
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
@@ -730,7 +752,6 @@ class Purchase
         }
 
         if ($debugger_instance->status){
-
             $debugger_instance->data = $this->get_basic($this->document_id);
         }
 
@@ -936,6 +957,9 @@ class Purchase
                 if (!$generate_accounts->status){
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
+
+                $this->lc_last_update();
+
                 $this->save_activity($this->document_id,"edit");
 
                 $debugger_instance->add_property("document_id",$this->document_id);

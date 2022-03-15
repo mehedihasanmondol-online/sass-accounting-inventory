@@ -316,6 +316,14 @@ altair_documents  = {
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
+                    if ($scope.document_sub_type === "purchase") {
+                        Models.get_lc_last_update($http,$scope.root,function (lc_update) {
+                            $("[name='exchange_rate']").val(lc_update.exchange_rate);
+                            $("[name='exchange_currency']").val(lc_update.exchange_currency);
+                            Models.init_requirement();
+                        })
+                    }
+
                 }
                 else if ($scope.document_sub_type === "return"){
                     // user

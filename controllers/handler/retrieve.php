@@ -950,6 +950,11 @@
             return (new AuditReport())->get_report($export)->conclusion();
         }
 
+        function get_lc_last_update(){
+            return (new LastUpdate())->lc_update()->conclusion();
+        }
+
+
 
 
         function get_document_element_maps($business_type_id){
