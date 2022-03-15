@@ -584,34 +584,34 @@
                             <tr>
                                 <td>Item value:</td>
                                 <td class="uk-text-right">{{actual_total_price}}
-                                    {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
+                                    {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
                                 </td>
                             </tr>
                             {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
-                                <td class="uk-text-right">{{total_vat}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_vat}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond total_labor_cost '>' 0}}
                             <tr>
                                 <td>Labor cost:</td>
-                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond  total_transport_cost '>' 0}}
                             <tr>
                                 <td>Transport cost:</td>
-                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
                                 <td>Commission:</td>
-                                <td class="uk-text-right">{{total_commission}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{total_commission}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -620,102 +620,106 @@
                             {{#ifCond bonus_total '>' 0}}
                             <tr>
                                 <td>Promotional discount:</td>
-                                <td class="uk-text-right">{{bonus_total}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{bonus_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             <tr>
                                 <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{grand_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{#ifCond flat_discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{flat_discount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{flat_discount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
                                 <td>Rounding:</td>
-                                <td class="uk-text-right">{{round_amount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{round_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
-                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc_available}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                         </table>
 
 
                         {{#if lc_available}}
-                        <span class="uk-text-bold">For reference in {{exchange_currency}}</span>
-                        <table class="uk-table" style="margin-top: 0px;">
-                            <tr>
-                                <td>Item value in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc actual_total_price '/' exchange_rate}} {{exchange_currency}}
-                                </td>
-                            </tr>
-                            {{#ifCond total_vat '>' 0}}
-                            <tr>
-                                <td>Total vat in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc total_vat '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{/ifCond}}
+                            {{#if lc_view}}
 
-                            {{#ifCond total_labor_cost '>' 0}}
-                            <tr>
-                                <td>Labor cost in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc total_labor_cost '/' exchange_rate}} {{exchange_currency}}</td>
-                            </tr>
-                            {{/ifCond}}
+                            {{else}}
+                            <span class="uk-text-bold">For reference in {{exchange_currency}}</span>
+                            <table class="uk-table" style="margin-top: 0px;">
+                                <tr>
+                                    <td>Item value in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc actual_total_price '/' exchange_rate}} {{exchange_currency}}
+                                    </td>
+                                </tr>
+                                {{#ifCond total_vat '>' 0}}
+                                <tr>
+                                    <td>Total vat in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc total_vat '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{/ifCond}}
 
-                            {{#ifCond  total_transport_cost '>' 0}}
-                            <tr>
-                                <td>Transport cost in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc total_transport_cost '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{/ifCond}}
+                                {{#ifCond total_labor_cost '>' 0}}
+                                <tr>
+                                    <td>Labor cost in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc total_labor_cost '/' exchange_rate}} {{exchange_currency}}</td>
+                                </tr>
+                                {{/ifCond}}
 
-                            {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                            <tr>
-                                <td>Commission in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc total_commission '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{/ifCond}}
+                                {{#ifCond  total_transport_cost '>' 0}}
+                                <tr>
+                                    <td>Transport cost in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc total_transport_cost '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{/ifCond}}
+
+                                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
+                                <tr>
+                                    <td>Commission in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc total_commission '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{/ifCond}}
 
 
 
-                            {{#ifCond bonus_total '>' 0}}
-                            <tr>
-                                <td>Promotional discount in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc bonus_total '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{/ifCond}}
+                                {{#ifCond bonus_total '>' 0}}
+                                <tr>
+                                    <td>Promotional discount in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc bonus_total '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{/ifCond}}
 
-                            <tr>
-                                <td>Grand total in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc grand_total '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{#ifCond flat_discount '>' 0}}
-                            <tr>
-                                <td>Discount in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc flat_discount '/' exchange_rate}} {{exchange_currency}}</td>
-                            </tr>
-                            {{/ifCond}}
+                                <tr>
+                                    <td>Grand total in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc grand_total '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{#ifCond flat_discount '>' 0}}
+                                <tr>
+                                    <td>Discount in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc flat_discount '/' exchange_rate}} {{exchange_currency}}</td>
+                                </tr>
+                                {{/ifCond}}
 
-                            {{#ifCond round_amount '>' 0}}
-                            <tr>
-                                <td>Rounding in {{exchange_currency}}:</td>
-                                <td class="uk-text-right">{{calc round_amount '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                            {{/ifCond}}
-                            <tr>
-                                <th>Net payable amount in {{exchange_currency}}</th>
-                                <td class="uk-text-right uk-text-bold">{{calc net_payable_amount '/' exchange_rate}} {{exchange_currency}} </td>
-                            </tr>
-                        </table>
-                        <span>Exchange rate 1 {{currency}} : {{exchange_rate}} {{exchange_currency}} </span>
+                                {{#ifCond round_amount '>' 0}}
+                                <tr>
+                                    <td>Rounding in {{exchange_currency}}:</td>
+                                    <td class="uk-text-right">{{calc round_amount '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                                {{/ifCond}}
+                                <tr>
+                                    <th>Net payable amount in {{exchange_currency}}</th>
+                                    <td class="uk-text-right uk-text-bold">{{calc net_payable_amount '/' exchange_rate}} {{exchange_currency}} </td>
+                                </tr>
+                            </table>
+                            <span>Exchange rate 1 {{currency}} : {{exchange_rate}} {{exchange_currency}} </span>
+                            {{/if}}
                         {{/if}}
 
 
