@@ -88,7 +88,7 @@ class Purchase
     public function lc_price($amount,$exchange_rate){
         $price = 0;
         if ($this->assistant->number->is_divisional($amount,$exchange_rate)){
-            $price = $amount / $exchange_rate;
+            $price = $this->assistant->number->amount($amount / $exchange_rate,2);
         }
         return $price;
     }
