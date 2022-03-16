@@ -622,6 +622,8 @@ class Menu
                 "worker" => 1,
                 "system_designer" => 1
             ),
+
+
             array(
                 "id" => 38,
                 "menu_name" => "Customer",
@@ -789,6 +791,32 @@ class Menu
                 "menu_name" => "Settings",
                 "parent_id" => 172,
                 "link" => "system-notification-settings",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 179,
+                "menu_name" => "Manufacture",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>storefront</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1
+            ),
+            array(
+                "id" => 180,
+                "menu_name" => "Template",
+                "parent_id" => 179,
+                "link" => "manufacture-template",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
