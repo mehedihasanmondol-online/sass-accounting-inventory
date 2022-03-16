@@ -1018,6 +1018,7 @@ Models.get_main_menus = function($http,$rootScope,call_back){
 Models.user_menu_init = function($http,$rootScope,call_back){
     Models.get_basic_info($http,$rootScope,function () {
         Models.get_main_menus($http,$rootScope,function (data) {
+            data = Models.filter_in_array(data,{side_bar_view:1},true);
             let controller_type = Models.logged_user_type($rootScope);
             let include = false;
             if (controller_type === "admin"){

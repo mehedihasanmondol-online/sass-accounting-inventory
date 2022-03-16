@@ -29,7 +29,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -43,7 +44,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -58,7 +60,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -72,7 +75,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 165,
@@ -85,7 +89,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -99,7 +104,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 163,
@@ -112,7 +118,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 164,
@@ -125,7 +132,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 167,
@@ -138,7 +146,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -152,7 +161,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -1350,9 +1360,7 @@ class Menu
         else{
             $menus = $this->menus();
         }
-        $menus = (new ArrayAction())->filter_in_array($menus,array(
-            "side_bar_view" => 1
-        ),true);
+
 
         $return_object = array(
             "find_data" => $menus

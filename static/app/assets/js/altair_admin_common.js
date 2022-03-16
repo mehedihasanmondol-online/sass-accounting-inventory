@@ -648,7 +648,6 @@
                 on_add(wrapper.find(".form_section:last-child"));
 
             }
-
             var $dynamic_fields = parent ? $(parent).find('[data-dynamic-fields]') : $('[data-dynamic-fields]');
             $dynamic_fields.each(function () {
                 var $this = $(this).attr('dynamic-fields-counter',0),
