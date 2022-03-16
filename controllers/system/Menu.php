@@ -172,7 +172,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             );
             $list[] = array(
                 "id" => 64,
@@ -185,7 +186,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             );
 
             $list[] = array(
@@ -199,7 +201,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             );
 
 
@@ -217,7 +220,7 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
             );
             $list[] = array(
                 "id" => 68,
@@ -247,7 +250,8 @@ class Menu
             "admin" => 0,
             "promoter" => 0,
             "worker" => 0,
-            "system_designer" => 1
+            "system_designer" => 1,
+            "side_bar_view" => 1
         );
 
         // settings wise menu
@@ -273,7 +277,8 @@ class Menu
                             "admin" => 1,
                             "seller" => 0,
                             "worker" => 1,
-                            "system_designer" => 1
+                            "system_designer" => 1,
+                            "side_bar_view" => 1
                         );
                     }
                 }
@@ -297,7 +302,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -312,7 +318,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 142,
@@ -325,7 +332,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -339,7 +347,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 98,
@@ -352,7 +361,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 120,
@@ -365,7 +375,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 119,
@@ -378,7 +389,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 126,
@@ -391,7 +403,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 168,
@@ -404,8 +417,37 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
+            array(
+                "id" => 182,
+                "menu_name" => "Invoice money receipt",
+                "parent_id" => 95,
+                "link" => "invoice/invoice_money_receipt",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+            ),
+            array(
+                "id" => 183,
+                "menu_name" => "Change money receipt",
+                "parent_id" => 95,
+                "link" => "invoice/change_money_receipt",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+            ),
+
+
 
 
 
@@ -424,7 +466,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 115,
@@ -437,7 +480,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 116,
@@ -450,7 +494,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -464,7 +509,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 161,
@@ -477,7 +523,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 160,
@@ -490,7 +537,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 174,
@@ -503,7 +551,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -518,8 +567,23 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
+            array(
+                "id" => 181,
+                "menu_name" => "Income from customer money receipt",
+                "parent_id" => 157,
+                "link" => "receipt/collection_from_customer_money_receipt",
+                "icon" => "<i class='material-icons'>arrow_forward</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+            ),
+
 
             array(
                 "id" => 162,
@@ -532,7 +596,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 34,
@@ -545,7 +610,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -560,7 +626,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -574,7 +641,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -589,7 +657,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -605,7 +674,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -620,7 +690,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -635,7 +706,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 23,
@@ -648,7 +720,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 13,
@@ -661,7 +734,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 1,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -675,7 +749,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 152,
@@ -688,7 +763,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 153,
@@ -701,7 +777,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 154,
@@ -714,7 +791,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 155,
@@ -727,7 +805,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -742,7 +821,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 72,
@@ -755,7 +835,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -770,7 +851,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 170,
@@ -783,7 +865,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -797,34 +880,35 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
-            array(
-                "id" => 179,
-                "menu_name" => "Manufacture",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>storefront</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
-            array(
-                "id" => 180,
-                "menu_name" => "Template",
-                "parent_id" => 179,
-                "link" => "manufacture-template",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
+//            array(
+//                "id" => 179,
+//                "menu_name" => "Manufacture",
+//                "parent_id" => 0,
+//                "link" => "#",
+//                "icon" => "<i class='material-icons'>storefront</i>",
+//                "active" => 1,
+//                "menu_type" => "multiple",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1
+//            ),
+//            array(
+//                "id" => 180,
+//                "menu_name" => "Template",
+//                "parent_id" => 179,
+//                "link" => "manufacture-template",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1
+//            ),
 
 
 
@@ -839,7 +923,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -853,7 +938,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 144,
@@ -866,7 +952,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -880,7 +967,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -895,7 +983,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -913,7 +1002,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 76,
@@ -926,7 +1016,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -940,7 +1031,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 83,
@@ -953,7 +1045,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 84,
@@ -966,7 +1059,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 178,
@@ -979,7 +1073,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
             array(
@@ -993,7 +1088,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 177,
@@ -1006,7 +1102,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -1021,7 +1118,8 @@ class Menu
                 "admin" => 0,
                 "promoter" => 0,
                 "worker" => 0,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 156,
@@ -1034,7 +1132,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -1075,7 +1174,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
             array(
                 "id" => 143,
@@ -1088,7 +1188,8 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
 
 
@@ -1103,18 +1204,9 @@ class Menu
                 "admin" => 1,
                 "promoter" => 0,
                 "worker" => 1,
-                "system_designer" => 1
+                "system_designer" => 1,
+                "side_bar_view" => 1
             ),
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1131,6 +1223,7 @@ class Menu
                 "admin" => 1,
                 "teacher" => 1,
                 "student" => 1,
+                "side_bar_view" => 1
 
             )
 
@@ -1257,6 +1350,10 @@ class Menu
         else{
             $menus = $this->menus();
         }
+        $menus = (new ArrayAction())->filter_in_array($menus,array(
+            "side_bar_view" => 1
+        ),true);
+
         $return_object = array(
             "find_data" => $menus
         );

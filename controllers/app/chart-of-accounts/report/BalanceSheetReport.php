@@ -350,7 +350,7 @@ class BalanceSheetReport
                 }
             }
 
-            $equation_data['net'] = $equation_data['bank_cash']['amount'] + $equation_data['account_receivable']['amount'] - $equation_data['account_payable']['amount'];
+            $equation_data['net'] = $this->assistant->number->amount($equation_data['bank_cash']['amount'] + $equation_data['account_receivable']['amount'] - $equation_data['account_payable']['amount']);
 
 //            $this->assistant->print_array($equation_data);
 
