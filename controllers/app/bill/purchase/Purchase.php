@@ -116,7 +116,7 @@ class Purchase
         $purchase_document->lc_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
 
         if ($purchase_document->lc_date){
-            $this->assistant->time->text_date_time("j M, Y ",$purchase_document->lc_date." 00:00:00");
+            $purchase_document->lc_date = $this->assistant->time->text_date_time("j M, Y ",$purchase_document->lc_date." 00:00:00");
         }
 
 //        $this->assistant->print_array($_REQUEST);

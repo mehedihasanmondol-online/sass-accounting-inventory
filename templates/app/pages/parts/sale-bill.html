@@ -134,18 +134,22 @@
                 </div>
                 {{/if}}
 
-                {{#ifCond lc_number '!==' ''}}
-                <div>
-                    <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
-                </div>
+                {{#ifCond document_type '==' '2'}}
+                    {{#ifCond lc_number '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
+                    </div>
+                    {{/ifCond}}
                 {{/ifCond}}
 
                 {{#if lc_available}}
 
-                {{#ifCond lc_date '!==' ''}}
-                <div>
-                    <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
-                </div>
+                {{#ifCond document_type '==' '2'}}
+                    {{#ifCond lc_date '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
+                    </div>
+                    {{/ifCond}}
                 {{/ifCond}}
 
                 {{/if}}
