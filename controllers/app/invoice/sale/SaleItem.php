@@ -136,6 +136,8 @@ class SaleItem
         $sale_person_id = $requirement['sale_person_id'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
         $date_type = $requirement['date_type'] ?? '';
+        $group_id = $requirement['group_id'] ?? '';
+        $category_id = $requirement['category_id'] ?? '';
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
@@ -205,6 +207,19 @@ class SaleItem
             $data[':branch_id'] = $branch_id;
 
         }
+        
+        if ($group_id){
+            $sql .= " and items.group_id = :group_id ";
+            $data[':group_id'] = $group_id;
+
+        }
+        if ($category_id){
+            $sql .= " and items.category_id = :category_id ";
+            $data[':category_id'] = $category_id;
+
+        }
+        
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

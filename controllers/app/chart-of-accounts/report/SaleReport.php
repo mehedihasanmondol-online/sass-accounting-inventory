@@ -17,6 +17,8 @@ class SaleReport
     public $branch_id = "";
     public $item_id = "";
     public $date_type = "";
+    public $category_id = "";
+    public $group_id = "";
 
     public function __construct($connection = null)
     {
@@ -55,6 +57,8 @@ class SaleReport
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
         $this->date_type = $_REQUEST['date_type'] ?? $this->date_type;
+        $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
+        $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -121,6 +125,13 @@ class SaleReport
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
+            $tag_ids = array($this->group_id,$this->category_id);
+            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
+            foreach ($tags as $tag_info){
+                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+            }
+
 
 
             $debugger->add_property('report_info',$report_info);
@@ -143,6 +154,8 @@ class SaleReport
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
                 "date_type" => $this->date_type,
+                "group_id" => $this->group_id,
+                "category_id" => $this->category_id,
             ));
 
             $debugger->data = $sale_data->data;

@@ -70,7 +70,30 @@
                                 <option value="">Date type</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-2-10 parsley-row">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                                <select name="group_id">
+                                    <option value="">Select group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-2-10 parsley-row">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                <select name="category_id">
+                                    <option value="">Select category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
 
+                        <div class="uk-width-medium-6-10"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>

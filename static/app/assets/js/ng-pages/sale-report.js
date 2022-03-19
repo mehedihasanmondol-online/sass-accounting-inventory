@@ -174,6 +174,24 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             end_date:response.data.end_date,
                             default_value:'Today'
                         });
+
+                        let options = {
+                            type:"item_group",
+                            class_name:".group-chooser",
+                            editable:false,
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"item_category",
+                            class_name:".category-chooser",
+                            editable:false,
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
                         Models.init_requirement();
 
                     });
