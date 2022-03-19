@@ -360,7 +360,7 @@
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-4-10" >
                     <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
-                        <option value="">Select item</option>
+                        <option value="">Item</option>
 
                     </select>
                 </div>
@@ -393,50 +393,4 @@
             </div>
         </div>
     </div>
-</script>
-<script id="document_form_transport_services" type="text/x-handlebars-template">
-    <div class="uk-grid transport-item uk-margin-top" data-uk-grid-margin data-transport-number="{{transport_service_id}}">
-        <div class="uk-width-medium-1-10 uk-text-center">
-            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-            <p class="uk-text-large">{{transport_service_id}}.
-
-            </p>
-        </div>
-        <input type="hidden" name="before_transport_cost[]" value="">
-        <div class="uk-width-medium-9-10">
-            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-4-10 parsley-row">
-                    <p class="uk-text-small uk-text-muted uk-margin-bottom-remove">Transport </p>
-                    <select class="transport-selectize" name="transport[]" required>
-                        <option value="">Select transport</option>
-                    </select>
-                </div>
-
-                <div class="uk-width-medium-4-10 parsley-row">
-                    <p class="uk-text-small uk-text-muted uk-margin-bottom-remove">Cost type </p>
-                    <div class="uk-input-group cost-type-tag-chooser" data-uk-tooltip="" title="Cost type">
-                        <select name="cost_type[]" >
-                            <option value="">Select cost type</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                        </span>
-                    </div>
-                </div>
-                <div class="uk-width-medium-2-10 parsley-row uk-margin-top">
-                    <label >Amount</label>
-                    <input type="text" class="md-input transport_amount" name="amount[]" data-parsley-error-message="" required/>
-                </div>
-
-            </div>
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-1">
-                    <input name="transport_desc[]" type="hidden">
-                </div>
-            </div>
-
-        </div>
-    </div>
-
 </script>
