@@ -43,6 +43,7 @@ class AppRenderRequirement
     public $status = 0;
     public $document_status_list = array();
     public $profile_tag_types = array();
+    public $inventory_types = array();
     public $stock_types = array();
 
     public function __construct($connection=null)
@@ -74,11 +75,19 @@ class AppRenderRequirement
         $this->id_type_option = $id_generate_instance->id_type_option();
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
         $this->profile_tag_types = (new ProfileTag($this->assistant->crud->connection))->recommended_tags;
+        $this->inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
 
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->update_required_document_property();
+
         $this->software_info = $setting_instance->get_setting();
-        $this->software_info = array_merge($this->software_info,$this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$setting_instance));
+        $this->software_info = array_merge(
+            $this->software_info,
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$setting_instance),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$setting_instance)
+        );
+
         $this->document_types = $document_instance->document_types;
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();

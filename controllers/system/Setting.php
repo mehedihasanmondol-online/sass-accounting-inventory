@@ -192,7 +192,7 @@ class Setting
             if (method_exists($this,$method_name)){
                 $this->$method_name();
             }
-            
+
             $current_value = json_decode($this->value,true);
             $default_value = $this->$setting_type;
             $this->value = json_encode(array_merge($default_value,$current_value));

@@ -1968,6 +1968,23 @@ Models.basic_info_by_key = function(key,$rootScope){
     return basic_info[key] || null;
 };
 
+Models.is_manufacture_switch_on = function($rootScope){
+    let result = false;
+    let software_setting = Models.software_setting_by_key('required_documents',$rootScope);
+    if (software_setting){
+        let manufacture = software_setting.manufacture || {};
+        for(let key in manufacture){
+            if (manufacture[key]){
+                result = true;
+                break;
+            }
+        }
+    }
+
+    return result;
+};
+
+
 Models.stock_additional_filed_switch = function($rootScope){
     let result = false;
     let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
@@ -5960,6 +5977,15 @@ Models.admin_tag_recommend = function($rootScope){
 
     return profile_tag_types.join(", ");
 };
+Models.inventory_type_tag_recommend = function($rootScope){
+    let inventory_types = [];
+    for(let key in $rootScope.basic_info.inventory_types){
+        inventory_types.push($rootScope.basic_info.inventory_types[key]);
+    }
+
+    return inventory_types.join(", ");
+};
+
 
 Models.fancy_tree_resource = function(call_back){
     Models.multiple_script_loader([

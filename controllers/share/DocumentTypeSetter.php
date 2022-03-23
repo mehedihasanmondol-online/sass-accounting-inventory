@@ -24,7 +24,7 @@ class DocumentTypeSetter
         $this->document_types[] = (new ReceiptType($this->assistant->crud->connection,$document_element_and_switch))->get_meta();
 //            $this->document_types[] = (new RequisitionType())->get_meta();
         $this->document_types[] = (new TransferType())->get_meta();
-//            $this->document_types[] = (new ManufactureType())->get_meta();
+        $this->document_types[] = (new ManufactureType())->get_meta();
         $this->document_types[] = (new OpeningBalanceType())->get_meta();
     }
 

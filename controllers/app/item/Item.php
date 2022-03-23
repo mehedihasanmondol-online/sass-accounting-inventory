@@ -34,8 +34,14 @@ class Item
     public $size = "";
     public $size_ids = array();
     public $sizes = array();
+    
+    public $inventory_type = "";
+    public $inventory_type_ids = array();
+    public $inventory_types = array();
+    
 
     public $item_additional_fields = array();
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -43,7 +49,15 @@ class Item
         $this->assistant = new CommonAssistant($connection);
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->update_required_document_property();
         $this->item_additional_fields = $setting_instance->item_additional_fields;
+        foreach (($setting_instance->required_documents['manufacture'] ?? array()) as $key => $value){
+            if ($value){
+                $this->manufacture = 1;
+                break;
+            }
+
+        }
 
 
     }
@@ -111,14 +125,23 @@ class Item
                 $this->size_ids[] = $size['size_id'];
                 $size_names[] = $size['size'];
             }
-
-            if (!$size_names) {
-//            $size_names[] = "Uncategorized";
-
-            }
             $this->size = join(",", $size_names);
             $this->sizes = $item_sizes;
         }
+        
+        if ($this->manufacture) {
+
+            $item_inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->get_item_inventory_types($this->item_id);
+            $inventory_type_names = array();
+            foreach ($item_inventory_types as $inventory_type) {
+                $this->inventory_type_ids[] = $inventory_type['inventory_type_id'];
+                $inventory_type_names[] = $inventory_type['inventory_type'];
+            }
+            $this->inventory_type = join(",", $inventory_type_names);
+            $this->inventory_types = $item_inventory_types;
+        }
+        
+        
         
 
 
@@ -636,6 +659,13 @@ class Item
                     $this->save_item_size();
                     //save branch item size
                     $this->assign_branch_item_size();
+                    
+                    //save inventory_type
+                    $this->save_item_inventory_type();
+                    //save branch item inventory_type
+                    $this->assign_branch_item_inventory_type();
+                    
+                    
                 }
 
                 //save item
@@ -726,6 +756,13 @@ class Item
                     $this->save_item_size();
                     //save branch item size
                     $this->assign_branch_item_size();
+                    
+                    //save inventory_type
+                    $this->save_item_inventory_type();
+                    //save branch item inventory_type
+                    $this->assign_branch_item_inventory_type();
+                    
+                    
                 }
 
                 //update item
@@ -786,6 +823,7 @@ class Item
 
         return true;
     }
+
     public function save_item_size(){
         $array_instance = new ArrayAction();
         $item_size_instance =  new ItemSize($this->assistant->crud->connection);
@@ -819,6 +857,41 @@ class Item
 
         return true;
     }
+    
+    public function save_item_inventory_type(){
+        $array_instance = new ArrayAction();
+        $item_inventory_type_instance =  new ItemInventoryType($this->assistant->crud->connection);
+        $before_inventory_types = $item_inventory_type_instance->get_item_inventory_types($this->item_id);
+        $new_inventory_types = array();
+        $updatable_inventory_types = array();
+
+        $item_inventory_type_instance->delete_item_inventory_types($this->item_id);
+
+
+        foreach ($this->inventory_type_ids as $item_inventory_type_id){
+            if (!$array_instance->query_in_array($before_inventory_types,array("inventory_type_id" => $item_inventory_type_id))){
+                $new_inventory_types[] = $item_inventory_type_id;
+            }
+            else{
+                $updatable_inventory_types[] = $item_inventory_type_id;
+            }
+        }
+
+        //save new item_inventory_type
+        foreach ($new_inventory_types as $item_inventory_type_id){
+            $item_inventory_type_instance->inventory_type_id = $item_inventory_type_id;
+            $item_inventory_type_instance->item_id = $this->item_id;
+            $item_inventory_type_instance->create();
+        }
+
+        //update item_inventory_type
+        foreach ($updatable_inventory_types as $item_inventory_type_id){
+            $item_inventory_type_instance->active_item_inventory_type($item_inventory_type_id,$this->item_id);
+        }
+
+        return true;
+    }
+    
     
 
     public function update_default_unit(){
@@ -878,6 +951,16 @@ class Item
         }
         return true;
     }
+    
+    public function assign_branch_item_inventory_type(){
+        $branch_item_inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+        //যেগুলো নাই সেগুলো  Add হবে।
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_inventory_type_instance->assign($this->item_id,$branch_id);
+        }
+        return true;
+    }
+    
 
 
 
@@ -915,6 +998,7 @@ class Item
             'style' => 'required',
             'rack_id' => 'required',
             'sizes' => 'required',
+            'inventory_types' => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
@@ -932,6 +1016,11 @@ class Item
         if (!$this->item_additional_fields['style']) {
             unset($rules['style']);
         }
+
+        if (!$this->manufacture) {
+            unset($rules['inventory_types']);
+        }
+
 
 
 
@@ -1046,6 +1135,7 @@ class Item
         $this->rack_ids = $_REQUEST['rack_id'] ?? $this->rack_ids;
         $this->part_number_ids = $_REQUEST['part_number_id'] ?? $this->part_number_ids;
         $this->size_ids = $_REQUEST['sizes'] ?? $this->size_ids;
+        $this->inventory_type_ids = $_REQUEST['inventory_types'] ?? $this->inventory_type_ids;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
         $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;

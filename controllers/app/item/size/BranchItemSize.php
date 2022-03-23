@@ -14,21 +14,6 @@ class BranchItemSize
     use \App\BranchItemSize\Model\BranchItemSizeTrait;
 
     public $assigned = false;
-    public $increment_string = '';
-
-    public $document_id = '';
-
-    public $quantity = 0;
-    public $flat_quantity = 0;
-    public $flat_rate = 0;
-    public $unit_id = 0;
-    public $rate = 0;
-    public $purchase_price = 0;
-    public $item_name = "";
-    public $size_name = "";
-
-    public $document_type_id = 6;
-    public $document_type_option_id = 17;
 
     public function __construct($connection = null)
     {

@@ -21,12 +21,14 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                             $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
 
+                            $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                            $scope.inventory_type_tag_recommend = Models.inventory_type_tag_recommend($rootScope);
+
 
                             let item_id = $routeParams.item_id;
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);
                                 $scope.item = data;
-                                console.log(data)
                                 let current_date = moment().format("YYYY-MM-DD");
                                 if (data.promotion_start_date === "0000-00-00"){
                                     $scope.item.promotion_start_date = current_date;
@@ -427,7 +429,18 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                     Models.tag_chooser($http,$scope,function (element) {
 
                                     },options);
-                                    
+
+                                    console.log($scope.item.inventory_type_ids)
+                                    options = {
+                                        type:"item_inventory_type",
+                                        class_name:".inventory-type-chooser",
+                                        default_value: $scope.item.inventory_type_ids,
+                                        multiple:true
+                                    };
+                                    Models.tag_chooser($http,$scope,function (element) {
+
+                                    },options);
+
                                     options = {
                                         type:"item_part_number",
                                         class_name:".part-number-chooser",

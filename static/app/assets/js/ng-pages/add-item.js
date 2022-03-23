@@ -9,7 +9,7 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
-
+                    $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                     Models.request_sender($http,"get","branches",function (response) {
                         if (response.data !== undefined){
                             $scope.permission_branches = response.data;
@@ -85,6 +85,15 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         Models.tag_chooser($http,$scope,function (element) {
 
                         },options);
+                        options = {
+                            type:"item_inventory_type",
+                            class_name:".inventory-type-chooser",
+                            multiple:true
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+                        
                         options = {
                             type:"item_part_number",
                             class_name:".part-number-chooser",

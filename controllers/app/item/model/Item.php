@@ -233,5 +233,9 @@ class ItemPropertyView extends ItemView {
     public $size = true;
     public $size_ids = true;
     public $sizes = true;
+    public $inventory_type = true;
+    public $inventory_type_ids = true;
+    public $inventory_types = true;
+    
 
 }
