@@ -74,7 +74,7 @@ class ItemSize
     public function delete_item_sizes($item_id){
         return $this->assistant->crud->modifier("item_sizes","where item_id = :item_id",array(
             "updates" => array(
-                "active" => 1
+                "active" => 2
             ),
             "condition_data" => array(
                 ":item_id" => $item_id

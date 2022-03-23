@@ -83,7 +83,7 @@ class ItemInventoryType
     public function delete_item_inventory_types($item_id){
         return $this->assistant->crud->modifier("item_inventory_types","where item_id = :item_id",array(
             "updates" => array(
-                "active" => 1
+                "active" => 2
             ),
             "condition_data" => array(
                 ":item_id" => $item_id
