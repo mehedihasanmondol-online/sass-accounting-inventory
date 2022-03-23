@@ -43,7 +43,7 @@ class Accounts
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
     }
 
-    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date){
+    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array()){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
                 left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
@@ -70,6 +70,16 @@ class Accounts
             $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
             $sql .= " and accounts.source_id in ($join_source_ids) ";
         }
+
+        if (!$advance_source_ids){
+            $advance_source_ids[] = "";
+        }
+
+        if ($advance_source_ids){
+            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
+            $sql .= " and accounts.advance_source_id in ($join_advance_source_ids) ";
+        }
+
 
         if ($transaction_method){
             $sql .= " and accounts.transaction_method = :transaction_method ";

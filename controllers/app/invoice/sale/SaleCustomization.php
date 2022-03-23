@@ -245,6 +245,7 @@ class SaleCustomization
                                 "rate" => $sale_item['rate'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
                                 "name" => $sale_item['name'],
+                                "size" => $size_stock_item['size'] ?? '',
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity,
                                 "flat_rate" => $flat_rate,

@@ -1275,6 +1275,43 @@ Models.item_line_total_calculation = function(item_info,$scope=null,service_item
     return return_object;
 };
 
+Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_fields=null,stock_types=[]){
+    let current_stock = 0;
+    if (Models.stock_additional_filed_switch($rootScope)){
+        if (!stock_types.length){
+            stock_types = Models.basic_info_by_key('stock_types',$rootScope);
+        }
+        if (!item_additional_fields){
+            item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+        }
+
+
+        stock_types.forEach(function (item,index) {
+            if (item_additional_fields[item['additional_field_key']]) {
+
+                let stocks = item_info[item['data_list_key']];
+
+                let filter_obj = {};
+                filter_obj[item['column_name']] = stock_ids[item['column_name']];
+                let expected_stock = Models.filter_in_array(stocks,filter_obj);
+                if (expected_stock && expected_stock.stock > 0){
+
+                    current_stock = expected_stock.stock;
+                }
+
+            }
+        });
+    }
+    else{
+        if (item_info && item_info.stock > 0) {
+            current_stock = item_info.stock;
+        }
+    }
+
+    return Number(current_stock);
+
+};
+
 Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=false) {
     let return_object = {};
     return_object.calculation = function (calculate_force=false) {

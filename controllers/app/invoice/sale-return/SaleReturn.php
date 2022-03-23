@@ -303,33 +303,17 @@ class SaleReturn
     }
 
     public function line_calculation($item){
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $array_instance = new ArrayAction();
-        $number_action = new NumberAction();
+        $number_action = $this->assistant->number;
         $line_total_data = array(
             "line_total" => 0,
             "rate" => 0,
             "quantity" => 0,
-            "flat_quantity" => 0,
-            "flat_rate" => 0,
             "grand_total" => 0,
             "name" => 0,
         );
         $line_total_data['rate'] = $item['rate'];
         $line_total_data['quantity'] = $item['quantity'];
-        $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-        );
-        
-        $line_total_data['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-        );
+
         
 
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
@@ -349,8 +333,6 @@ class SaleReturn
             $line_calculation = $this->line_calculation($item);
             $calculated_data['grand_total'] += $line_calculation['line_total'];
             ///update item fields
-            $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
-            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
         }
 
@@ -365,11 +347,14 @@ class SaleReturn
         return $calculated_data;
     }
     public function form_item_data_collection(){
+        $setting_instance = $this->settings;
         $id_information_instance = new IdInformation();
         $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+
+        $stock_types = (new ItemStockType())->types;
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
@@ -378,6 +363,15 @@ class SaleReturn
         $item_sizes = $_REQUEST['item_size'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+
+        $branch_item_sizes = array();
+        if ($setting_instance->item_additional_fields['size']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes
+        );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             //filter branch item
@@ -388,8 +382,7 @@ class SaleReturn
                 throw new Exception("Branch item not found");
             }
 
-
-            $this->items[] = array(
+            $arranged_item = array(
                 "branch_item_id" => $branch_item_id,
                 "challan_id" => $challan_ids[$index],
                 "quantity" => $item_quantities[$index],
@@ -398,14 +391,58 @@ class SaleReturn
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
+                "size" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
 
+
+            $this->items[] = $arranged_item;
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
         }
 
 
         $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+
+
+        foreach ($this->items as $index => $item){
+
+            $stock_ids = array(
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "branch_item_id" => $item['branch_item_id'],
+            );
+
+            $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+
+            $this->items[$index]['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+
+            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
+                foreach ($stock_types as $stock_type_item){
+                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
+
+                    $filter_array = array(
+                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
+                    );
+
+                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
+
+
+                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
+
+                }
+            }
+
+        }
     }
 
     /// after calculation
@@ -415,14 +452,6 @@ class SaleReturn
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $returnable_items = $challan_item_instance->get_returnable_items($this->receiver_id,$this->branch_item_ids,$this->challan_ids);
         foreach ($this->items as $index => $item){
-            $branch_item = $array_instance->query_in_array($this->branch_items,array(
-                "branch_item_id" => $item['branch_item_id']
-            ));
-            if ($branch_item){
-//                if ($branch_item['stock'] < $item['flat_quantity']){
-//                    $debugger->add_message("Stock out of ".$item['name']);
-//                }
-            }
             $returnable = $array_instance->query_in_array($returnable_items,array(
                 "branch_item_id" => $item['branch_item_id'],
                 "document_id" => $item['challan_id'],
@@ -469,12 +498,17 @@ class SaleReturn
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $description = $item['name'];
+            if ($item_size_field_switch){
+                $description .= ' - '.$item['size'];
+            }
+
             //item amount account entry
-            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$description,$item['branch_item_size_id']);
             //item inventory value account entry
-            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['line_total'],"Return item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['line_total'],"Return item ".$description,$item['branch_item_size_id']);
 
         }
 
@@ -492,11 +526,13 @@ class SaleReturn
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
-            /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_id'],$item['rate']);
+            $description = $item['name'];
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry(92,$item['branch_item_size_id'],$item['flat_quantity'],"Return item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $description .= ' - '.$item['size'];
             }
+            /// stock item account entry
+            $accounts_manager_instance->add_registry(9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,$item['branch_item_size_id'],$item['rate']);
+
         }
 
         return $accounts_manager_instance->execute();

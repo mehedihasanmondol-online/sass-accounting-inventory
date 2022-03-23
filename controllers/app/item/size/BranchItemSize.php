@@ -25,6 +25,7 @@ class BranchItemSize
     public $rate = 0;
     public $purchase_price = 0;
     public $item_name = "";
+    public $size_name = "";
 
     public $document_type_id = 6;
     public $document_type_option_id = 17;
@@ -38,7 +39,8 @@ class BranchItemSize
 
     public function update_properties($item_id,$branch_id,$size_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
-        $sql = "
+        $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where branch_item_sizes.item_id = :item_id and branch_item_sizes.branch_id = :branch_id and branch_item_sizes.item_size_id = :size_id";
         $data = array(
             ":item_id" => $item_id,
@@ -55,7 +57,8 @@ class BranchItemSize
 
     public function get_branch_item_sizes($item_id,$branch_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
-        $sql = "
+        $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where branch_item_sizes.item_id = :item_id and branch_item_sizes.active = :active and branch_item_sizes.branch_id = :branch_id";
         $data = array(
             ":active" => 1,
@@ -70,7 +73,8 @@ class BranchItemSize
     public function get_branch_item_size_details($branch_item_size_ids){
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_size_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
-        $sql = "
+        $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where branch_item_sizes.branch_item_size_id in($join_ids)";
         $data = array(
         );
@@ -151,7 +155,7 @@ class BranchItemSize
         $id_maker_instance = new IdMaker($this->assistant->crud->connection);
         $time = $this->assistant->time->current_time_stamp();
         foreach ($new_size_ids as $id){
-            $id_maker_instance->create("branch_item_size",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$id);
+            $id_maker_instance->create("branch_item_size",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$branch_item_instance->branch_item_id);
             $this->branch_item_size_id = $id_maker_instance->generated_id;
             $this->item_size_id = $id;
             $this->item_id = $item_id;

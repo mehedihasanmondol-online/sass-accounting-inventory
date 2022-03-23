@@ -586,6 +586,7 @@ return array(
     'Item' => $baseDir . '/../app/item/Item.php',
     'ItemEnrollment' => $baseDir . '/../app/item/ItemEnrollment.php',
     'ItemSize' => $baseDir . '/../app/item/size/ItemSize.php',
+    'ItemStockType' => $baseDir . '/../share/ItemStockType.php',
     'LastUpdate' => $baseDir . '/../system/LastUpdate.php',
     'Login' => $baseDir . '/../authentication/Login.php',
     'ManufactureType' => $baseDir . '/../app/document/ManufactureType.php',

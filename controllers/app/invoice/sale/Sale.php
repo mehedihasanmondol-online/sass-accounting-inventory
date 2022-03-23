@@ -563,6 +563,10 @@ class Sale
         $item_rates = $_REQUEST['rate'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
+        $branch_item_sizes = array();
+        if ($this->settings->item_additional_fields['size']) {
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
+        }
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             //filter branch item
@@ -573,6 +577,17 @@ class Sale
                 throw new Exception("Branch item not found");
             }
 
+            $item_size_data = array();
+            if ($this->settings->item_additional_fields['size']){
+                $item_size_data = $array_instance->query_in_array($branch_item_sizes,array(
+                    "branch_item_size_id" => $item_sizes[$index] ?? 0
+                ));
+                if (!$item_size_data){
+                    throw new Exception("Branch item size not found");
+                }
+            }
+
+
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
@@ -581,6 +596,7 @@ class Sale
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
+                "size" => $item_size_data['size_name'] ?? '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
                 "vat" => $filter['vat_amount'],
@@ -781,10 +797,15 @@ class Sale
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         foreach ($this->items as $item){
+            $description = $item['name'];
+            if ($this->settings->item_additional_fields['size']){
+                $description .= " - ".$item['size'];
+            }
+
             // item
-            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$description,$item['branch_item_id']);
             // vat
-            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$description,$item['branch_item_id']);
         }
 
         /// invoice base vat accounts entry

@@ -2277,7 +2277,8 @@ altair_documents  = {
     },
     open_document: function($http,$scope,document_id=false,other_data={}) {
         $rootScope = $scope.root;
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
+        let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
 
         if ($scope.public_view && document_id){
             let before_public_view_item = $(".md-list li.public-view");
@@ -2558,30 +2559,46 @@ altair_documents  = {
 
                                     let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
                                     let branch_item_size_id = $(instance.$input).closest(".line-form").attr("data-item-size-id");
+                                    let stock_ids = {
+                                        branch_item_size_id,
+                                        branch_item_id,
+                                    };
 
 
                                     Models.get_branch_item($http,$scope.root,branch_item_id,function (item_info) {
                                         let possible = false;
 
-                                        let current_stock = 0;
+                                        let current_stock = Models.stock_checker($rootScope,item_info,stock_ids,item_additional_fields,Models.basic_info_by_key('stock_types',$scope.root));
 
-                                        if (size_switch){
-                                            let sizes = item_info.sizes;
-                                            let expected_size = Models.filter_in_array(item_info.sizes,{branch_item_size_id:branch_item_size_id});
-                                            if (expected_size && expected_size.stock > 0){
-                                                possible = true;
-                                                current_stock = expected_size.stock;
-                                            }
-                                            else{
-                                                // Models.notify("Size stock not found of "+item_info.name);
-                                            }
+                                        if (current_stock > 0){
+                                            possible = true;
                                         }
-                                        else{
-                                            if (item_info && item_info.stock > 0) {
-                                                possible = true;
-                                                current_stock = item_info.stock;
-                                            }
-                                        }
+
+
+
+                                        // if (Models.stock_additional_filed_switch($scope.root)){
+                                        //     Models.basic_info_by_key('stock_types',$scope.root).forEach(function (item,index) {
+                                        //         if (item_additional_fields[item['additional_field_key']]) {
+                                        //
+                                        //             let stocks = item_info[item['data_list_key']];
+                                        //
+                                        //             let filter_obj = {};
+                                        //             filter_obj[item['column_name']] = stock_ids[item['column_name']];
+                                        //             let expected_stock = Models.filter_in_array(stocks,filter_obj);
+                                        //             if (expected_stock && expected_stock.stock > 0){
+                                        //                 possible = true;
+                                        //                 current_stock = expected_stock.stock;
+                                        //             }
+                                        //
+                                        //         }
+                                        //     });
+                                        // }
+                                        // else{
+                                        //     if (item_info && item_info.stock > 0) {
+                                        //         possible = true;
+                                        //         current_stock = item_info.stock;
+                                        //     }
+                                        // }
 
 
                                         if (possible){

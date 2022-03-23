@@ -73,10 +73,16 @@ class PurchaseCustomization
         $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
         $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
 
+        $stock_types = (new ItemStockType())->types;
+
         $branch_item_sizes = array();
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes
+        );
 
 
         foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
@@ -92,19 +98,12 @@ class PurchaseCustomization
                     "branch_item_id" => $branch_item_id
                 ));
 
-                $size_stock_item = array();
-                if ($setting_instance->item_additional_fields['size']){
-                    $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
-                        "branch_item_size_id" => $purchase_item['branch_item_size_id'] ?? ''
-                    ));
-                }
-
 
                 if ($stock_item){
                     $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$purchase_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
                         "item_id" => $this->item_ids[$branch_item_index]
                     )),$stock_item['default_unit_id']);
-                    $this->return_items[] = array(
+                    $arranged_data = array(
                         "branch_item_id" => $branch_item_id,
                         "item_id" => $this->item_ids[$branch_item_index],
                         "quantity" => $quantity,
@@ -113,24 +112,48 @@ class PurchaseCustomization
                         "rate" => $purchase_item['rate'],
                         "default_unit_id" => $stock_item['default_unit_id'],
                         "name" => $purchase_item['name'],
+                        "size" => '',
                         "flat_quantity" => $flat_quantity,
                         "remark" => $remark,
                     );
+
+
 
                     if ($flat_quantity > $purchase_item['returnable_quantity']){
                         throw new Exception("Too more adjustments in ".$stock_item['name']);
                     }
 
-                    if ($setting_instance->item_additional_fields['size']){
-                        if ($size_stock_item['stock'] < $flat_quantity){
-                            throw new Exception("Stock out of ".$stock_item['name']." - ".$size_stock_item['size']);
+                    $stock_ids = array(
+                        "branch_item_size_id" => $purchase_item['branch_item_size_id'],
+                        "branch_item_id" => $branch_item_id,
+                    );
+
+                    if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$stock_types)){
+                        foreach ($stock_types as $stock_type_item){
+                            $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
+
+                            $filter_array = array(
+                                $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
+                            );
+
+                            $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
+                            $stock_amount = $expected_stock['stock'] ?? 0;
+
+                            if ($stock_amount < $flat_quantity){
+                                throw new Exception("Stock out of ".$stock_item['name']." - ".$expected_stock[$stock_type_item['name_column']]);
+                            }
+                            $arranged_data[$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
+
                         }
                     }
+
                     else{
                         if ($stock_item['stock'] < $flat_quantity){
                             throw new Exception("Stock out of ".$stock_item['name']);
                         }
                     }
+
+                    $this->return_items[] = $arranged_data;
 
 
                 }

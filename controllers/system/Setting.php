@@ -183,6 +183,21 @@ class Setting
     }
 
     public function update(){
+
+        $array_action = new ArrayAction();
+        $data_decoder = new TableDataDecoder();
+        $setting_type = str_replace("software_","",$this->type);
+        if(strlen($array_action->index_number_in_list($data_decoder->json_params,$setting_type))){
+            $method_name = 'update_'.$setting_type.'_property';
+            if (method_exists($this,$method_name)){
+                $this->$method_name();
+            }
+            
+            $current_value = json_decode($this->value,true);
+            $default_value = $this->$setting_type;
+            $this->value = json_encode(array_merge($default_value,$current_value));
+        }
+
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
         return $this->assistant->crud->modifier("settings",$sql,array(
             'updates' => array(
@@ -415,6 +430,17 @@ class Setting
         }
 
         return $debugger_instance;
+    }
+
+
+    public function stock_additional_filed_switch($item_additional_fields_setting_data,$stock_type_data){
+        $result = false;
+        foreach ($stock_type_data as $item){
+            if ($item_additional_fields_setting_data[$item['additional_field_key']]){
+                $result = true;
+            }
+        }
+        return $result;
     }
 
 }

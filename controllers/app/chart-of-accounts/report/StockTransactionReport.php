@@ -60,13 +60,7 @@ class StockTransactionReport
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
 
         if (!$this->account_ids){
-            if ($this->settings->item_additional_fields['size']){
-                $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_size_stock_account();
-            }
-            else{
-                $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
-            }
-
+            $this->account_ids = (new AccountsMask($this->assistant->crud->connection))->get_stock_account();
         }
 
 
@@ -78,29 +72,16 @@ class StockTransactionReport
         }
 
         if (!$this->source_ids){
-            if ($this->settings->item_additional_fields['size']){
-                $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_size_source_ids_by_date($this->start_date,$this->end_date);
+            $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_source_ids_by_date($this->start_date,$this->end_date);
 
-            }
-            else{
-                $this->source_ids = (new Accounts($this->assistant->crud->connection))->get_branch_item_source_ids_by_date($this->start_date,$this->end_date);
-
-            }
 
         }
         else{
             if (gettype($this->branch_ids) != 'array'){
                 $this->branch_ids = $this->branch_ids ? array($this->branch_ids) : $this->branch_ids;
             }
-            if ($this->settings->item_additional_fields['size']){
+            $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_ids($this->source_ids,$this->branch_ids);
 
-                $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_size_ids($this->source_ids,$this->branch_ids);
-
-            }
-            else{
-                $this->source_ids = (new BranchItem($this->assistant->crud->connection))->get_branch_item_ids($this->source_ids,$this->branch_ids);
-
-            }
 
         }
 
@@ -168,23 +149,14 @@ class StockTransactionReport
             }
 
             $branch_item_ids = array_unique($branch_item_ids);
-            $branch_items = array();
-            if ($this->settings->item_additional_fields['size']){
-                $branch_items = (new BranchItem($this->assistant->crud->connection))->get_size_stock_flow_branch_items($branch_item_ids);
+            $branch_items = (new BranchItem($this->assistant->crud->connection))->get_stock_flow_branch_items($branch_item_ids);
 
-            }
-            else{
-                $branch_items = (new BranchItem($this->assistant->crud->connection))->get_stock_flow_branch_items($branch_item_ids);
-
-            }
 
             //rearrange report data by item id
 
             $rearranged_report_data = array();
             foreach ($branch_items as $item){
-                if ($this->settings->item_additional_fields['size']){
-                    $item['name'] .= " - ".($item['size'] ?? '');
-                }
+
                 $filter = $array_instance->query_in_array($reports_data,array(
                     "source_id" => $item['branch_item_id']
                 ),true);

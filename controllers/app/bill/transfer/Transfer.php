@@ -338,6 +338,7 @@ class Transfer
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+        $stock_types = (new ItemStockType())->types;
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
@@ -350,6 +351,9 @@ class Transfer
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes
+        );
 
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -424,9 +428,28 @@ class Transfer
             $this->items[$index]['flat_quantity'] = $flat_quantity;
             $this->items[$index]['flat_rate'] = $flat_rate;
 
-            if ($setting_instance->item_additional_fields['size']){
-                if ($size_stock_item['stock'] < $flat_quantity){
-                    throw new Exception("Stock out of ".$stock_item['name']." - ".$size_stock_item['size']);
+            $stock_ids = array(
+                "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_id" => $branch_item_id,
+            );
+
+
+            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
+                foreach ($stock_types as $stock_type_item){
+                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
+
+                    $filter_array = array(
+                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
+                    );
+
+                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
+                    $stock_amount = $expected_stock['stock'] ?? 0;
+
+                    if ($stock_amount < $flat_quantity){
+                        throw new Exception("Stock out of ".$stock_item['name']." - ".$expected_stock[$stock_type_item['name_column']]);
+                    }
+                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
+
                 }
             }
             else{
@@ -553,10 +576,16 @@ class Transfer
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$item['name'],$item['branch_item_id']);
+            $description = $item['name'];
+            if ($item_size_field_switch){
+                $description .= ' - '.$item['size'];
+            }
+
+            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$description,$item['branch_item_size_id']);
 
         }
 
@@ -571,10 +600,15 @@ class Transfer
     public function generate_receive_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
             // item account entry
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$item['name'],$item['branch_item_id']);
+            $description = $item['name'];
+            if ($item_size_field_switch){
+                $description .= ' - '.$item['size'];
+            }
+
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$description,$item['branch_item_size_id']);
 
         }
 
@@ -590,10 +624,13 @@ class Transfer
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $description = $item['name'];
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry(87,$item['branch_item_size_id'],$item['flat_quantity'],"Transfer item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $description .= ' - '.$item['size'];
             }
+
+            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+
         }
 
         return $accounts_manager_instance->execute();
@@ -605,10 +642,11 @@ class Transfer
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
             // item stock account entry
-            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $description = $item['name'];
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry(86,$item['branch_item_size_id'],$item['flat_quantity'],"Receive item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $description .= ' - '.$item['size'];
             }
+            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
         }
 
         return $accounts_manager_instance->execute();

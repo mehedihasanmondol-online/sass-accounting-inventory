@@ -11,6 +11,7 @@ namespace App\AccountsEndingBalance\Model;
 trait AccountsEndingBalanceTrait{
     public $id = "";
     public $source_id = "";
+    public $advance_source_id = "";
     public $account_id = "";
     public $branch_id = "";
     public $amount = "";

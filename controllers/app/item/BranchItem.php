@@ -25,6 +25,7 @@ class BranchItem
     public $rate = 0;
     public $purchase_price = 0;
     public $item_name = "";
+    public $item_size_name = "";
     public $branch_item_size_id = 0;
     public $size_id = 0;
 
@@ -558,6 +559,7 @@ class BranchItem
         $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
         $branch_item_size_instance->update_properties($this->item_id,$this->branch_id,$this->size_id);
         $this->branch_item_size_id = $branch_item_size_instance->branch_item_size_id;
+        $this->item_size_name = $branch_item_size_instance->size_name;
         return true;
     }
 
@@ -581,10 +583,14 @@ class BranchItem
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         /// stock
-        $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id,$this->flat_rate);
+        $description = "Stock increment ".$this->item_name;
+        $advance_sources = array();
         if ($item_size_field_switch){
-            $accounts_manager_instance->add_registry(95,$this->branch_item_size_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_size_id,$this->flat_rate);
+            $advance_sources[] = $this->branch_item_size_id;
+            $description .= ' - '.$this->item_size_name;
         }
+        $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),$this->flat_rate);
+
         return $accounts_manager_instance->execute();
     }
 
@@ -616,7 +622,10 @@ class BranchItem
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,'');
                 $this->document_id = $document_info->document_id;
 
-                $this->generate_accounts();
+                $accounts = $this->generate_accounts();
+                if (!$accounts->status){
+                    $debugger_instance->merge_issues_from_other($accounts);
+                }
                 $this->save_increment_data();
 
                 if (!$debugger_instance->issue_found()){

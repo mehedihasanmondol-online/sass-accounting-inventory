@@ -100,7 +100,11 @@ class AccountsManager
 
             $this->document_element_ids[] = $registry['document_element_id'];
             $this->sources[] = $registry['source'];
-            $this->advance_sources[] = $registry['advance_source'];
+            $line_advance_sources = explode(',',$registry['advance_source']);
+            if ($registry['advance_source']){
+                $this->advance_sources = array_merge($this->advance_sources,$line_advance_sources);
+            }
+
             if ($registry['source']){
                 if ($id_information->id_type_name($registry['source']) == "customer" or $id_information->id_type_name($registry['source']) == "vendor"){
                     $this->user_sources[] = $registry['source'];
@@ -108,10 +112,13 @@ class AccountsManager
                 elseif ($id_information->id_type_name($registry['source']) == "branch_item"){
                     $this->branch_item_sources[] = $registry['source'];
                 }
-                elseif ($id_information->id_type_name($registry['source']) == "branch_item_size"){
-                    $this->branch_item_size_sources[] = $registry['source'];
-                }
 
+            }
+
+            foreach ($line_advance_sources as $advance_source){
+                if ($id_information->id_type_name($advance_source) == "branch_item_size"){
+                    $this->branch_item_size_sources[] = $advance_source;
+                }
             }
 
 
@@ -123,27 +130,31 @@ class AccountsManager
             foreach ($get_maps as $map){
                 $account_id = $map['account_selection_type'] == 'secondary_account' ? $registry['secondary_alternate_account_id'] : $map['accounts_id'];
 
-                $this->accounts_entries[] = (new AccountsMeta(
-                    $account_id,
-                    $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
-                    $registry['advance_source'],$this->time,$this->document_id,$map['transaction_method'],
-                    $map['transaction_type'],
-                    1,0,$registry['subjective_amount'],$registry['document_element_id']
-                ))->get_meta();
 
-                //// if its cash type payment/collection then extra cash entry required
-
-                if ($registry['tag'] == 'cash' and $map['transaction_method'] == 'cash_equivalent'){
+                foreach (array_unique(array_merge($line_advance_sources,array(''))) as $advance_source){
                     $this->accounts_entries[] = (new AccountsMeta(
                         $account_id,
                         $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
-                        $registry['advance_source'],$this->time,$this->document_id,'cash',
+                        $advance_source,$this->time,$this->document_id,$map['transaction_method'],
                         $map['transaction_type'],
                         1,0,$registry['subjective_amount'],$registry['document_element_id']
                     ))->get_meta();
-                    $this->transaction_methods[] = 'cash';
 
+                    //// if its cash type payment/collection then extra cash entry required
+
+                    if ($registry['tag'] == 'cash' and $map['transaction_method'] == 'cash_equivalent'){
+                        $this->accounts_entries[] = (new AccountsMeta(
+                            $account_id,
+                            $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
+                            $advance_source,$this->time,$this->document_id,'cash',
+                            $map['transaction_type'],
+                            1,0,$registry['subjective_amount'],$registry['document_element_id']
+                        ))->get_meta();
+                        $this->transaction_methods[] = 'cash';
+
+                    }
                 }
+
 
                 $this->account_ids[] = $account_id;
                 $this->transaction_methods[] = $map['transaction_method'];
@@ -161,16 +172,6 @@ class AccountsManager
                         }
 
                     }
-                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $account_id == $size_stock_account and $map['transaction_type'] == 'debit'){
-                        if ($registry['amount'] > 0){
-                            $stock_create = true;
-                        }
-                        else{
-                            $stock_update = true;
-                        }
-
-                    }
-
 
                     elseif ($id_information->id_type_name($registry['source']) == 'branch_item' and $account_id == $stock_account and $map['transaction_type'] == 'credit'){
 
@@ -181,15 +182,6 @@ class AccountsManager
                             $stock_create = true;
                         }
 
-                    }
-                    elseif ($id_information->id_type_name($registry['source']) == 'branch_item_size' and $account_id == $size_stock_account and $map['transaction_type'] == 'credit'){
-
-                        if ($registry['amount'] > 0){
-                            $stock_update = true;
-                        }
-                        else{
-                            $stock_create = true;
-                        }
                     }
 
                     if ($stock_create){
@@ -215,11 +207,12 @@ class AccountsManager
         }
 
         $this->sources[] = "";
+        $this->advance_sources[] = "";
 
         $this->account_ids = array_unique($this->account_ids);
         $this->document_element_ids = array_unique($this->document_element_ids);
         $this->advance_sources = array_unique($this->advance_sources);
-        $this->sources = array_unique(array_merge($this->sources,$this->advance_sources));
+        $this->sources = array_unique($this->sources);
         $this->user_sources = array_unique($this->user_sources);
         $this->branch_item_sources = array_unique($this->branch_item_sources);
         $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
@@ -437,29 +430,35 @@ class AccountsManager
     public function assign_accounts_last_updates(){
         $array_instance = new ArrayAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
-        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources);
+        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources,'half',$this->advance_sources);
 
         foreach ($this->account_ids as $account_id){
             if ($account_id){
                 foreach ($this->sources as $source_id){
-                    foreach (array_unique(array($this->branch_id,"")) as $branch_id){
-                        $accounts_last_update_instance->branch_id = $branch_id;
-                        $accounts_last_update_instance->account_id = $account_id;
-                        $accounts_last_update_instance->source_id = $source_id;
+                    foreach ($this->advance_sources as $advance_source){
+                        foreach (array_unique(array($this->branch_id,"")) as $branch_id){
+                            $accounts_last_update_instance->branch_id = $branch_id;
+                            $accounts_last_update_instance->account_id = $account_id;
+                            $accounts_last_update_instance->source_id = $source_id;
+                            $accounts_last_update_instance->advance_source_id = $advance_source;
 
-                        if (!$array_instance->query_in_array($last_updates,array(
-                            "branch_id" => $branch_id,
-                            "account_id" => $account_id,
-                            "source_id" => $source_id
-                        ))){
-                            $accounts_last_update_instance->add();
-                            $last_updates[] = array(
+                            if (!$array_instance->query_in_array($last_updates,array(
                                 "branch_id" => $branch_id,
                                 "account_id" => $account_id,
                                 "source_id" => $source_id,
-                            );
+                                "advance_source_id" => $advance_source
+                            ))){
+                                $accounts_last_update_instance->add();
+                                $last_updates[] = array(
+                                    "branch_id" => $branch_id,
+                                    "account_id" => $account_id,
+                                    "source_id" => $source_id,
+                                    "advance_source_id" => $advance_source
+                                );
+                            }
                         }
                     }
+
 
                 }
 
@@ -475,7 +474,6 @@ class AccountsManager
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $accounts_head_instance = new AccountHead($this->assistant->crud->connection);
         $accounts_heads = $accounts_head_instance->get_accounts_parent_names($this->account_ids,$this->business_type_id);
-
         $account_alternate_names = new AccountsAlternativeName();
         $assets_names = $account_alternate_names->assets_names;
         $expense_names = $account_alternate_names->expense_names;
@@ -486,92 +484,88 @@ class AccountsManager
 
             if ($account){
                 foreach ($this->sources as $source){
-                    foreach (array_unique(array($this->branch_id,"")) as $branch_id){
-                        foreach ($this->transaction_methods as $transaction_method){
+                    foreach ($this->advance_sources as $advance_source){
+                        foreach (array_unique(array($this->branch_id,"")) as $branch_id){
+                            foreach ($this->transaction_methods as $transaction_method){
 
-                            //policy 1
-                            $filter_array = array(
-                                "account_id" => $account_id,
-                                "transaction_method" => $transaction_method,
-                            );
+                                //policy 1
+                                $filter_array = array(
+                                    "account_id" => $account_id,
+                                    "transaction_method" => $transaction_method,
+                                    "advance_source_id" => $advance_source,
+                                );
 
-                            if ($branch_id){
-                                $filter_array['branch_id'] = $branch_id;
-                            }
-                            if ($source){
-                                $filter_array['source_id'] = $source;
-                            }
-
-                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
-
-
-                            //policy2
-
-//                            $filter_entries = $array_instance->query_in_array($this->accounts_entries,array(
-//                                "account_id" => $account_id,
-//                                "transaction_method" => $transaction_method,
-//                                "source_id" => $source
-//                            ),true);
-
-
-                            $total_debit = 0;
-                            $total_credit = 0;
-                            $balance = 0;
-
-                            if (
-                                strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                                strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                            ){
-                                foreach ($filter_entries as $entry){
-                                    if ($entry['transaction_type'] == "debit"){
-                                        $total_debit += $entry['amount'];
-                                        $balance += $entry['amount'];
-                                    }
-                                    else{
-                                        $total_credit += $entry['amount'];
-                                        $balance -= $entry['amount'];
-                                    }
-
+                                if ($branch_id){
+                                    $filter_array['branch_id'] = $branch_id;
                                 }
-                            }
-                            else{
-                                foreach ($filter_entries as $entry){
-                                    if ($entry['transaction_type'] == "credit"){
-                                        $total_credit += $entry['amount'];
-                                        $balance += $entry['amount'];
-                                    }
-                                    else{
-                                        $total_debit += $entry['amount'];
-                                        $balance -= $entry['amount'];
-                                    }
-
+                                if ($source){
+                                    $filter_array['source_id'] = $source;
                                 }
-                            }
+//
+                                $filter_entries = $array_instance->query_in_array($this->accounts_entries,$filter_array,true);
 
 
-                            $accounts_last_update_instance->branch_id = $branch_id;
-                            $accounts_last_update_instance->source_id = $source;
-                            $accounts_last_update_instance->account_id = $account_id;
+                                $total_debit = 0;
+                                $total_credit = 0;
+                                $balance = 0;
 
-                            $balance = $this->assistant->number->amount($balance,2);
-                            $total_credit = $this->assistant->number->amount($total_credit,2);
-                            $total_debit = $this->assistant->number->amount($total_debit,2);
+                                if (
+                                    strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
+                                    strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
+                                ){
+                                    foreach ($filter_entries as $entry){
+                                        if ($entry['transaction_type'] == "debit"){
+                                            $total_debit += $entry['amount'];
+                                            $balance += $entry['amount'];
+                                        }
+                                        else{
+                                            $total_credit += $entry['amount'];
+                                            $balance -= $entry['amount'];
+                                        }
 
-                            if ($transaction_method == "accural"){
-                                $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0,0);
-                            }
-                            elseif ($transaction_method == "cash_equivalent"){
-                                $accounts_last_update_instance->increase_values(0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0);
+                                    }
+                                }
+                                else{
+                                    foreach ($filter_entries as $entry){
+                                        if ($entry['transaction_type'] == "credit"){
+                                            $total_credit += $entry['amount'];
+                                            $balance += $entry['amount'];
+                                        }
+                                        else{
+                                            $total_debit += $entry['amount'];
+                                            $balance -= $entry['amount'];
+                                        }
+
+                                    }
+                                }
+
+
+                                $accounts_last_update_instance->branch_id = $branch_id;
+                                $accounts_last_update_instance->source_id = $source;
+                                $accounts_last_update_instance->account_id = $account_id;
+                                $accounts_last_update_instance->advance_source_id = $advance_source;
+
+                                $balance = $this->assistant->number->amount($balance,2);
+                                $total_credit = $this->assistant->number->amount($total_credit,2);
+                                $total_debit = $this->assistant->number->amount($total_debit,2);
+
+                                if ($transaction_method == "accural"){
+                                    $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0,0);
+                                }
+                                elseif ($transaction_method == "cash_equivalent"){
+                                    $accounts_last_update_instance->increase_values(0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0);
 //                                $this->bank_cash_account_ids[] = $account_id;
-                            }
-                            elseif ($transaction_method == "cash"){
-                                /// cash equivalent will be updated positively
-                                $accounts_last_update_instance->increase_values(0,0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit));
+                                }
+                                elseif ($transaction_method == "cash"){
+                                    /// cash equivalent will be updated positively
+                                    $accounts_last_update_instance->increase_values(0,0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit));
 //                                $this->bank_cash_account_ids[] = $account_id;
-                            }
+                                }
 
+                            }
                         }
                     }
+
 
                 }
 
@@ -588,43 +582,48 @@ class AccountsManager
     public function insert_accounts_ending_balances(){
         $array_instance = new ArrayAction();
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
-        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources,"full");
+        $last_updates = $accounts_last_update_instance->get_accounts_last_updates($this->account_ids,$this->branch_id,$this->sources,"full",$this->advance_sources);
 
         $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
 
         $transaction_method_names = array("accural","cash_equivalent","cash");
         foreach ($this->account_ids as $account_id){
             foreach ($this->sources as $source_id){
-                foreach (array_unique(array($this->branch_id,"")) as $branch_id){
-                    foreach ($this->transaction_methods as $transaction_method){
-                        $last_update = $array_instance->query_in_array($last_updates,array(
-                            "account_id" => $account_id,
-                            "source_id" => $source_id,
-                            "branch_id" => $branch_id
-                        ));
+                foreach ($this->advance_sources as $advance_source){
+                    foreach (array_unique(array($this->branch_id,"")) as $branch_id){
+                        foreach ($this->transaction_methods as $transaction_method){
+                            $last_update = $array_instance->query_in_array($last_updates,array(
+                                "account_id" => $account_id,
+                                "source_id" => $source_id,
+                                "branch_id" => $branch_id,
+                                "advance_source_id" => $advance_source
+                            ));
 
-                        if ($last_update){
+                            if ($last_update){
 
-                            foreach ($transaction_method_names as $method_name){
-                                if ($transaction_method == $method_name){
-                                    $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$method_name,$this->assistant->time->text_date_time("Y-m-d",$this->time));
+                                foreach ($transaction_method_names as $method_name){
+                                    if ($transaction_method == $method_name){
+                                        $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$method_name,$this->assistant->time->text_date_time("Y-m-d",$this->time),$advance_source);
 
-                                    $ending_balance_instance->branch_id = $branch_id;
-                                    $ending_balance_instance->account_id = $account_id;
-                                    $ending_balance_instance->source_id = $source_id;
-                                    $ending_balance_instance->time = $this->time;
-                                    $ending_balance_instance->transaction_method = $method_name;
-                                    $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance'],2);
-                                    $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit'],2);
-                                    $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit'],2);
-                                    $ending_balance_instance->assign();
+                                        $ending_balance_instance->branch_id = $branch_id;
+                                        $ending_balance_instance->account_id = $account_id;
+                                        $ending_balance_instance->source_id = $source_id;
+                                        $ending_balance_instance->advance_source_id = $advance_source;
+                                        $ending_balance_instance->time = $this->time;
+                                        $ending_balance_instance->transaction_method = $method_name;
+                                        $ending_balance_instance->amount = $this->assistant->number->amount($last_update[$method_name.'_balance'],2);
+                                        $ending_balance_instance->total_credit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_credit'],2);
+                                        $ending_balance_instance->total_debit = $this->assistant->number->amount($last_update['total_'.$method_name.'_balance_debit'],2);
+                                        $ending_balance_instance->assign();
 
+                                    }
                                 }
-                            }
 
+                            }
                         }
                     }
                 }
+
 
             }
         }
@@ -636,23 +635,24 @@ class AccountsManager
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
-
+        $id_information_instance = new IdInformation();
 
         //user financial balance update
         if ($this->user_sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
             $accounts_receivable_account = $accounts_mask_instance->get_mask_account_id("accounts_receivable",$get_mask_list);
             $accounts_payable_account = $accounts_mask_instance->get_mask_account_id("accounts_payable",$get_mask_list);
 
-            $user_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($accounts_receivable_account,$accounts_payable_account),'',$this->sources,"full");
+            $user_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($accounts_receivable_account,$accounts_payable_account),'',$this->sources,"full",$this->advance_sources);
             $customer_instance = new Customer($this->assistant->crud->connection);
             $vendor_instance = new Vendor($this->assistant->crud->connection);
-            $id_information_instance = new IdInformation();
+
             foreach ($this->user_sources as $user_source){
 
                 if ($id_information_instance->id_type_name($user_source) == "customer"){
                     $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
                         "account_id" => $accounts_receivable_account,
-                        "source_id" => $user_source
+                        "source_id" => $user_source,
+                        "advance_source_id" => '',
                     ));
                     if ($filter_account_balance){
                         //// account receivable (-) figure is equal to positive number for customer
@@ -662,7 +662,8 @@ class AccountsManager
                 elseif ($id_information_instance->id_type_name($user_source) == "vendor"){
                     $filter_account_balance = $array_instance->query_in_array($user_accounts_last_updates,array(
                         "account_id" => $accounts_payable_account,
-                        "source_id" => $user_source
+                        "source_id" => $user_source,
+                        "advance_source_id" => '',
                     ));
                     if ($filter_account_balance){
                         $vendor_instance->update_balance($user_source,$filter_account_balance['accural_balance']);
@@ -677,13 +678,14 @@ class AccountsManager
 
         if ($this->branch_item_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
             $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
-            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
             $branch_item_instance = new BranchItem($this->assistant->crud->connection);
-            $id_information_instance = new IdInformation();
+
             foreach ($this->branch_item_sources as $branch_item_source){
                 $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                     "account_id" => $stock_account,
-                    "source_id" => $branch_item_source
+                    "source_id" => $branch_item_source,
+                    "advance_source_id" => '',
                 ));
 
                 if ($id_information_instance->id_type_name($branch_item_source) == "branch_item"){
@@ -698,17 +700,17 @@ class AccountsManager
 
         /// item size stock update
 
+
         if ($this->branch_item_size_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
-            $stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
-            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full");
+            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
             $branch_item_instance = new BranchItemSize($this->assistant->crud->connection);
-            $id_information_instance = new IdInformation();
+
             foreach ($this->branch_item_size_sources as $branch_item_source){
                 $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                     "account_id" => $stock_account,
-                    "source_id" => $branch_item_source
+                    "advance_source_id" => $branch_item_source,
                 ));
-
                 if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_size"){
                     if ($filter_account_balance){
                         $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);

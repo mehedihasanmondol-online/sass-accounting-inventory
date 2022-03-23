@@ -35,6 +35,12 @@ Models.cart_items_columns_manage = function () {
 Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,replace = false,force_item_info=null,branch_item_size_id=0) {
     let item = Cookies.getJSON(branch_item_id);
     amount = Number(amount);
+
+    let stock_ids = {
+        branch_item_size_id,
+        branch_item_id,
+    };
+
     if (item){
         let new_amount = 0;
         if (replace){
@@ -49,9 +55,12 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
         if (info_of_product === undefined){
             info_of_product = Models.custom_filter($scope.cart,"branch_item_id",branch_item_id);
         }
+
         if(info_of_product !== undefined){
-            let stock = info_of_product.stock;
-            if (new_amount > stock && Number(info_of_product.stock_trace)){
+
+            let stock = Models.stock_checker($rootScope,info_of_product,stock_ids,null,[]);
+
+            if (new_amount > stock){
                 Models.notify("Out of stock",'top-center');
                 return false;
 
@@ -81,7 +90,8 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
             item_info = Models.custom_filter($scope.rows,"branch_item_id",branch_item_id);
         }
 
-        if (item_info.stock <= 0 && Number(item_info.stock_trace)){
+        let stock = Models.stock_checker($rootScope,item_info,stock_ids,null,[]);
+        if (stock <= 0){
             Models.notify("Out of stock",'top-center');
             return false;
         }

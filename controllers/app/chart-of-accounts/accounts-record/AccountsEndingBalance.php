@@ -19,16 +19,17 @@ class AccountsEndingBalance
         $this->model = new App\AccountsEndingBalance\Model\AccountsEndingBalance();
         $this->assistant = new CommonAssistant($connection);
     }
-    public function update_properties($branch_id,$source_id,$account_id,$transaction_method,$date){
+    public function update_properties($branch_id,$source_id,$account_id,$transaction_method,$date,$advance_source_id){
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
         $sql = "
-        where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.source_id = :source_id and 
+        where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.source_id = :source_id and accounts_ending_balances.advance_source_id = :advance_source_id and 
         accounts_ending_balances.account_id = :account_id and accounts_ending_balances.transaction_method = :transaction_method and 
         date(accounts_ending_balances.time) = :date ";
         $result = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,array(
             ":branch_id" => $branch_id,
             ":source_id" => $source_id,
+            ":advance_source_id" => $advance_source_id,
             ":account_id" => $account_id,
             ":transaction_method" => $transaction_method,
             ":date" => $date,
@@ -164,11 +165,12 @@ class AccountsEndingBalance
                         $transaction_methods = array("accural","cash_equivalent","cash");
 
                         foreach ($transaction_methods as $method){
-                            $ending_balance_instance->update_properties($item['branch_id'],$item['source_id'],$item['account_id'],$method,$search_date);
+                            $ending_balance_instance->update_properties($item['branch_id'],$item['source_id'],$item['account_id'],$method,$search_date,$item['advance_source_id']);
 
                             $ending_balance_instance->account_id = $item['account_id'];
                             $ending_balance_instance->branch_id = $item['branch_id'];
                             $ending_balance_instance->source_id = $item['source_id'];
+                            $ending_balance_instance->advance_source_id = $item['advance_source_id'];
                             if (!$ending_balance_instance->assigned){
                                 $ending_balance_instance->time = $search_date." ".$just_time;
                                 $ending_balance_instance->transaction_method = $method;
@@ -182,6 +184,7 @@ class AccountsEndingBalance
 
                         }
                     }
+
                     $transaction->status = 1;
 
                 },function ($transaction) use (&$debugger){ /// on error call back

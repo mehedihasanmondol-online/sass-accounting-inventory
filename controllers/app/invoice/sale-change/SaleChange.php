@@ -336,6 +336,9 @@ class SaleChange
         $array_instance = new ArrayAction();
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $setting_instance = $this->settings;
+
+        $stock_types = (new ItemStockType())->types;
 
         $this->change_in_branch_item_ids = $_REQUEST['change_in_branch_item_id'] ?? array();
         $this->change_out_branch_item_ids = $_REQUEST['change_out_branch_item_id'] ?? array();
@@ -354,6 +357,14 @@ class SaleChange
 
         $this->branch_items = $branch_item_instance->get_stocks(array_unique(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids)));
 
+        $branch_item_sizes = array();
+        if ($setting_instance->item_additional_fields['size']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes(array_merge($this->change_out_branch_item_ids,$this->change_out_branch_item_ids));
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes
+        );
         foreach ($this->change_in_branch_item_ids as $index => $change_in_branch_item_id){
             $change_out_branch_item_id = $this->change_out_branch_item_ids[$index];
             //filter branch item
@@ -384,6 +395,7 @@ class SaleChange
                 "change_in_branch_item_size_id" => $item_change_in_sizes[$index] ?? 0,
                 "change_in_default_unit_id" => $change_in_filter['default_unit_id'],
                 "change_in_name" => $change_in_filter['name'],
+                "change_in_size" => '',
                 "change_in_item_id" =>$change_in_item_id,
 
                 "change_out_branch_item_id" => $change_out_branch_item_id,
@@ -393,6 +405,7 @@ class SaleChange
                 "change_out_branch_item_size_id" => $item_change_out_sizes[$index] ?? 0,
                 "change_out_default_unit_id" => $change_out_filter['default_unit_id'],
                 "change_out_name" => $change_out_filter['name'],
+                "change_out_size" => '',
                 "change_out_item_id" =>$change_out_item_id,
 
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -405,12 +418,91 @@ class SaleChange
 
 
         $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
+
+
+        foreach ($this->items as $index => $item){
+            $this->items[$index]['change_in_flat_quantity'] = $unit_instance->item_unit_quantity($item['change_in_quantity'],$item['change_in_unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['change_in_item_id']
+                ),true),
+                $item['change_in_default_unit_id']
+            );
+
+            $this->items[$index]['change_in_flat_rate'] = $unit_instance->item_unit_price($item['change_in_rate'],$item['change_in_unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['change_in_item_id']
+                ),true),
+                $item['change_in_default_unit_id']
+            );
+
+            $this->items[$index]['change_out_flat_quantity'] = $unit_instance->item_unit_quantity($item['change_out_quantity'],$item['change_out_unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['change_out_item_id']
+                ),true),
+                $item['change_out_default_unit_id']
+            );
+            $this->items[$index]['change_out_flat_rate'] = $unit_instance->item_unit_price($item['change_out_rate'],$item['change_out_unit_id'],"default",
+                $array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['change_out_item_id']
+                ),true),
+                $item['change_out_default_unit_id']
+            );
+            $item = $this->items[$index];
+
+            $stock_ids = array(
+                "change_in_branch_item_size_id" => $item['change_in_branch_item_size_id'],
+                "change_in_branch_item_id" => $item['change_in_branch_item_id'],
+                "change_out_branch_item_size_id" => $item['change_out_branch_item_size_id'],
+                "change_out_branch_item_id" => $item['change_out_branch_item_id'],
+                
+            );
+
+
+            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
+                foreach ($stock_types as $stock_type_item){
+                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
+
+                    foreach (array("change_in","change_out") as $value){
+                        $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                            "branch_item_id" => $item[$value.'_branch_item_id']
+                        ));
+                        if (!$stock_item){
+                            throw new Exception("Branch item not found");
+                        }
+
+                        $filter_array = array(
+                            $stock_type_item['column_name'] => $stock_ids[$value."_".$stock_type_item['column_name']]
+                        );
+
+                        $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
+                        $stock_amount = $expected_stock['stock'] ?? 0;
+
+                        if ($value == "change_out"){
+                            if ($stock_amount < $item[$value."_flat_quantity"]){
+                                throw new Exception("Stock out of ".$stock_item['name']." - ".$expected_stock[$stock_type_item['name_column']]);
+                            }
+                        }
+
+                        $this->items[$index][$value."_".$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
+
+                    }
+
+
+                }
+            }
+            else{
+                $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                    "branch_item_id" => $item['change_out_branch_item_id']
+                ));
+                if ($stock_item['stock'] < $item['change_out_flat_quantity']){
+                    throw new Exception("Stock out of ".$stock_item['name']);
+                }
+            }
+        }
     }
 
     public function line_calculation($item){
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $array_instance = new ArrayAction();
-        $number_action = new NumberAction();
+        $number_action = $this->assistant->number;
         $line_total_data = array(
             "change_in_line_total" => 0,
             "change_in_rate" => 0,
@@ -432,39 +524,11 @@ class SaleChange
         );
         $line_total_data['change_in_rate'] = $item['change_in_rate'];
         $line_total_data['change_in_quantity'] = $item['change_in_quantity'];
-        $line_total_data['change_in_flat_quantity'] = $unit_instance->item_unit_quantity($item['change_in_quantity'],$item['change_in_unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['change_in_item_id']
-            ),true),
-            $item['change_in_default_unit_id']
-        );
-        
-        $line_total_data['change_in_flat_rate'] = $unit_instance->item_unit_price($item['change_in_rate'],$item['change_in_unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['change_in_item_id']
-            ),true),
-            $item['change_in_default_unit_id']
-        );
-        
 
         $line_total_data['change_in_line_total'] = $number_action->amount($line_total_data['change_in_rate'] * $line_total_data['change_in_quantity']);
-        
-        
+
         $line_total_data['change_out_rate'] = $item['change_out_rate'];
         $line_total_data['change_out_quantity'] = $item['change_out_quantity'];
-        $line_total_data['change_out_flat_quantity'] = $unit_instance->item_unit_quantity($item['change_out_quantity'],$item['change_out_unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['change_out_item_id']
-            ),true),
-            $item['change_out_default_unit_id']
-        );
-        $line_total_data['change_out_flat_rate'] = $unit_instance->item_unit_price($item['change_out_rate'],$item['change_out_unit_id'],"default",
-            $array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['change_out_item_id']
-            ),true),
-            $item['change_out_default_unit_id']
-        );
-        
 
         $line_total_data['change_out_line_total'] = $number_action->amount($line_total_data['change_out_rate'] * $line_total_data['change_out_quantity']);
         
@@ -486,14 +550,6 @@ class SaleChange
             $line_calculation = $this->line_calculation($item);
             $calculated_data['change_in_total'] += $line_calculation['change_in_line_total'];
             $calculated_data['change_out_total'] += $line_calculation['change_out_line_total'];
-
-            ///update item fields
-            $this->items[$index]['change_in_flat_quantity'] = $line_calculation['change_in_flat_quantity'];
-            $this->items[$index]['change_out_flat_quantity'] = $line_calculation['change_out_flat_quantity'];
-            
-            $this->items[$index]['change_in_flat_rate'] = $line_calculation['change_in_flat_rate'];
-            $this->items[$index]['change_out_flat_rate'] = $line_calculation['change_out_flat_rate'];
-            
             $this->items[$index]['change_in_line_total'] = $line_calculation['change_in_line_total'];
             $this->items[$index]['change_out_line_total'] = $line_calculation['change_out_line_total'];
         }
@@ -534,39 +590,7 @@ class SaleChange
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
         $changeable_items = $challan_item_instance->get_changeable_items($this->receiver_id,$this->change_in_branch_item_ids,$this->challan_ids);
 
-        $branch_item_sizes = array();
-        if ($this->settings->item_additional_fields['size']){
-            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->change_out_branch_item_ids);
-        }
-
         foreach ($this->items as $index => $item){
-            $branch_item = $array_instance->query_in_array($this->branch_items,array(
-                "branch_item_id" => $item['change_in_branch_item_id']
-            ));
-
-            $size_stock_item = array();
-            if ($this->settings->item_additional_fields['size']){
-                $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
-                    "branch_item_size_id" => $item['change_out_branch_item_size_id'] ?? ''
-                ));
-            }
-
-            if ($this->settings->item_additional_fields['size']){
-                if ($size_stock_item){
-                    if ($size_stock_item['stock'] < $item['change_out_flat_quantity']){
-                        $debugger->add_message("Stock out of ".$item['change_out_name']." - ".$size_stock_item['size']);
-                    }
-                }
-            }
-            else{
-                if ($branch_item){
-                    if ($branch_item['stock'] < $item['change_out_flat_quantity']){
-                        $debugger->add_message("Stock out of ".$item['change_out_name']);
-                    }
-                }
-            }
-
-            
             $changeable = $array_instance->query_in_array($changeable_items,array(
                 "branch_item_id" => $item['change_in_branch_item_id'],
                 "document_id" => $item['challan_id'],
@@ -630,17 +654,29 @@ class SaleChange
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+
         //// (-) for customer's payment and (+) for company's collection
 
         foreach ($this->items as $item){
+            $change_in_description = $item['change_in_name'];
+            if ($item_size_field_switch){
+                $change_in_description .= ' - '.$item['change_in_size'];
+            }
+            $change_out_description = $item['change_out_name'];
+            if ($item_size_field_switch){
+                $change_out_description .= ' - '.$item['change_out_size'];
+            }
+            
+
             // change in account entry
-            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$change_in_description,$item['change_in_branch_item_size_id']);
             // change out account entry
-            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$change_out_description,$item['change_out_branch_item_size_id']);
             // change in inventory entry
-            $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id']);
+            $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$change_in_description,$item['change_in_branch_item_size_id']);
             // change out inventory entry
-            $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id']);
+            $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$change_out_description,$item['change_out_branch_item_size_id']);
 
         }
 
@@ -664,18 +700,22 @@ class SaleChange
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
-            /// in stock account entry
-            $accounts_manager_instance->add_registry(14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_id'],$item['change_in_flat_rate']);
-            // out stock account entry
-            $accounts_manager_instance->add_registry(16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_id'],$item['change_out_flat_rate']);
+            $change_in_description = $item['change_in_name'];
             if ($item_size_field_switch){
-                /// in stock account entry
-                $accounts_manager_instance->add_registry(88,$item['change_in_branch_item_size_id'],$item['change_in_flat_quantity'],"Change in item ".$item['change_in_name'],$item['change_in_branch_item_size_id'],$item['change_in_flat_rate']);
-                // out stock account entry
-                $accounts_manager_instance->add_registry(89,$item['change_out_branch_item_size_id'],$item['change_out_flat_quantity'],"Change out item ".$item['change_out_name'],$item['change_out_branch_item_size_id'],$item['change_out_flat_rate']);
-
+                $change_in_description .= ' - '.$item['change_in_size'];
             }
+            $change_out_description = $item['change_out_name'];
+            if ($item_size_field_switch){
+                $change_out_description .= ' - '.$item['change_out_size'];
+            }
+
+            /// in stock account entry
+            $accounts_manager_instance->add_registry(14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$change_in_description,$item['change_in_branch_item_size_id'],$item['change_in_flat_rate']);
+            // out stock account entry
+            $accounts_manager_instance->add_registry(16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$change_out_description,$item['change_out_branch_item_size_id'],$item['change_out_flat_rate']);
         }
+
+
 
         return $accounts_manager_instance->execute();
     }

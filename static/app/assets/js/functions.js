@@ -1962,6 +1962,27 @@ Models.software_setting_by_key = function(key,$rootScope){
     }
     return setting;
 };
+
+Models.basic_info_by_key = function(key,$rootScope){
+    let basic_info = $rootScope.basic_info || {};
+    return basic_info[key] || null;
+};
+
+Models.stock_additional_filed_switch = function($rootScope){
+    let result = false;
+    let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
+    Models.basic_info_by_key('stock_types',$rootScope).forEach(function (item,index) {
+        if (item_additional_fields[item['additional_field_key']]) {
+            result = true;
+        }
+    });
+    return result;
+
+
+};
+
+
 Models.user_setting_by_key = function(key,$rootScope){
     let setting = null;
     if ($rootScope.basic_info !== undefined){

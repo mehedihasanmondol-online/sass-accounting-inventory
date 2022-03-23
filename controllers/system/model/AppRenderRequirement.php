@@ -51,4 +51,5 @@ class AppRenderRequirementPropertyView{
     public $status = true;
     public $document_status_list = true;
     public $profile_tag_types = true;
+    public $stock_types = true;
 }

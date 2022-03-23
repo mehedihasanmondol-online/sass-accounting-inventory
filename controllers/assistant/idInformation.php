@@ -42,7 +42,7 @@ class IdInformation
     }
     function type_name($type){
         $data=array_flip($this->id_type());
-        return $data[$type];
+        return $data[$type] ?? '';
     }
 
     function id_type_name($user_id){

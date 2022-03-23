@@ -817,6 +817,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Item' => __DIR__ . '/../..' . '/../app/item/Item.php',
         'ItemEnrollment' => __DIR__ . '/../..' . '/../app/item/ItemEnrollment.php',
         'ItemSize' => __DIR__ . '/../..' . '/../app/item/size/ItemSize.php',
+        'ItemStockType' => __DIR__ . '/../..' . '/../share/ItemStockType.php',
         'LastUpdate' => __DIR__ . '/../..' . '/../system/LastUpdate.php',
         'Login' => __DIR__ . '/../..' . '/../authentication/Login.php',
         'ManufactureType' => __DIR__ . '/../..' . '/../app/document/ManufactureType.php',

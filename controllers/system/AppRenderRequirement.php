@@ -43,6 +43,7 @@ class AppRenderRequirement
     public $status = 0;
     public $document_status_list = array();
     public $profile_tag_types = array();
+    public $stock_types = array();
 
     public function __construct($connection=null)
     {
@@ -116,6 +117,7 @@ class AppRenderRequirement
 
         $this->main_domain = $this->assistant->client->main_domain();
         $this->site_protocol = (new Server())->site_protocol();
+        $this->stock_types = (new ItemStockType())->types;
         return true;
     }
 

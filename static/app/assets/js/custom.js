@@ -134,13 +134,13 @@ $(window).bind('offline', function(){
     // set the connection status to false
     setConnected(false);
 });
-if(navigator.onLine){
-    // set the connection status to true
-    setConnected(true);
-} else {
-    // Not online, set the connection status to false
-    setConnected(false);
-}
+// if(navigator.onLine){
+//     // set the connection status to true
+//     setConnected(true);
+// } else {
+//     // Not online, set the connection status to false
+//     setConnected(false);
+// }
 
 // Models.connection = 1;
 //

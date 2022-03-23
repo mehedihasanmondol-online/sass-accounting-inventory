@@ -13,6 +13,7 @@ trait AccountsLastUpdateTrait{
     public $account_id = "";
     public $branch_id = "";
     public $source_id = "";
+    public $advance_source_id = "";
     public $accural_balance = "";
     public $cash_equivalent_balance = "";
     public $cash_balance = "";
@@ -50,6 +51,7 @@ class AccountsLastUpdateView extends AccountsLastUpdate {
         $this->branch_id = "accounts_last_updates.branch_id";
         $this->account_id = "accounts_last_updates.account_id";
         $this->source_id = "accounts_last_updates.source_id";
+        $this->advance_source_id = "accounts_last_updates.advance_source_id";
     }
 }
 
@@ -59,6 +61,7 @@ class AccountsLastUpdateListView extends AccountsLastUpdate {
         $this->branch_id = "accounts_last_updates.branch_id";
         $this->account_id = "accounts_last_updates.account_id";
         $this->source_id = "accounts_last_updates.source_id";
+        $this->advance_source_id = "accounts_last_updates.advance_source_id";
         $this->accural_balance = "accounts_last_updates.accural_balance";
         $this->cash_equivalent_balance = "accounts_last_updates.cash_equivalent_balance";
         $this->cash_balance = "accounts_last_updates.cash_balance";

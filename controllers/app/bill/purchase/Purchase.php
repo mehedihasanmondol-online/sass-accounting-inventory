@@ -448,6 +448,11 @@ class Purchase
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
 
+        $branch_item_sizes = array();
+        if ($this->settings->item_additional_fields['size']) {
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
+        }
+
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -459,6 +464,17 @@ class Purchase
                 throw new Exception("Branch item not found");
             }
 
+            $item_size_data = array();
+            if ($this->settings->item_additional_fields['size']){
+                $item_size_data = $array_instance->query_in_array($branch_item_sizes,array(
+                    "branch_item_size_id" => $item_sizes[$index] ?? 0
+                ));
+                if (!$item_size_data){
+                    throw new Exception("Branch item size not found");
+                }
+            }
+
+
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
                 "quantity" => $item_quantities[$index],
@@ -467,6 +483,7 @@ class Purchase
                 "unit_id" => $item_units[$index],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
+                "size" => $item_size_data['size_name'] ?? '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
@@ -594,13 +611,18 @@ class Purchase
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         foreach ($this->items as $item){
+            $description = $item['name'];
+            if ($this->settings->item_additional_fields['size']){
+                $description .= " - ".$item['size'];
+            }
+
             // item account entry
-            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['line_total'],"Purchase item ".$description,$item['branch_item_size_id']);
 
             //inventory value
-            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['line_total'],"Purchase item ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['line_total'],"Purchase item ".$description,$item['branch_item_size_id']);
             // vat
-            $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['vat'],"Purchase item vat ".$item['name'],$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['vat'],"Purchase item vat ".$description,$item['branch_item_size_id']);
         }
 
         //labor cost account entry
@@ -620,10 +642,15 @@ class Purchase
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $description = $item['name'];
+            if ($this->settings->item_additional_fields['size']){
+                $description .= " - ".$item['size'];
+            }
+
             // item stock account entry
-            $accounts_manager_instance->add_registry(27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
             if ($item_size_field_switch){
-                $accounts_manager_instance->add_registry(84,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$item['name'],$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(84,$item['branch_item_size_id'],$item['flat_quantity'],"Purchase item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
             }
 
         }
