@@ -1158,6 +1158,8 @@ altair_documents  = {
     },
     return_form_requirement:function($scope,$http){
         let return_calculation = Models.return_calculation($scope);
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
 
         altair_documents.user_selectize($http,$scope);
 
@@ -1168,6 +1170,7 @@ altair_documents  = {
             let context = {
                 service_id,
                 software_info:Models.software_info($scope.root),
+                manufacture_switch:Models.is_manufacture_switch_on($scope.root),
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1204,6 +1207,13 @@ altair_documents  = {
                     },
 
                 });
+                Models.custom_selectize("#form_document_services .document-service-inventory-type",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+
+                    },
+
+                });
 
                 Models.custom_selectize("#form_document_services .challan-id-selectize",{
                     dropDownAnimation:dropDownAnimation,
@@ -1215,6 +1225,9 @@ altair_documents  = {
 
                         let size_name = '';
                         let size_id = 0;
+                        let inventory_type_name = '';
+                        let inventory_type_id = 0;
+                        
 
                         let rate = 0;
                         let document = Models.filter_in_array(options,{
@@ -1226,6 +1239,10 @@ altair_documents  = {
                             unit_id = document.unit_id;
                             size_name = document.size;
                             size_id = document.branch_item_size_id;
+                            
+                            inventory_type_name = document.inventory_type;
+                            inventory_type_id = document.branch_item_inventory_type_id;
+                            
 
                             rate = document.rate;
                         }
@@ -1234,7 +1251,8 @@ altair_documents  = {
                         $(this.$input).closest(".service-item").find("[name='rate[]']").val(rate);
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
-
+                        let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-inventory-type"));
+                        
                         if (unit_selectize){
                             unit_selectize.clearOptions();
                             unit_selectize.addOption({
@@ -1243,7 +1261,6 @@ altair_documents  = {
                             });
                             unit_selectize.setValue(unit_id);
                         }
-                        
                         if (size_selectize){
                             size_selectize.clearOptions();
                             size_selectize.addOption({
@@ -1251,8 +1268,17 @@ altair_documents  = {
                                 value:size_id
                             });
                             size_selectize.setValue(size_id);
-                        }
-                        
+
+                        } 
+                        if (inventory_type_selectize){
+                            inventory_type_selectize.clearOptions();
+                            inventory_type_selectize.addOption({
+                                label:inventory_type_name,
+                                value:inventory_type_id
+                            });
+                            inventory_type_selectize.setValue(inventory_type_id);
+
+                        } 
 
                     },
                     sortField:false,

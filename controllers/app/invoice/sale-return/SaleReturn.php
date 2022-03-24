@@ -29,6 +29,7 @@ class SaleReturn
     public $branch_item_ids = array();
     public $challan_ids = array();
     public $settings;
+    public $manufacture = 0;
 
 
     public function __construct($connection = null)
@@ -38,6 +39,8 @@ class SaleReturn
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -361,6 +364,7 @@ class SaleReturn
         $item_rates = $_REQUEST['rate'] ?? array();
         $challan_ids = $_REQUEST['challan_id'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
 
@@ -369,8 +373,14 @@ class SaleReturn
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
 
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
-            "sizes" => $branch_item_sizes
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
         );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -389,6 +399,7 @@ class SaleReturn
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
@@ -407,10 +418,18 @@ class SaleReturn
 
 
         foreach ($this->items as $index => $item){
+            $branch_item_id = $item['branch_item_id'];
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
+            }
 
             $stock_ids = array(
                 "branch_item_size_id" => $item['branch_item_size_id'],
                 "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );
 
             $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
@@ -427,7 +446,9 @@ class SaleReturn
                 $item['default_unit_id']
             );
 
-            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$filter,$stock_ids,$item['flat_quantity']);
+            $item = $this->items[$index];
+
+            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity']);
             foreach ($stock_validation as $key => $value){
                 $this->items[$index][$key] = $value;
             }
@@ -471,6 +492,7 @@ class SaleReturn
         foreach ($this->items as $item){
             $sale_return_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $sale_return_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $sale_return_item_instance->document_id = $this->document_id;
             $sale_return_item_instance->rate = $item['rate'];
             $sale_return_item_instance->quantity = $item['quantity'];
@@ -491,15 +513,21 @@ class SaleReturn
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
             //item amount account entry
-            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$description,join(',',$advance_sources));
             //item inventory value account entry
-            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['line_total'],"Return item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['line_total'],"Return item ".$description,join(',',$advance_sources));
 
         }
 
@@ -517,12 +545,20 @@ class SaleReturn
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
             }
+
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
             /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,$item['branch_item_size_id'],$item['rate']);
+            $accounts_manager_instance->add_registry(9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),$item['rate']);
 
         }
 

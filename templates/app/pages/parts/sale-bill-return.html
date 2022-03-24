@@ -422,10 +422,36 @@
             <input type="hidden" name="rate[]">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-3-10" >
+                    {{#if manufacture_switch}}
+
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" >
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
                     <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
                         <option value="">Item</option>
-
                     </select>
+                    {{/if}}
                 </div>
                 <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Challan id">
                     <select name="challan_id[]" class="challan-id-selectize">
@@ -467,16 +493,6 @@
                 <input type="hidden" name="vat[]" readonly>
                 {{/ifCond}}
 
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Commission</label>
-                    <input type="text" class="md-input" name="commission[]">
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden" name="commission[]">
-                {{/ifCond}}
-
                 {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
                 <div class="uk-width-medium-2-10">
                     <label>Total vat</label>
@@ -487,15 +503,6 @@
                 <input type="hidden" name="total_vat[]" readonly/>
                 {{/ifCond}}
 
-                {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
-                <div class="uk-width-medium-3-10">
-                    <label>Total commission</label>
-                    <input type="text" class="md-input" name="total_commission[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.commission '==' 0}}
-                <input type="hidden"  name="total_commission[]" readonly/>
-                {{/ifCond}}
 
                 <div class="uk-width-medium-2-10">
                     <label>Total</label>

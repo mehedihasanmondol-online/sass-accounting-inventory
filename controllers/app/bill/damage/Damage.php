@@ -313,7 +313,6 @@ class Damage
             "inventory_types" => $branch_item_inventory_types,
         );
 
-
         foreach ($this->branch_item_ids as $index => $branch_item_id){
 
             $stock_item = $array_instance->query_in_array($this->branch_items,array(
@@ -459,7 +458,6 @@ class Damage
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
-
 
         return true;
     }
