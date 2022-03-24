@@ -577,6 +577,9 @@ class Sale
         $item_rates = $_REQUEST['rate'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
+
+        $stock_type_instance = new ItemStockType();
+
         $branch_item_sizes = array();
         if ($this->settings->item_additional_fields['size']) {
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
@@ -586,6 +589,10 @@ class Sale
         if ($this->manufacture) {
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_branch_item_inventory_type_details($item_inventory_types);
         }
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
+        );
         
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -597,27 +604,6 @@ class Sale
                 throw new Exception("Branch item not found");
             }
 
-            $item_size_data = array();
-            if ($this->settings->item_additional_fields['size']){
-                $item_size_data = $array_instance->query_in_array($branch_item_sizes,array(
-                    "branch_item_size_id" => $item_sizes[$index] ?? 0
-                ));
-                if (!$item_size_data){
-                    throw new Exception("Branch item size not found");
-                }
-            }
-            
-            $item_inventory_type_data = array();
-            if ($this->manufacture){
-                $item_inventory_type_data = $array_instance->query_in_array($branch_item_inventory_types,array(
-                    "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0
-                ));
-                if (!$item_inventory_type_data){
-                    throw new Exception("Branch item inventory type not found");
-                }
-            }
-            
-
 
             $this->items[] = array(
                 "branch_item_id" => $branch_item_id,
@@ -628,8 +614,8 @@ class Sale
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
-                "size" => $item_size_data['size_name'] ?? '',
-                "inventory_type" => $item_inventory_type_data['inventory_type_name'] ?? '',
+                "size" => '',
+                "inventory_type" => '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
                 "vat" => $filter['vat_amount'],
@@ -643,6 +629,40 @@ class Sale
 
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
+
+        foreach ($this->items as $index => $item){
+
+            $this->items[$index]['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+
+            $this->items[$index]['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item['item_id']
+                ),true),
+                $item['default_unit_id']
+            );
+            $item = $this->items[$index];
+
+            $stock_ids = array(
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+
+            );
+
+
+            $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$filter,$stock_ids,$item['flat_quantity'],false);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
+            }
+        }
+
+
+
     }
     public function calculation(){
         $number_instance = new NumberAction();
@@ -667,8 +687,6 @@ class Sale
 
 
             ///update item fields
-            $this->items[$index]['flat_quantity'] = $line_calculation['flat_quantity'];
-            $this->items[$index]['flat_rate'] = $line_calculation['flat_rate'];
             $this->items[$index]['line_total'] = $line_calculation['line_total'];
             $this->items[$index]['grand_total'] = $line_calculation['grand_total'];
             $this->items[$index]['vat'] = $line_calculation['vat'];
@@ -706,16 +724,12 @@ class Sale
     }
 
     public function line_calculation($item){
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $array_instance = new ArrayAction();
         $number_action = new NumberAction();
         $item_instance = new Item($this->assistant->crud->connection);
         $line_total_data = array(
             "line_total" => 0,
             "rate" => 0,
-            "flat_rate" => 0,
             "quantity" => 0,
-            "flat_quantity" => 0,
             "labor_cost" => 0,
             "commission" => 0,
             "vat" => 0,
@@ -730,19 +744,6 @@ class Sale
         );
         $line_total_data['rate'] = $item['rate'];
         $line_total_data['quantity'] = $item['quantity'];
-        $line_total_data['flat_quantity'] = $unit_instance->item_unit_quantity($item['quantity'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->item_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-            );
-
-        $line_total_data['flat_rate'] = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",
-            $array_instance->query_in_array($this->item_units,array(
-                "item_id" => $item['item_id']
-            ),true),
-            $item['default_unit_id']
-            );
 
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
 
@@ -759,8 +760,8 @@ class Sale
 
 
         $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($item,array(
-            "flat_quantity" => $line_total_data['flat_quantity'],
-            "flat_rate" => $line_total_data['flat_rate'],
+            "flat_quantity" => $item['flat_quantity'],
+            "flat_rate" => $item['flat_rate'],
             "rate" => $line_total_data['rate']
         )),$this->promotion_rules);
 
@@ -772,8 +773,6 @@ class Sale
         }
 
         $line_total_data['grand_total'] = $line_total_data['line_total'] + $line_total_data['flat_vat'];
-
-
 
         return $line_total_data;
     }
