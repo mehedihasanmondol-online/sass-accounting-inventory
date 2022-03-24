@@ -400,10 +400,36 @@
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                 <div class="uk-width-medium-6-10" >
+                    {{#if manufacture_switch}}
+
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" >
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
                     <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
                         <option value="">Item</option>
-
                     </select>
+                    {{/if}}
 
                     <input type="hidden" class="md-input" name="rate[]" value="1">
                 </div>

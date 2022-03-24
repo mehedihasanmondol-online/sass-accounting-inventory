@@ -108,9 +108,10 @@ class BranchItem
     }
 
     public function branch_items_of_branch($item_ids,$branch_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemView());
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
         $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
-        $sql = "
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         where branch_items.branch_id = :branch_id and branch_items.item_id in($join_item_ids) ";
         $data = array(
             ":branch_id" => $branch_id,

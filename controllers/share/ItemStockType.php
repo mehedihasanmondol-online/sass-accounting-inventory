@@ -36,6 +36,7 @@ class ItemStockType
     public function validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity,$stock_out_warning=true){
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
+
         $message = "Stock out of ".$stock_item['name'];
         $out_warning = 0;
 

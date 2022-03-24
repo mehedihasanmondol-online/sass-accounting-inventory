@@ -34,6 +34,7 @@ class Transfer
     public $edit_purchase_info;
     public $branch_id = '';
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -42,6 +43,8 @@ class Transfer
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = 1;
 
     }
 
@@ -338,12 +341,13 @@ class Transfer
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
-        $stock_types = (new ItemStockType())->types;
+        $stock_type_instance = new ItemStockType();
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -351,8 +355,14 @@ class Transfer
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
-            "sizes" => $branch_item_sizes
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
         );
 
 
@@ -376,8 +386,11 @@ class Transfer
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
+                "size" => '',
+                "inventory_type" => '',
                 "promotion_status" => $stock_item['promotion_status'],
                 "promotion_category" => $stock_item['promotion_category'],
                 "item_id" => $item_id
@@ -398,13 +411,6 @@ class Transfer
             ));
             if (!$stock_item){
                 throw new Exception("Branch item not found");
-            }
-
-            $size_stock_item = array();
-            if ($setting_instance->item_additional_fields['size']){
-                $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
-                    "branch_item_size_id" => $item_sizes[$index] ?? 0
-                ));
             }
 
             $quantity = $item['quantity'];
@@ -429,34 +435,17 @@ class Transfer
             $this->items[$index]['flat_rate'] = $flat_rate;
 
             $stock_ids = array(
-                "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
                 "branch_item_id" => $branch_item_id,
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );
 
 
-            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
-                foreach ($stock_types as $stock_type_item){
-                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
-
-                    $filter_array = array(
-                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
-                    );
-
-                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
-                    $stock_amount = $expected_stock['stock'] ?? 0;
-
-                    if ($stock_amount < $flat_quantity){
-                        throw new Exception("Stock out of ".$stock_item['name']." - ".$expected_stock[$stock_type_item['name_column']]);
-                    }
-                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
-
-                }
+            $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity']);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
             }
-            else{
-                if ($stock_item['stock'] < $flat_quantity){
-                    throw new Exception("Stock out of ".$stock_item['name']);
-                }
-            }
+
 
         }
 
@@ -481,35 +470,85 @@ class Transfer
             }
         }
 
-        if ($setting_instance->item_additional_fields['size']){
-
+        $string_instance = new StringAction();
+        $branch_item_sizes_of_receive_branch = array();
+        $branch_item_inventory_types_of_receive_branch = array();
+        $branch_item_size_details = array();
+        $branch_item_inventory_type_details = array();
+        if ($setting_instance->item_additional_fields['size']) {
             $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
-            $branch_item_details = $branch_item_size_instance->get_branch_item_size_details($item_sizes);
-
+            $branch_item_size_details = $branch_item_size_instance->get_branch_item_size_details($item_sizes);
             $branch_item_sizes_of_receive_branch = $branch_item_size_instance->get_multiple_branch_item_sizes($receive_branch_item_ids);
+        }
+        if ($this->manufacture){
+            $branch_item_inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+            $branch_item_inventory_type_details = $branch_item_inventory_type_instance->get_branch_item_inventory_type_details($item_inventory_types);
 
-            foreach ($this->receive_items as $index => $item){
-                $selected_size_details = $array_instance->query_in_array($branch_item_details,array(
-                    "branch_item_size_id" => $item['branch_item_size_id']
+            $branch_item_inventory_types_of_receive_branch = $branch_item_inventory_type_instance->get_multiple_branch_item_inventory_types($receive_branch_item_ids);
+
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes_of_receive_branch,
+            "sizes_details" => $branch_item_size_details,
+            "inventory_types" => $branch_item_inventory_types_of_receive_branch,
+            "inventory_types_details" => $branch_item_inventory_type_details,
+        );
+
+
+        foreach ($this->receive_items as $index => $item){
+            $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
+                "branch_item_id" => $item['branch_item_id'],
+            ));
+
+            if (!$receive_branch_item){
+                throw new Exception("Branch item not found in receive");
+            }
+
+            foreach ($stock_type_instance->types as $type){
+                $stock_ids = array(
+                    "branch_item_size_id" => $item['branch_item_size_id'],
+                    "branch_item_id" => $item['branch_item_id'],
+                    "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+                );
+
+
+                $selected_size_details = $array_instance->query_in_array($stock_wise_data[$type['additional_field_key'].'s_details'],array(
+                    $type['column_name'] => $stock_ids[$type['column_name']]
                 ));
-                $this->receive_items[$index]['branch_item_size_id'] = 0;
 
-                if ($selected_size_details){
-                    $receive_branch_item_size = $array_instance->query_in_array($branch_item_sizes_of_receive_branch,array(
+                $this->receive_items[$index]['branch_item_'.$type['additional_field_key'].'_id'] = 0;
+
+                if ($stock_wise_data[$type['additional_field_key'].'s']){
+                    $receive_branch_item_tag = $array_instance->query_in_array($stock_wise_data[$type['additional_field_key'].'s'],array(
                         "branch_item_id" => $item['branch_item_id'],
-                        "item_size_id" => $selected_size_details['item_size_id'],
+                        "item_".$type['additional_field_key']."_id" => $selected_size_details['item_'.$type['additional_field_key'].'_id'],
                     ));
-                    if ($receive_branch_item_size){
-                        $this->receive_items[$index]['branch_item_size_id'] = $receive_branch_item_size['branch_item_size_id'];
+                    if ($receive_branch_item_tag){
+                        $this->receive_items[$index]['branch_item_'.$type['additional_field_key'].'_id'] = $receive_branch_item_tag['branch_item_'.$type['additional_field_key'].'_id'];
                     }
                     else{
-                        throw new Exception("Branch item size not assigned of item no. ".($index + 1));
+                        throw new Exception("Branch item ".$string_instance->readable_text($type['additional_field_key'])." not assigned of item no. ".($index + 1));
                     }
                 }
 
-            }
-        }
 
+            }
+
+            $item = $this->receive_items[$index];
+
+            $stock_ids = array(
+                "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
+                "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
+            );
+
+            $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$receive_branch_item,$stock_ids,$item['flat_quantity'],false);
+            foreach ($stock_validation as $key => $value){
+                $this->receive_items[$index][$key] = $value;
+            }
+
+        }
 
 
     }
@@ -579,13 +618,19 @@ class Transfer
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
+            $advance_sources = array();
             // item account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$description,join(',',$advance_sources));
 
         }
 
@@ -602,13 +647,19 @@ class Transfer
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
+            $advance_sources = array();
             // item account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
 
         }
 
@@ -623,13 +674,19 @@ class Transfer
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),$item['flat_rate']);
 
         }
 
@@ -641,12 +698,19 @@ class Transfer
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->receive_document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
+            $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
             }
-            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
+            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
 
         return $accounts_manager_instance->execute();
@@ -659,6 +723,7 @@ class Transfer
         foreach ($this->items as $item){
             $purchase_item_instance->branch_item_id = $item['branch_item_id'];
             $purchase_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $purchase_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $purchase_item_instance->quantity = $item['quantity'];
             $purchase_item_instance->flat_quantity = $item['flat_quantity'];
             $purchase_item_instance->rate = $item['rate'];
