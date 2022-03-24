@@ -42,6 +42,7 @@ class BranchItemSizeSchema implements \ModelInterface{
 class BranchItemSizeView {
     use BranchItemSizeTrait;
     public $size_name = 'size_tag.tag as size_name';
+    public $size = 'size_tag.tag as size';
     public function __construct()
     {
         $this->branch_item_id = "branch_item_sizes.branch_item_id";

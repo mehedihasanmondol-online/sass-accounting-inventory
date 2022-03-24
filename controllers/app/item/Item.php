@@ -51,13 +51,7 @@ class Item
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
         $this->item_additional_fields = $setting_instance->item_additional_fields;
-        foreach (($setting_instance->required_documents['manufacture'] ?? array()) as $key => $value){
-            if ($value){
-                $this->manufacture = 1;
-                break;
-            }
-
-        }
+        $this->manufacture = $setting_instance->is_manufacture_switch_on();
 
 
     }
@@ -659,13 +653,12 @@ class Item
                     $this->save_item_size();
                     //save branch item size
                     $this->assign_branch_item_size();
-                    
+                }
+                if ($this->manufacture){
                     //save inventory_type
                     $this->save_item_inventory_type();
                     //save branch item inventory_type
                     $this->assign_branch_item_inventory_type();
-                    
-                    
                 }
 
                 //save item
@@ -756,13 +749,14 @@ class Item
                     $this->save_item_size();
                     //save branch item size
                     $this->assign_branch_item_size();
-                    
+
+                }
+
+                if ($this->manufacture){
                     //save inventory_type
                     $this->save_item_inventory_type();
                     //save branch item inventory_type
                     $this->assign_branch_item_inventory_type();
-                    
-                    
                 }
 
                 //update item

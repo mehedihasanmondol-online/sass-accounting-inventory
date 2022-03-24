@@ -25,6 +25,7 @@ class SaleCustomization
     public $invoice_payment_status = 0;
     public $invoice_issue_date = "0000-00-00";
     public $invoice_customer_name = "";
+    public $manufacture = 0;
 
 
     public function __construct($connection = null)
@@ -189,6 +190,8 @@ class SaleCustomization
     public function form_item_data_collection(){
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->update_required_document_property();
+        $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $array_instance = new ArrayAction();
         $logged_branch_id = $this->assistant->client->logged_branch_id();
         $item_unit_instance = new Unit($this->assistant->crud->connection);
@@ -197,10 +200,24 @@ class SaleCustomization
         $sale_items = $sale_item_instance->get_sale_items($this->document_id);
         $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
         $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
+
+        $stock_type_instance = new ItemStockType();
+
         $branch_item_sizes = array();
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
+        
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes
+        );
+
+        
 
         foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
             $sale_item = $array_instance->query_in_array($sale_items,array(
@@ -223,6 +240,14 @@ class SaleCustomization
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? ''
                             ));
                         }
+                        
+                        $inventory_type_stock_item = array();
+                        if ($this->manufacture){
+                            $inventory_type_stock_item = $array_instance->query_in_array($branch_item_inventory_types,array(
+                                "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? ''
+                            ));
+                        }
+                        
 
 
 
@@ -235,33 +260,37 @@ class SaleCustomization
                                 "item_id" => $this->item_ids[$branch_item_index]
                             )),$stock_item['default_unit_id']);
 
-                            $this->delivery_items[] = array(
+                            $delivery_item = array(
                                 "branch_item_id" => $branch_item_id,
                                 "item_id" => $this->item_ids[$branch_item_index],
                                 "branch_id" => $center_id,
                                 "quantity" => $quantity,
                                 "unit_id" => $sale_item['unit_id'],
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? '',
+                                "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? '',
                                 "rate" => $sale_item['rate'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
                                 "name" => $sale_item['name'],
                                 "size" => $size_stock_item['size'] ?? '',
+                                "inventory_type" => $inventory_type_stock_item['inventory_type'] ?? '',
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity,
                                 "flat_rate" => $flat_rate,
                                 "bonus_quantity" => 0,
                             );
 
-                            if ($setting_instance->item_additional_fields['size']){
-                                if ($size_stock_item['stock'] < $flat_quantity){
-                                    throw new Exception("Stock out of ".$stock_item['name']." - ".$size_stock_item['size']);
-                                }
+
+                            $stock_ids = array(
+                                "branch_item_size_id" => $sale_item['branch_item_size_id'],
+                                "branch_item_id" => $branch_item_id,
+                            );
+
+                            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity);
+                            foreach ($stock_validation as $key => $value){
+                                $delivery_item[$key] = $value;
                             }
-                            else{
-                                if ($stock_item['stock'] < $flat_quantity){
-                                    throw new Exception("Stock out of ".$stock_item['name']);
-                                }
-                            }
+
+                            $this->delivery_items[] = $delivery_item;
 
 
                             if ($flat_quantity > $sale_item['adjustable_quantity']){

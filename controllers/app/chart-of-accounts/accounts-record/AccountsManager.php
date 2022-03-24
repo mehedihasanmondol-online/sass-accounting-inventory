@@ -194,7 +194,7 @@ class AccountsManager
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']),$registry['document_element_id']);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']),$registry['document_element_id'],$line_advance_sources,$registry['description']);
 
                     }
 
@@ -348,7 +348,7 @@ class AccountsManager
                 ///only branch item not branch item size
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item' and $document_element_id){
                     // purchase account entry
-                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Cost of goods sold price");
+                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['purchase_price'],"Cost of goods sold price => ".$item['description'],join(',',$item['advance_sources']));
 
                 }
 

@@ -27,6 +27,7 @@ class DeliveryChallan
     public $branch_item_ids = array();
 
     public $sale_document_info;
+    public $manufacture = 0;
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
@@ -254,6 +255,7 @@ class DeliveryChallan
             $challan_item_instance->unit_id = $item['unit_id'];
             $challan_item_instance->flat_quantity = $item['flat_quantity'];
             $challan_item_instance->branch_item_size_id = $item['branch_item_size_id'] ?? 0;
+            $challan_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'] ?? 0;
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];
             $challan_item_instance->invoice_bonus_quantity_available = $item['invoice_bonus_available'];
@@ -332,19 +334,28 @@ class DeliveryChallan
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->update_required_document_property();
+        $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
 
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= " - ".$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
             }
-            $accounts_manager_instance->add_registry(7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
+            $accounts_manager_instance->add_registry(7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,join(',',$advance_sources),$item['flat_rate']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
-                $accounts_manager_instance->add_registry(63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+                $accounts_manager_instance->add_registry(63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,join(',',$advance_sources),$item['flat_rate']);
             }
 
         }

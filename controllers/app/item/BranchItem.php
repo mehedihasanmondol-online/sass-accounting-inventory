@@ -32,6 +32,7 @@ class BranchItem
     public $document_type_id = 6;
     public $document_type_option_id = 17;
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -40,6 +41,8 @@ class BranchItem
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -350,6 +353,13 @@ class BranchItem
             $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
         }
 
+        $items_inventory_types = array();
+        if ($this->manufacture) {
+            $inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($branch_item_ids);
+        }
+
+
 
 
         $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
@@ -402,7 +412,14 @@ class BranchItem
             }
         }
         
-
+        if ($this->manufacture) {
+            foreach ($branch_item_ids as $index => $branch_item_id) {
+                $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types, array(
+                    "branch_item_id" => $branch_item_id
+                ), true);
+            }
+        }
+        
 
         if ($setting_instance->item_additional_fields['parts_number']) {
             $item_ids = array();

@@ -42,6 +42,7 @@ class BranchItemInventoryTypeSchema implements \ModelInterface{
 class BranchItemInventoryTypeView {
     use BranchItemInventoryTypeTrait;
     public $inventory_type_name = 'inventory_type_tag.tag as inventory_type_name';
+    public $inventory_type = 'inventory_type_tag.tag as inventory_type';
     public function __construct()
     {
         $this->branch_item_id = "branch_item_inventory_types.branch_item_id";

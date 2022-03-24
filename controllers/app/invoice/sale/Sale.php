@@ -32,6 +32,7 @@ class Sale
     public $edit_sale_info;
     public $sale_person = "";
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -40,6 +41,8 @@ class Sale
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -527,12 +530,22 @@ class Sale
             "item_size" => "array",
             "item_size.*" => "required",
 
+            "item_inventory_type" => "array",
+            "item_inventory_type.*" => "required",
+
+
+
         ];
 
         if (!$this->settings->item_additional_fields['size']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
+        if (!$this->manufacture){
+            unset($rules['item_inventory_type']);
+            unset($rules['item_inventory_type.*']);
+        }
+        
 
         $validation = $validation_instance->validate($rules,array(
 
@@ -560,6 +573,7 @@ class Sale
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
@@ -567,6 +581,12 @@ class Sale
         if ($this->settings->item_additional_fields['size']) {
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
         }
+        
+        $branch_item_inventory_types = array();
+        if ($this->manufacture) {
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_branch_item_inventory_type_details($item_inventory_types);
+        }
+        
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             //filter branch item
@@ -586,6 +606,17 @@ class Sale
                     throw new Exception("Branch item size not found");
                 }
             }
+            
+            $item_inventory_type_data = array();
+            if ($this->manufacture){
+                $item_inventory_type_data = $array_instance->query_in_array($branch_item_inventory_types,array(
+                    "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0
+                ));
+                if (!$item_inventory_type_data){
+                    throw new Exception("Branch item inventory type not found");
+                }
+            }
+            
 
 
             $this->items[] = array(
@@ -594,9 +625,11 @@ class Sale
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => $item_size_data['size_name'] ?? '',
+                "inventory_type" => $item_inventory_type_data['inventory_type_name'] ?? '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
                 "vat" => $filter['vat_amount'],
@@ -797,15 +830,23 @@ class Sale
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         foreach ($this->items as $item){
+            $advance_sources = array();
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size']){
                 $description .= " - ".$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
+
+
             // item
-            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$description,$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$description,join(',',$advance_sources));
             // vat
-            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$description,$item['branch_item_id']);
+            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$description,join(',',$advance_sources));
         }
 
         /// invoice base vat accounts entry
@@ -837,6 +878,7 @@ class Sale
             $sale_item_instance->bonus_quantity = $item['bonus_quantity'];
             $sale_item_instance->unit_id = $item['unit_id'];
             $sale_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $sale_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $sale_item_instance->document_id = $this->document_id;
             $sale_item_instance->vat = $item['vat'];
             $sale_item_instance->vat_type = $item['vat_type'];

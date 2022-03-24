@@ -342,6 +342,15 @@ Models.item_sizes = function($http,item_info,call_back){
     }
 };
 
+Models.item_inventory_types = function($http,item_info,call_back){
+    if (item_info.inventory_types !== undefined){
+        call_back(item_info.inventory_types);
+    }
+    else{
+        call_back([]);
+    }
+};
+
 Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         key_name:"receipt",

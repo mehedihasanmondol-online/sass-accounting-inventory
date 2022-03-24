@@ -443,4 +443,16 @@ class Setting
         return $result;
     }
 
+    public function is_manufacture_switch_on(){
+        $result = 0;
+        foreach (($this->required_documents['manufacture'] ?? array()) as $key => $value){
+            if ($value){
+                $result = 1;
+                break;
+            }
+
+        }
+        return $result;
+    }
+
 }

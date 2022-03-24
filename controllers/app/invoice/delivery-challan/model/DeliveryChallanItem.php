@@ -14,6 +14,7 @@ trait DeliveryChallanItemTrait{
     public $branch_item_id = "";
     public $unit_id = "";
     public $branch_item_size_id = "";
+    public $branch_item_inventory_type_id = "";
     public $quantity = "";
     public $rate = "";
     public $line_total = "";
@@ -127,6 +128,7 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->rate = "invoice_delivery_challan_items.rate";
         $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
     }
 }
 
@@ -151,6 +153,7 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->rate = "invoice_delivery_challan_items.rate";
         $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
     }
 }
 
