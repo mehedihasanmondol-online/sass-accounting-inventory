@@ -23,6 +23,7 @@ trait PurchaseItemTrait{
     public $grand_line_total = "";
     public $return_quantity = "";
     public $branch_item_size_id = "";
+    public $branch_item_inventory_type_id = "";
 }
 
 class PurchaseItem
@@ -68,6 +69,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
     {
         $this->unit_id = "bill_purchase_items.unit_id";
         $this->branch_item_size_id = "bill_purchase_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "bill_purchase_items.branch_item_inventory_type_id";
         $this->document_id = "bill_purchase_items.document_id";
         $this->quantity = "bill_purchase_items.quantity";
         $this->branch_item_id = "bill_purchase_items.branch_item_id";

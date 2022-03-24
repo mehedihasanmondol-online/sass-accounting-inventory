@@ -32,6 +32,7 @@ class PurchaseReturn
     public $purchase_info;
     public $purchase_document_info;
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null,$document_id=null,$items=array())
     {
@@ -51,8 +52,8 @@ class PurchaseReturn
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
-
-
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -373,6 +374,7 @@ class PurchaseReturn
         foreach ($this->items as $item){
             $purchase_return_item_instance->branch_item_id = $item['branch_item_id'];
             $purchase_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $purchase_return_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $purchase_return_item_instance->document_id = $this->document_id;
             $purchase_return_item_instance->rate = $item['rate'];
             $purchase_return_item_instance->quantity = $item['quantity'];
@@ -393,15 +395,22 @@ class PurchaseReturn
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
+            $advance_sources = array();
+
             //item amount account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources));
             //inventory value
-            $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources));
         }
 
         /// policy reduce account entry
@@ -418,13 +427,19 @@ class PurchaseReturn
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             /// stock item account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+            $accounts_manager_instance->add_registry(31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),$item['flat_rate']);
 
         }
 

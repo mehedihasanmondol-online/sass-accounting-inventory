@@ -19,12 +19,23 @@ class ItemStockType
                 "data_list_key" => "sizes",
                 "column_name" => "branch_item_size_id",
                 "name_column" => "size",
-            )
+                "table_name" => "branch_item_sizes",
+            ),
+            array(
+                "additional_field_key" => "inventory_type",
+                "amount_key" => "stock",
+                "data_list_key" => "inventory_types",
+                "column_name" => "branch_item_inventory_type_id",
+                "name_column" => "inventory_type",
+                "table_name" => "branch_item_inventory_types",
+            ),
+            
         );
     }
 
-    public function validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity){
+    public function validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity,$stock_out_warning=true){
         $array_instance = new ArrayAction();
+        $string_instance = new StringAction();
         $message = "Stock out of ".$stock_item['name'];
         $out_warning = 0;
 
@@ -39,12 +50,16 @@ class ItemStockType
                 );
 
                 $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
+                if (!$expected_stock){
+                    throw new Exception($string_instance->readable_text($stock_type_item['name_column'])." not assigned");
+                }
                 $stock_amount = $expected_stock['stock'] ?? 0;
 
+                $message .= " - ".$expected_stock[$stock_type_item['name_column']];
                 if ($stock_amount < $flat_quantity){
-                    $message .= " - ".$expected_stock[$stock_type_item['name_column']];
                     $out_warning = 1;
                 }
+
                 $data[$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
 
             }
@@ -54,7 +69,7 @@ class ItemStockType
                 $out_warning = 1;
             }
         }
-        if ($out_warning){
+        if ($out_warning and $stock_out_warning){
             throw new Exception($message);
         }
 

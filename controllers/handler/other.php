@@ -778,6 +778,10 @@ class other{
             $bank_balance_empty = $common->modifier("branch_item_sizes","stock = :stock",array(
                 ":stock" => 0
             ));
+            $bank_balance_empty = $common->modifier("branch_item_inventory_types","stock = :stock",array(
+                ":stock" => 0
+            ));
+
 
             $bank_balance_empty = $common->modifier("customers","balance = :balance",array(
                 ":balance" => 0

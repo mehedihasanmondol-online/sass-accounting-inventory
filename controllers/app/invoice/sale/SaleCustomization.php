@@ -214,7 +214,8 @@ class SaleCustomization
         }
 
         $stock_wise_data = array(
-            "sizes" => $branch_item_sizes
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
         );
 
         
@@ -233,23 +234,6 @@ class SaleCustomization
                         $stock_item = $array_instance->query_in_array($item_stocks,array(
                             "branch_item_id" => $branch_item_id
                         ));
-
-                        $size_stock_item = array();
-                        if ($setting_instance->item_additional_fields['size']){
-                            $size_stock_item = $array_instance->query_in_array($branch_item_sizes,array(
-                                "branch_item_size_id" => $sale_item['branch_item_size_id'] ?? ''
-                            ));
-                        }
-                        
-                        $inventory_type_stock_item = array();
-                        if ($this->manufacture){
-                            $inventory_type_stock_item = $array_instance->query_in_array($branch_item_inventory_types,array(
-                                "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'] ?? ''
-                            ));
-                        }
-                        
-
-
 
                         if ($stock_item){
                             $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
@@ -271,8 +255,8 @@ class SaleCustomization
                                 "rate" => $sale_item['rate'],
                                 "default_unit_id" => $stock_item['default_unit_id'],
                                 "name" => $sale_item['name'],
-                                "size" => $size_stock_item['size'] ?? '',
-                                "inventory_type" => $inventory_type_stock_item['inventory_type'] ?? '',
+                                "size" =>  '',
+                                "inventory_type" => '',
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity,
                                 "flat_rate" => $flat_rate,
@@ -283,6 +267,8 @@ class SaleCustomization
                             $stock_ids = array(
                                 "branch_item_size_id" => $sale_item['branch_item_size_id'],
                                 "branch_item_id" => $branch_item_id,
+                                "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'],
+                                
                             );
 
                             $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity);
@@ -298,7 +284,7 @@ class SaleCustomization
                             }
                         }
                         else{
-                            throw new Exception("Stock item not found of ".$stock_item['name']);
+                            throw new Exception("Stock item not found of ");
                         }
                     }
                 }

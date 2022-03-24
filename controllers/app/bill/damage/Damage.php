@@ -31,6 +31,7 @@ class Damage
     public $edit_damage_info;
     public $branch_id = '';
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -39,6 +40,8 @@ class Damage
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -281,7 +284,6 @@ class Damage
         $setting_instance = $this->settings;
         $unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
-        $stock_types = (new ItemStockType())->types;
 
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
 
@@ -289,6 +291,9 @@ class Damage
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+
+        $stock_type_instance = new ItemStockType();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -298,8 +303,14 @@ class Damage
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
 
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
-            "sizes" => $branch_item_sizes
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
         );
 
 
@@ -323,9 +334,11 @@ class Damage
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
+                "inventory_type" => '',
                 "promotion_status" => $stock_item['promotion_status'],
                 "promotion_category" => $stock_item['promotion_category'],
                 "item_id" => $item_id
@@ -374,35 +387,16 @@ class Damage
 
 
             $stock_ids = array(
-                "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
                 "branch_item_id" => $branch_item_id,
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );
 
 
-            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
-                foreach ($stock_types as $stock_type_item){
-                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
-
-                    $filter_array = array(
-                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
-                    );
-
-                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
-                    $stock_amount = $expected_stock['stock'] ?? 0;
-
-                    if ($stock_amount < $flat_quantity){
-                        throw new Exception("Stock out of ".$stock_item['name']." - ".$expected_stock[$stock_type_item['name_column']]);
-                    }
-                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
-
-                }
+            $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity']);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
             }
-            else{
-                if ($stock_item['stock'] < $flat_quantity){
-                    throw new Exception("Stock out of ".$stock_item['name']);
-                }
-            }
-
 
         }
 
@@ -475,12 +469,19 @@ class Damage
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $advance_sources = array();
             // item account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
             }
-            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['line_total'],"Damage item ".$description,$item['branch_item_size_id']);
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
+            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['line_total'],"Damage item ".$description,join(',',$advance_sources));
 
         }
 
@@ -494,12 +495,19 @@ class Damage
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
+            $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
             }
-            $accounts_manager_instance->add_registry(43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,$item['branch_item_size_id'],$item['flat_rate']);
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
+            $accounts_manager_instance->add_registry(43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
 
         return $accounts_manager_instance->execute();
@@ -513,6 +521,7 @@ class Damage
         foreach ($this->items as $item){
             $damage_item_instance->branch_item_id = $item['branch_item_id'];
             $damage_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $damage_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $damage_item_instance->quantity = $item['quantity'];
             $damage_item_instance->flat_quantity = $item['flat_quantity'];
             $damage_item_instance->rate = $item['rate'];

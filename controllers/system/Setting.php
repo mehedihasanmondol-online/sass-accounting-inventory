@@ -436,8 +436,9 @@ class Setting
     public function stock_additional_filed_switch($item_additional_fields_setting_data,$stock_type_data){
         $result = false;
         foreach ($stock_type_data as $item){
-            if ($item_additional_fields_setting_data[$item['additional_field_key']]){
+            if (($item_additional_fields_setting_data[$item['additional_field_key']] ?? '')){
                 $result = true;
+                break;
             }
         }
         return $result;

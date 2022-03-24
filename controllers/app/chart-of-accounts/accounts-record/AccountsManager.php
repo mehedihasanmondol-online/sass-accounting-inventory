@@ -21,7 +21,7 @@ class AccountsManager
     public $sources = array();
     public $user_sources = array();
     public $branch_item_sources = array();
-    public $branch_item_size_sources = array();
+    public $branch_item_stock_type_sources = array();
     public $advance_sources = array();
     public $transaction_methods = array();
 
@@ -37,11 +37,16 @@ class AccountsManager
     public $migration = false;
     public $cogs_generate = true;
 
+    public $item_stock_type_instance;
+
+
     public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false,$time=null,$cogs_generate=true)
     {
         $this->assistant = new CommonAssistant($connection);
         $this->migration = $migration;
         $this->cogs_generate = $cogs_generate;
+
+        $this->item_stock_type_instance = new ItemStockType();
 
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
@@ -68,6 +73,10 @@ class AccountsManager
         $this->elements_map = (new DocumentElementsInAccounts($this->assistant->crud->connection))->get_element_maps($this->business_type_id,$this->document_type_option_id);
 
         $this->document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$this->branch_id);
+
+        foreach ($this->item_stock_type_instance->types as $type){
+            $this->branch_item_stock_type_sources[$type['additional_field_key']] = array();
+        }
     }
 
     public function add_registry($document_element_id,$source,$amount,$description,$advance_source="",$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
@@ -116,9 +125,13 @@ class AccountsManager
             }
 
             foreach ($line_advance_sources as $advance_source){
-                if ($id_information->id_type_name($advance_source) == "branch_item_size"){
-                    $this->branch_item_size_sources[] = $advance_source;
+
+                foreach ($this->item_stock_type_instance->types as $type){
+                    if ($id_information->id_type_name($advance_source) == "branch_item_".$type['additional_field_key']){
+                        $this->branch_item_stock_type_sources[$type['additional_field_key']][] = $advance_source;
+                    }
                 }
+
             }
 
 
@@ -215,8 +228,10 @@ class AccountsManager
         $this->sources = array_unique($this->sources);
         $this->user_sources = array_unique($this->user_sources);
         $this->branch_item_sources = array_unique($this->branch_item_sources);
-        $this->branch_item_size_sources = array_unique($this->branch_item_size_sources);
         $this->transaction_methods = array_unique($this->transaction_methods);
+        foreach ($this->branch_item_stock_type_sources as $key => $list){
+            $this->branch_item_stock_type_sources[$key] = array_unique($list);
+        }
     }
 
     public function cogs_data_prepare(){
@@ -701,25 +716,39 @@ class AccountsManager
         /// item size stock update
 
 
-        if ($this->branch_item_size_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
-            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
-            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
-            $branch_item_instance = new BranchItemSize($this->assistant->crud->connection);
+        foreach ($this->item_stock_type_instance->types as $type){
+            $sources = $this->branch_item_stock_type_sources[$type['additional_field_key']];
 
-            foreach ($this->branch_item_size_sources as $branch_item_source){
-                $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
-                    "account_id" => $stock_account,
-                    "advance_source_id" => $branch_item_source,
-                ));
-                if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_size"){
-                    if ($filter_account_balance){
-                        $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
+            if ($sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
+                $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+                $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+
+                foreach ($sources as $branch_item_source){
+                    $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                        "account_id" => $stock_account,
+                        "advance_source_id" => $branch_item_source,
+                    ));
+                    if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_".$type['additional_field_key']){
+                        if ($filter_account_balance){
+
+                            $this->assistant->crud->modifier($type['table_name'],"where ".$type['column_name']." = :source_id",array(
+                                "updates" => array(
+                                    "stock" => $filter_account_balance['accural_balance']
+                                ),
+                                "condition_data" => array(
+                                    ":source_id" => $branch_item_source
+                                )
+                            ));
+                        }
                     }
+
+
                 }
-
-
             }
+
         }
+
+
 
 
 

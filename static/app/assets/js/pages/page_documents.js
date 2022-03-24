@@ -1640,6 +1640,7 @@ altair_documents  = {
     append_required_stock_service: function($http,$scope,edit=false) {
         $rootScope = $scope.root;
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         let $invoice_services = $document_form.find('#form_document_services');
         if (edit){
             $invoice_services = $document_edit_form.find('#form_document_services');
@@ -1652,6 +1653,7 @@ altair_documents  = {
             software_info:Models.software_info($scope.root),
             service_id:service_id,
             invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
+            manufacture_switch:Models.is_manufacture_switch_on($scope.root),
         };
         let $document_form_template_services = $('#document_form_template_services');
         let template = $document_form_template_services.html();
@@ -1698,6 +1700,12 @@ altair_documents  = {
             },
 
         });
+        Models.custom_selectize("#form_document_services .document-service-inventory-type",{
+            onChange:function (value) {
+
+            },
+
+        });
 
         $scope.http = $http;
         Models.branch_item_finder($http,$scope.root,{
@@ -1712,60 +1720,84 @@ altair_documents  = {
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
+                let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".document-service-inventory-type"));
 
                 if (this_unit_selecter){
                     if (item_info !== undefined){
                         let units = item_info.units;
-                        Models.item_sizes($http,item_info,function (sizes) {
-                            Models.item_units($http,item_info,function (units) {
-                                //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                                this_unit_selecter.clearOptions();
-                                this_unit_selecter.clearOptions();
-                                if (size_switch) {
-                                    this_size_selecter.clearOptions();
-                                    this_size_selecter.clearOptions();
-                                }
-
-                                let i=0;
-                                for (let item of units){
-                                    item.label = item.unit_name;
-                                    item.value = item.id;
-                                    this_unit_selecter.addOption(item);
-                                    if (i===0){
-                                        this_unit_selecter.setValue(item.id,"silent");
+                        Models.item_inventory_types($http,item_info,function (inventory_types) {
+                            Models.item_sizes($http,item_info,function (sizes) {
+                                Models.item_units($http,item_info,function (units) {
+                                    //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                    this_unit_selecter.clearOptions();
+                                    this_unit_selecter.clearOptions();
+                                    if (size_switch) {
+                                        this_size_selecter.clearOptions();
+                                        this_size_selecter.clearOptions();
                                     }
-                                    i++;
-                                }
-                                i=0;
+                                    if (manufacture_switch){
+                                        this_inventory_type_selecter.clearOptions();
+                                        this_inventory_type_selecter.clearOptions();
+                                    }
 
-                                if (size_switch){
-                                    for (let item of sizes){
-                                        item.label = item.size;
-                                        item.value = item.branch_item_size_id;
-                                        if (item.stock > 0){
-                                            this_size_selecter.addOption(item);
-                                        }
-
+                                    let i=0;
+                                    for (let item of units){
+                                        item.label = item.unit_name;
+                                        item.value = item.id;
+                                        this_unit_selecter.addOption(item);
                                         if (i===0){
-                                            this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                            this_unit_selecter.setValue(item.id,"silent");
                                         }
                                         i++;
                                     }
-                                }
+                                    i=0;
 
+                                    if (size_switch){
+                                        for (let item of sizes){
+                                            item.label = item.size;
+                                            item.value = item.branch_item_size_id;
+                                            if (item.stock > 0){
+                                                this_size_selecter.addOption(item);
+                                            }
 
-                                Models.put_data_in_service($scope,item_info,this_service,function () {
-                                    setTimeout(function () {
-                                        if (value !== ""){
-                                            this_service.find("[name='quantity[]']").focus().select();
+                                            if (i===0){
+                                                this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                            }
+                                            i++;
+                                        }
+                                    }
+
+                                    if (manufacture_switch) {
+                                        for (let item of inventory_types) {
+                                            item.label = item.inventory_type;
+                                            item.value = item.branch_item_inventory_type_id;
+                                            this_inventory_type_selecter.addOption(item);
+
                                         }
 
-                                    },200);
+                                        let recomended_inventory_types = Models.basic_info_by_key('inventory_types',$scope.root);
+                                        let finish_goods_option = Models.filter_in_array(inventory_types,{
+                                            inventory_type:recomended_inventory_types['finish_goods']
+                                        });
+                                        if (finish_goods_option){
+                                            this_inventory_type_selecter.setValue(finish_goods_option.branch_item_inventory_type_id,'silent');
+                                        }
 
+                                    }
+
+
+                                    Models.put_data_in_service($scope,item_info,this_service,function () {
+                                        setTimeout(function () {
+                                            if (value !== ""){
+                                                this_service.find("[name='quantity[]']").focus().select();
+                                            }
+
+                                        },200);
+
+                                    });
                                 });
                             });
                         });
-
 
                     }
                 }

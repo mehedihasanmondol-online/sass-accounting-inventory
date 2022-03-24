@@ -354,7 +354,7 @@ class SaleReturn
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
 
-        $stock_types = (new ItemStockType())->types;
+        $stock_type_instance = new ItemStockType();
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
@@ -392,6 +392,7 @@ class SaleReturn
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "size" => '',
+                "inventory_type" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
 
@@ -426,21 +427,11 @@ class SaleReturn
                 $item['default_unit_id']
             );
 
-            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
-                foreach ($stock_types as $stock_type_item){
-                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
-
-                    $filter_array = array(
-                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
-                    );
-
-                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
-
-
-                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
-
-                }
+            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$filter,$stock_ids,$item['flat_quantity']);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
             }
+
 
         }
     }
