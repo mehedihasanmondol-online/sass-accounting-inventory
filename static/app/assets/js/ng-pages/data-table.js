@@ -204,6 +204,50 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "manufacture-templates"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Manufacture templates";
+                            $scope.collection_name = "manufacture_templates";
+                            $scope.columnDefs = [
+                                // {
+                                //     targets:-1,
+                                //     render:function (data) {
+                                //         let id_type = Models.id_type_name(data.user_id,$rootScope);
+                                //         data.user_type = id_type;
+                                //         let html = $(".customer-vendor-action").html();
+                                //         let logged_user_type = Models.logged_user_type($rootScope);
+                                //         data.logged_user_type = logged_user_type;
+                                //         let template = Handlebars.compile(html)(data);
+                                //         return template;
+                                //     },
+                                //     orderable:false
+                                // }
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"job_title",
+                                    name:"Job title"
+                                },
+                                {
+                                    label:"template_id",
+                                    name:"Template id"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
                         else if (page_name === "companies"){
 
                             $scope.query_data = {

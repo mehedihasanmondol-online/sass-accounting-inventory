@@ -118,7 +118,7 @@ class SaleDraft extends Sale
         $array_instance = new ArrayAction();
         $invoice_instance = new InvoiceType();
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
-        $draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
+        $draft_item_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
             "id" => $this->document_type_option_id
@@ -153,7 +153,7 @@ class SaleDraft extends Sale
     }
 
     public function save_draft_items(){
-        $draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
+        $draft_item_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $draft_item_instance->branch_item_id = $item['branch_item_id'];
             $draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];

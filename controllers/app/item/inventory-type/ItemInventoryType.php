@@ -69,7 +69,7 @@ class ItemInventoryType
         }
         $join_ids = $this->assistant->crud->sql_in_maker($item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\ItemInventoryType\Model\ItemInventoryTypeView());
-        $sql = "
+        $sql = "left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         where item_inventory_types.item_id in($join_ids) ";
         $data = array(
         );

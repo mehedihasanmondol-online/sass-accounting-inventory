@@ -1,0 +1,44 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/17/2021
+ * Time: 9:39 AM
+ */
+
+class ManufactureTemplateFinishGoodsItem
+{
+    public $model;
+    public $assistant;
+
+    use \App\ManufactureTemplateFinishGoods\Model\ManufactureTemplateFinishGoodsTrait;
+    public function __construct($connection = null)
+    {
+        $this->model = new App\ManufactureTemplateFinishGoods\Model\ManufactureTemplateFinishGoods();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function create(){
+        return $this->assistant->crud->creator("manufacture_template_finish_goods",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function get_manufacture_template_finish_goods($template_row_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ManufactureTemplateFinishGoods\Model\ManufactureTemplateFinishGoodsView());
+        $sql = " 
+        where manufacture_template_finish_goods.template_row_id = :template_row_id";
+        $data = array(
+            ":template_row_id" => $template_row_id,
+        );
+
+        return $this->assistant->crud->retriever("manufacture_template_finish_goods",$columns,$sql,$data,true);
+
+    }
+
+    public function remove_manufacture_template_finish_goods($template_row_id){
+        return $this->assistant->crud->deleter("invoice_manufacture_template_finish_goods","where template_row_id = :template_row_id",array(
+            ":template_row_id" => $template_row_id
+        ));
+    }
+
+}

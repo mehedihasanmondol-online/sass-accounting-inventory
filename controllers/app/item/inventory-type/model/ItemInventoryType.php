@@ -45,6 +45,7 @@ class ItemInventoryTypeView {
     public function __construct()
     {
         $this->inventory_type_id = "item_inventory_types.inventory_type_id";
+        $this->item_id = "item_inventory_types.item_id";
         $this->id = "item_inventory_types.id";
 
     }

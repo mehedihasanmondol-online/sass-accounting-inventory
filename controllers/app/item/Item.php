@@ -436,13 +436,13 @@ class Item
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
 
+        $item_ids = array();
+        foreach ($debugger->data as $item) {
+            $item_ids[] = $item['item_id'];
+
+        }
+
         if ($this->item_additional_fields['parts_number']) {
-            $item_ids = array();
-            foreach ($debugger->data as $item) {
-                $item_ids[] = $item['item_id'];
-
-            }
-
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
             foreach ($debugger->data as $index => $item) {
 
@@ -461,6 +461,35 @@ class Item
 
             }
         }
+
+        $items_sizes = array();
+        if ($this->item_additional_fields['size']) {
+            $size_instance = new ItemSize($this->assistant->crud->connection);
+            $items_sizes = $size_instance->get_multiple_item_sizes($item_ids);
+        }
+
+        $items_inventory_types = array();
+        if ($this->manufacture) {
+            $inventory_type_instance = new ItemInventoryType($this->assistant->crud->connection);
+            $items_inventory_types = $inventory_type_instance->get_multiple_item_inventory_types($item_ids);
+        }
+
+        if ($this->item_additional_fields['size']) {
+            foreach ($item_ids as $index => $item_id) {
+                $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
+                    "item_id" => $item_id
+                ), true);
+            }
+        }
+
+        if ($this->manufacture) {
+            foreach ($item_ids as $index => $item_id) {
+                $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types, array(
+                    "item_id" => $item_id
+                ), true);
+            }
+        }
+
 
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);

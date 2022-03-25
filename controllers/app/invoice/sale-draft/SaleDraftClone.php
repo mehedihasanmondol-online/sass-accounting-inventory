@@ -83,7 +83,7 @@ class SaleDraftClone
 
 
     public function copy_sale_items_table(){
-        $sale_draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
+        $sale_draft_item_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         $sale_items = $sale_item_instance->get_copy_sale_items($this->sale_document_id);
         $sale_draft_item_instance->document_id = $this->document_id;

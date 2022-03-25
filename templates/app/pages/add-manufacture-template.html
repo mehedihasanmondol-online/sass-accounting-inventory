@@ -1,5 +1,5 @@
 <div id="page_content_inner" ng-controller="add_manufacture_template">
-    <form method="" class="add-bank-cash" id="form" data-ng-submit="submit()">
+    <form method="" class="add_manufacture_template" id="form" data-ng-submit="submit()">
         <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
             <div class="uk-width-medium-1-1">
                 <div class="md-card user_content">
@@ -27,7 +27,7 @@
                             <hr>
 
                             <h3 class="">Raw materials </h3>
-                            <div data-dynamic-fields="raw_items_template">
+                            <div data-dynamic-fields="raw_items_template" data-json-string='{"software_info":((software_info))}'>
 
                             </div>
                             <hr>
@@ -45,12 +45,7 @@
 
                             </div>
                         </div>
-                        <div class="uk-width-medium-3-10">
-                            <div class="uk-form-row">
-                                <input type="checkbox" checked data-switchery id="pipe_line_switch" name="pipe_line_switch" value="1">
-                                <label for="pipe_line_switch" class="inline-label">Pipeline processing</label>
-                            </div>
-                        </div>
+
                     </div>
 
 
@@ -73,29 +68,28 @@
                 <div class="uk-width-medium-9-10">
                     <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                         <div class="uk-width-medium-6-10" >
-                            <select type="text" class="document-service-name branch-item-finder " name="branch_item_id[]" >
+                            <select type="text" class="document-service-name item-finder " name="finish_goods_item_id[]" >
                                 <option value="">Select item</option>
 
                             </select>
 
-                            <input type="hidden" class="md-input" name="rate[]" value="1">
                         </div>
 
                         <div class="uk-width-medium-2-10">
                             <label>Quantity</label>
-                            <input type="tel" class="md-input" name="quantity[]" />
+                            <input type="tel" class="md-input" name="finish_goods_quantity[]" />
                         </div>
 
                         {{#if software_info.item_additional_fields.size}}
                         <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
-                            <select type="text" class="document-service-size" name="item_size[]" >
+                            <select type="text" class="document-service-size" name="finish_goods_item_size[]" >
                                 <option value="">Size</option>
                             </select>
                         </div>
                         {{/if}}
 
                         <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
-                            <select type="text" class="document-service-unit" name="item_unit[]" >
+                            <select type="text" class="document-service-unit" name="finish_goods_item_unit[]" >
                                 <option value="">Unit</option>
                             </select>
                         </div>
@@ -122,29 +116,29 @@
                 <div class="uk-width-medium-9-10">
                     <div class="uk-grid uk-grid-small" data-uk-grid-margin>
                         <div class="uk-width-medium-6-10" >
-                            <select type="text" class="document-service-name branch-item-finder " name="branch_item_id[]" >
+                            <select type="text" class="document-service-name item-finder " name="raw_material_item_id[]" >
                                 <option value="">Select item</option>
 
                             </select>
 
-                            <input type="hidden" class="md-input" name="rate[]" value="1">
+                            <input type="hidden" class="md-input" name="raw_material_rate[]" value="1">
                         </div>
 
                         <div class="uk-width-medium-2-10">
                             <label>Quantity</label>
-                            <input type="tel" class="md-input" name="quantity[]" />
+                            <input type="tel" class="md-input" name="raw_material_quantity[]" />
                         </div>
 
                         {{#if software_info.item_additional_fields.size}}
                         <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
-                            <select type="text" class="document-service-size" name="item_size[]" >
+                            <select type="text" class="document-service-size" name="raw_material_item_size[]" >
                                 <option value="">Size</option>
                             </select>
                         </div>
                         {{/if}}
 
                         <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
-                            <select type="text" class="document-service-unit" name="item_unit[]" >
+                            <select type="text" class="document-service-unit" name="raw_material_item_unit[]" >
                                 <option value="">Unit</option>
                             </select>
                         </div>

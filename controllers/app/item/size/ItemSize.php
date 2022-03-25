@@ -60,7 +60,7 @@ class ItemSize
         }
         $join_ids = $this->assistant->crud->sql_in_maker($item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\ItemSize\Model\ItemSizeView());
-        $sql = "
+        $sql = "left join tags as size_tag on size_tag.id = item_sizes.size_id 
         where item_sizes.item_id in($join_ids) ";
         $data = array(
         );

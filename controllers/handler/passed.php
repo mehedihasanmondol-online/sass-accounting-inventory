@@ -24,6 +24,11 @@
             return (new DeleteReason())->add()->conclusion();
         }
 
+        function add_manufacture_template(){
+            return (new ManufactureTemplate())->add()->conclusion();
+        }
+
+
 
         function add_customer_vendor($user_type="vendor"){
 

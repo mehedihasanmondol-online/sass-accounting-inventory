@@ -45,6 +45,7 @@ class ItemSizeView {
     public function __construct()
     {
         $this->size_id = "item_sizes.size_id";
+        $this->item_id = "item_sizes.item_id";
         $this->id = "item_sizes.id";
 
     }

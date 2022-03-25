@@ -511,6 +511,14 @@
                 }
 
             }
+            elseif ($table_name == "manufacture_templates"){
+                if ($data_table_request){
+                    $request_instance = new ManufactureTemplate();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+            }
+
             elseif ($table_name == "customer_conversation_bulk"){
                 if ($data_table_request){
                     $request_instance = new CustomerBulkMessage();

@@ -44,6 +44,7 @@ var urls = {
     transports:{"url":"/transports","page":"data-table"},
     bank_cashes:{"url":"/bank-cashes","page":"data-table"},
     branch_items:{"url":"/branch-items","page":"data-table"},
+    manufacture_templates:{"url":"/manufacture-templates","page":"data-table"},
     ware_house_items:{"url":"/warehouse-items/:ware_house_id?","page":"data-table"},
     recognition_slips:{"url":"/recognition-slips","page":"data-table"},
     special_items:{"url":"/special-items","page":"data-table"},

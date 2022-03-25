@@ -2,9 +2,11 @@
 app.register.controller("add_manufacture_template",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     Models.get_basic_info($http,$rootScope,function () {
         $scope.software_info = Models.software_info($rootScope);
+        $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
 
         Models.multiple_script_loader([
             "static/app/assets/js/ng-functions/document.js",
+            "static/app/assets/js/ng-functions/item.js",
         ],function () {
             Models.handlebars_resource(function () {
                 $scope.$applyAsync(function () {
@@ -15,14 +17,14 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
 
                         Models.custom_selectize(".document-service-size",{});
 
-                        Models.branch_item_finder($http,$rootScope,{
-                            key_name:'branch_item',
-                            document_type:'',
+                        Models.item_finder($http,$rootScope,{
+                            key_name:"only_item",
+                            element:".item-finder",
                             shortcut_tooltip:false,
                             onChange:function (value,instance) {
                                 let list = Models.get_list_from_selectize(instance);
                                 // filter this item info
-                                let item_info = Models.custom_filter(list,"branch_item_id",value);
+                                let item_info = Models.custom_filter(list,"item_id",value);
                                 let this_service = $(instance.$input).closest(".service-item");
                                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
@@ -56,10 +58,10 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
 
                                                     for (let item of sizes) {
                                                         item.label = item.size;
-                                                        item.value = item.branch_item_size_id;
+                                                        item.value = item.id;
                                                         this_size_selecter.addOption(item);
                                                         if (i === 0) {
-                                                            this_size_selecter.setValue(item.branch_item_size_id, "silent");
+                                                            this_size_selecter.setValue(item.id, "silent");
                                                         }
                                                         i++;
                                                     }
@@ -88,7 +90,7 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                                 }
 
                             }
-                        },$scope);
+                        });
                     };
                     altair_forms.dynamic_fields(null,null,0,function (element) {
                         $scope.line_initialize();
@@ -103,11 +105,11 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
 
     $scope.submit = function () {
         let other_data = {
-            form_name:".add-branch",
+            form_name:".add_manufacture_template",
         };
-        Models.request_sender($http,'post',"add_show_room",function (data) {
+        Models.request_sender($http,'post',"add_manufacture_template",function (data) {
             if (data.status){
-                let url = "/show-room/"+data.member_id;
+                let url = "/manufacture-templates";
                 Models.add_action(data,$location,url);
             }
 
