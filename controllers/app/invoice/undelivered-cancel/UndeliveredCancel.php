@@ -30,9 +30,11 @@ class UndeliveredCancel
     public $items_units = array();
     public $item_ids = array();
     public $branch_item_ids = array();
+    public $branch_items = array();
 
     public $sale_document_info;
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -41,6 +43,8 @@ class UndeliveredCancel
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -251,15 +255,24 @@ class UndeliveredCancel
         $quantities = $_REQUEST['quantity'] ?? array();
         $remarks = $_REQUEST['remarks'] ?? array();
 
-        $stock_types = (new ItemStockType())->types;
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
+        $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
+
+        $stock_type_instance = new ItemStockType();
 
         $branch_item_sizes = array();
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
+        $branch_item_inventory_types = array();
+        if ($this->manufacture){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
 
         $stock_wise_data = array(
-            "sizes" => $branch_item_sizes
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
         );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -273,16 +286,19 @@ class UndeliveredCancel
                 $this->items[] = array(
                     "branch_item_id" => $branch_item_id,
                     "branch_item_size_id" => $sale_item['branch_item_size_id'],
+                    "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'],
                     "quantity" => $quantity,
                     "rate" => $sale_item['rate'],
                     "name" => $sale_item['name'],
                     "size" => '',
+                    "inventory_type" => '',
                     "remark" => $remark,
                     "unit_id" => $sale_item['unit_id'],
                     "default_unit_id" => $sale_item['default_unit_id'],
                     "item_id" => $sale_item['item_id'],
                     "line_total" => $quantity * $sale_item['rate'],
                 );
+
 
                 if ($quantity > $sale_item['selected_unit_undelivered_quantity']){
                     throw new Exception("Too more cancel not allow in ".$sale_item['name']);
@@ -294,23 +310,21 @@ class UndeliveredCancel
             $stock_ids = array(
                 "branch_item_size_id" => $item['branch_item_size_id'],
                 "branch_item_id" => $item['branch_item_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );
 
-
-            if ($this->settings->stock_additional_filed_switch($this->settings->item_additional_fields,$stock_types)){
-                foreach ($stock_types as $stock_type_item){
-                    $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
-
-                    $filter_array = array(
-                        $stock_type_item['column_name'] => $stock_ids[$stock_type_item['column_name']]
-                    );
-
-                    $expected_stock = $array_instance->query_in_array($stocks,$filter_array);
-
-                    $this->items[$index][$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
-
-                }
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $item['branch_item_id']
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
             }
+
+            $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$item['quantity'],false);
+            foreach ($stock_validation as $key => $value){
+                $this->items[$index][$key] = $value;
+            }
+
         }
 
 
@@ -336,6 +350,7 @@ class UndeliveredCancel
             $cancel_item_instance->document_id = $this->document_id;
             $cancel_item_instance->branch_item_id = $item['branch_item_id'];
             $cancel_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $cancel_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $cancel_item_instance->quantity = $item['quantity'];
             $cancel_item_instance->unit_id = $item['unit_id'];
             $cancel_item_instance->rate = $item['rate'];
@@ -364,13 +379,19 @@ class UndeliveredCancel
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
+            $advance_sources = array();
             $description = $item['name'];
             if ($item_size_field_switch){
                 $description .= ' - '.$item['size'];
+                $advance_sources[] = $item['branch_item_size_id'];
+            }
+            if ($this->manufacture){
+                $description .= " - ".$item['inventory_type'];
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
             // item amount account entry
-            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$description,$item['branch_item_size_id']);
+            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$description,join(',',$advance_sources));
         }
 
         return $accounts_manager_instance->execute();

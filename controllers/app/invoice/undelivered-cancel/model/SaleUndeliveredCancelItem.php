@@ -21,6 +21,7 @@ trait SaleUndeliveredCancelItemTrait{
     public $document_id = "";
     public $branch_item_id = "";
     public $branch_item_size_id = "";
+    public $branch_item_inventory_type_id = "";
 
 }
 

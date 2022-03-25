@@ -165,6 +165,7 @@ class SaleUndelivered
                     "rate" => $item['rate'],
                     "branch_item_id" => $item['branch_item_id'],
                     "branch_item_size_id" => $item['branch_item_size_id'],
+                    "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
                     "item_id" => $item['item_id'],
                     "brand" => $item['brand'],
                     "default_unit_name" => $item['default_unit_name'],
