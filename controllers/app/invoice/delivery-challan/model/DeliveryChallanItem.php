@@ -145,6 +145,7 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
     public $default_unit_id = "items.default_unit_id";
     public $unit_name = "item_units.unit_name";
     public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $adjustable_quantity = "(invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity) - invoice_delivery_challan_items.change_in_quantity  as adjustable_quantity";
     public function __construct()
     {

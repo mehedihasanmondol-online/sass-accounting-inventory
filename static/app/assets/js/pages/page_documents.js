@@ -1376,6 +1376,7 @@ altair_documents  = {
     change_form_requirement:function($scope,$http){
         let change_calculation = Models.change_calculation($scope);
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         altair_documents.user_selectize($http,$scope);
 
         let append_service = function() {
@@ -1385,6 +1386,7 @@ altair_documents  = {
             let context = {
                 service_id,
                 software_info:Models.software_info($scope.root),
+                manufacture_switch:Models.is_manufacture_switch_on($scope.root),
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1442,6 +1444,24 @@ altair_documents  = {
 
                 });
 
+                Models.custom_selectize("#form_document_services .change-out-document-service-inventory-type",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+
+                    },
+
+                });
+
+                Models.custom_selectize("#form_document_services .change-in-document-service-inventory-type",{
+                    dropDownAnimation:dropDownAnimation,
+                    onChange:function (value) {
+
+                    },
+
+                });
+
+
+
 
 
                 Models.custom_selectize("#form_document_services .challan-id-selectize",{
@@ -1454,6 +1474,9 @@ altair_documents  = {
 
                         let size_name = '';
                         let size_id = 0;
+                        let inventory_type_name = '';
+                        let inventory_type_id = 0;
+                        
 
                         let rate = 0;
                         let document = Models.filter_in_array(options,{
@@ -1467,6 +1490,10 @@ altair_documents  = {
 
                             size_name = document.size;
                             size_id = document.branch_item_size_id;
+                            
+                            inventory_type_name = document.inventory_type;
+                            inventory_type_id = document.branch_item_inventory_type_id;
+                            
 
                             rate = document.rate;
                         }
@@ -1475,6 +1502,7 @@ altair_documents  = {
                         $(this.$input).closest(".service-item").find("[name='change_in_rate[]']").val(rate);
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-size"));
+                        let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-inventory-type"));
                         if (unit_selectize){
                             unit_selectize.clearOptions();
 
@@ -1494,6 +1522,15 @@ altair_documents  = {
                             });
                             size_selectize.setValue(size_id);
                         }
+                        if (inventory_type_selectize && manufacture_switch){
+                            inventory_type_selectize.clearOptions();
+                            inventory_type_selectize.addOption({
+                                label:inventory_type_name,
+                                value:inventory_type_id
+                            });
+                            inventory_type_selectize.setValue(inventory_type_id);
+                        }
+
 
                     },
                     sortField:false,
@@ -1586,58 +1623,83 @@ altair_documents  = {
                         let this_service = $(instance.$input).closest(".service-item");
                         let this_unit_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-unit"));
                         let this_size_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-size"));
+                        let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".change-out-document-service-inventory-type"));
 
                         if (this_unit_selecter){
                             if (item_info !== undefined){
-                                Models.item_sizes($http,item_info,function (sizes) {
-                                    Models.item_units($http,item_info,function (units) {
-                                        //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                                        this_unit_selecter.clearOptions();
-                                        this_unit_selecter.clearOptions();
-                                        if (size_switch){
-                                            this_size_selecter.clearOptions();
-                                            this_size_selecter.clearOptions();
-                                        }
-
-
-                                        let i=0;
-                                        for (let item of units){
-                                            item.label = item.unit_name;
-                                            item.value = item.id;
-                                            this_unit_selecter.addOption(item);
-                                            if (i===0){
-                                                this_unit_selecter.setValue(item.id,"silent");
+                                Models.item_inventory_types($http,item_info,function (inventory_types) {
+                                    Models.item_sizes($http,item_info,function (sizes) {
+                                        Models.item_units($http,item_info,function (units) {
+                                            //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                            this_unit_selecter.clearOptions();
+                                            this_unit_selecter.clearOptions();
+                                            if (size_switch){
+                                                this_size_selecter.clearOptions();
+                                                this_size_selecter.clearOptions();
                                             }
-                                            i++;
-                                        }
+                                            if (manufacture_switch){
+                                                this_inventory_type_selecter.clearOptions();
+                                                this_inventory_type_selecter.clearOptions();
+                                            }
 
-                                        if (size_switch){
-                                            i=0;
 
-                                            for (let item of sizes){
-                                                item.label = item.size;
-                                                item.value = item.branch_item_size_id;
-                                                if (item.stock > 0){
-                                                    this_size_selecter.addOption(item);
-                                                }
 
+                                            let i=0;
+                                            for (let item of units){
+                                                item.label = item.unit_name;
+                                                item.value = item.id;
+                                                this_unit_selecter.addOption(item);
                                                 if (i===0){
-                                                    this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                                    this_unit_selecter.setValue(item.id,"silent");
                                                 }
                                                 i++;
                                             }
-                                        }
 
+                                            if (size_switch){
+                                                i=0;
 
-                                        setTimeout(function () {
-                                            if (value !== ""){
-                                                this_service.find("[name='change_out_quantity[]']").focus().select();
-                                                this_service.find("[name='change_out_rate[]']").val(item_info.selling_price);
+                                                for (let item of sizes){
+                                                    item.label = item.size;
+                                                    item.value = item.branch_item_size_id;
+                                                    if (item.stock > 0){
+                                                        this_size_selecter.addOption(item);
+                                                    }
+
+                                                    if (i===0){
+                                                        this_size_selecter.setValue(item.branch_item_size_id,"silent");
+                                                    }
+                                                    i++;
+                                                }
                                             }
-                                            change_calculation.calculation();
-                                        },200);
+                                            
+                                            if (manufacture_switch){
+                                                i=0;
+
+                                                for (let item of inventory_types){
+                                                    item.label = item.inventory_type;
+                                                    item.value = item.branch_item_inventory_type_id;
+                                                    if (item.stock > 0){
+                                                        this_inventory_type_selecter.addOption(item);
+                                                    }
+
+                                                    if (i===0){
+                                                        this_inventory_type_selecter.setValue(item.branch_item_inventory_type_id,"silent");
+                                                    }
+                                                    i++;
+                                                }
+                                            }
+
+                                            setTimeout(function () {
+                                                if (value !== ""){
+                                                    this_service.find("[name='change_out_quantity[]']").focus().select();
+                                                    this_service.find("[name='change_out_rate[]']").val(item_info.selling_price);
+                                                }
+                                                change_calculation.calculation();
+                                            },200);
+                                        });
                                     });
                                 });
+
 
 
                             }
