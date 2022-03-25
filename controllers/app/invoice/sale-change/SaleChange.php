@@ -288,6 +288,9 @@ class SaleChange
             "change_in_item_unit.*" => "required",
             "change_in_item_size" => "array",
             "change_in_item_size.*" => "required",
+            "change_in_item_inventory_type" => "array",
+            "change_in_item_inventory_type.*" => "required",
+            
 
 
             //// change out items
@@ -303,6 +306,11 @@ class SaleChange
             "change_out_item_unit.*" => "required",
             "change_out_item_size" => "array",
             "change_out_item_size.*" => "required",
+            "change_out_item_inventory_type" => "array",
+            "change_out_item_inventory_type.*" => "required",
+            
+            
+            
 
         ];
         if (!$this->settings->item_additional_fields['size']){
@@ -312,6 +320,14 @@ class SaleChange
             unset($rules['change_out_item_size.*']);
 
         }
+        if (!$this->manufacture){
+            unset($rules['change_in_item_inventory_type']);
+            unset($rules['change_in_item_inventory_type.*']);
+            unset($rules['change_out_item_inventory_type']);
+            unset($rules['change_out_item_inventory_type.*']);
+
+        }
+        
 
         $validation = $validation_instance->validate($rules,array(
 

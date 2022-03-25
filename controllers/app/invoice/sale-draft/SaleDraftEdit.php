@@ -30,6 +30,7 @@ class SaleDraftEdit
     public $edit_sale_info;
     public $sale_person = "";
     public $settings;
+    public $manufacture = 0;
 
     public function __construct($connection = null)
     {
@@ -38,6 +39,8 @@ class SaleDraftEdit
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -69,12 +72,20 @@ class SaleDraftEdit
 
             "item_size" => "array",
             "item_size.*" => "required",
+            "item_inventory_type" => "array",
+            "item_inventory_type.*" => "required",
+            
         ];
 
         if (!$this->settings->item_additional_fields['size']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
+        if (!$this->manufacture){
+            unset($rules['item_inventory_type']);
+            unset($rules['item_inventory_type.*']);
+        }
+
 
         $validation = $validation_instance->validate($rules,array(
 

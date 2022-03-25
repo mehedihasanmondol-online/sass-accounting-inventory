@@ -288,12 +288,20 @@ class Transfer
 
             "item_size" => "array",
             "item_size.*" => "required",
+            "item_inventory_type" => "array",
+            "item_inventory_type.*" => "required",
+            
         ];
 
         if (!$this->settings->item_additional_fields['size']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
+        if (!$this->manufacture){
+            unset($rules['item_inventory_type']);
+            unset($rules['item_inventory_type.*']);
+        }
+        
 
         $validation = $validation_instance->validate($rules,array(
 

@@ -271,6 +271,9 @@ class SaleReturn
 
             "item_size" => "array",
             "item_size.*" => "required",
+            "item_inventory_type" => "array",
+            "item_inventory_type.*" => "required",
+            
 
         ];
 
@@ -278,7 +281,11 @@ class SaleReturn
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
-
+        if (!$this->manufacture){
+            unset($rules['item_inventory_type']);
+            unset($rules['item_inventory_type.*']);
+        }
+        
         $validation = $validation_instance->validate($rules,array(
 
         ));
