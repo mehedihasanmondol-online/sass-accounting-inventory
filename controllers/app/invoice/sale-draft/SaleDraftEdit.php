@@ -135,6 +135,7 @@ class SaleDraftEdit
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
+        $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -153,6 +154,7 @@ class SaleDraftEdit
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? 0,
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -378,6 +380,7 @@ class SaleDraftEdit
         foreach ($this->items as $item){
             $sale_draft_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $sale_draft_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $sale_draft_item_instance->quantity = $item['quantity'];
             $sale_draft_item_instance->flat_quantity = $item['flat_quantity'];
             $sale_draft_item_instance->rate = $item['rate'];

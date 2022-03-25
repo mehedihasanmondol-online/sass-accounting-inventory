@@ -2158,6 +2158,6 @@ span.fancytree-title .uk-dropdown p {
 .account-head-selectize .selectize-input.items,.selectize-control.account-head-selectize {
 	min-height: 58px;
 }
-.report-form .selectize-control.double-selectize-height .selectize-input {
+.selectize-control.double-selectize-height .selectize-input {
 	min-height: 62px;
 }

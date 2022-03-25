@@ -44,6 +44,7 @@ class SaleDraftCopyItemView extends SaleDraftItem {
     {
         $this->branch_item_id = "invoice_draft_sale_items.branch_item_id";
         $this->branch_item_size_id = "invoice_draft_sale_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_draft_sale_items.branch_item_inventory_type_id";
         $this->unit_id = "invoice_draft_sale_items.unit_id";
         $this->quantity = "invoice_draft_sale_items.quantity";
         $this->rate = "invoice_draft_sale_items.rate";
@@ -65,6 +66,7 @@ class SaleItemDocumentView extends SaleDraftItem {
     {
         $this->unit_id = "invoice_draft_sale_items.unit_id";
         $this->branch_item_size_id = "invoice_draft_sale_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_draft_sale_items.branch_item_inventory_type_id";
         $this->quantity = "invoice_draft_sale_items.quantity";
         $this->branch_item_id = "invoice_draft_sale_items.branch_item_id";
         $this->flat_quantity = "invoice_draft_sale_items.flat_quantity";

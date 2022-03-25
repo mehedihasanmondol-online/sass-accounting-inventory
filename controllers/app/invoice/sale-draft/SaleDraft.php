@@ -157,6 +157,7 @@ class SaleDraft extends Sale
         foreach ($this->items as $item){
             $draft_item_instance->branch_item_id = $item['branch_item_id'];
             $draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $draft_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $draft_item_instance->quantity = $item['quantity'];
             $draft_item_instance->flat_quantity = $item['flat_quantity'];
             $draft_item_instance->rate = $item['rate'];

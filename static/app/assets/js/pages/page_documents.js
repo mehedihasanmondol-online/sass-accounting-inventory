@@ -1931,6 +1931,7 @@ altair_documents  = {
             document_data.total_labor_cost = Number(document_data.total_labor_cost);
             document_data.adjustment_discount = Number(document_data.adjustment_discount);
             document_data.currency = $scope.root.currency;
+            document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
             let $document_form_template = $('#document_edit_form_template'),
                 card_height = $document_card.height(),
                 content_height = $document_card.find('.md-card-content').innerHeight(),
