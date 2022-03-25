@@ -17,6 +17,8 @@ trait BranchItemIncrementTrait{
     public $time = "";
     public $rate = "";
     public $document_id = "";
+    public $branch_item_size_id = "";
+    public $branch_item_inventory_type_id = "";
 }
 
 class BranchItemIncrement

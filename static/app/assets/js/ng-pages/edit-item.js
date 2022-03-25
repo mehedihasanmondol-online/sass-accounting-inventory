@@ -143,6 +143,23 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                         }
                                     });
+                                    Models.custom_selectize(".inventory-type-selectize",{
+                                        onInitialize:function () {
+                                            let instance = this;
+                                            for(let inventory_type of $scope.item.inventory_types){
+                                                instance.addOption({
+                                                    label:inventory_type.inventory_type,
+                                                    value:inventory_type.id
+                                                });
+                                            }
+
+                                            if ($scope.item.inventory_types.length){
+                                                instance.setValue($scope.item.inventory_types[0].id);
+                                            }
+
+                                        }
+                                    });
+                                    
 
 
 
@@ -156,6 +173,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             let branch_item_id = $(".stock-customization [name='branch_item_id']").val();
                                             let unit_id = $(".unit-selectize").val();
                                             let size_id = $(".size-selectize").val();
+                                            let inventory_type_id = $(".inventory-type-selectize").val();
                                             let date = moment().format("YYYY-MM-DD");
                                             let other_option= {
                                                 data:{
@@ -163,6 +181,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                     quantity:quantity,
                                                     item_unit:unit_id,
                                                     item_size:size_id || 0,
+                                                    item_inventory_type:inventory_type_id || 0,
                                                     date:date,
                                                     assign:assign,
                                                     price:rate,

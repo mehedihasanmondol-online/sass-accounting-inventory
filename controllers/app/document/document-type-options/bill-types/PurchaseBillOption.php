@@ -24,7 +24,7 @@ class PurchaseBillOption
         }
         else{
             $this->add_element("stock item",27);
-            $this->add_element("size stock item",84);
+//            $this->add_element("size stock item",84);
         }
 
     }

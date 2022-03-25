@@ -14,6 +14,8 @@ class BranchItemSize
     use \App\BranchItemSize\Model\BranchItemSizeTrait;
 
     public $assigned = false;
+    public $size_name = '';
+    public $size = '';
 
     public function __construct($connection = null)
     {

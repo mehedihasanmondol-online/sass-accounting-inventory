@@ -28,6 +28,11 @@ class BranchItem
     public $item_size_name = "";
     public $branch_item_size_id = 0;
     public $size_id = 0;
+    
+    public $item_inventory_type_name = "";
+    public $branch_item_inventory_type_id = 0;
+    public $inventory_type_id = 0;
+    
 
     public $document_type_id = 6;
     public $document_type_option_id = 17;
@@ -537,11 +542,15 @@ class BranchItem
             'date' => 'required|date',
             'price' => 'required|numeric|positive_number',
             "item_size" => "required",
+            "item_inventory_type" => "required",
         ];
         $rules = array_merge($rules,$update_rules);
 
         if (!$this->settings->item_additional_fields['size']){
             unset($rules['item_size']);
+        }
+        if (!$this->manufacture){
+            unset($rules['item_inventory_type']);
         }
 
 
@@ -562,6 +571,7 @@ class BranchItem
         $this->time = $this->assistant->time->current_time_stamp();
         $this->unit_id = $_REQUEST['item_unit'] ?? $this->unit_id;
         $this->size_id = $_REQUEST['item_size'] ?? $this->size_id;
+        $this->inventory_type_id = $_REQUEST['item_inventory_type'] ?? $this->inventory_type_id;
         $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->rate = $_REQUEST['price'] ?? $this->rate;
@@ -578,12 +588,21 @@ class BranchItem
         $branch_item_size_instance->update_properties($this->item_id,$this->branch_id,$this->size_id);
         $this->branch_item_size_id = $branch_item_size_instance->branch_item_size_id;
         $this->item_size_name = $branch_item_size_instance->size_name;
+        
+        $branch_item_inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+        $branch_item_inventory_type_instance->update_properties($this->item_id,$this->branch_id,$this->inventory_type_id);
+        $this->branch_item_inventory_type_id = $branch_item_inventory_type_instance->branch_item_inventory_type_id;
+        $this->item_inventory_type_name = $branch_item_inventory_type_instance->inventory_type_name;
+        
+        
         return true;
     }
 
     public function save_increment_data(){
         $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
         $increment_instance->branch_item_id = $this->branch_item_id;
+        $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
+        $increment_instance->branch_item_size_id = $this->branch_item_size_id;
         $increment_instance->unit_id = $this->unit_id;
         $increment_instance->rate = $this->rate;
         $increment_instance->time = $this->time;
@@ -607,10 +626,38 @@ class BranchItem
             $advance_sources[] = $this->branch_item_size_id;
             $description .= ' - '.$this->item_size_name;
         }
+        if ($this->manufacture){
+            $description .= " - ".$this->item_inventory_type_name;
+            $advance_sources[] = $this->branch_item_inventory_type_id;
+        }
+
         $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),$this->flat_rate);
 
         return $accounts_manager_instance->execute();
     }
+
+    public function generate_financial_accounts(){
+        $setting_instance = $this->settings;
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->branch_id,$this->document_type_option_id);
+        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+
+        /// stock
+        $description = "Stock increment ".$this->item_name;
+        $advance_sources = array();
+        if ($item_size_field_switch){
+            $advance_sources[] = $this->branch_item_size_id;
+            $description .= ' - '.$this->item_size_name;
+        }
+        if ($this->manufacture){
+            $description .= " - ".$this->item_inventory_type_name;
+            $advance_sources[] = $this->branch_item_inventory_type_id;
+        }
+
+        $accounts_manager_instance->add_registry(58,$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources));
+
+        return $accounts_manager_instance->execute();
+    }
+
 
     public function stock_increment(){
         $debugger_instance = new Debugger();
@@ -644,6 +691,11 @@ class BranchItem
                 if (!$accounts->status){
                     $debugger_instance->merge_issues_from_other($accounts);
                 }
+                $accounts = $this->generate_financial_accounts();
+                if (!$accounts->status){
+                    $debugger_instance->merge_issues_from_other($accounts);
+                }
+
                 $this->save_increment_data();
 
                 if (!$debugger_instance->issue_found()){

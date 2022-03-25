@@ -241,6 +241,12 @@
                                                             <option value="">Size</option>
                                                         </select>
                                                     </div>
+                                                    <div ng-if="manufacture_switch" class="uk-width-medium-3-10 old-item-field" data-uk-tooltip="" title="Inventory type">
+                                                        <select type="text" class="inventory-type-selectize" name="branch_item_inventory_type_id" >
+                                                            <option value="">Inventory type</option>
+                                                        </select>
+                                                    </div>
+
 
                                                     <div class="uk-width-medium-2-10 ((item_additional_fields.size | if : 'uk-hidden'))" data-uk-tooltip="" title="Item unit">
                                                         <select type="text" class="unit-selectize" name="unit_id" >

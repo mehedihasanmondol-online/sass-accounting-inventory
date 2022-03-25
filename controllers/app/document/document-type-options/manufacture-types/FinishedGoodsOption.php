@@ -20,8 +20,8 @@ class FinishedGoodsOption
             $this->add_element("Raw materials stock",51);
             $this->add_element("Finished goods stock",53);
 
-            $this->add_element("Raw materials size stock",93);
-            $this->add_element("Finished goods size stock",94);
+//            $this->add_element("Raw materials size stock",93);
+//            $this->add_element("Finished goods size stock",94);
 
 
         }

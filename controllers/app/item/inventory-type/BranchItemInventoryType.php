@@ -14,6 +14,8 @@ class BranchItemInventoryType
     use \App\BranchItemInventoryType\Model\BranchItemInventoryTypeTrait;
 
     public $assigned = false;
+    public $inventory_type_name = '';
+    public $inventory_type = '';
 
 
     public function __construct($connection = null)

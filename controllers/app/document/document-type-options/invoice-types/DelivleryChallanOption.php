@@ -21,8 +21,8 @@ class DelivleryChallanOption
             $this->add_element("stock item",7);
             $this->add_element("bonus stock item",63);
 
-            $this->add_element("size stock item",90);
-            $this->add_element("bonus size stock item",91);
+//            $this->add_element("size stock item",90);
+//            $this->add_element("bonus size stock item",91);
 
 
         }

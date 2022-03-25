@@ -111,7 +111,7 @@ class AccountsMask
         if ($business_type_instance->stock_category){
             return array(
                 (new AccountsMaskMeta("stock"))->get_meta(),
-                (new AccountsMaskMeta("size_stock"))->get_meta(),
+//                (new AccountsMaskMeta("size_stock"))->get_meta(),
             );
         }
         else{

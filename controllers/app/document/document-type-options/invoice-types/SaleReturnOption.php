@@ -22,7 +22,7 @@ class SaleReturnOption
         }
         else{
             $this->add_element("stock item",9);
-            $this->add_element("size stock item",92);
+//            $this->add_element("size stock item",92);
         }
 
     }
