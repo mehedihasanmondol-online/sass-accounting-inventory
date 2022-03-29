@@ -720,6 +720,13 @@
             return $request_instance->get_item();
         }
 
+        function manufacture_template($item_id,$barcode=false,$enroll_info=false){
+            $request_instance = new Item();
+            $request_instance->update_properties($item_id);
+            return $request_instance->get_item();
+        }
+
+
         function stock_info($item_id,$branch_id){
 
             $request_instance = new BranchItem();

@@ -1,0 +1,156 @@
+<div id="page_content_inner" ng-controller="edit_manufacture_template">
+    <form method="" class="add_manufacture_template" id="form" data-ng-submit="submit()">
+        <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+            <div class="uk-width-medium-1-1">
+                <div class="md-card user_content">
+                    <h4 class="heading_c uk-margin-bottom ">Add manufacture template </h4>
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-7-10">
+                            <div class="uk-grid" data-uk-grid-margin="">
+                                <div class="uk-width-medium-1-1 ">
+                                    <label>Job title</label>
+                                    <input class="md-input" name="template_name">
+                                </div>
+                                <div class="uk-width-medium-1-1 ">
+                                    <label>Template id</label>
+                                    <input class="md-input" name="template_id">
+                                </div>
+                            </div>
+
+                            <h3 class="">Finished goods </h3>
+
+                            <div data-dynamic-fields="finished_items_template" data-json-string='{"software_info":((software_info))}'>
+
+
+                            </div>
+
+                            <hr>
+
+                            <h3 class="">Raw materials </h3>
+                            <div data-dynamic-fields="raw_items_template" data-json-string='{"software_info":((software_info))}'>
+
+                            </div>
+                            <hr>
+
+                            <div class="uk-grid" data-uk-grid-margin="">
+                                <div class="uk-width-medium-1-2 uk-margin-large-top">
+                                    <label>Note</label>
+                                    <input type="text" name="note" class="md-input">
+                                </div>
+                                <div class="uk-width-medium-1-1 uk-margin-top"></div>
+                                <div class="uk-width-medium-1-2 uk-margin-top">
+                                    <button type="reset" class="md-btn md-btn-info">Cancel</button>
+                                    <button class="md-btn md-btn-success" data-button-name="save">Save</button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script id="finished_items_template" type="text/x-handlebars-template">
+    <div class="form_section">
+        {{#if index}}<hr class="hr">{{/if}}
+        <div class="uk-input-group">
+            <div class="uk-grid service-item" data-uk-grid-margin >
+                <div class="uk-width-medium-1-10 uk-text-center">
+                    <p class="uk-text-large">{{calc index '+' 1}}.</p>
+                </div>
+                <div class="uk-width-medium-9-10">
+                    <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                        <div class="uk-width-medium-6-10" >
+                            <select type="text" class="document-service-name item-finder " name="finish_goods_item_id[]" >
+                                <option value="">Select item</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="uk-width-medium-2-10">
+                            <label>Quantity</label>
+                            <input type="tel" class="md-input" name="finish_goods_quantity[]" />
+                        </div>
+
+                        {{#if software_info.item_additional_fields.size}}
+                        <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                            <select type="text" class="document-service-size" name="finish_goods_item_size[]" >
+                                <option value="">Size</option>
+                            </select>
+                        </div>
+                        {{/if}}
+
+                        <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                            <select type="text" class="document-service-unit" name="finish_goods_item_unit[]" >
+                                <option value="">Unit</option>
+                            </select>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <span class="uk-input-group-addon">
+                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+            </span>
+        </div>
+    </div>
+</script>
+<script id="raw_items_template" type="text/x-handlebars-template">
+    <div class="form_section">
+        {{#if index}}<hr class="hr">{{/if}}
+        <div class="uk-input-group">
+            <div class="uk-grid service-item" data-uk-grid-margin >
+                <div class="uk-width-medium-1-10 uk-text-center">
+                    <p class="uk-text-large">{{calc index '+' 1}}.</p>
+                </div>
+                <div class="uk-width-medium-9-10">
+                    <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                        <div class="uk-width-medium-6-10" >
+                            <select type="text" class="document-service-name item-finder " name="raw_material_item_id[]" >
+                                <option value="">Select item</option>
+
+                            </select>
+
+                            <input type="hidden" class="md-input" name="raw_material_rate[]" value="1">
+                        </div>
+
+                        <div class="uk-width-medium-2-10">
+                            <label>Quantity</label>
+                            <input type="tel" class="md-input" name="raw_material_quantity[]" />
+                        </div>
+
+                        {{#if software_info.item_additional_fields.size}}
+                        <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
+                            <select type="text" class="document-service-size" name="raw_material_item_size[]" >
+                                <option value="">Size</option>
+                            </select>
+                        </div>
+                        {{/if}}
+
+                        <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                            <select type="text" class="document-service-unit" name="raw_material_item_unit[]" >
+                                <option value="">Unit</option>
+                            </select>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <span class="uk-input-group-addon">
+                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+            </span>
+        </div>
+    </div>
+</script>

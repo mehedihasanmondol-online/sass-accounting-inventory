@@ -45,6 +45,7 @@ class ManufactureTemplateSchema implements \ModelInterface {
 class ManufactureTemplateView extends ManufactureTemplate {
     public function __construct()
     {
+        $this->id = "manufacture_templates.id";
         $this->job_title = "manufacture_templates.job_title";
         $this->template_id = "manufacture_templates.template_id";
         $this->pipeline_processing = "manufacture_templates.pipeline_processing";

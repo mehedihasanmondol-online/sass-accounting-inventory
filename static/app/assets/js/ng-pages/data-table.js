@@ -210,19 +210,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.page_title = "Manufacture templates";
                             $scope.collection_name = "manufacture_templates";
                             $scope.columnDefs = [
-                                // {
-                                //     targets:-1,
-                                //     render:function (data) {
-                                //         let id_type = Models.id_type_name(data.user_id,$rootScope);
-                                //         data.user_type = id_type;
-                                //         let html = $(".customer-vendor-action").html();
-                                //         let logged_user_type = Models.logged_user_type($rootScope);
-                                //         data.logged_user_type = logged_user_type;
-                                //         let template = Handlebars.compile(html)(data);
-                                //         return template;
-                                //     },
-                                //     orderable:false
-                                // }
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".manufacture-template-action").html();
+                                        return Handlebars.compile(html)(data);
+                                    },
+                                    orderable:false
+                                }
                             ];
 
                             $scope.table_columns_format = [
