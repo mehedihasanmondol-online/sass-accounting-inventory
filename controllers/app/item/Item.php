@@ -436,14 +436,14 @@ class Item
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
 
-        $item_ids = array();
+        $search_item_ids = array();
         foreach ($debugger->data as $item) {
-            $item_ids[] = $item['item_id'];
+            $search_item_ids[] = $item['item_id'];
 
         }
 
         if ($this->item_additional_fields['parts_number']) {
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($search_item_ids);
             foreach ($debugger->data as $index => $item) {
 
                 $part_number_names = array();
@@ -465,17 +465,17 @@ class Item
         $items_sizes = array();
         if ($this->item_additional_fields['size']) {
             $size_instance = new ItemSize($this->assistant->crud->connection);
-            $items_sizes = $size_instance->get_multiple_item_sizes($item_ids);
+            $items_sizes = $size_instance->get_multiple_item_sizes($search_item_ids);
         }
 
         $items_inventory_types = array();
         if ($this->manufacture) {
             $inventory_type_instance = new ItemInventoryType($this->assistant->crud->connection);
-            $items_inventory_types = $inventory_type_instance->get_multiple_item_inventory_types($item_ids);
+            $items_inventory_types = $inventory_type_instance->get_multiple_item_inventory_types($search_item_ids);
         }
 
         if ($this->item_additional_fields['size']) {
-            foreach ($item_ids as $index => $item_id) {
+            foreach ($search_item_ids as $index => $item_id) {
                 $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
                     "item_id" => $item_id
                 ), true);
@@ -483,7 +483,7 @@ class Item
         }
 
         if ($this->manufacture) {
-            foreach ($item_ids as $index => $item_id) {
+            foreach ($search_item_ids as $index => $item_id) {
                 $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types, array(
                     "item_id" => $item_id
                 ), true);

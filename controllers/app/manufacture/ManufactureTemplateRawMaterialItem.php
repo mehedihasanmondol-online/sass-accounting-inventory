@@ -36,7 +36,7 @@ class ManufactureTemplateRawMaterialItem
     }
 
     public function remove_manufacture_template_raw_materials($template_row_id){
-        return $this->assistant->crud->deleter("invoice_manufacture_template_raw_materials","where template_row_id = :template_row_id",array(
+        return $this->assistant->crud->deleter("manufacture_template_raw_materials","where template_row_id = :template_row_id",array(
             ":template_row_id" => $template_row_id
         ));
     }

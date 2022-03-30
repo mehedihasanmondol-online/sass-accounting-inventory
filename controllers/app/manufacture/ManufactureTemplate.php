@@ -32,6 +32,41 @@ class ManufactureTemplate
 
     }
 
+    public function update_properties($id,$items=false){
+        $columns = $this->assistant->crud->columns_by_model(new \App\ManufactureTemplate\Model\ManufactureTemplateView());
+        $sql = "
+        where manufacture_templates.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("manufacture_templates",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($items){
+            $this->raw_materials = (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials($this->id);
+            $this->finish_goods = (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods($this->id);
+
+            foreach ($this->raw_materials as $index => $item){
+                $this->raw_materials[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            }
+            foreach ($this->finish_goods as $index => $item){
+                $this->finish_goods[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            }
+        }
+        $this->template_row_id = $id;
+
+        return true;
+
+    }
+
+    public function get_template(){
+      return $this->assistant->crud->object_vars_by_model(new \App\ManufactureTemplate\Model\ManufactureTemplatePropertyView(),$this);
+
+    }
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("manufacture_templates");
@@ -213,6 +248,10 @@ class ManufactureTemplate
             $this->form_data_collection();
             $this->form_item_data_collection();
 
+            if($this->is_template_id_exist()){
+                $debugger_instance->add_message('Template id exist');
+            }
+
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
@@ -225,7 +264,7 @@ class ManufactureTemplate
                 $this->create();
                 $this->template_row_id = $this->assistant->crud->last_insert_id();
 
-                //save draft items information
+                //save items
                 $this->save_items();
 
                 $debugger_instance->add_property("template_row_id",$this->template_row_id);
@@ -245,6 +284,87 @@ class ManufactureTemplate
         return $debugger_instance;
     }
 
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে item_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['id'] ?? $this->id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+            $this->form_item_data_collection();
+
+            if($this->is_template_id_exist()){
+                $debugger_instance->add_message('Template id exist');
+            }
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                //update template
+                $sql = "where id = :id ";
+                $this->assistant->crud->modifier("manufacture_templates",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":id" => $this->id
+                    )
+                ));
+
+                ///remove before raw material,finish goods
+                $this->remove_before_items();
+
+                //save items
+                $this->save_items();
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message('Manufacture Template updated');
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+    public function is_template_id_exist(){
+        if (!$this->template_id){
+            return false;
+        }
+        $sql = " where template_id = :template_id and active != :active ";
+
+        $sql_data = array(
+            ":template_id" => $this->template_id,
+            ":active" => 2,
+        );
+
+        /// editable is true code will be with not self item id
+        if ($this->id){
+            $sql .= " and id != :id";
+            $sql_data[":id"] = $this->id;
+        }
+        return $this->assistant->crud->retriever("manufacture_templates","id",$sql,$sql_data,false);
+
+    }
 
 
 }

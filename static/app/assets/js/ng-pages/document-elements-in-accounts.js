@@ -7,7 +7,6 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
 
                // get settings model
                Models.request_sender($http,"get","get_document_element_maps",function (maps) {
-                   console.log(maps)
                    Models.request_sender($http,"get",'settings_business_category',function (business_type_response) {
                        Models.get_document_types($http,$rootScope,function (document_types) {
                            $scope.document_types = document_types;

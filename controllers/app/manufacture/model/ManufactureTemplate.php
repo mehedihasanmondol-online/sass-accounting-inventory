@@ -56,3 +56,9 @@ class ManufactureTemplateView extends ManufactureTemplate {
     }
 }
 
+class ManufactureTemplatePropertyView extends ManufactureTemplateView {
+    public $raw_materials = true;
+    public $finish_goods = true;
+
+
+}

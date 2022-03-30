@@ -180,6 +180,7 @@ var urls = {
     app_activation:{"url":"/app-activation","page":"app-activation"},
     manufacture_template:{"url":"/manufacture-template","page":"manufacture-template"},
     add_manufacture_template:{"url":"/add-manufacture-template","page":"add-manufacture-template"},
+    edit_manufacture_template:{"url":"/edit-manufacture-template/:id","page":"edit-manufacture-template"},
 
 
 

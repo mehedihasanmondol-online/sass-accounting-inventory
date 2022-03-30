@@ -1,5 +1,6 @@
 // Add manufacture template
 app.register.controller("edit_manufacture_template",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    $scope.template_id = $routeParams.id;
     Models.get_basic_info($http,$rootScope,function () {
         $scope.software_info = Models.software_info($rootScope);
         $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
@@ -12,8 +13,41 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                 $scope.$applyAsync(function () {
 
                     Models.request_sender($http,"get","manufacture_template",function (template_info) {
+                        $scope.template = template_info;
+                        $timeout(function () {
+                            $("[data-dynamic-fields]").each(function () {
+                                let wraper = $(this);
+                                let template_type = wraper.attr('data-dynamic-fields');
+                                let template = $("#"+template_type).html() || '';
 
-                    });
+
+                                let items = template_type === 'raw_items_template' ? $scope.template.raw_materials : $scope.template.finish_goods;
+
+                                let i = 0;
+                                for (let item of items){
+                                    let output = Models.compiler(template,Object.assign({
+                                        template_type,
+                                        index:i,
+                                        software_info:$scope.software_info,
+                                        delete_button:items.length - 1 !== i,
+
+                                    },item));
+                                    wraper.append(output);
+                                    i++;
+                                }
+
+                                wraper.attr('dynamic-fields-counter',i);
+
+                                altair_forms.dynamic_fields($(this).closest(".items-parent"),null,items.length,function (element) {
+                                    $scope.line_initialize();
+                                });
+
+                            });
+
+
+                            Models.init_requirement();
+                        });
+                    },["'"+$scope.template_id+"'"]);
 
                     $scope.line_initialize = function(){
                         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
@@ -33,6 +67,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
 
+                                console.log(Models.software_setting_by_key('item_additional_fields',$rootScope));
                                 if (this_unit_selecter){
                                     if (item_info !== undefined){
                                         Models.item_sizes($http,item_info,function (sizes) {
@@ -96,10 +131,8 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                             }
                         });
                     };
-                    altair_forms.dynamic_fields(null,null,0,function (element) {
-                        $scope.line_initialize();
-                        Models.init_requirement();
-                    });
+
+
                 });
             });
         });
@@ -109,9 +142,13 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
 
     $scope.submit = function () {
         let other_data = {
-            form_name:".add_manufacture_template",
+            form_name:".edit_manufacture_template",
+            data:{
+                id:$scope.template.id
+            }
         };
-        Models.request_sender($http,'post',"add_manufacture_template",function (data) {
+
+        Models.request_sender($http,'update',"edit_manufacture_template",function (data) {
             if (data.status){
                 let url = "/manufacture-templates";
                 Models.add_action(data,$location,url);

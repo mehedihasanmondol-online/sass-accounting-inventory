@@ -36,7 +36,7 @@ class ManufactureTemplateFinishGoodsItem
     }
 
     public function remove_manufacture_template_finish_goods($template_row_id){
-        return $this->assistant->crud->deleter("invoice_manufacture_template_finish_goods","where template_row_id = :template_row_id",array(
+        return $this->assistant->crud->deleter("manufacture_template_finish_goods","where template_row_id = :template_row_id",array(
             ":template_row_id" => $template_row_id
         ));
     }
