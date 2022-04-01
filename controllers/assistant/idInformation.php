@@ -186,8 +186,6 @@ class IdInformation
             "stock_out_recognition" => "STORN",
             "damage_out" => "DO",
             "show_room" => "SOR",
-
-
             "customer_controller" => "CC",
             "customer_order" => "CO",
             "wallet_recharge" => "WR",

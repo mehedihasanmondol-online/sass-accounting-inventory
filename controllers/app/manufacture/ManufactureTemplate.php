@@ -67,6 +67,37 @@ class ManufactureTemplate
 
     }
 
+    public function estimate_templates($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+
+        $sql = " 
+         where manufacture_templates.active = :active and 
+        (
+        manufacture_templates.job_title like :job_title or 
+        manufacture_templates.template_id like :template_id 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":job_title" => "%".$search_keyword."%",
+            ":template_id" => "%".$search_keyword."%",
+        );
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\ManufactureTemplate\Model\ManufactureTemplateSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("manufacture_templates",$columns,$sql,$sql_data,true);
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", 1);
+        return $debugger;
+    }
+
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $data_table = new DataTable("manufacture_templates");

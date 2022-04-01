@@ -42,7 +42,7 @@ class ItemStockType
 
         $data = array();
 
-        if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$this->types)){
+        if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$this->types) and $setting_instance->is_manufacture_switch_on()){
             foreach ($this->types as $stock_type_item){
                 $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
 

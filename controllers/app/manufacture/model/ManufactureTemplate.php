@@ -56,6 +56,16 @@ class ManufactureTemplateView extends ManufactureTemplate {
     }
 }
 
+class ManufactureTemplateSelectizeView extends ManufactureTemplate {
+    public function __construct()
+    {
+        $this->id = "manufacture_templates.id";
+        $this->job_title = "manufacture_templates.job_title";
+        $this->template_id = "manufacture_templates.template_id";
+
+    }
+}
+
 class ManufactureTemplatePropertyView extends ManufactureTemplateView {
     public $raw_materials = true;
     public $finish_goods = true;

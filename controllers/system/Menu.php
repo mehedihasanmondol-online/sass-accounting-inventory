@@ -893,32 +893,64 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-//            array(
-//                "id" => 179,
-//                "menu_name" => "Manufacture",
-//                "parent_id" => 0,
-//                "link" => "#",
-//                "icon" => "<i class='material-icons'>storefront</i>",
-//                "active" => 1,
-//                "menu_type" => "multiple",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 180,
-//                "menu_name" => "Template",
-//                "parent_id" => 179,
-//                "link" => "manufacture-template",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 179,
+                "menu_name" => "Manufacture",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>storefront</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 180,
+                "menu_name" => "Template",
+                "parent_id" => 179,
+                "link" => "manufacture-templates",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 184,
+                "menu_name" => "Finish goods",
+                "parent_id" => 179,
+                "link" => "manufacture/finish_goods",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 185,
+                "menu_name" => "Pipeline",
+                "parent_id" => 179,
+                "link" => "manufacture/pipeline",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+
 
 
 
@@ -1270,6 +1302,15 @@ class Menu
 
 
         }
+
+        /// manufacture template remove if documents off
+        if (!$setting_instance->is_manufacture_switch_on()){
+            $index = $array_instance->index_number_in_array($list,"link","manufacture-templates");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
         if (!$setting_instance->pos){
             $index = $array_instance->index_number_in_array($list,"link","pos");
             if (strlen($index)){

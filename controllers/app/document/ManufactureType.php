@@ -13,7 +13,8 @@ class ManufactureType implements DocumentTypeMeta
     {
         $this->set_document_meta("Manufacture",4,"manufacture");
 
-        $this->add_document_option("Finished goods",14,"finished_goods",( new FinishedGoodsOption())->options);
+        $this->add_document_option("Finish goods",14,"finish_goods",( new FinishedGoodsOption())->options);
+        $this->add_document_option("Pipeline",40,"pipeline",(new PipeLineOption())->options);
     }
 
     function set_document_meta($name, $id,$label)

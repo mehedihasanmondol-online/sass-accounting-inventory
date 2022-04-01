@@ -350,6 +350,166 @@ Models.item_inventory_types = function($http,item_info,call_back){
         call_back([]);
     }
 };
+Models.manufacture_template_finder = function ($http,$rootScope,options = {}) {
+    let current_instance;
+    let default_options = {
+        key_name:"manufacture_template",
+        element:".manufacture-template-selectize",
+        onChange:function () {
+
+        },
+        onInitialize:function () {
+
+        },
+        search:function(that,keyword,call_back=function () {},default_user_id=null) {
+            search(that,keyword,call_back,default_user_id)
+        },
+        onSearch:function () {
+
+        },
+        get_instance:function () {
+            return current_instance;
+        },
+        addOptions:function (instance,options) {
+            for (let item of options){
+                item.label = item.job_title;
+                item.value = item.id;
+                instance.addOption(item);
+
+            }
+
+        }
+    };
+    Object.assign(default_options,options);
+    if ($rootScope[default_options.key_name] === undefined){
+        $rootScope[default_options.key_name] = {
+            items:[],
+            skip:[]
+        };
+    }
+
+    function search(that,keyword,call_back=function () {},default_user_id=null){
+        let skip = 0;
+        let key_data = $rootScope[default_options.key_name];
+        let skip_data = key_data.skip;
+        let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+        if (keyword_index !== -1){
+            skip = skip_data[keyword_index].amount;
+        }
+
+        let other = {
+            data:{}
+        };
+
+        Models.request_sender($http,"get","estimate_manufacture_templates",function (response) {
+            if (response.data !== undefined){
+                let key_data = $rootScope[default_options.key_name];
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
+                }
+
+
+                key_data.items = key_data.items.concat(response.data);
+
+                default_options.addOptions(that,response.data);
+
+
+                if (response.limit_action && keyword.length){
+                    that.refreshOptions();
+                }
+
+
+                call_back(keyword,default_user_id,response.data);
+
+            }
+        },["'"+keyword+"'",skip],other);
+    }
+
+    Models.custom_selectize(default_options.element,{
+        searchField:["label","job_title",'template_id'],
+        onChange:function(value){
+            default_options.onChange(value,this);
+            Models.selectize_height_reinitialized(this);
+        },
+        onInitialize:function () {
+            let that = this;
+            current_instance = that;
+            let default_value = $(that.$input).attr("data-default-value");
+            let items  = $rootScope[default_options.key_name].items;
+
+            if (!items.length){
+                if (default_value !== undefined){
+                    search(that,"",function () {
+                        that.setValue(default_value);
+                        default_options.onInitialize(that,default_options);
+                    },default_value);
+                }
+                else{
+                    search(that,"",function () {
+                        default_options.onInitialize(that,default_options);
+                    });
+                }
+
+            }
+            else{
+                default_options.addOptions(that,items);
+
+                that.setValue(default_value);
+                default_options.onInitialize(that,default_options);
+            }
+
+            $(that.$wrapper).on("keyup","input",function (e) {
+                let keyCode = e.keyCode || e.which;
+                if ($(this).val() !== ''){
+                    if (e.ctrlKey && keyCode === 32) {
+                        e.preventDefault();
+                        search(that,$(this).val());
+                        // Ctrl+Space pressed
+                        return false;
+                    }
+                }
+
+            });
+
+        },
+        onType:function (value) {
+            let that = this;
+            if (!that.currentResults.total){
+                search(that,value,function (keyword,default_user_id) {
+                    default_options.onSearch(keyword,default_user_id);
+                });
+
+            }
+
+        },
+        render: {
+            option: function(data, escape) {
+                let template = '<div class="option">';
+
+                template += escape(data.label);
+                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.template_id) + ''+'</span>';
+                template += '</div>';
+                return template;
+
+            },
+            item: function(data, escape) {
+                let template = '<div class="item">';
+                template += escape(data.label);
+                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.template_id) + ''+'</span>';
+                template += '</div>';
+                return template;
+            }
+        },
+    });
+    return default_options;
+};
 
 Models.receipt_item_finder = function ($http,$rootScope,options = {}) {
     let default_options = {

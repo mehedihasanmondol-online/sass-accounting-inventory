@@ -249,6 +249,20 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/earning-transfer.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "manufacture",
+                                        option:"finish_goods",
+                                        resource_url:'templates/app/pages/parts/manufacture.html',
+                                        add_button:true,
+                                    },
+                                    {
+                                        type: "manufacture",
+                                        option:"pipeline",
+                                        resource_url:'templates/app/pages/parts/manufacture.html',
+                                        add_button:false,
+                                    },
+
+
 
 
 
@@ -270,7 +284,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.default_document_sub_type = "sms_recharge";
                                 }
                                 else if ($scope.doc_type === "manufacture"){
-                                    $scope.default_document_sub_type = "materials_and_finished_goods";
+                                    $scope.default_document_sub_type = "finish_goods";
                                 }
                                 else if ($scope.doc_type === "recognition"){
                                     // $scope.default_document_sub_type = "sale_recognition";

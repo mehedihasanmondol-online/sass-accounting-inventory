@@ -584,6 +584,15 @@
 
         }
 
+        function estimate_manufacture_templates($keyword,$skip=0){
+            $request_instance = new ManufactureTemplate();
+            return $request_instance->estimate_templates(array(
+                "search_keyword" => $keyword,
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function estimate_customer_vendors($keyword,$skip=0,$user_type=null){
             $result = array();
             if ($user_type == "customer"){

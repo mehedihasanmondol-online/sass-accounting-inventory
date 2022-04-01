@@ -98,12 +98,12 @@ class DocumentType
                             $this->document_types[] = $document_type;
                         }
                     }
-//                    elseif ($document_key == "manufacture"){
-//                        $document_type = $this->document_type_by_switch($value,(new ManufactureType())->get_meta());
-//                        if ($document_type){
-//                            $this->document_types[] = $document_type;
-//                        }
-//                    }
+                    elseif ($document_key == "manufacture"){
+                        $document_type = $this->document_type_by_switch($value,(new ManufactureType())->get_meta());
+                        if ($document_type){
+                            $this->document_types[] = $document_type;
+                        }
+                    }
 
 
                 }
