@@ -270,7 +270,12 @@
             return $request_instance->edit()->conclusion();
         }
         function edit_finish_goods(){
-            $request_instance = new FinishGoods();
+            if ($_REQUEST['type_option'] == 'pipeline'){
+                $request_instance = new PipeLine();
+            }
+            else{
+                $request_instance = new FinishGoods();
+            }
             return $request_instance->edit()->conclusion();
         }
 

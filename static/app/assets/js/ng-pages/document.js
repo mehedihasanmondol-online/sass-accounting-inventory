@@ -1297,7 +1297,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                Models.request_sender($http,"post","add_manufacture_finish_goods",function (data) {
+                                                let function_name = "add_manufacture_finish_goods";
+                                                if (button_name === 'save_pipeline'){
+                                                    function_name = "add_manufacture_pipeline";
+                                                }
+
+                                                Models.request_sender($http,"post",function_name,function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");
@@ -1885,7 +1890,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                         /// end damage out condition
                                         /// edit manufacture out
-                                        else if ($scope.document_sub_type === "finish_goods"){
+                                        else if ($scope.document_sub_type === "finish_goods" || $scope.document_sub_type === "pipeline"){
                                             let document_info = $("#document_edit_form").data();
                                             let other = {
                                                 form_name:$(this).closest("form"),

@@ -38,15 +38,15 @@ class FinishGoodsSchema implements \ModelInterface {
 }
 
 class FinishGoodsView extends FinishGoods {
-    public function __construct()
+    public function __construct($table_name="manufacture_finish_goods")
     {
-        $this->document_id = "manufacture_finish_goods.document_id";
+        $this->document_id = "$table_name.document_id";
 
-        $this->raw_material_grand_total = "manufacture_finish_goods.raw_material_grand_total";
-        $this->issue_date = "manufacture_finish_goods.issue_date";
-        $this->memo_number = "manufacture_finish_goods.memo_number";
-        $this->finish_goods_grand_total = "manufacture_finish_goods.finish_goods_grand_total";
-        $this->note = "manufacture_finish_goods.note";
+        $this->raw_material_grand_total = "$table_name.raw_material_grand_total";
+        $this->issue_date = "$table_name.issue_date";
+        $this->memo_number = "$table_name.memo_number";
+        $this->finish_goods_grand_total = "$table_name.finish_goods_grand_total";
+        $this->note = "$table_name.note";
 
 
     }
@@ -72,9 +72,9 @@ class FinishGoodsDocumentView extends FinishGoodsView {
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
 
 
-    public function __construct()
+    public function __construct($table_name="manufacture_finish_goods")
     {
-        parent::__construct();
+        parent::__construct($table_name);
     }
 }
 
@@ -102,9 +102,9 @@ class FinishGoodsBasicView extends FinishGoods {
     public $check_status = "documents.check_status";
     public $payment_status = "documents.payment_status";
     public $type_option = "documents.type_option";
-    public function __construct()
+    public function __construct($table_name="manufacture_finish_goods")
     {
-        $this->document_id = "manufacture_finish_goods.document_id";
-        $this->memo_number = "manufacture_finish_goods.memo_number";
+        $this->document_id = "$table_name.document_id";
+        $this->memo_number = "$table_name.memo_number";
     }
 }

@@ -47,14 +47,14 @@ class FinishGoods
     }
 
     public function update_properties($document_id){
-        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsView());
+        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsView($this->table_name));
         $sql = "
-        where manufacture_finish_goods.document_id = :document_id";
+        where $this->table_name.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
 
-        $result = $this->assistant->crud->retriever("manufacture_finish_goods",$columns,$sql,$data);
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
@@ -64,7 +64,7 @@ class FinishGoods
     }
 
     public function get_finish_goods(){
-        return $this->assistant->crud->object_vars_by_model(new \App\FinishGoods\Model\FinishGoodsView(),$this);
+        return $this->assistant->crud->object_vars_by_model(new \App\FinishGoods\Model\FinishGoodsView($this->table_name),$this);
     }
 
     public function get_activities($document_id){
@@ -75,19 +75,19 @@ class FinishGoods
 
 
     public function get_finish_goods_document($document_id){
-        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsDocumentView());
-        $sql = " left join documents on documents.document_id = manufacture_finish_goods.document_id 
+        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsDocumentView($this->table_name));
+        $sql = " left join documents on documents.document_id = $this->table_name.document_id 
         left join branches on branches.branch_id = documents.branch_id 
-        left join checked_documents on checked_documents.document_id = manufacture_finish_goods.document_id 
-        where manufacture_finish_goods.document_id = :document_id";
+        left join checked_documents on checked_documents.document_id = $this->table_name.document_id 
+        where $this->table_name.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
         );
 
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
-        $finish_goods_document = new \App\FinishGoods\Model\FinishGoodsDocumentView();
+        $finish_goods_document = new \App\FinishGoods\Model\FinishGoodsDocumentView($this->table_name);
 
-        foreach ($this->assistant->crud->retriever("manufacture_finish_goods",$columns,$sql,$data) as $key => $value){
+        foreach ($this->assistant->crud->retriever($this->table_name,$columns,$sql,$data) as $key => $value){
             $finish_goods_document->$key = $value;
         }
         $finish_goods_document->finish_goods_grand_total = $this->assistant->number->amount($finish_goods_document->finish_goods_grand_total);
@@ -100,6 +100,9 @@ class FinishGoods
         $manufacture_instance = new ManufactureType();
         $finish_goods_item_instance = new FinishGoodsItem($this->assistant->crud->connection);
         $raw_material_item_instance = new FinishGoodsRawMaterialItem($this->assistant->crud->connection);
+        if ($this->document_type_option_id == 40){
+            $raw_material_item_instance = new PipeLineRawMaterialItem($this->assistant->crud->connection);
+        }
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($manufacture_instance->options,array(
             "id" => $this->document_type_option_id ///
@@ -162,9 +165,9 @@ class FinishGoods
             $multiple_result = false;
         }
 
-        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsBasicView());
+        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoods\Model\FinishGoodsBasicView($this->table_name));
 
-        $sql = "left join documents on documents.document_id = manufacture_finish_goods.document_id 
+        $sql = "left join documents on documents.document_id = $this->table_name.document_id 
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         where documents.active != :delete  ";
 
@@ -172,7 +175,7 @@ class FinishGoods
             ":delete" => 2,
         );
         if ($document_id){
-            $sql .= ' and manufacture_finish_goods.document_id = :document_id ';
+            $sql .= " and $this->table_name.document_id = :document_id ";
             $data[':document_id'] = $document_id;
         }
         if (!$document_id){
@@ -183,7 +186,7 @@ class FinishGoods
         if ($search_keyword){
             $sql .= " and 
             ( 
-            manufacture_finish_goods.memo_number like :memo_keyword or 
+            $this->table_name.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
             )
@@ -197,9 +200,9 @@ class FinishGoods
 
 
         if ($limit and !$document_id){
-            $sql .= " order by manufacture_finish_goods.id desc limit $skip,$limit ";
+            $sql .= " order by $this->table_name.id desc limit $skip,$limit ";
         }
-        $debugger->data = $this->assistant->crud->retriever("manufacture_finish_goods",$columns,$sql,$data,$multiple_result);
+        $debugger->data = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,$multiple_result);
 
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
@@ -223,7 +226,7 @@ class FinishGoods
 
     public function create(){
         //save manufacture finish_goods
-        $this->assistant->crud->creator("manufacture_finish_goods",$this->assistant->crud->prepare_insert_data($this->model,$this));
+        $this->assistant->crud->creator($this->table_name,$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
 
@@ -513,6 +516,12 @@ class FinishGoods
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+        $finish_goods_document_element_id = 52;
+        $raw_material_document_element_id = 50;
+        if ($this->document_type_option_id == 40){
+            $finish_goods_document_element_id = 107;
+            $raw_material_document_element_id = 106;
+        }
         foreach ($this->finish_goods_items as $item){
             $advance_sources = array();
             // item account entry
@@ -526,7 +535,7 @@ class FinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(52,$this->receiver_id,$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry($finish_goods_document_element_id,$this->receiver_id,$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
 
         }
         foreach ($this->raw_material_items as $item){
@@ -542,7 +551,7 @@ class FinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(50,$this->receiver_id,$item['line_total'],"Raw material item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry($raw_material_document_element_id,$this->receiver_id,$item['line_total'],"Raw material item ".$description,join(',',$advance_sources));
 
         }
 
@@ -556,6 +565,13 @@ class FinishGoods
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
+        $finish_goods_document_element_id = 53;
+        $raw_material_document_element_id = 51;
+        if ($this->document_type_option_id == 40){
+            $finish_goods_document_element_id = 109;
+            $raw_material_document_element_id = 108;
+        }
+
         foreach ($this->finish_goods_items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -569,8 +585,9 @@ class FinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(53,$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry($finish_goods_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
+
         foreach ($this->raw_material_items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -584,7 +601,7 @@ class FinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
 
-            $accounts_manager_instance->add_registry(51,$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry($raw_material_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
 
 
@@ -610,6 +627,9 @@ class FinishGoods
         }
 
         $raw_material_item_instance = new FinishGoodsRawMaterialItem($this->assistant->crud->connection);
+        if ($this->document_type_option_id == 40){
+            $raw_material_item_instance = new PipeLineRawMaterialItem($this->assistant->crud->connection);
+        }
         $raw_material_item_instance->document_id = $this->document_id;
         foreach ($this->raw_material_items as $item){
             $raw_material_item_instance->branch_item_id = $item['branch_item_id'];
@@ -738,7 +758,7 @@ class FinishGoods
 
 
     public function edit_basic(){
-        return $this->assistant->crud->modifier("manufacture_finish_goods","where document_id = :document_id",array(
+        return $this->assistant->crud->modifier($this->table_name,"where document_id = :document_id",array(
             "updates" => array(
                 "note" => $this->note,
                 "memo_number" => $this->memo_number
