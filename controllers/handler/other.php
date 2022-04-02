@@ -760,7 +760,9 @@ class other{
 
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
             "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
-            "manufactures","manufacture_items","payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
+
+            "manufacture_finish_goods","manufacture_finish_goods_items","manufacture_finish_goods_raw_material_items","manufacture_pipeline_raw_material_items",
+            "payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
             "sms_recharges","sms_reports","transfer_earnings","user_sales_records"
         );
         foreach ($clear_tables as $table_name){
@@ -1335,6 +1337,11 @@ class other{
             $request_instance = new EarningTransfer();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "finish_goods" and $document_type == "manufacture"){
+            $request_instance = new FinishGoods();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
 
         return $result;

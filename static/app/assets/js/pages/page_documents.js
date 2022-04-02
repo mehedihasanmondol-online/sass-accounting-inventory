@@ -1169,7 +1169,7 @@ altair_documents  = {
         append_service($("#document_form_append_service_btn"));
         append_service($("#document_form_raw_material_append_service_btn"));
 
-        $('#document_form_append_service_btn').on('click', function (e) {
+        $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn').on('click', function (e) {
             e.stopImmediatePropagation();
             e.preventDefault();
             // append service to invoice form

@@ -440,6 +440,11 @@
                         $request_instance = new EarningTransfer();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "manufacture" and $document_type_option == "finish_goods"){
+                        $request_instance = new FinishGoods();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
                 }
 
 
@@ -866,8 +871,11 @@
                 $request_instance = new EarningTransfer();
                 $result = $request_instance->get_earning_transfer_document($document_id);
             }
+            elseif ($document_type_option == "finish_goods" and $document_type == "manufacture"){
 
-
+                $request_instance = new FinishGoods();
+                $result = $request_instance->get_finish_goods_document($document_id);
+            }
 
 
 

@@ -452,6 +452,7 @@ class Damage
             "name" => 0,
         );
         $line_total_data['rate'] = $item['rate'];
+        $line_total_data['quantity'] = $item['quantity'];
 
         $line_total_data['line_total'] = $number_action->amount($line_total_data['rate'] * $line_total_data['quantity']);
 

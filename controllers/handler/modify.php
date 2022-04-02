@@ -269,6 +269,10 @@
             $request_instance = new Damage();
             return $request_instance->edit()->conclusion();
         }
+        function edit_finish_goods(){
+            $request_instance = new FinishGoods();
+            return $request_instance->edit()->conclusion();
+        }
 
 
         function edit_invoice_bill_return(){

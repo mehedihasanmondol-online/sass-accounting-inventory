@@ -1279,10 +1279,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
 
                                         }
-                                        /// end recognition condition
+                                        /// end damage out condition
+
 
                                         /// add manufacture
-                                        else if ($scope.document_sub_type === "materials_and_finished_goods"){
+                                        else if ($scope.document_sub_type === "finish_goods"){
                                             let logged_user_type = Models.logged_user_type($rootScope);
 
                                             let other = {
@@ -1296,7 +1297,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                Models.request_sender($http,"post","add_manufacture",function (data) {
+                                                Models.request_sender($http,"post","add_manufacture_finish_goods",function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");
@@ -1883,6 +1884,33 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         }
                                         /// end damage out condition
+                                        /// edit manufacture out
+                                        else if ($scope.document_sub_type === "finish_goods"){
+                                            let document_info = $("#document_edit_form").data();
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type,
+                                                    document_id:document_info.document_id,
+                                                }
+                                            };
+
+                                            $scope.rootScope = $rootScope;
+                                            Models.request_sender($http,"update","edit_finish_goods",function (data) {
+                                                if (data.status){
+                                                    $timeout(function () {
+                                                        altair_documents.open_document($http,$scope,document_info.document_id);
+                                                    });
+
+                                                }
+                                                // console.log(data);
+
+                                            },[],other,$scope);
+
+                                        }
+                                        /// end damage out condition
+
 
                                         /// edit receipt
                                         else if ($scope.doc_type === "receipt"  || $scope.document_sub_type === "contra"){
