@@ -31,6 +31,10 @@
         function add_manufacture_finish_goods(){
             return (new FinishGoods())->add()->conclusion();
         }
+        function pipeline_save_as_finish_goods(){
+            return (new PipeLineToFinishGoods())->convert()->conclusion();
+        }
+
 
         function add_manufacture_pipeline(){
             return (new PipeLine())->add()->conclusion();

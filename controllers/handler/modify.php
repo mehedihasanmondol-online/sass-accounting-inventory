@@ -252,7 +252,7 @@
         }
 
         function edit_cash_sale_draft(){
-            $request_instance = new ManufactureTemplate();
+            $request_instance = new SaleDraft();
             return $request_instance->edit()->conclusion();
         }
 

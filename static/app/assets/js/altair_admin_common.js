@@ -1610,7 +1610,7 @@
             })
 
         },
-        card_show_hide: function(card,begin_callback,complete_callback,callback_element) {
+        card_show_hide: function(card,begin_callback,complete_callback,callback_element,form=null) {
             $(card)
                 .velocity({
                     scale: 0,
@@ -1621,13 +1621,13 @@
                     // on begin callback
                     begin: function () {
                         if (typeof begin_callback !== 'undefined') {
-                            begin_callback(callback_element);
+                            begin_callback(callback_element,form);
                         }
                     },
                     // on complete callback
                     complete: function () {
                         if (typeof complete_callback !== 'undefined') {
-                            complete_callback(callback_element);
+                            complete_callback(callback_element,form);
                         }
                     }
                 })

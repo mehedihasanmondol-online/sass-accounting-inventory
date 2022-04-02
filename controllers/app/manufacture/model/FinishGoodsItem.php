@@ -65,6 +65,8 @@ class FinishGoodsItemDocumentView extends FinishGoodsItem {
         $this->document_id = $table_name.".document_id";
         $this->quantity = $table_name.".quantity";
         $this->branch_item_id = "$table_name.branch_item_id";
+        $this->branch_item_inventory_type_id = "$table_name.branch_item_inventory_type_id";
+        $this->branch_item_size_id = "$table_name.branch_item_size_id";
         $this->flat_quantity = "$table_name.flat_quantity";
         $this->rate = "$table_name.rate";
         $this->line_total = "$table_name.line_total";

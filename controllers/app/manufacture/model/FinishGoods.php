@@ -16,6 +16,8 @@ trait FinishGoodsTrait{
     public $issue_date = "";
     public $note = "";
     public $memo_number = "";
+    public $active = "";
+    public $pipeline_to_finish_goods = "";
 }
 
 class FinishGoods
@@ -47,6 +49,8 @@ class FinishGoodsView extends FinishGoods {
         $this->memo_number = "$table_name.memo_number";
         $this->finish_goods_grand_total = "$table_name.finish_goods_grand_total";
         $this->note = "$table_name.note";
+        $this->active = "$table_name.active";
+        $this->pipeline_to_finish_goods = "$table_name.pipeline_to_finish_goods";
 
 
     }
@@ -106,5 +110,6 @@ class FinishGoodsBasicView extends FinishGoods {
     {
         $this->document_id = "$table_name.document_id";
         $this->memo_number = "$table_name.memo_number";
+        $this->active = "$table_name.active";
     }
 }

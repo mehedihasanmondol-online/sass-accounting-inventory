@@ -901,6 +901,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'PipeLine' => __DIR__ . '/../..' . '/../app/manufacture/PipeLine.php',
         'PipeLineOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/manufacture-types/PipeLineOption.php',
         'PipeLineRawMaterialItem' => __DIR__ . '/../..' . '/../app/manufacture/PipeLineRawMaterialItem.php',
+        'PipeLineToFinishGoods' => __DIR__ . '/../..' . '/../app/manufacture/PipeLineToFinishGoods.php',
         'PosOrder' => __DIR__ . '/../..' . '/../app/invoice/sale/PosOrder.php',
         'PosPrintItem' => __DIR__ . '/../..' . '/../handler/pos-print-helper.php',
         'PrimaryAccount' => __DIR__ . '/../..' . '/../app/chart-of-accounts/PrimaryAccount.php',

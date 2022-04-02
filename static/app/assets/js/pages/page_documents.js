@@ -1127,9 +1127,26 @@ altair_documents  = {
         let $rootScope = $scope.root;
         Models.manufacture_template_finder($http,$rootScope,{});
 
+        let key_name = "branch_item";
 
         let item_value_set = false;
         // append services to invoice form
+        let item_init = function () {
+            // invoice md inputs
+            if (!Models.fast_sale_mode()){
+                altair_md.inputs();
+                // invoice textarea autosize
+                altair_forms.textarea_autosize();
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+
+            }
+            altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
+
+
+
+            altair_documents.item_selectize_requirement(key_name,true,$http,$scope);
+        }
         let append_service = function(clicked_button) {
             let $invoice_services = $(clicked_button).closest('.items-area').find('#form_document_services');
 
@@ -1147,27 +1164,20 @@ altair_documents  = {
             let template = $document_form_template_services.html();
             template = Handlebars.compile(template)(context);
             let services = $invoice_services.append(template);
-            // invoice md inputs
-            if (!Models.fast_sale_mode()){
-                altair_md.inputs();
-                // invoice textarea autosize
-                altair_forms.textarea_autosize();
-                // reinitialize uikit margin
-                altair_uikit.reinitialize_grid_margin();
 
-            }
-            altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
-
-            let key_name = "branch_item";
-
-            altair_documents.item_selectize_requirement(key_name,true,$http,$scope);
-
+            item_init();
             return services;
         };
 
+        if (!edit){
+            append_service($("#document_form_append_service_btn"));
+            append_service($("#document_form_raw_material_append_service_btn"));
+        }
+        else{
+            item_init();
+        }
 
-        append_service($("#document_form_append_service_btn"));
-        append_service($("#document_form_raw_material_append_service_btn"));
+
 
         $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn').on('click', function (e) {
             e.stopImmediatePropagation();
@@ -1189,32 +1199,6 @@ altair_documents  = {
             }
 
         });
-
-
-        $('.calculate-button').on('click', function (e) {
-            e.stopImmediatePropagation();
-            invoice_calculation.calculation(true);
-        });
-
-
-        $("#faster_switch").on("change",function (e) {
-            e.stopImmediatePropagation();
-            $("#form_document_services").empty();
-            let status = $(this).prop("checked");
-            if (status){
-                let row_number = $("[name='row_number']").val();
-                for (let i = 1; i <= row_number; i++){
-                    append_service();
-                }
-
-                $(".calculate-button").removeClass("uk-hidden");
-            }
-            else{
-                append_service();
-                $(".calculate-button").addClass("uk-hidden");
-            }
-        });
-
 
     },
 
@@ -2028,9 +2012,7 @@ altair_documents  = {
     edit: function($http,$scope) {
         $rootScope = $scope.root;
         invoice_calculation = Models.invoice_bill_calculation($scope);
-        let insert_form = function(document_data) {
-            // console.log(document_data);
-
+        let insert_form = function(document_data,param_edit_form=null) {
             if ($scope.document_sub_type === "delivery_challan") {
                 /// line total customize
                 let j = 0;
@@ -2047,8 +2029,13 @@ altair_documents  = {
             document_data.adjustment_discount = Number(document_data.adjustment_discount);
             document_data.currency = $scope.root.currency;
             document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
-            let $document_form_template = $('#document_edit_form_template'),
-                card_height = $document_card.height(),
+            let $document_form_template = $('#document_edit_form_template');
+            if (param_edit_form){
+                $document_form_template = param_edit_form;
+
+            }
+
+            let card_height = $document_card.height(),
                 content_height = $document_card.find('.md-card-content').innerHeight(),
                 document_form_template_content = $document_form_template.html();
             let context = document_data;
@@ -2227,6 +2214,53 @@ altair_documents  = {
 
 
         });
+
+        $("#page_content").on('click',".convert-button", function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            let document_id = $(this).attr('data-id');
+            altair_documents.document_disable();
+
+            altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
+
+                document_data.software_info = Models.software_info($scope.root);
+
+                altair_md.card_show_hide($document_card, insert_form, function () {
+                    show_form(function () {
+                        altair_documents.document_enable();
+                        if ($scope.document_sub_type !== "transferred_bill"){
+                            Models.multiple_image_uploader().init();
+
+                        }
+
+                        //// don't joint above condition
+
+                        altair_documents.manufacture_form_requirement($scope,$http,true);
+
+
+                        if (!Models.fast_sale_mode()){
+                            Models.init_requirement();
+                        }
+                        else{
+                            altair_md.checkbox_radio();
+                            altair_forms.switches();
+                            $(".calculate-button").removeClass("uk-hidden");
+                        }
+
+                        //note
+                        Models.document_helper_suggester("note","#document_edit_form [name='note']",$scope,$http);
+
+
+                    });
+                }, document_data,$('#document_convert_form_template'));
+
+                $("[data-button-name='save_and_new']").addClass("uk-hidden");
+            });
+
+
+
+        });
+
         // show return form on fab click event
         $("#page_content").on('click',".document-return", function (e) {
             e.preventDefault();

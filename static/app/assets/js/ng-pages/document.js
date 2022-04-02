@@ -1308,7 +1308,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");
 
                                                         let new_document_data = data.data;
-                                                        $scope.rows.unshift(new_document_data);
+                                                        if (function_name === 'add_manufacture_finish_goods'){
+                                                            $scope.rows.unshift(new_document_data);
+                                                        }
+                                                        else{
+                                                            Models.notify("Saved in pipeline");
+                                                        }
+
                                                         $timeout(function () {
                                                             if (button_name === "save"){
                                                                 altair_documents.open_document($http,$scope);
@@ -1330,6 +1336,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// end manufacture condition
+
+
+
 
                                         // add sales return
                                         else if($scope.doc_type === "invoice" && $scope.document_sub_type === "return"){
@@ -1631,9 +1640,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                     altair_documents.open_document($http, $scope);
                                                                 });
                                                             }
-                                                            // else {
-                                                            //     Models.notify("Delete row item not found");
-                                                            // }
                                                         }
 
                                                     }
@@ -1892,30 +1898,68 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         /// edit manufacture out
                                         else if ($scope.document_sub_type === "finish_goods" || $scope.document_sub_type === "pipeline"){
                                             let document_info = $("#document_edit_form").data();
-                                            let other = {
-                                                form_name:$(this).closest("form"),
-                                                data:{
-                                                    type_option:$scope.document_sub_type,
-                                                    document_type:$scope.doc_type,
-                                                    document_id:document_info.document_id,
+                                            if (button_name === 'save_as_finish_goods'){
+                                                let logged_user_type = Models.logged_user_type($rootScope);
+
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:document_info.document_id,
+                                                    }
+                                                };
+
+                                                $scope.rootScope = $rootScope;
+                                                if (!document_save_process) {
+                                                    document_save_process = 1;
+                                                    Models.request_sender($http,"post",'pipeline_save_as_finish_goods',function (data) {
+                                                        document_save_process = 0;
+                                                        if (data.status){
+                                                            $scope.initial_current_date = moment().format("YYYY-MM-DD");
+                                                            let index = Models.index_number($scope.rows, "document_id", data.pipeline_document_id);
+                                                            if (index !== -1) {
+                                                                $scope.rows.splice(index, 1);
+                                                                $timeout(function () {
+                                                                    altair_documents.open_document($http, $scope);
+                                                                });
+                                                            }
+
+                                                            /// update stock by last stock updates from response data
+                                                            Models.update_stocks($rootScope,data.stock_updates);
+                                                        }
+                                                        // console.log(data);
+
+                                                    },[],other,$scope);
+
                                                 }
-                                            };
+                                            }
+                                            else{
+                                                let other = {
+                                                    form_name:$(this).closest("form"),
+                                                    data:{
+                                                        type_option:$scope.document_sub_type,
+                                                        document_type:$scope.doc_type,
+                                                        document_id:document_info.document_id,
+                                                    }
+                                                };
 
-                                            $scope.rootScope = $rootScope;
-                                            Models.request_sender($http,"update","edit_finish_goods",function (data) {
-                                                if (data.status){
-                                                    $timeout(function () {
-                                                        altair_documents.open_document($http,$scope,document_info.document_id);
-                                                    });
+                                                $scope.rootScope = $rootScope;
+                                                Models.request_sender($http,"update","edit_finish_goods",function (data) {
+                                                    if (data.status){
+                                                        $timeout(function () {
+                                                            altair_documents.open_document($http,$scope,document_info.document_id);
+                                                        });
 
-                                                }
-                                                // console.log(data);
+                                                    }
+                                                    // console.log(data);
 
-                                            },[],other,$scope);
+                                                },[],other,$scope);
+                                            }
+
 
                                         }
                                         /// end damage out condition
-
 
                                         /// edit receipt
                                         else if ($scope.doc_type === "receipt"  || $scope.document_sub_type === "contra"){
@@ -2111,7 +2155,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 });
 
                                 /// edit cancel
-                                $("#page_content").on("click",".edit-cancel-button,.delivery-challan-cancel-button,.undelivered-cancel-cancel-button",function () {
+                                $("#page_content").on("click",".edit-cancel-button,.delivery-challan-cancel-button,.undelivered-cancel-cancel-button,.add-cancel-button",function () {
                                     let document_id = $(this).attr("data-cancel-id");
                                     altair_documents.open_document($http,$scope,document_id);
                                 });

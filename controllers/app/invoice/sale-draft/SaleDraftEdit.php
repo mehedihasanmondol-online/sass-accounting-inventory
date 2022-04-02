@@ -387,7 +387,7 @@ class SaleDraftEdit
     }
 
     public function save_sale_draft_items(){
-        $sale_draft_item_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
+        $sale_draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
         foreach ($this->items as $item){
             $sale_draft_item_instance->branch_item_id = $item['branch_item_id'];
             $sale_draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];
@@ -498,7 +498,7 @@ class SaleDraftEdit
         return $coordinator_instance->remove_coordinators($this->document_id);
     }
     public function remove_before_items(){
-        $sale_draft_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
+        $sale_draft_instance = new SaleDraftItem($this->assistant->crud->connection);
         return $sale_draft_instance->remove_draft_sale_items($this->document_id);
 
     }

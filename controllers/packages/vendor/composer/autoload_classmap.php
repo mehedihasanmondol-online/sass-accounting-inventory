@@ -670,6 +670,7 @@ return array(
     'PipeLine' => $baseDir . '/../app/manufacture/PipeLine.php',
     'PipeLineOption' => $baseDir . '/../app/document/document-type-options/manufacture-types/PipeLineOption.php',
     'PipeLineRawMaterialItem' => $baseDir . '/../app/manufacture/PipeLineRawMaterialItem.php',
+    'PipeLineToFinishGoods' => $baseDir . '/../app/manufacture/PipeLineToFinishGoods.php',
     'PosOrder' => $baseDir . '/../app/invoice/sale/PosOrder.php',
     'PosPrintItem' => $baseDir . '/../handler/pos-print-helper.php',
     'PrimaryAccount' => $baseDir . '/../app/chart-of-accounts/PrimaryAccount.php',

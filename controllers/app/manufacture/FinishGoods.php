@@ -43,6 +43,7 @@ class FinishGoods
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
+        $this->pipeline_to_finish_goods = 0;
 
     }
 
@@ -93,7 +94,7 @@ class FinishGoods
         $finish_goods_document->finish_goods_grand_total = $this->assistant->number->amount($finish_goods_document->finish_goods_grand_total);
 
         $finish_goods_document->raw_material_grand_total = $this->assistant->number->amount($finish_goods_document->raw_material_grand_total);
-
+        $finish_goods_document->pipeline_to_finish_goods = intval($finish_goods_document->pipeline_to_finish_goods);
         $finish_goods_document_custom_property_view = new \App\FinishGoods\Model\FinishGoodsDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $string_instance = new StringAction();
@@ -181,6 +182,10 @@ class FinishGoods
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+        }
+        if ($this->document_type_option_id == 40){
+            $sql .= " and $this->table_name.active = :pending ";
+            $data[':pending'] = 0;
         }
 
         if ($search_keyword){
@@ -356,6 +361,42 @@ class FinishGoods
         }
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
 
+        $recomended_tags = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
+
+        if ($this->document_type_option_id == 40){
+            //if pipeline save finish goods as pipeline
+            foreach ($this->finish_goods_items as $index => $item){
+                $pipeline_inventory_type = $array_instance->query_in_array($branch_item_inventory_types,array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "inventory_type" => $recomended_tags['pipeline']
+                ));
+                if (!$pipeline_inventory_type){
+                    throw new Exception("Pipeline tag not assigned of ".$item['name']);
+                }
+                else{
+                    $this->finish_goods_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
+                }
+
+            }
+        }
+        elseif($this->pipeline_to_finish_goods){
+            //if pipeline convertion as finish goods
+            foreach ($this->raw_material_items as $index => $item){
+                $pipeline_inventory_type = $array_instance->query_in_array($branch_item_inventory_types,array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "inventory_type" => $recomended_tags['pipeline']
+                ));
+                if (!$pipeline_inventory_type){
+                    throw new Exception("Pipeline tag not assigned of ".$item['name']);
+                }
+                else{
+                    $this->finish_goods_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
+                }
+
+            }
+        }
+
+
         foreach ($this->raw_material_items as $index => $item){
             $branch_item_id = $item['branch_item_id'];
             //filter branch item
@@ -508,6 +549,12 @@ class FinishGoods
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->pipeline_to_finish_goods = $_REQUEST['pipeline_to_finish_goods'] ?? $this->pipeline_to_finish_goods;
+        $this->active = 1;
+        if ($this->document_type_option_id == 40){
+            $this->active = 0;
+        }
+
 
         return true;
     }
@@ -519,8 +566,11 @@ class FinishGoods
         $finish_goods_document_element_id = 52;
         $raw_material_document_element_id = 50;
         if ($this->document_type_option_id == 40){
-            $finish_goods_document_element_id = 107;
+            $finish_goods_document_element_id = 107;//// finish goods as pipeline
             $raw_material_document_element_id = 106;
+        }
+        if ($this->pipeline_to_finish_goods){
+            $raw_material_document_element_id = 110; /// raw material as pipeline
         }
         foreach ($this->finish_goods_items as $item){
             $advance_sources = array();
@@ -568,8 +618,11 @@ class FinishGoods
         $finish_goods_document_element_id = 53;
         $raw_material_document_element_id = 51;
         if ($this->document_type_option_id == 40){
-            $finish_goods_document_element_id = 109;
+            $finish_goods_document_element_id = 109;//// finish goods as pipeline
             $raw_material_document_element_id = 108;
+        }
+        if ($this->pipeline_to_finish_goods){
+            $raw_material_document_element_id = 111; /// raw material as pipeline
         }
 
         foreach ($this->finish_goods_items as $item){
@@ -769,6 +822,7 @@ class FinishGoods
         ));
     }
 
+
     public function edit(){
         $debugger_instance = new Debugger();
         try{
@@ -857,4 +911,16 @@ class FinishGoods
 
         return $debugger;
     }
+
+    public function status_update($document_id,$status){
+        return $this->assistant->crud->modifier($this->table_name,"where document_id = :document_id",array(
+            "updates" => array(
+                "active" => $status,
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id
+            )
+        ));
+    }
+
 }
