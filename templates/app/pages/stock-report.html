@@ -110,6 +110,7 @@
                                 <th>Item name</th>
 
                                 <th class="" ng-if="item_additional_fields.size">Size</th>
+                                <th class="" ng-if="manufacture_switch">Inventory type</th>
                                 <th class="">Brand</th>
                                 <th ng-if="item_additional_fields.model_number">Model</th>
                                 <th ng-if="item_additional_fields.style">Style</th>
@@ -125,6 +126,7 @@
                             <tr ng-repeat="row in rows">
                                 <td>((row.name))</td>
                                 <td ng-if="item_additional_fields.size">((row.size))</td>
+                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
                                 <td>((row.brand_name))</td>
                                 <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
                                 <td ng-if="item_additional_fields.style">((row.style))</td>

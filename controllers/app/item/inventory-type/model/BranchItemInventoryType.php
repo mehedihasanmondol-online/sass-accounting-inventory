@@ -16,6 +16,7 @@ trait BranchItemInventoryTypeTrait{
     public $branch_item_inventory_type_id = "";
     public $branch_item_id = "";
     public $stock = "";
+    public $stock_value = "";
     public $time = "";
     public $active = "";
 }

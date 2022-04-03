@@ -513,12 +513,40 @@ class Item
         }
 
         $item_ids = $array_instance->remove_empty_elements($item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
 
-        $sql = " left join branch_items on branch_items.item_id = items.item_id
-        
+        $join_sql = "";
+        $size_join_sql = "
         left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        ";
+
+        $inventory_type_join_sql = "
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_id = branch_items.branch_item_id 
+        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        ";
+
+
+        if ($this->item_additional_fields['size']){
+            $join_sql .= $size_join_sql;
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeStockValueView());
+        }
+
+        if ($this->manufacture){
+            $join_sql .= $inventory_type_join_sql;
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemInventoryTypeStockValueView());
+
+        }
+        if ($this->item_additional_fields['size'] and $this->manufacture){
+            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeAndInventoryTypeStockValueView());
+
+        }
+
+        $sql = " left join branch_items on branch_items.item_id = items.item_id
+        
+        $join_sql
         
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
@@ -558,31 +586,43 @@ class Item
             $sql .= " and items.group_id = :group_id ";
             $sql_data[':group_id'] = $group;
         }
-        if ($this->item_additional_fields['size']) {
-            $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0";
+
+
+        if ($this->manufacture and $this->item_additional_fields['size']) {
+            $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0";
         }
         else{
-            $sql .= "  group by items.item_id having total_assigned > 0";
-        }
+            if ($this->item_additional_fields['size']) {
+                $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0";
+            }
+            elseif ($this->manufacture) {
+                $sql .= "  group by items.item_id,item_inventory_types.id having total_assigned > 0";
+            }
 
+            else{
+                $sql .= "  group by items.item_id having total_assigned > 0";
+            }
+        }
 
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
 
-        if ($this->item_additional_fields['size']) {
-            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeStockValueView());
-        }
-        else{
-            $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
-        }
+
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
         $item_ids = array();
         foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
-            $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+            if ($this->manufacture and $this->item_additional_fields['size']){
+                $debugger->data[$index]['total_stock'] = $this->assistant->number->amount(min($item['inventory_type_total_stock'],$item['size_total_stock']));
+                $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount(min($item['inventory_type_total_stock_value'],$item['size_total_stock_value']));
+            }
+            else{
+                $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
+                $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+
+            }
             $item_ids[] = $item['item_id'];
         }
         if ($this->item_additional_fields['parts_number']) {
@@ -690,6 +730,10 @@ class Item
                     $this->assign_branch_item_inventory_type();
                 }
 
+                if ($this->manufacture and $this->item_additional_fields['size']){
+                    $this->assign_combined_additional_stock();
+                }
+
                 //save item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
@@ -770,6 +814,8 @@ class Item
                     $this->save_part_number();
                 }
 
+
+
                 // assign branch item
                 $this->assign_to_branch();
 
@@ -787,6 +833,11 @@ class Item
                     //save branch item inventory_type
                     $this->assign_branch_item_inventory_type();
                 }
+
+                if ($this->manufacture and $this->item_additional_fields['size']){
+                    $this->assign_combined_additional_stock();
+                }
+
 
                 //update item
                 $sql = "where item_id = :item_id ";
@@ -983,6 +1034,36 @@ class Item
         }
         return true;
     }
+
+    public function assign_combined_additional_stock(){
+        $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
+        $branch_item_inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+
+        $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
+
+
+
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_sizes = $branch_item_size_instance->get_branch_item_sizes($this->item_id,$branch_id);
+            $branch_item_inventory_types = $branch_item_inventory_type_instance->get_branch_item_inventory_types($this->item_id,$branch_id);
+
+            foreach ($branch_item_sizes as $item_size){
+                foreach ($branch_item_inventory_types as $inventory_type){
+                    $combined_stock_instance->update_properties($this->item_id,$branch_id,$item_size['item_size_id'],$inventory_type['item_inventory_type_id']);
+                    $combined_stock_instance->branch_item_id = $item_size['branch_item_id'];
+                    $combined_stock_instance->assign();
+                }
+            }
+        }
+
+
+        //যেগুলো নাই সেগুলো  Add হবে।
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_inventory_type_instance->assign($this->item_id,$branch_id);
+        }
+        return true;
+    }
+
     
 
 

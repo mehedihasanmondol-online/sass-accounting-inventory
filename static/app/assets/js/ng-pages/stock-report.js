@@ -11,6 +11,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+                    $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {

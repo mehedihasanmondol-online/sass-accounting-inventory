@@ -774,16 +774,22 @@ class other{
 
             $common->connection->exec($truncate_sql);
             //// back cashes balance empty
-            $bank_balance_empty = $common->modifier("branch_items","stock = :stock",array(
-                ":stock" => 0
+            $bank_balance_empty = $common->modifier("branch_items","stock = :stock,stock_value = :stock_value",array(
+                ":stock" => 0,
+                ":stock_value" => 0,
             ));
-            $bank_balance_empty = $common->modifier("branch_item_sizes","stock = :stock",array(
-                ":stock" => 0
+            $bank_balance_empty = $common->modifier("branch_item_sizes","stock = :stock,stock_value = :stock_value",array(
+                ":stock" => 0,
+                ":stock_value" => 0
             ));
-            $bank_balance_empty = $common->modifier("branch_item_inventory_types","stock = :stock",array(
-                ":stock" => 0
+            $bank_balance_empty = $common->modifier("branch_item_inventory_types","stock = :stock,stock_value = :stock_value",array(
+                ":stock" => 0,
+                ":stock_value" => 0,
             ));
-
+            $bank_balance_empty = $common->modifier("combined_additional_stocks","stock = :stock,stock_value = :stock_value",array(
+                ":stock" => 0,
+                ":stock_value" => 0,
+            ));
 
             $bank_balance_empty = $common->modifier("customers","balance = :balance",array(
                 ":balance" => 0

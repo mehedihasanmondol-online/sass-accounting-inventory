@@ -128,11 +128,7 @@ class ItemStockValueView extends Item{
     public $total_stock = "sum(branch_items.stock) as total_stock";
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $size = "size_tag.tag as size";
-    public $stock_value = "sum(
-    (
-    select sum(d.stock * d.rate) as stock_value from document_base_stocks as d  where d.stock > '0' and d.branch_item_id = branch_items.branch_item_id group by d.branch_item_id 
-    )
-    ) as total_stock_value ";
+    public $stock_value = "sum(branch_items.stock_value) as total_stock_value ";
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -151,11 +147,7 @@ class ItemSizeStockValueView extends Item{
     public $total_stock = "sum(branch_item_sizes.stock) as total_stock";
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $size = "size_tag.tag as size";
-    public $stock_value = "sum(
-    (
-    select sum(d.stock * d.rate) as stock_value from document_base_stocks as d  where d.stock > '0' and d.branch_item_id = branch_item_sizes.branch_item_size_id group by d.branch_item_id 
-    )
-    ) as total_stock_value ";
+    public $stock_value = "sum(branch_item_sizes.stock_value) as total_stock_value ";
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -165,6 +157,51 @@ class ItemSizeStockValueView extends Item{
         $this->style = "items.style";
     }
 }
+
+class ItemInventoryTypeStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public $total_stock = "sum(branch_item_inventory_types.stock) as total_stock";
+    public $total_assigned = "count(branch_items.id) as total_assigned";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $stock_value = "sum(branch_item_inventory_types.stock_value) as total_stock_value ";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+    }
+}
+
+class ItemSizeAndInventoryTypeStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public $inventory_type_total_stock = "sum(branch_item_inventory_types.stock) as inventory_type_total_stock";
+    public $inventory_type_stock_value = "sum(branch_item_inventory_types.stock_value) as inventory_type_total_stock_value ";
+
+    public $size_total_stock = "sum(branch_item_sizes.stock) as size_total_stock";
+    public $size_stock_value = "sum(branch_item_sizes.stock_value) as size_total_stock_value ";
+    
+    public $total_assigned = "count(branch_items.id) as total_assigned";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $size = "size_tag.tag as size";
+    
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+    }
+}
+
 
 
 class ItemDataTableView {

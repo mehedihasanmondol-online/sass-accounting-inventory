@@ -369,42 +369,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "raw-items"){
-                            $scope.query_data = {};
-                            $scope.page_title = "Raw items";
-                            $scope.collection_name = "raw_items";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".raw-item-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                }
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"item_name",
-                                    name:"Item name"
-                                },
-                                {
-                                    label:"item_code",
-                                    name:"Item code"
-                                },
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
 
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
-
-                            ];
-                        }
                         else if (page_name === "payment-reconciliations"){
                             $scope.query_data = {
                                 bank_reconciliation:true
@@ -571,79 +536,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "recognition-slips"){
-                            $scope.query_data = {
-                                // mobile_bank_reconciliation:true
-                            };
-                            $scope.page_title = "Stock recognitions";
-                            $scope.collection_name = "recognition_slips";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".stock-recognition-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                                {
-                                    targets:-3,
-                                    render:function (data) {
-                                        let status = Number(data);
-                                        let result = "Pending";
-                                        if (status === 1){
-                                            result = "Honored";
-                                        }
-                                        if (status === 3){
-                                            result = "Canceled";
-                                        }
-                                        return data = result;
-
-                                    },
-                                },
-                                {
-                                    targets:0,
-                                    render:function (data,type,row) {
-                                        let html = $(".payment-request-sender").html();
-                                        let template = Handlebars.compile(html)(row);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-
-
-
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"sender_name",
-                                    name:"To"
-                                },
-                                {
-                                    label:"warehouse_name",
-                                    name:"Warehouse name"
-                                },
-                                {
-                                    label:"member_id",
-                                    name:"Recognition id"
-                                },
-                                {
-                                    label:"active",
-                                    name:"Status"
-                                },
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
-
-                            ];
-                        }
 
                         else if (page_name === "bank-cashes"){
                             $scope.query_data = {
@@ -697,50 +589,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Action"
                                 },
 
-
-                            ];
-                        }
-                        else if (page_name === "transports"){
-                            $scope.query_data = {
-                            };
-                            $scope.page_title = "Transports";
-                            $scope.collection_name = "transports";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".transport-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Vichle title"
-                                },
-
-                                {
-                                    label:"model",
-                                    name:"Model"
-                                },
-                                {
-                                    label:"number",
-                                    name:"Number"
-                                },
-
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
 
                             ];
                         }
@@ -855,43 +703,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "special-items"){
-                            $scope.query_data = {
-                            };
-                            $scope.page_title = "Special items";
-                            $scope.collection_name = "special_items";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".special-item-action").html();
-                                        html = Models.compiler(html,data);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
-
-
-
-
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Name"
-                                },
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
-
-                            ];
-                        }
                         else if (page_name === "reports"){
                             $scope.query_data = {};
                             $scope.page_title = "Reports";
@@ -1001,72 +812,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     targets:-1,
                                     render:function (data) {
                                         let html = $(".business-category-action-template").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                            ];
-
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Name"
-                                },
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
-
-                            ];
-                        }
-                        else if (page_name === "accounts-maps"){
-                            $scope.query_data = {};
-                            $scope.page_title = "Accounts maps";
-                            $scope.collection_name = "accounts_maps";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".accounts-map-action").html();
-                                        let template = Handlebars.compile(html)(data);
-                                        return template;
-                                    },
-                                    orderable:false
-                                },
-                            ];
-
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Name"
-                                },
-
-                                {
-                                    label:"time",
-                                    name:"Time"
-                                },
-                                {
-                                    label:null,
-                                    name:"Action"
-                                },
-
-                            ];
-                        }
-                        else if (page_name === "accounts-categories"){
-                            $scope.query_data = {};
-                            $scope.page_title = "Accounts categories";
-                            $scope.collection_name = "accounts_categories";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".accounts-category-action").html();
                                         let template = Handlebars.compile(html)(data);
                                         return template;
                                     },

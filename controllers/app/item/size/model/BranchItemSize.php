@@ -16,6 +16,7 @@ trait BranchItemSizeTrait{
     public $branch_item_size_id = "";
     public $branch_item_id = "";
     public $stock = "";
+    public $stock_value = "";
     public $time = "";
     public $active = "";
 }
