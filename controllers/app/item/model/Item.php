@@ -147,7 +147,7 @@ class ItemSizeStockValueView extends Item{
     public $total_stock = "sum(branch_item_sizes.stock) as total_stock";
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $size = "size_tag.tag as size";
-    public $stock_value = "sum(branch_item_sizes.stock_value) as total_stock_value ";
+    public $total_stock_value = "sum(branch_item_sizes.stock_value) as total_stock_value ";
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -166,7 +166,7 @@ class ItemInventoryTypeStockValueView extends Item{
     public $total_stock = "sum(branch_item_inventory_types.stock) as total_stock";
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $stock_value = "sum(branch_item_inventory_types.stock_value) as total_stock_value ";
+    public $total_stock_value = "sum(branch_item_inventory_types.stock_value) as total_stock_value ";
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -182,12 +182,9 @@ class ItemSizeAndInventoryTypeStockValueView extends Item{
     public $brand = "brand_tag.tag as brand_name";
     public $group_name = "group_tag.tag as group_name";
     public $category_name = "category_tag.tag as category_name";
-    public $inventory_type_total_stock = "sum(branch_item_inventory_types.stock) as inventory_type_total_stock";
-    public $inventory_type_stock_value = "sum(branch_item_inventory_types.stock_value) as inventory_type_total_stock_value ";
+    public $total_stock = "sum(combined_additional_stocks.stock) as total_stock";
+    public $total_stock_value = "sum(combined_additional_stocks.stock_value) as total_stock_value ";
 
-    public $size_total_stock = "sum(branch_item_sizes.stock) as size_total_stock";
-    public $size_stock_value = "sum(branch_item_sizes.stock_value) as size_total_stock_value ";
-    
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $size = "size_tag.tag as size";

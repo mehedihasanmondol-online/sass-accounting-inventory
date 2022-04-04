@@ -528,6 +528,14 @@ class Item
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         ";
 
+        $combined_stock_join_sql = "
+        left join combined_additional_stocks on 
+        combined_additional_stocks.branch_item_id = branch_items.branch_item_id and 
+        combined_additional_stocks.size_id = branch_item_sizes.item_size_id and 
+        combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
+        ";
+
+
 
         if ($this->item_additional_fields['size']){
             $join_sql .= $size_join_sql;
@@ -539,7 +547,9 @@ class Item
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemInventoryTypeStockValueView());
 
         }
+
         if ($this->item_additional_fields['size'] and $this->manufacture){
+            $join_sql .= $combined_stock_join_sql;
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeAndInventoryTypeStockValueView());
 
         }
@@ -614,15 +624,9 @@ class Item
 
         $item_ids = array();
         foreach ($debugger->data as $index => $item){
-            if ($this->manufacture and $this->item_additional_fields['size']){
-                $debugger->data[$index]['total_stock'] = $this->assistant->number->amount(min($item['inventory_type_total_stock'],$item['size_total_stock']));
-                $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount(min($item['inventory_type_total_stock_value'],$item['size_total_stock_value']));
-            }
-            else{
-                $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
-                $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
+            $debugger->data[$index]['total_stock'] = $this->assistant->number->amount($item['total_stock']);
+            $debugger->data[$index]['total_stock_value'] = $this->assistant->number->amount($item['total_stock_value']);
 
-            }
             $item_ids[] = $item['item_id'];
         }
         if ($this->item_additional_fields['parts_number']) {
