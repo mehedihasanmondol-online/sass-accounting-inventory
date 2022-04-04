@@ -143,6 +143,8 @@ class SaleItem
         $date_type = $requirement['date_type'] ?? '';
         $group_id = $requirement['group_id'] ?? '';
         $category_id = $requirement['category_id'] ?? '';
+        $size_id = $requirement['size_id'] ?? '';
+        $inventory_type_id = $requirement['inventory_type_id'] ?? '';
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
@@ -160,6 +162,12 @@ class SaleItem
         left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_sale_items.branch_item_size_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_sale_items.branch_item_inventory_type_id 
+        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        
         
         where  documents.active != :delete ";
         $data = array(
@@ -223,6 +231,20 @@ class SaleItem
             $data[':category_id'] = $category_id;
 
         }
+        
+        if ($size_id){
+            $sql .= " and item_sizes.size_id = :size_id ";
+            $data[':size_id'] = $size_id;
+
+        }
+
+        if ($inventory_type_id){
+            $sql .= " and item_inventory_types.inventory_type_id = :inventory_type_id ";
+            $data[':inventory_type_id'] = $inventory_type_id;
+
+        }
+
+
         
 
 

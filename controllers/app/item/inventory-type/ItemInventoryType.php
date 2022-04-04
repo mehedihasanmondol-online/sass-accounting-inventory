@@ -50,14 +50,19 @@ class ItemInventoryType
         return $this->assistant->crud->object_vars_by_model(new \App\ItemInventoryType\Model\ItemInventoryTypeView(),$this);
     }
 
-    public function get_item_inventory_types($item_id){
+    public function get_item_inventory_types($item_id,$active=1){
         $columns = $this->assistant->crud->columns_by_model(new App\ItemInventoryType\Model\ItemInventoryTypeView());
         $sql = "left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
-        where item_inventory_types.item_id = :item_id and item_inventory_types.active = :active ";
+        where item_inventory_types.item_id = :item_id  ";
         $data = array(
-            ":active" => 1,
             ":item_id" => $item_id,
         );
+
+        if ($active){
+            $sql .= " and item_inventory_types.active = :active ";
+            $data[':active'] = $active;
+        }
+
         $result = $this->assistant->crud->retriever("item_inventory_types",$columns,$sql,$data,true);
 
         return $result;

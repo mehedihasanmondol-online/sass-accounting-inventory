@@ -34,7 +34,7 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Sales reference">
+                        <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
                             <select class="sales-person-selectize double-selectize-height" name="sales_person">
                                 <option value="">Sales reference</option>
                             </select>
@@ -93,7 +93,31 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-6-10"></div>
+                        <div class="uk-width-medium-2-10 parsley-row" ng-if="item_additional_fields.size">
+                            <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
+                                <select name="size">
+                                    <option value="">Size</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-3-10 parsley-row" ng-if="manufacture_switch">
+                            <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
+                                <select name="inventory_type">
+                                    <option value="">Inventory type</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <div class="uk-width-medium-6-10" ng-if="!manufacture_switch && !item_additional_fields.size"></div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>

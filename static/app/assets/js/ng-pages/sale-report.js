@@ -12,7 +12,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
-
+                    $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
@@ -169,6 +169,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                                 element:".user-selector",
                             },$scope);
 
+
                         },{
                             start_date:response.data.start_date,
                             end_date:response.data.end_date,
@@ -192,6 +193,27 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                         Models.tag_chooser($http,$scope,function (element) {
 
                         },options);
+
+                        $timeout(function () {
+                            options = {
+                                type:"item_size",
+                                class_name:".size-chooser",
+                                editable:false,
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+                            options = {
+                                type:"item_inventory_type",
+                                class_name:".inventory-type-chooser",
+                                editable:false,
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+                            altair_uikit.reinitialize_grid_margin();
+                        });
+
                         Models.init_requirement();
 
                     });

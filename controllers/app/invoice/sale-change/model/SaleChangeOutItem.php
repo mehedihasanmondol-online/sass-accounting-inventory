@@ -99,6 +99,7 @@ class SaleChangeOutReportView extends SaleChangeOutItem {
     public $time = "documents.time";
     public $document_member_id = "documents.member_id as document_member_id ";
     public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
 
     public function __construct()
     {

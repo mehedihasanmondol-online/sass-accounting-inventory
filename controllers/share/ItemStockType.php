@@ -66,6 +66,7 @@ class ItemStockType
                     "inventory_type_id" => $inventory_type_info['item_inventory_type_id'],
                 ));
 
+
                 if (!$combined_stock){
                     throw new Exception("Combined stock not assigned");
                 }

@@ -42,6 +42,7 @@ class FinishGoods
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
         $this->pipeline_to_finish_goods = 0;
 
@@ -313,9 +314,15 @@ class FinishGoods
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -344,6 +351,7 @@ class FinishGoods
                 "name" => $stock_item['name'],
                 "size" => '',
                 "inventory_type" => '',
+                "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
                 "promotion_category" => $stock_item['promotion_category'],
                 "item_id" => $item_id
@@ -430,6 +438,7 @@ class FinishGoods
 
             $this->raw_material_items[$index]['flat_quantity'] = $flat_quantity;
             $this->raw_material_items[$index]['flat_rate'] = $flat_rate;
+            $item = $this->raw_material_items[$index];
 
 
             $stock_ids = array(
@@ -479,6 +488,7 @@ class FinishGoods
             $this->finish_goods_items[$index]['flat_quantity'] = $flat_quantity;
             $this->finish_goods_items[$index]['flat_rate'] = $flat_rate;
 
+            $item = $this->finish_goods_items[$index];
 
             $stock_ids = array(
                 "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
@@ -584,6 +594,9 @@ class FinishGoods
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry($finish_goods_document_element_id,$this->receiver_id,$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
 
@@ -599,6 +612,9 @@ class FinishGoods
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
             $accounts_manager_instance->add_registry($raw_material_document_element_id,$this->receiver_id,$item['line_total'],"Raw material item ".$description,join(',',$advance_sources));
@@ -637,6 +653,9 @@ class FinishGoods
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry($finish_goods_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
@@ -652,6 +671,9 @@ class FinishGoods
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
             $accounts_manager_instance->add_registry($raw_material_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),$item['flat_rate']);

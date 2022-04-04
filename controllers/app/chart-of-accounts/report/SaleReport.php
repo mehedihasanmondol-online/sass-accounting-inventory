@@ -19,6 +19,8 @@ class SaleReport
     public $date_type = "";
     public $category_id = "";
     public $group_id = "";
+    public $size_id = "";
+    public $inventory_type_id = "";
 
     public function __construct($connection = null)
     {
@@ -59,6 +61,8 @@ class SaleReport
         $this->date_type = $_REQUEST['date_type'] ?? $this->date_type;
         $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
+        $this->size_id = $_REQUEST['size'] ?? $this->size_id;
+        $this->inventory_type_id = $_REQUEST['inventory_type'] ?? $this->inventory_type_id;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -125,14 +129,12 @@ class SaleReport
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
-            $tag_ids = array($this->group_id,$this->category_id);
+            $tag_ids = array($this->group_id,$this->category_id,$this->inventory_type_id,$this->size_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
                 $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
                 $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
             }
-
-
 
             $debugger->add_property('report_info',$report_info);
 
@@ -156,6 +158,8 @@ class SaleReport
                 "date_type" => $this->date_type,
                 "group_id" => $this->group_id,
                 "category_id" => $this->category_id,
+                "size_id" => $this->size_id,
+                "inventory_type_id" => $this->inventory_type_id,
             ));
 
             $debugger->data = $sale_data->data;

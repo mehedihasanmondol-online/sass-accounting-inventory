@@ -43,16 +43,19 @@ class BranchItemInventoryType
 
     }
 
-    public function get_branch_item_inventory_types($item_id,$branch_id){
+    public function get_branch_item_inventory_types($item_id,$branch_id,$active=1){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
-        where branch_item_inventory_types.item_id = :item_id and branch_item_inventory_types.active = :active and branch_item_inventory_types.branch_id = :branch_id";
+        where branch_item_inventory_types.item_id = :item_id  and branch_item_inventory_types.branch_id = :branch_id";
         $data = array(
-            ":active" => 1,
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
         );
+        if ($active){
+            $sql .= " and branch_item_inventory_types.active = :active ";
+            $data[':active'] = $active;
+        }
         $result = $this->assistant->crud->retriever("branch_item_inventory_types",$columns,$sql,$data,true);
 
         return $result;
@@ -124,8 +127,8 @@ class BranchItemInventoryType
 
     public function assign($item_id,$branch_id){
         $array_instance = new ArrayAction();
-        $item_inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->get_item_inventory_types($item_id);
-        $before_branch_item_inventory_types = $this->get_branch_item_inventory_types($item_id,$branch_id);
+        $item_inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->get_item_inventory_types($item_id,0);
+        $before_branch_item_inventory_types = $this->get_branch_item_inventory_types($item_id,$branch_id,0);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $branch_item_instance->update_properties($item_id,$branch_id);
         $new_inventory_type_ids = array();

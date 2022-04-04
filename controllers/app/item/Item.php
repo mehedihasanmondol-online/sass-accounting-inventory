@@ -920,7 +920,7 @@ class Item
     public function save_item_size(){
         $array_instance = new ArrayAction();
         $item_size_instance =  new ItemSize($this->assistant->crud->connection);
-        $before_sizes = $item_size_instance->get_item_sizes($this->item_id);
+        $before_sizes = $item_size_instance->get_item_sizes($this->item_id,0);
         $new_sizes = array();
         $updatable_sizes = array();
 
@@ -954,7 +954,7 @@ class Item
     public function save_item_inventory_type(){
         $array_instance = new ArrayAction();
         $item_inventory_type_instance =  new ItemInventoryType($this->assistant->crud->connection);
-        $before_inventory_types = $item_inventory_type_instance->get_item_inventory_types($this->item_id);
+        $before_inventory_types = $item_inventory_type_instance->get_item_inventory_types($this->item_id,0);
         $new_inventory_types = array();
         $updatable_inventory_types = array();
 

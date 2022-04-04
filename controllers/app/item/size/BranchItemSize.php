@@ -42,16 +42,20 @@ class BranchItemSize
 
     }
 
-    public function get_branch_item_sizes($item_id,$branch_id){
+    public function get_branch_item_sizes($item_id,$branch_id,$active=1){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
-        where branch_item_sizes.item_id = :item_id and branch_item_sizes.active = :active and branch_item_sizes.branch_id = :branch_id";
+        where branch_item_sizes.item_id = :item_id  and branch_item_sizes.branch_id = :branch_id";
         $data = array(
-            ":active" => 1,
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
         );
+
+        if ($active){
+            $sql .= " and branch_item_sizes.active = :active ";
+            $data[':active'] = $active;
+        }
         $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data,true);
 
         return $result;
@@ -123,8 +127,8 @@ class BranchItemSize
 
     public function assign($item_id,$branch_id){
         $array_instance = new ArrayAction();
-        $item_sizes = (new ItemSize($this->assistant->crud->connection))->get_item_sizes($item_id);
-        $before_branch_item_sizes = $this->get_branch_item_sizes($item_id,$branch_id);
+        $item_sizes = (new ItemSize($this->assistant->crud->connection))->get_item_sizes($item_id,0);
+        $before_branch_item_sizes = $this->get_branch_item_sizes($item_id,$branch_id,0);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $branch_item_instance->update_properties($item_id,$branch_id);
         $new_size_ids = array();
