@@ -44,6 +44,7 @@ class UndeliveredCancel
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -270,9 +271,15 @@ class UndeliveredCancel
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -292,6 +299,7 @@ class UndeliveredCancel
                     "name" => $sale_item['name'],
                     "size" => '',
                     "inventory_type" => '',
+                    "combined_stock_id" => '',
                     "remark" => $remark,
                     "unit_id" => $sale_item['unit_id'],
                     "default_unit_id" => $sale_item['default_unit_id'],
@@ -388,6 +396,9 @@ class UndeliveredCancel
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
             // item amount account entry
