@@ -2876,9 +2876,11 @@ altair_documents  = {
 
                                     let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
                                     let branch_item_size_id = $(instance.$input).closest(".line-form").attr("data-item-size-id");
+                                    let branch_item_inventory_type_id = $(instance.$input).closest(".line-form").attr("data-item-inventory-type-id");
                                     let stock_ids = {
                                         branch_item_size_id,
                                         branch_item_id,
+                                        branch_item_inventory_type_id,
                                     };
 
 
@@ -2890,33 +2892,6 @@ altair_documents  = {
                                         if (current_stock > 0){
                                             possible = true;
                                         }
-
-
-
-                                        // if (Models.stock_additional_filed_switch($scope.root)){
-                                        //     Models.basic_info_by_key('stock_types',$scope.root).forEach(function (item,index) {
-                                        //         if (item_additional_fields[item['additional_field_key']]) {
-                                        //
-                                        //             let stocks = item_info[item['data_list_key']];
-                                        //
-                                        //             let filter_obj = {};
-                                        //             filter_obj[item['column_name']] = stock_ids[item['column_name']];
-                                        //             let expected_stock = Models.filter_in_array(stocks,filter_obj);
-                                        //             if (expected_stock && expected_stock.stock > 0){
-                                        //                 possible = true;
-                                        //                 current_stock = expected_stock.stock;
-                                        //             }
-                                        //
-                                        //         }
-                                        //     });
-                                        // }
-                                        // else{
-                                        //     if (item_info && item_info.stock > 0) {
-                                        //         possible = true;
-                                        //         current_stock = item_info.stock;
-                                        //     }
-                                        // }
-
 
                                         if (possible){
                                             let logged_branch = Models.logged_branch($scope.root);

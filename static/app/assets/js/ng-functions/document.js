@@ -1453,23 +1453,60 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
         if (!item_additional_fields){
             item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
         }
+        if (item_additional_fields['size'] && Models.is_manufacture_switch_on($rootScope)){
+            let size_info = Models.filter_in_array(item_info.sizes,{
+                branch_item_size_id:stock_ids.branch_item_size_id
+            });
+            // if (!size_info){
+            //     Models.notify("Size not assigned");
+            //     return;
+            // }
+            console.log(item_info.inventory_types)
+            let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
+                branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
+            });
+            console.log(inventory_type_info)
+            console.log({
+                branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
+            })
+            // if (!inventory_type_info){
+            //     Models.notify("Inventory type not assigned");
+            //     return;
+            // }
+
+            let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
+                size_id:size_info.item_size_id || '',
+                inventory_type_id:inventory_type_info.item_inventory_type_id || '',
+            });
 
 
-        stock_types.forEach(function (item,index) {
-            if (item_additional_fields[item['additional_field_key']]) {
+            // if (!combined_stock){
+            //     Models.notify("Combined stock not assigned");
+            //     return;
+            // }
 
-                let stocks = item_info[item['data_list_key']];
-
-                let filter_obj = {};
-                filter_obj[item['column_name']] = stock_ids[item['column_name']];
-                let expected_stock = Models.filter_in_array(stocks,filter_obj);
-                if (expected_stock && expected_stock.stock > 0){
-
-                    current_stock = expected_stock.stock;
-                }
-
+            if (combined_stock && combined_stock.stock > 0){
+                current_stock = combined_stock.stock;
             }
-        });
+
+            
+        }
+        else{
+            stock_types.forEach(function (item,index) {
+                if (item_additional_fields[item['additional_field_key']]) {
+                    let stocks = item_info[item['data_list_key']];
+
+                    let filter_obj = {};
+                    filter_obj[item['column_name']] = stock_ids[item['column_name']];
+                    let expected_stock = Models.filter_in_array(stocks,filter_obj);
+                    if (expected_stock && expected_stock.stock > 0){
+                        current_stock = expected_stock.stock;
+                    }
+
+                }
+            });
+        }
+
     }
     else{
         if (item_info && item_info.stock > 0) {

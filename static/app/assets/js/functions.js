@@ -1999,6 +1999,26 @@ Models.stock_additional_filed_switch = function($rootScope){
 
 };
 
+Models.is_all_additional_stock_active = function($rootScope){
+    let result = false;
+    let total_active = 0;
+    let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+    let stock_types = Models.basic_info_by_key('stock_types',$rootScope);
+
+    stock_types.forEach(function (item,index) {
+        if (item_additional_fields[item['additional_field_key']]) {
+            total_active++;
+        }
+    });
+
+    if (total_active === stock_types.length){
+        result = true;
+    }
+    return result;
+
+
+};
+
 
 Models.user_setting_by_key = function(key,$rootScope){
     let setting = null;

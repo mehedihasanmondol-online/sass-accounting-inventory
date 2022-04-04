@@ -80,6 +80,7 @@ class AppRenderRequirement
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
+        $setting_instance->set_manufacture_item_additional_field();
 
         $this->software_info = $setting_instance->get_setting();
         $this->software_info = array_merge(
