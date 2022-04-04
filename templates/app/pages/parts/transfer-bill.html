@@ -119,6 +119,12 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
+                            {{#if software_info.item_additional_fields.size}}
+                            <th>Size</th>
+                            {{/if}}
+                            {{#if manufacture_switch}}
+                            <th>Inventory type</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Quantity</th>
 <!--                            <th class="">Rate</th>-->
@@ -132,6 +138,12 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
+                        {{#if ../software_info.item_additional_fields.size}}
+                        <td>{{size}}</td>
+                        {{/if}}
+                        {{#if ../manufacture_switch}}
+                        <td>{{inventory_type}} </td>
+                        {{/if}}
 
                         <td>{{brand}}</td>
                         <td>{{quantity}} {{unit_name}}</td>

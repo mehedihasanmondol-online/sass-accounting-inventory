@@ -58,6 +58,8 @@ class TransferItemDocumentView extends TransferItem {
     public $bangla_item_name = "items.bangla_item_name";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
+    public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
     public function __construct()
     {

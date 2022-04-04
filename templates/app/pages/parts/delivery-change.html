@@ -103,6 +103,9 @@
                             {{#if software_info.item_additional_fields.size}}
                             <th>Size</th>
                             {{/if}}
+                            {{#if manufacture_switch}}
+                            <th>Inventory type</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Challan</th>
                             <th class="">Quantity</th>
@@ -119,6 +122,9 @@
                         </td>
                         {{#if ../software_info.item_additional_fields.size}}
                         <td>{{size}}</td>
+                        {{/if}}
+                        {{#if ../manufacture_switch}}
+                        <td>{{inventory_type}} </td>
                         {{/if}}
                         <td>{{brand}}</td>
                         <td>{{challan_member_id}}</td>
@@ -144,6 +150,9 @@
                             {{#if software_info.item_additional_fields.size}}
                             <th>Size</th>
                             {{/if}}
+                            {{#if manufacture_switch}}
+                            <th>Inventory type</th>
+                            {{/if}}
                             <th>Brand</th>
                             <th class="">Quantity</th>
                             <th class="">Rate</th>
@@ -159,6 +168,9 @@
                         </td>
                         {{#if ../software_info.item_additional_fields.size}}
                         <td>{{size}}</td>
+                        {{/if}}
+                        {{#if ../manufacture_switch}}
+                        <td>{{inventory_type}} </td>
                         {{/if}}
                         <td>{{brand}}</td>
                         <td>{{quantity}}

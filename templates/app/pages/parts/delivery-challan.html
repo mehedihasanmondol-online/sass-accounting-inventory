@@ -114,6 +114,10 @@
                             {{#if software_info.item_additional_fields.size}}
                             <th>Size</th>
                             {{/if}}
+                            {{#if manufacture_switch}}
+                            <th>Inventory type</th>
+                            {{/if}}
+
                             <th>Brand</th>
                             <th>QTY+Bonus</th>
                         </tr>
@@ -128,6 +132,9 @@
 
                         {{#if ../software_info.item_additional_fields.size}}
                         <td>{{size}}</td>
+                        {{/if}}
+                        {{#if ../manufacture_switch}}
+                        <td>{{inventory_type}} </td>
                         {{/if}}
 
                         <td>{{brand}}</td>

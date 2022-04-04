@@ -31,6 +31,16 @@ class TransferItem
         left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = bill_transfer_items.unit_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
+        
+        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = bill_transfer_items.branch_item_size_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = bill_transfer_items.branch_item_inventory_type_id 
+        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
         left join documents on documents.document_id = bill_transfer_items.document_id 
         where bill_transfer_items.document_id = :document_id";
         $data = array(

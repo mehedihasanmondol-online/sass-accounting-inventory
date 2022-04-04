@@ -160,6 +160,7 @@ class SaleUndelivered
                     "name" => $item['name'],
                     "bangla_item_name" => $item['bangla_item_name'],
                     "size" => $item['size'],
+                    "inventory_type" => $item['inventory_type'],
                     "unit_id" => $item['unit_id'],
                     "default_unit_id" => $item['default_unit_id'],
                     "rate" => $item['rate'],

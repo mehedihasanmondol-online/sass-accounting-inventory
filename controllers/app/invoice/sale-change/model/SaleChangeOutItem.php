@@ -66,6 +66,7 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
     public $bangla_item_name = "items.bangla_item_name";
     public $challan_member_id = "challan_document.member_id as challan_member_id";
     public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
