@@ -584,6 +584,7 @@ class Item
             $sql .= " and branch_items.branch_id = :branch_id ";
             $sql_data[':branch_id'] = $branch_id;
         }
+
         if ($brand){
             $sql .= " and items.brand_id = :brand_id ";
             $sql_data[':brand_id'] = $brand;

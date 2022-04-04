@@ -46,7 +46,6 @@ class ItemStockType
         $data = array();
 
         if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$this->types)){
-
             if ($setting_instance->item_additional_fields['size'] and $setting_instance->is_manufacture_switch_on()){
                 $size_info = $array_instance->query_in_array($stock_wise_data['sizes'],array(
                     "branch_item_size_id" => $stock_ids['branch_item_size_id']
@@ -66,6 +65,7 @@ class ItemStockType
                     "size_id" => $size_info['item_size_id'],
                     "inventory_type_id" => $inventory_type_info['item_inventory_type_id'],
                 ));
+
                 if (!$combined_stock){
                     throw new Exception("Combined stock not assigned");
                 }

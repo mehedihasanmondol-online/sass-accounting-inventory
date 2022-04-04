@@ -44,7 +44,8 @@ class Transfer
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
-        $this->manufacture = 1;
+        $this->settings->set_manufacture_item_additional_field();
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
 
@@ -368,9 +369,15 @@ class Transfer
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
 
@@ -399,6 +406,7 @@ class Transfer
                 "name" => $stock_item['name'],
                 "size" => '',
                 "inventory_type" => '',
+                "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
                 "promotion_category" => $stock_item['promotion_category'],
                 "item_id" => $item_id
@@ -441,6 +449,7 @@ class Transfer
             );
             $this->items[$index]['flat_quantity'] = $flat_quantity;
             $this->items[$index]['flat_rate'] = $flat_rate;
+            $item = $this->items[$index];
 
             $stock_ids = array(
                 "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
@@ -496,11 +505,17 @@ class Transfer
 
         }
 
+        $branch_item_combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $branch_item_combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($receive_branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes_of_receive_branch,
             "sizes_details" => $branch_item_size_details,
             "inventory_types" => $branch_item_inventory_types_of_receive_branch,
             "inventory_types_details" => $branch_item_inventory_type_details,
+            "combined_stocks" => $branch_item_combined_stocks,
         );
 
 
@@ -637,6 +652,9 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$description,join(',',$advance_sources));
 
@@ -666,6 +684,9 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
 
@@ -693,6 +714,9 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),$item['flat_rate']);
 
@@ -716,6 +740,9 @@ class Transfer
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
             $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),$item['flat_rate']);

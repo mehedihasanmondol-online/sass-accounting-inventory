@@ -854,8 +854,6 @@ class Sale
                 $advance_sources[] = $item['combined_stock_id'];
             }
 
-
-
             // item
             $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$description,join(',',$advance_sources));
             // vat
