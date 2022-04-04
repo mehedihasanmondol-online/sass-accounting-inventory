@@ -68,6 +68,7 @@ class PurchaseCustomization
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
+        $setting_instance->set_manufacture_item_additional_field();
         $item_unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
@@ -89,9 +90,15 @@ class PurchaseCustomization
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
 
@@ -125,6 +132,7 @@ class PurchaseCustomization
                         "name" => $purchase_item['name'],
                         "size" => '',
                         "inventory_type" => '',
+                        "combined_stock_id" => '',
                         "flat_quantity" => $flat_quantity,
                         "remark" => $remark,
                     );

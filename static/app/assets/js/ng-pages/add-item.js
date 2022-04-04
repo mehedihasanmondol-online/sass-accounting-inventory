@@ -80,7 +80,6 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         options = {
                             type:"item_size",
                             class_name:".size-chooser",
-                            multiple:true
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 
@@ -88,7 +87,6 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                         options = {
                             type:"item_inventory_type",
                             class_name:".inventory-type-chooser",
-                            multiple:true
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 

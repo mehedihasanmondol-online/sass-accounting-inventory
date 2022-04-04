@@ -53,6 +53,7 @@ class PurchaseReturn
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -407,6 +408,9 @@ class PurchaseReturn
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources));
             //inventory value
@@ -438,6 +442,9 @@ class PurchaseReturn
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             $accounts_manager_instance->add_registry(31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),$item['flat_rate']);
 
@@ -450,7 +457,6 @@ class PurchaseReturn
         $debugger_instance = new Debugger();
 
         try{
-
 
             $this->form_data_collection();
             $this->items_data_prepare();

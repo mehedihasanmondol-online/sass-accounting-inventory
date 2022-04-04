@@ -157,6 +157,27 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
                     },options);
 
+                    $timeout(function () {
+                        options = {
+                            type:"item_size",
+                            class_name:".size-chooser",
+                            multiple:true
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+                        options = {
+                            type:"item_inventory_type",
+                            class_name:".inventory-type-chooser",
+                            multiple:true
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+                        altair_uikit.reinitialize_grid_margin();
+                    });
+
+
 
                     Models.item_finder($http,$rootScope,{
                         key_name:"only_item",

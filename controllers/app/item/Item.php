@@ -508,6 +508,8 @@ class Item
         $category = $requirement['category'] ?? '';
         $group = $requirement['group'] ?? '';
         $brand = $requirement['brand'] ?? '';
+        $size = $requirement['size'] ?? '';
+        $inventory_type = $requirement['inventory_type'] ?? '';
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -597,6 +599,18 @@ class Item
             $sql .= " and items.group_id = :group_id ";
             $sql_data[':group_id'] = $group;
         }
+
+        if ($size){
+            $sql .= " and item_sizes.size_id = :size_id ";
+            $sql_data[':size_id'] = $size;
+        }
+
+        if ($inventory_type){
+            $sql .= " and item_inventory_types.inventory_type_id = :inventory_type_id ";
+            $sql_data[':inventory_type_id'] = $inventory_type;
+        }
+
+
 
 
         if ($this->manufacture and $this->item_additional_fields['size']) {

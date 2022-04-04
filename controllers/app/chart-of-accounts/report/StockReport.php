@@ -16,6 +16,8 @@ class StockReport
     public $brand = '';
     public $group = '';
     public $category = '';
+    public $inventory_type = '';
+    public $size = '';
 
     public function __construct($connection = null)
     {
@@ -51,6 +53,8 @@ class StockReport
         $this->brand = $_REQUEST['brand'] ?? $this->brand;
         $this->group = $_REQUEST['group'] ?? $this->group;
         $this->category = $_REQUEST['category'] ?? $this->category;
+        $this->size = $_REQUEST['size'] ?? $this->size;
+        $this->inventory_type = $_REQUEST['inventory_type'] ?? $this->inventory_type;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -89,7 +93,8 @@ class StockReport
                 $report_info .= "<p>Branch: All";
                 $report_info_array[] = "Branch: All";
             }
-            $tag_ids = array($this->group,$this->brand,$this->category);
+
+            $tag_ids = array($this->group,$this->brand,$this->category,$this->inventory_type,$this->size);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
                 $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
@@ -119,6 +124,8 @@ class StockReport
                 "category" => $this->category,
                 "group" => $this->group,
                 "brand" => $this->brand,
+                "size" => $this->size,
+                "inventory_type" => $this->inventory_type,
             ))->data;
 
 
