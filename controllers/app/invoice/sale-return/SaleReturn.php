@@ -40,6 +40,7 @@ class SaleReturn
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -385,9 +386,15 @@ class SaleReturn
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
         foreach ($this->branch_item_ids as $index => $branch_item_id){
@@ -411,6 +418,7 @@ class SaleReturn
                 "name" => $filter['name'],
                 "size" => '',
                 "inventory_type" => '',
+                "combined_stock_id" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
 
@@ -530,6 +538,9 @@ class SaleReturn
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+            }
 
             //item amount account entry
             $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$description,join(',',$advance_sources));
@@ -562,6 +573,9 @@ class SaleReturn
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
             /// stock item account entry
