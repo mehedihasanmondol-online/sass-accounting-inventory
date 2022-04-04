@@ -77,6 +77,11 @@ class SaleChangeInItem
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
         
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_delivery_change_in_items.branch_item_inventory_type_id 
+        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_change_in_items.challan_id 
         left join invoice_sales on invoice_delivery_challans.document_id_of = invoice_sales.document_id  
         

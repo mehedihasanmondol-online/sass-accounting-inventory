@@ -839,6 +839,10 @@
                                             {{#if software_info.item_additional_fields.size}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
+
 
                                             <th>Brand</th>
                                             <th>QTY+Bonus</th>
@@ -855,9 +859,12 @@
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
                                             {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
 
-                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '>' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
                                                 {{#if ../software_info.item_additional_fields.size}} {{else}} {{unit_name}} {{/if}}
                                             </td>
                                         </tr>
@@ -879,6 +886,12 @@
                                             {{#if software_info.item_additional_fields.size}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                             <!--<th>Remarks</th>-->
@@ -894,6 +907,9 @@
                                             <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
@@ -915,6 +931,9 @@
                                             <td>{{item_name}}</td>
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand_name}}</td>
                                             <td>{{quantity}}
@@ -943,6 +962,9 @@
                                             {{#if software_info.item_additional_fields.size}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -957,6 +979,9 @@
                                             <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
@@ -984,6 +1009,9 @@
                                             {{#if software_info.item_additional_fields.size}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -999,8 +1027,16 @@
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
                                             {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+                                            </td>
                                         </tr>
                                         {{/each}}
                                         </tbody>
@@ -1021,6 +1057,9 @@
                                                 {{#if software_info.item_additional_fields.size}}
                                                 <th>Size</th>
                                                 {{/if}}
+                                                {{#if manufacture_switch}}
+                                                <th>Inventory type</th>
+                                                {{/if}}
                                                 <th>Brand</th>
                                                 <th>QTY+Bonus</th>
                                             </tr>
@@ -1037,8 +1076,11 @@
                                                 {{#if ../software_info.item_additional_fields.size}}
                                                 <td>{{size}}</td>
                                                 {{/if}}
+                                                {{#if ../manufacture_switch}}
+                                                <td>{{inventory_type}} </td>
+                                                {{/if}}
                                                 <td>{{brand}}</td>
-                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
+                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '>' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
                                                     {{#if ../software_info.item_additional_fields.size}}
                                                     {{else}}
                                                     {{unit_name}}
@@ -1066,6 +1108,9 @@
                                             {{#if software_info.item_additional_fields.size}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
                                         </tr>
@@ -1080,6 +1125,9 @@
                                             <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
