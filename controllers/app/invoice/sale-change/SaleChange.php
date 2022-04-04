@@ -42,6 +42,7 @@ class SaleChange
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -388,9 +389,15 @@ class SaleChange
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids));
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids));
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
 
         foreach ($this->change_in_branch_item_ids as $index => $change_in_branch_item_id){
@@ -426,6 +433,7 @@ class SaleChange
                 "change_in_name" => $change_in_filter['name'],
                 "change_in_size" => '',
                 "change_in_inventory_type" => '',
+                "change_in_combined_stock_id" => '',
                 "change_in_item_id" =>$change_in_item_id,
 
                 "change_out_branch_item_id" => $change_out_branch_item_id,
@@ -438,6 +446,7 @@ class SaleChange
                 "change_out_name" => $change_out_filter['name'],
                 "change_out_size" => '',
                 "change_out_inventory_type" => '',
+                "change_out_combined_stock_id" => '',
                 "change_out_item_id" =>$change_out_item_id,
 
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -680,6 +689,10 @@ class SaleChange
                 $change_in_description .= " - ".$item['change_in_inventory_type'];
                 $change_in_advance_sources[] = $item['change_in_branch_item_inventory_type_id'];
             }
+
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $change_in_advance_sources[] = $item['change_in_combined_stock_id'];
+            }
             
             $change_out_advance_sources = array();
             $change_out_description = $item['change_out_name'];
@@ -691,6 +704,11 @@ class SaleChange
                 $change_out_description .= " - ".$item['change_out_inventory_type'];
                 $change_out_advance_sources[] = $item['change_out_branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $change_out_advance_sources[] = $item['change_out_combined_stock_id'];
+            }
+
+
             
 
             // change in account entry
@@ -734,6 +752,9 @@ class SaleChange
                 $change_in_description .= " - ".$item['change_in_inventory_type'];
                 $change_in_advance_sources[] = $item['change_in_branch_item_inventory_type_id'];
             }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $change_in_advance_sources[] = $item['change_in_combined_stock_id'];
+            }
 
             $change_out_advance_sources = array();
             $change_out_description = $item['change_out_name'];
@@ -744,6 +765,9 @@ class SaleChange
             if ($this->manufacture){
                 $change_out_description .= " - ".$item['change_out_inventory_type'];
                 $change_out_advance_sources[] = $item['change_out_branch_item_inventory_type_id'];
+            }
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $change_out_advance_sources[] = $item['change_out_combined_stock_id'];
             }
 
             /// in stock account entry
