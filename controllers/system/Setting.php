@@ -456,4 +456,28 @@ class Setting
         return $result;
     }
 
+    public function is_all_additional_stock_active(){
+        $result = 0;
+        $stock_type_data = (new ItemStockType())->types;
+        $total_active = 0;
+        foreach ($stock_type_data as $stock_type){
+            if (($this->item_additional_fields[$stock_type['additional_field_key']] ?? '')){
+                $total_active++;
+            }
+        }
+        if ($total_active == count($stock_type_data)){
+            $result = 1;
+        }
+
+        return $result;
+    }
+
+
+    public function set_manufacture_item_additional_field(){
+        if ($this->is_manufacture_switch_on()){
+            $this->item_additional_fields['inventory_type'] = 1;
+        }
+        return true;
+    }
+
 }

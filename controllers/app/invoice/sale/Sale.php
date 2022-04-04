@@ -42,6 +42,7 @@ class Sale
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -581,6 +582,7 @@ class Sale
         $stock_type_instance = new ItemStockType();
 
         $branch_item_sizes = array();
+
         if ($this->settings->item_additional_fields['size']) {
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
         }
@@ -589,9 +591,16 @@ class Sale
         if ($this->manufacture) {
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_branch_item_inventory_type_details($item_inventory_types);
         }
+
+        $combined_stocks = array();
+        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
         
 
@@ -616,6 +625,7 @@ class Sale
                 "name" => $filter['name'],
                 "size" => '',
                 "inventory_type" => '',
+                "combined_stock_id" => '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
                 "vat" => $filter['vat_amount'],
@@ -838,6 +848,10 @@ class Sale
             if ($this->manufacture){
                 $description .= " - ".$item['inventory_type'];
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
+            }
+
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
             }
 
 

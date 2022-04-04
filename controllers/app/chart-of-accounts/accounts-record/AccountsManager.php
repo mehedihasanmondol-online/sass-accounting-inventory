@@ -658,7 +658,7 @@ class AccountsManager
         $get_financial_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id);
         $id_information_instance = new IdInformation();
 
-        //user financial balance update
+        //financial balance update
         if ($this->user_sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
             $accounts_receivable_account = $accounts_mask_instance->get_mask_account_id("accounts_receivable",$get_mask_list);
             $accounts_payable_account = $accounts_mask_instance->get_mask_account_id("accounts_payable",$get_mask_list);
@@ -695,30 +695,17 @@ class AccountsManager
         }
 
 
-        /// item stock update
-
-        if ($this->branch_item_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
-            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
-            $inventory_account = $accounts_mask_instance->get_mask_account_id("inventory",$get_financial_mask_list);
-            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account,$inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+        /// item stock value financial update
+        if ($this->branch_item_sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
+           $inventory_account = $accounts_mask_instance->get_mask_account_id("inventory",$get_financial_mask_list);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
             $branch_item_instance = new BranchItem($this->assistant->crud->connection);
 
             foreach ($this->branch_item_sources as $branch_item_source){
 
 
                 if ($id_information_instance->id_type_name($branch_item_source) == "branch_item"){
-                    $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
-                        "account_id" => $stock_account,
-                        "source_id" => $branch_item_source,
-                        "advance_source_id" => '',
-                    ));
-
-                    if ($filter_account_balance){
-                        $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
-                    }
-
                     //stock value update
-
                     $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                         "account_id" => $inventory_account,
                         "source_id" => $branch_item_source,
@@ -734,35 +721,17 @@ class AccountsManager
             }
         }
 
-        /// item additional stock update
+        /// item additional stock value financial update
         foreach ($this->item_stock_type_instance->types as $type){
             $sources = $this->branch_item_stock_type_sources[$type['additional_field_key']];
 
-            if ($sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
-                $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+            if ($sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
                 $inventory_account = $accounts_mask_instance->get_mask_account_id("inventory",$get_financial_mask_list);
 
-                $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account,$inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+                $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
 
                 foreach ($sources as $branch_item_source){
-
                     if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_".$type['additional_field_key']){
-                        $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
-                            "account_id" => $stock_account,
-                            "advance_source_id" => $branch_item_source,
-                        ));
-                        if ($filter_account_balance){
-
-                            $this->assistant->crud->modifier($type['table_name'],"where ".$type['column_name']." = :source_id",array(
-                                "updates" => array(
-                                    "stock" => $filter_account_balance['accural_balance']
-                                ),
-                                "condition_data" => array(
-                                    ":source_id" => $branch_item_source
-                                )
-                            ));
-                        }
-
                         /// stock value update
                         $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                             "account_id" => $inventory_account,
@@ -788,11 +757,100 @@ class AccountsManager
 
         }
 
-        if ($this->combined_stock_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
-            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+        if ($this->combined_stock_sources and ($this->business_type_id != $this->settings->stock_business_type_id)){
             $inventory_account = $accounts_mask_instance->get_mask_account_id("inventory",$get_financial_mask_list);
 
-            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account,$inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($inventory_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+            $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
+            foreach ($this->combined_stock_sources as $branch_item_source){
+
+                if ($id_information_instance->id_type_name($branch_item_source) == "combined_additional_stock"){
+                    /// stock value update
+                    $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                        "account_id" => $inventory_account,
+                        "advance_source_id" => $branch_item_source,
+                    ));
+                    if ($filter_account_balance){
+                        $combined_stock_instance->update_stock_value($branch_item_source,$filter_account_balance['accural_balance']);
+                    }
+
+                }
+            }
+        }
+
+
+
+        
+
+
+        /// item stock update
+        if ($this->branch_item_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
+            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+            $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
+            foreach ($this->branch_item_sources as $branch_item_source){
+
+
+                if ($id_information_instance->id_type_name($branch_item_source) == "branch_item"){
+                    $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                        "account_id" => $stock_account,
+                        "source_id" => $branch_item_source,
+                        "advance_source_id" => '',
+                    ));
+
+                    if ($filter_account_balance){
+                        $branch_item_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
+                    }
+
+
+                }
+
+
+            }
+        }
+
+        /// item additional stock update
+        foreach ($this->item_stock_type_instance->types as $type){
+            $sources = $this->branch_item_stock_type_sources[$type['additional_field_key']];
+
+            if ($sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
+                $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+
+                $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
+
+                foreach ($sources as $branch_item_source){
+
+                    if ($id_information_instance->id_type_name($branch_item_source) == "branch_item_".$type['additional_field_key']){
+                        $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
+                            "account_id" => $stock_account,
+                            "advance_source_id" => $branch_item_source,
+                        ));
+                        if ($filter_account_balance){
+
+                            $this->assistant->crud->modifier($type['table_name'],"where ".$type['column_name']." = :source_id",array(
+                                "updates" => array(
+                                    "stock" => $filter_account_balance['accural_balance']
+                                ),
+                                "condition_data" => array(
+                                    ":source_id" => $branch_item_source
+                                )
+                            ));
+                        }
+
+
+                    }
+
+
+                }
+            }
+
+        }
+
+        if ($this->combined_stock_sources and ($this->business_type_id == $this->settings->stock_business_type_id)){
+            $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
+
+            $stock_accounts_last_updates = $accounts_last_update_instance->get_accounts_last_updates(array($stock_account),$this->branch_id,$this->sources,"full",$this->advance_sources);
             $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
             foreach ($this->combined_stock_sources as $branch_item_source){
 
@@ -805,20 +863,12 @@ class AccountsManager
                         $combined_stock_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);
                     }
 
-                    /// stock value update
-                    $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
-                        "account_id" => $inventory_account,
-                        "advance_source_id" => $branch_item_source,
-                    ));
-                    if ($filter_account_balance){
-                        $combined_stock_instance->update_stock_value($branch_item_source,$filter_account_balance['accural_balance']);
-                    }
-
                 }
 
 
             }
         }
+
 
 
 

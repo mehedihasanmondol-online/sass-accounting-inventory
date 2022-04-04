@@ -191,6 +191,7 @@ class SaleCustomization
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
+        $setting_instance->set_manufacture_item_additional_field();
         $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $array_instance = new ArrayAction();
         $logged_branch_id = $this->assistant->client->logged_branch_id();
@@ -213,11 +214,16 @@ class SaleCustomization
             $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
         }
 
+        $combined_stocks = array();
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
             "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
         );
-
         
 
         foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
@@ -257,6 +263,7 @@ class SaleCustomization
                                 "name" => $sale_item['name'],
                                 "size" =>  '',
                                 "inventory_type" => '',
+                                "combined_stock_id" => '',
                                 "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
                                 "flat_quantity" => $flat_quantity,
                                 "flat_rate" => $flat_rate,
@@ -280,7 +287,7 @@ class SaleCustomization
 
 
                             if ($flat_quantity > $sale_item['adjustable_quantity']){
-//                                throw new Exception("Too more adjustments in ".$sale_item['name']);
+                                throw new Exception("Too more adjustments in ".$sale_item['name']);
                             }
                         }
                         else{

@@ -595,7 +595,7 @@ class BranchItem
         $item_instance = new Item($this->assistant->crud->connection);
         $item_instance->update_config_properties($this->item_id);
         $this->flat_quantity = $unit_instance->item_unit_quantity($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
-        $this->flat_rate = $unit_instance->item_unit_price($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
+        $this->flat_rate = $unit_instance->item_unit_price($this->rate,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
         $this->item_name = $item_instance->name;
 
 
