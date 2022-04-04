@@ -46,3 +46,16 @@ class ManufactureTemplateFinishGoodsView extends ManufactureTemplateFinishGoods 
         $this->unit_id = "manufacture_template_finish_goods.unit_id";
     }
 }
+
+class ManufactureTemplateFinishGoodsBranchItemView extends ManufactureTemplateFinishGoods {
+    public $branch_item_id = "branch_items.branch_item_id";
+    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+    public $rate = "items.purchase_price as rate";
+    public function __construct()
+    {
+        $this->template_row_id = "manufacture_template_finish_goods.template_row_id";
+        $this->quantity = "manufacture_template_finish_goods.quantity";
+        $this->unit_id = "manufacture_template_finish_goods.unit_id";
+    }
+}
+

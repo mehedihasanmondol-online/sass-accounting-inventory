@@ -97,6 +97,26 @@ class ManufactureTemplate
         return $debugger;
     }
 
+    public function template_data($template_row_id){
+        $debugger = new Debugger();
+
+        $debugger->data = array(
+            "finish_goods" => (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
+            "raw_materials" => (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials_by_branch($template_row_id,$this->assistant->client->logged_branch_id())
+        );
+
+        foreach ($debugger->data['finish_goods'] as $index => $item){
+            $debugger->data['finish_goods'][$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            $debugger->data['finish_goods'][$index]['rate'] = $this->assistant->number->amount($item['rate']);
+        }
+        foreach ($debugger->data['raw_materials'] as $index => $item){
+            $debugger->data['raw_materials'][$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            $debugger->data['raw_materials'][$index]['rate'] = $this->assistant->number->amount($item['rate']);
+        }
+
+        $debugger->status = 1;
+        return $debugger;
+    }
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
@@ -191,21 +211,28 @@ class ManufactureTemplate
         $raw_materials_item_sizes = $_REQUEST['raw_material_item_size'] ?? array();
 
         foreach ($finish_goods_item_ids as $index => $item_id){
-            $this->finish_goods[] = array(
+            $item = array(
                 "item_id" => $item_id,
                 "quantity" => $finish_goods_item_quantities[$index],
                 "unit_id" => $finish_goods_item_units[$index],
                 "size_id" => $finish_goods_item_sizes[$index] ?? 0,
             );
+            if ($item['item_id'] and $item['quantity'] and $item['unit_id'] and $item['size_id']){
+                $this->finish_goods[] = $item;
+            }
+
         }
 
         foreach ($raw_materials_item_ids as $index => $item_id){
-            $this->raw_materials[] = array(
+            $item = array(
                 "item_id" => $item_id,
                 "quantity" => $raw_materials_item_quantities[$index],
                 "unit_id" => $raw_materials_item_units[$index],
                 "size_id" => $raw_materials_item_sizes[$index] ?? 0,
             );
+            if ($item['item_id'] and $item['quantity'] and $item['unit_id'] and $item['size_id']) {
+                $this->raw_materials[] = $item;
+            }
         }
 
     }

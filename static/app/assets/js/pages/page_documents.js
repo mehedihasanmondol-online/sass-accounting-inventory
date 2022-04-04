@@ -1124,8 +1124,37 @@ altair_documents  = {
                 'default': 'Support document image',
             }
         });
+
         let $rootScope = $scope.root;
-        Models.manufacture_template_finder($http,$rootScope,{});
+        Models.manufacture_template_finder($http,$rootScope,{
+            onChange:function (value,instance) {
+                Models.request_sender($http,"get","manufacture_template_data",function (response) {
+                    if (response.status){
+
+                        let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
+                        $("#form_document_services[data-type='finish_goods']").html(Models.compiler(default_finish_goods_items_template,{
+                            finish_goods:response.data.finish_goods,
+                            software_info:Models.software_info($scope.root),
+                            manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                            document_type_option:$scope.document_type_option
+                        }));
+
+                        let default_raw_material_items_template = $("#default_raw_material_items_template").html() || '';
+                        $("#form_document_services[data-type='raw_material']").html(Models.compiler(default_raw_material_items_template,{
+                            raw_materials:response.data.raw_materials,
+                            software_info:Models.software_info($scope.root),
+                            manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                            document_type_option:$scope.document_type_option
+                        }));
+
+                        altair_documents.manufacture_form_requirement($scope,$http,true);
+
+
+
+                    }
+                },["'"+value+"'"])
+            }
+        });
 
         let key_name = "branch_item";
 
@@ -2233,6 +2262,15 @@ altair_documents  = {
 
                         }
 
+                        document_data.document_type_option = $scope.document_sub_type;
+
+
+                        let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
+                        $("#form_document_services[data-type='finish_goods']").html(Models.compiler(default_finish_goods_items_template,document_data));
+
+                        let default_raw_material_items_template = $("#default_raw_material_items_template").html() || '';
+                        $("#form_document_services[data-type='raw_material']").html(Models.compiler(default_raw_material_items_template,document_data));
+                        
                         //// don't joint above condition
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);

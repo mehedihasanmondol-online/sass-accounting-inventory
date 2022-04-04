@@ -137,6 +137,11 @@
             return (new PWAConfiguration())->get()->conclusion();
         }
 
+        function manufacture_template_data($template_row_id){
+            return (new ManufactureTemplate())->template_data($template_row_id)->conclusion();
+        }
+
+
 
 
         function initiate(){
