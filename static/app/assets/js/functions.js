@@ -4148,6 +4148,12 @@ Models.list_of_add_buttons = function () {
             name:"Add new video",
             label:"video-manager"
         },
+        {
+            link:"add-manufacture-template",
+            name:"Add new manufacture template",
+            label:"manufacture-templates"
+        },
+
 
 
 
