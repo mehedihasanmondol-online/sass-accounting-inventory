@@ -635,7 +635,7 @@ class AccountHead
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashBalanceView());
         $sql = " left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
-          left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
+          left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.advance_source_id = :advance_source_id 
          
           where  accounts_heads.active != :delete and accounts_heads.id = :account_id and 
           accounts_heads.secondary_account_id = :secondary_account_id  group by accounts_heads.id 
@@ -645,7 +645,7 @@ class AccountHead
             ":secondary_account_id" => $bank_cash_account,
             ":account_id" => $bank_id,
             ":source_id" => '',
-            ":branch_id" => '',
+            ":advance_source_id" => '',
         );
 
         $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data);
@@ -674,7 +674,7 @@ class AccountHead
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashDataTableView());
         $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.branch_id = :branch_id 
+        left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.advance_source_id = :advance_source_id 
           where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
           accounts_heads.secondary_account_id = :secondary_account_id  and $data_table->like_sql group by accounts_heads.id 
          $data_table->order_sql
@@ -682,7 +682,7 @@ class AccountHead
         $data = array(
             ":delete" => 2,
             ":source_id" => '',
-            ":branch_id" => '',
+            ":advance_source_id" => '',
             ":secondary_delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
         );
