@@ -381,10 +381,10 @@ class BranchItem
         $setting_instance->update_item_additional_fields_property();
 
         $item_ids = array();
-        $branch_item_ids = array();
+        $query_branch_item_ids = array();
         foreach ($debugger->data as $item){
             $item_ids[] = $item['item_id'];
-            $branch_item_ids[] = $item['branch_item_id'];
+            $query_branch_item_ids[] = $item['branch_item_id'];
         }
         $unit_instance = new Unit($this->assistant->crud->connection);
         $items_units = $unit_instance->get_multiple_item_units($item_ids);
@@ -393,19 +393,19 @@ class BranchItem
         $items_sizes = array();
         if ($setting_instance->item_additional_fields['size']) {
             $size_instance = new BranchItemSize($this->assistant->crud->connection);
-            $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
+            $items_sizes = $size_instance->get_multiple_branch_item_sizes($query_branch_item_ids);
         }
 
         $items_inventory_types = array();
         if ($this->manufacture) {
             $inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
-            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($branch_item_ids);
+            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($query_branch_item_ids);
         }
         
         $items_combined_stocks = array();
         if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
             $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
-            $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($branch_item_ids);
+            $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($query_branch_item_ids);
         }
 
 
@@ -455,7 +455,7 @@ class BranchItem
         }
 
         if ($setting_instance->item_additional_fields['size']) {
-            foreach ($branch_item_ids as $index => $branch_item_id) {
+            foreach ($query_branch_item_ids as $index => $branch_item_id) {
                 $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
                     "branch_item_id" => $branch_item_id
                 ), true);
@@ -463,7 +463,7 @@ class BranchItem
         }
         
         if ($this->manufacture) {
-            foreach ($branch_item_ids as $index => $branch_item_id) {
+            foreach ($query_branch_item_ids as $index => $branch_item_id) {
                 $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types, array(
                     "branch_item_id" => $branch_item_id
                 ), true);
@@ -471,7 +471,7 @@ class BranchItem
         }
 
         if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
-            foreach ($branch_item_ids as $index => $branch_item_id) {
+            foreach ($query_branch_item_ids as $index => $branch_item_id) {
                 $debugger->data[$index]['combined_stocks'] = $array_instance->query_in_array($items_combined_stocks, array(
                     "branch_item_id" => $branch_item_id
                 ), true);
