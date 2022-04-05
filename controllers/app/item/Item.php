@@ -294,6 +294,11 @@ class Item
             if ($this->item_additional_fields['parts_number'] and $data_table->is_column_exist('parts_number')) {
                 $data_table->column_update("parts_number", "part_number_tag.tag");
             }
+            
+            if ($this->item_additional_fields['size'] and $data_table->is_column_exist('size')) {
+                $data_table->column_update("size", "size_tag.tag");
+            }
+            
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -313,6 +318,10 @@ class Item
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
         
+        left join item_sizes on item_sizes.item_id = items.item_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        
         ";
         if ($enrolment_data){
             $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
@@ -328,16 +337,28 @@ class Item
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
 
+        $item_ids = array();
+        foreach ($debugger->data['data'] as $item){
+            $item_ids[] = $item['item_id'];
 
-        if ($this->item_additional_fields['rack'] or $this->item_additional_fields['parts_number'] ){
-            $item_ids = array();
-            foreach ($debugger->data['data'] as $item){
-                $item_ids[] = $item['item_id'];
-
-            }
-
+        }
+        $racks = array();
+        $part_numbers = array();
+        $sizes = array();
+        if ($this->item_additional_fields['rack']){
             $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
+        }
+        if ($this->item_additional_fields['parts_number']){
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+        }
+        if ($this->item_additional_fields['size']){
+            $sizes = (new ItemSize($this->assistant->crud->connection))->get_multiple_item_sizes($item_ids);
+        }
+
+
+        if ($this->item_additional_fields['rack'] or $this->item_additional_fields['size'] or $this->item_additional_fields['parts_number'] ){
+
+
             foreach ($debugger->data['data'] as $index => $item){
 
                 if ($this->item_additional_fields['rack']) {
@@ -369,6 +390,22 @@ class Item
                     $part_number = join(", ", $part_number_names);
                     $debugger->data['data'][$index]['parts_number'] = $part_number;
                 }
+                
+                if ($this->item_additional_fields['size']) {
+                    $size_names = array();
+                    $filter = $array_instance->query_in_array($sizes, array(
+                        "item_id" => $item['item_id']
+                    ), true);
+                    foreach ($filter as $size) {
+                        $size_names[] = $size['size'];
+                    }
+                    if (!$size_names) {
+                        $size_names[] = "";
+                    }
+                    $size = join(", ", $size_names);
+                    $debugger->data['data'][$index]['size'] = $size;
+                }
+                
 
             }
         }

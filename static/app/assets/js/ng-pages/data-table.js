@@ -58,8 +58,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     label:"style",
                                     name:"Style"
                                 },
-
-
+                                {
+                                    label:"size",
+                                    name:"Size"
+                                },
 
                                 {
                                     label:"time",
@@ -94,11 +96,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 }
                             }
                             if (!item_additional_fields.parts_number){
-                                let index_number = Models.index_number($scope.table_columns_format,'label','part_number');
+                                let index_number = Models.index_number($scope.table_columns_format,'label','parts_number');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+
+                            if (!item_additional_fields.size){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','size');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
 
 
                         }
