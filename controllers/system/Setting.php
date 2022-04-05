@@ -478,6 +478,9 @@ class Setting
         if ($this->is_manufacture_switch_on()){
             $this->item_additional_fields['inventory_type'] = 1;
         }
+        else{
+            $this->item_additional_fields['inventory_type'] = 0;
+        }
         return true;
     }
 
