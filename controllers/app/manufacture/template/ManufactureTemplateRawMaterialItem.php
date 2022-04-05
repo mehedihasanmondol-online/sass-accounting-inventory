@@ -25,7 +25,10 @@ class ManufactureTemplateRawMaterialItem
 
     public function get_manufacture_template_raw_materials($template_row_id){
         $columns = $this->assistant->crud->columns_by_model(new App\ManufactureTemplateRawMaterial\Model\ManufactureTemplateRawMaterialView());
-        $sql = " 
+        $sql = " left join items on items.item_id = manufacture_template_raw_materials.item_id 
+        left join item_sizes on item_sizes.size_id = manufacture_template_raw_materials.size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        left join item_units on item_units.id = manufacture_template_raw_materials.unit_id 
         where manufacture_template_raw_materials.template_row_id = :template_row_id";
         $data = array(
             ":template_row_id" => $template_row_id,

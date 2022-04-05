@@ -37,6 +37,9 @@ class ManufactureTemplateFinishGoodsSchema implements \ModelInterface {
 }
 
 class ManufactureTemplateFinishGoodsView extends ManufactureTemplateFinishGoods {
+    public $size = "size_tag.tag as size";
+    public $unit = "item_units.unit_name as unit";
+    public $item_name = "items.name as item_name";
     public function __construct()
     {
         $this->template_row_id = "manufacture_template_finish_goods.template_row_id";

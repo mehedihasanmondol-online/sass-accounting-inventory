@@ -494,7 +494,6 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
                     that.addOption(item);
                 }
 
-                console.log(response.limit_action,keyword.length);
 
                 if (response.limit_action && keyword.length){
                     that.refreshOptions();

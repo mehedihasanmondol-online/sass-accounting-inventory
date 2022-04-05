@@ -217,7 +217,7 @@ class ManufactureTemplate
                 "unit_id" => $finish_goods_item_units[$index],
                 "size_id" => $finish_goods_item_sizes[$index] ?? 0,
             );
-            if ($item['item_id'] and $item['quantity'] and $item['unit_id'] and $item['size_id']){
+            if ($item['item_id'] and $item['quantity'] and $item['unit_id'] ){
                 $this->finish_goods[] = $item;
             }
 
@@ -230,7 +230,7 @@ class ManufactureTemplate
                 "unit_id" => $raw_materials_item_units[$index],
                 "size_id" => $raw_materials_item_sizes[$index] ?? 0,
             );
-            if ($item['item_id'] and $item['quantity'] and $item['unit_id'] and $item['size_id']) {
+            if ($item['item_id'] and $item['quantity'] and $item['unit_id']) {
                 $this->raw_materials[] = $item;
             }
         }
@@ -244,7 +244,8 @@ class ManufactureTemplate
         $this->template_id = $_REQUEST['template_id'] ?? $this->template_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->time = $this->assistant->time->current_time_stamp();
-        $this->active = 1;
+        $this->active = 0;
+        $this->active = $_REQUEST['active'] ?? $this->active;
 
 
         return true;
@@ -424,5 +425,36 @@ class ManufactureTemplate
 
     }
 
+    public function delete($id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assistant->crud->modifier("manufacture_templates","where id = :id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":id" => $id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
 
 }

@@ -181,7 +181,7 @@ var urls = {
     manufacture_template:{"url":"/manufacture-template","page":"manufacture-template"},
     add_manufacture_template:{"url":"/add-manufacture-template","page":"add-manufacture-template"},
     edit_manufacture_template:{"url":"/edit-manufacture-template/:id","page":"edit-manufacture-template"},
-
+    manufacture_temaplate:{"url":"/manufacture-template/:id","page":"manufacture-template"},
 
 
 };
@@ -777,6 +777,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "account-source",
         "document-source",
         "mapping",
+        "manufacture-template"
     ];
     let initial_pages = [
         "add-controller/system_designer",

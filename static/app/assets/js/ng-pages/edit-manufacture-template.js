@@ -67,7 +67,6 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
 
-                                console.log(Models.software_setting_by_key('item_additional_fields',$rootScope));
                                 if (this_unit_selecter){
                                     if (item_info !== undefined){
                                         Models.item_sizes($http,item_info,function (sizes) {
