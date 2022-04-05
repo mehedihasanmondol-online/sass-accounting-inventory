@@ -292,7 +292,7 @@ class Item
                 $data_table->column_update("rack","rack_tag.tag");
             }
             if ($this->item_additional_fields['parts_number'] and $data_table->is_column_exist('parts_number')) {
-                $data_table->column_update("part_number", "part_number_tag.tag");
+                $data_table->column_update("parts_number", "part_number_tag.tag");
             }
             $data_table->sql_generate();
 
@@ -367,7 +367,7 @@ class Item
                         $part_number_names[] = "";
                     }
                     $part_number = join(", ", $part_number_names);
-                    $debugger->data['data'][$index]['part_number'] = $part_number;
+                    $debugger->data['data'][$index]['parts_number'] = $part_number;
                 }
 
             }
