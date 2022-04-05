@@ -162,10 +162,13 @@ class SaleReport
                 "inventory_type_id" => $this->inventory_type_id,
             ));
 
+
             $debugger->data = $sale_data->data;
             $item_ids = array();
+            $document_ids = array();
             foreach ($debugger->data as $item){
                 $item_ids[] = $item['item_id'];
+                $document_ids[] = $item['document_id'];
 
             }
 
@@ -198,7 +201,9 @@ class SaleReport
                 "receiver_id" => $this->receiver_id,
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
+                "document_ids" => $document_ids
             ));
+
             if ($setting_instance->item_additional_fields['parts_number']) {
                 foreach ($change_out_data->data as $index => $item) {
                     $part_number_names = array();

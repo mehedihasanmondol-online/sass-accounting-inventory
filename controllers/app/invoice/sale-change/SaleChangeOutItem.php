@@ -117,6 +117,7 @@ class SaleChangeOutItem
         $receiver_id = $requirement['receiver_id'] ?? '';
         $sale_person_id = $requirement['sale_person_id'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
+        $document_ids = $requirement['document_ids'] ?? array();
 
 
         $columns = $this->assistant->crud->columns_by_model(new \App\SaleChangeOutItem\Model\SaleChangeOutReportView());
@@ -141,40 +142,43 @@ class SaleChangeOutItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         
-        
         where  documents.active != :delete ";
         $data = array(
             ":delete" => 2,
         );
 
-        if ($start_date){
-            $sql .= " and DATE(documents.time)>=:start_date ";
-            $data[':start_date'] = $start_date;
 
-        }
+        $join_document_ids = $this->assistant->crud->sql_in_maker($document_ids);
+        $sql .= " and invoice_sales.document_id in ($join_document_ids) ";
 
-        if ($end_date){
-            $sql .= " and DATE(documents.time)<=:end_date ";
-            $data[':end_date'] = $end_date;
-
-        }
-
-        if ($receiver_id){
-            $sql .= " and documents.receiver_id = :user_id ";
-            $data[':user_id'] = $receiver_id;
-
-        }
-        if ($sale_person_id){
-            $sql .= " and user_sales_records.user_id = :sale_person_id ";
-            $data[':sale_person_id'] = $sale_person_id;
-
-        }
-
-        if ($branch_id){
-            $sql .= " and documents.branch_id = :branch_id ";
-            $data[':branch_id'] = $branch_id;
-
-        }
+//        if ($start_date){
+//            $sql .= " and DATE(documents.time)>=:start_date ";
+//            $data[':start_date'] = $start_date;
+//
+//        }
+//
+//        if ($end_date){
+//            $sql .= " and DATE(documents.time)<=:end_date ";
+//            $data[':end_date'] = $end_date;
+//
+//        }
+//
+//        if ($receiver_id){
+//            $sql .= " and documents.receiver_id = :user_id ";
+//            $data[':user_id'] = $receiver_id;
+//
+//        }
+//        if ($sale_person_id){
+//            $sql .= " and user_sales_records.user_id = :sale_person_id ";
+//            $data[':sale_person_id'] = $sale_person_id;
+//
+//        }
+//
+//        if ($branch_id){
+//            $sql .= " and documents.branch_id = :branch_id ";
+//            $data[':branch_id'] = $branch_id;
+//
+//        }
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
