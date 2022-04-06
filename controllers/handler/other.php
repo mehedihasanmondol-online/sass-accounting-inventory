@@ -1359,5 +1359,38 @@ class other{
         return $result;
     }
 
-
+    function tags_deleter(){
+        $return_object = array(
+            "status" => 0,
+            "errors" => array(),
+            "messages" => array()
+        );
+        try{
+            if (isset($_REQUEST['tags'])){
+                $tags = explode(",",$_REQUEST['tags']);
+                $sql = "active=:active where id=:id";
+                $delete_data = array();
+                foreach ($tags as $tag_id){
+                    $delete_data[] = array(
+                        ":active" => 2,
+                        ":id" => $tag_id
+                    );
+                }
+                $delete = $this->common->modifier("tags",$sql,$delete_data,true);
+                if (!$delete){
+                    $return_object['errors'][] = "Tags delete failed";
+                }
+                else{
+                    $return_object['status'] = 1;
+                }
+            }
+            else{
+                $return_object['errors'][] = "Tags empty";
+            }
+        }catch (Exception $exception){
+            $return_object['errors'][] = $exception->getMessage();
+        }
+        return $return_object;
     }
+
+}

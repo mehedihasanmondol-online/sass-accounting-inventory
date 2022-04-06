@@ -148,6 +148,8 @@ class ManufactureTemplate
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
+            "template_id" => "required",
+            "template_name" => "required",
             //// raw materials items
             'raw_material_item_id' => 'array|required',
             "raw_material_item_id.*" => "required",
@@ -185,7 +187,7 @@ class ManufactureTemplate
         }
 
         $validation = $validation_instance->validate($rules,array(
-
+            "template_name" => "Job title is required"
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;

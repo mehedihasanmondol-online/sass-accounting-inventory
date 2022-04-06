@@ -10,6 +10,8 @@ app.register.controller("add_item",['$scope','$http','$rootScope','service','$lo
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.inventory_type_tag_recommend = Models.inventory_type_tag_recommend($rootScope);
+
                     Models.request_sender($http,"get","branches",function (response) {
                         if (response.data !== undefined){
                             $scope.permission_branches = response.data;
