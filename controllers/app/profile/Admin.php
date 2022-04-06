@@ -535,7 +535,7 @@ class Admin extends Profile
             if ($menus_ids[0] == "all"){
                 $active = 1;
             }
-            $first_stage_ids = array(95,42,93,99,100,105,157,172);
+            $first_stage_ids = array(95,42,93,99,100,105,157,172,179);
             $selected_first_stage_ids = array();
             $partial_first_stage_ids = array();
             $time = $this->assistant->time->current_time_stamp();
