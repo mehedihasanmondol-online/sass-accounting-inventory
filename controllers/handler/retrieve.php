@@ -712,6 +712,7 @@
             return $request_instance->estimate_items(array(
                 "search_keyword" => $keyword,
                 "item_ids" => $_REQUEST['item_ids'] ?? '',
+                "inventory_type" => $_REQUEST['inventory_type'] ?? '',
             ),100,$skip)->conclusion();
 
         }

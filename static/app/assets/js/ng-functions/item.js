@@ -435,6 +435,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         set_first:false,
         initial_load:true,
         shortcut_tooltip:true,
+        inventory_type:null,
         searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','style','model_number'],
         defaultSearchField:['label','alternate_name','group_name','category_name','style','model_number'],
         onChange:function () {
@@ -467,6 +468,11 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         if (default_item_id){
             other.data.item_ids = default_item_id;
         }
+
+        if (default_options.inventory_type){
+            other.data.inventory_type = default_options.inventory_type;
+        }
+
 
 
 

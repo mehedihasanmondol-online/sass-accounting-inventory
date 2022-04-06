@@ -418,10 +418,12 @@ class Item
     public function estimate_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+        $inventory_type_recommended_tags = (new ItemInventoryType())->recommended_tags;
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $item_ids = $requirement['item_ids'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
+        $inventory_type = $requirement['inventory_type'] ?? '';
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -434,6 +436,8 @@ class Item
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
         
+        left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
@@ -465,6 +469,11 @@ class Item
         if ($item_ids){
             $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
             $sql .= " and items.item_id in($join_item_ids) ";
+        }
+
+        if ($inventory_type){
+            $sql .= " and inventory_type_tag.tag = :inventory_type ";
+            $sql_data[':inventory_type'] = $inventory_type_recommended_tags[$inventory_type];
         }
 
         $sql .= " group by items.item_id limit $skip,$limit ";

@@ -11,16 +11,19 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
             Models.handlebars_resource(function () {
                 $scope.$applyAsync(function () {
 
-                    $scope.line_initialize = function(){
+                    $scope.line_initialize = function(element){
+                        let selectize_element = element.find(".item-finder");
+                        let inventory_type = selectize_element.attr("data-type") || '';
                         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
                         Models.custom_selectize(".document-service-unit",{});
 
                         Models.custom_selectize(".document-service-size",{});
 
                         Models.item_finder($http,$rootScope,{
-                            key_name:"only_item",
-                            element:".item-finder",
+                            key_name:"only_item_"+inventory_type,
+                            element:selectize_element,
                             shortcut_tooltip:false,
+                            inventory_type,
                             onChange:function (value,instance) {
                                 let list = Models.get_list_from_selectize(instance);
                                 // filter this item info
@@ -93,7 +96,7 @@ app.register.controller("add_manufacture_template",['$scope','$http','$rootScope
                         });
                     };
                     altair_forms.dynamic_fields(null,null,0,function (element) {
-                        $scope.line_initialize();
+                        $scope.line_initialize(element);
                         Models.init_requirement();
                     });
                 });

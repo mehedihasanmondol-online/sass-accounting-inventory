@@ -39,7 +39,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                 wraper.attr('dynamic-fields-counter',i);
 
                                 altair_forms.dynamic_fields($(this).closest(".items-parent"),null,items.length,function (element) {
-                                    $scope.line_initialize();
+                                    $scope.line_initialize(element);
                                 });
 
                             });
@@ -49,16 +49,20 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                         });
                     },["'"+$scope.template_id+"'"]);
 
-                    $scope.line_initialize = function(){
+                    $scope.line_initialize = function(element){
+                        let selectize_element = $(element).find(".item-finder");
+                        let inventory_type = selectize_element.attr("data-type") || '';
+
                         let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
                         Models.custom_selectize(".document-service-unit",{});
 
                         Models.custom_selectize(".document-service-size",{});
 
                         Models.item_finder($http,$rootScope,{
-                            key_name:"only_item",
-                            element:".item-finder",
+                            key_name:"only_item_"+inventory_type,
+                            element:selectize_element,
                             shortcut_tooltip:false,
+                            inventory_type,
                             onChange:function (value,instance) {
                                 let list = Models.get_list_from_selectize(instance);
                                 // filter this item info
