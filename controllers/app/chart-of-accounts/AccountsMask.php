@@ -124,6 +124,7 @@ class AccountsMask
                 (new AccountsMaskMeta("sale"))->get_meta(),
                 (new AccountsMaskMeta("purchase"))->get_meta(),
                 (new AccountsMaskMeta("inventory"))->get_meta(),
+                (new AccountsMaskMeta("sales_tax"))->get_meta(),
             );
         }
 

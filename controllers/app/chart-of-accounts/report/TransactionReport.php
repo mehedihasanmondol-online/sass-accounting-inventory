@@ -258,6 +258,14 @@ class TransactionReport
                 $report_info_array[] = "Contact: ".$profile_instance->name;
             }
 
+            if (count($this->account_ids) == 1){
+                $account_head_instance = new AccountHead($this->assistant->crud->connection);
+                $account_head_instance->update_properties($this->account_ids[0]);
+                $report_info .= "<p>Accounts: ".$account_head_instance->name;
+                $report_info_array[] = "Accounts: ".$account_head_instance->name;
+                
+            }
+
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 

@@ -717,6 +717,14 @@
 
         }
 
+        function get_report_requirement($page_label){
+
+            $request_instance = new ReportPageRequirement();
+            return $request_instance->get_report_requirement($page_label);
+
+        }
+
+
 
         function tags($type){
             $tag_instance = new Tag();
