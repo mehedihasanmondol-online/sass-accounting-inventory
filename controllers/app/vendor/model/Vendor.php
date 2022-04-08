@@ -118,3 +118,16 @@ class VendorDocumentView extends Vendor {
     public $sender_address = "vendors.address as sender_address";
 
 }
+
+class VendorBalanceReportView extends Vendor {
+    public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
+
+    public function __construct()
+    {
+
+        $this->balance = "vendors.balance";
+        $this->contact_person = "vendors.contact_person";
+
+    }
+}

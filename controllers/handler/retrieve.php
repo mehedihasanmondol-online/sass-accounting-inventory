@@ -999,6 +999,10 @@
         function customer_balance_report($export=false){
             return (new CustomerBalanceReport())->get_report($export)->conclusion();
         }
+        function supplier_balance_report($export=false){
+            return (new SupplierBalanceReport())->get_report($export)->conclusion();
+        }
+
 
 
         function audit_report($export=false){

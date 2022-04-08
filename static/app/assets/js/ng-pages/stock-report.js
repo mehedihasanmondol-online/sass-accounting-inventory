@@ -2,7 +2,7 @@
 app.register.controller("stock_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
-    $scope.page_title = "Stock report";
+    $scope.page_title = "Inventory";
     let visible_columns = [];
 
     let loaded = 0;

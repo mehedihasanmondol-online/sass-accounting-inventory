@@ -973,7 +973,7 @@ class Menu
 
             array(
                 "id" => 107,
-                "menu_name" => "Available stock",
+                "menu_name" => "Inventory",
                 "parent_id" => 105,
                 "link" => "stock-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
@@ -985,21 +985,6 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 144,
-                "menu_name" => "Stock Flow",
-                "parent_id" => 105,
-                "link" => "stock-transactions-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
             array(
                 "id" => 106,
                 "menu_name" => "Sales",
@@ -1014,27 +999,6 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-
-
-            array(
-                "id" => 75,
-                "menu_name" => "Account Transactions",
-                "parent_id" => 105,
-                "link" => "transactions-report",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
-
-
-
-
             array(
                 "id" => 176,
                 "menu_name" => "Cash Book",
@@ -1049,26 +1013,83 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
             array(
-                "id" => 76,
-                "menu_name" => "Cash Flow",
+                "id" => 178,
+                "menu_name" => "To be received",
                 "parent_id" => 105,
-                "link" => "cash-flow-report",
-                "icon" => "",
+                "link" => "customer-balance-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
                 "admin" => 1,
                 "promoter" => 0,
-                "worker" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 189,
+                "menu_name" => "To be paid out",
+                "parent_id" => 105,
+                "link" => "supplier-balance-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
 
             array(
-                "id" => 74,
-                "menu_name" => "Profit & Loss",
+                "id" => 187,
+                "menu_name" => "Customer statement",
                 "parent_id" => 105,
-                "link" => "profit-and-loss-report",
+                "link" => "customer-statement-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 188,
+                "menu_name" => "Supplier statement",
+                "parent_id" => 105,
+                "link" => "supplier-statement-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 186,
+                "menu_name" => "Sales tax",
+                "parent_id" => 105,
+                "link" => "sales-tax-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 75,
+                "menu_name" => "A/C Transactions",
+                "parent_id" => 105,
+                "link" => "transactions-report",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1093,6 +1114,34 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 76,
+                "menu_name" => "Cash Flow",
+                "parent_id" => 105,
+                "link" => "cash-flow-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 74,
+                "menu_name" => "Profit & Loss",
+                "parent_id" => 105,
+                "link" => "profit-and-loss-report",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
                 "id" => 84,
                 "menu_name" => "Balance Sheet",
                 "parent_id" => 105,
@@ -1107,10 +1156,25 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
-                "id" => 178,
-                "menu_name" => "Customer balance",
-                "parent_id" => 105,
-                "link" => "customer-balance-report",
+                "id" => 190,
+                "menu_name" => "Utilities & Tool",
+                "parent_id" => 0,
+                "link" => "#",
+                "icon" => "<i class='material-icons'>bookmark_border</i>",
+                "active" => 1,
+                "menu_type" => "multiple",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
+                "id" => 124,
+                "menu_name" => "User flow",
+                "parent_id" => 190,
+                "link" => "route-history-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1122,11 +1186,11 @@ class Menu
             ),
 
             array(
-                "id" => 124,
-                "menu_name" => "User flow",
-                "parent_id" => 105,
-                "link" => "route-history-report",
-                "icon" => "<i class='material-icons'>timeline</i>",
+                "id" => 144,
+                "menu_name" => "Inventory Flow",
+                "parent_id" => 190,
+                "link" => "stock-transactions-report",
+                "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
                 "admin" => 1,
@@ -1135,6 +1199,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
             array(
                 "id" => 177,
                 "menu_name" => "Audit report",
@@ -1149,21 +1214,6 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 186,
-                "menu_name" => "Sales tax",
-                "parent_id" => 105,
-                "link" => "sales-tax-report",
-                "icon" => "<i class='material-icons'>timeline</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
 
 
             array(
