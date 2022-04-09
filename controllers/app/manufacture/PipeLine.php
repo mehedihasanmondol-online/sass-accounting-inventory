@@ -207,6 +207,43 @@ class PipeLine extends FinishGoods
             }
 
         }
+        foreach ($this->finish_goods_items as $index => $item){
+            $branch_item_id = $item['branch_item_id'];
+            //filter branch item
+            $stock_item = $array_instance->query_in_array($this->branch_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            if (!$stock_item){
+                throw new Exception("Branch item not found");
+            }
+
+
+            $quantity = $item['quantity'];
+            $unit_id = $item['unit_id'];
+            $rate = $item['rate'];
+            $item_id = $item['item_id'];
+
+            $flat_quantity = $unit_instance->item_unit_quantity($quantity,$unit_id,"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item_id
+                ),true),
+                $stock_item['default_unit_id']
+            );
+
+            $flat_rate = $unit_instance->item_unit_price($rate,$unit_id,"default",
+                $array_instance->query_in_array($this->item_units,array(
+                    "item_id" => $item_id
+                ),true),
+                $stock_item['default_unit_id']
+            );
+
+            $this->finish_goods_items[$index]['flat_quantity'] = $flat_quantity;
+            $this->finish_goods_items[$index]['flat_rate'] = $flat_rate;
+
+
+
+        }
+
 
     }
 
@@ -232,6 +269,14 @@ class PipeLine extends FinishGoods
             $this->pipeline_items[$index]['line_total'] = $line_calculation['line_total'];
             $this->pipeline_items[$index]['grand_total'] = $line_calculation['grand_total'];
         }
+
+        foreach ($this->finish_goods_items as $index => $item){
+            $line_calculation = $this->line_calculation($item);
+            ///update item fields
+            $this->finish_goods_items[$index]['line_total'] = $line_calculation['line_total'];
+            $this->finish_goods_items[$index]['grand_total'] = $line_calculation['grand_total'];
+        }
+
 
         $this->grand_total = $calculated_data['grand_total'];
         $this->raw_material_grand_total = $calculated_data['raw_material_grand_total'];
@@ -272,19 +317,19 @@ class PipeLine extends FinishGoods
         }
 
         if ($this->finish_goods_items){
-            $pipeline_item_instance = new PipeLineEstimateFinishGoodsItem($this->assistant->crud->connection);
-            $pipeline_item_instance->document_id = $this->document_id;
-            foreach ($this->pipeline_items as $item){
-                $pipeline_item_instance->branch_item_id = $item['branch_item_id'];
-                $pipeline_item_instance->branch_item_size_id = $item['branch_item_size_id'];
-                $pipeline_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
-                $pipeline_item_instance->quantity = $item['quantity'];
-                $pipeline_item_instance->flat_quantity = $item['flat_quantity'];
-                $pipeline_item_instance->rate = $item['rate'];
-                $pipeline_item_instance->line_total = $item['line_total'];
-                $pipeline_item_instance->unit_id = $item['unit_id'];
+            $pipeline_estimate_finish_goods_item_instance = new PipeLineEstimateFinishGoodsItem($this->assistant->crud->connection);
+            $pipeline_estimate_finish_goods_item_instance->document_id = $this->document_id;
+            foreach ($this->finish_goods_items as $item){
+                $pipeline_estimate_finish_goods_item_instance->branch_item_id = $item['branch_item_id'];
+                $pipeline_estimate_finish_goods_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+                $pipeline_estimate_finish_goods_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+                $pipeline_estimate_finish_goods_item_instance->quantity = $item['quantity'];
+                $pipeline_estimate_finish_goods_item_instance->flat_quantity = $item['flat_quantity'];
+                $pipeline_estimate_finish_goods_item_instance->rate = $item['rate'];
+                $pipeline_estimate_finish_goods_item_instance->line_total = $item['line_total'];
+                $pipeline_estimate_finish_goods_item_instance->unit_id = $item['unit_id'];
 
-                $pipeline_item_instance->create();
+                $pipeline_estimate_finish_goods_item_instance->create();
             }
         }
 
