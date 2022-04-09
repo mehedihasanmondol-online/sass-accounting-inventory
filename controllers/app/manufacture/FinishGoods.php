@@ -371,41 +371,6 @@ class FinishGoods
 
         $recomended_tags = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
 
-        if ($this->document_type_option_id == 40){
-            //if pipeline save finish goods as pipeline
-            foreach ($this->finish_goods_items as $index => $item){
-                $pipeline_inventory_type = $array_instance->query_in_array($branch_item_inventory_types,array(
-                    "branch_item_id" => $item['branch_item_id'],
-                    "inventory_type" => $recomended_tags['pipeline']
-                ));
-                if (!$pipeline_inventory_type){
-                    throw new Exception("Pipeline tag not assigned of ".$item['name']);
-                }
-                else{
-                    $this->finish_goods_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
-                }
-
-            }
-        }
-        elseif($this->pipeline_to_finish_goods){
-
-            //if pipeline convertion as finish goods
-            foreach ($this->raw_material_items as $index => $item){
-                $pipeline_inventory_type = $array_instance->query_in_array($branch_item_inventory_types,array(
-                    "branch_item_id" => $item['branch_item_id'],
-                    "inventory_type" => $recomended_tags['pipeline']
-                ));
-                if (!$pipeline_inventory_type){
-                    throw new Exception("Pipeline tag not assigned of ".$item['name']);
-                }
-                else{
-                    $this->raw_material_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
-                }
-
-            }
-        }
-
-
         foreach ($this->raw_material_items as $index => $item){
             $branch_item_id = $item['branch_item_id'];
             //filter branch item
@@ -576,13 +541,7 @@ class FinishGoods
         $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         $finish_goods_document_element_id = 52;
         $raw_material_document_element_id = 50;
-        if ($this->document_type_option_id == 40){
-            $finish_goods_document_element_id = 107;//// finish goods as pipeline
-            $raw_material_document_element_id = 106;
-        }
-        if ($this->pipeline_to_finish_goods){
-            $raw_material_document_element_id = 110; /// raw material as pipeline
-        }
+
         foreach ($this->finish_goods_items as $item){
             $advance_sources = array();
             // item account entry
@@ -634,13 +593,6 @@ class FinishGoods
 
         $finish_goods_document_element_id = 53;
         $raw_material_document_element_id = 51;
-        if ($this->document_type_option_id == 40){
-            $finish_goods_document_element_id = 109;//// finish goods as pipeline
-            $raw_material_document_element_id = 108;
-        }
-        if ($this->pipeline_to_finish_goods){
-            $raw_material_document_element_id = 111; /// raw material as pipeline
-        }
 
         foreach ($this->finish_goods_items as $item){
             $advance_sources = array();
