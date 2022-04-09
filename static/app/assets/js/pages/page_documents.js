@@ -1174,7 +1174,7 @@ altair_documents  = {
 
 
 
-            altair_documents.item_selectize_requirement(key_name,true,$http,$scope);
+            altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false);
         }
         let append_service = function(clicked_button) {
             let $invoice_services = $(clicked_button).closest('.items-area').find('#form_document_services');

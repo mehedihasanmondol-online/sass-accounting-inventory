@@ -388,6 +388,7 @@ class FinishGoods
             }
         }
         elseif($this->pipeline_to_finish_goods){
+
             //if pipeline convertion as finish goods
             foreach ($this->raw_material_items as $index => $item){
                 $pipeline_inventory_type = $array_instance->query_in_array($branch_item_inventory_types,array(
@@ -398,7 +399,7 @@ class FinishGoods
                     throw new Exception("Pipeline tag not assigned of ".$item['name']);
                 }
                 else{
-                    $this->finish_goods_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
+                    $this->raw_material_items[$index]['branch_item_inventory_type_id'] = $pipeline_inventory_type['branch_item_inventory_type_id'];
                 }
 
             }

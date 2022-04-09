@@ -736,6 +736,7 @@ class AccountsManager
                         $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                             "account_id" => $inventory_account,
                             "advance_source_id" => $branch_item_source,
+                            "source_id" => ""
                         ));
                         if ($filter_account_balance){
 
@@ -769,6 +770,7 @@ class AccountsManager
                     $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                         "account_id" => $inventory_account,
                         "advance_source_id" => $branch_item_source,
+                        "source_id" => ""
                     ));
                     if ($filter_account_balance){
                         $combined_stock_instance->update_stock_value($branch_item_source,$filter_account_balance['accural_balance']);
@@ -825,6 +827,7 @@ class AccountsManager
                         $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                             "account_id" => $stock_account,
                             "advance_source_id" => $branch_item_source,
+                            "source_id" => ""
                         ));
                         if ($filter_account_balance){
 
@@ -858,6 +861,7 @@ class AccountsManager
                     $filter_account_balance = $array_instance->query_in_array($stock_accounts_last_updates,array(
                         "account_id" => $stock_account,
                         "advance_source_id" => $branch_item_source,
+                        "source_id" => ""
                     ));
                     if ($filter_account_balance){
                         $combined_stock_instance->update_stock($branch_item_source,$filter_account_balance['accural_balance']);

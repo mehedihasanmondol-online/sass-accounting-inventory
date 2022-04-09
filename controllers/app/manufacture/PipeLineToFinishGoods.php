@@ -59,18 +59,24 @@ class PipeLineToFinishGoods extends FinishGoods
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $save_finish_goods = $this->save_finish_goods();
-
-                (new PipeLine($this->assistant->crud->connection))->status_update($this->pipeline_document_id,1);
-
-                $this->save_activity($this->pipeline_document_id,"convert");
-
-                $debugger_instance->add_property("pipeline_document_id",$this->pipeline_document_id);
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->add_property('stock_updates',$save_finish_goods->stock_updates ?? array());
-
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
+                if(!$save_finish_goods->status){
+                    $debugger_instance->merge_issues_from_other($save_finish_goods);
                 }
+                else{
+                    (new PipeLine($this->assistant->crud->connection))->status_update($this->pipeline_document_id,1);
+
+                    $this->save_activity($this->pipeline_document_id,"convert");
+
+                    $debugger_instance->add_property("pipeline_document_id",$this->pipeline_document_id);
+                    if (!$debugger_instance->issue_found()){
+                        $debugger_instance->add_property('stock_updates',$save_finish_goods->stock_updates ?? array());
+
+                        $debugger_instance->status = 1;
+                        $transaction->status = 1;
+                    }
+                }
+
+
 
             },function ($transaction) use(&$debugger_instance){/// on error call back
                 $debugger_instance->add_error($transaction->error);
