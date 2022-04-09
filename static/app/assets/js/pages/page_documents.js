@@ -1117,7 +1117,7 @@ altair_documents  = {
 
 
     },
-    manufacture_form_requirement:function($scope,$http,edit=false){
+    manufacture_form_requirement:function($scope,$http,edit=false,dropDownOption=true){
         invoice_calculation = Models.invoice_bill_calculation($scope);
 
         Models.dropify({
@@ -1147,7 +1147,7 @@ altair_documents  = {
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                             document_type_option:$scope.document_type_option
                         }));
-                        
+
                         let default_pipeline_items_template = $("#default_pipeline_items_template").html() || '';
                         $("#form_document_services[data-type='pipeline']").html(Models.compiler(default_pipeline_items_template,{
                             pipeline_items:response.data.pipeline_items,
@@ -1155,7 +1155,7 @@ altair_documents  = {
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                             document_type_option:$scope.document_type_option
                         }));
-                        
+
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
 
@@ -2261,9 +2261,12 @@ altair_documents  = {
             let document_id = $(this).attr('data-id');
             altair_documents.document_disable();
 
-            altair_documents.get_preview_data($http,$scope,document_id,function (document_data) {
+            Models.request_sender($http,"get","pipeline_to_finish_goods_conversion_data",function (response) {
 
+                let document_data = response.data;
                 document_data.software_info = Models.software_info($scope.root);
+                document_data.currency = $scope.root.currency;
+                document_data.current_date = $scope.current_date;
 
                 altair_md.card_show_hide($document_card, insert_form, function () {
                     show_form(function () {
@@ -2279,8 +2282,8 @@ altair_documents  = {
                         let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
                         $("#form_document_services[data-type='finish_goods']").html(Models.compiler(default_finish_goods_items_template,document_data));
 
-                        let default_raw_material_items_template = $("#default_raw_material_items_template").html() || '';
-                        $("#form_document_services[data-type='raw_material']").html(Models.compiler(default_raw_material_items_template,document_data));
+                        let default_pipeline_items_template = $("#default_pipeline_items_template").html() || '';
+                        $("#form_document_services[data-type='pipeline']").html(Models.compiler(default_pipeline_items_template,document_data));
                         
                         //// don't joint above condition
 
@@ -2304,7 +2307,7 @@ altair_documents  = {
                 }, document_data,$('#document_convert_form_template'));
 
                 $("[data-button-name='save_and_new']").addClass("uk-hidden");
-            });
+            },["'"+document_id+"'"]);
 
 
 

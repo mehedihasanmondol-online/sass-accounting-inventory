@@ -697,6 +697,13 @@
 
         }
 
+        function pipeline_to_finish_goods_conversion_data($document_id){
+            $request_instance = new PipeLineToFinishGoods();
+            return $request_instance->pipeline_to_finish_goods_conversion_data($document_id)->conclusion();
+
+        }
+
+
 
         function cart_items($branch_item_ids){
             $request_instance = new BranchItem();

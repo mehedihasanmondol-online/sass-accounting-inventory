@@ -740,16 +740,16 @@ class FinishGoods
                 }
 
                 /// save financial accounts entries
-//                $generate_accounts = $this->generate_financial_accounts();
-//                if (!$generate_accounts->status){
-//                    $debugger_instance->merge_issues_from_other($generate_accounts);
-//                }
-//
-//                /// save stock accounts entries
-//                $generate_accounts = $this->generate_stock_accounts();
-//                if (!$generate_accounts->status){
-//                    $debugger_instance->merge_issues_from_other($generate_accounts);
-//                }
+                $generate_accounts = $this->generate_financial_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
+
+                /// save stock accounts entries
+                $generate_accounts = $this->generate_stock_accounts();
+                if (!$generate_accounts->status){
+                    $debugger_instance->merge_issues_from_other($generate_accounts);
+                }
 
                 $this->save_activity($this->document_id,"add");
 
