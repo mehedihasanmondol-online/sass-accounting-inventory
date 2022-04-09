@@ -160,7 +160,7 @@
         <div class="uk-grid uk-margin-large-bottom">
             <div class="uk-width-medium-1-1">
                 <form class="save-all-form">
-                    <h3 class="heading_c">{{document_type_option_name}}</h3>
+                    <h3 class="heading_c">Pipeline items</h3>
                     <table class="uk-table">
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
@@ -181,7 +181,7 @@
 
                         </thead>
                         <tbody>
-                        {{#each finish_goods}}
+                        {{#each pipeline_items}}
                         <tr class="uk-table-middle item-row">
                             <td>{{calc @index '+' 1}}. </td>
                             <td>
@@ -206,7 +206,9 @@
                         {{/each}}
                         </tbody>
                     </table>
-                    <h3 class="heading_c">Raw materials</h3>
+                    <h3 class="heading_c">
+                        Raw materials
+                    </h3>
                     <table class="uk-table">
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
@@ -261,7 +263,9 @@
 
                     <div class="uk-width-medium-1-2 uk-margin-top">
 
-
+                        {{#ifCond document_type_option '==' 40}}
+                        <button class="md-btn md-btn-primary md-btn-mini convert-button" data-id="{{document_id}}">Convert as finish goods</button>
+                        {{/ifCond}}
                         {{#if support_image_available}}
                         <div class="uk-margin-top hidden-print">
                             {{#each support_images}}
@@ -289,8 +293,8 @@
                                 <td class="uk-text-right">{{raw_material_grand_total}} {{currency}}</td>
                             </tr>
                             <tr>
-                                <td>Finish goods total:</td>
-                                <td class="uk-text-right">{{finish_goods_grand_total}} {{currency}}</td>
+                                <td>Pipeline total:</td>
+                                <td class="uk-text-right">{{grand_total}} {{currency}}</td>
                             </tr>
 
                         </table>
@@ -395,10 +399,10 @@
                 </div>
 
             </div>
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-1-1 items-area">
-                    <h3 class="heading_c">Finish goods</h3>
-                    <div id="form_document_services" data-type="finish_goods">
+            <div class="uk-grid render-container" data-uk-grid-margin>
+                <div class="uk-width-1-1  items-area">
+                    <h3 class="heading_c">Pipeline items</h3>
+                    <div id="form_document_services" data-type="pipeline">
 
                     </div>
                     <hr class="hr">
@@ -418,6 +422,19 @@
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_raw_material_append_service_btn" data-uk-tooltip="" title="Add raw material (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
                     </div>
                 </div>
+
+                <div class="uk-width-1-1 items-area">
+                    <h3 class="heading_c">Finish goods</h3>
+                    <div id="form_document_services" data-type="finish_goods">
+
+                    </div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_finish_goods_append_service_btn" data-uk-tooltip="" title="Add finish goods (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
+                </div>
+
 
             </div>
             <hr class="md-hr">
@@ -442,7 +459,6 @@
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn  md-btn-primary"  data-button-name="save" data-uk-tooltip="" title="Ctrl+S">Save</button>
-                    <button type="button" class="md-btn md-btn-flat-primary"  data-button-name="save_pipeline" >Save as pipeline</button>
 
                 </div>
             </div>
@@ -531,128 +547,39 @@
 
             </div>
 
-            <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-1-1">
-                    <div id="form_document_services">
-                        {{#each items}}
-                        <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
-                            <div class="uk-width-medium-1-10 uk-text-center">
-                                <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
-                                <p class="uk-text-large">{{calc @index '+' 1}}.</p>
-                            </div>
-                            <div class="uk-width-medium-9-10">
-                                <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                                    <div class="uk-width-medium-3-10" >
-                                        {{#if ../manufacture_switch}}
+            <div class="uk-grid render-container"  data-uk-grid-margin>
+                <div class="uk-width-1-1 items-area">
+                    <h3 class="heading_c">Finish goods</h3>
+                    <div id="form_document_services" data-type="finish_goods">
 
-                                        <div class="uk-input-group" >
-                                            <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
-                                                <option value="">Item</option>
-                                            </select>
-                                            <span class="uk-input-group-addon">
-                                                <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
-                                                    <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
-                                                    <div class="uk-dropdown uk-dropdown-small">
-                                                        <ul class="uk-nav uk-nav-dropdown">
-                                                            <li>
-                                                                <p class="uk-text-bold">Inventory type</p>
-                                                                <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" data-default-value="{{branch_item_inventory_type_id}}">
-                                                                    <option value="">Inventory type</option>
-                                                                </select>
-
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </span>
-                                        </div>
-
-                                        {{else}}
-
-                                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
-                                            <option value="">Item</option>
-                                        </select>
-                                        {{/if}}
-
-                                    </div>
-
-                                    <div class="uk-width-medium-2-10">
-                                        <label>Quantity</label>
-                                        <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
-                                    </div>
-                                    <div class="uk-width-medium-2-10">
-                                        <label>Rate</label>
-                                        <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
-                                    </div>
-
-                                    {{#if ../software_info.item_additional_fields.size}}
-                                    <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
-                                        <select type="text" class="document-service-size double-selectize-height" name="item_size[]" data-default-value="{{branch_item_size_id}}">
-                                            <option value="">Size</option>
-                                        </select>
-                                    </div>
-                                    {{/if}}
-
-                                    <div class="uk-width-medium-1-10 {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
-                                        <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
-                                            <option value="">Unit</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="uk-width-medium-2-10">
-                                        <label>Total</label>
-                                        <input type="text" class="md-input" name="total[]" readonly/>
-                                    </div>
-
-
-                                </div>
-                            </div>
-                        </div>
-                        {{/each}}
                     </div>
                     <hr class="hr">
-                    <div id="form_transport_services"></div>
-                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
-                    </div>
+
                 </div>
+
+                <div class="uk-width-1-1 items-area">
+                    <h3 class="heading_c">Pipeline</h3>
+                    <div id="form_document_services" data-type="raw_material">
+
+                    </div>
+                    <hr class="hr">
+
+                </div>
+
             </div>
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-1-2">
                     <label>Memo number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
-                <div class="uk-width-medium-1-3">
-                    <label>Transport cost</label>
-                    <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">
-                </div>
-                <div class="uk-width-medium-1-3">
-                    <label>Labor cost</label>
-                    <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
-                </div>
-
-
-
-            </div>
-
-            <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
                     <label>Note</label>
                     <input name="note" class="md-input" value="{{note}}">
                 </div>
+            </div>
 
-                <div class="uk-width-medium-1-2 uk-position-relative uk-margin-bottom">
-
-                    <label>Discount</label>
-                    <input type="text" class="md-input" name="discount" value="{{discount}}"/>
-                    <div class="md-btn-group uk-position-top-right discount-type" data-uk-button-radio="{target:'.md-btn'}">
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'flat'}} uk-active {{/ifCond}}" data-type="flat" style="min-width:auto">{{currency}}</button>
-                        <button type="button" class="md-btn md-btn-wave waves-effect waves-button {{#ifCond discount_type '==' 'percent'}} uk-active {{/ifCond}}" data-type="percent" style="min-width:auto">%</button>
-                    </div>
-
-
-                </div>
+            <div class="uk-grid" data-uk-grid-margin>
 
                 <div class="uk-width-medium-1-2">
                     <h3 class="support-document-heading">Support documents</h3>
@@ -675,48 +602,236 @@
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
 
-                <div class="uk-width-medium-1-2">
-                    <div class="uk-grid" data-uk-grid-margin="">
-                        {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
-                        {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'invoice'}}
-                        <div class="uk-width-medium-1-1 uk-position-relative" data-uk-tooltip="" title="Sale reference">
-                            <label>Vat</label>
-                            <input type="text" class="md-input" name="vat"  value="{{vat}}"/>
-                            <div class="md-btn-group uk-position-top-right vat-type" data-uk-button-radio="{target:'.md-vat-btn'}">
-                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button {{#ifCond vat_type '==' 'flat'}} uk-active {{/ifCond}}" data-type="flat" style="min-width:auto">{{currency}}</button>
-                                <button type="button" class="md-btn md-vat-btn md-btn-wave waves-effect waves-button {{#ifCond vat_type '==' 'percent'}} uk-active {{/ifCond}}" data-type="percent" style="min-width: auto;">%</button>
-                            </div>
-                        </div>
-                        {{/ifCond}}
-                        {{/ifCond}}
-
-                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
-                            <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
-                                <option value="">Sale reference</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
-                            <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
-                                <option value="">Coordinator</option>
-                            </select>
-                        </div>
-
-                    </div>
-                </div>
-
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
-                    <button type="button" class="md-btn md-btn-primary" data-button-name="save_invoice" >Save invoice</button>
-                    <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save draft</button>
-                    <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
+                    <button type="button" class="md-btn md-btn-primary" data-button-name="save_as_finish_goods" >Save as finish goods</button>
+                    <button type="button" class="md-btn md-btn-flat edit-cancel-button">Cancel</button>
 
                 </div>
             </div>
         </div>
     </form>
 </script>
+<script id="default_finish_goods_items_template" type="default-item-template">
+    {{#each finish_goods}}
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <p class="uk-text-large">{{calc @index '+' 1}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <input type="hidden" value="finish_goods" name="stock_type[]">
+            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                <div class="uk-width-medium-4-10 {{#ifCond ../document_type_option '==' 'pipeline'}}{{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}{{/ifCond}}" >
+                    {{#if ../manufacture_switch}}
 
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}" data-type="finish_goods">
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" {{#ifCond ../document_type_option '==' 'pipeline'}} data-default-value="{{branch_item_inventory_type_id}}" {{/ifCond}}>
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                        <option value="">Item</option>
+                    </select>
+                    {{/if}}
+
+                </div>
+
+                <div class="uk-width-medium-2-10">
+                    <label>Quantity</label>
+                    <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
+                </div>
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
+                </div>
+
+                {{#if ../software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
+                        <option value="">Unit</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</script>
+<script id="default_raw_material_items_template" type="default-item-template">
+    {{#each raw_materials}}
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <p class="uk-text-large">{{calc @index '+' 1}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <input type="hidden" value="raw_material" name="stock_type[]">
+            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                <div class="uk-width-medium-4-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" >
+                    {{#if ../manufacture_switch}}
+
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}" data-type="raw_material">
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" {{#ifCond ../document_type_option '==' 'pipeline'}} data-default-value="{{branch_item_inventory_type_id}}" {{/ifCond}}>
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                        <option value="">Item</option>
+                    </select>
+                    {{/if}}
+
+                </div>
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Quantity</label>
+                    <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
+                </div>
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
+                </div>
+
+                {{#if ../software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
+                        <option value="">Unit</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</script>
+<script id="default_pipeline_items_template" type="default-item-template">
+    {{#each pipeline_items}}
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <p class="uk-text-large">{{calc @index '+' 1}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <input type="hidden" value="pipeline" name="stock_type[]">
+            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                <div class="uk-width-medium-4-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" >
+                    {{#if ../manufacture_switch}}
+
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}" data-type="pipeline">
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" {{#ifCond ../document_type_option '==' 'pipeline'}} data-default-value="{{branch_item_inventory_type_id}}" {{/ifCond}}>
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                        <option value="">Item</option>
+                    </select>
+                    {{/if}}
+
+                </div>
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Quantity</label>
+                    <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
+                </div>
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
+                </div>
+
+                {{#if ../software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
+                        <option value="">Unit</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</script>
 
 <script type="user-template" class="user-template">
     <div class="uk-input-group uk-margin-top">
@@ -743,7 +858,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" >
+                <div class="uk-width-medium-4-10" >
 
                     <input type="hidden" value="{{stock_type}}" name="stock_type[]">
 
@@ -754,7 +869,7 @@
                             <option value="">Item</option>
                         </select>
                         <span class="uk-input-group-addon">
-                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
                                 <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
                                 <div class="uk-dropdown uk-dropdown-small">
                                     <ul class="uk-nav uk-nav-dropdown">
@@ -796,145 +911,11 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
-
-
-                <div class="uk-width-medium-2-10 old-item-field">
-                    <label>Total</label>
-                    <input type="text" class="md-input" name="total[]" readonly/>
-                </div>
-
-
-                <!----- new item fields --->
-                <div class="uk-width-medium-2-10 new-item-field">
-                    {{#ifCond document_type_option '===' 'sale'}}<label>Selling price</label>{{/ifCond}}
-                    {{#ifCond document_type_option '===' 'purchase'}}<label>Purchase price</label>{{/ifCond}}
-                    <input type="tel" class="md-input" name="new_rate" />
-                </div>
-
-                {{#if software_info.item_additional_fields.size}}
-                <div class="uk-width-medium-2-10 new-item-field">
-                    <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
-                        <select name="sizes[]" multiple>
-                            <option value="">Size</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                {{/if}}
-
-                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} new-item-field {{/if}}">
-                    <label>Unit</label>
-                    <input type="text" class="md-input" name="new_unit" value="Pcs" />
-                </div>
-
-
-
-
-
-
-                {{#if software_info.item_additional_fields.rack}}
-                <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
-                        <select name="rack_id[]" multiple>
-                            <option value="">Rack</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                {{/if}}
-
-                {{#if software_info.item_additional_fields.parts_number}}
-                <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
-                        <select name="part_number_id[]" multiple>
-                            <option value="">Parts No</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                {{else}}
-
-
-                <div class="uk-width-large-3-10 new-item-field parsley-row">
-                    {{#if software_info.item_additional_fields.model_number}}
-                    <label>Model number</label>
-                    <input class="md-input" type="text" name="model_number" value="">
-                    {{/if}}
-                    {{#if software_info.item_additional_fields.style}}
-                    <label>Style</label>
-                    <input class="md-input" type="text" name="style" value="">
-                    {{/if}}
-
-                </div>
-                {{/if}}
-
-
-
-
-
-
-
-
-                <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
-                        <select name="brand">
-                            <option value="">Brand name</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
-                        <select name="category_id">
-                            <option value="">Category</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                {{#if software_info.item_additional_fields.rack}}
-
-                {{else}}
-                <div class="uk-width-medium-3-10 parsley-row new-item-field">
-                    <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
-                        <select name="group_id">
-                            <option value="">Group</option>
-                        </select>
-                        <span class="uk-input-group-addon">
-                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                        </span>
-                    </div>
-                </div>
-                {{/if}}
-
-                <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
-                    <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>
-                </div>
-
-
-
-
-
 
 
             </div>

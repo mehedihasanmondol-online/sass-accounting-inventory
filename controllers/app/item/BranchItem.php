@@ -310,10 +310,13 @@ class BranchItem
     public function estimate_branch_items($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+        $inventory_type_recommended_tags = (new ItemInventoryType())->recommended_tags;
+
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
         $stock_required = $requirement['stock_required'] ?? 0;
+        $inventory_type = $requirement['inventory_type'] ?? 0;
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
@@ -326,6 +329,10 @@ class BranchItem
         left join tags as category_tag on category_tag.id = items.group_id 
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
+        
+        left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+       
         
          where items.active = :active and branch_items.active = :assign and 
         (
@@ -360,6 +367,12 @@ class BranchItem
         if ($stock_required){
             $sql .= " and branch_items.stock > :minimum_stock ";
             $sql_data[':minimum_stock'] = 1;
+        }
+
+
+        if ($inventory_type and !$branch_item_ids){
+            $sql .= " and inventory_type_tag.tag = :inventory_type ";
+            $sql_data[':inventory_type'] = $inventory_type_recommended_tags[$inventory_type];
         }
 
         $sql .= " group by branch_items.branch_item_id ";

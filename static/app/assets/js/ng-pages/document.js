@@ -258,12 +258,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     {
                                         type: "manufacture",
                                         option:"pipeline",
-                                        resource_url:'templates/app/pages/parts/manufacture.html',
-                                        add_button:false,
+                                        resource_url:'templates/app/pages/parts/manufacture-pipeline.html',
+                                        add_button:true,
                                     },
-
-
-
 
 
 
@@ -1297,23 +1294,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                let function_name = "add_manufacture_finish_goods";
-                                                if (button_name === 'save_pipeline'){
-                                                    function_name = "add_manufacture_pipeline";
-                                                }
-
-                                                Models.request_sender($http,"post",function_name,function (data) {
+                                                Models.request_sender($http,"post",'add_manufacture_finish_goods',function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");
 
                                                         let new_document_data = data.data;
-                                                        if (function_name === 'add_manufacture_finish_goods'){
-                                                            $scope.rows.unshift(new_document_data);
-                                                        }
-                                                        else{
-                                                            Models.notify("Saved in pipeline");
-                                                        }
+                                                        $scope.rows.unshift(new_document_data);
 
                                                         $timeout(function () {
                                                             if (button_name === "save"){
@@ -1334,6 +1321,50 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             }
 
                                         }
+
+                                        /// add manufacture
+                                        else if ($scope.document_sub_type === "pipeline"){
+                                            let logged_user_type = Models.logged_user_type($rootScope);
+
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    document_type:$scope.doc_type
+                                                }
+                                            };
+
+                                            $scope.rootScope = $rootScope;
+                                            if (!document_save_process) {
+                                                document_save_process = 1;
+                                                Models.request_sender($http,"post",'add_manufacture_pipeline',function (data) {
+                                                    document_save_process = 0;
+                                                    if (data.status){
+                                                        $scope.initial_current_date = moment().format("YYYY-MM-DD");
+
+                                                        let new_document_data = data.data;
+                                                        $scope.rows.unshift(new_document_data);
+
+                                                        $timeout(function () {
+                                                            if (button_name === "save"){
+                                                                altair_documents.open_document($http,$scope);
+                                                            }
+                                                            else{
+                                                                $("#document_add").click();
+                                                            }
+
+                                                        });
+                                                        /// update stock by last stock updates from response data
+                                                        Models.update_stocks($rootScope,data.stock_updates);
+                                                    }
+                                                    // console.log(data);
+
+                                                },[],other,$scope);
+
+                                            }
+
+                                        }
+
 
                                         /// end manufacture condition
 

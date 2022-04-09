@@ -438,7 +438,7 @@ class Item
         
         left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
-        
+       
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.group_id 

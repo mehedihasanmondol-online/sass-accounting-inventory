@@ -12,7 +12,7 @@ trait FinishGoodsTrait{
     public $id = "";
     public $document_id = "";
     public $raw_material_grand_total = "";
-    public $finish_goods_grand_total = "";
+    public $grand_total = "";
     public $issue_date = "";
     public $note = "";
     public $memo_number = "";
@@ -47,7 +47,7 @@ class FinishGoodsView extends FinishGoods {
         $this->raw_material_grand_total = "$table_name.raw_material_grand_total";
         $this->issue_date = "$table_name.issue_date";
         $this->memo_number = "$table_name.memo_number";
-        $this->finish_goods_grand_total = "$table_name.finish_goods_grand_total";
+        $this->grand_total = "$table_name.grand_total";
         $this->note = "$table_name.note";
         $this->active = "$table_name.active";
         $this->pipeline_to_finish_goods = "$table_name.pipeline_to_finish_goods";
@@ -92,6 +92,7 @@ class FinishGoodsDocumentCustomPropertyView{
     public $coordinator_ids = "";
     public $finish_goods = array();
     public $raw_materials = array();
+    public $pipeline_items = array();
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;

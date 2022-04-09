@@ -108,7 +108,8 @@ class ManufactureTemplate
 
         $debugger->data = array(
             "finish_goods" => (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
-            "raw_materials" => (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials_by_branch($template_row_id,$this->assistant->client->logged_branch_id())
+            "raw_materials" => (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
+            "pipeline_items" => (new ManufactureTemplatePipeLineItem($this->assistant->crud->connection))->get_manufacture_template_pipeline_items_by_branch($template_row_id,$this->assistant->client->logged_branch_id()),
         );
 
         foreach ($debugger->data['finish_goods'] as $index => $item){
@@ -119,6 +120,11 @@ class ManufactureTemplate
             $debugger->data['raw_materials'][$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             $debugger->data['raw_materials'][$index]['rate'] = $this->assistant->number->amount($item['rate']);
         }
+        foreach ($debugger->data['pipeline_items'] as $index => $item){
+            $debugger->data['pipeline_items'][$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            $debugger->data['pipeline_items'][$index]['rate'] = $this->assistant->number->amount($item['rate']);
+        }
+
 
         $debugger->status = 1;
         return $debugger;

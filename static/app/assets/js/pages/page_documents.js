@@ -331,7 +331,7 @@ altair_documents  = {
                     altair_documents.return_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "finish_goods"){
+                else if ($scope.document_sub_type === "finish_goods" || $scope.document_sub_type === "pipeline"){
                     // manufacture template
                     altair_documents.manufacture_form_requirement($scope,$http);
 
@@ -589,7 +589,7 @@ altair_documents  = {
         }
     },
     items_loaded:false,
-    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false){
+    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false){
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         Models.custom_selectize("#form_document_services .document-service-unit",{
@@ -644,6 +644,7 @@ altair_documents  = {
             document_type:$scope.doc_type,
             dropDownAnimation:dropDownAnimation,
             stock_required:stock_required,
+            inventory_type:inventory_type,
             shortcut_tooltip:false,
             create,
             onChange:function (value,instance) {
@@ -1146,6 +1147,15 @@ altair_documents  = {
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                             document_type_option:$scope.document_type_option
                         }));
+                        
+                        let default_pipeline_items_template = $("#default_pipeline_items_template").html() || '';
+                        $("#form_document_services[data-type='pipeline']").html(Models.compiler(default_pipeline_items_template,{
+                            pipeline_items:response.data.pipeline_items,
+                            software_info:Models.software_info($scope.root),
+                            manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                            document_type_option:$scope.document_type_option
+                        }));
+                        
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
 
@@ -1170,6 +1180,7 @@ altair_documents  = {
                 altair_uikit.reinitialize_grid_margin();
 
             }
+
             altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
 
 
@@ -1208,7 +1219,7 @@ altair_documents  = {
 
 
 
-        $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn').on('click', function (e) {
+        $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn,#document_form_finish_goods_append_service_btn').on('click', function (e) {
             e.stopImmediatePropagation();
             e.preventDefault();
             // append service to invoice form

@@ -88,4 +88,20 @@ class PipeLineToFinishGoods extends FinishGoods
         return $debugger_instance;
     }
 
+    public function pipeline_to_finish_goods_conversion_data($pipeline_id){
+        $debugger = new Debugger();
+        $debugger->data = array(
+            "finish_goods" => array(),
+            "pipeline_items" => array()
+        );
+        try{
+            $debugger->data['pipeline_items'] = (new PipeLineItem($this->assistant->crud->connection))->get_manufacture_items($pipeline_id);
+            $debugger->data['finish_goods'] = (new PipeLineItem($this->assistant->crud->connection))->get_manufacture_items($pipeline_id);
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        return $debugger;
+    }
+
 }

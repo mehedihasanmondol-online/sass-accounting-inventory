@@ -26,7 +26,7 @@ class FinishGoodsItem
         return $this->assistant->crud->creator($this->table_name,$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
-    public function get_manufacture_item_items($document_id){
+    public function get_manufacture_items($document_id){
         $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoodsItem\Model\FinishGoodsItemDocumentView($this->table_name));
         $sql = " left join branch_items on branch_items.branch_item_id = ".$this->table_name.".branch_item_id 
         left join items on items.item_id = branch_items.item_id 

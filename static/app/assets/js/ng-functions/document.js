@@ -1,6 +1,6 @@
 Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null) {
     let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
-
+    let manufacture_switch = Models.is_manufacture_switch_on($rootScope);
     let default_options = {
         key_name:null,
         document_type:null,
@@ -9,6 +9,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         set_first:false,
         find_user_id:true,
         stock_required:false,
+        inventory_type:false,
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
@@ -38,7 +39,27 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
         }
     };
+
+    let inventory_type = null
+    if (manufacture_switch){
+        let selectize_element = $("select"+default_options.element).not(".selectized").eq(0);
+
+        let default_value = selectize_element.attr('data-default-value') || null;
+        if (!default_value){
+            inventory_type = selectize_element.attr("data-type") || null;
+        }
+    }
+
+
+    if (inventory_type){
+        options.inventory_type = inventory_type;
+    }
+
     Object.assign(default_options,options);
+
+    if (default_options.inventory_type && manufacture_switch){
+        default_options.key_name += default_options.inventory_type;
+    }
     if ($rootScope[default_options.key_name] === undefined){
         $rootScope[default_options.key_name] = {
             items:[],
@@ -76,9 +97,15 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         if (default_options.document_type){
             other.data.document_type = default_options.document_type;
         }
+
         if (default_options.stock_required){
             other.data.stock_required = true;
         }
+
+        if (default_options.inventory_type  && manufacture_switch){
+            other.data.inventory_type = default_options.inventory_type;
+        }
+
 
         let user_id = "";
         if (default_options.find_user_id){
@@ -135,7 +162,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
     }
     let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
     function ready(call_back){
-        let elements = $(default_options.element);
+        let elements = $(default_options.element).not(".selectized");
         if (elements.length > 1){
             let branch_item_ids = [];
             let items  = $rootScope[default_options.key_name].items;

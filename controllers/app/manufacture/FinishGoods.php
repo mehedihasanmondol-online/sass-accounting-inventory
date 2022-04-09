@@ -24,6 +24,7 @@ class FinishGoods
     public $items = array();
     public $finish_goods_items = array();
     public $raw_material_items = array();
+    public $pipeline_items = array();
     public $branch_item_ids = array();
     public $branch_items = array();
     public $item_ids = array();
@@ -92,7 +93,7 @@ class FinishGoods
         foreach ($this->assistant->crud->retriever($this->table_name,$columns,$sql,$data) as $key => $value){
             $finish_goods_document->$key = $value;
         }
-        $finish_goods_document->finish_goods_grand_total = $this->assistant->number->amount($finish_goods_document->finish_goods_grand_total);
+        $finish_goods_document->grand_total = $this->assistant->number->amount($finish_goods_document->grand_total);
 
         $finish_goods_document->raw_material_grand_total = $this->assistant->number->amount($finish_goods_document->raw_material_grand_total);
         $finish_goods_document->pipeline_to_finish_goods = intval($finish_goods_document->pipeline_to_finish_goods);
@@ -102,9 +103,7 @@ class FinishGoods
         $manufacture_instance = new ManufactureType();
         $finish_goods_item_instance = new FinishGoodsItem($this->assistant->crud->connection);
         $raw_material_item_instance = new FinishGoodsRawMaterialItem($this->assistant->crud->connection);
-        if ($this->document_type_option_id == 40){
-            $raw_material_item_instance = new PipeLineRawMaterialItem($this->assistant->crud->connection);
-        }
+
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($manufacture_instance->options,array(
             "id" => $this->document_type_option_id ///
@@ -129,8 +128,12 @@ class FinishGoods
                 $finish_goods_document->check_status_text = $string_instance->readable_text($finish_goods_document->check_status_text);
             }
 
-            $finish_goods_document_custom_property_view->finish_goods = $finish_goods_item_instance->get_manufacture_item_items($document_id);
-            $finish_goods_document_custom_property_view->raw_materials = $raw_material_item_instance->get_manufacture_item_items($document_id);
+            $finish_goods_document_custom_property_view->finish_goods = $finish_goods_item_instance->get_manufacture_items($document_id);
+            $finish_goods_document_custom_property_view->raw_materials = $raw_material_item_instance->get_manufacture_items($document_id);
+            if ($this->document_type_option_id == 40){
+                $finish_goods_document_custom_property_view->pipeline_items = (new PipeLineItem)->get_manufacture_items($document_id);
+
+            }
             $finish_goods_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($finish_goods_document_custom_property_view->support_images){
                 $finish_goods_document_custom_property_view->support_image_available = 1;
@@ -495,7 +498,7 @@ class FinishGoods
             $this->finish_goods_items[$index]['grand_total'] = $line_calculation['grand_total'];
         }
 
-        $this->finish_goods_grand_total = $calculated_data['finish_goods_grand_total'];
+        $this->grand_total = $calculated_data['finish_goods_grand_total'];
         $this->raw_material_grand_total = $calculated_data['raw_material_grand_total'];
 
         return $calculated_data;
@@ -638,7 +641,8 @@ class FinishGoods
 
 
 
-    public function save_finish_goods_items(){
+    public function save_items(){
+
         $finish_goods_item_instance = new FinishGoodsItem($this->assistant->crud->connection);
         $finish_goods_item_instance->document_id = $this->document_id;
         foreach ($this->finish_goods_items as $item){
@@ -654,10 +658,8 @@ class FinishGoods
             $finish_goods_item_instance->create();
         }
 
+
         $raw_material_item_instance = new FinishGoodsRawMaterialItem($this->assistant->crud->connection);
-        if ($this->document_type_option_id == 40){
-            $raw_material_item_instance = new PipeLineRawMaterialItem($this->assistant->crud->connection);
-        }
         $raw_material_item_instance->document_id = $this->document_id;
         foreach ($this->raw_material_items as $item){
             $raw_material_item_instance->branch_item_id = $item['branch_item_id'];
@@ -671,6 +673,27 @@ class FinishGoods
 
             $raw_material_item_instance->create();
         }
+
+        if ($this->pipeline_items){
+            $pipeline_item_instance = new FinishGoodsRawMaterialItem($this->assistant->crud->connection);
+            if ($this->document_type_option_id == 40){
+                $pipeline_item_instance = new PipeLineItem($this->assistant->crud->connection);
+            }
+            $pipeline_item_instance->document_id = $this->document_id;
+            foreach ($this->pipeline_items as $item){
+                $pipeline_item_instance->branch_item_id = $item['branch_item_id'];
+                $pipeline_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+                $pipeline_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+                $pipeline_item_instance->quantity = $item['quantity'];
+                $pipeline_item_instance->flat_quantity = $item['flat_quantity'];
+                $pipeline_item_instance->rate = $item['rate'];
+                $pipeline_item_instance->line_total = $item['line_total'];
+                $pipeline_item_instance->unit_id = $item['unit_id'];
+
+                $pipeline_item_instance->create();
+            }
+        }
+
         
         return true;
     }
@@ -708,7 +731,7 @@ class FinishGoods
                 $this->create();
 
                 //save finish_goods items information
-                $this->save_finish_goods_items();
+                $this->save_items();
 
                 // save document profs
                 $image_upload = $this->save_images();
@@ -717,16 +740,16 @@ class FinishGoods
                 }
 
                 /// save financial accounts entries
-                $generate_accounts = $this->generate_financial_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                /// save stock accounts entries
-                $generate_accounts = $this->generate_stock_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
+//                $generate_accounts = $this->generate_financial_accounts();
+//                if (!$generate_accounts->status){
+//                    $debugger_instance->merge_issues_from_other($generate_accounts);
+//                }
+//
+//                /// save stock accounts entries
+//                $generate_accounts = $this->generate_stock_accounts();
+//                if (!$generate_accounts->status){
+//                    $debugger_instance->merge_issues_from_other($generate_accounts);
+//                }
 
                 $this->save_activity($this->document_id,"add");
 
