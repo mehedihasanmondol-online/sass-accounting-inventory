@@ -17,6 +17,7 @@ class ManufactureTemplate
 
     public $finish_goods = array();
     public $raw_materials = array();
+    public $pipeline_items = array();
 
 
     public $settings;
@@ -48,6 +49,7 @@ class ManufactureTemplate
         if ($items){
             $this->raw_materials = (new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection))->get_manufacture_template_raw_materials($this->id);
             $this->finish_goods = (new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection))->get_manufacture_template_finish_goods($this->id);
+            $this->pipeline_items = (new ManufactureTemplatePipeLineItem($this->assistant->crud->connection))->get_manufacture_template_pipeline_items($this->id);
 
             foreach ($this->raw_materials as $index => $item){
                 $this->raw_materials[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
@@ -55,6 +57,10 @@ class ManufactureTemplate
             foreach ($this->finish_goods as $index => $item){
                 $this->finish_goods[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
             }
+            foreach ($this->pipeline_items as $index => $item){
+                $this->pipeline_items[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            }
+
         }
         $this->template_row_id = $id;
 
@@ -211,6 +217,13 @@ class ManufactureTemplate
         $raw_materials_item_quantities = $_REQUEST['raw_material_quantity'] ?? array();
         $raw_materials_item_units = $_REQUEST['raw_material_item_unit'] ?? array();
         $raw_materials_item_sizes = $_REQUEST['raw_material_item_size'] ?? array();
+        
+        $pipeline_item_ids = $_REQUEST['pipeline_item_id'] ?? array();
+        $pipeline_item_quantities = $_REQUEST['pipeline_item_quantity'] ?? array();
+        $pipeline_item_units = $_REQUEST['pipeline_item_unit'] ?? array();
+        $pipeline_item_sizes = $_REQUEST['pipeline_item_size'] ?? array();
+        
+        
 
         foreach ($finish_goods_item_ids as $index => $item_id){
             $item = array(
@@ -237,6 +250,19 @@ class ManufactureTemplate
             }
         }
 
+        foreach ($pipeline_item_ids as $index => $item_id){
+            $item = array(
+                "item_id" => $item_id,
+                "quantity" => $pipeline_item_quantities[$index],
+                "unit_id" => $pipeline_item_units[$index],
+                "size_id" => $pipeline_item_sizes[$index] ?? 0,
+            );
+            if ($item['item_id'] and $item['quantity'] and $item['unit_id']) {
+                $this->pipeline_items[] = $item;
+            }
+        }
+
+
     }
 
 
@@ -257,6 +283,7 @@ class ManufactureTemplate
 
         $finish_goods_item_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
         $raw_materials_item_instance = new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection);
+        $pipeline_items_instance = new ManufactureTemplatePipeLineItem($this->assistant->crud->connection);
         foreach ($this->finish_goods as $item){
             $finish_goods_item_instance->item_id = $item['item_id'];
             $finish_goods_item_instance->quantity = $item['quantity'];
@@ -279,6 +306,18 @@ class ManufactureTemplate
             $raw_materials_item_instance->create();
         }
 
+        foreach ($this->pipeline_items as $item){
+            $pipeline_items_instance->item_id = $item['item_id'];
+            $pipeline_items_instance->quantity = $item['quantity'];
+            $pipeline_items_instance->unit_id = $item['unit_id'];
+            $pipeline_items_instance->size_id = $item['size_id'];
+            $pipeline_items_instance->active = 1;
+            $pipeline_items_instance->template_row_id = $this->template_row_id;
+
+            $pipeline_items_instance->create();
+        }
+        
+
         return true;
     }
 
@@ -286,6 +325,9 @@ class ManufactureTemplate
     public function remove_before_items(){
         $raw_materials_instance = new ManufactureTemplateRawMaterialItem($this->assistant->crud->connection);
         $raw_materials_instance->remove_manufacture_template_raw_materials($this->template_row_id);
+        $pipeline_items_instance = new ManufactureTemplatePipeLineItem($this->assistant->crud->connection);
+        $pipeline_items_instance->remove_manufacture_template_pipeline_items($this->template_row_id);
+
         $finish_goods_instance = new ManufactureTemplateFinishGoodsItem($this->assistant->crud->connection);
         return $finish_goods_instance->remove_manufacture_template_finish_goods($this->template_row_id);
 

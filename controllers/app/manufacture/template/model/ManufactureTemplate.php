@@ -69,6 +69,7 @@ class ManufactureTemplateSelectizeView extends ManufactureTemplate {
 class ManufactureTemplatePropertyView extends ManufactureTemplateView {
     public $raw_materials = true;
     public $finish_goods = true;
+    public $pipeline_items = true;
 
 
 }

@@ -21,7 +21,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                 let template = $("#"+template_type).html() || '';
 
 
-                                let items = template_type === 'raw_items_template' ? $scope.template.raw_materials : $scope.template.finish_goods;
+                                let items = template_type === 'raw_items_template' ? $scope.template.raw_materials : template_type === 'pipeline_items_template' ? $scope.template.pipeline_items : $scope.template.finish_goods;
 
                                 let i = 0;
                                 for (let item of items){
