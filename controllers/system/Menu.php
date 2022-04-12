@@ -703,9 +703,9 @@ class Menu
             ),
             array(
                 "id" => 184,
-                "menu_name" => "Finish goods",
+                "menu_name" => "Raw to Finish",
                 "parent_id" => 179,
-                "link" => "manufacture/finish_goods",
+                "link" => "manufacture/raw_to_finish_goods",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -717,9 +717,9 @@ class Menu
             ),
             array(
                 "id" => 185,
-                "menu_name" => "Pipeline",
+                "menu_name" => "Raw to Pipeline",
                 "parent_id" => 179,
-                "link" => "manufacture/pipeline",
+                "link" => "manufacture/raw_to_pipeline",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",

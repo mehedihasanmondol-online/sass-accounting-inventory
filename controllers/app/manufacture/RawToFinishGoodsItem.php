@@ -6,19 +6,22 @@
  * Time: 9:52 PM
  */
 
-class FinishGoodsItem
+class RawToFinishGoodsItem
 {
     public $model;
     public $assistant;
 
-    use \App\FinishGoodsItem\Model\FinishGoodsItemTrait;
+    use \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemTrait;
 
-    public $table_name = "manufacture_finish_goods_items";
+    public $table_name = "manufacture_raw_to_finish_goods_items";
 
-    public function __construct($connection = null)
+    public function __construct($connection = null,$table_name="")
     {
-        $this->model = new App\FinishGoodsItem\Model\FinishGoodsItem();
+        $this->model = new App\RawToFinishGoodsItem\Model\RawToFinishGoodsItem();
         $this->assistant = new CommonAssistant($connection);
+        if ($table_name){
+            $this->table_name = $table_name;
+        }
 
     }
 
@@ -27,7 +30,7 @@ class FinishGoodsItem
     }
 
     public function get_manufacture_items($document_id){
-        $columns = $this->assistant->crud->columns_by_model(new \App\FinishGoodsItem\Model\FinishGoodsItemDocumentView($this->table_name));
+        $columns = $this->assistant->crud->columns_by_model(new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView($this->table_name));
         $sql = " left join branch_items on branch_items.branch_item_id = ".$this->table_name.".branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id 
@@ -52,7 +55,7 @@ class FinishGoodsItem
         }
 
         foreach ($result as $index => $item){
-            $manufacture_item_document_item = new \App\FinishGoodsItem\Model\FinishGoodsItemDocumentView();
+            $manufacture_item_document_item = new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView();
             foreach ($item as $key => $value){
                 $manufacture_item_document_item->$key = $value;
             }
@@ -63,7 +66,7 @@ class FinishGoodsItem
             $manufacture_item_document_item->line_total = $this->assistant->number->amount($manufacture_item_document_item->line_total,2);
 
 
-            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\FinishGoodsItem\Model\FinishGoodsItemDocumentView(),$manufacture_item_document_item));
+            $result[$index] = array_merge($this->assistant->crud->object_vars_by_model(new \App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemDocumentView(),$manufacture_item_document_item));
 
         }
         return $result;

@@ -8,14 +8,14 @@
 
 namespace App\FinishGoodsRawMaterialItem\Model;
 
-use App\FinishGoodsItem\Model\FinishGoodsItemTrait;
+use App\RawToFinishGoodsItem\Model\RawToFinishGoodsItemTrait;
 
 class FinishGoodsRawMaterialItem
 {
-    use FinishGoodsItemTrait;
+    use RawToFinishGoodsItemTrait;
 }
 class FinishGoodsRawMaterialItemSchema implements \ModelInterface {
-    use FinishGoodsItemTrait;
+    use RawToFinishGoodsItemTrait;
     public function get_schema(){
         /// to be continue when available time
 

@@ -206,7 +206,7 @@ class DocumentType
             $result = (new DamageOutOption())->options;
         }
         elseif ($document_type_option_id == 14){
-            $result = ( new FinishedGoodsOption())->options;
+            $result = ( new RawToFinishGoodsOption())->options;
         }
         elseif ($document_type_option_id == 17){
             $result = ( new OpeningBalanceStockOption())->options;

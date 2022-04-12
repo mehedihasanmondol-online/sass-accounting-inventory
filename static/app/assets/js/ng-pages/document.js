@@ -251,16 +251,23 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     },
                                     {
                                         type: "manufacture",
-                                        option:"finish_goods",
+                                        option:"raw_to_finish_goods",
                                         resource_url:'templates/app/pages/parts/manufacture.html',
                                         add_button:true,
                                     },
                                     {
                                         type: "manufacture",
-                                        option:"pipeline",
-                                        resource_url:'templates/app/pages/parts/manufacture-pipeline.html',
+                                        option:"raw_to_pipeline",
+                                        resource_url:'templates/app/pages/parts/manufacture.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "manufacture",
+                                        option:"pipeline_to_finish_goods",
+                                        resource_url:'templates/app/pages/parts/manufacture.html',
+                                        add_button:true,
+                                    },
+
 
 
 
@@ -281,7 +288,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.default_document_sub_type = "sms_recharge";
                                 }
                                 else if ($scope.doc_type === "manufacture"){
-                                    $scope.default_document_sub_type = "finish_goods";
+                                    $scope.default_document_sub_type = "raw_to_finish_goods";
                                 }
                                 else if ($scope.doc_type === "recognition"){
                                     // $scope.default_document_sub_type = "sale_recognition";
@@ -1280,7 +1287,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         /// add manufacture
-                                        else if ($scope.document_sub_type === "finish_goods"){
+                                        else if ($scope.document_sub_type === "raw_to_finish_goods"){
                                             let logged_user_type = Models.logged_user_type($rootScope);
 
                                             let other = {
@@ -1294,7 +1301,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                Models.request_sender($http,"post",'add_manufacture_finish_goods',function (data) {
+                                                Models.request_sender($http,"post",'add_manufacture_raw_to_finish_goods',function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");

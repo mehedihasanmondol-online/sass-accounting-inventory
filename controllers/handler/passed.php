@@ -28,8 +28,8 @@
             return (new ManufactureTemplate())->add()->conclusion();
         }
 
-        function add_manufacture_finish_goods(){
-            return (new FinishGoods())->add()->conclusion();
+        function add_manufacture_raw_to_finish_goods(){
+            return (new RawToFinishGoods())->add()->conclusion();
         }
         function pipeline_save_as_finish_goods(){
             return (new PipeLineToFinishGoods())->convert()->conclusion();

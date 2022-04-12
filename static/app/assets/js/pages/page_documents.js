@@ -331,7 +331,7 @@ altair_documents  = {
                     altair_documents.return_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "finish_goods" || $scope.document_sub_type === "pipeline"){
+                else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline"){
                     // manufacture template
                     altair_documents.manufacture_form_requirement($scope,$http);
 

@@ -6,10 +6,10 @@
  * Time: 9:50 PM
  */
 
-namespace App\FinishGoodsItem\Model;
+namespace App\RawToFinishGoodsItem\Model;
 
 
-trait FinishGoodsItemTrait{
+trait RawToFinishGoodsItemTrait{
     public $id = "";
     public $document_id = "";
     public $branch_item_id = "";
@@ -23,12 +23,12 @@ trait FinishGoodsItemTrait{
 }
 
 
-class FinishGoodsItem
+class RawToFinishGoodsItem
 {
-    use FinishGoodsItemTrait;
+    use RawToFinishGoodsItemTrait;
 }
-class FinishGoodsItemSchema implements \ModelInterface {
-    use FinishGoodsItemTrait;
+class RawToFinishGoodsItemSchema implements \ModelInterface {
+    use RawToFinishGoodsItemTrait;
     public function get_schema(){
         /// to be continue when available time
 
@@ -40,8 +40,8 @@ class FinishGoodsItemSchema implements \ModelInterface {
         // TODO: Implement table_name() method.
     }
 }
-class FinishGoodsItemView extends FinishGoodsItem {
-    public function __construct($table_name="manufacture_finish_goods_items")
+class RawToFinishGoodsItemView extends RawToFinishGoodsItem {
+    public function __construct($table_name="manufacture_raw_to_finish_goods_items")
     {
         $this->quantity = $table_name.".quantity";
         $this->rate = $table_name.".rate";
@@ -49,7 +49,7 @@ class FinishGoodsItemView extends FinishGoodsItem {
     }
 }
 
-class FinishGoodsItemDocumentView extends FinishGoodsItem {
+class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
@@ -59,7 +59,7 @@ class FinishGoodsItemDocumentView extends FinishGoodsItem {
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";
     public $size = "size_tag.tag as size";
-    public function __construct($table_name="manufacture_finish_goods_items")
+    public function __construct($table_name="manufacture_raw_to_finish_goods_items")
     {
         $this->unit_id = $table_name.".unit_id";
         $this->document_id = $table_name.".document_id";

@@ -446,8 +446,8 @@
                         $request_instance = new EarningTransfer();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
-                    elseif ($document_type == "manufacture" and $document_type_option == "finish_goods"){
-                        $request_instance = new FinishGoods();
+                    elseif ($document_type == "manufacture" and $document_type_option == "raw_to_finish_goods"){
+                        $request_instance = new RawToFinishGoods();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "manufacture" and $document_type_option == "pipeline"){
@@ -900,10 +900,10 @@
                 $request_instance = new EarningTransfer();
                 $result = $request_instance->get_earning_transfer_document($document_id);
             }
-            elseif ($document_type_option == "finish_goods" and $document_type == "manufacture"){
+            elseif ($document_type_option == "raw_to_finish_goods" and $document_type == "manufacture"){
 
-                $request_instance = new FinishGoods();
-                $result = $request_instance->get_finish_goods_document($document_id);
+                $request_instance = new RawToFinishGoods();
+                $result = $request_instance->get_document($document_id);
             }
             elseif ($document_type_option == "pipeline" and $document_type == "manufacture"){
                 $request_instance = new PipeLine();

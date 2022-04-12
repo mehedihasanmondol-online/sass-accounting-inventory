@@ -6,7 +6,7 @@
  * Time: 12:05 AM
  */
 
-class FinishedGoodsOption 
+class RawToFinishGoodsOption
 {
     use DocumentElementMetaTrait;
     public function __construct()
@@ -14,13 +14,11 @@ class FinishedGoodsOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("Raw materials",50);
-            $this->add_element("Finished goods",52);
-            $this->add_element("Pipeline",110);
+            $this->add_element("Finish goods",52);
         }
         else{
             $this->add_element("Raw materials stock",51);
-            $this->add_element("Finished goods stock",53);
-            $this->add_element("Pipeline stock",111);
+            $this->add_element("Finish goods stock",53);
         }
 
 

@@ -274,7 +274,7 @@
                 $request_instance = new PipeLine();
             }
             else{
-                $request_instance = new FinishGoods();
+                $request_instance = new RawToFinishGoods();
             }
             return $request_instance->edit()->conclusion();
         }

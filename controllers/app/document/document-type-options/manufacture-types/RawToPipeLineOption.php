@@ -6,7 +6,7 @@
  * Time: 12:05 AM
  */
 
-class PipeLineOption
+class RawToPipeLineOption
 {
     use DocumentElementMetaTrait;
     public function __construct()

@@ -181,7 +181,7 @@
 
                         </thead>
                         <tbody>
-                        {{#each finish_goods}}
+                        {{#each new_items}}
                         <tr class="uk-table-middle item-row">
                             <td>{{calc @index '+' 1}}. </td>
                             <td>
@@ -233,7 +233,7 @@
 
                         </thead>
                         <tbody>
-                        {{#each raw_materials}}
+                        {{#each material_items}}
                         <tr class="uk-table-middle item-row">
                             <td>{{calc @index '+' 1}}. </td>
                             <td>
@@ -294,7 +294,7 @@
                         <table class="uk-table">
                             <tr>
                                 <td>Raw material total:</td>
-                                <td class="uk-text-right">{{raw_material_grand_total}} {{currency}}</td>
+                                <td class="uk-text-right">{{material_grand_total}} {{currency}}</td>
                             </tr>
                             <tr>
                                 <td>{{#if pipeline_to_finish_goods}}

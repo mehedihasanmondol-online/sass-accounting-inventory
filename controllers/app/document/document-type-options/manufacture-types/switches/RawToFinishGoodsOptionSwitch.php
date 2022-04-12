@@ -6,7 +6,7 @@
  * Time: 4:00 PM
  */
 
-class FinishGoodsOptionSwitch extends \App\Document\Model\DocumentActionSwitch
+class RawToFinishGoodsOptionSwitch extends \App\Document\Model\DocumentActionSwitch
 {
     use DocumentOptionSwitchIdTrait;
 

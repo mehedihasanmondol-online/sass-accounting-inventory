@@ -6,7 +6,7 @@
  * Time: 4:00 PM
  */
 
-class RawMaterialOptionSwitch extends \App\Document\Model\DocumentActionSwitch
+class RawToPipeLIneOptionSwitch extends \App\Document\Model\DocumentActionSwitch
 {
     use DocumentOptionSwitchIdTrait;
 

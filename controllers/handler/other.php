@@ -1350,7 +1350,7 @@ class other{
             $result = $request_instance->delete($document_id)->conclusion();
         }
         elseif ($document_sub_type == "finish_goods" and $document_type == "manufacture"){
-            $request_instance = new FinishGoods();
+            $request_instance = new RawToFinishGoods();
             $result = $request_instance->delete($document_id)->conclusion();
         }
 

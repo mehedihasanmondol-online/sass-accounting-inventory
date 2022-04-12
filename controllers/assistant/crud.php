@@ -23,6 +23,7 @@ class Crud
     function retriever($table_name,$columns,$sql,$data=array(),$multiple_data=false){
         $find_data = array();
         try{
+
             $query = $this->connection->prepare("select $columns from $table_name $sql");
             $query->execute($data);
 
