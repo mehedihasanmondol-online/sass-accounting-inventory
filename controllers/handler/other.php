@@ -761,7 +761,8 @@ class other{
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
             "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
 
-            "manufacture_finish_goods","manufacture_finish_goods_items","manufacture_finish_goods_raw_material_items","manufacture_pipeline_raw_material_items","manufacture_pipelines",
+            "manufacture_pipeline_to_finish_goods","manufacture_pipeline_to_finish_goods_items","manufacture_pipeline_to_finish_goods_material_items","manufacture_raw_to_finish_goods","manufacture_raw_to_finish_goods_items",
+            "manufacture_raw_to_finish_goods_material_items","manufacture_raw_to_pipelines","manufacture_raw_to_pipeline_items","manufacture_raw_to_pipeline_material_items",
             "payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
             "sms_recharges","sms_reports","transfer_earnings","user_sales_records"
         );
@@ -1349,10 +1350,20 @@ class other{
             $request_instance = new EarningTransfer();
             $result = $request_instance->delete($document_id)->conclusion();
         }
-        elseif ($document_sub_type == "finish_goods" and $document_type == "manufacture"){
+        elseif ($document_sub_type == "raw_to_finish_goods" and $document_type == "manufacture"){
             $request_instance = new RawToFinishGoods();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "raw_to_pipeline" and $document_type == "manufacture"){
+            $request_instance = new RawToPipeLine();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+        elseif ($document_sub_type == "pipeline_to_finish_goods" and $document_type == "manufacture"){
+            $request_instance = new PipeLineToFinishGoods();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
+
 
 
 

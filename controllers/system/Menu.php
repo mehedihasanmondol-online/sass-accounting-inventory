@@ -729,6 +729,21 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 191,
+                "menu_name" => "Pipeline to finish",
+                "parent_id" => 179,
+                "link" => "manufacture/pipeline_to_finish_goods",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
 
             array(
                 "id" => 172,

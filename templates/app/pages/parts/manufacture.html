@@ -160,7 +160,12 @@
         <div class="uk-grid uk-margin-large-bottom">
             <div class="uk-width-medium-1-1">
                 <form class="save-all-form">
-                    <h3 class="heading_c">Finish goods</h3>
+
+                    <h3 class="heading_c">
+                        {{#ifCond document_type_option '==' 14}}Pipeline{{/ifCond}}
+                        {{#ifCond document_type_option '==' 40}}Finish goods{{/ifCond}}
+                    </h3>
+
                     <table class="uk-table">
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
@@ -207,11 +212,7 @@
                         </tbody>
                     </table>
                     <h3 class="heading_c">
-                        {{#if pipeline_to_finish_goods}}
-                        Pipeline
-                        {{else}}
                         Raw materials
-                        {{/if}}
                     </h3>
                     <table class="uk-table">
                         <thead>
@@ -267,9 +268,7 @@
 
                     <div class="uk-width-medium-1-2 uk-margin-top">
 
-                        {{#ifCond document_type_option '==' 40}}
-                        <button class="md-btn md-btn-primary md-btn-mini convert-button" data-id="{{document_id}}">Convert as finish goods</button>
-                        {{/ifCond}}
+
                         {{#if support_image_available}}
                         <div class="uk-margin-top hidden-print">
                             {{#each support_images}}
@@ -408,6 +407,8 @@
                 </div>
 
             </div>
+
+            {{#ifCond document_type_option '==' 'raw_to_finish_goods'}}
             <div class="uk-grid render-container" data-uk-grid-margin>
                 <div class="uk-width-1-1  items-area">
                     <h3 class="heading_c">Finish goods</h3>
@@ -433,6 +434,67 @@
                 </div>
 
             </div>
+            {{/ifCond}}
+
+            {{#ifCond document_type_option '==' 'raw_to_pipeline'}}
+            <div class="uk-grid render-container" data-uk-grid-margin>
+                <div class="uk-width-1-1  items-area">
+                    <h3 class="heading_c">Pipeline items</h3>
+                    <div id="form_document_services" data-type="pipeline">
+
+                    </div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add finish goods (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
+                </div>
+                <div class="uk-width-1-1 items-area">
+                    <h3 class="heading_c">Raw materials</h3>
+                    <div id="form_document_services" data-type="raw_material">
+
+                    </div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_raw_material_append_service_btn" data-uk-tooltip="" title="Add raw material (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
+                </div>
+
+            </div>
+            {{/ifCond}}
+
+            {{#ifCond document_type_option '==' 'pipeline_to_finish_goods'}}
+            <div class="uk-grid render-container" data-uk-grid-margin>
+                <div class="uk-width-1-1  items-area">
+                    <h3 class="heading_c">Finish goods</h3>
+                    <div id="form_document_services" data-type="finish_goods">
+
+                    </div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add finish goods (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
+                </div>
+                <div class="uk-width-1-1 items-area">
+                    <h3 class="heading_c">Pipeline items</h3>
+                    <div id="form_document_services" data-type="pipeline">
+
+                    </div>
+                    <hr class="hr">
+
+                    <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_raw_material_append_service_btn" data-uk-tooltip="" title="Add raw material (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                    </div>
+                </div>
+
+            </div>
+            {{/ifCond}}
+
+
+
+
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-2">
@@ -696,6 +758,79 @@
 
                     <div class="uk-input-group" >
                         <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}" data-type="raw_material">
+                            <option value="">Item</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <div class="uk-button-dropdown uk-hidden" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                                <i class="material-icons md-icon" data-uk-tooltip="" title="Inventory type">more_vert</i>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <ul class="uk-nav uk-nav-dropdown">
+                                        <li>
+                                            <p class="uk-text-bold">Inventory type</p>
+                                            <select type="text" class="document-service-inventory-type" name="item_inventory_type[]" {{#ifCond ../document_type_option '==' 'pipeline'}} data-default-value="{{branch_item_inventory_type_id}}" {{/ifCond}}>
+                                                <option value="">Inventory type</option>
+                                            </select>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+
+                    {{else}}
+
+                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                        <option value="">Item</option>
+                    </select>
+                    {{/if}}
+
+                </div>
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Quantity</label>
+                    <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
+                </div>
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
+                </div>
+
+                {{#if ../software_info.item_additional_fields.size}}
+                <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
+                    <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
+                        <option value="">Size</option>
+                    </select>
+                </div>
+                {{/if}}
+
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                    <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
+                        <option value="">Unit</option>
+                    </select>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</script>
+<script id="default_pipeline_items_template" type="default-item-template">
+    {{#each pipeline_items}}
+    <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <p class="uk-text-large">{{calc @index '+' 1}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <input type="hidden" value="pipeline" name="stock_type[]">
+            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                <div class="uk-width-medium-4-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" >
+                    {{#if ../manufacture_switch}}
+
+                    <div class="uk-input-group" >
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}" data-type="pipeline">
                             <option value="">Item</option>
                         </select>
                         <span class="uk-input-group-addon">

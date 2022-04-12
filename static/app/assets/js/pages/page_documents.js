@@ -331,7 +331,7 @@ altair_documents  = {
                     altair_documents.return_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline"){
+                else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline" || $scope.document_sub_type === "pipeline_to_finish_goods"){
                     // manufacture template
                     altair_documents.manufacture_form_requirement($scope,$http);
 
@@ -1130,6 +1130,7 @@ altair_documents  = {
         Models.manufacture_template_finder($http,$rootScope,{
             onChange:function (value,instance) {
                 Models.request_sender($http,"get","manufacture_template_data",function (response) {
+
                     if (response.status){
 
                         let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
@@ -2255,63 +2256,6 @@ altair_documents  = {
 
         });
 
-        $("#page_content").on('click',".convert-button", function (e) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            let document_id = $(this).attr('data-id');
-            altair_documents.document_disable();
-
-            Models.request_sender($http,"get","pipeline_to_finish_goods_conversion_data",function (response) {
-
-                let document_data = response.data;
-                document_data.software_info = Models.software_info($scope.root);
-                document_data.currency = $scope.root.currency;
-                document_data.current_date = $scope.current_date;
-
-                altair_md.card_show_hide($document_card, insert_form, function () {
-                    show_form(function () {
-                        altair_documents.document_enable();
-                        if ($scope.document_sub_type !== "transferred_bill"){
-                            Models.multiple_image_uploader().init();
-
-                        }
-
-                        document_data.document_type_option = $scope.document_sub_type;
-
-
-                        let default_finish_goods_items_template = $("#default_finish_goods_items_template").html() || '';
-                        $("#form_document_services[data-type='finish_goods']").html(Models.compiler(default_finish_goods_items_template,document_data));
-
-                        let default_pipeline_items_template = $("#default_pipeline_items_template").html() || '';
-                        $("#form_document_services[data-type='pipeline']").html(Models.compiler(default_pipeline_items_template,document_data));
-                        
-                        //// don't joint above condition
-
-                        altair_documents.manufacture_form_requirement($scope,$http,true);
-
-
-                        if (!Models.fast_sale_mode()){
-                            Models.init_requirement();
-                        }
-                        else{
-                            altair_md.checkbox_radio();
-                            altair_forms.switches();
-                            $(".calculate-button").removeClass("uk-hidden");
-                        }
-
-                        //note
-                        Models.document_helper_suggester("note","#document_edit_form [name='note']",$scope,$http);
-
-
-                    });
-                }, document_data,$('#document_convert_form_template'));
-
-                $("[data-button-name='save_and_new']").addClass("uk-hidden");
-            },["'"+document_id+"'"]);
-
-
-
-        });
 
         // show return form on fab click event
         $("#page_content").on('click',".document-return", function (e) {

@@ -1287,7 +1287,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         /// add manufacture
-                                        else if ($scope.document_sub_type === "raw_to_finish_goods"){
+                                        else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline" || $scope.document_sub_type === "pipeline_to_finish_goods"){
                                             let logged_user_type = Models.logged_user_type($rootScope);
 
                                             let other = {
@@ -1301,7 +1301,16 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $scope.rootScope = $rootScope;
                                             if (!document_save_process) {
                                                 document_save_process = 1;
-                                                Models.request_sender($http,"post",'add_manufacture_raw_to_finish_goods',function (data) {
+                                                let function_name = 'add_manufacture_raw_to_finish_goods';
+                                                if ($scope.document_sub_type === "raw_to_pipeline"){
+                                                    function_name = "add_manufacture_raw_to_pipeline";
+                                                }
+                                                if ($scope.document_sub_type === "pipeline_to_finish_goods"){
+                                                    function_name = "add_manufacture_pipeline_to_finish_goods";
+                                                }
+
+
+                                                Models.request_sender($http,"post",function_name,function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
                                                         $scope.initial_current_date = moment().format("YYYY-MM-DD");

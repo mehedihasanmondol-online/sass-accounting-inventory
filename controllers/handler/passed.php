@@ -31,13 +31,13 @@
         function add_manufacture_raw_to_finish_goods(){
             return (new RawToFinishGoods())->add()->conclusion();
         }
-        function pipeline_save_as_finish_goods(){
-            return (new PipeLineToFinishGoods())->convert()->conclusion();
+        function add_manufacture_pipeline_to_finish_goods(){
+            return (new PipeLineToFinishGoods())->add()->conclusion();
         }
 
 
-        function add_manufacture_pipeline(){
-            return (new PipeLine())->add()->conclusion();
+        function add_manufacture_raw_to_pipeline(){
+            return (new RawToPipeLine())->add()->conclusion();
         }
 
 

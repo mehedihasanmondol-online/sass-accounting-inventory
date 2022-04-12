@@ -103,7 +103,6 @@ class RawToFinishGoods
         $manufacture_instance = new ManufactureType();
         $new_goods_item_instance = new RawToFinishGoodsItem($this->assistant->crud->connection,$this->new_item_table_name);
         $material_item_instance = new RawToFinishGoodsMaterialItem($this->assistant->crud->connection,$this->material_item_table_name);
-
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($manufacture_instance->options,array(
             "id" => $this->document_type_option_id ///
@@ -354,7 +353,10 @@ class RawToFinishGoods
             ); /// line total,grand total,offer total etc added in calculation function
 
 
-            if ($item['stock_type'] == "raw_material"){
+            if ($item['stock_type'] == "raw_material" and ( $this->document_type_option_id == 14 or $this->document_type_option_id == 40 ) ){
+                $this->material_items[] = $item;
+            }
+            else if ($item['stock_type'] == "pipeline" and $this->document_type_option_id == 41){
                 $this->material_items[] = $item;
             }
             else{
@@ -530,6 +532,16 @@ class RawToFinishGoods
         $new_goods_document_element_id = 52;
         $material_document_element_id = 50;
 
+        if ($this->document_type_option_id == 40){
+            $new_goods_document_element_id = 107;
+            $material_document_element_id = 106;
+        }
+        if ($this->document_type_option_id == 41){
+            $new_goods_document_element_id = 113;
+            $material_document_element_id = 112;
+        }
+
+
         foreach ($this->new_items as $item){
             $advance_sources = array();
             // item account entry
@@ -582,6 +594,18 @@ class RawToFinishGoods
         $new_goods_document_element_id = 53;
         $material_document_element_id = 51;
 
+        if ($this->document_type_option_id == 40){
+            $new_goods_document_element_id = 109;
+            $material_document_element_id = 108;
+        }
+
+        if ($this->document_type_option_id == 41){
+            $new_goods_document_element_id = 115;
+            $material_document_element_id = 114;
+        }
+
+
+
         foreach ($this->new_items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -628,7 +652,7 @@ class RawToFinishGoods
 
     public function save_items(){
 
-        $new_goods_item_instance = new RawToFinishGoodsItem($this->assistant->crud->connection);
+        $new_goods_item_instance = new RawToFinishGoodsItem($this->assistant->crud->connection,$this->new_item_table_name);
         $new_goods_item_instance->document_id = $this->document_id;
         foreach ($this->new_items as $item){
             $new_goods_item_instance->branch_item_id = $item['branch_item_id'];
@@ -644,7 +668,7 @@ class RawToFinishGoods
         }
 
 
-        $material_item_instance = new RawToFinishGoodsMaterialItem($this->assistant->crud->connection);
+        $material_item_instance = new RawToFinishGoodsMaterialItem($this->assistant->crud->connection,$this->material_item_table_name);
         $material_item_instance->document_id = $this->document_id;
         foreach ($this->material_items as $item){
             $material_item_instance->branch_item_id = $item['branch_item_id'];
