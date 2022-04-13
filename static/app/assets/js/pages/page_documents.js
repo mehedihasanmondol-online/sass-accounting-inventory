@@ -589,7 +589,7 @@ altair_documents  = {
         }
     },
     items_loaded:false,
-    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false){
+    item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false,inventory_type_tooltip=true){
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         Models.custom_selectize("#form_document_services .document-service-unit",{
@@ -633,11 +633,13 @@ altair_documents  = {
         Models.custom_selectize("#form_document_services .document-service-inventory-type",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
+                if (inventory_type_tooltip){
+                    Models.inventory_type_setter_above_item(this);
+                }
 
             },
 
         });
-
 
         Models.branch_item_finder($http,$scope.root,{
             key_name:key_name,
@@ -693,42 +695,26 @@ altair_documents  = {
                                             i++;
                                         }
 
-                                        if (size_switch) {
-                                            i = 0;
 
-                                            for (let item of sizes) {
-                                                item.label = item.size;
-                                                item.value = item.branch_item_size_id;
-                                                this_size_selecter.addOption(item);
-                                                if (i === 0) {
-                                                    this_size_selecter.setValue(item.branch_item_size_id, "silent");
-                                                }
-                                                i++;
+                                        Models.recommended_additional_stock_default_set(
+                                            {
+                                                size:sizes,
+                                                inventory_type:inventory_types
                                             }
-                                        }
-                                        
-                                        if (manufacture_switch) {
-                                            for (let item of inventory_types) {
-                                                item.label = item.inventory_type;
-                                                item.value = item.branch_item_inventory_type_id;
-                                                this_inventory_type_selecter.addOption(item);
+                                        ,
+                                            {
+                                                size:this_size_selecter,
+                                                inventory_type:this_inventory_type_selecter
+                                            },
+                                            {
+                                                size:size_switch,
+                                                inventory_type:manufacture_switch
+                                            },
+                                            instance,
+                                            stock_required,
+                                            Models.basic_info_by_key('inventory_types',$scope.root)
 
-                                            }
-
-                                            let data_type = $(instance.$input).attr('data-type');
-                                            let default_inventory_type = data_type || 'finish_goods';
-
-
-                                            let recomended_inventory_types = Models.basic_info_by_key('inventory_types',$scope.root);
-                                            let finish_goods_option = Models.filter_in_array(inventory_types,{
-                                                inventory_type:recomended_inventory_types[default_inventory_type]
-                                            });
-                                            if (finish_goods_option){
-                                                this_inventory_type_selecter.setValue(finish_goods_option.branch_item_inventory_type_id,'silent');
-                                            }
-
-                                        }
-                                        
+                                        );
 
 
                                         /// if default value available
@@ -737,21 +723,6 @@ altair_documents  = {
                                             if (default_unit_id !== undefined){
                                                 this_unit_selecter.setValue(default_unit_id,"silent");
                                             }
-
-                                            if (size_switch) {
-                                                let default_size_id = $(this_size_selecter.$input).attr("data-default-value");
-                                                if (default_size_id !== undefined) {
-                                                    this_size_selecter.setValue(default_size_id, "silent");
-                                                }
-                                            }
-                                            
-                                            if (manufacture_switch) {
-                                                let default_inventory_type_id = $(this_inventory_type_selecter.$input).attr("data-default-value");
-                                                if (default_inventory_type_id !== undefined) {
-                                                    this_inventory_type_selecter.setValue(default_inventory_type_id, "silent");
-                                                }
-                                            }
-                                            
 
                                         }
 
@@ -1186,7 +1157,7 @@ altair_documents  = {
 
 
 
-            altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false);
+            altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false,false,false,false);
         }
         let append_service = function(clicked_button) {
             let $invoice_services = $(clicked_button).closest('.items-area').find('#form_document_services');
@@ -1349,7 +1320,7 @@ altair_documents  = {
                 Models.custom_selectize("#form_document_services .document-service-inventory-type",{
                     dropDownAnimation:dropDownAnimation,
                     onChange:function (value) {
-
+                        Models.inventory_type_setter_above_item(this);
                     },
 
                 });
@@ -1586,7 +1557,7 @@ altair_documents  = {
                 Models.custom_selectize("#form_document_services .change-out-document-service-inventory-type",{
                     dropDownAnimation:dropDownAnimation,
                     onChange:function (value) {
-
+                        Models.inventory_type_setter_above_item(this);
                     },
 
                 });
@@ -1594,7 +1565,6 @@ altair_documents  = {
                 Models.custom_selectize("#form_document_services .change-in-document-service-inventory-type",{
                     dropDownAnimation:dropDownAnimation,
                     onChange:function (value) {
-
                     },
 
                 });
@@ -1668,6 +1638,9 @@ altair_documents  = {
                                 value:inventory_type_id
                             });
                             inventory_type_selectize.setValue(inventory_type_id);
+                            let item_element = $(this.$input).closest(".service-item").find("select.change-in-document-service-name");
+                            item_element.before("<span class='inventory-type-tooltip-fixed uk-text-muted uk-text-small'> "+inventory_type_name+"</span>");
+
                         }
 
 
@@ -1794,38 +1767,33 @@ altair_documents  = {
                                                 i++;
                                             }
 
-                                            if (size_switch){
-                                                i=0;
-
-                                                for (let item of sizes){
-                                                    item.label = item.size;
-                                                    item.value = item.branch_item_size_id;
-                                                    if (item.stock > 0){
-                                                        this_size_selecter.addOption(item);
-                                                    }
-
-                                                    if (i===0){
-                                                        this_size_selecter.setValue(item.branch_item_size_id,"silent");
-                                                    }
-                                                    i++;
+                                            Models.recommended_additional_stock_default_set(
+                                                {
+                                                    size:sizes,
+                                                    inventory_type:inventory_types
                                                 }
-                                            }
-                                            
-                                            if (manufacture_switch){
-                                                i=0;
+                                                ,
+                                                {
+                                                    size:this_size_selecter,
+                                                    inventory_type:this_inventory_type_selecter
+                                                },
+                                                {
+                                                    size:size_switch,
+                                                    inventory_type:manufacture_switch
+                                                },
+                                                instance,
+                                                true,
+                                                Models.basic_info_by_key('inventory_types',$scope.root)
 
-                                                for (let item of inventory_types){
-                                                    item.label = item.inventory_type;
-                                                    item.value = item.branch_item_inventory_type_id;
-                                                    if (item.stock > 0){
-                                                        this_inventory_type_selecter.addOption(item);
-                                                    }
+                                            );
 
-                                                    if (i===0){
-                                                        this_inventory_type_selecter.setValue(item.branch_item_inventory_type_id,"silent");
-                                                    }
-                                                    i++;
+                                            /// if default value available
+                                            if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                                let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                                if (default_unit_id !== undefined){
+                                                    this_unit_selecter.setValue(default_unit_id,"silent");
                                                 }
+
                                             }
 
                                             setTimeout(function () {
@@ -1930,7 +1898,7 @@ altair_documents  = {
         });
         Models.custom_selectize("#form_document_services .document-service-inventory-type",{
             onChange:function (value) {
-
+                Models.inventory_type_setter_above_item(this);
             },
 
         });
@@ -1980,35 +1948,31 @@ altair_documents  = {
                                     }
                                     i=0;
 
-                                    if (size_switch){
-                                        for (let item of sizes){
-                                            item.label = item.size;
-                                            item.value = item.branch_item_size_id;
-                                            if (item.stock > 0){
-                                                this_size_selecter.addOption(item);
-                                            }
-
-                                            if (i===0){
-                                                this_size_selecter.setValue(item.branch_item_size_id,"silent");
-                                            }
-                                            i++;
+                                    Models.recommended_additional_stock_default_set(
+                                        {
+                                            size:sizes,
+                                            inventory_type:inventory_types
                                         }
-                                    }
+                                        ,
+                                        {
+                                            size:this_size_selecter,
+                                            inventory_type:this_inventory_type_selecter
+                                        },
+                                        {
+                                            size:size_switch,
+                                            inventory_type:manufacture_switch
+                                        },
+                                        instance,
+                                        true,
+                                        Models.basic_info_by_key('inventory_types',$scope.root)
 
-                                    if (manufacture_switch) {
-                                        for (let item of inventory_types) {
-                                            item.label = item.inventory_type;
-                                            item.value = item.branch_item_inventory_type_id;
-                                            this_inventory_type_selecter.addOption(item);
+                                    );
 
-                                        }
-
-                                        let recomended_inventory_types = Models.basic_info_by_key('inventory_types',$scope.root);
-                                        let finish_goods_option = Models.filter_in_array(inventory_types,{
-                                            inventory_type:recomended_inventory_types['finish_goods']
-                                        });
-                                        if (finish_goods_option){
-                                            this_inventory_type_selecter.setValue(finish_goods_option.branch_item_inventory_type_id,'silent');
+                                    /// if default value available
+                                    if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                        let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                        if (default_unit_id !== undefined){
+                                            this_unit_selecter.setValue(default_unit_id,"silent");
                                         }
 
                                     }
