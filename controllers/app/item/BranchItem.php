@@ -406,13 +406,13 @@ class BranchItem
         $items_sizes = array();
         if ($setting_instance->item_additional_fields['size']) {
             $size_instance = new BranchItemSize($this->assistant->crud->connection);
-            $items_sizes = $size_instance->get_multiple_branch_item_sizes($query_branch_item_ids);
+            $items_sizes = $size_instance->get_multiple_branch_item_sizes($query_branch_item_ids,1);
         }
 
         $items_inventory_types = array();
         if ($this->manufacture) {
             $inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
-            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($query_branch_item_ids);
+            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($query_branch_item_ids,1);
         }
         
         $items_combined_stocks = array();

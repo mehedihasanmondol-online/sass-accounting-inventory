@@ -74,7 +74,7 @@ class BranchItemSize
         return $result;
     }
     
-    public function get_multiple_branch_item_sizes($branch_item_ids){
+    public function get_multiple_branch_item_sizes($branch_item_ids,$active=0){
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
@@ -86,6 +86,11 @@ class BranchItemSize
         $data = array(
             ":active" => 1,
         );
+
+        if ($active){
+            $sql .= " and item_sizes.active = :size_active ";
+            $data[':size_active'] = $active;
+        }
         if (!$branch_item_ids){
             return array();
         }

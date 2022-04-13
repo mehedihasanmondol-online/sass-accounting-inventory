@@ -74,7 +74,7 @@ class BranchItemInventoryType
         return $result;
     }
     
-    public function get_multiple_branch_item_inventory_types($branch_item_ids){
+    public function get_multiple_branch_item_inventory_types($branch_item_ids,$active=0){
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
@@ -86,6 +86,12 @@ class BranchItemInventoryType
         $data = array(
             ":active" => 1,
         );
+
+        if ($active){
+            $sql .= " and item_inventory_types.active = :type_active ";
+            $data[':type_active'] = $active;
+        }
+
         if (!$branch_item_ids){
             return array();
         }
