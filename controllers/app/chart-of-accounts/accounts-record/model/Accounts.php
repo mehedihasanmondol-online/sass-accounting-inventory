@@ -55,6 +55,15 @@ class AccountsListView extends Accounts {
         $this->transaction_type = "accounts.transaction_type";
     }
 }
+
+class AccountsView extends Accounts {
+    public function __construct()
+    {
+        $this->amount = "accounts.amount";
+        $this->transaction_type = "accounts.transaction_type";
+    }
+}
+
 class AccountsDocumentView extends Accounts {
     public function __construct()
     {

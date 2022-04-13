@@ -21,13 +21,14 @@ class AccountsLastUpdate
         $this->assistant = new CommonAssistant($connection);
     }
 
-    public function update_properties($account_id,$branch_id,$source_id){
+    public function update_properties($account_id,$branch_id,$source_id,$advance_source_id=""){
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
-        $sql = "where account_id = :account_id  and branch_id = :branch_id and source_id = :source_id ";
+        $sql = "where account_id = :account_id  and branch_id = :branch_id and source_id = :source_id  and advance_source_id = :advance_source_id ";
         $data = array(
             ":account_id" => $account_id,
             ":branch_id" => $branch_id,
             ":source_id" => $source_id,
+            ":advance_source_id" => $advance_source_id,
         );
         $result = $this->assistant->crud->retriever("accounts_last_updates",$columns,$sql,$data);
         foreach ($result as $key => $value){
@@ -41,6 +42,17 @@ class AccountsLastUpdate
             $this->account_id = $account_id;
             $this->branch_id = $branch_id;
             $this->source_id = $source_id;
+            $this->advance_source_id = $advance_source_id;
+            $this->accural_balance = 0;
+            $this->cash_balance = 0;
+            $this->cash_equivalent_balance = 0;
+            $this->total_accural_balance_credit = 0;
+            $this->total_accural_balance_debit = 0;
+            $this->total_cash_equivalent_balance_credit = 0;
+            $this->total_cash_equivalent_balance_debit = 0;
+            $this->total_cash_balance_credit = 0;
+            $this->total_cash_balance_debit = 0;
+
         }
         return true;
 
@@ -65,13 +77,9 @@ class AccountsLastUpdate
             $sql .= " and accounts_last_updates.advance_source_id in($join_advance_source_ids) ";
 
         }
-        $columns = "";
-        if ($columns_model == "half"){
-            $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
-        }
-        else{
-            $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateListView());
-        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountsLastUpdate\Model\AccountsLastUpdateView());
+
         return $this->assistant->crud->retriever("accounts_last_updates",$columns,$sql,$sql_data,true);
     }
 

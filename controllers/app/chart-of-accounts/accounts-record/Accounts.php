@@ -43,6 +43,29 @@ class Accounts
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
     }
 
+    public function get_accounts($account_id,$transaction_method,$advance_source_id,$branch_id="",$source_id=""){
+        $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsView());
+        $sql = " 
+        where account_id = :account_id and transaction_method = :transaction_method  and advance_source_id = :advance_source_id  ";
+        $data = array(
+            ":account_id" => $account_id,
+            ":transaction_method" => $transaction_method,
+            ":advance_source_id" => $advance_source_id,
+        );
+
+        if ($branch_id){
+            $sql .= " and branch_id = :branch_id ";
+            $data[':branch_id'] = $branch_id;
+        }
+        if ($source_id){
+            $sql .= " and source_id = :source_id ";
+            $data[':source_id'] = $source_id;
+        }
+
+        return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
+    }
+
+
     public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array()){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
