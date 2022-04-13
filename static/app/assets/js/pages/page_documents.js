@@ -695,11 +695,11 @@ altair_documents  = {
                                             i++;
                                         }
 
-
                                         Models.recommended_additional_stock_default_set(
                                             {
                                                 size:sizes,
-                                                inventory_type:inventory_types
+                                                inventory_type:inventory_types,
+                                                combined:item_info.combined_stocks,
                                             }
                                         ,
                                             {
@@ -1770,7 +1770,8 @@ altair_documents  = {
                                             Models.recommended_additional_stock_default_set(
                                                 {
                                                     size:sizes,
-                                                    inventory_type:inventory_types
+                                                    inventory_type:inventory_types,
+                                                    combined:item_info.combined_stocks,
                                                 }
                                                 ,
                                                 {
@@ -1951,7 +1952,8 @@ altair_documents  = {
                                     Models.recommended_additional_stock_default_set(
                                         {
                                             size:sizes,
-                                            inventory_type:inventory_types
+                                            inventory_type:inventory_types,
+                                            combined:item_info.combined_stocks,
                                         }
                                         ,
                                         {

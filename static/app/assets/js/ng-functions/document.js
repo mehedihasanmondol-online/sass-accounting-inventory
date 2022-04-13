@@ -381,24 +381,7 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
     if (switches['size'] && switches['inventory_type']){
 
         let i = 0;
-
-
         for (let size_stock of size_stocks) {
-            if (default_inventory_type_id === undefined) {
-                let data_type = $(item_instance.$input).attr('data-type');
-                let default_inventory_type = data_type || 'finish_goods';
-
-                let default_options = Models.filter_in_array(inventory_type_stocks,{
-                    inventory_type:recomended_inventory_types[default_inventory_type]
-                },true);
-
-                if (default_options.length){
-                    inventory_type_stocks = default_options;
-                }
-            }
-
-
-
             for (let inventory_type_stock of inventory_type_stocks) {
 
                 size_stock.label = size_stock.size;
@@ -408,10 +391,9 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
                 inventory_type_stock.value = inventory_type_stock.branch_item_inventory_type_id;
                 
                 let combined_stock = Models.filter_in_array(additional_stocks['combined'],{
-                    size_id:size_stock.size_id,
-                    inventory_type_id:inventory_type_stock.inventory_type_id,
+                    size_id:size_stock.item_size_id,
+                    inventory_type_id:inventory_type_stock.item_inventory_type_id,
                 });
-
                 let net_stock = combined_stock.stock || 0;
 
                 if (!stock_required){
@@ -420,7 +402,7 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
 
                 if (net_stock > 0){
                     additional_instances['size'].addOption(size_stock);
-                    additional_instances['inventory_type'].setValue(inventory_type_stock);
+                    additional_instances['inventory_type'].addOption(inventory_type_stock);
 
                     result = 1;
                     i++;
@@ -448,7 +430,7 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
             let data_type = $(item_instance.$input).attr('data-type');
             let default_inventory_type = data_type || 'finish_goods';
 
-            let default_option = Models.filter_in_array(inventory_type_stocks,{
+            let default_option = Models.filter_in_array(Models.get_list_from_selectize(additional_instances['inventory_type']),{
                 inventory_type:recomended_inventory_types[default_inventory_type]
             });
 
