@@ -1218,7 +1218,7 @@ class Menu
             array(
                 "id" => 177,
                 "menu_name" => "Audit report",
-                "parent_id" => 105,
+                "parent_id" => 190,
                 "link" => "audit-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
