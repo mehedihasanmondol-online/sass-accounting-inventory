@@ -48,6 +48,7 @@ class BranchItem
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
         $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
         $this->manufacture = $this->settings->is_manufacture_switch_on();
 
     }
@@ -322,6 +323,36 @@ class BranchItem
         }
         $branch_item_ids = $array_instance->remove_empty_elements($branch_item_ids);
 
+        $join_sql = "";
+        $size_join_sql = "
+        left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
+        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        ";
+
+        $inventory_type_join_sql = "
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_id = branch_items.branch_item_id 
+        ";
+
+        $combined_stock_join_sql = "
+        left join combined_additional_stocks on 
+        combined_additional_stocks.branch_item_id = branch_items.branch_item_id and 
+        combined_additional_stocks.size_id = branch_item_sizes.item_size_id and 
+        combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
+        ";
+
+        if ($this->settings->item_additional_fields['size']){
+            $join_sql .= $size_join_sql;
+        }
+
+        if ($this->manufacture){
+            $join_sql .= $inventory_type_join_sql;
+        }
+
+        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            $join_sql .= $combined_stock_join_sql;
+        }
+
         $sql = " left join items on items.item_id = branch_items.item_id  
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
@@ -333,6 +364,7 @@ class BranchItem
         left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
        
+        $join_sql
         
          where items.active = :active and branch_items.active = :assign and 
         (
@@ -364,9 +396,32 @@ class BranchItem
             $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
             $sql .= " and branch_items.branch_item_id in($join_branch_item_ids) ";
         }
+
+
+
         if ($stock_required){
-            $sql .= " and branch_items.stock > :minimum_stock ";
-            $sql_data[':minimum_stock'] = 1;
+
+            if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+                $sql .= " and combined_additional_stocks.stock > :minimum_stock ";
+                $sql_data[':minimum_stock'] = 1;
+            }
+            else{
+                if ($this->settings->item_additional_fields['size']) {
+                    $sql .= " and branch_item_sizes.stock > :minimum_stock ";
+                    $sql_data[':minimum_stock'] = 1;
+                }
+                elseif ($this->manufacture) {
+                    $sql .= " and branch_item_inventory_types.stock > :minimum_stock ";
+                    $sql_data[':minimum_stock'] = 1;
+                }
+
+                else{
+                    $sql .= " and branch_items.stock > :minimum_stock ";
+                    $sql_data[':minimum_stock'] = 1;
+                }
+            }
+
+
         }
 
 

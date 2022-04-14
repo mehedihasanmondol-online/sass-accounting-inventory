@@ -488,6 +488,8 @@
                     $result = $request_instance->estimate_branch_items(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
                         "stock_required" => 1,
+                        "pos" => 1,
+                        "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }
 

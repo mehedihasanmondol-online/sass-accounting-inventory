@@ -113,6 +113,19 @@
                                 </div>
 
                             </div>
+                            <div class="details" ng-if="manufacture_switch" ng-init="inventory_type_selectize_init()">
+                                <div class="uk-input-group uk-hidden">
+                                    <div class="uk-margin-left" data-uk-tooltip="" title="inventory_type">
+                                        <select class="inventory-type-selectize" data-type="finish_goods">
+                                            <option value="">inventory_type</option>
+                                            <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
                             <div class="details" ng-if="!software_info.item_additional_fields.size">
                                 <a data-uk-tooltip="" title="Details"  ng-class="allow-offline" href="item/((item.item_id))" class="md-btn no_load md-btn-flat-primary"><i class="material-icons md-24">info</i> Details</a>
 
@@ -200,6 +213,15 @@
                                             </select>
                                         </div>
                                     </div>
+                                    <div class="uk-width-medium-1-3 uk-hidden" ng-if="software_info.item_additional_fields.inventory_type" ng-init="inventory_type_selectize_init()">
+                                        <div class="uk-margin-right" data-uk-tooltip="" title="inventory_type">
+                                            <select class="inventory-type-selectize">
+                                                <option value="">inventory_type</option>
+                                                <option value="((inventory_type_data.branch_item_inventory_type_id))" ng-repeat="inventory_type_data in item.inventory_types">((inventory_type_data.inventory_type))</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
 
                                 </div>
 
