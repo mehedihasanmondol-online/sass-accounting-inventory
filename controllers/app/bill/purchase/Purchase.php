@@ -30,6 +30,8 @@ class Purchase
     public $edit_purchase_info;
     public $settings;
     public $manufacture = 0;
+    public $lc = 0;
+
 
     public function __construct($connection = null)
     {
@@ -638,6 +640,13 @@ class Purchase
         $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
         $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
 
+        $this->lc = $_REQUEST['lc'] ?? $this->lc;
+        if (!$this->lc){
+            $this->lc_number = "";
+            $this->lc_date = "";
+            $this->exchange_currency = "";
+            $this->exchange_rate = "";
+        }
 
         return true;
     }

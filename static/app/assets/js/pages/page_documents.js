@@ -453,6 +453,18 @@ altair_documents  = {
                             });
                             Models.multiple_image_uploader().init();
                             $("[name='row_number']").focus().select();
+                            if ($scope.document_sub_type === 'purchase'){
+
+                                $('#lc').on('ifChecked', function(event){
+                                    $(".lc-field").removeClass("uk-hidden");
+                                    altair_uikit.reinitialize_grid_margin();
+                                });
+                                $('#lc').on('ifUnchecked', function(event){
+                                    $(".lc-field").addClass("uk-hidden");
+                                    altair_uikit.reinitialize_grid_margin();
+                                });
+
+                            }
 
                         }
 
