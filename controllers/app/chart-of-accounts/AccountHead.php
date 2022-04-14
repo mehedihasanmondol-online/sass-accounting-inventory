@@ -534,8 +534,11 @@ class AccountHead
     public function delete($id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($id){
+            new MysqlTransaction(function ($transaction) use($id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
+
+                $this->update_properties($id);
+                $debugger->add_property('description',$this->name);
 
                 $this->assistant->crud->modifier("accounts_heads","where id = :id",array(
                     "updates" => array(

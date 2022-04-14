@@ -400,7 +400,12 @@ class Customer extends Profile
     public function delete($user_id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($user_id){
+            new MysqlTransaction(function ($transaction) use($user_id,&$debugger){
+                $profile_instance = new Profile($this->assistant->crud->connection);
+                $profile_instance->update_properties($user_id);
+
+                $debugger->add_property('description',$profile_instance->name);
+
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assistant->crud->modifier("profiles","where user_id = :user_id",array(
                     "updates" => array(

@@ -213,6 +213,18 @@
             return $debugger->conclusion();
         }
 
+        function delete_reason_dates(){
+            $debugger = new Debugger();
+            $request_instance = new DeleteReason();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+
         function route_history_dates(){
             $debugger = new Debugger();
             $request_instance = new Route();
@@ -1014,6 +1026,11 @@
         function route_history_report($export=false){
             return (new RouteHistoryReport())->get_report($export)->conclusion();
         }
+
+        function delete_reason_report($export=false){
+            return (new DeleteReasonReport())->get_report($export)->conclusion();
+        }
+
         function sale_report($export=false){
             return (new SaleReport())->get_report($export)->conclusion();
         }

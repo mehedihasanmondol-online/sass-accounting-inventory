@@ -457,6 +457,9 @@ class DeliveryChallan
                     $document_instance->delete($document_id);
                     $this->save_activity($document_id,"delete");
                 }
+                $debugger->add_property('document_id',$document_id);
+                $debugger->add_property('description',$document_instance->member_id);
+
 
                 if (!$debugger->issue_found()){
                     $debugger->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));

@@ -1089,6 +1089,9 @@ class Transfer
                 else{
                     $document_instance->delete($this->receive_document_id);
                 }
+                $debugger->add_property('document_id',$document_id);
+                $debugger->add_property('description',$document_instance->member_id);
+
 
                 $this->save_activity($document_id,"delete");
                 if (!$debugger->issue_found()){

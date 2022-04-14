@@ -2318,11 +2318,15 @@ Models.deleter = function ($http,$rootScope,table_name,id,call_back) {
                             else if (table_name === "controllers"){
                                 delete_type = "admin_delete";
                             }
+                            else{
+                                delete_type = table_name+"_delete";
+                            }
 
 
                             password_confirm_data.data.table_name = table_name;
                             password_confirm_data.data.affected_id = id;
                             password_confirm_data.data.delete_type = delete_type;
+                            password_confirm_data.data.description = data.description;
                             Models.request_sender($http,"post","add_delete_reason",function (reason_response) {
                                 if(reason_response.status){
 

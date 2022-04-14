@@ -293,6 +293,9 @@ class SecondaryAccount
             new MysqlTransaction(function ($transaction) use($id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
+                $this->update_properties($id);
+                $debugger->add_property('description',$this->name);
+
                 $this->assistant->crud->modifier("secondary_accounts","where id = :id",array(
                     "updates" => array(
                         "active" => 2

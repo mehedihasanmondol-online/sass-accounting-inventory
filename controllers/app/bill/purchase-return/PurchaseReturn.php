@@ -635,6 +635,9 @@ class PurchaseReturn
 
                     $this->save_activity($document_id,"delete");
                 }
+                $debugger->add_property('document_id',$document_id);
+                $debugger->add_property('description',$document_instance->member_id);
+
 
                 if (!$debugger->issue_found()){
 

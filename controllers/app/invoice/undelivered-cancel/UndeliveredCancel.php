@@ -49,6 +49,23 @@ class UndeliveredCancel
 
     }
 
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\SaleUndeliveredCancel\Model\SaleUndeliveredCancelView());
+        $sql = "
+        where invoice_undelivered_cancel_records.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_undelivered_cancel_records",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
     public function get_list($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
@@ -622,6 +639,10 @@ class UndeliveredCancel
                     $document_instance->delete($document_id);
                     $this->save_activity($document_id,"delete");
                 }
+
+                $debugger->add_property('document_id',$document_id);
+                $debugger->add_property('description',$document_instance->member_id);
+
 
                 if (!$debugger->issue_found()){
                     $transaction->status = 1;

@@ -17,6 +17,7 @@ trait DeleteReasonTrait{
     public $time = "";
     public $active = "";
     public $delete_type = "";
+    public $description = "";
 
 }
 
@@ -45,10 +46,26 @@ class DeleteReasonView extends DeleteReason {
     public $user_image = "profiles.image as user_image";
     public function __construct()
     {
-        $this->time = "activities.time";
-        $this->reason = "activities.reason";
-        $this->table_name = "activities.table_name";
-        $this->delete_type = "activities.delete_type";
+        $this->time = "delete_reasons.time";
+        $this->reason = "delete_reasons.reason";
+        $this->table_name = "delete_reasons.table_name";
+        $this->delete_type = "delete_reasons.delete_type";
+        $this->description = "delete_reasons.description";
 
     }
 }
+
+class DeleteReasonReportView extends DeleteReason {
+    public $user_name = "profiles.name as user_name";
+    public $designation = "designation_tag.tag as designation";
+    public function __construct()
+    {
+        $this->time = "delete_reasons.time";
+        $this->reason = "delete_reasons.reason";
+        $this->table_name = "delete_reasons.table_name";
+        $this->delete_type = "delete_reasons.delete_type";
+        $this->description = "delete_reasons.description";
+
+    }
+}
+

@@ -253,13 +253,17 @@ class SaleDraft extends Sale
     public function delete($document_id){
         $debugger = new Debugger();
         try{
-            new MysqlTransaction(function ($transaction) use($document_id){
+            new MysqlTransaction(function ($transaction) use($document_id,&$debugger){
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_instance->delete($document_id);
                 $this->save_activity($document_id,"delete");
                 $transaction->status = 1;
+
+                $debugger->add_property('document_id',$document_id);
+                $debugger->add_property('description',$document_instance->member_id);
+
 
 
             },function ($transaction) use(&$debugger){

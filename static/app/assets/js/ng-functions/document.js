@@ -1647,14 +1647,11 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
             //     Models.notify("Size not assigned");
             //     return;
             // }
-            console.log(item_info.inventory_types)
+
             let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
                 branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
             });
-            console.log(inventory_type_info)
-            console.log({
-                branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
-            })
+
             // if (!inventory_type_info){
             //     Models.notify("Inventory type not assigned");
             //     return;

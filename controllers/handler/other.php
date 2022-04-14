@@ -1243,14 +1243,6 @@ class other{
         }
 
 
-
-
-
-
-
-
-
-
         return $result;
     }
 
@@ -1362,10 +1354,6 @@ class other{
             $request_instance = new PipeLineToFinishGoods();
             $result = $request_instance->delete($document_id)->conclusion();
         }
-
-
-
-
 
         return $result;
     }

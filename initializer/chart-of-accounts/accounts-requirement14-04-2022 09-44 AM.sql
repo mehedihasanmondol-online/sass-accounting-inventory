@@ -3,7 +3,7 @@
 -- Host: localhost	Database: admin_digitcare
 -- ------------------------------------------------------
 -- Server version 	5.5.5-10.1.48-MariaDB-0+deb9u2
--- Date: Wed, 13 Apr 2022 10:08:28 +0600
+-- Date: Thu, 14 Apr 2022 09:44:12 +0600
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -135,7 +135,7 @@ CREATE TABLE `accounts_mask` (
   `mask` varchar(100) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`),
   KEY `business_type_id` (`business_type_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -145,12 +145,12 @@ CREATE TABLE `accounts_mask` (
 LOCK TABLES `accounts_mask` WRITE;
 /*!40000 ALTER TABLE `accounts_mask` DISABLE KEYS */;
 SET autocommit=0;
-INSERT INTO `accounts_mask` VALUES (1,44,2,'stock'),(2,45,2,'size_stock'),(17,26,1,'cost_of_goods_sold'),(18,32,1,'operating_expense'),(19,25,1,'operating_expense_other'),(20,2,1,'accounts_receivable'),(21,15,1,'accounts_payable'),(22,1,1,'bank_cash'),(23,25,1,'sale'),(24,42,1,'purchase'),(25,3,1,'inventory');
+INSERT INTO `accounts_mask` VALUES (1,44,2,'stock'),(2,45,2,'size_stock'),(26,26,1,'cost_of_goods_sold'),(27,32,1,'operating_expense'),(28,25,1,'operating_expense_other'),(29,2,1,'accounts_receivable'),(30,15,1,'accounts_payable'),(31,1,1,'bank_cash'),(32,25,1,'sale'),(33,42,1,'purchase'),(34,3,1,'inventory'),(35,16,1,'sales_tax');
 /*!40000 ALTER TABLE `accounts_mask` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
 
--- Dumped table `accounts_mask` with 11 row(s)
+-- Dumped table `accounts_mask` with 12 row(s)
 --
 
 --
@@ -334,4 +334,4 @@ COMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on: Wed, 13 Apr 2022 10:08:28 +0600
+-- Dump completed on: Thu, 14 Apr 2022 09:44:12 +0600

@@ -2102,22 +2102,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let document_id = document_data.document_id;
 
                                     let other = {};
-                                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
-                                        if (document_data.sale_return){
-                                            Models.notify("Delete not possible. Because return is available");
-                                            return false;
-                                        }
-
-                                    }
-                                    else if ($scope.document_sub_type === "sale_return" || $scope.document_sub_type === "bill_return"){
-                                        // if (document_data.support_document_id !== ""){
-                                        //     Models.notify("Delete not possible. Withdrawal receipt is available");
-                                        //     return false;
-                                        // }
-
-                                    }
-
-
                                     let logged_user_type = Models.logged_user_type($rootScope);
                                     if (logged_user_type !== "system_designer"){
                                         Models.delete_confirm(function () {
@@ -2133,11 +2117,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             Models.request_sender($http,"get","password_checker",function (response) {
                                                 if (response.status) {
                                                     Models.request_sender($http, "other", "document_deleter", function (data) {
+
                                                         if (data.status) {
                                                             let delete_type = $scope.document_sub_type+"_delete";
 
                                                             password_confirm_data.data.table_name = "documents";
-                                                            password_confirm_data.data.affected_id = data.document_row_id;
+                                                            password_confirm_data.data.affected_id = data.document_id;
+                                                            password_confirm_data.data.description = data.description;
                                                             password_confirm_data.data.delete_type = delete_type;
                                                             Models.request_sender($http, "post", "add_delete_reason", function (reason_response) {
                                                                 if (reason_response.status) {
@@ -2160,7 +2146,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             else {
                                                                 Models.notify("Delete row item not found");
                                                             }
-                                                            Models.document_delete_in_offline_by_response(Number(data.document_row_id), $rootScope);
                                                         }
                                                     }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'","'" + $scope.doc_type + "'"]);
                                                 }
