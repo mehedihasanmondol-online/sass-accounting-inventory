@@ -109,7 +109,7 @@ class Menu
             ),
             array(
                 "id" => 163,
-                "menu_name" => "Import vendors",
+                "menu_name" => "Import suppliers",
                 "parent_id" => 1,
                 "link" => "import-vendors",
                 "icon" => "",

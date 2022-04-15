@@ -59,16 +59,12 @@ class ImportCustomer
 
             foreach ($rows as $row){
                 $this->users[] = array(
-                    "company_name" => $row[$columns['company_name']],
-                    "bangla_company_name" => $row[$columns['bangla_company_name']],
+                    "name" => $row[$columns['name']],
                     "contact_person" => $row[$columns['contact_person']],
                     "address" => $row[$columns['address']],
                     "mobile" => $row[$columns['mobile']],
                     "active" => $row[$columns['active']],
                     "second_contact" => $row[$columns['second_contact']],
-                    "sales_person" => $row[$columns['sales_person']],
-                    "location" => $row[$columns['location']],
-                    "english_address" => $row[$columns['english_address']],
                     "opening_balance" => $row[$columns['opening_balance']],
                 );
 
@@ -99,26 +95,13 @@ class ImportCustomer
     public function save_users(){
         $debugger = new Debugger();
         $customer_instance = new Customer($this->assistant->crud->connection);
-        $profile_instance = new Profile($this->assistant->crud->connection);
-        $tag_instance = new Tag($this->assistant->crud->connection);
         foreach ($this->users as $index => $item){
-            $_REQUEST['name'] = $item['company_name'];
+            $_REQUEST['name'] = $item['name'];
             $_REQUEST['active'] = $item['active'];
             $_REQUEST['address_line_1'] = $item['address'];
             $_REQUEST['mobile'] = $item['mobile'];
             $_REQUEST['second_contact'] = $item['second_contact'];
-            $_REQUEST['english_address'] = $item['english_address'];
-            $_REQUEST['area'] = $item['location'];
             $_REQUEST['contact_person'] = $item['contact_person'];
-            $_REQUEST['bangla_name'] = $item['bangla_company_name'];
-
-            $_REQUEST['sales_person'] = $profile_instance->sale_person_by_name($item['sales_person'])['user_id'] ?? '';
-
-            /// location tag id
-            $tag_instance->update_properties_by_tag($item['location'],"customer_vendor_area");
-            $tag_instance->assign();
-            $_REQUEST['area'] = $tag_instance->id;
-
 
             $customer_add = $customer_instance->add();
             if (!$customer_add->status){

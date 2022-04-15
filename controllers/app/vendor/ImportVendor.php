@@ -59,8 +59,7 @@ class ImportVendor
 
             foreach ($rows as $row){
                 $this->users[] = array(
-                    "company_name" => $row[$columns['company_name']],
-                    "bangla_company_name" => $row[$columns['bangla_company_name']],
+                    "name" => $row[$columns['name']],
                     "contact_person" => $row[$columns['contact_person']],
                     "address" => $row[$columns['address']],
                     "mobile" => $row[$columns['mobile']],
@@ -97,13 +96,12 @@ class ImportVendor
         $debugger = new Debugger();
         $Vendor_instance = new Vendor($this->assistant->crud->connection);
         foreach ($this->users as $index => $item){
-            $_REQUEST['name'] = $item['company_name'];
+            $_REQUEST['name'] = $item['name'];
             $_REQUEST['active'] = $item['active'];
             $_REQUEST['address_line_1'] = $item['address'];
             $_REQUEST['mobile'] = $item['mobile'];
             $_REQUEST['second_contact'] = $item['second_contact'];
             $_REQUEST['contact_person'] = $item['contact_person'];
-            $_REQUEST['bangla_name'] = $item['bangla_company_name'];
 
 
             $Vendor_add = $Vendor_instance->add();
