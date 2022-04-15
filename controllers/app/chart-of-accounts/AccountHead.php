@@ -391,9 +391,9 @@ class AccountHead
 
                 $this->id = $this->assistant->crud->last_insert_id();
                 $debugger_instance->add_property("id",$this->id);
-                if ($this->auto_map){
-                    $this->auto_map_assign();
-                }
+//                if ($this->auto_map){
+//                    $this->auto_map_assign();
+//                }
 
                 if (!$debugger_instance->issue_found()){
 

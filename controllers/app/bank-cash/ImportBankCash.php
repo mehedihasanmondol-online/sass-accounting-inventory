@@ -18,6 +18,7 @@ class ImportBankCash
     {
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id);
         $this->secondary_account_id = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
