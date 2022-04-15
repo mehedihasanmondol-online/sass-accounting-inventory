@@ -144,9 +144,19 @@ class BranchItem
 
 
     public function get_export_branch_items($branch_id){
-        if ($this->settings->item_additional_fields['size']) {
+
+        if ($this->settings->item_additional_fields['size'] and $this->manufacture) {
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeAndInventoryTypeExportView());
+
+        }
+        elseif ($this->settings->item_additional_fields['size']) {
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeExportView());
         }
+
+        elseif ($this->manufacture) {
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemInventoryTypeExportView());
+        }
+
         else{
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemExportView());
         }
@@ -158,7 +168,28 @@ class BranchItem
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
         
+        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_id = branch_items.branch_item_id 
+        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        
+        
         where branch_items.branch_id = :branch_id and branch_items.active = :assign and items.active = :active ";
+
+        if ($this->manufacture and $this->settings->item_additional_fields['size']){
+            $sql .= " group by branch_item_inventory_types.branch_item_inventory_type_id,branch_item_sizes.branch_item_size_id ";
+        }
+        elseif ($this->manufacture){
+            $sql .= " group by branch_item_inventory_types.branch_item_inventory_type_id ";
+        }
+
+        elseif ($this->settings->item_additional_fields['size']){
+            $sql .= " group by branch_item_sizes.branch_item_size_id ";
+        }
+
+        $sql .= " order by items.name asc ";
+
+
         $data = array(
             ":branch_id" => $branch_id,
             ":assign" => 1,

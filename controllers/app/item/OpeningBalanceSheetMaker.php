@@ -27,6 +27,13 @@ class OpeningBalanceSheetMaker extends BranchItem
             $this->headers['branch_item_size_id'] = "string";
         }
 
+        if($this->manufacture){
+            $this->headers['inventory_type'] = "string";
+            $this->headers['branch_item_inventory_type_id'] = "string";
+        }
+
+
+
     }
 
     public function make_sheet(){
@@ -37,7 +44,6 @@ class OpeningBalanceSheetMaker extends BranchItem
             $wExcel = new Ellumilel\ExcelWriter();
             $wExcel->setTmpDir(PROJECT_ROOT."initializer/tmp");
             $wExcel->setAuthor('Digit.care');
-
 
             $branches = (new Branch($this->assistant->crud->connection))->all_type_branches()->data;
             foreach ($branches as $branch){

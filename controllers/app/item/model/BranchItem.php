@@ -145,6 +145,43 @@ class BranchItemSizeExportView {
     }
 }
 
+class BranchItemInventoryTypeExportView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name as unit";
+    public $name = "items.name";
+    public $quantity = "0 as quantity";
+    public $purchase_price = "items.purchase_price as rate";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
+    public $default_unit_id = "items.default_unit_id as unit_id";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+    }
+}
+
+class BranchItemSizeAndInventoryTypeExportView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name as unit";
+    public $name = "items.name";
+    public $quantity = "0 as quantity";
+    public $purchase_price = "items.purchase_price as rate";
+    public $size = "size_tag.tag as size";
+    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
+    
+    public $default_unit_id = "items.default_unit_id as unit_id";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+    }
+}
+
 class BranchItemStockSaleView {
     use BranchItemTrait;
     public $unit_name = "default_unit_info.unit_name";
