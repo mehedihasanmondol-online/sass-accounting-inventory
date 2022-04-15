@@ -57,6 +57,11 @@ class Tag
         if ($result){
             $this->assigned = 1;
         }
+        else{
+            $this->assigned = 0;
+            $this->type = $type;
+            $this->tag = $tag;
+        }
         return true;
 
     }
@@ -66,6 +71,7 @@ class Tag
     }
 
     public function add(){
+        $this->active = 1;
         $result = $this->assistant->crud->creator("tags",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();
         return $result;

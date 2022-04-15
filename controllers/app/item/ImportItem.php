@@ -59,17 +59,25 @@ class ImportItem
             foreach ($rows as $row){
                 $this->items[] = array(
                     "name" => $row[$columns['name']],
+                    "model" => $row[$columns['model']],
+                    "style" => $row[$columns['style']],
+                    "sizes" => $row[$columns['sizes']],
+                    "unit" => $row[$columns['unit']],
+                    "inventory_types" => $row[$columns['inventory_types']],
                     "selling_price" => $row[$columns['selling_price']],
                     "purchase_price" => $row[$columns['purchase_price']],
-                    "unit" => $row[$columns['unit']],
-                    "active" => $row[$columns['active']],
+                    "vat" => $row[$columns['vat']],
+                    "racks" => $row[$columns['racks']],
+                    "part_numbers" => $row[$columns['part_numbers']],
                     "group" => $row[$columns['group']],
                     "brand" => $row[$columns['brand']],
-                    "model" => $row[$columns['model']],
                     "category" => $row[$columns['category']],
+                    "code" => $row[$columns['code']],
+                    "country_of_origin" => $row[$columns['country_of_origin']],
                     "bangla_item_name" => $row[$columns['bangla_item_name']],
                     "barcode" => $row[$columns['barcode']],
-                    "code" => $row[$columns['code']],
+                    "active" => $row[$columns['active']],
+
                 );
 
             }
@@ -82,49 +90,93 @@ class ImportItem
         $debugger = new Debugger();
         $item_instance = new Item($this->assistant->crud->connection);
         $tag_instance = new Tag($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
+        $string_instance = new StringAction();
 
-        foreach ($this->items as $index => $item){
-            $_REQUEST['item_name'] = $item['name'];
-            $_REQUEST['bangla_item_name'] = $item['bangla_item_name'];
-            $_REQUEST['vat_amount'] = 0;
-            $_REQUEST['vat_type'] = 'flat';
-            $_REQUEST['active'] = $item['active'];
-            $_REQUEST['notification_amount'] = 0;
-            $_REQUEST['item_unit'] = $item['unit'];
-            $_REQUEST['selling_price'] = $item['selling_price'];
-            $_REQUEST['model_number'] = $item['model'];
-            $_REQUEST['group_id'] = $item['group'];
-            $_REQUEST['category_id'] = $item['category'];
-            $_REQUEST['model_number'] = $item['model'];
-            $_REQUEST['code'] = $item['code'];
-            $_REQUEST['barcode'] = $item['barcode'];
-            $_REQUEST['brand'] = $item['brand'];
+        try{
+            foreach ($this->items as $index => $item){
+                $_REQUEST['item_name'] = $item['name'];
+                $_REQUEST['bangla_item_name'] = $item['bangla_item_name'];
+                $vat_value = $item['vat'];
 
-
-            /// group tag id
-            $tag_instance->update_properties_by_tag($item['group'],"item_group");
-            $tag_instance->assign();
-            $_REQUEST['group_id'] = $tag_instance->id;
-
-            /// category tag id
-            $tag_instance->update_properties_by_tag($item['category'],"item_category");
-            $tag_instance->assign();
-            $_REQUEST['category_id'] = $tag_instance->id;
-
-            /// brand tag id
-            $tag_instance->update_properties_by_tag($item['brand'],"item_brand");
-            $tag_instance->assign();
-            $_REQUEST['brand'] = $tag_instance->id;
+                $_REQUEST['vat'] = $this->assistant->number->number_from_text($vat_value);
+                $_REQUEST['vat_type'] = $string_instance->string_from_text($vat_value) ? 'percent' :  'flat';
+                $_REQUEST['active'] = $item['active'];
+                $_REQUEST['notification_amount'] = 0;
+                $_REQUEST['item_unit'] = $item['unit'];
+                $_REQUEST['selling_price'] = $item['selling_price'];
+                $_REQUEST['model_number'] = $item['model'];
+                $_REQUEST['group_id'] = $item['group'];
+                $_REQUEST['category_id'] = $item['category'];
+                $_REQUEST['model_number'] = $item['model'];
+                $_REQUEST['code'] = $item['code'];
+                $_REQUEST['barcode'] = $item['barcode'];
+                $_REQUEST['brand'] = $item['brand'];
+                $_REQUEST['style'] = $item['style'];
+                $_REQUEST['country_of_origin'] = $item['country_of_origin'];
 
 
+                /// group tag id
+                $tag_instance->update_properties_by_tag($item['group'],"item_group");
+                $tag_instance->assign();
+                $_REQUEST['group_id'] = $tag_instance->id;
+
+                /// category tag id
+                $tag_instance->update_properties_by_tag($item['category'],"item_category");
+                $tag_instance->assign();
+                $_REQUEST['category_id'] = $tag_instance->id;
+
+                /// brand tag id
+                $tag_instance->update_properties_by_tag($item['brand'],"item_brand");
+                $tag_instance->assign();
+                $_REQUEST['brand'] = $tag_instance->id;
 
 
-            $save_item = $item_instance->add();
-            if (!$save_item->status){
-                $debugger->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';
-                $debugger->merge_issues_from_other($save_item);
+                $_REQUEST['sizes'] = array();
+                /// sizes tag
+                foreach ($array_instance->remove_empty_elements(explode(",",$item['sizes'])) as $size){
+                    $tag_instance->update_properties_by_tag($size,"item_size");
+                    $tag_instance->assign();
+                    $_REQUEST['sizes'][] = $tag_instance->id;
+                }
+
+
+                /// inventory_types tag
+                foreach ($array_instance->remove_empty_elements(explode(",",$item['inventory_types'])) as $inventory_type){
+                    $tag_instance->update_properties_by_tag($inventory_type,"item_inventory_type");
+                    $tag_instance->assign();
+                    $_REQUEST['inventory_types'][] = $tag_instance->id;
+                }
+
+                /// item_part_number tag
+                foreach ($array_instance->remove_empty_elements(explode(",",$item['part_numbers'])) as $tag_text){
+                    $tag_instance->update_properties_by_tag($tag_text,"item_part_number");
+                    $tag_instance->assign();
+                    $_REQUEST['part_number_id'][] = $tag_instance->id;
+                }
+
+                /// rack tag
+                foreach ($array_instance->remove_empty_elements(explode(",",$item['racks'])) as $tag_text){
+                    $tag_instance->update_properties_by_tag($tag_text,"item_rack");
+                    $tag_instance->assign();
+                    $_REQUEST['rack_id'][] = $tag_instance->id;
+                }
+
+
+
+
+
+
+                $save_item = $item_instance->add();
+                if (!$save_item->status){
+                    $debugger->add_message('<span class="uk-text-bold">Issue found row number is '.($index + 2)).'</span>';
+                    $debugger->merge_issues_from_other($save_item);
+                }
             }
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
         }
+
         if (!$debugger->issue_found()){
             $debugger->status = 1;
         }

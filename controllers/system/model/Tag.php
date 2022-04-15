@@ -36,6 +36,7 @@ class TagSchema implements \ModelInterface
 class TagView extends Tag {
     public function __construct()
     {
+        $this->id = "tags.id";
         $this->type = "tags.type";
         $this->tag = "tags.tag";
         $this->active = "tags.active";
