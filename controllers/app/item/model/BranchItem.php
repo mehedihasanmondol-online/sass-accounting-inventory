@@ -135,7 +135,7 @@ class BranchItemSizeExportView {
     public $quantity = "0 as quantity";
     public $purchase_price = "items.purchase_price as rate";
     public $size = "size_tag.tag as size";
-    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+    public $item_size_id = "item_sizes.id as item_size_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public function __construct()
     {
@@ -152,7 +152,7 @@ class BranchItemInventoryTypeExportView {
     public $quantity = "0 as quantity";
     public $purchase_price = "items.purchase_price as rate";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
+    public $inventory_type_id = "item_inventory_types.id as inventory_type_id";
     public $default_unit_id = "items.default_unit_id as unit_id";
     public function __construct()
     {
@@ -169,10 +169,10 @@ class BranchItemSizeAndInventoryTypeExportView {
     public $quantity = "0 as quantity";
     public $purchase_price = "items.purchase_price as rate";
     public $size = "size_tag.tag as size";
-    public $branch_item_size_id = "branch_item_sizes.branch_item_size_id";
+    public $size_id = "item_sizes.id as size_id";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
-    public $branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
-    
+    public $inventory_type_id = "item_inventory_types.id as inventory_type_id";
+
     public $default_unit_id = "items.default_unit_id as unit_id";
     public function __construct()
     {

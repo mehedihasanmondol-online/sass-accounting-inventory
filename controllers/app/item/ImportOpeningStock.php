@@ -59,13 +59,15 @@ class ImportOpeningStock
                 $this->items[$index] = array();
 
                 foreach ($rows as $row){
-                    $branch_item_size_column = $columns['branch_item_size_id'] ?? 500;
+                    $size_column = $columns['size_id'] ?? 500;
+                    $inventory_type_column = $columns['inventory_type_id'] ?? 500;
                     $this->items[$index][] = array(
                         "quantity" => $row[$columns['quantity']],
                         "rate" => $row[$columns['rate']],
                         "branch_id" => $row[$columns['branch_id']],
                         "branch_item_id" => $row[$columns['branch_item_id']],
-                        "branch_item_size_id" => $row[$branch_item_size_column] ?? 0,
+                        "size_id" => $row[$size_column] ?? 0,
+                        "inventory_type_id" => $row[$inventory_type_column] ?? 0,
                         "item_id" => $row[$columns['item_id']],
                         "unit_id" => $row[$columns['unit_id']],
                         "sheet_name" => $sheetName,
@@ -93,7 +95,8 @@ class ImportOpeningStock
                 $_REQUEST['branch_id'] = $item['branch_id'];
                 $_REQUEST['price'] = $item['rate'];
                 $_REQUEST['quantity'] = $item['quantity'];
-                $_REQUEST['item_size'] = $item['branch_item_size_id'];
+                $_REQUEST['item_size'] = $item['size_id'];
+                $_REQUEST['item_inventory_type'] = $item['inventory_type_id'];
                 $_REQUEST['date'] = $date;
 
                 $save_account = $branch_item_instance->stock_increment();

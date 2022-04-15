@@ -24,12 +24,12 @@ class OpeningBalanceSheetMaker extends BranchItem
         parent::__construct($connection);
         if($this->settings->item_additional_fields['size']){
             $this->headers['size'] = "string";
-            $this->headers['branch_item_size_id'] = "string";
+            $this->headers['size_id'] = "string";
         }
 
         if($this->manufacture){
             $this->headers['inventory_type'] = "string";
-            $this->headers['branch_item_inventory_type_id'] = "string";
+            $this->headers['inventory_type_id'] = "string";
         }
 
 

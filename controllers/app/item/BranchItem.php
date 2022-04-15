@@ -177,14 +177,17 @@ class BranchItem
         where branch_items.branch_id = :branch_id and branch_items.active = :assign and items.active = :active ";
 
         if ($this->manufacture and $this->settings->item_additional_fields['size']){
-            $sql .= " group by branch_item_inventory_types.branch_item_inventory_type_id,branch_item_sizes.branch_item_size_id ";
+            $sql .= " and item_inventory_types.active = '1' and item_sizes.active = '1' 
+             group by branch_item_inventory_types.branch_item_inventory_type_id,branch_item_sizes.branch_item_size_id ";
         }
         elseif ($this->manufacture){
-            $sql .= " group by branch_item_inventory_types.branch_item_inventory_type_id ";
+            $sql .= " and item_inventory_types.active = '1' 
+             group by branch_item_inventory_types.branch_item_inventory_type_id ";
         }
 
         elseif ($this->settings->item_additional_fields['size']){
-            $sql .= " group by branch_item_sizes.branch_item_size_id ";
+            $sql .= " and item_sizes.active = '1' 
+             group by branch_item_sizes.branch_item_size_id ";
         }
 
         $sql .= " order by items.name asc ";
