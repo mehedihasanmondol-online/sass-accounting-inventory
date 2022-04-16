@@ -36,8 +36,8 @@
 
     class local_db{
 	    public $db_host = "localhost";
-	    public $db_name = "accounting_inventory";
-//	    public $db_name = "accounting_inventory_online";
+//	    public $db_name = "accounting_inventory";
+	    public $db_name = "online_emterp";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }

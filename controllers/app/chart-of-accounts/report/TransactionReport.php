@@ -221,7 +221,7 @@ class TransactionReport
                         "total_credit" => $total_credit,
                         "ending_balance" => $this->assistant->number->amount($ending_balance),
                         "starting_balance" => $starting_balance,
-                        "account_change" => $account_change,
+                        "account_change" => $this->assistant->number->amount($account_change),
                         "rows" => $filter_data,
                     );
                 }
