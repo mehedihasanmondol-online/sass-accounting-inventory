@@ -64,6 +64,24 @@ class DocumentElementTransaction
 
     }
 
+    public function get_transactions_for_recalculate($document_id,$business_category_type,$time=null){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+        $sql = "  where document_element_transactions.document_id  = :document_id and  document_element_transactions.business_category_type  = :business_category_type ";
+        $data = array(
+            ":document_id" => $document_id,
+            ":business_category_type" => $business_category_type,
+        );
+        if ($time){
+            $sql .= " and document_element_transactions.time = :time ";
+            $data[':time'] = $time;
+        }
+
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+    }
+
+
 
     public function get_documents($requirement=array(),$limit=0,$skip=0){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionDocumentView());

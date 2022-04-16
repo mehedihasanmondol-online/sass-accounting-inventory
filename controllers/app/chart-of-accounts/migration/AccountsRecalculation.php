@@ -59,7 +59,7 @@ class AccountsRecalculation
             $this->clear_accounts_data();
             while(true){
 
-                $limit = 500;
+                $limit = 100;
                 $last_sl = 0;
 
                 while (true) {
@@ -84,38 +84,27 @@ class AccountsRecalculation
                         }
 
                         if ($document_ids){
-                            $get_transactions = $document_element_transaction_instance->get_transactions_by_document_ids($document_ids,$start_date);
-
                             foreach ($items as $item){
-                                $filter = $array_instance->query_in_array($get_transactions,array(
-                                    "document_id" => $item['document_id'],
-                                    "time" => $item['time']
-                                ),true);
-
-                                if ($filter){
-                                    foreach (array("stock","finance") as $type){
-                                        $element_transactions = $array_instance->query_in_array($filter,array(
-                                            "business_category_type" => $type
-                                        ),true);
-                                        $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-                                        $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time'],false);
-                                        foreach ($element_transactions as $element_transaction){
-                                            $accounts_manager->add_registry($element_transaction['document_element_id'],
-                                                $element_transaction['source'],
-                                                $element_transaction['amount'],
-                                                "".$element_transaction['description'],
-                                                $element_transaction['advance_source'],
-                                                $element_transaction['subjective_amount'],
-                                                $element_transaction['secondary_alternate_account_id'],
-                                                $element_transaction['tag']);
-                                        }
-
-                                        $generate = $accounts_manager->execute();
-                                        if (!$generate->status){
-                                            $debugger->merge_issues_from_other($generate);
-                                        }
-
+                                foreach (array("stock","finance") as $type){
+                                    $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
+                                    $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
+                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time'],false);
+                                    foreach ($element_transactions as $element_transaction){
+                                        $accounts_manager->add_registry($element_transaction['document_element_id'],
+                                            $element_transaction['source'],
+                                            $element_transaction['amount'],
+                                            "".$element_transaction['description'],
+                                            $element_transaction['advance_source'],
+                                            $element_transaction['subjective_amount'],
+                                            $element_transaction['secondary_alternate_account_id'],
+                                            $element_transaction['tag']);
                                     }
+
+                                    $generate = $accounts_manager->execute();
+                                    if (!$generate->status){
+                                        $debugger->merge_issues_from_other($generate);
+                                    }
+
                                 }
 
 
