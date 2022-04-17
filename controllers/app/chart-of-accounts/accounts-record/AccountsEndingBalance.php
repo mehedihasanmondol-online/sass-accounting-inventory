@@ -91,10 +91,15 @@ class AccountsEndingBalance
             $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
         }
 
+        if ($transaction_method == 'cash'){
+            $transaction_method = "cash_equivalent";
+        }
+
         if ($transaction_method){
             $sql .= " and accounts_ending_balances.transaction_method = :transaction_method ";
             $sql_data[':transaction_method'] = $transaction_method;
         }
+
 
         if ($date){
             $sql .= ' and DATE(accounts_ending_balances.time) = :date ';

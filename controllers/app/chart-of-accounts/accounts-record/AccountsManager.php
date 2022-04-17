@@ -160,17 +160,17 @@ class AccountsManager
 
                     //// if its cash type payment/collection then extra cash entry required
 
-                    if ($registry['tag'] == 'cash' and $map['transaction_method'] == 'cash_equivalent'){
-                        $this->accounts_entries[] = (new AccountsMeta(
-                            $account_id,
-                            $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
-                            $advance_source,$this->time,$this->document_id,'cash',
-                            $map['transaction_type'],
-                            1,0,$registry['subjective_amount'],$registry['document_element_id']
-                        ))->get_meta();
-                        $this->transaction_methods[] = 'cash';
-
-                    }
+//                    if ($registry['tag'] == 'cash' and $map['transaction_method'] == 'cash_equivalent'){
+//                        $this->accounts_entries[] = (new AccountsMeta(
+//                            $account_id,
+//                            $registry['description'],$registry['amount'],$this->branch_id,$registry['source'],
+//                            $advance_source,$this->time,$this->document_id,'cash',
+//                            $map['transaction_type'],
+//                            1,0,$registry['subjective_amount'],$registry['document_element_id']
+//                        ))->get_meta();
+//                        $this->transaction_methods[] = 'cash';
+//
+//                    }
                 }
 
 

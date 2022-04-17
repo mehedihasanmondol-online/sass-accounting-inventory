@@ -99,7 +99,7 @@ class AccountHeadBankCashView extends AccountHead {
 }
 
 class AccountHeadBankCashBalanceView extends AccountHead {
-    public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else accounts_last_updates.cash_equivalent_balance end as balance ";
+    public $balance = "accounts_last_updates.cash_equivalent_balance end as balance ";
     public $bank_cash_assign = " case when branch_bank_cashes.active = 1 then 1 else 0 end as bank_cash_assign ";
     public function __construct()
     {
@@ -112,7 +112,7 @@ class AccountHeadBankCashBalanceView extends AccountHead {
 }
 
 class AccountHeadBankCashDataTableView extends AccountHead {
-    public $balance = "case when accounts_heads.bank_type = 'cash' then accounts_last_updates.cash_balance else accounts_last_updates.cash_equivalent_balance end as balance ";
+    public $balance = "accounts_last_updates.cash_equivalent_balance as balance ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";

@@ -44,21 +44,27 @@ class Accounts
     }
 
     public function get_accounts($account_id,$transaction_method,$advance_source_id,$branch_id="",$source_id=""){
+
+
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsView());
-        $sql = " 
-        where account_id = :account_id and transaction_method = :transaction_method  and advance_source_id = :advance_source_id  ";
+        $sql = " left join accounts_heads on accounts_heads.id = accounts.account_id 
+        where accounts.account_id = :account_id and accounts.transaction_method = :transaction_method  and accounts.advance_source_id = :advance_source_id  ";
         $data = array(
             ":account_id" => $account_id,
-            ":transaction_method" => $transaction_method,
+            ":transaction_method" => $transaction_method == "cash" ? "cash_equivalent" : $transaction_method,
             ":advance_source_id" => $advance_source_id,
         );
 
         if ($branch_id){
-            $sql .= " and branch_id = :branch_id ";
+            $sql .= " and accounts.branch_id = :branch_id ";
             $data[':branch_id'] = $branch_id;
         }
+        if ($transaction_method == "cash"){
+            $sql .= " and accounts_heads.bank_type = :bank_type ";
+            $sql_data[':bank_type'] = $transaction_method;
+        }
         if ($source_id){
-            $sql .= " and source_id = :source_id ";
+            $sql .= " and accounts.source_id = :source_id ";
             $data[':source_id'] = $source_id;
         }
 
@@ -67,6 +73,8 @@ class Accounts
 
 
     public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array()){
+
+
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
                 left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
@@ -79,10 +87,18 @@ class Accounts
             ":initial" => 0,
         );
 
+
+        if ($transaction_method == "cash"){
+            $sql .= " and accounts_heads.bank_type = :bank_type ";
+            $sql_data[':bank_type'] = $transaction_method;
+        }
+
+
         if ($account_ids){
             $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
             $sql .= " and accounts.account_id in ($join_account_ids) ";
         }
+
 
         if ($branch_ids){
             $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
@@ -101,6 +117,10 @@ class Accounts
         if ($advance_source_ids){
             $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
             $sql .= " and accounts.advance_source_id in ($join_advance_source_ids) ";
+        }
+
+        if ($transaction_method == 'cash'){
+            $transaction_method = "cash_equivalent";
         }
 
 
