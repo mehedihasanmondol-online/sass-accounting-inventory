@@ -162,8 +162,9 @@
                 <form class="save-all-form">
 
                     <h3 class="heading_c">
-                        {{#ifCond document_type_option '==' 14}}Pipeline{{/ifCond}}
-                        {{#ifCond document_type_option '==' 40}}Finish goods{{/ifCond}}
+                        {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
+                        {{#ifCond document_type_option '==' 41}}Finish goods{{/ifCond}}
+                        {{#ifCond document_type_option '==' 40}}Pipeline items{{/ifCond}}
                     </h3>
 
                     <table class="uk-table">
@@ -212,7 +213,10 @@
                         </tbody>
                     </table>
                     <h3 class="heading_c">
-                        Raw materials
+                        {{#ifCond document_type_option '==' 14}}Raw materials{{/ifCond}}
+                        {{#ifCond document_type_option '==' 41}}Pipeline items{{/ifCond}}
+                        {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+
                     </h3>
                     <table class="uk-table">
                         <thead>
@@ -292,15 +296,19 @@
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <table class="uk-table">
                             <tr>
-                                <td>Raw material total:</td>
+                                <td>
+                                    {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 41}}Pipeline item{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+                                    total:</td>
                                 <td class="uk-text-right">{{material_grand_total}} {{currency}}</td>
                             </tr>
                             <tr>
-                                <td>{{#if pipeline_to_finish_goods}}
-                                    Pipeline
-                                    {{else}}
-                                    Raw materials
-                                    {{/if}}
+                                <td>
+                                    {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 41}}Finish goods{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 40}}Pipeline items{{/ifCond}}
+
                                     total:</td>
                                 <td class="uk-text-right">{{grand_total}} {{currency}}</td>
                             </tr>
