@@ -49,12 +49,12 @@ class ElementTransactionUpdateOfBranchItemIncrement
                         $branch_item_instance->update_properties_by_branch_item_id($item['branch_item_id']);
                         $flat_rate = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",$unit_instance->get_units($branch_item_instance->item_id),$branch_item_instance->default_unit_id);
 
-                        $document_element_transaction_instance->update_properties($item['document_id'],'stock',$item['flat_quantity'],$item['branch_item_id'],'');
+                        $document_element_transaction_instance->update_properties($item['document_id'],'stock',$item['flat_quantity'],$item['branch_item_id'],$item['branch_item_id']);
                         if ($document_element_transaction_instance->assigned){
                             $document_element_transaction_instance->update_subjective_amount($document_element_transaction_instance->id,$flat_rate);
 
                             /// finance entry if not available
-                            $document_element_transaction_instance->update_properties($item['document_id'],'finance',$this->assistant->number->amount($item['rate'] * $item['quantity'],2),$item['branch_item_id'],'');
+                            $document_element_transaction_instance->update_properties($item['document_id'],'finance',$this->assistant->number->amount($item['rate'] * $item['quantity'],2),$item['branch_item_id'],$item['branch_item_id']);
                             if (!$document_element_transaction_instance->assigned){
                                 $document_element_transaction_instance->subjective_amount = 0;
                                 $document_element_transaction_instance->document_element_id = 58;
@@ -62,6 +62,7 @@ class ElementTransactionUpdateOfBranchItemIncrement
                                 $document_element_transaction_instance->create();
                             }
                         }
+
 
 
 
