@@ -51,3 +51,20 @@ class BranchItemIncrementView {
 
     }
 }
+
+class BranchItemIncrementMigrationView {
+    use BranchItemIncrementTrait;
+
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_item_increments.branch_item_id";
+        $this->unit_id = "branch_item_increments.unit_id";
+        $this->flat_quantity = "branch_item_increments.flat_quantity";
+        $this->quantity = "branch_item_increments.quantity";
+        $this->rate = "branch_item_increments.rate";
+        $this->branch_item_size_id = "branch_item_increments.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "branch_item_increments.branch_item_inventory_type_id";
+        $this->document_id = "branch_item_increments.document_id";
+
+    }
+}

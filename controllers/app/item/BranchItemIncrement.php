@@ -25,4 +25,14 @@ class BranchItemIncrement
         return true;
     }
 
+
+    public function get_increments($requirements=array(),$limit,$skip){
+
+        $sql = " limit $skip,$limit";
+        $columns = $this->assistant->crud->columns_by_model(new \App\BranchItemIncrement\Model\BranchItemIncrementMigrationView());
+        return $this->assistant->crud->retriever("branch_item_increments", $columns, $sql, array(
+
+        ), true);
+    }
+
 }

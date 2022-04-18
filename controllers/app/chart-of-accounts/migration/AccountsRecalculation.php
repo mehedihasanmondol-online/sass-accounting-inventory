@@ -63,8 +63,8 @@ class AccountsRecalculation
                 $last_sl = 0;
 
                 while (true) {
+                    $continue = 1;
                     new MysqlTransaction(function ($transaction) use (&$debugger, &$last_sl, $limit, &$continue, $document_element_transaction_instance,$array_instance,$settings,$start_date) {
-
                         $offset = $last_sl;
 
                         $items = $document_element_transaction_instance->get_documents(array(

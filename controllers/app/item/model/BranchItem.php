@@ -53,6 +53,23 @@ class BranchItemView {
     }
 }
 
+class BranchItemMigrationView {
+    use BranchItemTrait;
+
+    public $default_unit_id = "items.default_unit_id";
+
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+        $this->active = "branch_items.active";
+        $this->average_rate = "branch_items.average_rate";
+        $this->stock = "branch_items.stock";
+
+    }
+}
+
 class BranchItemRateView {
     use BranchItemTrait;
     public $purchase_price = "items.purchase_price";

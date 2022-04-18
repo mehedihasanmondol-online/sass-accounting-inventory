@@ -22,6 +22,7 @@ class BranchItem
     public $flat_quantity = 0;
     public $flat_rate = 0;
     public $unit_id = 0;
+    public $default_unit_id = 0;
     public $rate = 0;
     public $purchase_price = 0;
     public $item_name = "";
@@ -81,6 +82,30 @@ class BranchItem
         return true;
 
     }
+
+    public function update_properties_by_branch_item_id($branch_item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemMigrationView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        where branch_items.branch_item_id = :branch_item_id ";
+        $data = array(
+            ":branch_item_id" => $branch_item_id,
+        );
+        $result = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+
+            $this->assigned = 0;
+
+        }
+        return true;
+
+    }
+
 
     public function get_branch_item(){
         $this->stock = $this->assistant->number->amount($this->stock,2);

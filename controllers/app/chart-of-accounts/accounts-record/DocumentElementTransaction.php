@@ -13,11 +13,45 @@ class DocumentElementTransaction
 
     use \App\DocumentElementTransaction\Model\DocumentElementTransactionTrait;
 
+    public $assigned = 0;
+
     public function __construct($connection=null)
     {
         $this->model = new App\DocumentElementTransaction\Model\DocumentElementTransaction();
         $this->assistant = new CommonAssistant($connection);
     }
+
+    public function update_properties($document_id,$business_category_type,$amount,$source,$advance_source){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+        $sql = "
+        where document_id = :document_id and business_category_type = :business_category_type and amount = :amount and source = :source and advance_source = :advance_source   ";
+        $result = $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,array(
+            ":document_id" => $document_id,
+            ":business_category_type" => $business_category_type,
+            ":amount" => $amount,
+            ":source" => $source,
+            ":advance_source" => $advance_source,
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+            $this->document_id = $document_id;
+            $this->business_category_type = $business_category_type;
+            $this->amount = $amount;
+            $this->source = $source;
+            $this->advance_source = $advance_source;
+        }
+
+        return true;
+    }
+
 
     public function get_first_entry_date(){
         $result = $this->assistant->crud->retriever("document_element_transactions","date(time) as date","limit 1");
@@ -83,6 +117,7 @@ class DocumentElementTransaction
 
 
 
+
     public function get_documents($requirement=array(),$limit=0,$skip=0){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionDocumentView());
 
@@ -106,6 +141,19 @@ class DocumentElementTransaction
 
 
 
+    }
+
+    public function update_subjective_amount($id,$amount){
+
+        return $this->assistant->crud->modifier("document_element_transactions","where id = :id",array(
+            "updates" => array(
+                "subjective_amount" => $amount,
+            ),
+            "condition_data" => array(
+                ":id" => $id
+
+            )
+        ));
     }
 
 }
