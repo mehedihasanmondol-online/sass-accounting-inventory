@@ -79,11 +79,19 @@ class AccountsEndingBalance
         if (!$advance_source_ids){
             $advance_source_ids[] = "";
         }
+        if (!$branch_ids){
+            $branch_ids[] = "";
+        }
+        if (!$source_ids){
+            $source_ids[] = "";
+        }
+
 
         if ($account_ids){
             $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
             $sql .= " and accounts_ending_balances.account_id in ($join_account_ids) ";
         }
+
 
         if ($branch_ids){
             $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
@@ -94,6 +102,7 @@ class AccountsEndingBalance
             $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
             $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
         }
+
 
         if ($advance_source_ids){
             $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
