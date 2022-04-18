@@ -717,7 +717,7 @@ class BranchItem
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
-            'quantity' => 'required|numeric|positive_number',
+            'quantity' => 'required|numeric',
             'item_unit' => 'required',
             'date' => 'required|date',
             'price' => 'required|numeric|positive_number',
