@@ -127,7 +127,7 @@ class ItemStockValueView extends Item{
     public $category_name = "category_tag.tag as category_name";
     public $total_stock = "sum(branch_items.stock) as total_stock";
     public $total_assigned = "count(branch_items.id) as total_assigned";
-    public $size = "size_tag.tag as size";
+
     public $stock_value = "sum(branch_items.stock_value) as total_stock_value ";
     public function __construct()
     {
