@@ -206,7 +206,7 @@ class CashFlowReport
 
                                         $secondary_data[] = array(
                                             "id" =>  $account['id'],
-                                            "amount" => $flow['amount'],
+                                            "amount" => $this->assistant->number->negative_number($flow['amount']),
                                             "name" => $account_info['name']
                                         );
 
@@ -234,14 +234,14 @@ class CashFlowReport
 
                         $get_template_mask_list[$m_index]['secondary_accounts'][$s_index] = array(
                             "name" => $secondary_account_info['name'],
-                            "total" => $secondary_total,
+                            "total" => $this->assistant->number->amount($secondary_total),
                             "data" => $secondary_data
                         );
                     }
 
 
                 }
-                $get_template_mask_list[$m_index]['total'] = $net_mask_total;
+                $get_template_mask_list[$m_index]['total'] = $this->assistant->number->amount($net_mask_total);
             }
 
 
