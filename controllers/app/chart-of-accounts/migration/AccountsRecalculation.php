@@ -144,7 +144,7 @@ class AccountsRecalculation
 
 
 
-                if ($end_date == $start_date){
+                if ($end_date <= $start_date){
                     break;
                 }
                 else{
