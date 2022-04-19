@@ -188,14 +188,14 @@ class CashFlowReport
                                 if ($account_credit ){
                                     $flow_types[] = array(
                                         "flow_type" => "in",
-                                        "amount" => $account_credit
+                                        "amount" => $this->assistant->number->amount($account_credit)
                                     );
                                 }
 
                                 if ($account_debit ){
                                     $flow_types[] = array(
                                         "flow_type" => "out",
-                                        "amount" => $account_debit
+                                        "amount" => $this->assistant->number->amount($account_debit)
                                     );
                                 }
 
@@ -206,7 +206,7 @@ class CashFlowReport
 
                                         $secondary_data[] = array(
                                             "id" =>  $account['id'],
-                                            "amount" => $this->assistant->number->negative_number($flow['amount']),
+                                            "amount" => $this->assistant->number->amount($flow['amount']),
                                             "name" => $account_info['name']
                                         );
 
