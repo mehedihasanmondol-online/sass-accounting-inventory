@@ -52,6 +52,7 @@ class AccountsLastUpdateView extends AccountsLastUpdate {
         $this->account_id = "accounts_last_updates.account_id";
         $this->source_id = "accounts_last_updates.source_id";
         $this->advance_source_id = "accounts_last_updates.advance_source_id";
+
         $this->accural_balance = "accounts_last_updates.accural_balance";
         $this->cash_equivalent_balance = "accounts_last_updates.cash_equivalent_balance";
         $this->cash_balance = "accounts_last_updates.cash_balance";
@@ -61,6 +62,7 @@ class AccountsLastUpdateView extends AccountsLastUpdate {
         $this->total_cash_equivalent_balance_debit = "accounts_last_updates.total_cash_equivalent_balance_debit";
         $this->total_cash_balance_credit = "accounts_last_updates.total_cash_balance_credit";
         $this->total_cash_balance_debit = "accounts_last_updates.total_cash_balance_debit";
+
     }
 }
 

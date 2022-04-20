@@ -599,8 +599,7 @@ class AccountsManager
     public function insert_accounts_ending_balances(){
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
-        $transaction_method_names = array("accural","cash_equivalent","cash");
-        $em = "";
+
         foreach ($this->account_ids as $account_id){
             foreach ($this->sources as $source_id){
                 foreach ($this->advance_sources as $advance_source){
@@ -609,28 +608,28 @@ class AccountsManager
                             $accounts_last_update_instance->update_properties($account_id,$branch_id,$source_id,$advance_source);
 
                             if ($accounts_last_update_instance->assigned){
-                                foreach ($transaction_method_names as $method_name){
-                                    if ($transaction_method == $method_name){
-                                        $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$method_name,$this->assistant->time->text_date_time("Y-m-d",$this->time),$advance_source);
 
-                                        $ending_balance_instance->branch_id = $branch_id;
-                                        $ending_balance_instance->account_id = $account_id;
-                                        $ending_balance_instance->source_id = $source_id;
-                                        $ending_balance_instance->advance_source_id = $advance_source;
-                                        $ending_balance_instance->time = $this->time;
-                                        $ending_balance_instance->transaction_method = $method_name;
+                                $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$this->assistant->time->text_date_time("Y-m-d",$this->time),$advance_source);
 
+                                $ending_balance_instance->branch_id = $branch_id;
+                                $ending_balance_instance->account_id = $account_id;
+                                $ending_balance_instance->source_id = $source_id;
+                                $ending_balance_instance->advance_source_id = $advance_source;
+                                $ending_balance_instance->time = $this->time;
+                                $ending_balance_instance->transaction_method = $transaction_method;
 
-                                        $balance_var = $method_name.'_balance';
-                                        $credit_var = $em."total_".$method_name.'_balance_credit';
-                                        $debit_var = $em."total_".$method_name.'_balance_debit';
-                                        $ending_balance_instance->amount = $this->assistant->number->amount($accounts_last_update_instance->$balance_var,2);
-                                        $ending_balance_instance->total_credit = $this->assistant->number->amount($accounts_last_update_instance->$credit_var,2);
-                                        $ending_balance_instance->total_debit = $this->assistant->number->amount($accounts_last_update_instance->$debit_var,2);
-                                        $ending_balance_instance->assign();
+                                $ending_balance_instance->cash_balance = $accounts_last_update_instance->cash_balance;
+                                $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
+                                $ending_balance_instance->total_cash_balance_debit = $accounts_last_update_instance->total_cash_balance_debit;
+                                $ending_balance_instance->accural_balance = $accounts_last_update_instance->accural_balance;
+                                $ending_balance_instance->total_accural_balance_credit = $accounts_last_update_instance->total_accural_balance_credit;
+                                $ending_balance_instance->total_accural_balance_debit = $accounts_last_update_instance->total_accural_balance_debit;
+                                $ending_balance_instance->cash_equivalent_balance = $accounts_last_update_instance->cash_equivalent_balance;
+                                $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
+                                $ending_balance_instance->total_cash_balance_debit = $accounts_last_update_instance->total_cash_balance_debit;
 
-                                    }
-                                }
+                                $ending_balance_instance->assign();
+
 
                             }
                         }

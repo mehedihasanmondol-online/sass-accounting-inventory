@@ -19,19 +19,19 @@ class AccountsEndingBalance
         $this->model = new App\AccountsEndingBalance\Model\AccountsEndingBalance();
         $this->assistant = new CommonAssistant($connection);
     }
-    public function update_properties($branch_id,$source_id,$account_id,$transaction_method,$date,$advance_source_id){
+
+    public function update_properties($branch_id,$source_id,$account_id,$date,$advance_source_id){
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
         $sql = "
         where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.source_id = :source_id and accounts_ending_balances.advance_source_id = :advance_source_id and 
-        accounts_ending_balances.account_id = :account_id and accounts_ending_balances.transaction_method = :transaction_method and 
+        accounts_ending_balances.account_id = :account_id and  
         date(accounts_ending_balances.time) = :date ";
         $result = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,array(
             ":branch_id" => $branch_id,
             ":source_id" => $source_id,
             ":advance_source_id" => $advance_source_id,
             ":account_id" => $account_id,
-            ":transaction_method" => $transaction_method,
             ":date" => $date,
         ));
 
@@ -50,7 +50,18 @@ class AccountsEndingBalance
             $this->branch_id = $branch_id;
             $this->source_id = $source_id;
             $this->account_id = $account_id;
-            $this->transaction_method = $transaction_method;
+            $this->advance_source_id = $advance_source_id;
+
+            $this->accural_balance = 0;
+            $this->cash_balance = 0;
+            $this->cash_equivalent_balance = 0;
+            $this->total_accural_balance_credit = 0;
+            $this->total_accural_balance_debit = 0;
+            $this->total_cash_equivalent_balance_credit = 0;
+            $this->total_cash_equivalent_balance_debit = 0;
+            $this->total_cash_balance_credit = 0;
+            $this->total_cash_balance_debit = 0;
+
         }
 
 
@@ -67,7 +78,18 @@ class AccountsEndingBalance
     }
 
     public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
-        $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
+        $columns = "*";
+        if ($transaction_method == 'accural'){
+            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
+        }
+        elseif ($transaction_method == 'cash'){
+            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashReportView());
+        }
+        elseif ($transaction_method == 'cash_equivalent'){
+            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashEquivalentReportView());
+        }
+
+
         $sql = "
             
             where accounts_ending_balances.id > :initial
@@ -109,12 +131,6 @@ class AccountsEndingBalance
             $sql .= " and accounts_ending_balances.advance_source_id in ($join_advance_source_ids) ";
         }
 
-
-        if ($transaction_method){
-            $sql .= " and accounts_ending_balances.transaction_method = :transaction_method ";
-            $sql_data[':transaction_method'] = $transaction_method;
-        }
-
         if ($date){
             $sql .= ' and DATE(accounts_ending_balances.time) = :date ';
             $sql_data[':date'] = $date;
@@ -123,7 +139,10 @@ class AccountsEndingBalance
             throw new Exception("Date empty");
         }
 
-        return $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
+
+        $last_ending_balances = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
+
+        return $last_ending_balances;
     }
 
     public function create(){
@@ -133,6 +152,7 @@ class AccountsEndingBalance
         $this->id = $this->assistant->crud->last_insert_id();
         return true;
     }
+
     public function update(){
         return $this->assistant->crud->modifier("accounts_ending_balances","where id = :id",array(
             "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
@@ -181,26 +201,25 @@ class AccountsEndingBalance
 
                     foreach ($items as $item){
 
-                        $transaction_methods = array("accural","cash_equivalent","cash");
+                        $ending_balance_instance->update_properties($item['branch_id'],$item['source_id'],$item['account_id'],$search_date,$item['advance_source_id']);
 
-                        foreach ($transaction_methods as $method){
-                            $ending_balance_instance->update_properties($item['branch_id'],$item['source_id'],$item['account_id'],$method,$search_date,$item['advance_source_id']);
+                        $ending_balance_instance->account_id = $item['account_id'];
+                        $ending_balance_instance->branch_id = $item['branch_id'];
+                        $ending_balance_instance->source_id = $item['source_id'];
+                        $ending_balance_instance->advance_source_id = $item['advance_source_id'];
+                        if (!$ending_balance_instance->assigned){
+                            $ending_balance_instance->time = $search_date." ".$just_time;
+                            $ending_balance_instance->cash_balance = $item['cash_balance'];
+                            $ending_balance_instance->total_cash_balance_credit = $item['total_cash_balance_credit'];
+                            $ending_balance_instance->total_cash_balance_debit= $item['total_cash_balance_debit'];
+                            $ending_balance_instance->accural_balance= $item['accural_balance'];
+                            $ending_balance_instance->total_accural_balance_credit = $item['total_accural_balance_credit'];
+                            $ending_balance_instance->total_accural_balance_debit = $item['total_accural_balance_debit'];
+                            $ending_balance_instance->cash_equivalent_balance = $item['cash_equivalent_balance'];
+                            $ending_balance_instance->total_cash_equivalent_balance_credit = $item['total_cash_equivalent_balance_credit'];
+                            $ending_balance_instance->total_cash_equivalent_balance_debit = $item['total_cash_equivalent_balance_debit'];
 
-                            $ending_balance_instance->account_id = $item['account_id'];
-                            $ending_balance_instance->branch_id = $item['branch_id'];
-                            $ending_balance_instance->source_id = $item['source_id'];
-                            $ending_balance_instance->advance_source_id = $item['advance_source_id'];
-                            if (!$ending_balance_instance->assigned){
-                                $ending_balance_instance->time = $search_date." ".$just_time;
-                                $ending_balance_instance->transaction_method = $method;
-                                $ending_balance_instance->amount = $assistant->number->amount($item[$method.'_balance']);
-                                $ending_balance_instance->total_credit = $assistant->number->amount($item['total_'.$method.'_balance_credit']);
-                                $ending_balance_instance->total_debit = $assistant->number->amount($item['total_'.$method.'_balance_debit']);
-
-                                $ending_balance_instance->assign();
-                            }
-
-
+                            $ending_balance_instance->assign();
                         }
                     }
 

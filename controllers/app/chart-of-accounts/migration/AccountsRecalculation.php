@@ -59,7 +59,7 @@ class AccountsRecalculation
             $this->clear_accounts_data();
             while(true){
 
-                $limit = 100;
+                $limit = 500;
                 $last_sl = 0;
 
                 while (true) {

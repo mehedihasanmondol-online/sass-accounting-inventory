@@ -36,8 +36,8 @@
 
     class local_db{
 	    public $db_host = "localhost";
-	    public $db_name = "accounting_inventory";
-//	    public $db_name = "online_emterp";
+//	    public $db_name = "accounting_inventory";
+	    public $db_name = "online_emterp";
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
@@ -48,6 +48,14 @@
 	    public $db_user_name = "admin_adm_ac_scm";
 	    public $db_password = "BwxP5A5nnx";
     }
+
+    class local_latest_db_for_schema_update{
+	    public $db_host = "localhost";
+	    public $db_name = "accounting_inventory";
+	    public $db_user_name = "root";
+	    public $db_password = "";
+    }
+
 
     class format_db{
         public $db_host = "localhost";
