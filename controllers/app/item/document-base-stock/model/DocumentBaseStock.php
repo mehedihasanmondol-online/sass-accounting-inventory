@@ -42,12 +42,12 @@ class DocumentBaseStockSchema implements \ModelInterface{
 class DocumentBaseStockView {
     use DocumentBaseStockTrait;
 
-    public function __construct()
+    public function __construct($table_name='document_base_stocks')
     {
-        $this->id = "document_base_stocks.id";
-        $this->branch_item_id = "document_base_stocks.branch_item_id";
-        $this->stock = "document_base_stocks.stock";
-        $this->rate = "document_base_stocks.rate";
+        $this->id = "$table_name.id";
+        $this->branch_item_id = "$table_name.branch_item_id";
+        $this->stock = "$table_name.stock";
+        $this->rate = "$table_name.rate";
 
     }
 }

@@ -76,3 +76,13 @@ class DocumentElementTransactionDocumentView extends DocumentElementTransaction 
 
     }
 }
+
+class DocumentElementTransactionMigrationView extends DocumentElementTransaction {
+    public function __construct()
+    {
+
+        $this->id = "document_element_transactions.id";
+
+    }
+}
+

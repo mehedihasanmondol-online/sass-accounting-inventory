@@ -56,6 +56,21 @@ class AccountsListView extends Accounts {
     }
 }
 
+class DocumentBaseStockGenerateView extends Accounts {
+    public function __construct()
+    {
+        $this->branch_id = "accounts.branch_id";
+        $this->source_id = "accounts.source_id";
+        $this->document_id = "accounts.document_id";
+        $this->amount = "accounts.amount";
+        $this->subjective_amount = "accounts.subjective_amount";
+        $this->time = "accounts.time";
+        $this->advance_source_id = "accounts.advance_source_id";
+        $this->document_element_id = "accounts.document_element_id";
+    }
+}
+
+
 class AccountsView extends Accounts {
     public function __construct()
     {

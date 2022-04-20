@@ -143,6 +143,28 @@ class DocumentElementTransaction
 
     }
 
+    public function set_cogs_last_transaction($offset){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionMigrationView());
+        $sql = "
+        where description like :cogs limit $offset,1 ";
+        $result = $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,array(
+            ":cogs" => "cost of goods sold%",
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+        return true;
+    }
+
     public function update_subjective_amount($id,$amount){
 
         return $this->assistant->crud->modifier("document_element_transactions","where id = :id",array(

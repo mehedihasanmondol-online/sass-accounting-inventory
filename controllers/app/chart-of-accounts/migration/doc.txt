@@ -1,0 +1,6 @@
+1.) if stock increment problem
+    execute > element-transaction-update-of-branch-item-increment
+2.) if cogs problem
+    execute > cogs-value-fix-of-element-transaction
+3.)
+    execute accounts-recalculation

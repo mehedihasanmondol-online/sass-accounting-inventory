@@ -18,6 +18,7 @@ class ElementTransactionUpdateOfBranchItemIncrement
 
     public function execute(){
         $debugger = new Debugger();
+        $file_execution_status_instance = new FileExecutionStatus($this->assistant->crud->connection);
 
         try{
             $unit_instance = new Unit($this->assistant->crud->connection);
@@ -25,12 +26,13 @@ class ElementTransactionUpdateOfBranchItemIncrement
 
             $document_element_transaction_instance = new DocumentElementTransaction($this->assistant->crud->connection);
             $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+            $document_base_stock_instance = new DocumentBaseStock($this->assistant->crud->connection);
             $limit = 100;
             $last_sl = 0;
 
             while (true) {
                 $continue = 1;
-                new MysqlTransaction(function ($transaction) use (&$debugger, &$last_sl, $limit, &$continue, $increment_instance,$document_element_transaction_instance,$unit_instance,$branch_item_instance) {
+                new MysqlTransaction(function ($transaction) use (&$debugger, &$last_sl, $limit, &$continue, $increment_instance,$document_element_transaction_instance,$unit_instance,$branch_item_instance,$document_base_stock_instance) {
 
                     $offset = $last_sl;
 
@@ -49,6 +51,7 @@ class ElementTransactionUpdateOfBranchItemIncrement
                         $branch_item_instance->update_properties_by_branch_item_id($item['branch_item_id']);
                         $flat_rate = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],"default",$unit_instance->get_units($branch_item_instance->item_id),$branch_item_instance->default_unit_id);
 
+                        /// update document element transaction
                         $document_element_transaction_instance->update_properties($item['document_id'],'stock',$item['flat_quantity'],$item['branch_item_id'],$item['branch_item_id']);
                         if ($document_element_transaction_instance->assigned){
                             $document_element_transaction_instance->update_subjective_amount($document_element_transaction_instance->id,$flat_rate);
@@ -63,6 +66,19 @@ class ElementTransactionUpdateOfBranchItemIncrement
                             }
                         }
 
+                        /// update document base stock
+                        $document_base_stock_instance->update_properties($item['document_id'],$item['branch_item_id']);
+                        if ($document_base_stock_instance->assigned){
+                            $sql = "where id = :id ";
+                            $this->assistant->crud->modifier("document_base_stocks",$sql,array(
+                                "updates" => array(
+                                    "rate" => $flat_rate
+                                ),
+                                "condition_data" => array(
+                                    ":id" => $document_base_stock_instance->id,
+                                )
+                            ));
+                        }
 
 
 
@@ -93,6 +109,12 @@ class ElementTransactionUpdateOfBranchItemIncrement
         if (!$debugger->issue_found()){
             $debugger->status = 1;
             $debugger->add_message('Element transaction update of branch item increment done');
+
+            //// if file execution done then create status for confirmation
+            $file_execution_status_instance->type = "element_transaction_update_of_item_increment";
+            $file_execution_status_instance->time =  $this->assistant->time->current_time_stamp();
+            $file_execution_status_instance->response =  json_encode($debugger->conclusion());
+            $file_execution_status_instance->create();
         }
 
         return $debugger;

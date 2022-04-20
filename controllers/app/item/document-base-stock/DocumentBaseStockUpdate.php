@@ -23,12 +23,16 @@ class DocumentBaseStockUpdate
     public $loop = 0;
     public $max_loop = 3;
     public $total_adjusted = 0;
+    public $table_name = "document_base_stocks";
 
-    public function __construct($connection = null,$branch_id)
+    public function __construct($connection = null,$branch_id,$table_name="")
     {
         $this->model = new App\DocumentBaseStock\Model\DocumentBaseStock();
         $this->assistant = new CommonAssistant($connection);
         $this->branch_id = $branch_id;
+        if ($table_name){
+            $this->table_name = $table_name;
+        }
 
     }
 
@@ -60,7 +64,7 @@ class DocumentBaseStockUpdate
             $limit = $item['limit'];
             $branch_item_id = $item['branch_item_id'];
             $additional_sql_array[] = " id in( select id from (
-            select id from document_base_stocks where branch_item_id = '$branch_item_id' and stock > '0' and branch_id = '$this->branch_id' limit $offset,$limit 
+            select id from $this->table_name where branch_item_id = '$branch_item_id' and stock > '0' and branch_id = '$this->branch_id' limit $offset,$limit 
              ) as ids )";
 
             $this->branch_item_ids[] = $item['branch_item_id'];
@@ -76,7 +80,7 @@ class DocumentBaseStockUpdate
                 ":empty" => 0,
             );
 
-            $this->stocks = $this->assistant->crud->retriever("document_base_stocks",$columns,$sql,$data,true);
+            $this->stocks = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
         }
 
         return true;
@@ -86,7 +90,7 @@ class DocumentBaseStockUpdate
     public function update(){
         foreach ($this->sync_data as $data){
             foreach ($data['adjustment_items'] as $item){
-                $this->assistant->crud->modifier("document_base_stocks","stock = stock - :amount where id = :id",$item);
+                $this->assistant->crud->modifier($this->table_name,"stock = stock - :amount where id = :id",$item);
             }
         }
     }
