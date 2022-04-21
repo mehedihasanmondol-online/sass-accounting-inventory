@@ -35,16 +35,16 @@ class AccountsManager
 
     public $bank_cash_account_ids = array();
     public $business_category_type = "finance";
-    public $migration = false;
+    public $element_transaction_record = true;
     public $cogs_generate = true;
 
     public $item_stock_type_instance;
 
 
-    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$migration=false,$time=null,$cogs_generate=true)
+    public function __construct($connection=null,$document_id,$business_type_id,$branch_id,$document_type_option_id,$element_transaction_record=true,$time=null,$cogs_generate=true)
     {
         $this->assistant = new CommonAssistant($connection);
-        $this->migration = $migration;
+        $this->element_transaction_record = $element_transaction_record;
         $this->cogs_generate = $cogs_generate;
 
         $this->item_stock_type_instance = new ItemStockType();
@@ -101,7 +101,6 @@ class AccountsManager
         $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($this->business_type_id);
         $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$get_mask_list);
-        $size_stock_account = $accounts_mask_instance->get_mask_account_id("size_stock",$get_mask_list);
         $id_information = new IdInformation();
         $document_base_stock_instance =  new DocumentBaseStock($this->assistant->crud->connection);
 
@@ -333,12 +332,12 @@ class AccountsManager
         $debugger = new Debugger();
         $id_information_instance = new IdInformation();
 
-        if ($this->document_base_stock_update_instance->sync_data  and $this->cogs_generate){
+        if ($this->document_base_stock_update_instance->sync_data){
             $array_instance = new ArrayAction();
             $document_instance = new Document($this->assistant->crud->connection);
             $document_instance->update_properties($this->document_id);
 
-            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id,$this->migration);
+            $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id,false,$this->time);
 
             $document_element_id = 0;
 
@@ -833,21 +832,29 @@ class AccountsManager
         new MysqlTransaction(function ($transaction) use(&$debugger){
 
             $this->insert_accounts();
-            $this->cogs_document_base_stock_adjustment();
+            if ($this->business_type_id == $this->settings->stock_business_type_id){
+                $this->cogs_document_base_stock_adjustment();
+            }
+
 
             $this->assign_accounts_last_updates();
             $this->change_accounts_last_updates();
             $this->insert_accounts_ending_balances();
 
             $this->user_and_stock_balance_update();
-            $cogs_result = $this->cogs_accounts_entry();
 
-            if (!$this->migration){
+            if ($this->business_type_id == $this->settings->stock_business_type_id){
+                $cogs_result = $this->cogs_accounts_entry();
+                if (!$cogs_result->status){
+                    $debugger->merge_issues_from_other($cogs_result);
+                }
+            }
+
+
+            if ($this->element_transaction_record){
                 $this->insert_document_element_transaction();
             }
-            if (!$cogs_result->status){
-                $debugger->merge_issues_from_other($cogs_result);
-            }
+
 
             if (!$debugger->issue_found()){
                 /// if any exception not fire

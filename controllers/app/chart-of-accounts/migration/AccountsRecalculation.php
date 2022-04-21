@@ -34,12 +34,19 @@ class AccountsRecalculation
         $this->assistant->crud->modifier("branch_item_sizes","stock = :stock",array(
             ":stock" => 0
         ));
+        $this->assistant->crud->modifier("branch_item_inventory_types","stock = :stock",array(
+            ":stock" => 0
+        ));
+
 
         $this->assistant->crud->modifier("customers","balance = :balance",array(
             ":balance" => 0
         ));
         $this->assistant->crud->modifier("vendors","balance = :balance",array(
             ":balance" => 0
+        ));
+        $this->assistant->crud->deleter("document_element_transactions","where description like :keyword",array(
+            ":keyword" => "cost of goods sold%"
         ));
     }
 
@@ -92,7 +99,7 @@ class AccountsRecalculation
                                 foreach (array("stock","finance") as $type){
                                     $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
                                     $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time'],false);
+                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time']);
                                     foreach ($element_transactions as $element_transaction){
                                         $accounts_manager->add_registry($element_transaction['document_element_id'],
                                             $element_transaction['source'],

@@ -637,6 +637,7 @@ return array(
     'DocumentTypeOptionMetaCreator' => $baseDir . '/../interface/DocumentTypeMeta.php',
     'DocumentTypeSetter' => $baseDir . '/../share/DocumentTypeSetter.php',
     'EarningTransfer' => $baseDir . '/../app/transfer/earning-transfer/EarningTransfer.php',
+    'ElementTransactionCogsClear' => $baseDir . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsClear.php',
     'ElementTransactionCogsValueFixer' => $baseDir . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
     'ElementTransactionUpdateOfBranchItemIncrement' => $baseDir . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',
     'ExcelFile' => $baseDir . '/../assistant/ExcelFile.php',

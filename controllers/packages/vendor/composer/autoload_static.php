@@ -868,6 +868,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentTypeOptionMetaCreator' => __DIR__ . '/../..' . '/../interface/DocumentTypeMeta.php',
         'DocumentTypeSetter' => __DIR__ . '/../..' . '/../share/DocumentTypeSetter.php',
         'EarningTransfer' => __DIR__ . '/../..' . '/../app/transfer/earning-transfer/EarningTransfer.php',
+        'ElementTransactionCogsClear' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsClear.php',
         'ElementTransactionCogsValueFixer' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
         'ElementTransactionUpdateOfBranchItemIncrement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',
         'ExcelFile' => __DIR__ . '/../..' . '/../assistant/ExcelFile.php',
