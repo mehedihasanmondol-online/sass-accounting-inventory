@@ -48,6 +48,7 @@ class AccountsLastUpdateSchema implements \ModelInterface {
 class AccountsLastUpdateView extends AccountsLastUpdate {
     public function __construct()
     {
+        $this->id = "accounts_last_updates.id";
         $this->branch_id = "accounts_last_updates.branch_id";
         $this->account_id = "accounts_last_updates.account_id";
         $this->source_id = "accounts_last_updates.source_id";

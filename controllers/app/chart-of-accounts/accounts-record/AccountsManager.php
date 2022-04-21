@@ -569,6 +569,10 @@ class AccountsManager
                                     $accounts_last_update_instance->increase_values($this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0,0);
                                 }
                                 elseif ($transaction_method == "cash_equivalent"){
+//                                    if ($source == "" and $advance_source == '' and $branch_id == ""){
+//                                       echo $account_id." debit:".$total_debit. "credit: $total_credit<br>";
+//                                    }
+
                                     $accounts_last_update_instance->increase_values(0,$this->assistant->number->amount($balance),0,0,$this->assistant->number->amount($total_credit),0,0,$this->assistant->number->amount($total_debit),0);
 //                                $this->bank_cash_account_ids[] = $account_id;
                                 }
@@ -603,34 +607,34 @@ class AccountsManager
             foreach ($this->sources as $source_id){
                 foreach ($this->advance_sources as $advance_source){
                     foreach (array_unique(array($this->branch_id,"")) as $branch_id){
-                        foreach ($this->transaction_methods as $transaction_method){
-                            $accounts_last_update_instance->update_properties($account_id,$branch_id,$source_id,$advance_source);
+                        $accounts_last_update_instance->update_properties($account_id,$branch_id,$source_id,$advance_source);
 
-                            if ($accounts_last_update_instance->assigned){
+                        if ($accounts_last_update_instance->assigned){
 
-                                $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$this->assistant->time->text_date_time("Y-m-d",$this->time),$advance_source);
+                            $ending_balance_instance->update_properties($branch_id,$source_id,$account_id,$this->assistant->time->text_date_time("Y-m-d",$this->time),$advance_source);
 
-                                $ending_balance_instance->branch_id = $branch_id;
-                                $ending_balance_instance->account_id = $account_id;
-                                $ending_balance_instance->source_id = $source_id;
-                                $ending_balance_instance->advance_source_id = $advance_source;
-                                $ending_balance_instance->time = $this->time;
-                                $ending_balance_instance->transaction_method = $transaction_method;
+                            
+                            $ending_balance_instance->branch_id = $branch_id;
+                            $ending_balance_instance->account_id = $account_id;
+                            $ending_balance_instance->source_id = $source_id;
+                            $ending_balance_instance->advance_source_id = $advance_source;
+                            $ending_balance_instance->time = $this->time;
 
-                                $ending_balance_instance->cash_balance = $accounts_last_update_instance->cash_balance;
-                                $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
-                                $ending_balance_instance->total_cash_balance_debit = $accounts_last_update_instance->total_cash_balance_debit;
-                                $ending_balance_instance->accural_balance = $accounts_last_update_instance->accural_balance;
-                                $ending_balance_instance->total_accural_balance_credit = $accounts_last_update_instance->total_accural_balance_credit;
-                                $ending_balance_instance->total_accural_balance_debit = $accounts_last_update_instance->total_accural_balance_debit;
-                                $ending_balance_instance->cash_equivalent_balance = $accounts_last_update_instance->cash_equivalent_balance;
-                                $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
-                                $ending_balance_instance->total_cash_balance_debit = $accounts_last_update_instance->total_cash_balance_debit;
+                            $ending_balance_instance->cash_balance = $accounts_last_update_instance->cash_balance;
+                            $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
+                            $ending_balance_instance->total_cash_balance_debit = $accounts_last_update_instance->total_cash_balance_debit;
 
-                                $ending_balance_instance->assign();
+                            $ending_balance_instance->accural_balance = $accounts_last_update_instance->accural_balance;
+                            $ending_balance_instance->total_accural_balance_credit = $accounts_last_update_instance->total_accural_balance_credit;
+                            $ending_balance_instance->total_accural_balance_debit = $accounts_last_update_instance->total_accural_balance_debit;
+
+                            $ending_balance_instance->cash_equivalent_balance = $accounts_last_update_instance->cash_equivalent_balance;
+                            $ending_balance_instance->total_cash_equivalent_balance_credit = $accounts_last_update_instance->total_cash_equivalent_balance_credit;
+                            $ending_balance_instance->total_cash_equivalent_balance_debit = $accounts_last_update_instance->total_cash_equivalent_balance_debit;
+
+                            $ending_balance_instance->assign();
 
 
-                            }
                         }
                     }
                 }
