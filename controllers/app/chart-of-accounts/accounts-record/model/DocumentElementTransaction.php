@@ -86,3 +86,12 @@ class DocumentElementTransactionMigrationView extends DocumentElementTransaction
     }
 }
 
+class DocumentElementTransactionBankTypeView extends DocumentElementTransaction {
+    public $bank_type = "accounts_heads.bank_type";
+    public function __construct()
+    {
+        $this->id = "document_element_transactions.id";
+
+    }
+}
+

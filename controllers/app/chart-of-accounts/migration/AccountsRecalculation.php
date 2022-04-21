@@ -11,6 +11,8 @@ class AccountsRecalculation
 
     public $assistant;
 
+    public $limit = 200;
+
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -50,6 +52,34 @@ class AccountsRecalculation
         ));
     }
 
+    public function element_transaction_bank_tag_fix(){
+        $document_element_transaction_instance = new DocumentElementTransaction($this->assistant->crud->connection);
+        $offset = 0;
+        while (true){
+            $bank_elements = $document_element_transaction_instance->unmatched_type_tag_bank_elements($offset,$this->limit);
+            if (!$bank_elements){
+                break;
+            }
+            else{
+                $offset += $this->limit;
+            }
+
+            foreach ($bank_elements as $element){
+                $this->assistant->crud->modifier("document_element_transactions","where id =:id ",array(
+                    "updates" => array(
+                        "tag" => $element['bank_type']
+                    ),
+                    "condition_data" => array(
+                        ":id" => $element['id']
+                    )
+                ));
+            }
+        }
+
+
+
+    }
+
     public function execute(){
         $debugger = new Debugger();
 
@@ -68,9 +98,10 @@ class AccountsRecalculation
 
         try{
             $this->clear_accounts_data();
+            $this->element_transaction_bank_tag_fix();
             while(true){
 
-                $limit = 200;
+                $limit = $this->limit;
                 $last_sl = 0;
 
                 while (true) {

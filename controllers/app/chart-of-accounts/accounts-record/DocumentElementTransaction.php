@@ -98,6 +98,25 @@ class DocumentElementTransaction
 
     }
 
+    public function unmatched_type_tag_bank_elements($offset,$limit){
+        $bank_types = array();
+        foreach ((new BankCash())->bank_cash_types() as $type){
+            $bank_types[] = $type['label'];
+        }
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionBankTypeView());
+        $join_bank_types = $this->assistant->crud->sql_in_maker($bank_types);
+        $sql = " left join accounts_heads on document_element_transactions.secondary_alternate_account_id = accounts_heads.id 
+          where document_element_transactions.tag in($join_bank_types) and document_element_transactions.tag != accounts_heads.bank_type limit $offset,$limit ";
+        $data = array(
+        );
+
+
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+    }
+
+
     public function get_transactions_for_recalculate($document_id,$business_category_type,$time=null){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
         $sql = "  where document_element_transactions.document_id  = :document_id and  document_element_transactions.business_category_type  = :business_category_type ";

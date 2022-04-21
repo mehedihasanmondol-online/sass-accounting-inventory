@@ -152,7 +152,6 @@ class CashBookReport
 
             $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
 
-            $this->assistant->print_array($last_ending_balances);
 
             $array_instance = new ArrayAction();
 

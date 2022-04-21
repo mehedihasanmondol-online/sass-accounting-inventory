@@ -54,10 +54,6 @@ class AccountsEndingBalanceView extends AccountsEndingBalance {
         $this->source_id = "accounts_ending_balances.source_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
-        $this->transaction_method = "accounts_ending_balances.transaction_method";
-        $this->amount = "accounts_ending_balances.amount";
-        $this->total_debit = "accounts_ending_balances.total_debit";
-        $this->total_credit = "accounts_ending_balances.total_credit";
         $this->time = "accounts_ending_balances.time";
 
         $this->accural_balance = "accounts_ending_balances.accural_balance";
@@ -74,47 +70,47 @@ class AccountsEndingBalanceView extends AccountsEndingBalance {
 }
 
 class AccountsEndingBalanceAccuralReportView extends AccountsEndingBalance {
+    public $amount = "accounts_ending_balances.accural_balance as amount";
+    public $total_debit = "accounts_ending_balances.total_accural_balance_debit as total_debit";
+    public $total_credit = "accounts_ending_balances.total_accural_balance_credit as total_credit";
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
         $this->source_id = "accounts_ending_balances.source_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
-        $this->transaction_method = "accounts_ending_balances.transaction_method";
-        $this->amount = "accounts_ending_balances.accural_balance as amount";
-        $this->total_debit = "accounts_ending_balances.total_accural_balance_debit as total_debit";
-        $this->total_credit = "accounts_ending_balances.total_accural_balance_credit as total_credit";
+
         $this->time = "accounts_ending_balances.time";
         
     }
 }
 class AccountsEndingBalanceCashReportView extends AccountsEndingBalance {
+    public $amount = "accounts_ending_balances.cash_balance as amount";
+    public $total_debit = "accounts_ending_balances.total_cash_balance_debit as total_debit";
+    public $total_credit = "accounts_ending_balances.total_cash_balance_credit as total_credit";
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
         $this->source_id = "accounts_ending_balances.source_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
-        $this->transaction_method = "accounts_ending_balances.transaction_method";
-        $this->amount = "accounts_ending_balances.cash_balance as amount";
-        $this->total_debit = "accounts_ending_balances.total_cash_balance_debit as total_debit";
-        $this->total_credit = "accounts_ending_balances.total_cash_balance_credit as total_credit";
+
         $this->time = "accounts_ending_balances.time";
         
     }
 }
 
 class AccountsEndingBalanceCashEquivalentReportView extends AccountsEndingBalance {
+    public $amount = "accounts_ending_balances.cash_equivalent_balance as amount";
+    public $total_debit = "accounts_ending_balances.total_cash_equivalent_balance_debit as total_debit";
+    public $total_credit = "accounts_ending_balances.total_cash_equivalent_balance_credit as total_credit";
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
         $this->source_id = "accounts_ending_balances.source_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
-        $this->transaction_method = "accounts_ending_balances.transaction_method";
-        $this->amount = "accounts_ending_balances.cash_equivalent_balance as amount";
-        $this->total_debit = "accounts_ending_balances.total_cash_equivalent_balance_debit as total_debit";
-        $this->total_credit = "accounts_ending_balances.total_cash_equivalent_balance_credit as total_credit";
+
         $this->time = "accounts_ending_balances.time";
         
     }
