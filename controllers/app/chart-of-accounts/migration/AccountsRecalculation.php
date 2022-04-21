@@ -51,7 +51,11 @@ class AccountsRecalculation
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
 
+        $file_execution_status_instance = new FileExecutionStatus($this->assistant->crud->connection);
+
+
         $start_date = $document_element_transaction_instance->get_first_entry_date();
+
         $end_date = $document_element_transaction_instance->get_last_entry_date();
         $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
 
@@ -59,7 +63,7 @@ class AccountsRecalculation
             $this->clear_accounts_data();
             while(true){
 
-                $limit = 500;
+                $limit = 200;
                 $last_sl = 0;
 
                 while (true) {
@@ -157,6 +161,12 @@ class AccountsRecalculation
         if (!$debugger->issue_found()){
             $debugger->status = 1;
             $debugger->add_message('Recalculation done');
+
+            //// if file execution done then create status for confirmation
+            $file_execution_status_instance->type = "accounts_recalculation";
+            $file_execution_status_instance->time =  $this->assistant->time->current_time_stamp();
+            $file_execution_status_instance->response =  json_encode($debugger->conclusion());
+            $file_execution_status_instance->create();
         }
 
         return $debugger;
