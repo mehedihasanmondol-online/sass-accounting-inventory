@@ -66,21 +66,6 @@ class ElementTransactionUpdateOfBranchItemIncrement
                             }
                         }
 
-                        /// update document base stock
-//                        $document_base_stock_instance->update_properties($item['document_id'],$item['branch_item_id']);
-//                        if ($document_base_stock_instance->assigned){
-//                            $sql = "where id = :id ";
-//                            $this->assistant->crud->modifier("document_base_stocks",$sql,array(
-//                                "updates" => array(
-//                                    "rate" => $flat_rate
-//                                ),
-//                                "condition_data" => array(
-//                                    ":id" => $document_base_stock_instance->id,
-//                                )
-//                            ));
-//                        }
-
-
 
 
                     }

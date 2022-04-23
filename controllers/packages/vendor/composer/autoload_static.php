@@ -870,6 +870,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DocumentTypeSetter' => __DIR__ . '/../..' . '/../share/DocumentTypeSetter.php',
         'EarningTransfer' => __DIR__ . '/../..' . '/../app/transfer/earning-transfer/EarningTransfer.php',
         'ElementTransactionCogsValueFixer' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
+        'ElementTransactionDuplicateDelete' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/element-transaction-fixer/ElementTransactionDuplicateDelete.php',
         'ElementTransactionUpdateOfBranchItemIncrement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',
         'ExcelFile' => __DIR__ . '/../..' . '/../assistant/ExcelFile.php',
         'ExportAccountsRequirement' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',

@@ -52,6 +52,74 @@ class DocumentElementTransaction
         return true;
     }
 
+    public function get_duplicate($branch_id,$document_id,$document_type_option_id,$business_category_type,
+                                  $document_element_id,$secondary_alternate_account_id,$source,$advance_source,
+                                  $amount,$description,$subjective_amount,$time,$tag,$id){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionMigrationView());
+        $sql = "
+        where 
+        branch_id = :branch_id and
+        document_id = :document_id and
+        document_type_option_id = :document_type_option_id and
+        business_category_type = :business_category_type and
+        document_element_id = :document_element_id and
+        secondary_alternate_account_id = :secondary_alternate_account_id and
+        source = :source and
+        advance_source = :advance_source and
+        amount = :amount and
+        description = :description and
+        subjective_amount = :subjective_amount and
+        time = :time and
+        tag = :tag and
+        id != :id 
+           ";
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,array(
+            ":branch_id" => $branch_id,
+            ":document_id" => $document_id,
+            ":document_type_option_id" => $document_type_option_id,
+            ":business_category_type" => $business_category_type,
+            ":document_element_id" => $document_element_id,
+            ":secondary_alternate_account_id" => $secondary_alternate_account_id,
+            ":source" => $source,
+            ":advance_source" => $advance_source,
+            ":amount" => $amount,
+            ":description" => $description,
+            ":subjective_amount" => $subjective_amount,
+            ":time" => $time,
+            ":tag" => $tag,
+            ":id" => $id,
+        ));
+
+    }
+
+    public function get_transaction_for_duplicate_remove($skip=0){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+
+        $sql = " 
+         limit $skip,1 
+         ";
+
+        $data = array(
+        );
+
+
+        $result = $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data);
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+
+    }
+
+
 
     public function get_first_entry_date(){
         $result = $this->assistant->crud->retriever("document_element_transactions","date(time) as date","limit 1");

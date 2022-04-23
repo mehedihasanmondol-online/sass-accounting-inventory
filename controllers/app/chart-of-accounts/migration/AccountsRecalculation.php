@@ -130,7 +130,7 @@ class AccountsRecalculation
                                 foreach (array("stock","finance") as $type){
                                     $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
                                     $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],true,$item['time']);
+                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],false,$item['time']);
                                     foreach ($element_transactions as $element_transaction){
                                         $accounts_manager->add_registry($element_transaction['document_element_id'],
                                             $element_transaction['source'],

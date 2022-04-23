@@ -639,6 +639,7 @@ return array(
     'DocumentTypeSetter' => $baseDir . '/../share/DocumentTypeSetter.php',
     'EarningTransfer' => $baseDir . '/../app/transfer/earning-transfer/EarningTransfer.php',
     'ElementTransactionCogsValueFixer' => $baseDir . '/../app/chart-of-accounts/migration/cogs-fixer/ElementTransactionCogsValueFixer.php',
+    'ElementTransactionDuplicateDelete' => $baseDir . '/../app/chart-of-accounts/migration/element-transaction-fixer/ElementTransactionDuplicateDelete.php',
     'ElementTransactionUpdateOfBranchItemIncrement' => $baseDir . '/../app/chart-of-accounts/migration/item/ElementTransactionUpdateOfBranchItemIncrement.php',
     'ExcelFile' => $baseDir . '/../assistant/ExcelFile.php',
     'ExportAccountsRequirement' => $baseDir . '/../app/chart-of-accounts/migration/ExportAccountsRequirement.php',
