@@ -344,6 +344,8 @@ class AccountsManager
                     $expected_stock = $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] - $item['stock'];
                     $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too.");
                 }
+
+                $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
             }
 
             $this->document_base_stock_update_instance->update();
