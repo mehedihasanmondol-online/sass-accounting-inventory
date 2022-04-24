@@ -21,7 +21,7 @@ class DocumentBaseStockUpdate
     public $item_per_line = 5;
     public $branch_id = "";
     public $loop = 0;
-    public $max_loop = 3;
+    public $max_loop = 20;
     public $total_adjusted = 0;
     public $table_name = "document_base_stocks";
     public $adjustable_items = array();
