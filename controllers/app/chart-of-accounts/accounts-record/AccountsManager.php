@@ -340,9 +340,7 @@ class AccountsManager
 
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
-
-            print_r($this->document_base_stock_update_instance->sync_data);
-
+            
             /// error make by item name
             $branch_items_ids = array();
             foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
