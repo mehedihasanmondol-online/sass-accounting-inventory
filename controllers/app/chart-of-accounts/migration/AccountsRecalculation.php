@@ -131,7 +131,7 @@ class AccountsRecalculation
                         if ($document_ids){
                             foreach ($items as $item){
                                 foreach (array("stock","finance") as $type){
-                                    echo "Business type: ".$type." running \n ";
+//                                    echo "Business type: ".$type." running \n ";
                                     $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
                                     $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
                                     $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],false,$item['time']);
@@ -150,7 +150,7 @@ class AccountsRecalculation
                                     if (!$generate->status){
                                         $debugger->merge_issues_from_other($generate);
                                     }
-                                    echo "Business type: ".$type." accounts generate done \n ";
+//                                    echo "Business type: ".$type." accounts generate done \n ";
 
                                 }
 
@@ -158,10 +158,10 @@ class AccountsRecalculation
                             }
                             if (!$debugger->issue_found()){
                                 $transaction->status = 1;
-                                echo "Mysql transaction end \n";
+//                                echo "Mysql transaction end \n";
                             }
                             else{
-                                echo "Mysql transaction failed \n ";
+//                                echo "Mysql transaction failed \n ";
                             }
 
                         }
