@@ -24,6 +24,7 @@ class DocumentBaseStockUpdate
     public $max_loop = 3;
     public $total_adjusted = 0;
     public $table_name = "document_base_stocks";
+    public $adjustable_items = array();
 
     public function __construct($connection = null,$branch_id,$table_name="")
     {

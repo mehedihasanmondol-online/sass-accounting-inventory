@@ -107,6 +107,7 @@ class BranchItemStockFlowView extends BranchItem {
     {
         $this->branch_item_id = "branch_items.branch_item_id";
         $this->item_id = "branch_items.item_id";
+        $this->stock = "branch_items.stock";
     }
 }
 

@@ -185,13 +185,13 @@ class AccountsRecalculation
                     }
                 }
 
-                if (!$debugger->issue_found()){
-                    $update_ending_balance = $ending_balance_instance->ending_balance_updater($limit,$start_date);
-                    if (!$update_ending_balance->status){
-                        $debugger->merge_issues_from_other($update_ending_balance);
-                    }
-                    echo "Ending balance entry save by date: $start_date \n ";
-                }
+//                if (!$debugger->issue_found()){
+//                    $update_ending_balance = $ending_balance_instance->ending_balance_updater($limit,$start_date);
+//                    if (!$update_ending_balance->status){
+//                        $debugger->merge_issues_from_other($update_ending_balance);
+//                    }
+//                    echo "Ending balance entry save by date: $start_date \n ";
+//                }
 
 
 

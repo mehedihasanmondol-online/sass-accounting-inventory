@@ -243,6 +243,9 @@ class AccountsManager
         $this->document_base_stock_update_instance->sync_stocks();
         if ($this->document_base_stock_update_instance->sync_data){
             foreach ($array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
+                //below line for which item pending for stock match
+                $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+
                 $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
                     "branch_item_id" => $item['branch_item_id']
                 ),true);
@@ -267,6 +270,10 @@ class AccountsManager
 
                         $have_pending = 0;
 
+                        //below line for clear item pending for stock match
+                        unset($this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']]);
+
+
                     }
                     else{
                         $this->document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
@@ -282,6 +289,10 @@ class AccountsManager
 
 
                         $have_pending = 1;
+
+                        //below line for which item pending for stock match
+                        $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+
 
                     }
 
@@ -301,6 +312,9 @@ class AccountsManager
     }
 
     public function cogs_document_base_stock_adjustment(){
+        $debugger = new Debugger();
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ($total_item){
             while (true){
@@ -318,11 +332,27 @@ class AccountsManager
             }
 
             if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
-                throw new Exception("Document base stock doesn't match");
+
+
+                /// error make by item name
+                $branch_items_ids = array();
+                foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
+                    $branch_items_ids[] = $key;
+                }
+                $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
+                foreach ($stock_items as $item){
+                    $expected_stock = $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] - $item['stock'];
+                    $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too.");
+                }
             }
 
             $this->document_base_stock_update_instance->update();
         }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
 
 
 
@@ -837,7 +867,10 @@ class AccountsManager
 
             $this->insert_accounts();
             if ($this->business_type_id == $this->settings->stock_business_type_id){
-                $this->cogs_document_base_stock_adjustment();
+                $adjustment = $this->cogs_document_base_stock_adjustment();
+                if (!$adjustment->status){
+                    $debugger->merge_issues_from_other($adjustment);
+                }
             }
 
 
