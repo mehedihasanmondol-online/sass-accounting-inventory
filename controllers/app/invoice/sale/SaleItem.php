@@ -140,6 +140,7 @@ class SaleItem
         $receiver_id = $requirement['receiver_id'] ?? '';
         $sale_person_id = $requirement['sale_person_id'] ?? '';
         $branch_id = $requirement['branch_id'] ?? '';
+        $item_id = $requirement['item_id'] ?? '';
         $date_type = $requirement['date_type'] ?? '';
         $group_id = $requirement['group_id'] ?? '';
         $category_id = $requirement['category_id'] ?? '';
@@ -209,6 +210,12 @@ class SaleItem
             $data[':user_id'] = $receiver_id;
 
         }
+        if ($item_id){
+            $sql .= " and items.item_id = :item_id ";
+            $data[':item_id'] = $item_id;
+
+        }
+
         if ($sale_person_id){
             $sql .= " and user_sales_records.user_id = :sale_person_id ";
             $data[':sale_person_id'] = $sale_person_id;

@@ -340,7 +340,9 @@ class AccountsManager
 
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
-            
+
+            $debugger->add_message("Accounts entry time: ".$this->time);
+
             /// error make by item name
             $branch_items_ids = array();
             foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
@@ -353,6 +355,7 @@ class AccountsManager
             }
 
             $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
+
         }
 
         if (!$debugger->issue_found()){
