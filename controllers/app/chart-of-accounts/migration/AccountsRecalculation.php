@@ -101,17 +101,20 @@ class AccountsRecalculation
             $this->element_transaction_bank_tag_fix();
             while(true){
 
+                echo "Loop start \n";
                 $limit = $this->limit;
                 $last_sl = 0;
 
                 while (true) {
                     $continue = 1;
+                    echo "Continue date:$start_date \n ";
                     new MysqlTransaction(function ($transaction) use (&$debugger, &$last_sl, $limit, &$continue, $document_element_transaction_instance,$array_instance,$settings,$start_date) {
                         $offset = $last_sl;
 
                         $items = $document_element_transaction_instance->get_documents(array(
                             "date" => $start_date
                         ),$limit,$offset);
+                        echo "Items found ".count($items)." \n";
 
                         if (!$items) {
                             $continue = 0;
@@ -128,6 +131,7 @@ class AccountsRecalculation
                         if ($document_ids){
                             foreach ($items as $item){
                                 foreach (array("stock","finance") as $type){
+                                    echo "Business type: ".$type." running \n ";
                                     $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
                                     $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
                                     $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],false,$item['time']);
@@ -146,6 +150,7 @@ class AccountsRecalculation
                                     if (!$generate->status){
                                         $debugger->merge_issues_from_other($generate);
                                     }
+                                    echo "Business type: ".$type." accounts generate done \n ";
 
                                 }
 
@@ -153,7 +158,12 @@ class AccountsRecalculation
                             }
                             if (!$debugger->issue_found()){
                                 $transaction->status = 1;
+                                echo "Mysql transaction end \n";
                             }
+                            else{
+                                echo "Mysql transaction failed \n ";
+                            }
+
                         }
 
 
@@ -163,6 +173,8 @@ class AccountsRecalculation
                     }, function ($transaction) use (&$debugger) { /// on error call back
                         $debugger->add_error($transaction->error);
                     }, $this->assistant->crud->connection);
+
+
 
                     if ($debugger->issue_found()) {
                         $continue = 0;
@@ -178,16 +190,19 @@ class AccountsRecalculation
                     if (!$update_ending_balance->status){
                         $debugger->merge_issues_from_other($update_ending_balance);
                     }
+                    echo "Ending balance entry save by date: $start_date \n ";
                 }
 
 
 
                 if ($end_date <= $start_date){
+                    echo "Loop finish \n";
                     break;
+
                 }
                 else{
                     $start_date = $this->assistant->time->next_time(1,0,0,"Y-m-d",$start_date." 00:00:00");
-
+                    echo "Loop continue \n ";
                 }
             }
 
@@ -197,6 +212,7 @@ class AccountsRecalculation
 
 
         if (!$debugger->issue_found()){
+            echo "Status assign start \n ";
             $debugger->status = 1;
             $debugger->add_message('Recalculation done');
 
@@ -205,6 +221,8 @@ class AccountsRecalculation
             $file_execution_status_instance->time =  $this->assistant->time->current_time_stamp();
             $file_execution_status_instance->response =  json_encode($debugger->conclusion());
             $file_execution_status_instance->create();
+            echo "Status assign finish \n ";
+
         }
 
         return $debugger;
