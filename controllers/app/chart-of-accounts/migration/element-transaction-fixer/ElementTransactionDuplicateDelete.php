@@ -41,28 +41,34 @@ class ElementTransactionDuplicateDelete
 
                     if ($document_element_transaction_instance->assigned){
                         /// check duplicate element transaction
-                        $duplicate = $document_element_transaction_instance->get_duplicate(
-                            $document_element_transaction_instance->branch_id,
-                            $document_element_transaction_instance->document_id,
-                            $document_element_transaction_instance->document_type_option_id,
-                            $document_element_transaction_instance->business_category_type,
-                            $document_element_transaction_instance->document_element_id,
-                            $document_element_transaction_instance->secondary_alternate_account_id,
-                            $document_element_transaction_instance->source,
-                            $document_element_transaction_instance->advance_source,
-                            $document_element_transaction_instance->amount,
-                            $document_element_transaction_instance->description,
-                            $document_element_transaction_instance->subjective_amount,
-                            $document_element_transaction_instance->time,
-                            $document_element_transaction_instance->tag,
-                            $document_element_transaction_instance->id
+                        while (true){
+                            $duplicate = $document_element_transaction_instance->get_duplicate(
+                                $document_element_transaction_instance->branch_id,
+                                $document_element_transaction_instance->document_id,
+                                $document_element_transaction_instance->document_type_option_id,
+                                $document_element_transaction_instance->business_category_type,
+                                $document_element_transaction_instance->document_element_id,
+                                $document_element_transaction_instance->secondary_alternate_account_id,
+                                $document_element_transaction_instance->source,
+                                $document_element_transaction_instance->advance_source,
+                                $document_element_transaction_instance->amount,
+                                $document_element_transaction_instance->description,
+                                $document_element_transaction_instance->subjective_amount,
+                                $document_element_transaction_instance->time,
+                                $document_element_transaction_instance->tag,
+                                $document_element_transaction_instance->id
                             );
 
-                        if ($duplicate){
-                            $this->assistant->crud->deleter("document_element_transactions","where id = :id ",array(
-                                ":id" => $duplicate['id']
-                            ));
+                            if ($duplicate){
+                                $this->assistant->crud->deleter("document_element_transactions","where id = :id ",array(
+                                    ":id" => $duplicate['id']
+                                ));
+                            }
+                            else{
+                                break;
+                            }
                         }
+
                     }
 
                     if (!$debugger->issue_found()){
