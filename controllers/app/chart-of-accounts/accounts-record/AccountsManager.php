@@ -312,8 +312,7 @@ class AccountsManager
     }
 
     public function cogs_document_base_stock_adjustment(){
-        $debugger = new Debugger();
-        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
 
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ($total_item){
@@ -331,34 +330,38 @@ class AccountsManager
 
             }
 
-            if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
-
-                print_r($this->document_base_stock_update_instance->sync_data);
-
-                /// error make by item name
-                $branch_items_ids = array();
-                foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
-                    $branch_items_ids[] = $key;
-                }
-                $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
-                foreach ($stock_items as $item){
-                    $expected_stock = $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] - $item['stock'];
-                    $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too "." and its have ".$this->assistant->number->amount($item['stock'])." ".$item['unit_name']);
-                }
-
-                $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
-            }
-
             $this->document_base_stock_update_instance->update();
         }
+    }
+
+    public function pending_stock_adjustment_checker(){
+        $debugger = new Debugger();
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
+        $total_item = count($this->document_base_stock_update_instance->sync_data);
+        if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
+
+            print_r($this->document_base_stock_update_instance->sync_data);
+
+            /// error make by item name
+            $branch_items_ids = array();
+            foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
+                $branch_items_ids[] = $key;
+            }
+            $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
+            foreach ($stock_items as $item){
+                $expected_stock = $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] - $item['stock'];
+                $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too "." and its have ".$this->assistant->number->amount($item['stock'])." ".$item['unit_name']);
+            }
+
+            $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
+        }
+
         if (!$debugger->issue_found()){
             $debugger->status = 1;
         }
 
         return $debugger;
-
-
-
     }
 
     public function cogs_accounts_entry(){
@@ -863,6 +866,7 @@ class AccountsManager
     }
 
 
+
     public function execute(){
         $debugger = new Debugger();
         $this->prepare_accounts_data();
@@ -870,10 +874,7 @@ class AccountsManager
 
             $this->insert_accounts();
             if ($this->business_type_id == $this->settings->stock_business_type_id){
-                $adjustment = $this->cogs_document_base_stock_adjustment();
-                if (!$adjustment->status){
-                    $debugger->merge_issues_from_other($adjustment);
-                }
+                $this->cogs_document_base_stock_adjustment();
             }
 
 
@@ -887,6 +888,10 @@ class AccountsManager
                 $cogs_result = $this->cogs_accounts_entry();
                 if (!$cogs_result->status){
                     $debugger->merge_issues_from_other($cogs_result);
+                }
+                $check = $this->pending_stock_adjustment_checker();
+                if (!$check->status){
+                    $debugger->merge_issues_from_other($check);
                 }
             }
 
