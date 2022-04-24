@@ -36,7 +36,7 @@ class ElementTransactionDuplicateDelete
                     if (!$document_element_transaction_instance->assigned) {
                         $continue = 0;
                     } else {
-                        $last_sl += 1;
+                        $last_sl = $document_element_transaction_instance->id;
                     }
 
                     if ($document_element_transaction_instance->assigned){

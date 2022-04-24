@@ -68,7 +68,6 @@ class DocumentElementTransaction
         advance_source = :advance_source and
         amount = :amount and
         description = :description and
-        subjective_amount = :subjective_amount and
         time = :time and
         tag = :tag and
         id != :id 
@@ -84,7 +83,6 @@ class DocumentElementTransaction
             ":advance_source" => $advance_source,
             ":amount" => $amount,
             ":description" => $description,
-            ":subjective_amount" => $subjective_amount,
             ":time" => $time,
             ":tag" => $tag,
             ":id" => $id,
@@ -92,14 +90,15 @@ class DocumentElementTransaction
 
     }
 
-    public function get_transaction_for_duplicate_remove($skip=0){
+    public function get_transaction_for_duplicate_remove($last_id=0){
         $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
 
-        $sql = " 
-         limit $skip,1 
+        $sql = " where id > :last_id
+         limit 1 
          ";
 
         $data = array(
+            ":last_id" => $last_id
         );
 
 
