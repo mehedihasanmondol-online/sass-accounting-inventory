@@ -191,7 +191,7 @@ class Document
 
 
     public function create_document($document_type_id,$document_type_option_id,$branch_id,$receiver_id){
-        $array_instance = new ArrayAction();
+        $settings = new Setting($this->assistant->crud->connection);
         $string_instance = new StringAction();
 
         $id_maker_instance = new IdMaker($this->assistant->crud->connection);
@@ -226,6 +226,10 @@ class Document
         $this->type = $document_type_id;
         $this->type_option = $document_type_option_id;
         $this->time = $this->assistant->time->current_time_stamp();
+
+        if ($settings->form_issue_date_is_current_date and isset($_REQUEST['issue_date'])){
+            $this->time = $_REQUEST['issue_date']." ".date("H:i:s");
+        }
         $this->active = 1;
         $this->create();
 

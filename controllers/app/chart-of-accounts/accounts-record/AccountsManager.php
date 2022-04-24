@@ -55,6 +55,11 @@ class AccountsManager
 
         $this->time = $this->assistant->time->current_time_stamp();
 
+        if ($this->settings->form_issue_date_is_current_date and isset($_REQUEST['issue_date'])){
+            $this->time = $_REQUEST['issue_date']." ".date("H:i:s");
+        }
+
+
         if ($time){
             $this->time = $time;
         }

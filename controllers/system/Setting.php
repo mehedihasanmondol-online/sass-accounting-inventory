@@ -39,6 +39,8 @@ class Setting
     public $customer_bulk_message_templates = array();
     public $customer_bulk_promotion_switches = array();
 
+    public $form_issue_date_is_current_date = 0;
+
     public $file = "";
 
     function __construct($connection=null)
