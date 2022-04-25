@@ -178,6 +178,7 @@ class AccountsRecalculation
 
                     if ($debugger->issue_found()) {
                         $continue = 0;
+                        return $debugger;
                     }
 
                     if (!$continue) {
