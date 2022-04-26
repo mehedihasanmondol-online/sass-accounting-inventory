@@ -37,12 +37,13 @@ class DocumentBaseStockUpdate
 
     }
 
-    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$advance_sources,$description){
+    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$advance_sources,$description,$additional_stock_id){
         $this->sync_data[] = array_merge(array(
             "offset" => 0,
             "limit" => $this->item_per_line,
             "status" => 0, /// 1 meaning stock data matched,
             "branch_item_id" => $branch_item_id,
+            "additional_stock_id" => $additional_stock_id,
             "expected_amount" => $amount,
             "purchase_price" => $amount,
             "document_element_id" => $document_element_id,
@@ -64,8 +65,9 @@ class DocumentBaseStockUpdate
             $offset = $item['offset'];
             $limit = $item['limit'];
             $branch_item_id = $item['branch_item_id'];
+            $additional_stock_id = $item['additional_stock_id'];
             $additional_sql_array[] = " id in( select id from (
-            select id from $this->table_name where branch_item_id = '$branch_item_id' and stock > '0' and branch_id = '$this->branch_id' limit $offset,$limit 
+            select id from $this->table_name where branch_item_id = '$branch_item_id' and additional_stock_id = '$additional_stock_id' and stock > '0' and branch_id = '$this->branch_id' limit $offset,$limit 
              ) as ids )";
 
             $this->branch_item_ids[] = $item['branch_item_id'];

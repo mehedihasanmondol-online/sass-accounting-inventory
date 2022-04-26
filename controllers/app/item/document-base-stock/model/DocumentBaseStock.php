@@ -13,6 +13,7 @@ trait DocumentBaseStockTrait{
     public $branch_id = "";
     public $document_id = "";
     public $branch_item_id = "";
+    public $additional_stock_id = "";
     public $stock = "";
     public $rate = "";
     public $active = "";
@@ -46,6 +47,7 @@ class DocumentBaseStockView {
     {
         $this->id = "$table_name.id";
         $this->branch_item_id = "$table_name.branch_item_id";
+        $this->additional_stock_id = "$table_name.additional_stock_id";
         $this->stock = "$table_name.stock";
         $this->rate = "$table_name.rate";
 

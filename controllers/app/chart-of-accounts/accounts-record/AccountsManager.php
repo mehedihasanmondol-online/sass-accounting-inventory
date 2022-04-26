@@ -185,6 +185,31 @@ class AccountsManager
                     $stock_create = false;
                     $stock_update = false;
 
+                    $additional_stock_id = '';
+                    $this->settings->set_manufacture_item_additional_field();
+                    foreach ($line_advance_sources as $line_advance_source){
+                        if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                            if ($id_information->id_type_name($line_advance_source) == 'combined_additional_stock'){
+                                $additional_stock_id = $line_advance_source;
+                            }
+                            break;
+                        }
+                        elseif ($this->settings->item_additional_fields['size']){
+                            if ($id_information->id_type_name($line_advance_source) == 'branch_item_size'){
+                                $additional_stock_id = $line_advance_source;
+                            }
+                            break;
+                        }
+                        elseif ($this->settings->is_manufacture_switch_on()){
+                            if ($id_information->id_type_name($line_advance_source) == 'branch_item_inventory_type'){
+                                $additional_stock_id = $line_advance_source;
+                            }
+                            break;
+                        }
+
+
+                    }
+
                     if ($id_information->id_type_name($registry['source']) == 'branch_item' and $account_id == $stock_account and $map['transaction_type'] == 'debit'){
                         if ($registry['amount'] > 0){
                             $stock_create = true;
@@ -208,6 +233,7 @@ class AccountsManager
 
                     if ($stock_create){
                         $document_base_stock_instance->branch_item_id = $registry['source'];
+                        $document_base_stock_instance->additional_stock_id = $additional_stock_id;
                         $document_base_stock_instance->rate = $registry['subjective_amount'];
                         $document_base_stock_instance->stock = abs($registry['amount']);
                         $document_base_stock_instance->document_id = $this->document_id;
@@ -216,7 +242,7 @@ class AccountsManager
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']),$registry['document_element_id'],$line_advance_sources,$registry['description']);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['source'],abs($registry['amount']),$registry['document_element_id'],$line_advance_sources,$registry['description'],$additional_stock_id);
 
                     }
 
@@ -249,10 +275,28 @@ class AccountsManager
         if ($this->document_base_stock_update_instance->sync_data){
             foreach ($array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
                 //below line for which item pending for stock match
-                $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+
+                $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                    "branch_item_id" => $item['branch_item_id'],
+                    "additional_stock_id" => $item['additional_stock_id'],
+                ),true,false,true);
+                if ($pending_index){
+                    foreach ($pending_index as $p_index => $pending){
+                        $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                    }
+                }
+                else{
+                    $this->document_base_stock_update_instance->adjustable_items[] = array(
+                        "expected_amount" => $item['expected_amount'],
+                        "branch_item_id" => $item['branch_item_id'],
+                        "additional_stock_id" => $item['additional_stock_id'],
+                    );
+                }
+
 
                 $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
-                    "branch_item_id" => $item['branch_item_id']
+                    "branch_item_id" => $item['branch_item_id'],
+                    "additional_stock_id" => $item['additional_stock_id'],
                 ),true);
 
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
@@ -276,7 +320,14 @@ class AccountsManager
                         $have_pending = 0;
 
                         //below line for clear item pending for stock match
-                        unset($this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']]);
+                        $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                            "branch_item_id" => $item['branch_item_id'],
+                            "additional_stock_id" => $item['additional_stock_id'],
+                        ),true,false,true);
+                        foreach ($pending_index as $p_index => $pending){
+                            unset($this->document_base_stock_update_instance->adjustable_items[$p_index]);
+                        }
+
 
 
                     }
@@ -297,6 +348,14 @@ class AccountsManager
 
                         //below line for which item pending for stock match
                         $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+
+                        $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                            "branch_item_id" => $item['branch_item_id'],
+                            "additional_stock_id" => $item['additional_stock_id'],
+                        ),true,false,true);
+                        foreach ($pending_index as $p_index => $pending){
+                            $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                        }
 
 
                     }
@@ -342,7 +401,7 @@ class AccountsManager
     public function pending_stock_adjustment_checker(){
         $debugger = new Debugger();
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
-
+        $array_instance = new ArrayAction();
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
 
@@ -350,13 +409,21 @@ class AccountsManager
 
             /// error make by item name
             $branch_items_ids = array();
-            foreach ($this->document_base_stock_update_instance->adjustable_items as $key => $value){
-                $branch_items_ids[] = $key;
+            foreach ($this->document_base_stock_update_instance->adjustable_items as $item){
+                $branch_items_ids[] = $item['branch_item_id'];
             }
             $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
+            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
             foreach ($stock_items as $item){
-                $expected_stock = $this->document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] - $item['stock'];
-                $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too "." and its have ".$this->assistant->number->amount($item['stock'])." ".$item['unit_name']);
+                $filter = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
+                    "branch_item_id" => $item['branch_item_id']
+                ),false);
+                if ($filter){
+                    $expected_stock = $filter['expected_amount'] - $item['stock'];
+                    $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too "." and its have ".$this->assistant->number->amount($item['stock'])." ".$item['unit_name']);
+
+                }
+
             }
 
             $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
