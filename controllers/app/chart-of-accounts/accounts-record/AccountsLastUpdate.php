@@ -119,7 +119,6 @@ class AccountsLastUpdate
             ":branch_id" => $this->branch_id,
             ":source_id" => $this->source_id,
             ":account_id" => $this->account_id,
-            ":update_time" => $this->update_time,
             ":advance_source_id" => $this->advance_source_id,
         );
 
@@ -134,7 +133,7 @@ class AccountsLastUpdate
 
 
         $join_update_columns = join(", ",$update_list);
-        $sql = " $join_update_columns,update_time = :update_time
+        $sql = " $join_update_columns
         where branch_id = :branch_id and source_id = :source_id and account_id = :account_id  and advance_source_id = :advance_source_id ";
         if (!$update_list){
             return true;

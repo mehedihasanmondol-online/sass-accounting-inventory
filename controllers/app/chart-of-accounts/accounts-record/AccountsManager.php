@@ -566,7 +566,6 @@ class AccountsManager
                             $accounts_last_update_instance->account_id = $account_id;
                             $accounts_last_update_instance->source_id = $source_id;
                             $accounts_last_update_instance->advance_source_id = $advance_source;
-                            $accounts_last_update_instance->update_time = $this->time;
 
                             $accounts_last_update_instance->update_properties($account_id,$branch_id,$source_id,$advance_source);
 
@@ -670,7 +669,6 @@ class AccountsManager
                                 $accounts_last_update_instance->source_id = $source;
                                 $accounts_last_update_instance->account_id = $account_id;
                                 $accounts_last_update_instance->advance_source_id = $advance_source;
-                                $accounts_last_update_instance->update_time = $this->time;
 
                                 $balance = $this->assistant->number->amount($balance,2);
                                 $total_credit = $this->assistant->number->amount($total_credit,2);

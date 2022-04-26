@@ -23,7 +23,6 @@ trait AccountsLastUpdateTrait{
     public $total_accural_balance_debit = "";
     public $total_cash_equivalent_balance_debit = "";
     public $total_cash_balance_debit = "";
-    public $update_time = "";
 
 }
 
