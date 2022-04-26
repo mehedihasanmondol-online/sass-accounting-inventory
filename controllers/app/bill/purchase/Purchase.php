@@ -659,17 +659,19 @@ class Purchase
             $advance_sources = array();
 
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size']){
-                $description .= " - ".$item['size'];
-                $advance_sources[] = $item['branch_item_size_id'];
-            }
-            if ($this->manufacture){
-                $description .= " - ".$item['inventory_type'];
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-            }
-
             if ($this->settings->item_additional_fields['size'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
+                $description .= ' - '.$item['size'];
+                $description .= " - ".$item['inventory_type'];
+            }
+            elseif ($this->settings->item_additional_fields['size']){
+                $advance_sources[] = $item['branch_item_size_id'];
+                $description .= ' - '.$item['size'];
+            }
+
+            elseif ($this->manufacture){
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+                $description .= " - ".$item['inventory_type'];
             }
 
             // item account entry
@@ -699,16 +701,19 @@ class Purchase
         foreach ($this->items as $item){
             $advance_sources = array();
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size']){
-                $description .= " - ".$item['size'];
-                $advance_sources[] = $item['branch_item_size_id'];
-            }
-            if ($this->manufacture){
-                $description .= " - ".$item['inventory_type'];
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-            }
             if ($this->settings->item_additional_fields['size'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
+                $description .= ' - '.$item['size'];
+                $description .= " - ".$item['inventory_type'];
+            }
+            elseif ($this->settings->item_additional_fields['size']){
+                $advance_sources[] = $item['branch_item_size_id'];
+                $description .= ' - '.$item['size'];
+            }
+
+            elseif ($this->manufacture){
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+                $description .= " - ".$item['inventory_type'];
             }
 
             // item stock account entry

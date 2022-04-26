@@ -823,18 +823,20 @@ class BranchItem
         /// stock
         $description = "Stock increment ".$this->item_name;
         $advance_sources = array();
-        if ($item_size_field_switch){
+
+        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            $advance_sources[] = $this->combined_stock_id;
+            $description .= ' - '.$this->item_size_name;
+            $description .= " - ".$this->item_inventory_type_name;
+        }
+        elseif ($this->settings->item_additional_fields['size']){
             $advance_sources[] = $this->branch_item_size_id;
             $description .= ' - '.$this->item_size_name;
         }
 
-        if ($this->manufacture){
-            $description .= " - ".$this->item_inventory_type_name;
+        elseif ($this->manufacture){
             $advance_sources[] = $this->branch_item_inventory_type_id;
-        }
-
-        if ($item_size_field_switch and $this->manufacture){
-            $advance_sources[] = $this->combined_stock_id;
+            $description .= " - ".$this->item_inventory_type_name;
         }
 
         $accounts_manager_instance->add_registry(58,$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources));
@@ -850,17 +852,19 @@ class BranchItem
         /// stock
         $description = "Stock increment ".$this->item_name;
         $advance_sources = array();
-        if ($item_size_field_switch){
+        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            $advance_sources[] = $this->combined_stock_id;
+            $description .= ' - '.$this->item_size_name;
+            $description .= " - ".$this->item_inventory_type_name;
+        }
+        elseif ($this->settings->item_additional_fields['size']){
             $advance_sources[] = $this->branch_item_size_id;
             $description .= ' - '.$this->item_size_name;
         }
-        if ($this->manufacture){
-            $description .= " - ".$this->item_inventory_type_name;
-            $advance_sources[] = $this->branch_item_inventory_type_id;
-        }
 
-        if ($item_size_field_switch and $this->manufacture){
-            $advance_sources[] = $this->combined_stock_id;
+        elseif ($this->manufacture){
+            $advance_sources[] = $this->branch_item_inventory_type_id;
+            $description .= " - ".$this->item_inventory_type_name;
         }
 
         $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),$this->flat_rate);

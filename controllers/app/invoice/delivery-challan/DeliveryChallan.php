@@ -343,16 +343,19 @@ class DeliveryChallan
             $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
-            if ($item_size_field_switch){
-                $description .= " - ".$item['size'];
-                $advance_sources[] = $item['branch_item_size_id'];
-            }
-            if ($this->manufacture){
-                $description .= " - ".$item['inventory_type'];
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-            }
             if ($setting_instance->item_additional_fields['size'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
+                $description .= ' - '.$item['size'];
+                $description .= " - ".$item['inventory_type'];
+            }
+            elseif ($setting_instance->item_additional_fields['size']){
+                $advance_sources[] = $item['branch_item_size_id'];
+                $description .= ' - '.$item['size'];
+            }
+
+            elseif ($this->manufacture){
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+                $description .= " - ".$item['inventory_type'];
             }
 
             $accounts_manager_instance->add_registry(7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,join(',',$advance_sources),$item['flat_rate']);
