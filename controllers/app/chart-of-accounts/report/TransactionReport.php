@@ -17,7 +17,7 @@ class TransactionReport
     public $branch_ids = array();
     public $transaction_method = '';
     public $settings;
-    public $limit = 100;
+    public $limit = 500;
 
 
     public function __construct($connection = null)
@@ -124,8 +124,19 @@ class TransactionReport
                 $document_type_options = array_merge($document_type_options,$document_type['options']);
             }
 
+
             $account_per_loop = 1;
+            $new_request = $_REQUEST['new_request'] ?? 1 ;
             $finished_account_index = $_REQUEST['finished_account_index'] ??  0;
+
+            $process_data = array();
+
+            if (!$new_request){
+                $process_data = json_decode($_REQUEST['process_data'],true);
+            }
+
+
+
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
@@ -141,6 +152,19 @@ class TransactionReport
             $assets_names = $account_alternate_name_instance->assets_names;
             $expense_names =$account_alternate_name_instance->expense_names;
 
+            if (!$process_data){
+                foreach ($account_heads_by_parent as $account){
+                    $process_data[$account['id']] = array(
+                        "offset" => 0,
+                        "ending_balance" => 0,
+                        "starting_balance" => 0,
+                        "total_debit" => 0,
+                        "total_credit" => 0,
+                        "account_change" => 0,
+                    );
+                }
+            }
+
 
             $loop_finish = 0;
 
@@ -153,7 +177,10 @@ class TransactionReport
                     $current_account = $account_heads_by_parent[($finished_account_index+$i)] ?? array();
                     if ($current_account){
                         $current_loop_accounts[] = $current_account;
-                        $current_ending_account_ids[] = $current_account['id'];
+                        if (!$this->assistant->number->amount($process_data[$current_account['id']]['starting_balance'])){
+                            $current_ending_account_ids[] = $current_account['id'];
+                        }
+
                     }
                     else{
                         $loop_finish = 1;
@@ -162,7 +189,11 @@ class TransactionReport
                 }
 
                 if (!$loop_finish){
-                    $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
+                    $last_ending_balances = array();
+                    if ($current_ending_account_ids){
+                        $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
+
+                    }
 
                     foreach ($current_loop_accounts as $account){
 
@@ -171,6 +202,11 @@ class TransactionReport
                         ));
 
                         $ending_balance = $ending_balance_data['amount'] ?? 0;
+
+                        if (!$ending_balance_data){
+                            $ending_balance = $process_data[$account['id']]['ending_balance'];
+                        }
+
 
                         $ending_balance = $this->assistant->number->amount($ending_balance);
                         $starting_balance = $ending_balance;
@@ -182,9 +218,15 @@ class TransactionReport
 
 
 
-                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,
+                            $process_data[$account['id']]['offset'],
+                            $this->limit
+                        );
 
-                        $finished_account_index++;
+                        if (!$filter_data){
+                            $finished_account_index++;
+                        }
+
 
                         array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                         foreach ($filter_data as $index => $item){
@@ -246,6 +288,15 @@ class TransactionReport
                                 "rows" => $filter_data,
                             );
                         }
+                        $process_data[$account['id']] = array(
+                            "starting_balance" => $starting_balance,
+                            "ending_balance" => $ending_balance,
+                            "total_debit" => $total_debit,
+                            "total_credit" => $total_credit,
+                            "account_change" => $account_change,
+                            "offset" => $process_data[$account['id']]['offset'] + $this->limit,
+                        );
+
 
 
                     }
@@ -260,6 +311,7 @@ class TransactionReport
 
             $debugger->add_property('finished_account_index',$finished_account_index);
             $debugger->add_property('finish',$loop_finish);
+            $debugger->add_property("process_data",$process_data);
 
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
