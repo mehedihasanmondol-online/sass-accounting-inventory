@@ -15,37 +15,52 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                     Models.get_basic_info($http, $rootScope, function () {
                         $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
 
-                        $scope.update_report = function (call_back = function () {
-                        }, default_data = {}) {
-                            $scope.report_switch = 0;
+                        $scope.request_pending = 0;
+                        $scope.update_report = function (call_back = function () {}, default_data = {},render=true) {
+                            if (render){
+                                $scope.report_switch = 0;
+                                $(".report-view-table tbody").empty();
+                            }
+                            $scope.request_pending = 1;
+
                             let other = {
                                 form_name: ".report-form"
                             };
-                            let required_data = {};
+                            let required_data = {
+                                new_request:1
+                            };
                             Object.assign(required_data, default_data);
                             other.data = required_data;
                             Models.request_sender($http, "get", "stock_transactions_report", function (response) {
                                 // console.log(response);
+                                $scope.request_pending = 0;
                                 if (response.status) {
-                                    $scope.report_data = response.data;
-                                    $scope.report_info = response.report_info;
-                                    $scope.print_time = response.print_time;
+                                    $scope.finished_account_index = response.finished_account_index;
+                                    $scope.finish = response.finish;
+                                    if (render) {
+                                        $scope.report_data = response.data;
+                                        $scope.report_info = response.report_info;
+                                        $scope.print_time = response.print_time;
+                                    }
                                     let template = $(".report-template").html();
-                                    if (template !== undefined) {
+                                    if (template !== undefined && response.data.length) {
                                         let data = {
                                             currency: $rootScope.currency,
                                             items: response.data,
                                             software_info:Models.software_info($rootScope)
                                         };
                                         let output = Models.compiler(template, data);
-                                        $(".report-view-table tbody").html(output);
+                                        $(".report-view-table tbody").append(output);
                                     }
                                 }
-                                $scope.report_switch = 1;
-                                $timeout(function () {
-                                    let report_view_type = $(".report-view-type button.uk-active").attr("data-type");
-                                    $("." + report_view_type).removeClass("uk-hidden");
-                                });
+
+                                if (render) {
+                                    $scope.report_switch = 1;
+                                    $timeout(function () {
+                                        let report_view_type = $(".report-view-type button.uk-active").attr("data-type");
+                                        $("." + report_view_type).removeClass("uk-hidden");
+                                    });
+                                }
                                 call_back();
                             }, [], other);
                         };
@@ -54,7 +69,6 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                 form_name: ".report-form"
                             };
                             Models.request_sender($http, "get", "stock_transactions_report", function (response) {
-                                console.log(response)
                                 if (response.status) {
                                     Models.file_downloader($http, response, function () {
 
@@ -189,6 +203,20 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                 end_date: response.data.end_date,
                                 default_value: 'Today'
                             });
+
+                            Models.scroll_finish(window,function () {
+                                if (!$scope.request_pending && !$scope.finish){
+                                    $scope.update_report(function () {},{
+                                        finished_account_index:$scope.finished_account_index,
+                                        new_request:0,
+
+                                    },false)
+                                }
+
+
+
+                            });
+
                             Models.init_requirement();
 
                         });

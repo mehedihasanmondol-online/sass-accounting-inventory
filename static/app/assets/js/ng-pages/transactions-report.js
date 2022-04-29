@@ -34,6 +34,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             $scope.request_pending = 0;
                             if (response.status){
                                 $scope.finished_account_index = response.finished_account_index;
+                                $scope.finish = response.finish;
                                 if (render){
                                     $scope.report_data = response.data;
                                     $scope.report_info = response.report_info;
@@ -218,7 +219,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                         });
 
                         Models.scroll_finish(window,function () {
-                            if (!$scope.request_pending){
+                            if (!$scope.request_pending && !$scope.finish){
                                 $scope.update_report(function () {},{
                                     finished_account_index:$scope.finished_account_index,
                                     new_request:0,

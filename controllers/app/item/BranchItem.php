@@ -238,6 +238,18 @@ class BranchItem
         return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
     }
+    public function get_stock_flow_branch_items_by_item_id($item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockFlowView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        where branch_items.item_id = :item_id ";
+        $data = array(
+            ":item_id" => $item_id
+        );
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
 
     public function get_size_stock_flow_branch_items($branch_item_ids){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeStockFlowView());

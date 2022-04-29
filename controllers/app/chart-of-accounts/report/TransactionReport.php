@@ -142,11 +142,12 @@ class TransactionReport
             $expense_names =$account_alternate_name_instance->expense_names;
 
 
+            $loop_finish = 0;
 
             while (!$arranged_data){
                 $current_loop_accounts = array();
                 $current_ending_account_ids = array();
-                $loop_finish = 0;
+
 
                 for ($i=0;$i<$account_per_loop;$i++){
                     $current_account = $account_heads_by_parent[($finished_account_index+$i)] ?? array();
@@ -258,6 +259,7 @@ class TransactionReport
 
 
             $debugger->add_property('finished_account_index',$finished_account_index);
+            $debugger->add_property('finish',$loop_finish);
 
             $string_instance = new StringAction();
             $setting_instance = new Setting($this->assistant->crud->connection);
