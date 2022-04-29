@@ -77,72 +77,77 @@ class AccountsEndingBalance
         return $result['date'] ?? date("Y-m-d");
     }
 
+//    public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
+//        $columns = "*";
+//        if ($transaction_method == 'accural'){
+//            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
+//        }
+//        elseif ($transaction_method == 'cash'){
+//            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashReportView());
+//        }
+//        elseif ($transaction_method == 'cash_equivalent'){
+//            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashEquivalentReportView());
+//        }
+//
+//
+//        $sql = "
+//
+//            where accounts_ending_balances.id > :initial
+//            ";
+//        $sql_data = array(
+//            ":initial" => 0,
+//        );
+//
+//        if (!$advance_source_ids){
+//            $advance_source_ids[] = "";
+//        }
+//        if (!$branch_ids){
+//            $branch_ids[] = "";
+//        }
+//        if (!$source_ids){
+//            $source_ids[] = "";
+//        }
+//
+//
+//        if ($account_ids){
+//            $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+//            $sql .= " and accounts_ending_balances.account_id in ($join_account_ids) ";
+//        }
+//
+//
+//        if ($branch_ids){
+//            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+//            $sql .= " and accounts_ending_balances.branch_id in ($join_branch_ids) ";
+//        }
+//
+//        if ($source_ids){
+//            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
+//            $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
+//        }
+//
+//
+//        if ($advance_source_ids){
+//            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
+//            $sql .= " and accounts_ending_balances.advance_source_id in ($join_advance_source_ids) ";
+//        }
+//
+//        if ($date){
+//            $sql .= ' and DATE(accounts_ending_balances.time) = :date ';
+//            $sql_data[':date'] = $date;
+//        }
+//        else{
+//            throw new Exception("Date empty");
+//        }
+//
+//
+//        $last_ending_balances = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
+//
+//        return $last_ending_balances;
+//    }
+
     public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
-        $columns = "*";
-        if ($transaction_method == 'accural'){
-            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
-        }
-        elseif ($transaction_method == 'cash'){
-            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashReportView());
-        }
-        elseif ($transaction_method == 'cash_equivalent'){
-            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashEquivalentReportView());
-        }
 
-
-        $sql = "
-            
-            where accounts_ending_balances.id > :initial
-            ";
-        $sql_data = array(
-            ":initial" => 0,
-        );
-
-        if (!$advance_source_ids){
-            $advance_source_ids[] = "";
-        }
-        if (!$branch_ids){
-            $branch_ids[] = "";
-        }
-        if (!$source_ids){
-            $source_ids[] = "";
-        }
-
-
-        if ($account_ids){
-            $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
-            $sql .= " and accounts_ending_balances.account_id in ($join_account_ids) ";
-        }
-
-
-        if ($branch_ids){
-            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
-            $sql .= " and accounts_ending_balances.branch_id in ($join_branch_ids) ";
-        }
-
-        if ($source_ids){
-            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
-            $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
-        }
-
-
-        if ($advance_source_ids){
-            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
-            $sql .= " and accounts_ending_balances.advance_source_id in ($join_advance_source_ids) ";
-        }
-
-        if ($date){
-            $sql .= ' and DATE(accounts_ending_balances.time) = :date ';
-            $sql_data[':date'] = $date;
-        }
-        else{
-            throw new Exception("Date empty");
-        }
-
-
-        $last_ending_balances = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
-
-        return $last_ending_balances;
+        return $this->v3_get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids);
     }
 
     public function v2_get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){

@@ -128,38 +128,22 @@
         </td>
 
         <td>
-            {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{starting_balance}}</span>
-            {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{starting_balance}} {{../currency}}</span>
-            {{/if}}
         </td>
     </tr>
     {{#each rows}}
-    <tr>
+    <tr class="entry">
         <td>{{time}}</td>
         <td>
-            <!--{{#ifCond event_comment '==' ''}}-->
-            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{transaction_name}}</span> <i class="material-icons">call_made</i> </a>-->
-            <!--{{/ifCond}}-->
-            <!--{{#ifCond event_comment '!==' ''}}-->
-            <!--<a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{event_comment}}</span> <i class="material-icons">call_made</i> </a>-->
-            <!--{{/ifCond}}-->
-            <!---->
 
             <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{description}}</span> <i class="material-icons">call_made</i> </a>
 
 
         </td>
-        {{#if ../stock_account}}
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}}{{../unit_name}} {{amount}}  {{/ifCond}}</td>
-        <td class="uk-text-right line-amount">{{../unit_name}} {{line_balance}}</td>
-        {{else}}
         <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../../currency}}  {{/ifCond}}</td>
         <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../../currency}} {{/ifCond}}</td>
         <td class="uk-text-right line-amount"> {{line_balance}} {{../../currency}}</td>
-        {{/if}}
+
 
     </tr>
     {{/each}}
@@ -168,19 +152,11 @@
         <td colspan="2">
             <span class="uk-display-block uk-text-bold">Totals and Ending Balance</span>
         </td>
-        {{#if stock_account}}
-        <td class="debit">{{unit_name}} {{total_debit}}</td>
-        <td class="credit">{{unit_name}} {{total_credit}}</td>
-        <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{ending_balance}}</span>
-        </td>
-        {{else}}
         <td class="debit">{{total_debit}} {{../currency}}</td>
         <td class="credit">{{total_credit}} {{../currency}}</td>
         <td>
             <span class="uk-display-block uk-text-bold uk-text-right">{{ending_balance}} {{../currency}}</span>
         </td>
-        {{/if}}
     </tr>
     <tr class="report-heading-row">
         <td colspan="4">
@@ -189,11 +165,7 @@
         </td>
 
         <td>
-            {{#if stock_account}}
-            <span class="uk-display-block uk-text-bold uk-text-right">{{unit_name}} {{account_change}}</span>
-            {{else}}
             <span class="uk-display-block uk-text-bold uk-text-right">{{account_change}} {{../currency}}</span>
-            {{/if}}
         </td>
     </tr>
     <tr class="empty-row">
@@ -217,5 +189,26 @@
 
 </script>
 
+
+<script type="report-row-template" id="report-row-template">
+    {{#each this.items}}
+        {{#each rows}}
+        <tr>
+            <td>{{time}}</td>
+            <td>
+
+                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{description}}</span> <i class="material-icons">call_made</i> </a>
+
+            </td>
+            <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../../currency}}  {{/ifCond}}</td>
+            <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../../currency}} {{/ifCond}}</td>
+            <td class="uk-text-right line-amount"> {{line_balance}} {{../../currency}}</td>
+
+        </tr>
+        {{/each}}
+    {{/each}}
+
+
+</script>
 
 

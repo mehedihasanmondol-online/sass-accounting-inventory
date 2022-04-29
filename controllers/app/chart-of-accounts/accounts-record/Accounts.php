@@ -66,7 +66,7 @@ class Accounts
     }
 
 
-    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false){
+    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false,$skip=0,$limit=0){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
                 left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
@@ -123,6 +123,10 @@ class Accounts
         if ($end_date){
             $sql .= ' and DATE(accounts.time)<=:end_date ';
             $sql_data[':end_date'] = $end_date;
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
         }
 
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true);

@@ -10,6 +10,7 @@ return array(
     'AccountBalanceCalculator' => $baseDir . '/../share/AccountBalanceCalculator.php',
     'AccountHead' => $baseDir . '/../app/chart-of-accounts/AccountHead.php',
     'AccountHeadMap' => $baseDir . '/../app/chart-of-accounts/AccountHeadMap.php',
+    'AccountTestByRandomEntry' => $baseDir . '/../system/test/AccountTestByRandomEntry.php',
     'Accounts' => $baseDir . '/../app/chart-of-accounts/accounts-record/Accounts.php',
     'AccountsAlternativeName' => $baseDir . '/../app/chart-of-accounts/AccountsAlternativeName.php',
     'AccountsDefaultMap' => $baseDir . '/../app/chart-of-accounts/AccountsDefaultMap.php',

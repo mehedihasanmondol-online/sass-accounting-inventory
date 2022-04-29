@@ -138,7 +138,7 @@ class AccountsRecalculation
                                     foreach ($element_transactions as $element_transaction){
                                         $accounts_manager->add_registry($element_transaction['document_element_id'],
                                             $element_transaction['source'],
-                                            $element_transaction['amount'],
+                                            $this->assistant->number->amount($element_transaction['amount']),
                                             "".$element_transaction['description'],
                                             $element_transaction['advance_source'],
                                             $element_transaction['subjective_amount'],

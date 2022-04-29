@@ -241,6 +241,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'AccountBalanceCalculator' => __DIR__ . '/../..' . '/../share/AccountBalanceCalculator.php',
         'AccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountHead.php',
         'AccountHeadMap' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountHeadMap.php',
+        'AccountTestByRandomEntry' => __DIR__ . '/../..' . '/../system/test/AccountTestByRandomEntry.php',
         'Accounts' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/Accounts.php',
         'AccountsAlternativeName' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountsAlternativeName.php',
         'AccountsDefaultMap' => __DIR__ . '/../..' . '/../app/chart-of-accounts/AccountsDefaultMap.php',

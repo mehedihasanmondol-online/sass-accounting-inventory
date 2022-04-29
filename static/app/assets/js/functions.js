@@ -2256,28 +2256,12 @@ Models.get_profile_content = function($http,$rootScope,$routeParams,call_back,me
 };
 Models.scroll_finish = function (dependency_or_element=window,call_back,window_scroll = true) {
     if (window_scroll){
-        // alert("window scroll");
-        // $("body").append('<div class="scroll-details">' +
-        //     '<span class="scroll-top uk-display-block"></span><span class="offset-top uk-display-block"></span>' +
-        //     '<span class="window-height uk-display-block"></span><span class="document-height uk-display-block"></span>' +
-        //     '</div>');
         $(window).on("scroll",function(e){
             if ($(dependency_or_element).length){
-                if($(window).scrollTop() + $(window).height() > $(document).height() - 100 - 200) {
+                if($(window).scrollTop() + $(window).height() + 5 >= $(document).height()) {
                     call_back();
                 }
 
-                // let scrollTop=$(this).scrollTop();
-                // let element_offset_top=$(document).height()-$(window).height();
-                // scrollTop = Math.round(scrollTop);
-                // $(".scroll-details .scroll-top").text("scroll top: "+scrollTop);
-                // $(".scroll-details .offset-top").text("Offset top: "+element_offset_top);
-                // $(".scroll-details .window-height").text("Window height: "+$(window).height());
-                // $(".scroll-details .document-height").text("DocumentType height: "+$(document).height());
-                // if(scrollTop==element_offset_top){
-                //     alert("scroll true");
-                //     call_back();
-                // }
             }
 
         });
