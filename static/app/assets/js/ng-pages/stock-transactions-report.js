@@ -37,6 +37,7 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                 if (response.status) {
                                     $scope.finished_account_index = response.finished_account_index;
                                     $scope.finish = response.finish;
+                                    $scope.process_data = response.process_data;
                                     if (render) {
                                         $scope.report_data = response.data;
                                         $scope.report_info = response.report_info;
@@ -209,6 +210,7 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                     $scope.update_report(function () {},{
                                         finished_account_index:$scope.finished_account_index,
                                         new_request:0,
+                                        process_data:JSON.stringify($scope.process_data),
 
                                     },false)
                                 }

@@ -415,6 +415,16 @@ class Item
 
     }
 
+    public function items_basic_data($item_ids){
+        $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+        $sql = "left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+         where items.item_id in($join_item_ids)";
+        $sql_data = array();
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBasicView());
+
+        return $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
+    }
+
     public function estimate_items($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

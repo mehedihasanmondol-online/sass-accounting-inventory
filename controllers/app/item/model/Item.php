@@ -119,6 +119,14 @@ class ItemSelectizeView extends Item{
         $this->style = "items.style";
     }
 }
+class ItemBasicView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+    }
+}
 
 class ItemStockValueView extends Item{
     public $unit_name = "default_unit_info.unit_name";

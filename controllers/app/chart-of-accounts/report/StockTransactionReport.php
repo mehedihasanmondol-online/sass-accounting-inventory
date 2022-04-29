@@ -17,6 +17,7 @@ class StockTransactionReport
     public $branch_ids = array();
     public $transaction_method = '';
     public $settings;
+    public $limit = 500;
 
 
     public function __construct($connection = null)
@@ -117,6 +118,7 @@ class StockTransactionReport
     public function get_report($export=false){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
+        $id_information_instance = new IdInformation();
         try{
 
 
@@ -140,54 +142,37 @@ class StockTransactionReport
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),true);
-
+            $requirement_resource = array();
+            $item_ids = array();
             $branch_item_ids = array();
-            foreach ($reports_data as $entry){
-                $branch_item_ids[] = $entry['source_id'];
+            foreach ($this->source_ids as $source_id){
+                $branch_item_ids[] = $source_id;
+                $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($source_id,"option"));
+
+                $item_ids[] = $item_id;
+
+                $requirement_resource[$item_id][] = $source_id;
+            }
+
+            foreach ($requirement_resource as $index => $data){
+                $requirement_resource[$index] = array_unique($data);
             }
 
             $branch_item_ids = array_unique($branch_item_ids);
-            $branch_item_instance = new BranchItem($this->assistant->crud->connection);
-            $branch_items = $branch_item_instance->get_stock_flow_branch_items($branch_item_ids);
-
-
-
-            //rearrange report data by item id
-
-            $item_ids = array();
-            $rearranged_report_data = array();
-            foreach ($branch_items as $item){
-
-                $filter = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,array($item['branch_item_id']),$this->transaction_method,$this->start_date,$this->end_date,array());
-
-                if (isset($rearranged_report_data[$item['item_id']])){
-                    $rearranged_report_data[$item['item_id']] = array(
-                        "name" => $item['name'],
-                        "unit_name" => $item['unit_name'],
-                        "size" => $item['size'] ?? '',
-                        "rows" => array_merge($rearranged_report_data[$item['item_id']]['rows'],$filter)
-                    );
-                }
-                else{
-                    $rearranged_report_data[$item['item_id']] = array(
-                        "name" => $item['name'],
-                        "unit_name" => $item['unit_name'],
-                        "size" => $item['size'] ?? '',
-                        "rows" => $filter
-                    );
-                    $item_ids[] = $item['item_id'];
-                }
-
-            }
+            $items = (new Item($this->assistant->crud->connection))->items_basic_data($item_ids);
 
             $ending_balance_date = $this->assistant->time->next_time(-1,0,0,'Y-m-d',$this->start_date." 00:00:00");
 
 
-
-
             $item_per_loop = 1;
+            $new_request = $_REQUEST['new_request'] ?? 1 ;
             $finished_account_index = $_REQUEST['finished_account_index'] ??  0;
+
+            $process_data = array();
+
+            if (!$new_request){
+                $process_data = json_decode($_REQUEST['process_data'],true);
+            }
 
 
             $arranged_data = array();
@@ -195,6 +180,32 @@ class StockTransactionReport
 
             $assets_names = array("assets","asset");
             $expense_names = array("expenses","expense");
+
+            if (!$process_data){
+                foreach ($item_ids as $item_id){
+                    $update_data = array();
+                    foreach ($requirement_resource[$item_id] as $branch_item_id){
+                        $update_data[$branch_item_id] = array(
+                            "offset" => 0
+                        );
+                    }
+                    $item_info = $array_instance->query_in_array($items,array(
+                        "item_id" => $item_id
+                    ));
+                    $process_data[$item_id] = array(
+                        "other" => $update_data,
+                        "ending_balance" => 0,
+                        "starting_balance" => 0,
+                        "total_debit" => 0,
+                        "total_credit" => 0,
+                        "account_change" => 0,
+                        "unit_name" => $item_info['unit_name'],
+                        "name" => $item_info['name'],
+
+                    );
+                }
+            }
+
 
             if (count($account_heads_by_parent) > 1){
                 $debugger->add_error('Multiple account found');
@@ -211,29 +222,36 @@ class StockTransactionReport
                     for ($i=0;$i<$item_per_loop;$i++){
                         $current_item_id = $item_ids[($finished_account_index+$i)] ?? '';
                         if ($current_item_id){
-                            $current_loop_items[$current_item_id] = $rearranged_report_data[$current_item_id];
-                            $current_ending_item_ids[] = $current_item_id;
+                            $current_loop_items[$current_item_id] = $requirement_resource[$current_item_id];
+                            if (!$this->assistant->number->amount($process_data[$current_item_id]['starting_balance'])){
+                                $current_ending_item_ids[] = $current_item_id;
+                            }
+
                         }
                         else{
                             $loop_finish = 1;
                         }
 
                     }
+
                     if (!$loop_finish){
-                        foreach ($current_loop_items as $item_id => $data){
-                            $ending_balance = 0;
+                        foreach ($current_loop_items as $item_id => $branch_item_ids){
+                            $ending_balance = $process_data[$item_id]['ending_balance'];
 
-                            $current_branch_items = $branch_item_instance->get_stock_flow_branch_items_by_item_id($item_id);
+                            if (!$ending_balance){
 
-                            foreach ($current_branch_items as $branch_item){
-                                $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances(array($account['id']),$this->branch_ids,array($branch_item['branch_item_id']),$this->transaction_method,$ending_balance_date);
+                                foreach ($branch_item_ids as $branch_item_id){
+                                    $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances(array($account['id']),$this->branch_ids,array($branch_item_id),$this->transaction_method,$ending_balance_date);
 
-                                $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
-                                    "account_id" => $account['id']
-                                ));
-                                $ending_balance += $ending_balance_data['amount'] ?? 0;
+                                    $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
+                                        "account_id" => $account['id']
+                                    ));
 
+                                    $ending_balance += $ending_balance_data['amount'] ?? 0;
+
+                                }
                             }
+
 
 
                             $ending_balance = $this->assistant->number->amount($ending_balance,2);
@@ -246,11 +264,21 @@ class StockTransactionReport
                             $total_credit = 0;
 
 
-                            $filter_data = $array_instance->query_in_array($data['rows'],array(
-                                "account_id" => $account['id']
-                            ),true);
+                            $filter_data = array();
 
-                            $finished_account_index++;
+                            foreach ($branch_item_ids as $branch_item_id){
+                                $offset =  $process_data[$item_id]['other'][$branch_item_id]['offset'];
+                                $filter = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array( $account['id']),$this->branch_ids,array($branch_item_id),$this->transaction_method,$this->start_date,$this->end_date,array(),false,
+                                    $offset,
+                                    $this->limit);
+                                $filter_data = array_merge($filter_data,$filter);
+
+                            }
+
+                            if (!$filter_data){
+                                $finished_account_index++;
+                            }
+
 
                             array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                             foreach ($filter_data as $index => $item){
@@ -301,7 +329,7 @@ class StockTransactionReport
 
                             if ($filter_data){
                                 $arranged_data[] = array(
-                                    "account_name" => $data['name'],
+                                    "account_name" => $process_data[$item_id]['name'],
                                     "account_id" => $account['id'],
                                     "path" => "Under: ".$account['grand_parent_name']." > ".$account['parent_name'],
                                     "total_debit" => $this->assistant->number->amount($total_debit),
@@ -311,9 +339,28 @@ class StockTransactionReport
                                     "account_change" => $this->assistant->number->amount($account_change),
                                     "rows" => $filter_data,
                                     "stock_account" => 1,
-                                    "unit_name" => $data['unit_name'],
+                                    "unit_name" => $process_data[$item_id]['unit_name'],
                                 );
                             }
+
+                            $update_data = array();
+                            foreach ($requirement_resource[$item_id] as $branch_item_id){
+                                $update_data[$branch_item_id] = array(
+                                    "offset" => $process_data[$item_id]['other'][$branch_item_id]['offset'] + $this->limit
+                                );
+                            }
+
+                            $process_data[$item_id] = array(
+                                "other" => $update_data,
+                                "starting_balance" => $starting_balance,
+                                "ending_balance" => $ending_balance,
+                                "total_debit" => $total_debit,
+                                "total_credit" => $total_credit,
+                                "account_change" => $account_change,
+                                "name" => $process_data[$item_id]['name'],
+                                "unit_name" => $process_data[$item_id]['unit_name'],
+                            );
+
                         }
                     }
 
@@ -328,6 +375,7 @@ class StockTransactionReport
 
             $debugger->add_property('finished_account_index',$finished_account_index);
             $debugger->add_property('finish',$loop_finish);
+            $debugger->add_property("process_data",$process_data);
 
 
 
