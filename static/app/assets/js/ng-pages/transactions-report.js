@@ -220,7 +220,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             default_value:'Today'
                         });
 
-                        Models.scroll_finish(window,function () {
+                        Models.scroll_finish('.transaction-report',function () {
                             if (!$scope.request_pending && !$scope.finish){
                                 $scope.update_report(function () {},{
                                     finished_account_index:$scope.finished_account_index,

@@ -506,6 +506,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\ItemSize\\Model\\ItemSizeTrait' => __DIR__ . '/../..' . '/../app/item/size/model/ItemSize.php',
         'App\\ItemSize\\Model\\ItemSizeView' => __DIR__ . '/../..' . '/../app/item/size/model/ItemSize.php',
         'App\\Item\\Model\\Item' => __DIR__ . '/../..' . '/../app/item/model/Item.php',
+        'App\\Item\\Model\\ItemBasicView' => __DIR__ . '/../..' . '/../app/item/model/Item.php',
         'App\\Item\\Model\\ItemConfigView' => __DIR__ . '/../..' . '/../app/item/model/Item.php',
         'App\\Item\\Model\\ItemDataTableEnrolmentView' => __DIR__ . '/../..' . '/../app/item/model/Item.php',
         'App\\Item\\Model\\ItemDataTableView' => __DIR__ . '/../..' . '/../app/item/model/Item.php',

@@ -275,6 +275,7 @@ return array(
     'App\\ItemSize\\Model\\ItemSizeTrait' => $baseDir . '/../app/item/size/model/ItemSize.php',
     'App\\ItemSize\\Model\\ItemSizeView' => $baseDir . '/../app/item/size/model/ItemSize.php',
     'App\\Item\\Model\\Item' => $baseDir . '/../app/item/model/Item.php',
+    'App\\Item\\Model\\ItemBasicView' => $baseDir . '/../app/item/model/Item.php',
     'App\\Item\\Model\\ItemConfigView' => $baseDir . '/../app/item/model/Item.php',
     'App\\Item\\Model\\ItemDataTableEnrolmentView' => $baseDir . '/../app/item/model/Item.php',
     'App\\Item\\Model\\ItemDataTableView' => $baseDir . '/../app/item/model/Item.php',

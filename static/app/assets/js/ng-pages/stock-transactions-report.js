@@ -205,7 +205,7 @@ app.register.controller("stock_transactions_report",['$scope','$http','$rootScop
                                 default_value: 'Today'
                             });
 
-                            Models.scroll_finish(window,function () {
+                            Models.scroll_finish(".stock-transaction-report",function () {
                                 if (!$scope.request_pending && !$scope.finish){
                                     $scope.update_report(function () {},{
                                         finished_account_index:$scope.finished_account_index,
