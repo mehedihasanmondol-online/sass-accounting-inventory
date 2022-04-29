@@ -48,7 +48,7 @@ class AccountTestByRandomEntry
     public function execute(){
         $debugger = new Debugger();
 
-        $end_date = "01-01-2023";
+        $end_date = "2023-01-01";
         $start_date = date("Y-m-d");
         $first_profile = $this->first_profile();
         $first_device = $this->first_device();

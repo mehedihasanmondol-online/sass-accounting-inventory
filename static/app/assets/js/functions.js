@@ -4254,12 +4254,13 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
         end_date:end_date_of_month,
     });
 
+
     /// today shortcut
     date_options.push({
         label:'Last data',
         value:'Today',
-        start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
-        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
+        start_date:Number(moment(current_date).format('x')) <= Number(moment(default_options.start_date).format('x')) ? current_date : default_options.start_date ,
+        end_date:Number(moment(current_date).format('x')) >= Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
 
     });
 
@@ -4267,8 +4268,8 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
     date_options.push({
         label:'Custom',
         value:'Custom',
-        start_date:Number(moment(current_date).format('x')) < Number(moment(default_options.start_date).format('x')) ? current_date : default_options.end_date ,
-        end_date:Number(moment(current_date).format('x')) > Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
+        start_date:Number(moment(current_date).format('x')) <= Number(moment(default_options.start_date).format('x')) ? current_date : default_options.start_date ,
+        end_date:Number(moment(current_date).format('x')) >= Number(moment(default_options.end_date).format('x')) ? default_options.end_date : current_date ,
     });
 
     Models.custom_selectize(".date-shortcut-selectize",{

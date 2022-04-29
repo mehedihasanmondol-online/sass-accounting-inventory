@@ -85,6 +85,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
 
                     };
                     Models.request_sender($http,"get","ending_balance_dates",function (response) {
+                        console.log(response)
                         if (response.status) {
                             $scope.date_range_start_date = response.data.start_date;
                             $scope.date_range_end_date = response.data.end_date;
