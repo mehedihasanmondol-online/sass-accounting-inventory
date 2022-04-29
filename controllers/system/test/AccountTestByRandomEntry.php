@@ -66,30 +66,42 @@ class AccountTestByRandomEntry
                     $_REQUEST['quantity'] = array();
                     $_REQUEST['item_unit'] = array();
                     $branch_items = $this->branch_items($branch['branch_id']);
-                    $total_items = count($branch_items);
+//                    $total_items = count($branch_items);
+//
+//
+//                    $max_item = 5;
+//                    if ($total_items >= $max_item){
+//
+//                    }
+//                    else{
+//                        $max_item = $total_items;
+//                    }
+//
+//                    $i = 0;
+//                    while ( true){
+//                        $branch_item = $branch_items[rand(0,$total_items - 1)];
+//                        $_REQUEST['branch_item_id'][] = $branch_item['branch_item_id'];
+//                        $_REQUEST['rate'][] = rand(1000,99999);
+//                        $_REQUEST['quantity'][] = rand(1,1000);
+//                        $_REQUEST['item_unit'][] = $branch_item['default_unit_id'];
+//                        if ($i >=$max_item){
+//                            break;
+//                        }
+//                        $i++;
+//
+//                    }
 
 
-                    $max_item = 5;
-                    if ($total_items >= $max_item){
-
-                    }
-                    else{
-                        $max_item = $total_items;
-                    }
-
-                    $i = 0;
-                    while ( true){
-                        $branch_item = $branch_items[rand(0,$total_items - 1)];
+                    foreach ( $branch_items as $branch_item){
                         $_REQUEST['branch_item_id'][] = $branch_item['branch_item_id'];
                         $_REQUEST['rate'][] = rand(1000,99999);
                         $_REQUEST['quantity'][] = rand(1,1000);
                         $_REQUEST['item_unit'][] = $branch_item['default_unit_id'];
-                        if ($i >=$max_item){
-                            break;
-                        }
-                        $i++;
+
 
                     }
+
+
 
                     if ($_REQUEST['branch_item_id']){
                         $_REQUEST['document_type'] = 'invoice';

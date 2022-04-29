@@ -17,7 +17,7 @@ class TransactionReport
     public $branch_ids = array();
     public $transaction_method = '';
     public $settings;
-    public $limit = 500;
+    public $limit = 200;
 
 
     public function __construct($connection = null)
