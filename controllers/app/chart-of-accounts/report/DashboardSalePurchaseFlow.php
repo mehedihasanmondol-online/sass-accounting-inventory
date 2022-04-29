@@ -19,7 +19,7 @@ class DashboardSalePurchaseFlow
     public $branch_ids = array();
     public $source_ids = array();
     public $transaction_method = '';
-    public $limit = 10;
+    public $limit = 100;
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -108,13 +108,13 @@ class DashboardSalePurchaseFlow
                     if ($flow_type == "in"){
                         $overview[$flow_key][] = array(
                             "amount" => $this->assistant->number->amount($account['amount']),
-                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
                         );
                     }
                     else{
                         $overview[$flow_key][] = array(
                             "amount" => $this->assistant->number->amount($this->assistant->number->negative_number($account['amount'])),
-                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
                         );
                     }
 

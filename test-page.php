@@ -1,6 +1,5 @@
 <?php
-    var_dump(join(',',array()));
-    print_r(explode(',',join(',',array())));
+echo strtotime('2015-03-02 20:02:02');
 
 
 

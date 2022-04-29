@@ -113,11 +113,23 @@
                         "name" => 'Sale'
                     ));
                     if ($before_sale_data){
-                        $sale_purchase_data->data['inflow']['data'] = join(',',$array_instance->remove_empty_elements(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['inflow']['data']))));
+                        $sale_purchase_data->data['inflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['inflow']['data'])))));
                         $sale_purchase_data->data['inflow']['total'] += $before_sale_data['total'];
                     }
 
+
+                    $before_purchase_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Purchase'
+                    ));
+                    if ($before_purchase_data){
+                        $sale_purchase_data->data['outflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_purchase_data['data']),explode(',',$sale_purchase_data->data['outflow']['data'])))));
+                        $sale_purchase_data->data['outflow']['total'] += $before_purchase_data['total'];
+                    }
+                    
+
+
                 }
+
 
 
                 $debugger->data[] = $sale_purchase_data->data['inflow'];
@@ -130,6 +142,31 @@
 
             if (!$cash_flow_finish){
                 $cash_flow_data = (new DashboardCashFlow($assistant->crud->connection))->get_report($_REQUEST['cash_flow_offset'] ?? 0);
+
+                if ($before_data){
+                    $before_cash_in_flow_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Cash inflow'
+                    ));
+                    if ($before_cash_in_flow_data){
+                        $cash_flow_data->data['inflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_cash_in_flow_data['data']),explode(',',$cash_flow_data->data['inflow']['data'])))));
+                        $cash_flow_data->data['inflow']['total'] += $before_cash_in_flow_data['total'];
+                    }
+                    
+                    $before_cash_out_flow_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Cash outflow'
+                    ));
+                    if ($before_cash_out_flow_data){
+                        $cash_flow_data->data['outflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_cash_out_flow_data['data']),explode(',',$cash_flow_data->data['outflow']['data'])))));
+                        $cash_flow_data->data['outflow']['total'] += $before_cash_out_flow_data['total'];
+                    }
+                    
+
+
+                }
+
+
+
+
                 $debugger->data[] = $cash_flow_data->data['inflow'];
                 $debugger->data[] = $cash_flow_data->data['outflow'];
                 $debugger->add_property('cash_flow_offset',$cash_flow_data->offset);

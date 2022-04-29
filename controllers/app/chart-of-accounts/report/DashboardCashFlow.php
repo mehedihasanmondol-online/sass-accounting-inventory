@@ -110,13 +110,13 @@ class DashboardCashFlow
                     if ($flow_type == "in"){
                         $overview['in_flow_data'][] = array(
                             "amount" => $this->assistant->number->amount($account['amount']),
-                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
                         );
                     }
                     else{
                         $overview['out_flow_data'][] = array(
                             "amount" => $this->assistant->number->amount($account['amount']),
-                            "date" => $this->assistant->time->text_date_time("H",$account['time']),
+                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
                         );
                     }
 
