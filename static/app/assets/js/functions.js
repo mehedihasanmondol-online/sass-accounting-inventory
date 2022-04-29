@@ -2258,7 +2258,7 @@ Models.scroll_finish = function (dependency_or_element=window,call_back,window_s
     if (window_scroll){
         $(window).on("scroll",function(e){
             if ($(dependency_or_element).length){
-                if($(window).scrollTop() + $(window).height() + 5 >= $(document).height()) {
+                if($(window).scrollTop() + $(window).height() + 2 >= $(document).height()) {
                     call_back();
                 }
 

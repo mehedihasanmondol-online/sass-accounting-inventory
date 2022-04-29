@@ -190,25 +190,3 @@
 </script>
 
 
-<script type="report-row-template" id="report-row-template">
-    {{#each this.items}}
-        {{#each rows}}
-        <tr>
-            <td>{{time}}</td>
-            <td>
-
-                <a href="{{document_type}}/{{document_type_option}}/{{document_id}}" target="_blank"><span class="uk-text-bold">{{description}}</span> <i class="material-icons">call_made</i> </a>
-
-            </td>
-            <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../../currency}}  {{/ifCond}}</td>
-            <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../../currency}} {{/ifCond}}</td>
-            <td class="uk-text-right line-amount"> {{line_balance}} {{../../currency}}</td>
-
-        </tr>
-        {{/each}}
-    {{/each}}
-
-
-</script>
-
-

@@ -13,10 +13,13 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
         Models.script_load("static/app/assets/js/ng-functions/account_report.js",function () {
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
+                    $scope.request_pending = 0;
                     $scope.update_report = function(call_back = function () {},default_data = {},render=true){
                         if (render){
                             $scope.report_switch = 0;
+                            $(".report-view-table tbody").empty();
                         }
+                        $scope.request_pending = 1;
 
                         let other = {
                             form_name:".report-form"
@@ -28,43 +31,38 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                         other.data = required_data;
                         Models.request_sender($http,"get","transactions_report",function (response) {
                             // console.log(response);
+                            $scope.request_pending = 0;
                             if (response.status){
                                 $scope.finished_account_index = response.finished_account_index;
-                                $scope.process_data = response.process_data;
                                 if (render){
                                     $scope.report_data = response.data;
                                     $scope.report_info = response.report_info;
                                     $scope.print_time = response.print_time;
 
 
-                                    let template = $(".report-template").html();
-                                    if (template !== undefined){
-                                        let data = {
-                                            currency:$rootScope.currency,
-                                            items:response.data
-                                        };
-                                        let output = Models.compiler(template,data);
-                                        $(".report-view-table tbody").html(output);
 
-                                    }
                                 }
 
+                                let template = $(".report-template").html();
+                                if (template !== undefined && response.data.length){
+                                    let data = {
+                                        currency:$rootScope.currency,
+                                        items:response.data
+                                    };
+                                    let output = Models.compiler(template,data);
+                                    $(".report-view-table tbody").append(output);
+
+                                }
+
+
                             }
+
                             if (render){
                                 $scope.report_switch = 1;
                                 $timeout(function () {
                                     let report_view_type = $(".report-view-type button.uk-active").attr("data-type");
                                     $("."+report_view_type).removeClass("uk-hidden");
                                 });
-                            }
-                            else{
-                                let template = $("#report-row-template").html() || '';
-                                let data = {
-                                    currency:$rootScope.currency,
-                                    items:response.data
-                                };
-                                let output = Models.compiler(template,data);
-                                $(".report-view-table tbody tr:nth-last-of-type(4)").after(output);
                             }
 
                             call_back();
@@ -218,20 +216,25 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             end_date:response.data.end_date,
                             default_value:'Today'
                         });
+
+                        Models.scroll_finish(window,function () {
+                            if (!$scope.request_pending){
+                                $scope.update_report(function () {},{
+                                    finished_account_index:$scope.finished_account_index,
+                                    new_request:0,
+
+                                },false)
+                            }
+
+
+
+                        });
+
                         Models.init_requirement();
 
                     });
-                    Models.scroll_finish(window,function () {
-                        // console.log('scrol')
-                        $scope.update_report(function () {},{
-                            finished_account_index:$scope.finished_account_index,
-                            new_request:0,
-                            process_data:JSON.stringify($scope.process_data),
-
-                        },false)
 
 
-                    })
 
 
 

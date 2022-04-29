@@ -124,15 +124,8 @@ class TransactionReport
                 $document_type_options = array_merge($document_type_options,$document_type['options']);
             }
 
-            $new_request = $_REQUEST['new_request'] ?? 1 ;
-
             $account_per_loop = 1;
             $finished_account_index = $_REQUEST['finished_account_index'] ??  0;
-            $process_data = array();
-
-            if (!$new_request){
-                $process_data = json_decode($_REQUEST['process_data'],true);
-            }
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
@@ -148,32 +141,18 @@ class TransactionReport
             $assets_names = $account_alternate_name_instance->assets_names;
             $expense_names =$account_alternate_name_instance->expense_names;
 
-            if (!$process_data){
-                foreach ($account_heads_by_parent as $account){
-                    $process_data[$account['id']] = array(
-                        "offset" => 0,
-                        "ending_balance" => 0,
-                        "starting_balance" => 0,
-                        "total_debit" => 0,
-                        "total_credit" => 0,
-                        "account_change" => 0,
-                    );
-                }
-            }
+
 
             while (!$arranged_data){
                 $current_loop_accounts = array();
                 $current_ending_account_ids = array();
-
-
                 $loop_finish = 0;
+
                 for ($i=0;$i<$account_per_loop;$i++){
                     $current_account = $account_heads_by_parent[($finished_account_index+$i)] ?? array();
                     if ($current_account){
                         $current_loop_accounts[] = $current_account;
-                        if (!$this->assistant->number->amount($process_data[$current_account['id']]['starting_balance'])){
-                            $current_ending_account_ids[] = $current_account['id'];
-                        }
+                        $current_ending_account_ids[] = $current_account['id'];
                     }
                     else{
                         $loop_finish = 1;
@@ -181,123 +160,103 @@ class TransactionReport
 
                 }
 
-                $last_ending_balances = array();
-                if ($current_ending_account_ids){
+                if (!$loop_finish){
                     $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
 
-                }
+                    foreach ($current_loop_accounts as $account){
 
+                        $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
+                            "account_id" => $account['id']
+                        ));
 
-                foreach ($current_loop_accounts as $account){
+                        $ending_balance = $ending_balance_data['amount'] ?? 0;
 
-                    $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
-                        "account_id" => $account['id']
-                    ));
+                        $ending_balance = $this->assistant->number->amount($ending_balance);
+                        $starting_balance = $ending_balance;
 
-                    $ending_balance = $ending_balance_data['amount'] ?? 0;
+                        $account_change = 0;
 
-                    if (!$ending_balance_data){
-                        $ending_balance = $process_data[$account['id']]['ending_balance'];
-                    }
-                    $ending_balance = $this->assistant->number->amount($ending_balance);
-                    $starting_balance = $ending_balance;
-
-                    $account_change = 0;
-
-                    $total_debit = 0;
-                    $total_credit = 0;
+                        $total_debit = 0;
+                        $total_credit = 0;
 
 
 
-                    $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,
-                        $process_data[$account['id']]['offset'],
-                        $this->limit);
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
 
-                    if (!$filter_data){
                         $finished_account_index++;
-                    }
 
-                    array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
-                    foreach ($filter_data as $index => $item){
-                        $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
-                        $document_type = $array_instance->filter_in_array($document_types,array('id' => $item['document_type']),false);
-                        $filter_data[$index]['document_type'] = $document_type['label'] ?? '';
+                        array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
+                        foreach ($filter_data as $index => $item){
+                            $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
+                            $document_type = $array_instance->filter_in_array($document_types,array('id' => $item['document_type']),false);
+                            $filter_data[$index]['document_type'] = $document_type['label'] ?? '';
 
-                        $document_type_option = $array_instance->query_in_array($document_type_options,array('id' => $item['document_type_option']));
-                        $filter_data[$index]['document_type_option'] = $document_type_option['label'] ?? '';
+                            $document_type_option = $array_instance->query_in_array($document_type_options,array('id' => $item['document_type_option']));
+                            $filter_data[$index]['document_type_option'] = $document_type_option['label'] ?? '';
 
-                        $item['amount'] = $this->assistant->number->amount($item['amount']);
+                            $item['amount'] = $this->assistant->number->amount($item['amount']);
 
-                        if (
-                            strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
-                            strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
-                        ){
-                            if ($item['transaction_type'] == "debit"){
-                                $ending_balance += $item['amount'];
-                                $total_debit += $item['amount'];
-                                $account_change += $item['amount'];
+                            if (
+                                strlen($array_instance->index_number_in_list($assets_names,strtolower($account['grand_parent_name']))) or
+                                strlen($array_instance->index_number_in_list($expense_names,strtolower($account['grand_parent_name'])))
+                            ){
+                                if ($item['transaction_type'] == "debit"){
+                                    $ending_balance += $item['amount'];
+                                    $total_debit += $item['amount'];
+                                    $account_change += $item['amount'];
+                                }
+                                else{
+                                    $ending_balance -= $item['amount'];
+                                    $account_change -= $item['amount'];
+                                    $total_credit += $item['amount'];
+                                }
                             }
                             else{
-                                $ending_balance -= $item['amount'];
-                                $account_change -= $item['amount'];
-                                $total_credit += $item['amount'];
+                                if ($item['transaction_type'] == "credit"){
+                                    $ending_balance += $item['amount'];
+                                    $account_change += $item['amount'];
+                                    $total_credit += $item['amount'];
+                                }
+                                else{
+                                    $ending_balance -= $item['amount'];
+                                    $account_change -= $item['amount'];
+                                    $total_debit += $item['amount'];
+                                }
                             }
+
+
+                            $filter_data[$index]['line_balance'] = $this->assistant->number->amount($ending_balance);
+
+                            $filter_data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+
+
                         }
-                        else{
-                            if ($item['transaction_type'] == "credit"){
-                                $ending_balance += $item['amount'];
-                                $account_change += $item['amount'];
-                                $total_credit += $item['amount'];
-                            }
-                            else{
-                                $ending_balance -= $item['amount'];
-                                $account_change -= $item['amount'];
-                                $total_debit += $item['amount'];
-                            }
+
+                        if ($filter_data){
+                            $arranged_data[] = array(
+                                "account_name" => $account['name'],
+                                "account_id" => $account['id'],
+                                "path" => "Under: ".$account['grand_parent_name']." > ".$account['parent_name'],
+                                "total_debit" => $this->assistant->number->amount($total_debit),
+                                "total_credit" => $this->assistant->number->amount($total_credit),
+                                "ending_balance" => $this->assistant->number->amount($ending_balance),
+                                "starting_balance" => $starting_balance,
+                                "account_change" => $this->assistant->number->amount($account_change),
+                                "rows" => $filter_data,
+                            );
                         }
-
-
-                        $filter_data[$index]['line_balance'] = $this->assistant->number->amount($ending_balance);
-
-                        $filter_data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
 
 
                     }
-
-                    if ($filter_data){
-                        $arranged_data[] = array(
-                            "account_name" => $account['name'],
-                            "account_id" => $account['id'],
-                            "path" => "Under: ".$account['grand_parent_name']." > ".$account['parent_name'],
-                            "total_debit" => $this->assistant->number->amount($total_debit),
-                            "total_credit" => $this->assistant->number->amount($total_credit),
-                            "ending_balance" => $this->assistant->number->amount($ending_balance),
-                            "starting_balance" => $starting_balance,
-                            "account_change" => $this->assistant->number->amount($account_change),
-                            "rows" => $filter_data,
-                        );
-                    }
-
-
-                    $process_data[$account['id']] = array(
-                        "starting_balance" => $starting_balance,
-                        "ending_balance" => $ending_balance,
-                        "total_debit" => $total_debit,
-                        "total_credit" => $total_credit,
-                        "account_change" => $account_change,
-                        "offset" => $process_data[$account['id']]['offset'] + $this->limit,
-                    );
                 }
 
-                if ($loop_finish){
+                else{
                     break;
                 }
+
             }
 
 
-
-
-            $debugger->add_property("process_data",$process_data);
             $debugger->add_property('finished_account_index',$finished_account_index);
 
             $string_instance = new StringAction();
