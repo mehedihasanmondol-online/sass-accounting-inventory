@@ -309,6 +309,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'App\\Accounts\\Model\\AccountsDocumentView' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
         'App\\Accounts\\Model\\AccountsListView' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
         'App\\Accounts\\Model\\AccountsReportView' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
+        'App\\Accounts\\Model\\AccountsReportViewWithNameDescription' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
         'App\\Accounts\\Model\\AccountsSchema' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
         'App\\Accounts\\Model\\AccountsSourceIdView' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
         'App\\Accounts\\Model\\AccountsTrait' => __DIR__ . '/../..' . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',

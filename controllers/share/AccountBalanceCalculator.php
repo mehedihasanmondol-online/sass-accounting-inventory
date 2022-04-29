@@ -26,7 +26,7 @@ class AccountBalanceCalculator
 
     }
 
-    public function calculate($starting_balance,$entries,$data_generate=false){
+    public function calculate($starting_balance,$entries,$data_generate=false,$primary_account_name=""){
 
         $result = array(
             "starting" => $starting_balance,
@@ -39,8 +39,8 @@ class AccountBalanceCalculator
 
         foreach ($entries as $index => $item){
             if (
-                strlen($this->array_instance->index_number_in_list($this->assets_names,strtolower($item['primary_account_name']))) or
-                strlen($this->array_instance->index_number_in_list($this->expense_names,strtolower($item['primary_account_name'])))
+                strlen($this->array_instance->index_number_in_list($this->assets_names,strtolower($item['primary_account_name'] ?? $primary_account_name))) or
+                strlen($this->array_instance->index_number_in_list($this->expense_names,strtolower($item['primary_account_name'] ?? $primary_account_name)))
             ){
                 if ($item['transaction_type'] == "debit"){
                     $result['ending'] += $item['amount'];

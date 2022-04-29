@@ -62,7 +62,7 @@ class DashboardCashFlow
                 $this->branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
             }
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,0,0,true);
 
             foreach ($reports_data as $account){
 

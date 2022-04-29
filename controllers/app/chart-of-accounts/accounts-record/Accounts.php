@@ -66,9 +66,16 @@ class Accounts
     }
 
 
-    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false,$skip=0,$limit=0){
+    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false,$skip=0,$limit=0,$with_name_description=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
-        $sql = "
+        $join_sql = "";
+        if ($with_name_description){
+            $join_sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
+                left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
+                left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
+                ";
+        }
+        $sql = " $join_sql
                 left join documents on documents.document_id = accounts.document_id 
                 
                 where accounts.id > :initial
@@ -76,8 +83,12 @@ class Accounts
 
         if ($source_id_view){
             $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
-            $sql = " where accounts.id > :initial ";
         }
+        if ($with_name_description){
+            $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportViewWithNameDescription());
+
+        }
+
 
         $sql_data = array(
             ":initial" => 0,

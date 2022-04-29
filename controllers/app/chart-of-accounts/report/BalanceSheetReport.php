@@ -302,7 +302,7 @@ class BalanceSheetReport
 
 
 
-                        $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
+                        $calculate = $account_balance_calculator->calculate($account_total,$filter_data,false,$account_info['grand_parent_name'] );
                         $account_total = $this->assistant->number->amount($calculate['ending']);
 
 
@@ -330,6 +330,9 @@ class BalanceSheetReport
                     $filter_last_data = $array_instance->query_in_array($start_date_ending_balances,array(
                         "account_id" => $equation_item['id']
                     ));
+                    $account_info = $array_instance->query_in_array($account_types_data,array(
+                        "id" => $equation_item['id']
+                    ));
 
                     $last_amount = $filter_last_data['amount'] ?? 0;
 
@@ -339,7 +342,7 @@ class BalanceSheetReport
                     $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($equation_item['id']),$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
 
 
-                    $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
+                    $calculate = $account_balance_calculator->calculate($account_total,$filter_data,false,$account_info['grand_parent_name']);
                     $account_total = $this->assistant->number->amount($calculate['ending']);
 
                     $equation_data[$key]['amount'] = $account_total;
