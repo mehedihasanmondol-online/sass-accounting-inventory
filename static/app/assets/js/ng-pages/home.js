@@ -13,56 +13,93 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                 else{
                     let page_permission = Models.permission_of_part("dashboard",$rootScope);
                     if (page_permission){
-                        Models.request_sender($http,"get","dashboard_data",function (respopnse) {
-                            $scope.loading = false;
-                            if (respopnse.status){
-                                $scope.load_status = 1;
-                                $timeout(function () {
+                        $scope.dash_board_request_pending = 1;
+                        $scope.finish = 0;
+                        $scope.assign = 0;
 
-                                    let peity_chart = Models.peity_charts_init();
-                                    let card_template = $(".info-card").html();
+                        $scope.process_data = {};
 
-                                    if (card_template !== undefined){
-                                        let template_output = Models.compiler(card_template,respopnse.data);
-                                        $(".top-cards").html(template_output);
-                                        altair_helpers.hierarchical_show();
-                                        peity_chart.init();
-                                    }
+                        let peity_chart = Models.peity_charts_init();
+
+                        $scope.load_dashboard = function(other_data={},call_back=function () {}){
+                            Models.request_sender($http,"get","dashboard_data",function (response) {
 
 
-                                });
+                                $scope.loading = false;
+                                $scope.dash_board_request_pending = 0;
+                                call_back(response);
+                                if (response.status){
+                                    $scope.sale_purchase_offset = response.sale_purchase_offset;
+                                    $scope.cash_flow_offset = response.cash_flow_offset;
+                                    $scope.sale_purchase_finish = response.sale_purchase_finish;
+                                    $scope.cash_flow_finish = response.cash_flow_finish;
 
-                            }
-                            else{
-                                $scope.load_status = 2;
-                            }
-                        });
+                                    $scope.load_status = 1;
 
-                        let card_load_interval = setInterval(function () {
-                            Models.request_sender($http,"get","dashboard_data",function (respopnse) {
-                                if (respopnse.status){
+                                    response.data.forEach(function (item) {
+                                        $scope.process_data[item.name] = {
+                                            data:item.data,
+                                            total:item.total
+                                        };
+                                    });
+
                                     $timeout(function () {
-                                        let peity_chart = Models.peity_charts_init();
-                                        let card_template = $(".info-card").html();
 
-                                        if (card_template !== undefined){
-                                            let template_output = Models.compiler(card_template,respopnse.data);
-                                            $(".top-cards").html(template_output);
-                                            altair_helpers.hierarchical_show();
-                                            peity_chart.init();
+
+
+                                        if (!$scope.assign){
+                                            let card_template = $(".info-card").html();
+                                            if (card_template !== undefined){
+                                                let template_output = Models.compiler(card_template,response.data);
+                                                console.log(response.data);
+                                                $(".top-cards").html(template_output);
+                                                altair_helpers.hierarchical_show();
+                                                peity_chart.init();
+                                            }
+                                            $scope.assign = 1;
                                         }
+                                        else{
+
+                                            for (let name in $scope.process_data){
+                                                $("#"+name).find(".peity_data").text($scope.process_data[name].data);
+                                                $("#"+name).find(".countUpMe").text($scope.process_data[name].total);
+                                            }
+
+                                            peity_chart.init();
+                                            console.log($scope.process_data);
+                                        }
+
 
 
                                     });
 
-                                }
-                            });
-                        },10000);
 
-                        Models.intervals.push({
-                            key:"dashboard_cards",
-                            id:card_load_interval
-                        });
+                                    if ($scope.sale_purchase_finish && $scope.cash_flow_finish){
+                                        $scope.finish = 1;
+                                    }
+                                    else{
+                                        $scope.load_dashboard({
+                                            sale_purchase_offset:response.sale_purchase_offset,
+                                            cash_flow_offset:response.cash_flow_offset,
+                                            sale_purchase_finish:response.sale_purchase_finish,
+                                            cash_flow_finish:response.cash_flow_finish,
+                                            before_data:JSON.stringify(response.data),
+                                        });
+                                    }
+
+
+                                }
+                                else{
+                                    $scope.load_status = 2;
+                                }
+                            },[],{
+                                data:other_data
+                            });
+                        };
+
+                        $scope.load_dashboard();
+
+
 
 
 

@@ -89,16 +89,53 @@
             $assistant = new CommonAssistant();
             $debugger->data = array();
 
-//            $debugger->data[] = (new Sale($assistant->crud->connection))->dashboard_card();
-//            $debugger->data[] = (new Purchase($assistant->crud->connection))->dashboard_card();
 
-            $cash_flow_data = (new DashboardSalePurchaseFlow($assistant->crud->connection))->get_report();
-            $debugger->data[] = $cash_flow_data->data['inflow'];
-            $debugger->data[] = $cash_flow_data->data['outflow'];
+            $sale_purchase_finish = $_REQUEST['sale_purchase_finish'] ?? 0;
+            $cash_flow_finish = $_REQUEST['cash_flow_finish'] ?? 0;
+            $before_data = $_REQUEST['before_data'] ?? '';
+            if ($before_data){
+                $before_data = json_decode($before_data,true);
+            }
 
-            $cash_flow_data = (new DashboardCashFlow($assistant->crud->connection))->get_report();
-            $debugger->data[] = $cash_flow_data->data['inflow'];
-            $debugger->data[] = $cash_flow_data->data['outflow'];
+            $debugger->add_property('sale_purchase_offset',0);
+            $debugger->add_property('sale_purchase_finish',0);
+
+            $debugger->add_property('cash_flow_offset',0);
+            $debugger->add_property('cash_flow_finish',0);
+
+            $array_instance = new ArrayAction();
+
+            if (!$sale_purchase_finish){
+                $sale_purchase_data = (new DashboardSalePurchaseFlow($assistant->crud->connection))->get_report($_REQUEST['sale_purchase_offset'] ?? 0);
+
+                if ($before_data){
+                    $before_sale_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Sale'
+                    ));
+                    if ($before_sale_data){
+                        $sale_purchase_data->data['inflow']['data'] = join(',',$array_instance->remove_empty_elements(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['inflow']['data']))));
+                        $sale_purchase_data->data['inflow']['total'] += $before_sale_data['total'];
+                    }
+
+                }
+
+
+                $debugger->data[] = $sale_purchase_data->data['inflow'];
+                $debugger->data[] = $sale_purchase_data->data['outflow'];
+
+                $debugger->add_property('sale_purchase_offset',$sale_purchase_data->offset);
+                $debugger->add_property('sale_purchase_finish',$sale_purchase_data->finish);
+            }
+
+
+            if (!$cash_flow_finish){
+                $cash_flow_data = (new DashboardCashFlow($assistant->crud->connection))->get_report($_REQUEST['cash_flow_offset'] ?? 0);
+                $debugger->data[] = $cash_flow_data->data['inflow'];
+                $debugger->data[] = $cash_flow_data->data['outflow'];
+                $debugger->add_property('cash_flow_offset',$cash_flow_data->offset);
+                $debugger->add_property('cash_flow_finish',$cash_flow_data->finish);
+            }
+
 
             $debugger->status = 1;
 

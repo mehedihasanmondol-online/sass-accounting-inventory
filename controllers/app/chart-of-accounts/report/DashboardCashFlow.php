@@ -18,6 +18,8 @@ class DashboardCashFlow
     public $branch_ids = array();
     public $source_ids = array();
     public $transaction_method = '';
+    public $limit = 100;
+
     public function __construct($connection = null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -29,7 +31,7 @@ class DashboardCashFlow
 
     }
 
-    public function get_report(){
+    public function get_report($offset=0){
         $debugger = new Debugger();
 
         $array_instance = new ArrayAction();
@@ -62,7 +64,14 @@ class DashboardCashFlow
                 $this->branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
             }
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,0,0,true);
+            $finish = 0;
+
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,$offset,$this->limit,true);
+
+            if (!$reports_data){
+                $finish = 1;
+            }
+            $offset += $this->limit;
 
             foreach ($reports_data as $account){
 
@@ -125,6 +134,8 @@ class DashboardCashFlow
             $report_data = $report_instance->make_peity_visitor_data($overview['out_flow_data']);
             $card_data['outflow'] = (new DashboardCardMeta("Cash outflow",$report_data->data,$report_data->total))->get_meta();
 
+            $debugger->add_property('offset',$offset);
+            $debugger->add_property('finish',$finish);
 
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());

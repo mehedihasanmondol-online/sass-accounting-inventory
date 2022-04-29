@@ -38,10 +38,9 @@ class ReportAction
             $total += $line_total;
         }
 
-        if ($rows_data){
-            $debugger->add_property('total',$total);
-            $debugger->data = join(",",$order_data);
-        }
+
+        $debugger->add_property('total',$total);
+        $debugger->data = join(",",$order_data);
 
         $debugger->status = 1;
 

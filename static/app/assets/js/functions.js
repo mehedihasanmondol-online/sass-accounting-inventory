@@ -4410,30 +4410,37 @@ Models.peity_charts_init = function () {
                 });
             });
         },
+        load:function(){
+            $(".peity_orders").peity("donut", {
+                height: 24,
+                width: 24,
+                fill: ["#8bc34a", "#eee"]
+            });
+            $('.countUpMe').each(function () {
+                var target = this,
+                    countTo = $(target).text();
+                theAnimation = new CountUp(target, 0, countTo, 0, 2);
+                theAnimation.start();
+            });
+            $(".peity_visitors").peity("bar", {
+                height: 28,
+                width: 48,
+                fill: ["#d84315"],
+                padding: 0.2
+            });
+
+
+        },
         init:function (options) {
+            let instance = this;
             let default_options = {
                 element:"#gantt_chart",
 
             };
             this.script_load(function () {
                 Object.assign(default_options,options);
-                $(".peity_orders").peity("donut", {
-                    height: 24,
-                    width: 24,
-                    fill: ["#8bc34a", "#eee"]
-                });
-                $('.countUpMe').each(function () {
-                    var target = this,
-                        countTo = $(target).text();
-                    theAnimation = new CountUp(target, 0, countTo, 0, 2);
-                    theAnimation.start();
-                });
-                $(".peity_visitors").peity("bar", {
-                    height: 28,
-                    width: 48,
-                    fill: ["#d84315"],
-                    padding: 0.2
-                });
+                instance.load();
+
 
             });
             return default_options;
