@@ -66,7 +66,7 @@ class Accounts
     }
 
 
-    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array()){
+    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
                 left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
@@ -75,6 +75,12 @@ class Accounts
                 
                 where accounts.id > :initial
                 ";
+
+        if ($source_id_view){
+            $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
+            $sql = " where accounts.id > :initial ";
+        }
+
         $sql_data = array(
             ":initial" => 0,
         );

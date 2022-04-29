@@ -141,7 +141,7 @@ class StockTransactionReport
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),true);
 
             $branch_item_ids = array();
             foreach ($reports_data as $entry){
@@ -157,9 +157,7 @@ class StockTransactionReport
             $rearranged_report_data = array();
             foreach ($branch_items as $item){
 
-                $filter = $array_instance->query_in_array($reports_data,array(
-                    "source_id" => $item['branch_item_id']
-                ),true);
+                $filter = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,array($item['branch_item_id']),$this->transaction_method,$this->start_date,$this->end_date,array());
 
                 if (isset($rearranged_report_data[$item['item_id']])){
                     $rearranged_report_data[$item['item_id']] = array(

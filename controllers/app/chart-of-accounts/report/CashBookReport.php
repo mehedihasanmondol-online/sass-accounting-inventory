@@ -145,7 +145,6 @@ class CashBookReport
 
             $account_heads_by_parent = (new AccountHead($this->assistant->crud->connection))->get_selected_accounts_heads_with_parent_info($this->account_ids);
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
 
 
             $ending_balance_date = $this->assistant->time->next_time(-1,0,0,'Y-m-d',$this->start_date." 00:00:00");
@@ -203,9 +202,8 @@ class CashBookReport
                 $total_credit = 0;
 
 
-                $filter_data = $array_instance->query_in_array($reports_data,array(
-                    "account_id" => $account['id']
-                ),true);
+                $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+
                 array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                 foreach ($filter_data as $index => $item){
                     $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);

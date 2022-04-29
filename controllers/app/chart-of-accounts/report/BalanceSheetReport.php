@@ -274,7 +274,6 @@ class BalanceSheetReport
 
             }
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
             $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->start_date);
@@ -299,9 +298,8 @@ class BalanceSheetReport
                         $account_total = $this->assistant->number->amount($last_amount);
 
                         /// last date data calculate
-                        $filter_data = $array_instance->query_in_array($reports_data,array(
-                            "account_id" => $account_id
-                        ),true);
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account_id),$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
+
 
 
                         $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
@@ -338,9 +336,8 @@ class BalanceSheetReport
                     $account_total = $this->assistant->number->amount($last_amount);
 
                     /// last date data calculate
-                    $filter_data = $array_instance->query_in_array($reports_data,array(
-                        "account_id" => $equation_item['id']
-                    ),true);
+                    $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($equation_item['id']),$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
+
 
                     $calculate = $account_balance_calculator->calculate($account_total,$filter_data);
                     $account_total = $this->assistant->number->amount($calculate['ending']);
