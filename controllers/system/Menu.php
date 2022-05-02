@@ -1231,7 +1231,7 @@ class Menu
             ),
             array(
                 "id" => 123,
-                "menu_name" => "Delete",
+                "menu_name" => "Delete report",
                 "parent_id" => 190,
                 "link" => "delete-report",
                 "icon" => "<i class='material-icons'>timeline</i>",

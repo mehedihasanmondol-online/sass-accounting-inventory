@@ -213,9 +213,7 @@ section.stickyHeaderBag:hover {
 	height: 130px;
 	border-bottom: 1px solid rgba(0,0,0,.12);
 	margin-bottom: 20px;
-	background-image: url(../img/sidebar_head_bg.png);
-	background-repeat: no-repeat;
-	background-position: -20px -124px;
+	background: transparent;
 }
 .sidebar_logo img {
 	width: 200px;

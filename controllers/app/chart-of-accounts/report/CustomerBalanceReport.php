@@ -130,7 +130,7 @@ class CustomerBalanceReport
 
             $total_due = 0;
             $total_advance = 0;
-            $net_balance = 0;
+
             foreach ($debugger->data as $index => $item){
                 $item['balance'] = $this->assistant->number->amount($item['balance']);
                 if ($item['balance'] > 0){
@@ -139,11 +139,11 @@ class CustomerBalanceReport
                 elseif ($item['balance'] < 0){
                     $total_due += abs($item['balance']);
                 }
-
-                $net_balance += $item['balance'];
-
                 $debugger->data[$index]['balance'] = $item['balance'];
             }
+
+            $net_balance = $total_due - $total_advance;
+
             $debugger->add_property("equation",array(
                 "total_due" => $total_due,
                 "total_advance" => $total_advance,
