@@ -2,7 +2,7 @@
 app.register.controller("stock_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
-    $scope.page_title = "Inventory";
+    $scope.page_title = "Inventory report";
     let visible_columns = [];
 
     let loaded = 0;
@@ -110,7 +110,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                             if (response.status){
                                 Models.file_downloader($http,response,function () {
 
-                                })
+                                });
                             }
                         },[true],other);
 
@@ -181,6 +181,28 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
                     Models.item_finder($http,$rootScope,{
                         key_name:"only_item",
+                    });
+
+                    Models.custom_selectize(".active_status",{
+                        options:[
+                            {
+                                label:"Active",
+                                value:"1"
+                            },
+                            {
+                                label:"All",
+                                value:"2"
+                            },
+                            {
+                                label:"Inactive",
+                                value:"0"
+                            },
+
+
+                        ],
+                        onInitialize:function () {
+                            this.setValue(1)
+                        }
                     });
 
 

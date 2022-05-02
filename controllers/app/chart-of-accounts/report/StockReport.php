@@ -18,6 +18,7 @@ class StockReport
     public $category = '';
     public $inventory_type = '';
     public $size = '';
+    public $active_status = 1;
 
     public function __construct($connection = null)
     {
@@ -55,6 +56,7 @@ class StockReport
         $this->category = $_REQUEST['category'] ?? $this->category;
         $this->size = $_REQUEST['size'] ?? $this->size;
         $this->inventory_type = $_REQUEST['inventory_type'] ?? $this->inventory_type;
+        $this->active_status = $_REQUEST['active_status'] ?? $this->active_status;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -126,6 +128,7 @@ class StockReport
                 "brand" => $this->brand,
                 "size" => $this->size,
                 "inventory_type" => $this->inventory_type,
+                "active_status" => $this->active_status,
             ))->data;
 
 

@@ -566,6 +566,7 @@ class Item
         $brand = $requirement['brand'] ?? '';
         $size = $requirement['size'] ?? '';
         $inventory_type = $requirement['inventory_type'] ?? '';
+        $active_status = $requirement['active_status'] ?? 1;
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }
@@ -592,6 +593,8 @@ class Item
         combined_additional_stocks.size_id = branch_item_sizes.item_size_id and 
         combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
         ";
+
+
 
 
 
@@ -623,12 +626,11 @@ class Item
         
         
         
-         where items.active = :active and branch_items.active = :assign_active 
+         where branch_items.active = :assign_active 
         ";
 
 
         $sql_data = array(
-            ":active" => 1,
             ":assign_active" => 1,
         );
 
@@ -637,7 +639,7 @@ class Item
             $sql .= " and items.item_id in($join_item_ids) ";
         }
 
-//        echo $branch_id;
+
         if ($branch_id){
             $sql .= " and branch_items.branch_id = :branch_id ";
             $sql_data[':branch_id'] = $branch_id;
@@ -664,6 +666,15 @@ class Item
         if ($inventory_type){
             $sql .= " and item_inventory_types.inventory_type_id = :inventory_type_id ";
             $sql_data[':inventory_type_id'] = $inventory_type;
+        }
+
+        if ($active_status == 2){
+            $sql .= " and items.active != :active";
+            $sql_data[':active'] = 2;
+        }
+        else{
+            $sql .= " and items.active = :active";
+            $sql_data[':active'] = $active_status;
         }
 
 
