@@ -21,6 +21,7 @@ class SaleReport
     public $group_id = "";
     public $size_id = "";
     public $inventory_type_id = "";
+    public $brand_id = "";
 
     public function __construct($connection = null)
     {
@@ -63,6 +64,7 @@ class SaleReport
         $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
         $this->size_id = $_REQUEST['size'] ?? $this->size_id;
         $this->inventory_type_id = $_REQUEST['inventory_type'] ?? $this->inventory_type_id;
+        $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -160,6 +162,7 @@ class SaleReport
                 "category_id" => $this->category_id,
                 "size_id" => $this->size_id,
                 "inventory_type_id" => $this->inventory_type_id,
+                "brand_id" => $this->brand_id,
             ));
 
 

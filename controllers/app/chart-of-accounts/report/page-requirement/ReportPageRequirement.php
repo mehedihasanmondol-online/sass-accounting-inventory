@@ -34,7 +34,7 @@ class ReportPageRequirement
         $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
 
         $account_id = $accounts_mask_instance->get_mask_account_id('sales_tax',$get_mask_list);
-        $branch_id = "all";
+        $branch_id = $this->assistant->client->logged_branch_id();
         $user_id = "all";
         $transaction_type = "accural";
         $start_date = date("Y-m-d");

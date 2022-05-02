@@ -126,7 +126,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                                 value:"all",
                             });
 
-                            instance.setValue('all','silent');
+                            instance.setValue(Models.logged_branch_id($rootScope));
                             $scope.update_report();
                         }
                     });

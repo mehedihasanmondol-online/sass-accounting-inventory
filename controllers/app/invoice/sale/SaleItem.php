@@ -146,6 +146,7 @@ class SaleItem
         $category_id = $requirement['category_id'] ?? '';
         $size_id = $requirement['size_id'] ?? '';
         $inventory_type_id = $requirement['inventory_type_id'] ?? '';
+        $brand_id = $requirement['brand_id'] ?? '';
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
@@ -233,6 +234,13 @@ class SaleItem
             $data[':group_id'] = $group_id;
 
         }
+
+        if ($brand_id){
+            $sql .= " and items.brand_id = :brand_id ";
+            $data[':brand_id'] = $brand_id;
+
+        }
+
         if ($category_id){
             $sql .= " and items.category_id = :category_id ";
             $data[':category_id'] = $category_id;

@@ -19,83 +19,22 @@
                     <div class="uk-grid" data-uk-grid-margin="">
 
 
-                        <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Branch">
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Branch">
 
                             <select class="report-branch-selectize double-selectize-height" name="branch_id">
-                                <option value="">Select delivery center</option>
+                                <option value="">Branch</option>
                             </select>
                         </div>
-
-
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Item name">
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Item name">
                             <select type="text" class="item-selectize double-selectize-height" name="item_id" >
-                                <option value="">Select item</option>
+                                <option value="">Item</option>
 
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-2-10 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
-                            <select class="sales-person-selectize double-selectize-height" name="sales_person">
-                                <option value="">Sales reference</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-3-10">
-                            <div  data-uk-tooltip="" title="Customer">
-                                <select class="user-selector double-selectize-height" name="customer_id">
-                                    <option value="">Customer</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
-                            <select class="date-shortcut-selectize " >
-                                <option value="">Select shortcut</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <label>From</label>
-                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10">
-                            <div class="uk-input-group" data-uk-tooltip="" title="To">
-                                <label>To</label>
-                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
-
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Date type">
-                            <select class="date-type-selectize" name="date_type">
-                                <option value="">Date type</option>
-                            </select>
-                        </div>
-                        <div class="uk-width-medium-2-10 parsley-row">
-                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
-                                <select name="group_id">
-                                    <option value="">Select group</option>
-                                </select>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="uk-width-medium-2-10 parsley-row">
-                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
-                                <select name="category_id">
-                                    <option value="">Select category</option>
-                                </select>
-                                <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="uk-width-medium-2-10 parsley-row" ng-if="item_additional_fields.size">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
-                                <select name="size">
+                                <select name="size" class="double-selectize-height">
                                     <option value="">Size</option>
                                 </select>
                                 <span class="uk-input-group-addon">
@@ -104,10 +43,43 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-3-10 parsley-row" ng-if="manufacture_switch">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch">
                             <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
-                                <select name="inventory_type">
+                                <select name="inventory_type" class="double-selectize-height">
                                     <option value="">Inventory type</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                                <select name="group_id">
+                                    <option value="">Group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                <select name="category_id">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                                <select name="brand">
+                                    <option value="">Brand</option>
                                 </select>
                                 <span class="uk-input-group-addon">
                                     <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
@@ -117,10 +89,52 @@
                         </div>
 
 
-                        <div class="uk-width-medium-6-10" ng-if="!manufacture_switch && !item_additional_fields.size"></div>
-                        <div class="uk-width-medium-2-10 uk-text-right">
+
+
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
+                            <select class="sales-person-selectize " name="sales_person">
+                                <option value="">Reference</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <div  data-uk-tooltip="" title="Customer">
+                                <select class="user-selector double-selectize-height" name="customer_id">
+                                    <option value="">Customer</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Date type">
+                            <select class="date-type-selectize" name="date_type">
+                                <option value="">Date type</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-1"></div>
+
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Shortcut range">
+                            <select class="date-shortcut-selectize " >
+                                <option value="">Shortcut</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>From</label>
+                                <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4">
+                            <div class="uk-input-group" data-uk-tooltip="" title="To">
+                                <label>To</label>
+                                <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
+
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
+
+
 
 
                     </div>

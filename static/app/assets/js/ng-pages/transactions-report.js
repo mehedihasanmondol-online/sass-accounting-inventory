@@ -9,6 +9,8 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
     let branch_id = $routeParams.branch_id;
 
 
+    $scope.page_title = Models.readable_text(Models.page_name($location));
+
     Models.handlebars_resource(function () {
         Models.script_load("static/app/assets/js/ng-functions/account_report.js",function () {
             $scope.$applyAsync(function () {

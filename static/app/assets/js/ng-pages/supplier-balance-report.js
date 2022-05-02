@@ -130,11 +130,11 @@ app.register.controller("customer_balance_report",['$scope','$http','$rootScope'
                 Models.custom_selectize(".amount-type-selectize",{
                     options:[
                         {
-                            label:"Without zero",
+                            label:"Without zero balance",
                             value:'without_zero',
                         },
                         {
-                            label:"Zero",
+                            label:"Only zero balance",
                             value:'zero',
                         },
                         {

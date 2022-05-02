@@ -2,7 +2,7 @@
 app.register.controller("sale_report",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.report_switch = 0;
     let page_name = Models.page_name($location);
-    $scope.page_title = "Sale report";
+    $scope.page_title = "Sales report";
     let visible_columns = [];
 
     let loaded = 0;
@@ -154,7 +154,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                                         value:"all",
                                     });
 
-                                    instance.setValue('all','silent');
+                                    instance.setValue(Models.logged_branch_id($rootScope));
                                     $scope.update_report(function () {
 
                                     });
@@ -211,6 +211,16 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+
+                            options = {
+                                type:"item_brand",
+                                editable:false,
+                                class_name:".brand-chooser"
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
                             altair_uikit.reinitialize_grid_margin();
                         });
 
