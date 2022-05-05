@@ -136,7 +136,7 @@ class Accounts
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
-            if ($skip == "" or $skip == " "){
+            if ($skip === "" or $skip === " "){
                 return array();
             }
         }
