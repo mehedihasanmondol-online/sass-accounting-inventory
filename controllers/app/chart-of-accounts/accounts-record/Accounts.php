@@ -136,6 +136,9 @@ class Accounts
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
+            if ($skip == "" or $skip == " "){
+                return array();
+            }
         }
 
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true);

@@ -13,6 +13,8 @@ class Profile
 
     use \App\Profile\Model\ProfileTrait;
 
+    public $assigned = 0;
+
     public function __construct($connection=null)
     {
         $this->assistant = new CommonAssistant($connection);
@@ -29,6 +31,14 @@ class Profile
 
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+
+        }
+        else{
+            $this->assigned = 0;
         }
         return true;
     }

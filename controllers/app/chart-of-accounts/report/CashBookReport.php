@@ -326,7 +326,7 @@ class CashBookReport
                     );
                     $before_info = $flow_distinct_descriptions[$flow_type][$item['description']] ?? $default_info;
                     $flow_distinct_descriptions[$flow_type][$item['description']] = array_merge($before_info,array(
-                        "amount" => $before_info['amount'] + $item['amount']
+                        "amount" => $this->assistant->number->amount($before_info['amount'] + $item['amount'])
                     ));
 
                 }

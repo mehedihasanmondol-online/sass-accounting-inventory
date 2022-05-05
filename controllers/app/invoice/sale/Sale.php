@@ -551,6 +551,18 @@ class Sale
         $validation = $validation_instance->validate($rules,array(
 
         ));
+
+
+        if ($this->receiver_id){
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->receiver_id);
+            if (!$profile_instance->assigned){
+                $debugger_instance->add_error("Customer not assigned");
+                $validation->status = 0;
+            }
+
+        }
+
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
         }

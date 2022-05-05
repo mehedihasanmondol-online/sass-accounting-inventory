@@ -19,6 +19,7 @@ class Customer extends Profile
     public $new_password = "";
     public $type = "";
     public $amount = 0;
+    public $assigned = 0;
 
     use CustomerVendorBalanceUpdateTrait;
 
@@ -45,6 +46,12 @@ class Customer extends Profile
         }
         $this->balance = $this->assistant->number->amount($this->balance,2);
 
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
         return true;
     }
     public function get_customer(){
