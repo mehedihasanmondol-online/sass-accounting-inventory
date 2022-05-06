@@ -1,5 +1,5 @@
 <?php
-echo strtotime('2015-03-02 20:02:02');
+echo str_replace("()","(replaced value)","bulk collection ()");
 
 
 

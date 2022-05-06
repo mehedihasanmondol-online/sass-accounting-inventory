@@ -896,6 +896,7 @@ return array(
     'TransferType' => $baseDir . '/../app/document/TransferType.php',
     'TrialBalanceReport' => $baseDir . '/../app/chart-of-accounts/report/TrialBalanceReport.php',
     'TwilioEmail' => $vendorDir . '/sendgrid/sendgrid/lib/TwilioEmail.php',
+    'UndefinedCustomerOnDocumentFix' => $baseDir . '/../app/chart-of-accounts/migration/undefined-customer-fix/UndefinedCustomerOnDocumentFix.php',
     'UndeliveredCancel' => $baseDir . '/../app/invoice/undelivered-cancel/UndeliveredCancel.php',
     'UndeliveredCancelItem' => $baseDir . '/../app/invoice/undelivered-cancel/UndeliveredCancelItem.php',
     'UndeliveredCancelOption' => $baseDir . '/../app/document/document-type-options/invoice-types/UndeliveredCancelOption.php',

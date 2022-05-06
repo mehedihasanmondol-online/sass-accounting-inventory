@@ -1127,6 +1127,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'TransferType' => __DIR__ . '/../..' . '/../app/document/TransferType.php',
         'TrialBalanceReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/TrialBalanceReport.php',
         'TwilioEmail' => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/TwilioEmail.php',
+        'UndefinedCustomerOnDocumentFix' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/undefined-customer-fix/UndefinedCustomerOnDocumentFix.php',
         'UndeliveredCancel' => __DIR__ . '/../..' . '/../app/invoice/undelivered-cancel/UndeliveredCancel.php',
         'UndeliveredCancelItem' => __DIR__ . '/../..' . '/../app/invoice/undelivered-cancel/UndeliveredCancelItem.php',
         'UndeliveredCancelOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/UndeliveredCancelOption.php',

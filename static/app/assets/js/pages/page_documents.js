@@ -94,7 +94,7 @@ altair_documents  = {
     },
     user_selectize:function($http,$scope){
         let selectize_create = true;
-        if ($scope.document_sub_type === 'return' || $scope.document_sub_type === 'change' ){
+        if ($scope.document_sub_type === 'return' || $scope.document_sub_type === 'change' || $scope.doc_type === 'receipt' ){
             selectize_create = false;
         }
 
