@@ -31,6 +31,8 @@ class Sale
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
     public $sale_person = "";
+    public $doctor = "";
+    public $doctor_institute = "";
     public $settings;
     public $manufacture = 0;
 
@@ -253,7 +255,9 @@ class Sale
         else{
             $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
 
-
+            if ($this->settings->doctor_and_patient){
+                $maintainer_info = array_merge($maintainer_info,(new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id));
+            }
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
                 get_object_vars($sale_document_custom_property_view),
                 $this->document_change_view_data($document_id),
@@ -807,6 +811,8 @@ class Sale
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
+        $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
+        $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -837,15 +843,7 @@ class Sale
 
         return true;
     }
-    public function sale_person_record(){
-        if ($this->sale_person){
-            $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
-            $sale_record_instance->user_id = $this->sale_person;
-            $sale_record_instance->document_id = $this->document_id;
-            $sale_record_instance->create();
-        }
-        return true;
-    }
+
     public function generate_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
@@ -913,6 +911,27 @@ class Sale
         }
         return true;
     }
+    public function sale_person_record(){
+        if ($this->sale_person){
+            $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+            $sale_record_instance->user_id = $this->sale_person;
+            $sale_record_instance->document_id = $this->document_id;
+            $sale_record_instance->create();
+        }
+        return true;
+    }
+
+    public function doctor_sale_person_record(){
+        if ($this->doctor){
+            $doctor_sale_record_instance = new DoctorSaleRecord($this->assistant->crud->connection);
+            $doctor_sale_record_instance->user_id = $this->doctor;
+            $doctor_sale_record_instance->institute_id = $this->doctor_institute;
+            $doctor_sale_record_instance->document_id = $this->document_id;
+            $doctor_sale_record_instance->create();
+        }
+        return true;
+    }
+
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         foreach ($this->sales_coordinator_ids as $coordinator_id){
@@ -959,6 +978,10 @@ class Sale
 
                 /// sale person  record
                 $this->sale_person_record();
+                if ($this->settings->doctor_and_patient){
+                    $this->doctor_sale_person_record();
+                }
+
 
                 // save document profs
                 $image_upload = $this->save_images();
@@ -1049,6 +1072,9 @@ class Sale
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
         $this->adjustment_discount = $_REQUEST['adjustment_discount'] ?? $this->adjustment_discount;
         $this->adjustment_discount = empty($this->adjustment_discount) ? 0 : $this->adjustment_discount;
+
+        $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
+        $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
 
         return true;
     }
@@ -1147,6 +1173,15 @@ class Sale
         $sale_record_instance->document_id = $this->document_id;
         $sale_record_instance->update();
     }
+    
+    public function edit_doctor_sale_person(){
+        $doctor_sale_record_instance = new DoctorSaleRecord($this->assistant->crud->connection);
+        $doctor_sale_record_instance->user_id = $this->doctor;
+        $doctor_sale_record_instance->institute_id = $this->doctor_institute;
+        $doctor_sale_record_instance->document_id = $this->document_id;
+        $doctor_sale_record_instance->update();
+    }
+
 
     public function edit(){
         $debugger_instance = new Debugger();
@@ -1171,6 +1206,10 @@ class Sale
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $this->edit_sale_person();
+                if ($this->settings->doctor_and_patient){
+                    $this->edit_doctor_sale_person();
+                }
+
                 /// update invoice sale information
                 $this->edit_basic();
 

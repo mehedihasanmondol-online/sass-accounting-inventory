@@ -21,6 +21,7 @@ class TableDataDecoder
             "pos",
             "engagement",
             "about_page_default_price_plan",
+            "doctor_and_patient",
         );
         $this->json_params = array(
             "construction_mode",

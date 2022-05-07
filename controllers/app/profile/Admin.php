@@ -509,7 +509,7 @@ class Admin extends Profile
         $this->login_schedule = json_encode($this->login_schedule);
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->signature_switch;
         $this->maximum_device_allow = $_REQUEST['maximum_device_allow'] ?? $this->maximum_device_allow;
-        $this->tag_ids = $_REQUEST['tag'] ?? $this->tag_ids;
+        $this->tag_ids = $_REQUEST['institute'] ?? $this->tag_ids;
 
         /// password encripted by md5
         $this->password = md5($this->password);

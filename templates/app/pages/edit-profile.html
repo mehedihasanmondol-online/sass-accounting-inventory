@@ -113,6 +113,18 @@
                                             </div>
                                         </div>
 
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type=='doctor'">
+                                            <div class="uk-input-group institute-tag-chooser">
+                                                <select name="institute[]" multiple>
+                                                    <option value="">Select institute</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                </span>
+                                            </div>
+                                        </div>
+
                                         <div class="uk-width-medium-1-2 parsley-row">
                                             <div class="uk-input-group blood-tag-chooser" data-uk-tooltip="" title="Blood group">
                                                 <select name="blood_group" >
@@ -126,7 +138,7 @@
                                         </div>
                                         <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin'">
                                             <div class="uk-input-group department-tag-chooser">
-                                                <select name="department" required>
+                                                <select name="department">
                                                     <option value="">Select department</option>
                                                 </select>
                                                 <span class="uk-input-group-addon">

@@ -1,13 +1,13 @@
 // profile edit
 app.register.controller("edit-profile",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    $scope.controller_type = '';
     Models.dropify_resource(function () {
         Models.fancy_tree_resource(function () {
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
                     let user_id = $routeParams.user_id;
                     let member_id = "";
-                    let controller_type = Models.id_type_name(user_id,$rootScope);
-                    $scope.controller_type = controller_type;
+                    $scope.controller_type = Models.id_type_name(user_id,$rootScope);
                     $scope.mpo_switch = 0;
                     $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
 
@@ -53,6 +53,18 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             },options);
 
+                            // assign chamber/institute selector
+                            options = {
+                                type:"doctor_institute",
+                                class_name:".institute-tag-chooser",
+                                default_value:data.institute_ids,
+                                multiple:true
+
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
                             // assign blood group selector
                             options = {
                                 type:"blood_group",
@@ -63,6 +75,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+
 
                             // assign department selector
                             options = {

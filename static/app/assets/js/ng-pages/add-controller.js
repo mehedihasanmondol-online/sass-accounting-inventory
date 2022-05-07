@@ -33,6 +33,10 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     else if(controller_type === "system_designer"){
         $scope.page_title = "Add new system designer";
     }
+    else if(controller_type === "doctor"){
+        $scope.page_title = "Add new doctor";
+    }
+
     if ($scope.page_title !== ""){
         $scope.controller_type = controller_type;
     }

@@ -11,6 +11,11 @@
                 $request_instance = new SystemDesigner();
                 return $request_instance->add()->conclusion();
             }
+            elseif ($controller_type == "doctor"){
+                $request_instance = new Doctor();
+                return $request_instance->add()->conclusion();
+            }
+
 
             $result = new Debugger();
             return $result->conclusion();

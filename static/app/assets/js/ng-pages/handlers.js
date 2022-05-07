@@ -13,12 +13,14 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     $scope.promoter_switch = 0;
     $scope.worker_switch = 0;
     $scope.system_designer_switch = 0;
+    $scope.doctor_switch = 0;
     $scope.all_switch_off = function(){
         $scope.all_switch = 0;
         $scope.admin_switch = 0;
         $scope.promoter_switch = 0;
         $scope.worker_switch = 0;
         $scope.system_designer_switch = 0;
+        $scope.doctor_switch = 0;
     };
     let controller_type = $routeParams.controller_type;
     $scope.controller_type = controller_type;
@@ -37,6 +39,12 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
         $scope.system_designer_switch = 1;
         $scope.collection_name = "system_designers";
     }
+    else if(controller_type === "doctor"){
+        $scope.all_switch_off();
+        $scope.doctor_switch = 1;
+        $scope.collection_name = "doctors";
+    }
+
 
 
 

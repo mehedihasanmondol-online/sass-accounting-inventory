@@ -5429,6 +5429,11 @@ app.controller("controllers-contact-list",['$scope','$http','$rootScope','servic
         $scope.all_switch_off();
         $scope.system_designer_switch = 1;
     }
+    else if(controller_type === "doctor"){
+        $scope.all_switch_off();
+        $scope.doctor_switch = 1;
+    }
+
     Models.get_basic_info($http,$rootScope,function (data) {
 
         $scope.contact_list_init = function(){

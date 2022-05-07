@@ -86,6 +86,7 @@ class IdInformation
             "branch_item_size" =>"027",
             "branch_item_inventory_type" =>"028",
             "combined_additional_stock" =>"029",
+            "doctor" =>"030",
         );
         if ($type){
             if (isset($data[$type])){
@@ -198,6 +199,7 @@ class IdInformation
             "warehouse" =>"W",
             "office" =>"O",
             "item" =>"I",
+            "doctor" =>"DOC",
 
         );
 

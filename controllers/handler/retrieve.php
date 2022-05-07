@@ -560,6 +560,13 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "doctors"){
+                $request_instance = new Doctor();
+                $result = $request_instance->get_doctors(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
             elseif ($table_name == "branches"){
                 $request_instance = new Branch();
                 $result = $request_instance->get_branches(array(
@@ -689,6 +696,14 @@
                     "tag" => $_REQUEST['tag'] ?? '',
                 ),100,$skip)->conclusion();
             }
+            elseif ($controller_type == "doctor"){
+                $request_instance = new Doctor();
+                $result = $request_instance->estimate_doctors(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
+                ),100,$skip)->conclusion();
+            }
+
             return $result;
 
         }
@@ -700,6 +715,7 @@
             ),100,$skip)->conclusion();
 
         }
+
 
 
         function estimate_customer_vendors($keyword,$skip=0,$user_type=null){
@@ -754,6 +770,15 @@
 
             return $result;
         }
+        function doctor_institutes($user_id){
+            $debugger = new Debugger();
+
+            $request_instance = new DoctorInstitute();
+            $debugger->data = $request_instance->get_tags($user_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
         function estimate_branches($keyword,$skip=0,$type=null){

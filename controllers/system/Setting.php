@@ -40,6 +40,7 @@ class Setting
     public $customer_bulk_promotion_switches = array();
 
     public $form_issue_date_is_current_date = 0;
+    public $doctor_and_patient = 0;
 
     public $file = "";
 
@@ -138,6 +139,12 @@ class Setting
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this);
         return $this->property_updater($default_setting);
     }
+
+    function update_doctor_and_patient_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DoctorAndPatientSettingPropertyView(),$this);
+        return $this->property_updater($default_setting);
+    }
+
     function update_engagement_property(){
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this);
         return $this->property_updater($default_setting);

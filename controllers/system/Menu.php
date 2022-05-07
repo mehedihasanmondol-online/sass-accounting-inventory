@@ -907,6 +907,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 192,
+                "menu_name" => "Doctor",
+                "parent_id" => 100,
+                "link" => "handlers/doctor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 72,
                 "menu_name" => "Chart of accounts",
                 "parent_id" => 100,
@@ -1420,6 +1435,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->doctor_and_patient){
+            $index = $array_instance->index_number_in_array($list,"link","handlers/doctor");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
 
         foreach ($remove_list as $index){

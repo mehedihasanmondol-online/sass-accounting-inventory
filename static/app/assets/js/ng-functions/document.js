@@ -1640,37 +1640,26 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
             item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
         }
         if (item_additional_fields['size'] && Models.is_manufacture_switch_on($rootScope)){
+
             let size_info = Models.filter_in_array(item_info.sizes,{
                 branch_item_size_id:stock_ids.branch_item_size_id
             });
-            // if (!size_info){
-            //     Models.notify("Size not assigned");
-            //     return;
-            // }
 
             let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
                 branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
             });
 
-            // if (!inventory_type_info){
-            //     Models.notify("Inventory type not assigned");
-            //     return;
-            // }
+            if (size_info && inventory_type_info){
+                let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
+                    size_id:size_info.item_size_id || '',
+                    inventory_type_id:inventory_type_info.item_inventory_type_id || '',
+                });
 
-            let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
-                size_id:size_info.item_size_id || '',
-                inventory_type_id:inventory_type_info.item_inventory_type_id || '',
-            });
-
-
-            // if (!combined_stock){
-            //     Models.notify("Combined stock not assigned");
-            //     return;
-            // }
-
-            if (combined_stock && combined_stock.stock > 0){
-                current_stock = combined_stock.stock;
+                if (combined_stock && combined_stock.stock > 0){
+                    current_stock = combined_stock.stock;
+                }
             }
+
 
             
         }

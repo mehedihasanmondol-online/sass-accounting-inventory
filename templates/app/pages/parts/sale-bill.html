@@ -183,6 +183,22 @@
                 </div>
                 {{/ifCond}}
 
+                {{#if software_info.doctor_and_patient}}
+                    {{#ifCond doctor_name '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">Doctor: </span> {{doctor_name}}
+                    </div>
+                    {{/ifCond}}
+
+                    {{#ifCond doctor_institute_name '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">Chamber: </span> {{doctor_institute_name}}
+                    </div>
+                    {{/ifCond}}
+
+                {{/if}}
+
+
             </div>
 
             <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
@@ -1370,6 +1386,21 @@
             </div>
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
+
+                {{#if software_info.doctor_and_patient}}
+                <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Doctor">
+                    <select class="doctor-selectize" name="doctor">
+                        <option value="">Doctor</option>
+                    </select>
+                </div>
+                <div class="uk-width-medium-4-10">
+                    <select class="doctor-institute-selectize" name="doctor_institute" data-uk-tooltip="" title="Chamber">
+                        <option value="">Chamber</option>
+                    </select>
+                </div>
+
+                {{/if}}
+
                 <div class="uk-width-medium-2-10">
                     <label>
                         {{#ifCond document_type '==' 'invoice'}}

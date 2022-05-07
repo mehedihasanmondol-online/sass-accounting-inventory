@@ -76,6 +76,7 @@ class Tag
         $this->id = $this->assistant->crud->last_insert_id();
         return $result;
     }
+
     public function add_multiple($tags,$type){
         $debugger = new Debugger();
         try{

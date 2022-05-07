@@ -890,7 +890,7 @@ altair_documents  = {
 
     invoice_bill_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
-
+        let software_info = Models.software_info($scope.root);
         let stock_recognition = 0;
         let stock_out_recognition = 0;
 
@@ -922,6 +922,34 @@ altair_documents  = {
             tag:$scope.root.basic_info.profile_tag_types.sale_reference,
         });
 
+        if (software_info.doctor_and_patient){
+            Models.custom_selectize(".doctor-institute-selectize");
+
+            Models.controller_finder($http,$rootScope,{
+                element:".doctor-selectize",
+                controller_type:'doctor',
+                onChange:function (value,instance) {
+                    Models.request_sender($http,"get","doctor_institutes",function (response) {
+                        let institute_instance = Models.get_selectize_instance(".doctor-institute-selectize");
+                        if (institute_instance){
+                            institute_instance.clearOptions();
+
+                            response.data.forEach(function (option) {
+                                institute_instance.addOption({
+                                    label:option.tag_name,
+                                    value:option.tag_id
+                                });
+                            });
+                        }
+                    },["'"+value+"'"]);
+                }
+            });
+        }
+
+
+
+
+
 
         let item_value_set = false;
         // append services to invoice form
@@ -936,7 +964,7 @@ altair_documents  = {
             //     $scope.invoice_service_id = service_id;
             // });
             let context = {
-                software_info:Models.software_info($scope.root),
+                software_info:software_info,
                 manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),

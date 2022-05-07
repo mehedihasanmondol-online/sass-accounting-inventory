@@ -59,6 +59,7 @@ class SettingPropertyView{
     public $stock_business_type_id = true;
     public $app_active_status = true;
     public $invoice_optional_inputs = true;
+    public $doctor_and_patient = true;
 }
 
 class BranchSettingPropertyView{
@@ -83,6 +84,10 @@ class InvoiceInputSettingPropertyView{
 
 class ItemAdditionalFieldsSettingPropertyView{
     public $item_additional_fields = true;
+}
+
+class DoctorAndPatientSettingPropertyView{
+    public $doctor_and_patient = true;
 }
 
 class CustomerBulkMessageTemplateSettingPropertyView{
