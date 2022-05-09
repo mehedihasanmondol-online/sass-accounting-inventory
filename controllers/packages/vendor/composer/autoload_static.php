@@ -1155,6 +1155,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'UndeliveredCancelOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/switches/UndeliveredCancelOptionSwitch.php',
         'UndeliveredSaleOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/invoice-types/UndeliveredSaleOption.php',
         'Unit' => __DIR__ . '/../..' . '/../app/item/Unit.php',
+        'UnmatchedBranchItemWithBranchMatch' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/element-transaction-fixer/UnmatchedBranchItemWithBranchMatch.php',
         'Vendor' => __DIR__ . '/../..' . '/../app/vendor/Vendor.php',
         'assign_last_update' => __DIR__ . '/../..' . '/../handler/common.php',
         'common' => __DIR__ . '/../..' . '/../handler/common.php',

@@ -644,6 +644,7 @@ class AccountHead
           where  accounts_heads.active != :delete and accounts_heads.id = :account_id and 
           accounts_heads.secondary_account_id = :secondary_account_id  group by accounts_heads.id 
         ";
+
         $data = array(
             ":delete" => 2,
             ":secondary_account_id" => $bank_cash_account,

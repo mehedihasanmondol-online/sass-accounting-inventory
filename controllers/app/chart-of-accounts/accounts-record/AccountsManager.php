@@ -405,6 +405,11 @@ class AccountsManager
         $total_item = count($this->document_base_stock_update_instance->sync_data);
         if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
 
+            $branch_instance = new Branch($this->assistant->crud->connection);
+            $branch_instance->update_properties($this->branch_id);
+
+            $debugger->add_message("Branch name: ".$branch_instance->name);
+            $debugger->add_message("Branch id: ".$branch_instance->branch_id);
             $debugger->add_message("Accounts entry time: ".$this->time);
 
             /// error make by item name
@@ -413,7 +418,7 @@ class AccountsManager
                 $branch_items_ids[] = $item['branch_item_id'];
             }
             $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
-            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
+//            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
             foreach ($stock_items as $item){
                 $filter = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
                     "branch_item_id" => $item['branch_item_id']

@@ -963,12 +963,13 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                                                 if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
                                                     $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
                                                 }
+
                                                 let page_name = Models.page_name($location);
                                                 if (page_name === "branch-error") {
                                                     $rootScope.previous_page();
                                                 }
                                                 else{
-                                                    $route.reload();
+                                                    window.location = $location.path();
                                                 }
 
                                                 /// empty before branch wise data

@@ -924,6 +924,7 @@ return array(
     'UndeliveredCancelOptionSwitch' => $baseDir . '/../app/document/document-type-options/invoice-types/switches/UndeliveredCancelOptionSwitch.php',
     'UndeliveredSaleOption' => $baseDir . '/../app/document/document-type-options/invoice-types/UndeliveredSaleOption.php',
     'Unit' => $baseDir . '/../app/item/Unit.php',
+    'UnmatchedBranchItemWithBranchMatch' => $baseDir . '/../app/chart-of-accounts/migration/element-transaction-fixer/UnmatchedBranchItemWithBranchMatch.php',
     'Vendor' => $baseDir . '/../app/vendor/Vendor.php',
     'assign_last_update' => $baseDir . '/../handler/common.php',
     'common' => $baseDir . '/../handler/common.php',
