@@ -582,19 +582,12 @@ class Item
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemStockValueView());
 
         $join_sql = "";
+
         $size_join_sql = "
         left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
         
-        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-        
-        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-        value_stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-            
             
         ";
 
@@ -603,14 +596,7 @@ class Item
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
-        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-        
-        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-        value_stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-            
+       
             
         ";
 
@@ -618,16 +604,8 @@ class Item
         left join combined_additional_stocks on 
         combined_additional_stocks.branch_item_id = branch_items.branch_item_id and 
         combined_additional_stocks.size_id = branch_item_sizes.item_size_id and 
-        combined_additional_stocks.inventory_type_id = combined_additional_stocks.item_inventory_type_id 
-        
-        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-        stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
-        
-        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
-        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
-        value_stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
-           
+        combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
+       
         ";
 
 
@@ -650,6 +628,51 @@ class Item
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeAndInventoryTypeStockValueView());
 
         }
+
+
+
+        if ($this->item_additional_fields['size'] and $this->manufacture){
+            $join_sql .= "
+             
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+           
+            ";
+        }
+
+        elseif ($this->item_additional_fields['size']){
+            $join_sql .= "
+            
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+                
+            ";
+
+        }
+        elseif ($this->manufacture){
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+                    
+            
+            ";
+        }
+
         else if (!$this->item_additional_fields['size'] and !$this->manufacture){
             $join_sql .= "
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
