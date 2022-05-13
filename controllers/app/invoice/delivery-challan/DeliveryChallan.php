@@ -338,7 +338,6 @@ class DeliveryChallan
         $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
 
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -358,10 +357,10 @@ class DeliveryChallan
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(7,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(7,'',$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
-                $accounts_manager_instance->add_registry(63,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,join(',',$advance_sources),$item['flat_rate']);
+                $accounts_manager_instance->add_registry(63,'',$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
             }
 
         }
