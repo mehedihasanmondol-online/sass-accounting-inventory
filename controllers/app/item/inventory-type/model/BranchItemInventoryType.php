@@ -52,7 +52,7 @@ class BranchItemInventoryTypeView {
         $this->item_id = "branch_item_inventory_types.item_id";
         $this->branch_id = "branch_item_inventory_types.branch_id";
         $this->active = "branch_item_inventory_types.active";
-        $this->stock = "branch_item_inventory_types.stock";
+        $this->stock = "stock_update.accural_balance as stock";
 
     }
 }

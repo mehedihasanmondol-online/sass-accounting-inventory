@@ -52,7 +52,7 @@ class BranchItemSizeView {
         $this->item_id = "branch_item_sizes.item_id";
         $this->branch_id = "branch_item_sizes.branch_id";
         $this->active = "branch_item_sizes.active";
-        $this->stock = "branch_item_sizes.stock";
+        $this->stock = "stock_update.accural_balance as stock";
 
     }
 }

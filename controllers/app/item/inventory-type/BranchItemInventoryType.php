@@ -29,11 +29,18 @@ class BranchItemInventoryType
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_inventory_types.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
         where branch_item_inventory_types.item_id = :item_id and branch_item_inventory_types.branch_id = :branch_id and branch_item_inventory_types.item_inventory_type_id = :inventory_type_id";
         $data = array(
             ":item_id" => $item_id,
             ":inventory_type_id" => $inventory_type_id,
-            ":branch_id" => $branch_id
+            ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
         $result = $this->assistant->crud->retriever("branch_item_inventory_types",$columns,$sql,$data);
         foreach ($result as $key => $value){
@@ -47,10 +54,18 @@ class BranchItemInventoryType
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_inventory_types.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
         where branch_item_inventory_types.item_id = :item_id  and branch_item_inventory_types.branch_id = :branch_id";
         $data = array(
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
+
         );
         if ($active){
             $sql .= " and branch_item_inventory_types.active = :active ";
@@ -66,8 +81,15 @@ class BranchItemInventoryType
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_inventory_types.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
         where branch_item_inventory_types.branch_item_inventory_type_id in($join_ids)";
         $data = array(
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
         );
         $result = $this->assistant->crud->retriever("branch_item_inventory_types",$columns,$sql,$data,true);
 
@@ -82,9 +104,18 @@ class BranchItemInventoryType
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeBranchItemView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id  
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_inventory_types.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+            
         where branch_item_inventory_types.branch_item_id in($join_ids) and branch_item_inventory_types.active = :active ";
         $data = array(
             ":active" => 1,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
+
         );
 
         if ($active){

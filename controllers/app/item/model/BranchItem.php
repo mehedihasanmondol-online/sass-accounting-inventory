@@ -95,7 +95,7 @@ class BranchItemStockView {
     {
         $this->branch_item_id = "branch_items.branch_item_id";
         $this->item_id = "branch_items.item_id";
-        $this->stock = "branch_items.stock";
+        $this->stock = "stock_update.accural_balance as stock";
     }
 }
 
@@ -212,7 +212,7 @@ class BranchItemStockSaleView {
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
-        $this->stock = "branch_items.stock";
+        $this->stock = "stock_update.accural_balance as stock";
     }
 }
 
@@ -236,7 +236,7 @@ class BranchItemSelectizeView {
     {
         $this->branch_item_id = "branch_items.branch_item_id";
         $this->item_id = "branch_items.item_id";
-        $this->stock = "branch_items.stock";
+        $this->stock = "stock_update.accural_balance as stock";
     }
 }
 class BranchItemPosView {
@@ -260,7 +260,7 @@ class BranchItemPosView {
     {
         $this->branch_item_id = "branch_items.branch_item_id";
         $this->item_id = "branch_items.item_id";
-        $this->stock = "branch_items.stock";
+        $this->stock = "stock_update.accural_balance as stock";
     }
 }
 

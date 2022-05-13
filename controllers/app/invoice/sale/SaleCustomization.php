@@ -113,6 +113,9 @@ class SaleCustomization
                 $this->assistant->crud->connection = $transaction->connection;
 
                 $delivery_challan_instance = new DeliveryChallan($this->assistant->crud->connection,$this->document_id,$this->delivery_items);
+                $delivery_challan_instance->doctor = $sale_data['doctor_id'] ?? '';
+                $delivery_challan_instance->sale_person = $sale_data['sale_person_id'];
+                $delivery_challan_instance->sales_coordinator_ids = explode(",",$sale_data['coordinator_ids']);
                 $delivered = $delivery_challan_instance->add();
                 if ($delivered->status){
                     $debugger_instance->add_property("document_id",$this->document_id);

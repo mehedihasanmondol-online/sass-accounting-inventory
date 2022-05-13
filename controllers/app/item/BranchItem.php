@@ -328,10 +328,18 @@ class BranchItem
         else{
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
         }
+
         $sql = "left join items on items.item_id = branch_items.item_id 
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
         where branch_items.branch_item_id in($join_ids) ";
-        $data = $this->assistant->crud->retriever("branch_items",$columns,$sql,array(),true);
+        $data = $this->assistant->crud->retriever("branch_items",$columns,$sql,array(
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
+        ),true);
 
         $branch_item_ids = array();
         foreach ($data as $item){
@@ -403,6 +411,10 @@ class BranchItem
 
         $inventory_type_join_sql = "
         left join branch_item_inventory_types on branch_item_inventory_types.branch_item_id = branch_items.branch_item_id 
+       
+        left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+       
         ";
 
         $combined_stock_join_sql = "
@@ -424,7 +436,15 @@ class BranchItem
             $join_sql .= $combined_stock_join_sql;
         }
 
+
+
         $sql = " left join items on items.item_id = branch_items.item_id  
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
         left join tags as brand_tag on brand_tag.id = items.brand_id  
         left join tags as group_tag on group_tag.id = items.group_id 
@@ -432,9 +452,8 @@ class BranchItem
         left join item_part_numbers on item_part_numbers.item_id = items.item_id 
         left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
         
-        left join item_inventory_types on item_inventory_types.item_id = items.item_id and item_inventory_types.active = '1'
-        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
-       
+        
+        
         $join_sql
         
          where items.active = :active and branch_items.active = :assign and 
@@ -461,6 +480,7 @@ class BranchItem
             ":group_keyword" => "%".$search_keyword."%",
             ":category_keyword" => "%".$search_keyword."%",
             ":part_keyword" => "%".$search_keyword."%",
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
 
         if ($branch_item_ids){

@@ -28,11 +28,21 @@ class BranchItemSize
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_sizes.branch_item_id 
+       
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+         
+         
         where branch_item_sizes.item_id = :item_id and branch_item_sizes.branch_id = :branch_id and branch_item_sizes.item_size_id = :size_id";
         $data = array(
             ":item_id" => $item_id,
             ":size_id" => $size_id,
-            ":branch_id" => $branch_id
+            ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
+
         );
         $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data);
         foreach ($result as $key => $value){
@@ -46,10 +56,18 @@ class BranchItemSize
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_sizes.branch_item_id 
+       
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+          
         where branch_item_sizes.item_id = :item_id  and branch_item_sizes.branch_id = :branch_id";
         $data = array(
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
 
         if ($active){
@@ -66,8 +84,17 @@ class BranchItemSize
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeView());
         $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_sizes.branch_item_id 
+       
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+          
+            
         where branch_item_sizes.branch_item_size_id in($join_ids)";
         $data = array(
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
         );
         $result = $this->assistant->crud->retriever("branch_item_sizes",$columns,$sql,$data,true);
 
@@ -82,9 +109,19 @@ class BranchItemSize
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemSize\Model\BranchItemSizeBranchItemView());
         $sql = "left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id  
+        
+        left join branch_items on branch_items.branch_item_id = branch_item_sizes.branch_item_id 
+       
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            
         where branch_item_sizes.branch_item_id in($join_ids) and branch_item_sizes.active = :active ";
         $data = array(
             ":active" => 1,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
+
         );
 
         if ($active){

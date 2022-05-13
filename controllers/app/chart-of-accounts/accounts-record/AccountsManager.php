@@ -52,6 +52,8 @@ class AccountsManager
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
         $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
 
         $this->time = $this->assistant->time->current_time_stamp();
 
@@ -202,7 +204,6 @@ class AccountsManager
                     $stock_update = false;
 
                     $additional_stock_id = '';
-                    $this->settings->set_manufacture_item_additional_field();
                     foreach ($line_additional_service_ids as $line_additional_service_id){
                         if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
                             if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
@@ -222,6 +223,7 @@ class AccountsManager
                             }
                             break;
                         }
+
 
 
                     }
@@ -261,7 +263,7 @@ class AccountsManager
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['user_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids);
 
                     }
 
@@ -431,6 +433,7 @@ class AccountsManager
             $branch_instance = new Branch($this->assistant->crud->connection);
             $branch_instance->update_properties($this->branch_id);
 
+            $debugger->add_message('Document base stock not matched');
             $debugger->add_message("Branch name: ".$branch_instance->name);
             $debugger->add_message("Branch id: ".$branch_instance->branch_id);
             $debugger->add_message("Accounts entry time: ".$this->time);

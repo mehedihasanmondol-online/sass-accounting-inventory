@@ -29,6 +29,10 @@ class DeliveryChallan
     public $sale_document_info;
     public $manufacture = 0;
 
+    public $sales_coordinator_ids = array();
+    public $sale_person = "";
+    public $doctor = "";
+
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
         $this->model = new App\DeliveryChallan\Model\DeliveryChallan();
@@ -357,10 +361,16 @@ class DeliveryChallan
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(7,'',$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry(7,'',$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
+                join(',',$advance_sources),
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
+                $item['flat_rate']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
-                $accounts_manager_instance->add_registry(63,'',$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+                $accounts_manager_instance->add_registry(63,'',$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+                    join(',',$advance_sources),
+                    join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
+                    $item['flat_rate']);
             }
 
         }

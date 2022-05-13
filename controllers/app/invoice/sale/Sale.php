@@ -29,9 +29,11 @@ class Sale
     public $receiver_id = "";
     public $member_id = "";
     public $sales_coordinator_ids = array();
-    public $edit_sale_info;
     public $sale_person = "";
     public $doctor = "";
+
+    public $edit_sale_info;
+
     public $doctor_institute = "";
     public $settings;
     public $manufacture = 0;

@@ -24,12 +24,20 @@ class CombinedAdditionalStock
 
     public function update_properties($item_id,$branch_id,$size_id,$inventory_type_id){
         $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedAdditionalStockView());
-        $sql = "where combined_additional_stocks.item_id = :item_id and combined_additional_stocks.branch_id = :branch_id and combined_additional_stocks.size_id = :size_id and combined_additional_stocks.inventory_type_id = :inventory_type_id";
+        $sql = "
+        left join branch_items on branch_items.branch_item_id = combined_additional_stocks.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        where combined_additional_stocks.item_id = :item_id and combined_additional_stocks.branch_id = :branch_id and combined_additional_stocks.size_id = :size_id and combined_additional_stocks.inventory_type_id = :inventory_type_id";
         $data = array(
             ":item_id" => $item_id,
             ":branch_id" => $branch_id,
             ":inventory_type_id" => $inventory_type_id,
-            ":size_id" => $size_id
+            ":size_id" => $size_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
+
         );
         $result = $this->assistant->crud->retriever("combined_additional_stocks",$columns,$sql,$data);
         foreach ($result as $key => $value){
@@ -51,10 +59,17 @@ class CombinedAdditionalStock
 
     public function get_combined_additional_stocks($branch_item_id){
         $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedAdditionalStockView());
-        $sql = "where combined_additional_stocks.branch_item_id = :branch_item_id and combined_additional_stocks.active = :active";
+        $sql = "
+        left join branch_items on branch_items.branch_item_id = combined_additional_stocks.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+        where combined_additional_stocks.branch_item_id = :branch_item_id and combined_additional_stocks.active = :active";
         $data = array(
             ":active" => 1,
-            ":branch_item_id" => $branch_item_id
+            ":branch_item_id" => $branch_item_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
         );
         $result = $this->assistant->crud->retriever("combined_additional_stocks",$columns,$sql,$data,true);
 
@@ -67,9 +82,17 @@ class CombinedAdditionalStock
         }
         $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
         $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedAdditionalStockView());
-        $sql = "where combined_additional_stocks.branch_item_id in($join_ids) and combined_additional_stocks.active = :active ";
+        $sql = "left join branch_items on branch_items.branch_item_id = combined_additional_stocks.branch_item_id 
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            
+        where combined_additional_stocks.branch_item_id in($join_ids) and combined_additional_stocks.active = :active ";
         $data = array(
             ":active" => 1,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account(),
+
         );
         if (!$branch_item_ids){
             return array();
