@@ -10,8 +10,10 @@ namespace App\AccountsEndingBalance\Model;
 
 trait AccountsEndingBalanceTrait{
     public $id = "";
-    public $source_id = "";
-    public $advance_source_id = "";
+    public $user_id = "";
+    public $service_id = "";
+    public $additional_service_id = "";
+    public $connector_id = "";
     public $account_id = "";
     public $branch_id = "";
     public $time = "";
@@ -51,7 +53,10 @@ class AccountsEndingBalanceView extends AccountsEndingBalance {
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
-        $this->source_id = "accounts_ending_balances.source_id";
+        $this->user_id = "accounts_ending_balances.user_id";
+        $this->service_id = "accounts_ending_balances.service_id";
+        $this->additional_service_id = "accounts_ending_balances.additional_service_id";
+        $this->connector_id = "accounts_ending_balances.connector_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
         $this->time = "accounts_ending_balances.time";
@@ -76,7 +81,7 @@ class AccountsEndingBalanceAccuralReportView extends AccountsEndingBalance {
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
-        $this->source_id = "accounts_ending_balances.source_id";
+        $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
 
@@ -91,7 +96,7 @@ class AccountsEndingBalanceCashReportView extends AccountsEndingBalance {
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
-        $this->source_id = "accounts_ending_balances.source_id";
+        $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
 
@@ -107,7 +112,7 @@ class AccountsEndingBalanceCashEquivalentReportView extends AccountsEndingBalanc
     public function __construct()
     {
         $this->id = "accounts_ending_balances.id";
-        $this->source_id = "accounts_ending_balances.source_id";
+        $this->user_id = "accounts_ending_balances.user_id";
         $this->account_id = "accounts_ending_balances.account_id";
         $this->branch_id = "accounts_ending_balances.branch_id";
 

@@ -12,8 +12,10 @@ trait AccountsLastUpdateTrait{
     public $id = "";
     public $account_id = "";
     public $branch_id = "";
-    public $source_id = "";
-    public $advance_source_id = "";
+    public $user_id = "";
+    public $service_id = "";
+    public $additional_service_id = "";
+    public $connector_id = "";
     public $accural_balance = "";
     public $cash_equivalent_balance = "";
     public $cash_balance = "";
@@ -51,8 +53,10 @@ class AccountsLastUpdateView extends AccountsLastUpdate {
         $this->id = "accounts_last_updates.id";
         $this->branch_id = "accounts_last_updates.branch_id";
         $this->account_id = "accounts_last_updates.account_id";
-        $this->source_id = "accounts_last_updates.source_id";
-        $this->advance_source_id = "accounts_last_updates.advance_source_id";
+        $this->user_id = "accounts_last_updates.user_id";
+        $this->service_id = "accounts_last_updates.service_id";
+        $this->additional_service_id = "accounts_last_updates.additional_service_id";
+        $this->connector_id = "accounts_last_updates.connector_id";
 
         $this->accural_balance = "accounts_last_updates.accural_balance";
         $this->cash_equivalent_balance = "accounts_last_updates.cash_equivalent_balance";
@@ -72,8 +76,8 @@ class AccountsLastUpdateListView extends AccountsLastUpdate {
     {
         $this->branch_id = "accounts_last_updates.branch_id";
         $this->account_id = "accounts_last_updates.account_id";
-        $this->source_id = "accounts_last_updates.source_id";
-        $this->advance_source_id = "accounts_last_updates.advance_source_id";
+        $this->user_id = "accounts_last_updates.user_id";
+        $this->additional_service_id = "accounts_last_updates.additional_service_id";
         $this->accural_balance = "accounts_last_updates.accural_balance";
         $this->cash_equivalent_balance = "accounts_last_updates.cash_equivalent_balance";
         $this->cash_balance = "accounts_last_updates.cash_balance";

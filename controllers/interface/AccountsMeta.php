@@ -9,19 +9,23 @@
 class AccountsRegistryMeta
 {
     public $secondary_alternate_account_id = "";
-    public $source = "";
-    public $advance_source = "";
+    public $user_id = "";
+    public $service_id = "";
+    public $additional_service_id = "";
+    public $connector_id = "";
     public $description = "";
     public $amount = "";
     public $document_element_id = "";
     public $subjective_amount = "";
     public $tag = "";
 
-    public function __construct($document_element_id,$source,$amount,$description,$advance_source="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null)
+    public function __construct($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id="",$connector_id="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null)
     {
         $this->secondary_alternate_account_id = $secondary_alternate_account_id;
-        $this->source = $source;
-        $this->advance_source = $advance_source;
+        $this->user_id = $user_id;
+        $this->service_id = $service_id;
+        $this->additional_service_id = $additional_service_id;
+        $this->connector_id = $connector_id;
         $this->amount = $amount;
         $this->description = $description;
         $this->document_element_id = $document_element_id;
@@ -35,14 +39,16 @@ class AccountsRegistryMeta
 
 class AccountsMeta{
     use \App\Accounts\Model\AccountsTrait;
-    public function __construct($account_id,$description,$amount,$branch_id,$source_id,$advance_source_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount,$document_element_id)
+    public function __construct($account_id,$description,$amount,$branch_id,$user_id,$service_id,$connector_id,$additional_service_id,$time,$document_id,$transaction_method,$transaction_type,$active,$ending_balance_calculate,$subjective_amount,$document_element_id)
     {
         $this->account_id = $account_id;
         $this->description =  $description;
         $this->amount =  $amount;
         $this->branch_id =  $branch_id;
-        $this->source_id =  $source_id;
-        $this->advance_source_id =  $advance_source_id;
+        $this->user_id =  $user_id;
+        $this->service_id =  $service_id;
+        $this->additional_service_id =  $additional_service_id;
+        $this->connector_id =  $connector_id;
         $this->time =  $time;
         $this->document_id =  $document_id;
         $this->transaction_method =  $transaction_method;

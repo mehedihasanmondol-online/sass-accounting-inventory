@@ -14,24 +14,26 @@ class AccountsEndingBalance
     use \App\AccountsEndingBalance\Model\AccountsEndingBalanceTrait;
 
     public $assigned = 0;
-    public function __construct($connection=null)
+    public function __construct($connector=null)
     {
         $this->model = new App\AccountsEndingBalance\Model\AccountsEndingBalance();
-        $this->assistant = new CommonAssistant($connection);
+        $this->assistant = new CommonAssistant($connector);
     }
 
-    public function update_properties($branch_id,$source_id,$account_id,$date,$advance_source_id){
+    public function update_properties($branch_id,$user_id,$service_id,$account_id,$date,$additional_service_id,$connector_id){
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceView());
         $sql = "
-        where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.source_id = :source_id and accounts_ending_balances.advance_source_id = :advance_source_id and 
-        accounts_ending_balances.account_id = :account_id and  
+        where accounts_ending_balances.branch_id = :branch_id and accounts_ending_balances.user_id = :user_id and accounts_ending_balances.additional_service_id = :additional_service_id and 
+        accounts_ending_balances.account_id = :account_id and  accounts_ending_balances.service_id = :service_id and  accounts_ending_balances.connector_id = :connector_id and  
         date(accounts_ending_balances.time) = :date ";
         $result = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,array(
             ":branch_id" => $branch_id,
-            ":source_id" => $source_id,
-            ":advance_source_id" => $advance_source_id,
+            ":user_id" => $user_id,
+            ":additional_service_id" => $additional_service_id,
+            ":service_id" => $service_id,
             ":account_id" => $account_id,
+            ":connector_id" => $connector_id,
             ":date" => $date,
         ));
 
@@ -48,9 +50,11 @@ class AccountsEndingBalance
         else{
             $this->assigned = 0;
             $this->branch_id = $branch_id;
-            $this->source_id = $source_id;
+            $this->user_id = $user_id;
             $this->account_id = $account_id;
-            $this->advance_source_id = $advance_source_id;
+            $this->additional_service_id = $additional_service_id;
+            $this->service_id = $service_id;
+            $this->connector_id = $connector_id;
 
             $this->accural_balance = 0;
             $this->cash_balance = 0;
@@ -67,17 +71,18 @@ class AccountsEndingBalance
 
         return true;
     }
+
     public function get_first_entry_date(){
-        $result = $this->assistant->crud->retriever("accounts_ending_balances","date(time) as date","limit 1");
+        $result = $this->assistant->crud->retriever("accounts","date(time) as date","limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
 
     public function get_last_entry_date(){
-        $result = $this->assistant->crud->retriever("accounts_ending_balances","date(time) as date","order by time desc limit 1");
+        $result = $this->assistant->crud->retriever("accounts","date(time) as date","order by time desc limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
 
-//    public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
+//    public function get_ending_balances($account_ids,$branch_ids,$user_ids,$transaction_method,$date,$additional_service_ids=array()){
 //        $columns = "*";
 //        if ($transaction_method == 'accural'){
 //            $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
@@ -98,14 +103,14 @@ class AccountsEndingBalance
 //            ":initial" => 0,
 //        );
 //
-//        if (!$advance_source_ids){
-//            $advance_source_ids[] = "";
+//        if (!$additional_service_ids){
+//            $additional_service_ids[] = "";
 //        }
 //        if (!$branch_ids){
 //            $branch_ids[] = "";
 //        }
-//        if (!$source_ids){
-//            $source_ids[] = "";
+//        if (!$user_ids){
+//            $user_ids[] = "";
 //        }
 //
 //
@@ -120,15 +125,15 @@ class AccountsEndingBalance
 //            $sql .= " and accounts_ending_balances.branch_id in ($join_branch_ids) ";
 //        }
 //
-//        if ($source_ids){
-//            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
-//            $sql .= " and accounts_ending_balances.source_id in ($join_source_ids) ";
+//        if ($user_ids){
+//            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+//            $sql .= " and accounts_ending_balances.user_id in ($join_user_ids) ";
 //        }
 //
 //
-//        if ($advance_source_ids){
-//            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
-//            $sql .= " and accounts_ending_balances.advance_source_id in ($join_advance_source_ids) ";
+//        if ($additional_service_ids){
+//            $join_additional_service_ids = $this->assistant->crud->sql_in_maker($additional_service_ids);
+//            $sql .= " and accounts_ending_balances.additional_service_id in ($join_additional_service_ids) ";
 //        }
 //
 //        if ($date){
@@ -145,12 +150,12 @@ class AccountsEndingBalance
 //        return $last_ending_balances;
 //    }
 
-    public function get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
+    public function get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
 
-        return $this->v3_get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids);
+        return $this->v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array());
     }
 
-    public function v2_get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
+    public function v2_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
 
         $columns = "*";
         if ($transaction_method == 'accural'){
@@ -165,14 +170,23 @@ class AccountsEndingBalance
 
 
 
-        if (!$advance_source_ids){
-            $advance_source_ids[] = "";
+        if (!$additional_service_ids){
+            $additional_service_ids[] = "";
         }
+
+        if (!$connector_ids){
+            $connector_ids[] = "";
+        }
+        if (!$service_ids){
+            $service_ids[] = "";
+        }
+
+
         if (!$branch_ids){
             $branch_ids[] = "";
         }
-        if (!$source_ids){
-            $source_ids[] = "";
+        if (!$user_ids){
+            $user_ids[] = "";
         }
 
 
@@ -187,11 +201,22 @@ class AccountsEndingBalance
 
         foreach ($account_ids as $account_id){
             foreach ($branch_ids as $branch_id){
-                foreach ($source_ids as $source_id){
-                    foreach ($advance_source_ids as $advance_source_id){
-                        $additional_sql_array[] = " id in( select id from (
-                        select id from accounts_ending_balances where account_id = '$account_id' and branch_id = '$branch_id' and source_id = '$source_id' and advance_source_id = '$advance_source_id' and DATE(accounts_ending_balances.time) <= '$date'  order by time desc limit 1 
-                         ) as ids )";
+                foreach ($user_ids as $user_id){
+                    foreach ($service_ids as $service_id) {
+                        foreach ($additional_service_ids as $additional_service_id) {
+                            foreach ($connector_ids as $connector_id) {
+                                $additional_sql_array[] = " id in( select id from (
+                                select id from accounts_ending_balances where 
+                                account_id = '$account_id' and 
+                                branch_id = '$branch_id' and 
+                                user_id = '$user_id' and 
+                                service_id = '$service_id' and 
+                                additional_service_id = '$additional_service_id' and 
+                                connector_id = '$connector_id' and 
+                                DATE(accounts_ending_balances.time) <= '$date'  order by time desc limit 1 
+                                 ) as ids )";
+                            }
+                        }
                     }
 
                 }
@@ -213,7 +238,7 @@ class AccountsEndingBalance
 
         return $last_ending_balances;
     }
-    public function v3_get_ending_balances($account_ids,$branch_ids,$source_ids,$transaction_method,$date,$advance_source_ids=array()){
+    public function v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
         $columns = "*";
         if ($transaction_method == 'accural'){
             $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
@@ -234,15 +259,24 @@ class AccountsEndingBalance
             ":initial" => 0,
         );
 
-        if (!$advance_source_ids){
-            $advance_source_ids[] = "";
+        if (!$additional_service_ids){
+            $additional_service_ids[] = "";
         }
+        if (!$connector_ids){
+            $connector_ids[] = "";
+        }
+
         if (!$branch_ids){
             $branch_ids[] = "";
         }
-        if (!$source_ids){
-            $source_ids[] = "";
+        if (!$user_ids){
+            $user_ids[] = "";
         }
+
+        if (!$service_ids){
+            $service_ids[] = "";
+        }
+
 
 
         if ($account_ids){
@@ -256,16 +290,26 @@ class AccountsEndingBalance
             $sql .= " and sub_table.branch_id in ($join_branch_ids) ";
         }
 
-        if ($source_ids){
-            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
-            $sql .= " and sub_table.source_id in ($join_source_ids) ";
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and sub_table.user_id in ($join_user_ids) ";
+        }
+        if ($service_ids){
+            $join_service_ids = $this->assistant->crud->sql_in_maker($service_ids);
+            $sql .= " and sub_table.service_id in ($join_service_ids) ";
         }
 
 
-        if ($advance_source_ids){
-            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
-            $sql .= " and sub_table.advance_source_id in ($join_advance_source_ids) ";
+
+        if ($additional_service_ids){
+            $join_additional_service_ids = $this->assistant->crud->sql_in_maker($additional_service_ids);
+            $sql .= " and sub_table.additional_service_id in ($join_additional_service_ids) ";
         }
+        if ($connector_ids){
+            $join_connector_ids = $this->assistant->crud->sql_in_maker($connector_ids);
+            $sql .= " and sub_table.connector_id in ($join_connector_ids) ";
+        }
+        
 
         if ($date){
             $sql .= ' and DATE(sub_table.time) <= :date ';
@@ -339,12 +383,12 @@ class AccountsEndingBalance
 
                     foreach ($items as $item){
 
-                        $ending_balance_instance->update_properties($item['branch_id'],$item['source_id'],$item['account_id'],$search_date,$item['advance_source_id']);
+                        $ending_balance_instance->update_properties($item['branch_id'],$item['user_id'],$item['account_id'],$search_date,$item['additional_service_id']);
 
                         $ending_balance_instance->account_id = $item['account_id'];
                         $ending_balance_instance->branch_id = $item['branch_id'];
-                        $ending_balance_instance->source_id = $item['source_id'];
-                        $ending_balance_instance->advance_source_id = $item['advance_source_id'];
+                        $ending_balance_instance->user_id = $item['user_id'];
+                        $ending_balance_instance->additional_service_id = $item['additional_service_id'];
                         if (!$ending_balance_instance->assigned){
                             $ending_balance_instance->time = $search_date." ".$just_time;
                             $ending_balance_instance->cash_balance = $item['cash_balance'];
@@ -365,7 +409,7 @@ class AccountsEndingBalance
 
                 },function ($transaction) use (&$debugger){ /// on error call back
                     $debugger->add_error($transaction->error);
-                },$assistant->crud->connection);
+                },$assistant->crud->connector);
 
                 if ($debugger->issue_found()){
                     $continue = 0;

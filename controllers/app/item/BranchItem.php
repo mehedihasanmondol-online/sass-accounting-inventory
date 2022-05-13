@@ -830,7 +830,6 @@ class BranchItem
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         /// stock
         $description = "Stock increment ".$this->item_name;
@@ -851,7 +850,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(58,$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources));
+        $accounts_manager_instance->add_registry(58,'',$this->branch_item_id,'',join(',',$advance_sources),$this->assistant->number->amount($this->quantity * $this->rate),$description);
 
         return $accounts_manager_instance->execute();
     }
@@ -879,7 +878,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(59,$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),$this->flat_rate);
+        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,'',join(',',$advance_sources),$this->flat_quantity,$description,$this->flat_rate);
 
         return $accounts_manager_instance->execute();
     }

@@ -37,8 +37,8 @@ class DocumentBaseStockUpdate
 
     }
 
-    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$advance_sources,$description,$additional_stock_id){
-        $this->sync_data[] = array_merge(array(
+    public function add_item_requirement($branch_item_id,$amount,$document_element_id,$additional_service_ids,$description,$additional_stock_id,$connector_ids){
+        $this->sync_data[] = array(
             "offset" => 0,
             "limit" => $this->item_per_line,
             "status" => 0, /// 1 meaning stock data matched,
@@ -48,10 +48,10 @@ class DocumentBaseStockUpdate
             "purchase_price" => $amount,
             "document_element_id" => $document_element_id,
             "description" => $description,
-            "advance_sources" => $advance_sources,
+            "additional_service_ids" => $additional_service_ids,
+            "connector_ids" => $connector_ids,
             "adjustment_items" => array(),
-        ),
-            $advance_sources);
+        );
     }
 
     public function sync_stocks(){

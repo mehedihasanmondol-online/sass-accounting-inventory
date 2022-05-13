@@ -12,14 +12,16 @@ trait AccountsTrait{
     public $id = "";
     public $branch_id = "";
     public $document_id = "";
-    public $source_id = "";
+    public $user_id = "";
+    public $service_id = "";
+    public $additional_service_id = "";
+    public $connector_id = "";
     public $amount = "";
     public $ending_balance_calculate = "";
     public $transaction_method = "";
     public $transaction_type = "";
     public $account_id = "";
     public $subjective_amount = "";
-    public $advance_source_id = "";
     public $description = "";
     public $active = "";
     public $time = "";
@@ -60,12 +62,14 @@ class DocumentBaseStockGenerateView extends Accounts {
     public function __construct()
     {
         $this->branch_id = "accounts.branch_id";
-        $this->source_id = "accounts.source_id";
+        $this->user_id = "accounts.user_id";
         $this->document_id = "accounts.document_id";
         $this->amount = "accounts.amount";
         $this->subjective_amount = "accounts.subjective_amount";
         $this->time = "accounts.time";
-        $this->advance_source_id = "accounts.advance_source_id";
+        $this->service_id = "accounts.service_id";
+        $this->additional_service_id = "accounts.additional_service_id";
+        $this->connector_id = "accounts.connector_id";
         $this->document_element_id = "accounts.document_element_id";
     }
 }
@@ -84,7 +88,7 @@ class AccountsDocumentView extends Accounts {
     {
         $this->branch_id = "accounts.branch_id";
         $this->document_id = "accounts.document_id";
-        $this->source_id = "accounts.source_id";
+        $this->user_id = "accounts.user_id";
         $this->amount = "accounts.amount";
         $this->active = "accounts.active";
         $this->time = "accounts.time";
@@ -93,7 +97,9 @@ class AccountsDocumentView extends Accounts {
         $this->account_id = "accounts.account_id";
         $this->description = "accounts.description";
         $this->subjective_amount = "accounts.subjective_amount";
-        $this->advance_source_id = "accounts.advance_source_id";
+        $this->service_id = "accounts.service_id";
+        $this->additional_service_id = "accounts.additional_service_id";
+        $this->connector_id = "accounts.connector_id";
         $this->transaction_type = "accounts.transaction_type";
         $this->document_element_id = "accounts.document_element_id";
 
@@ -137,7 +143,7 @@ class AccountsSourceIdView extends Accounts {
 
     public function __construct()
     {
-        $this->source_id = "accounts.source_id";
+        $this->user_id = "accounts.user_id";
     }
 }
 

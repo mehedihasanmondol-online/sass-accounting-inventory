@@ -13,7 +13,7 @@ class TransactionReport
     public $start_date = "";
     public $end_date = "";
     public $account_ids = array();
-    public $source_ids = array();
+    public $user_ids = array();
     public $branch_ids = array();
     public $transaction_method = '';
     public $settings;
@@ -56,7 +56,7 @@ class TransactionReport
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->account_ids = $_REQUEST['accounts_id'] ?? $this->account_ids;
         $this->transaction_method = $_REQUEST['transaction_method'] ?? $this->transaction_method;
-        $this->source_ids = $_REQUEST['user_id'] ?? $this->source_ids;
+        $this->user_ids = $_REQUEST['user_id'] ?? $this->user_ids;
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
 
 
@@ -64,8 +64,11 @@ class TransactionReport
             $this->account_ids = 'all';
         }
 
-        if ($this->source_ids == 'all'){
-            $this->source_ids = '';
+        if ($this->user_ids == 'all'){
+            $this->user_ids = array();
+        }
+        if (!$this->user_ids){
+            $this->user_ids = array();
         }
 
 
@@ -89,8 +92,8 @@ class TransactionReport
             $this->account_ids = $this->account_ids ? array($this->account_ids) : $this->account_ids;
         }
 
-        if (gettype($this->source_ids) != 'array'){
-            $this->source_ids = $this->source_ids ? array($this->source_ids) : $this->source_ids;
+        if (gettype($this->user_ids) != 'array'){
+            $this->user_ids = $this->user_ids ? array($this->user_ids) : $this->user_ids;
         }
 
         if (gettype($this->branch_ids) != 'array'){
@@ -191,7 +194,7 @@ class TransactionReport
                 if (!$loop_finish){
                     $last_ending_balances = array();
                     if ($current_ending_account_ids){
-                        $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
+                        $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->user_ids,array(), $this->transaction_method,$ending_balance_date,array(),array());
 
                     }
 
@@ -218,7 +221,7 @@ class TransactionReport
 
 
 
-                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->user_ids,array(),$this->transaction_method,$this->start_date,$this->end_date,array(),array(),false,
                             $process_data[$account['id']]['offset'],
                             $this->limit
                         );
@@ -337,8 +340,8 @@ class TransactionReport
             $report_info_array[] = "Report type: ".$string_instance->readable_text($this->transaction_method);
 
             $profile_instance = new Profile($this->assistant->crud->connection);
-            if ($this->source_ids){
-                $profile_instance->update_properties($this->source_ids[0]);
+            if ($this->user_ids){
+                $profile_instance->update_properties($this->user_ids[0]);
 
                 $report_info .= "<p>Contact: ".$profile_instance->name;
                 $report_info_array[] = "Contact: ".$profile_instance->name;

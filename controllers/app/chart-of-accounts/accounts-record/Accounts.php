@@ -13,10 +13,10 @@ class Accounts
 
     use \App\Accounts\Model\AccountsTrait;
 
-    public function __construct($connection=null)
+    public function __construct($connector=null)
     {
         $this->model = new App\Accounts\Model\Accounts();
-        $this->assistant = new CommonAssistant($connection);
+        $this->assistant = new CommonAssistant($connector);
     }
 
 
@@ -43,30 +43,30 @@ class Accounts
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
     }
 
-    public function get_accounts($account_id,$transaction_method,$advance_source_id,$branch_id="",$source_id=""){
+    public function get_accounts($account_id,$transaction_method,$additional_service_id,$branch_id="",$user_id=""){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsView());
         $sql = " 
-        where account_id = :account_id and transaction_method = :transaction_method  and advance_source_id = :advance_source_id  ";
+        where account_id = :account_id and transaction_method = :transaction_method  and additional_service_id = :additional_service_id  ";
         $data = array(
             ":account_id" => $account_id,
             ":transaction_method" => $transaction_method,
-            ":advance_source_id" => $advance_source_id,
+            ":additional_service_id" => $additional_service_id,
         );
 
         if ($branch_id){
             $sql .= " and branch_id = :branch_id ";
             $data[':branch_id'] = $branch_id;
         }
-        if ($source_id){
-            $sql .= " and source_id = :source_id ";
-            $data[':source_id'] = $source_id;
+        if ($user_id){
+            $sql .= " and user_id = :user_id ";
+            $data[':user_id'] = $user_id;
         }
 
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$data,true);
     }
 
 
-    public function get_report_accounts($account_ids,$branch_ids,$source_ids,$transaction_method,$start_date,$end_date,$advance_source_ids=array(),$source_id_view=false,$skip=0,$limit=0,$with_name_description=false){
+    public function get_report_accounts($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$start_date,$end_date,$additional_service_ids=array(),$connector_ids=array(),$user_id_view=false,$skip=0,$limit=0,$with_name_description=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $join_sql = "";
         if ($with_name_description){
@@ -81,7 +81,7 @@ class Accounts
                 where accounts.id > :initial
                 ";
 
-        if ($source_id_view){
+        if ($user_id_view){
             $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
         }
         if ($with_name_description){
@@ -104,20 +104,35 @@ class Accounts
             $sql .= " and accounts.branch_id in ($join_branch_ids) ";
         }
 
-        if ($source_ids){
-            $join_source_ids = $this->assistant->crud->sql_in_maker($source_ids);
-            $sql .= " and accounts.source_id in ($join_source_ids) ";
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and accounts.user_id in ($join_user_ids) ";
         }
 
-        if (!$advance_source_ids){
-            $advance_source_ids[] = "";
+        if ($service_ids){
+            $join_service_ids = $this->assistant->crud->sql_in_maker($service_ids);
+            $sql .= " and accounts.service_id in ($join_service_ids) ";
         }
 
-        if ($advance_source_ids){
-            $join_advance_source_ids = $this->assistant->crud->sql_in_maker($advance_source_ids);
-            $sql .= " and accounts.advance_source_id in ($join_advance_source_ids) ";
+
+        if (!$additional_service_ids){
+            $additional_service_ids[] = "";
         }
 
+        if (!$connector_ids){
+            $connector_ids[] = "";
+        }
+
+
+        if ($additional_service_ids){
+            $join_additional_service_ids = $this->assistant->crud->sql_in_maker($additional_service_ids);
+            $sql .= " and accounts.additional_service_id in ($join_additional_service_ids) ";
+        }
+        
+        if ($connector_ids){
+            $join_connector_ids = $this->assistant->crud->sql_in_maker($connector_ids);
+            $sql .= " and accounts.connector_id in ($join_connector_ids) ";
+        }
 
         if ($transaction_method){
             $sql .= " and accounts.transaction_method = :transaction_method ";
@@ -136,42 +151,39 @@ class Accounts
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
-            if ($skip === "" or $skip === " "){
-                return array();
-            }
         }
 
         return $this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true);
     }
 
-    public function get_branch_item_source_ids_by_date($start_date,$end_date){
+    public function get_branch_item_user_ids_by_date($start_date,$end_date){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
-        $sql = "where  DATE(accounts.time)>=:start_date and DATE(accounts.time)<=:end_date  and accounts.source_id like :source_id group by accounts.source_id";
+        $sql = "where  DATE(accounts.time)>=:start_date and DATE(accounts.time)<=:end_date  and accounts.user_id like :user_id group by accounts.user_id";
         $sql_data = array(
             ":start_date" => $start_date,
             ":end_date" => $end_date,
-            ":source_id" => (new IdInformation())->id_type('branch_item')."%",
+            ":user_id" => (new IdInformation())->id_type('branch_item')."%",
         );
-        $source_ids = array();
+        $user_ids = array();
         foreach ($this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true) as $item){
-            $source_ids[] = $item['source_id'];
+            $user_ids[] = $item['user_id'];
         }
-        return $source_ids;
+        return $user_ids;
     }
 
-    public function get_branch_item_size_source_ids_by_date($start_date,$end_date){
+    public function get_branch_item_size_user_ids_by_date($start_date,$end_date){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsSourceIdView());
-        $sql = "where  DATE(accounts.time)>=:start_date and DATE(accounts.time)<=:end_date  and accounts.source_id like :source_id group by accounts.source_id";
+        $sql = "where  DATE(accounts.time)>=:start_date and DATE(accounts.time)<=:end_date  and accounts.user_id like :user_id group by accounts.user_id";
         $sql_data = array(
             ":start_date" => $start_date,
             ":end_date" => $end_date,
-            ":source_id" => (new IdInformation())->id_type('branch_item_size')."%",
+            ":user_id" => (new IdInformation())->id_type('branch_item_size')."%",
         );
-        $source_ids = array();
+        $user_ids = array();
         foreach ($this->assistant->crud->retriever("accounts",$columns,$sql,$sql_data,true) as $item){
-            $source_ids[] = $item['source_id'];
+            $user_ids[] = $item['user_id'];
         }
-        return $source_ids;
+        return $user_ids;
     }
 
 
