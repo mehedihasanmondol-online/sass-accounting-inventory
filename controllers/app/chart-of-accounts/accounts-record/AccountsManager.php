@@ -85,7 +85,7 @@ class AccountsManager
         }
     }
 
-    public function add_registry($document_element_id,$user_id,$service_id,$connector_id,$additional_service_id,$amount,$description,$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
+    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id,$connector_id,$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
@@ -504,7 +504,7 @@ class AccountsManager
                 ///only branch item not branch item size
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item' and $document_element_id){
                     // purchase account entry
-                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['branch_item_id'],$item['connector_ids'],$item['additional_service_ids'],$item['purchase_price'],"Cost of goods sold price => ".$item['description']);
+                    $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['branch_item_id'],$item['purchase_price'],"Cost of goods sold price => ".$item['description'],join(",",$item['additional_service_ids']),join(",",$item['connector_ids']));
 
                 }
 
@@ -513,6 +513,7 @@ class AccountsManager
                     "document_element_id" => $item['document_element_id'],
                     "service_id" => $item['branch_item_id'],
                     "additional_service_id" => join(",",$item['additional_service_ids']),
+                    "connector_id" => join(",",$item['connector_ids']),
                 ),true,false,true) as $index => $map_item){
 
                     $subjective_amount = 0;
@@ -608,7 +609,7 @@ class AccountsManager
                                     $accounts_last_update_instance->connector_id = $connector_id;
                                     $accounts_last_update_instance->additional_service_id = $additional_service_id;
 
-                                    $accounts_last_update_instance->update_properties($account_id, $branch_id, $user_id, $additional_service_id);
+                                    $accounts_last_update_instance->update_properties($account_id, $branch_id, $user_id,$branch_item_id, $additional_service_id,$connector_id);
 
                                     if (!$accounts_last_update_instance->assigned) {
                                         $accounts_last_update_instance->add();

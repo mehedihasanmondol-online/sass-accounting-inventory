@@ -867,21 +867,43 @@ class Sale
             }
 
             // item
-            $accounts_manager_instance->add_registry(4,$this->receiver_id,$item['line_total'],"Sale item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(
+                4,
+                $this->receiver_id,
+                $item['branch_item_id'],
+                $item['line_total'],
+                "Sale item ".$description,join(',',$advance_sources),
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+            );
             // vat
-            $accounts_manager_instance->add_registry(3,$this->receiver_id,$item['flat_vat'],"Sale item vat ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(3,
+                $this->receiver_id,
+                $item['branch_item_id'],
+                $item['flat_vat'],
+                "Sale item vat ".$description,
+                join(',',$advance_sources),
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+            );
         }
 
         /// invoice base vat accounts entry
         if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
             // vat
-            $accounts_manager_instance->add_registry(3,$this->receiver_id,$this->total_vat,"Sale vat ");
+            $accounts_manager_instance->add_registry(3,$this->receiver_id,'',$this->total_vat,"Sale vat ",'',
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         }
 
-        $accounts_manager_instance->add_registry(62,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
-        $accounts_manager_instance->add_registry(1,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
-        $accounts_manager_instance->add_registry(6,$this->receiver_id,$this->round_amount,"Sale Round amount ");
-        $accounts_manager_instance->add_registry(2,$this->receiver_id,$this->flat_discount,"Sale discount ");
+        $accounts_manager_instance->add_registry(62,$this->receiver_id,'',$this->total_labor_cost,"Labor cost ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+
+        $accounts_manager_instance->add_registry(1,$this->receiver_id,'',$this->total_transport_cost,"Transport cost ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+
+        $accounts_manager_instance->add_registry(6,$this->receiver_id,'',$this->round_amount,"Sale Round amount ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+
+        $accounts_manager_instance->add_registry(2,$this->receiver_id,'',$this->flat_discount,"Sale discount ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
 
         return $accounts_manager_instance->execute();
     }
@@ -1115,32 +1137,39 @@ class Sale
 
         if ($this->edit_sale_info['total_labor_cost']){
             //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
+            $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse",'',
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         }
         if ($this->edit_sale_info['total_transport_cost']){
             //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
+            $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse",'',
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         }
 
         if ($this->edit_sale_info['round_amount']){
             //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
+            $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse",'',
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         }
 
         if ($this->edit_sale_info['adjustment_discount']){
             //reverse accounts entry for adjustment_discount
-            $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,$number_instance->negative_number($this->edit_sale_info['adjustment_discount']),"Adjustment discount reverse");
+            $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['adjustment_discount']),"Adjustment discount reverse",'',
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         }
 
 
         // new account entry for labor cost
-        $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$this->total_labor_cost,"Labor cost ",'',join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         // new account entry for transport cost
-        $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$this->total_transport_cost,"Transport cost ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         // new account entry for round amount
-        $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,$this->round_amount,"Round amount ");
+        $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$this->round_amount,"Round amount ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
         // new account entry for adjustment_discount
-        $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,$this->adjustment_discount,"Adjustment discount amount ");
+        $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$this->adjustment_discount,"Adjustment discount amount ",'',
+            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
 
 
         return $accounts_manager_instance->execute();

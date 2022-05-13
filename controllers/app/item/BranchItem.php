@@ -850,7 +850,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(58,'',$this->branch_item_id,'',join(',',$advance_sources),$this->assistant->number->amount($this->quantity * $this->rate),$description);
+        $accounts_manager_instance->add_registry(58,'',$this->branch_item_id,$this->assistant->number->amount($this->quantity * $this->rate),$description,join(',',$advance_sources),'');
 
         return $accounts_manager_instance->execute();
     }
@@ -878,7 +878,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,'',join(',',$advance_sources),$this->flat_quantity,$description,$this->flat_rate);
+        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),'',$this->flat_rate);
 
         return $accounts_manager_instance->execute();
     }

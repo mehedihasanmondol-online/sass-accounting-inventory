@@ -42,16 +42,18 @@ class Item
 
     public $item_additional_fields = array();
     public $manufacture = 0;
+    public $settings;
 
     public function __construct($connection = null)
     {
         $this->model = new App\Item\Model\Item();
         $this->assistant = new CommonAssistant($connection);
-        $setting_instance = new Setting($this->assistant->crud->connection);
-        $setting_instance->update_item_additional_fields_property();
-        $setting_instance->update_required_document_property();
-        $this->item_additional_fields = $setting_instance->item_additional_fields;
-        $this->manufacture = $setting_instance->is_manufacture_switch_on();
+        $this->settings = new Setting($this->assistant->crud->connection);
+        $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->item_additional_fields = $this->settings->item_additional_fields;
+        $this->manufacture = $this->settings->is_manufacture_switch_on();
 
 
     }
@@ -557,6 +559,11 @@ class Item
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
 
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $inventory_account = $accounts_mask_instance->get_mask_account_id("inventory",$accounts_mask_instance->get_accounts_mask_list($this->settings->business_type_id));
+        $stock_account = $accounts_mask_instance->get_mask_account_id("stock",$accounts_mask_instance->get_accounts_mask_list($this->settings->stock_business_type_id));
+
+
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
         $item_ids = $requirement['item_ids'] ?? '';
@@ -579,19 +586,48 @@ class Item
         left join branch_item_sizes on branch_item_sizes.branch_item_id = branch_items.branch_item_id 
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+        value_stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+            
+            
         ";
 
         $inventory_type_join_sql = "
         left join branch_item_inventory_types on branch_item_inventory_types.branch_item_id = branch_items.branch_item_id 
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+        value_stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+            
+            
         ";
 
         $combined_stock_join_sql = "
         left join combined_additional_stocks on 
         combined_additional_stocks.branch_item_id = branch_items.branch_item_id and 
         combined_additional_stocks.size_id = branch_item_sizes.item_size_id and 
-        combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
+        combined_additional_stocks.inventory_type_id = combined_additional_stocks.item_inventory_type_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+        value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+        value_stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+           
         ";
 
 
@@ -614,6 +650,19 @@ class Item
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeAndInventoryTypeStockValueView());
 
         }
+        else if (!$this->item_additional_fields['size'] and !$this->manufacture){
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+            left join accounts_last_updates as value_stock_update on value_stock_update.service_id = branch_items.branch_item_id and 
+            value_stock_update.account_id = :value_stock_account_id and value_stock_update.branch_id = branch_items.branch_id and 
+            value_stock_update.additional_service_id = '' and value_stock_update.connector_id = '' and value_stock_update.user_id = ''   
+            
+            
+            ";
+        }
 
         $sql = " left join branch_items on branch_items.item_id = items.item_id
         
@@ -632,7 +681,12 @@ class Item
 
         $sql_data = array(
             ":assign_active" => 1,
+
+            ":stock_account_id" => $stock_account,
+            ":value_stock_account_id" => $inventory_account,
         );
+
+
 
         if ($item_ids){
             $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
@@ -700,7 +754,6 @@ class Item
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
-
 
         $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
 
