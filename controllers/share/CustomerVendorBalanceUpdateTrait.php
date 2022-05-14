@@ -58,7 +58,7 @@ trait CustomerVendorBalanceUpdateTrait
         }
 
 
-        $accounts_manager_instance->add_registry($document_element_id,$this->user_id,$this->amount,"Balance increment ");
+        $accounts_manager_instance->add_registry($document_element_id,$this->user_id,'',$this->amount,"Balance increment ");
 
         return $accounts_manager_instance->execute();
     }

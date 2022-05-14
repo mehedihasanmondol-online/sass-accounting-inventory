@@ -298,7 +298,7 @@ class EarningTransfer
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
         //amount
-        $accounts_manager_instance->add_registry(79,$this->receiver_id,$this->amount,"Earning transfer ");
+        $accounts_manager_instance->add_registry(79,$this->receiver_id,'',$this->amount,"Earning transfer ");
 
         return $accounts_manager_instance->execute();
     }
