@@ -401,8 +401,7 @@ class UndeliveredCancel
     public function generate_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
-
+        $connector_ids = (new Sale($this->assistant->crud->connection))->connector_user_ids($this->sale_document_id);
         foreach ($this->items as $item){
             $advance_sources = array();
             $description = $item['name'];
@@ -422,7 +421,7 @@ class UndeliveredCancel
             }
 
             // item amount account entry
-            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['line_total'],"Undelivered cancel Sale item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(21,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Undelivered cancel Sale item ".$description,join(',',$advance_sources),join(",",$connector_ids));
         }
 
         return $accounts_manager_instance->execute();
