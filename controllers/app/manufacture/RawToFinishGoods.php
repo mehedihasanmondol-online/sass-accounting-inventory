@@ -528,7 +528,6 @@ class RawToFinishGoods
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         $new_goods_document_element_id = 52;
         $material_document_element_id = 50;
 
@@ -536,7 +535,7 @@ class RawToFinishGoods
             $new_goods_document_element_id = 107;
             $material_document_element_id = 106;
         }
-        if ($this->document_type_option_id == 41){
+        elseif ($this->document_type_option_id == 41){
             $new_goods_document_element_id = 113;
             $material_document_element_id = 112;
         }
@@ -560,7 +559,7 @@ class RawToFinishGoods
                 $advance_sources[] = $item['branch_item_inventory_type_id'];
                 $description .= " - ".$item['inventory_type'];
             }
-            $accounts_manager_instance->add_registry($new_goods_document_element_id,$this->receiver_id,$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry($new_goods_document_element_id,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Finish goods item ".$description,join(',',$advance_sources));
 
         }
         foreach ($this->material_items as $item){
@@ -582,7 +581,7 @@ class RawToFinishGoods
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry($material_document_element_id,$this->receiver_id,$item['line_total'],"Raw material item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry($material_document_element_id,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Raw material item ".$description,join(',',$advance_sources));
 
         }
 
@@ -630,7 +629,7 @@ class RawToFinishGoods
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry($new_goods_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry($new_goods_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
 
         foreach ($this->material_items as $item){
@@ -652,7 +651,7 @@ class RawToFinishGoods
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry($material_document_element_id,$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry($material_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),$item['flat_rate']);
         }
 
 
