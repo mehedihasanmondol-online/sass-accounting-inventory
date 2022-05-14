@@ -397,7 +397,7 @@ class ReceiptCollection
             // item account entry
             $filter = $array_instance->query_in_array($get_accounts_information,array("id" => $item['account_id']));
             if ($filter){
-                $accounts_manager_instance->add_registry($this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,$item['amount'],"Voucher item ".$item['name'],$this->reference_profile_id,0,$item['account_id']);
+                $accounts_manager_instance->add_registry($this->document_type_id.$this->document_type_option_id.$filter['secondary_account_id'],$this->receiver_id,'',$item['amount'],"Voucher item ".$item['name'],'',$this->reference_profile_id,0,$item['account_id']);
 
             }
 
