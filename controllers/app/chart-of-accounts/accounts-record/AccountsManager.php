@@ -87,7 +87,7 @@ class AccountsManager
         }
     }
 
-    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id,$connector_id,$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
+    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
@@ -443,19 +443,52 @@ class AccountsManager
             foreach ($this->document_base_stock_update_instance->adjustable_items as $item){
                 $branch_items_ids[] = $item['branch_item_id'];
             }
-            $stock_items = $branch_item_instance->get_stock_flow_branch_items($branch_items_ids);
-//            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
-            foreach ($stock_items as $item){
-                $filter = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
-                    "branch_item_id" => $item['branch_item_id']
+
+            $stock_items = $branch_item_instance->get_stocks($branch_items_ids);
+            //            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
+
+            foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
+                $stock_item = $array_instance->filter_in_array($stock_items,array(
+                    "branch_item_id" => $adjustable_item['branch_item_id']
                 ),false);
-                if ($filter){
-                    $expected_stock = $filter['expected_amount'] - $item['stock'];
-                    $debugger->add_message("Document base stock doesn't match of ".$item['name']." and its need ".$expected_stock." ".$item['unit_name']." too "." and its have ".$this->assistant->number->amount($item['stock'])." ".$item['unit_name']);
+                if ($stock_item){
+                    if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                        $additional_stock = $array_instance->query_in_array($stock_item['combines_stocks'],array(
+                            "combined_stock_id" => $adjustable_item['additional_stock_id']
+                        ));
+                        if ($additional_stock){
+                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
+
+                        }
+                    }
+                    elseif ($this->settings->item_additional_fields['size']){
+                        $additional_stock = $array_instance->query_in_array($stock_item['sizes'],array(
+                            "branch_item_size_id" => $adjustable_item['additional_stock_id']
+                        ));
+                        if ($additional_stock){
+                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
+
+                        }
+                    }
+                    elseif ($this->settings->is_manufacture_switch_on()){
+                        $additional_stock = $array_instance->query_in_array($stock_item['inventory_types'],array(
+                            "branch_item_size_id" => $adjustable_item['additional_stock_id']
+                        ));
+                        if ($additional_stock){
+                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
+
+                        }
+                    }
+                    else{
+                        $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($stock_item['stock'])." ".$stock_item['unit_name']);
+
+                    }
+
+
 
                 }
-
             }
+
 
             $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
 

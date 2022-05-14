@@ -13,10 +13,37 @@ class DoctorSaleRecord
 
     use \App\DoctorSaleRecord\Model\DoctorSaleRecordTrait;
 
+    public $assigned = 0;
+
     public function __construct($connection=null)
     {
         $this->model = new App\DoctorSaleRecord\Model\DoctorSaleRecord();
         $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\DoctorSaleRecord\Model\DoctorSaleRecordView());
+        $sql = "
+        where doctor_sale_records.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("doctor_sale_records",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+        }
+
+
+        return true;
+
     }
 
     public function create(){

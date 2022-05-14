@@ -337,6 +337,7 @@ class BranchItem
         stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
         
         where branch_items.branch_item_id in($join_ids) ";
+
         $data = $this->assistant->crud->retriever("branch_items",$columns,$sql,array(
             ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
         ),true);

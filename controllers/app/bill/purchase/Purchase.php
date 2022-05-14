@@ -675,22 +675,22 @@ class Purchase
             }
 
             // item account entry
-            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['line_total'],"Purchase item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(26,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
 
             //inventory value
-            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['line_total'],"Purchase item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(101,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
             // vat
-            $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['vat'],"Purchase item vat ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(25,$this->receiver_id,$item['branch_item_id'],$item['vat'],"Purchase item vat ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids));
         }
 
         //labor cost account entry
-        $accounts_manager_instance->add_registry(64,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(64,$this->receiver_id,'',$this->total_labor_cost,"Labor cost ",'',join(",",$this->sales_coordinator_ids));
         // transport cost
-        $accounts_manager_instance->add_registry(23,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(23,$this->receiver_id,'',$this->total_transport_cost,"Transport cost ",'',join(",",$this->sales_coordinator_ids));
         // round amount account entry
-        $accounts_manager_instance->add_registry(29,$this->receiver_id,$this->round_amount,"Purchase Round amount ");
+        $accounts_manager_instance->add_registry(29,$this->receiver_id,'',$this->round_amount,"Purchase Round amount ",'',join(",",$this->sales_coordinator_ids));
         //discount account entry
-        $accounts_manager_instance->add_registry(24,$this->receiver_id,$this->flat_discount,"Purchase discount ");
+        $accounts_manager_instance->add_registry(24,$this->receiver_id,'',$this->flat_discount,"Purchase discount ",'',join(",",$this->sales_coordinator_ids));
 
         return $accounts_manager_instance->execute();
     }
@@ -717,7 +717,7 @@ class Purchase
             }
 
             // item stock account entry
-            $accounts_manager_instance->add_registry(27,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate']);
 
         }
 
@@ -960,24 +960,24 @@ class Purchase
 
         if ($this->edit_purchase_info['total_labor_cost']){
             //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
+            $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
         }
         if ($this->edit_purchase_info['total_transport_cost']){
             //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
+            $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
         }
 
         if ($this->edit_purchase_info['round_amount']){
             //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
+            $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
         }
 
         // new account entry for labor cost
-        $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(64,$document_instance->receiver_id,'',$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
-        $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(23,$document_instance->receiver_id,'',$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
-        $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
+        $accounts_manager_instance->add_registry(29,$document_instance->receiver_id,'',$this->round_amount,"Purchase Round amount ");
 
 
         return $accounts_manager_instance->execute();

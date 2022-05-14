@@ -183,6 +183,7 @@
                 </div>
                 {{/ifCond}}
 
+                {{#ifCond document_type '==' '1'}}
                 {{#if software_info.doctor_and_patient}}
                     {{#ifCond doctor_name '!==' ''}}
                     <div>
@@ -197,6 +198,7 @@
                     {{/ifCond}}
 
                 {{/if}}
+                {{/ifCond}}
 
 
             </div>
@@ -1388,6 +1390,7 @@
             <div class="uk-grid" data-uk-grid-margin>
 
                 {{#if software_info.doctor_and_patient}}
+                {{#ifCond document_type '==' 'invoice'}}
                 <div class="uk-width-medium-5-10" data-uk-tooltip="" title="Doctor">
                     <select class="doctor-selectize" name="doctor">
                         <option value="">Doctor</option>
@@ -1398,6 +1401,7 @@
                         <option value="">Chamber</option>
                     </select>
                 </div>
+                {{/ifCond}}
 
                 {{/if}}
 

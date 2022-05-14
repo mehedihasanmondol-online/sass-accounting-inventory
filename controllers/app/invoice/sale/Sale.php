@@ -118,41 +118,20 @@ class Sale
         $connector_ids = array();
 
         try{
-            $sale_person = $this->assistant->crud->retriever("user_sales_records","user_id",
-                "
-            where document_id =  :document_id 
-            ",array(
-                    ":document_id" => $document_id
-                )
-            );
 
-            $doctor = $this->assistant->crud->retriever("doctor_sale_records","user_id",
-                "
-            where document_id =  :document_id 
-            ",array(
-                    ":document_id" => $document_id
-                )
-            );
-
-
-            $coordinators = $this->assistant->crud->retriever("document_coordinators","user_id",
-                "
-            where document_id =  :document_id 
-            ",array(
-                    ":document_id" => $document_id
-                )
-                ,true);
-
-            if ($sale_person){
-                $connector_ids[] = $sale_person['user_id'];
-            }
-            if ($doctor){
-                $connector_ids[] = $doctor['user_id'];
+            $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+            $sale_record_instance->update_properties($document_id);
+            if ($sale_record_instance->assigned){
+                $connector_ids[] = $sale_record_instance->user_id;
             }
 
-            foreach ($coordinators as $coordinator){
-                $connector_ids[] = $coordinator['user_id'];
+            $doctor_instance = new DoctorSaleRecord($this->assistant->crud->connection);
+            $doctor_instance->update_properties($document_id);
+            if ($doctor_instance->assigned){
+                $connector_ids[] = $doctor_instance->user_id;
             }
+
+            $connector_ids = array_merge($connector_ids,explode(",",(new Coordinator($this->assistant->crud->connection))->get_coordinator_ids($document_id)));
 
         }catch (Exception $exception){
 
@@ -309,8 +288,14 @@ class Sale
             $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
 
             if ($this->settings->doctor_and_patient){
-                $maintainer_info = array_merge($maintainer_info,(new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id));
+                $maintainer_info = array_merge($maintainer_info,array_merge(array(
+                    "doctor_name" => '',
+                    "doctor_institute_name" => ''
+                ),
+                (new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id))
+                );
             }
+
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
                 get_object_vars($sale_document_custom_property_view),
                 $this->document_change_view_data($document_id),
@@ -1190,39 +1175,32 @@ class Sale
 
         if ($this->edit_sale_info['total_labor_cost']){
             //reverse accounts entry for labor cost
-            $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse",'',
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+            $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_labor_cost']),"Labor cost reverse");
         }
         if ($this->edit_sale_info['total_transport_cost']){
             //reverse accounts entry for transport cost
-            $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse",'',
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+            $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['total_transport_cost']),"Transport cost reverse");
         }
 
         if ($this->edit_sale_info['round_amount']){
             //reverse accounts entry for round amount
-            $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse",'',
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+            $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['round_amount']),"Round amount reverse");
         }
 
         if ($this->edit_sale_info['adjustment_discount']){
             //reverse accounts entry for adjustment_discount
-            $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['adjustment_discount']),"Adjustment discount reverse",'',
-                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+            $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$number_instance->negative_number($this->edit_sale_info['adjustment_discount']),"Adjustment discount reverse");
         }
 
 
         // new account entry for labor cost
-        $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$this->total_labor_cost,"Labor cost ",'',join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+        $accounts_manager_instance->add_registry(62,$document_instance->receiver_id,'',$this->total_labor_cost,"Labor cost ");
         // new account entry for transport cost
-        $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$this->total_transport_cost,"Transport cost ",'',
-            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+        $accounts_manager_instance->add_registry(1,$document_instance->receiver_id,'',$this->total_transport_cost,"Transport cost ");
         // new account entry for round amount
-        $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$this->round_amount,"Round amount ",'',
-            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+        $accounts_manager_instance->add_registry(6,$document_instance->receiver_id,'',$this->round_amount,"Round amount ");
         // new account entry for adjustment_discount
-        $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$this->adjustment_discount,"Adjustment discount amount ",'',
-            join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))));
+        $accounts_manager_instance->add_registry(2,$document_instance->receiver_id,'',$this->adjustment_discount,"Adjustment discount amount ");
 
 
         return $accounts_manager_instance->execute();

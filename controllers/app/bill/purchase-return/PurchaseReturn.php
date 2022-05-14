@@ -393,7 +393,7 @@ class PurchaseReturn
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+        $connector_ids = explode(",",(new Coordinator($this->assistant->crud->connection))->get_coordinator_ids($this->document_id_of));
 
         foreach ($this->items as $item){
             $advance_sources = array();
@@ -415,41 +415,48 @@ class PurchaseReturn
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources));
+
+            $accounts_manager_instance->add_registry(30,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
             //inventory value
-            $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(102,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids));
         }
 
         /// policy reduce account entry
-        $accounts_manager_instance->add_registry(32,$this->receiver_id,$this->total_policy_reduce,"Purchase Return policy reduce ");
+        $accounts_manager_instance->add_registry(32,$this->receiver_id,'',$this->total_policy_reduce,"Purchase Return policy reduce ",'',join(",",$connector_ids));
 
         // round amount
-        $accounts_manager_instance->add_registry(34,$this->receiver_id,$this->round_amount,"Purchase Return round amount ");
+        $accounts_manager_instance->add_registry(34,$this->receiver_id,'',$this->round_amount,"Purchase Return round amount ",'',join(",",$connector_ids));
 
         return $accounts_manager_instance->execute();
     }
 
     public function generate_stock_accounts(){
+        $connector_ids = explode(",",(new Coordinator($this->assistant->crud->connection))->get_coordinator_ids($this->document_id_of));
+
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->purchase_document_info->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+
         foreach ($this->items as $item){
             $advance_sources = array();
             /// stock item account entry
             $description = $item['name'];
-            if ($item_size_field_switch){
-                $description .= ' - '.$item['size'];
-                $advance_sources[] = $item['branch_item_size_id'];
-            }
-            if ($this->manufacture){
-                $description .= " - ".$item['inventory_type'];
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-            }
             if ($this->settings->item_additional_fields['size'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
+                $description .= ' - '.$item['size'];
+                $description .= " - ".$item['inventory_type'];
+            }
+            elseif ($this->settings->item_additional_fields['size']){
+                $advance_sources[] = $item['branch_item_size_id'];
+                $description .= ' - '.$item['size'];
             }
 
-            $accounts_manager_instance->add_registry(31,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            elseif ($this->manufacture){
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+                $description .= " - ".$item['inventory_type'];
+            }
+
+
+            $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate']);
 
         }
 
