@@ -339,6 +339,7 @@ class DeliveryChallan
         $setting_instance->update_property();
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
+        $setting_instance->set_manufacture_item_additional_field();
         $this->manufacture = $setting_instance->is_manufacture_switch_on();
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
 

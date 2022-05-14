@@ -32,6 +32,10 @@ class SaleChange
     public $challan_ids = array();
     public $settings;
 
+    public $sale_document_ids = array();
+    public $sale_connector_data = array();
+
+
     public $manufacture = 0;
 
     public function __construct($connection = null)
@@ -615,12 +619,13 @@ class SaleChange
             ));
             if ($changeable){
                 $this->items[$index]['sale_document_id'] = $changeable['sale_document_id'];
+                $this->sale_document_ids[] = $changeable['sale_document_id'];
                 if ($changeable['selected_unit_adjustable_quantity'] < $item['change_in_quantity'] ){
                     $debugger->add_message("Too more adjustment of ".$item['change_in_name']);
                 }
             }
             else{
-                $debugger->add_error($item['change_in_name']." not found");
+                $debugger->add_error($item['change_in_name']." already return");
             }
         }
 
@@ -628,6 +633,13 @@ class SaleChange
             $debugger->status = 1;
         }
         return $debugger;
+    }
+
+    public function set_sale_connector_data(){
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        foreach (array_unique($this->sale_document_ids) as $sale_document_id){
+            $this->sale_connector_data[$sale_document_id] = $sale_instance->connector_user_ids($sale_document_id);
+        }
     }
 
     public function save_change_items(){
@@ -674,11 +686,11 @@ class SaleChange
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
 
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         //// (-) for customer's payment and (+) for company's collection
 
         foreach ($this->items as $item){
+            $sale_connector_ids = $this->sale_connector_data[$item['sale_document_id']];
             $change_in_advance_sources = array();
             $change_in_description = $item['change_in_name'];
 
@@ -714,27 +726,29 @@ class SaleChange
             }
 
 
+
             
 
             // change in account entry
-            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources));
+            $accounts_manager_instance->add_registry(13,$this->receiver_id,$item['change_in_branch_item_id'],$item['change_in_line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids));
             // change out account entry
-            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources));
+            $accounts_manager_instance->add_registry(15,$this->receiver_id,$item['change_out_branch_item_id'],$item['change_out_line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids));
+
             // change in inventory entry
-            $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['change_in_line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources));
+            $accounts_manager_instance->add_registry(103,$this->receiver_id,$item['change_in_branch_item_id'],$item['change_in_line_total'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids));
             // change out inventory entry
-            $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['change_out_line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources));
+            $accounts_manager_instance->add_registry(104,$this->receiver_id,$item['change_out_branch_item_id'],$item['change_out_line_total'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids));
 
         }
 
         if ($this->round_amount > 0){
             /// payment
             if ($this->net_payable_amount > 0){
-                $accounts_manager_instance->add_registry(19,$this->receiver_id,$this->round_amount,"Change payment round amount ");
+                $accounts_manager_instance->add_registry(19,$this->receiver_id,'',$this->round_amount,"Change payment round amount ",'','');
             }
             /// collection
             else if ($this->net_payable_amount < 0){
-                $accounts_manager_instance->add_registry(20,$this->receiver_id,$this->round_amount,"Change collection round amount ");
+                $accounts_manager_instance->add_registry(20,$this->receiver_id,'',$this->round_amount,"Change collection round amount ",'','');
             }
 
         }
@@ -745,8 +759,8 @@ class SaleChange
     public function generate_stock_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $sale_connector_ids = $this->sale_connector_data[$item['sale_document_id']];
             $change_in_advance_sources = array();
             $change_in_description = $item['change_in_name'];
 
@@ -782,9 +796,9 @@ class SaleChange
             }
 
             /// in stock account entry
-            $accounts_manager_instance->add_registry(14,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),$item['change_in_flat_rate']);
+            $accounts_manager_instance->add_registry(14,$this->receiver_id,$item['change_in_branch_item_id'],$item['change_in_flat_quantity'],"Change in item ".$change_in_description,join(',',$change_in_advance_sources),join(",",$sale_connector_ids),$item['change_in_flat_rate']);
             // out stock account entry
-            $accounts_manager_instance->add_registry(16,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),$item['change_out_flat_rate']);
+            $accounts_manager_instance->add_registry(16,$this->receiver_id,$item['change_out_branch_item_id'],$item['change_out_flat_quantity'],"Change out item ".$change_out_description,join(',',$change_out_advance_sources),join(",",$sale_connector_ids),$item['change_out_flat_rate']);
         }
 
 
@@ -806,10 +820,12 @@ class SaleChange
             $this->form_item_data_collection();
             $this->calculation();
             $item_validation = $this->item_data_validation();
+
             if (!$item_validation->status){
                 $debugger_instance->merge_issues_from_other($item_validation);
                 return $debugger_instance;
             }
+            $this->set_sale_connector_data();
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 

@@ -31,6 +31,9 @@ class SaleReturn
     public $settings;
     public $manufacture = 0;
 
+    public $sale_document_ids = array();
+    public $sale_connector_data = array();
+
 
     public function __construct($connection = null)
     {
@@ -463,7 +466,7 @@ class SaleReturn
 
             $item = $this->items[$index];
 
-            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity']);
+            $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$item['flat_quantity'],false);
             foreach ($stock_validation as $key => $value){
                 $this->items[$index][$key] = $value;
             }
@@ -485,12 +488,13 @@ class SaleReturn
             ));
             if ($returnable){
                 $this->items[$index]['sale_document_id'] = $returnable['sale_document_id'];
+                $this->sale_document_ids[] = $returnable['sale_document_id'];
                 if ($returnable['selected_unit_adjustable_quantity'] < $item['quantity'] ){
                     $debugger->add_message("Too more adjustment of ".$item['name']);
                 }
             }
             else{
-                $debugger->add_error($item['name']." not found");
+                $debugger->add_error($item['name']." already return");
             }
         }
 
@@ -498,6 +502,13 @@ class SaleReturn
             $debugger->status = 1;
         }
         return $debugger;
+    }
+    public function set_sale_connector_data(){
+        $sale_instance = new Sale($this->assistant->crud->connection);
+        foreach (array_unique($this->sale_document_ids) as $sale_document_id){
+            $this->sale_connector_data[$sale_document_id] = $sale_instance->connector_user_ids($sale_document_id);
+        }
+
     }
 
     public function save_return_items(){
@@ -526,8 +537,8 @@ class SaleReturn
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $sale_connector_ids = $this->sale_connector_data[$item['sale_document_id']];
             $advance_sources = array();
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size'] and $this->manufacture){
@@ -546,17 +557,17 @@ class SaleReturn
             }
 
             //item amount account entry
-            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['line_total'],"Return item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(8,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids));
             //item inventory value account entry
-            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['line_total'],"Return item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(105,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids));
 
         }
 
         /// policy reduce account entry
-        $accounts_manager_instance->add_registry(10,$this->receiver_id,$this->total_policy_reduce,"Return policy reduce ");
+        $accounts_manager_instance->add_registry(10,$this->receiver_id,'',$this->total_policy_reduce,"Return policy reduce ",'','');
 
         // round amount
-        $accounts_manager_instance->add_registry(12,$this->receiver_id,$this->round_amount,"Return round amount ");
+        $accounts_manager_instance->add_registry(12,$this->receiver_id,'',$this->round_amount,"Return round amount ",'','');
 
         return $accounts_manager_instance->execute();
     }
@@ -564,8 +575,9 @@ class SaleReturn
     public function generate_stock_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
+            $sale_connector_ids = $this->sale_connector_data[$item['sale_document_id']];
+
             $advance_sources = array();
             $description = $item['name'];
             if ($this->settings->item_additional_fields['size'] and $this->manufacture){
@@ -584,7 +596,7 @@ class SaleReturn
             }
 
             /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),$item['rate']);
+            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate']);
 
         }
 
@@ -609,6 +621,7 @@ class SaleReturn
                 $debugger_instance->merge_issues_from_other($item_validation);
                 return $debugger_instance;
             }
+            $this->set_sale_connector_data();
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
 

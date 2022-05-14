@@ -37,10 +37,10 @@ class AccountsDeleteAdjustment
             $accounts_manager = new AccountsManager($this->assistant->crud->connection,$this->document_id,$business_type_id,$this->branch_id,$this->document_type_option_id);
             foreach ($transactions as $transaction){
                 $accounts_manager->add_registry($transaction['document_element_id'],
-                    $transaction['source'],
+                    $transaction['user_id'],$transaction['service_id'],
                     $this->assistant->number->negative_number($transaction['amount']),
                     "Delete ".$transaction['description'],
-                    $transaction['advance_source'],
+                    $transaction['additional_service_id'],$transaction['connector_id'],
                     $transaction['subjective_amount'],
                     $transaction['secondary_alternate_account_id'],
                     $transaction['tag']);

@@ -114,6 +114,57 @@ class Sale
 
     }
 
+    public function connector_user_ids($document_id){
+        $connector_ids = array();
+
+        try{
+            $sale_person = $this->assistant->crud->retriever("user_sales_records","user_id",
+                "
+            where document_id =  :document_id 
+            ",array(
+                    ":document_id" => $document_id
+                )
+            );
+
+            $doctor = $this->assistant->crud->retriever("doctor_sale_records","user_id",
+                "
+            where document_id =  :document_id 
+            ",array(
+                    ":document_id" => $document_id
+                )
+            );
+
+
+            $coordinators = $this->assistant->crud->retriever("document_coordinators","user_id",
+                "
+            where document_id =  :document_id 
+            ",array(
+                    ":document_id" => $document_id
+                )
+                ,true);
+
+            if ($sale_person){
+                $connector_ids[] = $sale_person['user_id'];
+            }
+            if ($doctor){
+                $connector_ids[] = $doctor['user_id'];
+            }
+
+            foreach ($coordinators as $coordinator){
+                $connector_ids[] = $coordinator['user_id'];
+            }
+
+        }catch (Exception $exception){
+
+        }
+
+
+
+        return $connector_ids;
+
+
+    }
+
 
 
     public function get_net_payable_amount(){

@@ -437,12 +437,48 @@ class BranchItem
         }
 
 
+        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            $join_sql .= "
+             
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = combined_additional_stocks.combined_stock_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+       
+            ";
+        }
+
+        elseif ($this->settings->item_additional_fields['size']){
+            $join_sql .= "
+            
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_sizes.branch_item_size_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+            ";
+
+        }
+        elseif ($this->manufacture){
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = branch_item_inventory_types.branch_item_inventory_type_id and stock_update.connector_id = '' and stock_update.user_id = ''   
+       
+            ";
+        }
+        else if (!$this->settings->item_additional_fields['size'] and !$this->manufacture){
+            $join_sql .= "
+            left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+            stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+            stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
+            
+      
+            ";
+        }
+
+
 
         $sql = " left join items on items.item_id = branch_items.item_id  
         
-        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
-        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
-        stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
         
         
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
@@ -491,26 +527,8 @@ class BranchItem
 
 
         if ($stock_required){
-
-            if ($this->manufacture and $this->settings->item_additional_fields['size']) {
-                $sql .= " and combined_additional_stocks.stock > :minimum_stock ";
-                $sql_data[':minimum_stock'] = 1;
-            }
-            else{
-                if ($this->settings->item_additional_fields['size']) {
-                    $sql .= " and branch_item_sizes.stock > :minimum_stock ";
-                    $sql_data[':minimum_stock'] = 1;
-                }
-                elseif ($this->manufacture) {
-                    $sql .= " and branch_item_inventory_types.stock > :minimum_stock ";
-                    $sql_data[':minimum_stock'] = 1;
-                }
-
-                else{
-                    $sql .= " and branch_items.stock > :minimum_stock ";
-                    $sql_data[':minimum_stock'] = 1;
-                }
-            }
+            $sql .= " and stock_update.accural_balance > :minimum_stock ";
+            $sql_data[':minimum_stock'] = 1;
 
 
         }
