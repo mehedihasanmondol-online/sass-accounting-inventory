@@ -72,7 +72,7 @@ class BankCashBalanceIncrement
 
         $document_element_id = 61;
 
-        $accounts_manager_instance->add_registry($document_element_id,'',$this->amount,"Balance increment ",'',0,$this->account_id,$account_head_instance->bank_type);
+        $accounts_manager_instance->add_registry($document_element_id,'','',$this->amount,"Balance increment ",'','',0,$this->account_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }

@@ -638,7 +638,6 @@ class Transfer
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
             $advance_sources = array();
@@ -659,14 +658,14 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['line_total'],"Transfer item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(35,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer item ".$description,join(',',$advance_sources));
 
         }
 
         //labor cost account entry
-        $accounts_manager_instance->add_registry(65,$this->receiver_id,$this->total_labor_cost,"Labor cost ");
+        $accounts_manager_instance->add_registry(65,$this->receiver_id,'',$this->total_labor_cost,"Labor cost ");
         // transport cost
-        $accounts_manager_instance->add_registry(37,$this->receiver_id,$this->total_transport_cost,"Transport cost ");
+        $accounts_manager_instance->add_registry(37,$this->receiver_id,'',$this->total_transport_cost,"Transport cost ");
         // round amount account entry
 
         return $accounts_manager_instance->execute();
@@ -674,7 +673,6 @@ class Transfer
     public function generate_receive_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
             $advance_sources = array();
             // item account entry
@@ -694,7 +692,7 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,'',$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
 
         }
 
@@ -707,7 +705,6 @@ class Transfer
     public function generate_stock_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -727,7 +724,7 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(36,$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(36,'',$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
 
         }
 
@@ -737,7 +734,6 @@ class Transfer
     public function generate_receive_stock_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->receive_items as $item){
             $advance_sources = array();
             // item stock account entry
@@ -757,7 +753,7 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(40,$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
         }
 
         return $accounts_manager_instance->execute();

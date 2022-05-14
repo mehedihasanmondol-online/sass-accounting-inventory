@@ -483,7 +483,6 @@ class Damage
     public function generate_financial_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
         foreach ($this->items as $item){
             $advance_sources = array();
             // item account entry
@@ -507,7 +506,7 @@ class Damage
 
 
 
-            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['line_total'],"Damage item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(42,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Damage item ".$description,join(',',$advance_sources));
 
         }
 
@@ -518,7 +517,6 @@ class Damage
     public function generate_stock_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
 
         foreach ($this->items as $item){
             $advance_sources = array();
@@ -539,7 +537,7 @@ class Damage
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(43,$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
         }
 
         return $accounts_manager_instance->execute();
