@@ -1092,6 +1092,8 @@ class other{
                 ),
             );
 
+            $this->assistant->print_array($requirement);
+
 
 
             try {
