@@ -1094,8 +1094,6 @@ class other{
 
 
 
-
-
             try {
 
                 $db_host = $requirement['latest_db']['db_host'];
@@ -1103,8 +1101,6 @@ class other{
                 $db_user_name = $requirement['latest_db']['db_user_name'];;
                 $db_password = $requirement['latest_db']['db_password'];;
                 $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-
-                $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             } catch (PDOException $e) {
                 $return_object['errors'][] = "Online localhost database connection error";
