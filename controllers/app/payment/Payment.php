@@ -562,7 +562,7 @@ class Payment
         }
 
 
-        $accounts_manager_instance->add_registry($document_element_id,$this->payment_document_info->receiver_id,$this->amount,$this->description_text,'',0,$account_id,$account_head_instance->bank_type);
+        $accounts_manager_instance->add_registry($document_element_id,$this->payment_document_info->receiver_id,'',$this->amount,$this->description_text,'','',0,$account_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }
