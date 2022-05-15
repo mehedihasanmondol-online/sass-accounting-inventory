@@ -1092,10 +1092,6 @@ class other{
                 ),
             );
 
-            $this->assistant->print_array($requirement);
-
-
-
             try {
 
                 $db_host = $requirement['latest_db']['db_host'];
