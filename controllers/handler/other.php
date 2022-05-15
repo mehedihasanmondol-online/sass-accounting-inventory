@@ -756,7 +756,7 @@ class other{
         $truncate_tables = array();
         $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities",
             "bill_damage_outs","bill_damage_out_items","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items","bill_transfers","bill_transfer_items",
-            "branch_item_increments","checked_documents","documents","document_base_stocks","document_coordinators","document_element_transactions","document_helpers",
+            "branch_item_increments","doctor_sale_records","checked_documents","documents","document_base_stocks","document_coordinators","document_element_transactions","document_helpers",
 
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
             "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
