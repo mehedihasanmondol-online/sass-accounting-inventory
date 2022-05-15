@@ -98,11 +98,17 @@ class CustomerBalanceReport
             $debugger->add_property('print_time',$footer_text);
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Customer\Model\CustomerBalanceReportView());
-            $sql = "left join profiles on profiles.user_id = customers.user_id 
+            $sql = "
+            left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
+            balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+            balance_update.additional_service_id = '' and balance_update.connector_id = ''  
+            
+            left join profiles on profiles.user_id = customers.user_id 
                 where customers.id > :start ";
 
             $sql_data = array(
-                ":start" => 0
+                ":start" => 0,
+                ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account(),
             );
 
             if ($this->active != 3){
@@ -116,14 +122,13 @@ class CustomerBalanceReport
             }
 
             if ($this->amount_type == 'without_zero'){
-                $sql .= " and customers.balance != :zero ";
+                $sql .= " and balance_update.accural_balance != :zero ";
                 $sql_data[':zero'] = 0;
             }
             elseif ($this->amount_type == 'zero'){
-                $sql .= " and customers.balance = :zero ";
+                $sql .= "  and (balance_update.accural_balance = :zero or balance_update.id is null)  ";
                 $sql_data[':zero'] = 0;
             }
-
 
 
             $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);

@@ -276,7 +276,7 @@ class BalanceSheetReport
 
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->start_date);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),array(),$this->transaction_method,$this->start_date);
 
             $account_balance_calculator = new AccountBalanceCalculator($this->assistant);
 
@@ -298,7 +298,7 @@ class BalanceSheetReport
                         $account_total = $this->assistant->number->amount($last_amount);
 
                         /// last date data calculate
-                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account_id),$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account_id),$this->branch_ids,array(),array(),$this->transaction_method,$this->end_date,$this->end_date);
 
 
 
@@ -339,7 +339,7 @@ class BalanceSheetReport
                     $account_total = $this->assistant->number->amount($last_amount);
 
                     /// last date data calculate
-                    $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($equation_item['id']),$this->branch_ids,array(),$this->transaction_method,$this->end_date,$this->end_date);
+                    $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($equation_item['id']),$this->branch_ids,array(),array(),$this->transaction_method,$this->end_date,$this->end_date);
 
 
                     $calculate = $account_balance_calculator->calculate($account_total,$filter_data,false,$account_info['grand_parent_name']);

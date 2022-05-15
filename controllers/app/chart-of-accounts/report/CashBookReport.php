@@ -149,7 +149,7 @@ class CashBookReport
 
             $ending_balance_date = $this->assistant->time->next_time(-1,0,0,'Y-m-d',$this->start_date." 00:00:00");
 
-            $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),$this->transaction_method,$ending_balance_date);
+            $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($this->account_ids,$this->branch_ids,$this->source_ids ? $this->source_ids : array(''),array(),$this->transaction_method,$ending_balance_date);
 
 
             $array_instance = new ArrayAction();
@@ -202,7 +202,7 @@ class CashBookReport
                 $total_credit = 0;
 
 
-                $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date);
+                $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->source_ids,array(),$this->transaction_method,$this->start_date,$this->end_date);
 
                 array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
                 foreach ($filter_data as $index => $item){

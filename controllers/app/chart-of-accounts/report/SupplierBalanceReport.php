@@ -98,11 +98,18 @@ class SupplierBalanceReport
             $debugger->add_property('print_time',$footer_text);
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Vendor\Model\VendorBalanceReportView());
-            $sql = "left join profiles on profiles.user_id = vendors.user_id 
+            $sql = "
+            left join accounts_last_updates as balance_update on balance_update.user_id = vendors.user_id and 
+            balance_update.account_id = :payable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+            balance_update.additional_service_id = '' and balance_update.connector_id = ''  
+            
+            left join profiles on profiles.user_id = vendors.user_id 
                 where vendors.id > :start ";
 
             $sql_data = array(
-                ":start" => 0
+                ":start" => 0,
+                ":payable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_payable_account(),
+
             );
 
             if ($this->active != 3){
@@ -116,11 +123,11 @@ class SupplierBalanceReport
             }
 
             if ($this->amount_type == 'without_zero'){
-                $sql .= " and vendors.balance != :zero ";
+                $sql .= " and balance_update.accural_balance != :zero ";
                 $sql_data[':zero'] = 0;
             }
             elseif ($this->amount_type == 'zero'){
-                $sql .= " and vendors.balance = :zero ";
+                $sql .= " and (balance_update.accural_balance = :zero or balance_update.id is null) ";
                 $sql_data[':zero'] = 0;
             }
 

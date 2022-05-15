@@ -115,7 +115,28 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                         },[true],other);
 
                     };
-                    Models.init_requirement();
+
+                    Models.custom_selectize(".active_status",{
+                        options:[
+                            {
+                                label:"Active",
+                                value:"1"
+                            },
+                            {
+                                label:"All",
+                                value:"2"
+                            },
+                            {
+                                label:"Inactive",
+                                value:"0"
+                            },
+
+
+                        ],
+                        onInitialize:function () {
+                            this.setValue(1)
+                        }
+                    });
                     Models.branch_finder($http,$rootScope,{
                         element:".report-branch-selectize",
                         onInitialize:function (instance) {
@@ -183,33 +204,14 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                         key_name:"only_item",
                     });
 
-                    Models.custom_selectize(".active_status",{
-                        options:[
-                            {
-                                label:"Active",
-                                value:"1"
-                            },
-                            {
-                                label:"All",
-                                value:"2"
-                            },
-                            {
-                                label:"Inactive",
-                                value:"0"
-                            },
 
-
-                        ],
-                        onInitialize:function () {
-                            this.setValue(1)
-                        }
-                    });
 
 
 
                     Models.report_content_copier();
 
 
+                    Models.init_requirement();
 
                 });
             });

@@ -241,7 +241,7 @@ class StockTransactionReport
                             if (!$ending_balance){
 
                                 foreach ($branch_item_ids as $branch_item_id){
-                                    $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances(array($account['id']),$this->branch_ids,array($branch_item_id),$this->transaction_method,$ending_balance_date);
+                                    $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances(array($account['id']),$this->branch_ids,array(),array($branch_item_id),$this->transaction_method,$ending_balance_date);
 
                                     $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
                                         "account_id" => $account['id']
@@ -268,7 +268,7 @@ class StockTransactionReport
 
                             foreach ($branch_item_ids as $branch_item_id){
                                 $offset =  $process_data[$item_id]['other'][$branch_item_id]['offset'];
-                                $filter = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array( $account['id']),$this->branch_ids,array($branch_item_id),$this->transaction_method,$this->start_date,$this->end_date,array(),false,
+                                $filter = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array( $account['id']),$this->branch_ids,array(),array($branch_item_id),$this->transaction_method,$this->start_date,$this->end_date,array(),array(),false,
                                     $offset,
                                     $this->limit);
                                 $filter_data = array_merge($filter_data,$filter);

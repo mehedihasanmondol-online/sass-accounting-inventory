@@ -126,7 +126,7 @@ class VendorBalanceReportView extends Vendor {
     public function __construct()
     {
 
-        $this->balance = "vendors.balance";
+        $this->balance = "balance_update.accural_balance as balance";
         $this->contact_person = "vendors.contact_person";
 
     }

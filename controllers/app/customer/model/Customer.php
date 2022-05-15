@@ -115,7 +115,7 @@ class CustomerBalanceReportView extends Customer {
     public function __construct()
     {
 
-        $this->balance = "customers.balance";
+        $this->balance = "balance_update.accural_balance as balance";
         $this->contact_person = "customers.contact_person";
 
     }

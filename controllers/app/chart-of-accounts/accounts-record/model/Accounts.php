@@ -146,4 +146,13 @@ class AccountsSourceIdView extends Accounts {
         $this->user_id = "accounts.user_id";
     }
 }
+class AccountsServiceIdView extends Accounts {
+
+
+    public function __construct()
+    {
+        $this->service_id = "accounts.service_id";
+    }
+}
+
 

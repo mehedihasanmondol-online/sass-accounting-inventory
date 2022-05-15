@@ -114,9 +114,8 @@ class TrialBalanceReport
             }
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
-            $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
-                $this->start_date);
+            $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),array(),$this->transaction_method,$this->end_date);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),array(),$this->transaction_method, $this->start_date);
 
 
             $total_debit = 0;

@@ -141,8 +141,8 @@ class ProfitLossReport
 
 
             $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
-            $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,$this->end_date);
-            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),$this->transaction_method,
+            $end_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),array(),$this->transaction_method,$this->end_date);
+            $start_date_ending_balances = $ending_balance_instance->get_ending_balances($this->account_ids,$this->branch_ids,array(''),array(),$this->transaction_method,
                 $this->assistant->time->next_time(-1,0,0,"Y-m-d",$this->start_date." 00:00:00"));
 
 
