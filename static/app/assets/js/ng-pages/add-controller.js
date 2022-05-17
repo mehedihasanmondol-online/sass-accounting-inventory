@@ -161,6 +161,17 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                             },options);
 
+                            // assign chamber/institute selector
+                            options = {
+                                type:"doctor_institute",
+                                class_name:".institute-tag-chooser",
+                                multiple:true
+
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
                             // assign department selector
                             options = {
                                 type:"department",

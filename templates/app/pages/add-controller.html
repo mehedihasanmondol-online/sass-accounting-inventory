@@ -52,19 +52,20 @@
                                             <label for="mobile">Mobile</label>
                                             <input class="md-input" type="tel" name="mobile" id="mobile" >
                                         </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label for="email">Email</label>
-                                            <input class="md-input" type="text" id="email" name="email"/>
-                                        </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label for="second_contact">Second contact</label>
-                                            <input class="md-input" type="tel" name="second_contact" id="second_contact">
-                                        </div>
                                         <div class="uk-width-medium-1-2 password-relative">
                                             <label for="password">Password</label>
                                             <input class="md-input" type="password"  id="password" name="password"/>
                                             <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
                                         </div>
+                                        <div class="uk-width-medium-1-2">
+                                            <label for="email">Email</label>
+                                            <input class="md-input" type="text" id="email" name="email"/>
+                                        </div>
+                                        <div class="uk-width-medium-1-2" ng-if="controller_type!=='doctor'">
+                                            <label for="second_contact">Second contact</label>
+                                            <input class="md-input" type="tel" name="second_contact" id="second_contact">
+                                        </div>
+
                                         <div class="uk-width-medium-1-2 parsley-row">
                                             <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Designation">
                                                 <select name="designation" >
@@ -106,8 +107,19 @@
                                             </div>
                                         </div>
 
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type=='doctor'">
+                                            <div class="uk-input-group institute-tag-chooser">
+                                                <select name="institute[]" multiple>
+                                                    <option value="">Chamber</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                </span>
+                                            </div>
+                                        </div>
 
-                                        <div class="uk-width-medium-1-2 parsley-row">
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='doctor'">
                                             <div class="uk-input-group blood-tag-chooser" data-uk-tooltip="" title="Blood group">
                                                 <select name="blood_group" >
                                                     <option value="">Select blood group</option>
@@ -118,7 +130,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin'">
+                                        <div class="uk-width-medium-1-2 parsley-row" ng-if="controller_type!=='system_designer' && controller_type!=='admin' && controller_type!=='doctor'">
                                             <div class="uk-input-group department-tag-chooser">
                                                 <select name="department" >
                                                     <option value="">Select department</option>
@@ -133,7 +145,7 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address" >
                                         </div>
-                                        <div class="uk-width-medium-1-2">
+                                        <div class="uk-width-medium-1-2" ng-if="controller_type!=='doctor'">
                                             <div class="uk-form-row login-schedule">
                                                 <input type="checkbox" data-switchery value="1">
                                                 <label class="inline-label">Office time</label>

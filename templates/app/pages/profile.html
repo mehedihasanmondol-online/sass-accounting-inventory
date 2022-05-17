@@ -55,7 +55,7 @@
                                                 <br>
                                                 ((user.email))
                                             </div>
-                                            <div class="uk-width-medium-1-2">
+                                            <div class="uk-width-medium-1-2"  ng-if="user_type!=='doctor'">
                                                 <label ><b>Second contact</b></label>
                                                 <br>
                                                 ((user.second_contact))
@@ -66,7 +66,7 @@
                                                 ((user.designation))
                                             </div>
 
-                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='admin' && user_type !== 'system_designer'">
+                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='admin' && user_type !== 'system_designer' && user_type !== 'doctor'">
                                                 <label ><b>Department</b></label>
                                                 <br>
                                                 ((user.department))
@@ -93,7 +93,7 @@
                                             </div>
 
 
-                                            <div class="uk-width-medium-1-2">
+                                            <div class="uk-width-medium-1-2" ng-if="user_type!=='doctor'">
                                                 <label ><b>Blood group</b></label>
                                                 <br>
                                                 ((user.blood_group))

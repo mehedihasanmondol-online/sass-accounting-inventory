@@ -144,8 +144,11 @@ class Profile
 
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
-        $sql = " left join admins on admins.user_id = profiles.user_id 
-        left join tags as designation_tag on designation_tag.id = admins.designation 
+        $sql = " 
+        left join admins on admins.user_id = profiles.user_id 
+        left join doctors on doctors.user_id = profiles.user_id 
+        left join tags as admin_designation_tag on admin_designation_tag.id = admins.designation 
+        left join tags as doctor_designation_tag on doctor_designation_tag.id = doctors.designation 
          where profiles.active = :active and 
         (
             profiles.name like :name_keyword or 
@@ -193,6 +196,11 @@ class Profile
 
         $profile_tags = (new ProfileTag($this->assistant->crud->connection))->get_multiple_tags($query_user_ids);
         foreach ($debugger->data as $index => $item){
+            $designation = $item['admin_designation'];
+            if ($item['user_type'] == 'doctor'){
+                $designation = $item['doctor_designation'];
+            }
+            
             $tags = $array_instance->query_in_array($profile_tags,array(
                 "user_id" => $item['user_id']
             ),true);
@@ -201,7 +209,8 @@ class Profile
             foreach ($tags as $tag){
                 $tag_names[] = $tag['tag_name'];
             }
-            $debugger->data[$index]['tag'] = join(", ",$tag_names);
+            $debugger->data[$index]['tag'] = $item['user_type'] == 'admin' ? join(", ",$tag_names) : 'Doctor';
+            $debugger->data[$index]['designation'] = $designation;
         }
 
         $debugger->status = 1;
