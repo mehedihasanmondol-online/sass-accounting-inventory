@@ -32,13 +32,13 @@
             <div class="md-card-content">
                 {{#ifCond this.card_type '==' 'peity_orders'}}
                 <div class="uk-float-right uk-margin-top uk-margin-small-right"><span class="peity_orders peity_data">{{current}}/{{total}}</span></div>
-                <span class="uk-text-muted uk-text-small">{{name}} (out of <span class="total-teacher">{{total}}</span>)</span>
+                <span class="uk-text-muted uk-text-small">{{readable_text name}} (out of <span class="total-teacher">{{total}}</span>)</span>
                 <h2 class="uk-margin-remove"><span class="countUpMe">0<noscript>{{current}}</noscript></span></h2>
                 {{/ifCond}}
 
                 {{#ifCond this.card_type '==' 'peity_visitors'}}
                 <div class="uk-float-right uk-margin-top uk-margin-small-right"><span class="peity_visitors peity_data">{{data}}</span></div>
-                <span class="uk-text-muted uk-text-large">{{name}}</span>
+                <span class="uk-text-muted uk-text-large">{{readable_text name}}</span>
                 <h2 class="uk-margin-remove"><span class="countUpMe">0<noscript>{{total}}</noscript></span></h2>
                 {{/ifCond}}
 

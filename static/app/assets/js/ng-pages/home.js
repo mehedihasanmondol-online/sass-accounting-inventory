@@ -45,13 +45,10 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
 
                                     $timeout(function () {
 
-
-
                                         if (!$scope.assign){
                                             let card_template = $(".info-card").html();
                                             if (card_template !== undefined){
                                                 let template_output = Models.compiler(card_template,response.data);
-                                                console.log(response.data);
                                                 $(".top-cards").html(template_output);
                                                 altair_helpers.hierarchical_show();
                                                 peity_chart.init();
@@ -66,7 +63,6 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                                             }
 
                                             peity_chart.init();
-                                            console.log($scope.process_data);
                                         }
 
 

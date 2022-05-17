@@ -145,7 +145,7 @@
 
                 if ($before_data){
                     $before_cash_in_flow_data = $array_instance->query_in_array($before_data,array(
-                        "name" => 'Cash inflow'
+                        "name" => 'Cash_inflow'
                     ));
                     if ($before_cash_in_flow_data){
                         $cash_flow_data->data['inflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_cash_in_flow_data['data']),explode(',',$cash_flow_data->data['inflow']['data'])))));
@@ -153,7 +153,7 @@
                     }
                     
                     $before_cash_out_flow_data = $array_instance->query_in_array($before_data,array(
-                        "name" => 'Cash outflow'
+                        "name" => 'Cash_outflow'
                     ));
                     if ($before_cash_out_flow_data){
                         $cash_flow_data->data['outflow']['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_cash_out_flow_data['data']),explode(',',$cash_flow_data->data['outflow']['data'])))));

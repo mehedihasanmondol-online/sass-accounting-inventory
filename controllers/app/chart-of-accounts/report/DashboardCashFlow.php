@@ -130,10 +130,10 @@ class DashboardCashFlow
             $report_instance = new ReportAction();
             $report_data = $report_instance->make_peity_visitor_data($overview['in_flow_data']);
 
-            $card_data['inflow'] = (new DashboardCardMeta("Cash inflow",$report_data->data,$report_data->total))->get_meta();
+            $card_data['inflow'] = (new DashboardCardMeta("Cash_inflow",$report_data->data,$report_data->total))->get_meta();
 
             $report_data = $report_instance->make_peity_visitor_data($overview['out_flow_data']);
-            $card_data['outflow'] = (new DashboardCardMeta("Cash outflow",$report_data->data,$report_data->total))->get_meta();
+            $card_data['outflow'] = (new DashboardCardMeta("Cash_outflow",$report_data->data,$report_data->total))->get_meta();
 
             $debugger->add_property('offset',$offset);
             $debugger->add_property('finish',$finish);
