@@ -8,7 +8,18 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
     let account_id = $routeParams.account_id;
     let branch_id = $routeParams.branch_id;
 
+    $scope.accounts_type = 1;
+    $scope.transaction_method = 1;
+    $scope.item = 0;
+    $scope.report_tag = "";
 
+    $scope.page_name = Models.page_name($location);
+    if ($scope.page_name === 'sales-report'){
+        $scope.transaction_method = 0;
+        $scope.accounts_type = 0;
+        $scope.item = 1;
+        $scope.report_tag = "sale";
+    }
     $scope.page_title = Models.readable_text(Models.page_name($location));
 
     Models.handlebars_resource(function () {
@@ -31,7 +42,8 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                 form_name:".report-form"
                             };
                             let required_data = {
-                                new_request:1
+                                new_request:1,
+                                report_tag:$scope.report_tag
                             };
                             Object.assign(required_data,default_data);
                             other.data = required_data;
@@ -81,7 +93,10 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                         };
                         $scope.export_as_excel = function(){
                             let other = {
-                                form_name:".report-form"
+                                form_name:".report-form",
+                                data:{
+                                    report_tag:$scope.report_tag
+                                }
                             };
                             Models.request_sender($http,"get","transactions_report",function (response) {
                                 // console.log(response)

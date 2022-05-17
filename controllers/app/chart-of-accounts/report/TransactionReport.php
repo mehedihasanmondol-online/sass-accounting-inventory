@@ -26,6 +26,7 @@ class TransactionReport
     public $size_id = "";
     public $inventory_type_id = "";
     public $brand_id = "";
+    public $report_tag = "";
 
 
     public $settings;
@@ -81,6 +82,7 @@ class TransactionReport
         $this->size_id = $_REQUEST['size'] ?? $this->size_id;
         $this->inventory_type_id = $_REQUEST['inventory_type'] ?? $this->inventory_type_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
+        $this->report_tag = $_REQUEST['report_tag'] ?? $this->report_tag;
 
 
         if (($this->inventory_type_id and !$this->size_id) or (!$this->inventory_type_id and $this->size_id)){
@@ -187,6 +189,12 @@ class TransactionReport
         }
         if ($item_filter_keys and !$this->branch_item_ids){
             throw new Exception("Any item not found with ".join(", ",$item_filter_keys));
+        }
+
+        /// accounts ids overwrite by report tag
+
+        if ($this->report_tag){
+            $this->account_ids = array((new AccountsMask($this->assistant->crud->connection))->get_mask_id_by_label($this->report_tag));
         }
 
 
