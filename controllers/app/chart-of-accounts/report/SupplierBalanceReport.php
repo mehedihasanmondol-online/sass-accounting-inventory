@@ -140,11 +140,11 @@ class SupplierBalanceReport
             foreach ($debugger->data as $index => $item){
                 $item['balance'] = $this->assistant->number->amount($item['balance']);
                 if ($item['balance'] > 0){
-                    $total_advance += $item['balance'];
+                    $total_due += $item['balance'];
                     $item['balance'] = $this->assistant->number->negative_number($item['balance']);
                 }
                 elseif ($item['balance'] < 0){
-                    $total_due += abs($item['balance']);
+                    $total_advance += abs($item['balance']);
                     $item['balance'] = abs($item['balance']);
                 }
 
