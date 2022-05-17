@@ -17,7 +17,7 @@ class DashboardSalePurchaseFlow
     public $end_date = "";
     public $account_ids = array();
     public $branch_ids = array();
-    public $source_ids = array();
+    public $user_ids = array();
     public $transaction_method = '';
     public $limit = 100;
     public function __construct($connection = null)
@@ -63,7 +63,7 @@ class DashboardSalePurchaseFlow
 
             $finish = 0;
 
-            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->source_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),false,$offset,$this->limit,true);
+            $reports_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts($this->account_ids,$this->branch_ids,$this->user_ids,array(),$this->transaction_method,$this->start_date,$this->end_date,array(),array(),false,$offset,$this->limit,true);
 
             if (!$reports_data){
                 $finish = 1;

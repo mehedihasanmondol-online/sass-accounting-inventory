@@ -138,6 +138,16 @@ class CustomerBalanceReport
 
             foreach ($debugger->data as $index => $item){
                 $item['balance'] = $this->assistant->number->amount($item['balance']);
+
+                /// balance will be receivable opposite
+                if ($item['balance'] > 0){
+                    $item['balance'] = $this->assistant->number->negative_number($item['balance']);
+                }
+                else{
+                    $item['balance'] = abs($item['balance']);
+                }
+
+
                 if ($item['balance'] > 0){
                     $total_advance += $item['balance'];
                     $item['balance'] = $this->assistant->number->negative_number($item['balance']);
