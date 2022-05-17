@@ -40,6 +40,74 @@
                             </select>
                         </div>
 
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Item name">
+                            <select type="text" class="item-selectize double-selectize-height" name="item_id" >
+                                <option value="">Item</option>
+
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
+                            <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
+                                <select name="size" class="double-selectize-height">
+                                    <option value="">Size</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch">
+                            <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
+                                <select name="inventory_type" class="double-selectize-height">
+                                    <option value="">Inventory type</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
+                                <select name="group_id">
+                                    <option value="">Group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
+                                <select name="category_id">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                                <select name="brand">
+                                    <option value="">Brand</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
+                            <select class="reference-selectize " name="reference">
+                                <option value="">Reference</option>
+                            </select>
+                        </div>
+
 
                         <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
                             <select class="date-shortcut-selectize">
@@ -62,10 +130,10 @@
                             </div>
                         </div>
 
-                        <div class="uk-width-medium-2-10"></div>
-                        <div class="uk-width-medium-2-10 uk-text-right">
+                        <div class="uk-width-medium-1-1 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
+
 
                     </div>
                 </form>

@@ -41,6 +41,20 @@ class ProfileTag
         return $result;
     }
 
+    public function get_multiple_tags($user_ids){
+        $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+        $columns = $this->assistant->crud->columns_by_model(new \App\ProfileTag\Model\ProfileTagView());
+        $sql = "left join tags on tags.id = profile_tags.tag_id 
+        where profile_tags.user_id in($join_user_ids) ";
+        $data = array(
+
+        );
+        $result = $this->assistant->crud->retriever("profile_tags",$columns,$sql,$data,true);
+
+        return $result;
+    }
+
+
     public function delete_tags($user_id){
         return $this->assistant->crud->deleter("profile_tags","where user_id = :user_id",array(
             ":user_id" => $user_id

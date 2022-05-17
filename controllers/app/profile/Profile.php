@@ -130,6 +130,88 @@ class Profile
         return $debugger;
     }
 
+    public function estimate_sale_reference($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $profile_type = $requirement['profile_type'] ?? '';
+        $sale_reference = $requirement['sale_reference'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $user_ids = $requirement['user_ids'] ?? '';
+        if (gettype($user_ids) != 'array'){
+            $user_ids = explode(",",$user_ids);
+        }
+
+        $user_ids = $array_instance->remove_empty_elements($user_ids);
+
+        $sql = " left join admins on admins.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+         where profiles.active = :active and 
+        (
+            profiles.name like :name_keyword or 
+            profiles.mobile like :mobile_keyword or 
+            profiles.member_id like :member_keyword 
+        ) 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":name_keyword" => "%".$search_keyword."%",
+            ":mobile_keyword" => "%".$search_keyword."%",
+            ":member_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($user_ids){
+            $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
+            $sql .= " and profiles.user_id in($join_user_ids) ";
+        }
+        if ($profile_type){
+            $sql .= " and profiles.type = :type ";
+            $sql_data[':type'] = $profile_type;
+        }
+
+        if ($sale_reference){
+            $sale_reference_types = $this->assistant->crud->sql_in_maker(array("admin","doctor"));
+            $sql .= " and profiles.type in($sale_reference_types)";
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
+
+
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
+
+        $query_user_ids = array();
+        foreach ($debugger->data as $item){
+            $query_user_ids[] = $item['user_id'];
+        }
+
+        $profile_tags = (new ProfileTag($this->assistant->crud->connection))->get_multiple_tags($query_user_ids);
+        foreach ($debugger->data as $index => $item){
+            $tags = $array_instance->query_in_array($profile_tags,array(
+                "user_id" => $item['user_id']
+            ),true);
+
+            $tag_names = array();
+            foreach ($tags as $tag){
+                $tag_names[] = $tag['tag_name'];
+            }
+            $debugger->data[$index]['tag'] = join(", ",$tag_names);
+        }
+
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $user_ids ? 0 : 1);
+
+        return $debugger;
+    }
+
+
 
 
 

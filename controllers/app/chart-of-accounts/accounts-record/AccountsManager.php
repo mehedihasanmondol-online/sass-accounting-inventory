@@ -793,19 +793,17 @@ class AccountsManager
         $accounts_last_update_instance = new AccountsLastUpdate($this->assistant->crud->connection);
         $ending_balance_instance = new AccountsEndingBalance($this->assistant->crud->connection);
 
+
         foreach ($this->account_ids as $account_id){
             foreach ($this->user_ids as $user_id){
                 foreach ($this->additional_service_ids as $additional_service_id){
                     foreach ($this->branch_item_ids as $branch_item_id) {
                         foreach ($this->connector_ids as $connector_id) {
                             foreach (array_unique(array($this->branch_id, "")) as $branch_id) {
-                                $accounts_last_update_instance->update_properties($account_id, $branch_id, $user_id, $additional_service_id);
+                                $accounts_last_update_instance->update_properties($account_id, $branch_id, $user_id,$branch_item_id, $additional_service_id,$connector_id);
 
                                 if ($accounts_last_update_instance->assigned) {
-
                                     $ending_balance_instance->update_properties($branch_id, $user_id,$branch_item_id, $account_id, $this->assistant->time->text_date_time("Y-m-d", $this->time), $additional_service_id,$connector_id);
-
-
                                     $ending_balance_instance->branch_id = $branch_id;
                                     $ending_balance_instance->account_id = $account_id;
                                     $ending_balance_instance->user_id = $user_id;
@@ -813,6 +811,7 @@ class AccountsManager
                                     $ending_balance_instance->additional_service_id = $additional_service_id;
                                     $ending_balance_instance->connector_id = $connector_id;
                                     $ending_balance_instance->time = $this->time;
+
 
                                     $ending_balance_instance->cash_balance = $accounts_last_update_instance->cash_balance;
                                     $ending_balance_instance->total_cash_balance_credit = $accounts_last_update_instance->total_cash_balance_credit;
@@ -830,6 +829,7 @@ class AccountsManager
 
 
                                 }
+
                             }
                         }
                     }

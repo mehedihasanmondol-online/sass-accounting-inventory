@@ -4211,7 +4211,6 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
 
 
     Object.assign(default_options,options);
-    console.log(default_options)
     let start_year = Number(moment(default_options.start_date).format("YYYY"));
 
     let end_year = Number(moment().format("YYYY"));
@@ -4813,6 +4812,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         tag:null,
         set_first:false,
         multiple:false,
+        sale_reference:false,
         onChange:function () {
 
         },
@@ -4832,6 +4832,22 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
             else{
                 instance.setValue(default_value_string);
+            }
+        },
+        add_options:function (instance,options) {
+            let groups = [];
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.user_id;
+                instance.addOption(item);
+                groups.push(item.tag);
+            }
+            groups = Models.unique_array(groups);
+            for (let group_name of groups){
+                instance.addOptionGroup(group_name,{
+                    value:group_name,
+                    label:Models.readable_text(group_name),
+                });
             }
         }
     };
@@ -4876,6 +4892,14 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         if (default_options.tag){
             other.data.tag = default_options.tag;
         }
+        if (default_options.controller_type){
+            other.data.profile_type = default_options.controller_type;
+        }
+        if (default_options.sale_reference){
+            other.data.sale_reference = default_options.sale_reference;
+        }
+
+
 
 
 
@@ -4897,11 +4921,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
-                for (let item of response.data){
-                    item.label = item.name;
-                    item.value = item.user_id;
-                    that.addOption(item);
-                }
+                default_options.add_options(that,response.data);
 
                 if (response.limit_action && keyword.length){
                     that.refreshOptions();
@@ -4910,7 +4930,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 call_back(response.data);
 
             }
-        },["'"+keyword+"'",skip,"'"+default_options.controller_type+"'"],other);
+        },["'"+keyword+"'",skip],other);
     }
     let create = false;
     let plugins = {};
@@ -4925,6 +4945,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
 
         plugins,
+        optgroupField:"tag",
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -4959,11 +4980,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 });
 
                 for (let item of items){
-                    item.label = item.name;
-                    item.value = item.user_id;
-                    that.addOption(item);
                     user_ids.push(item.user_id);
                 }
+
+                default_options.add_options(that,items);
 
                 let default_item_available = user_ids.filter(function (value) {
                     let status = false;
@@ -5009,6 +5029,33 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                 search(that,value);
             }
 
+        },
+        render: {
+            option: function(data, escape) {
+                let template = '<div class="option">';
+                template += escape(data.name);
+                if (data.designation){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                }
+
+
+                template += '</span>';
+                template += '</div>';
+                return template;
+
+            },
+            item: function(data, escape) {
+                let template = '<div class="item">';
+                template += escape(data.name);
+                if (default_options.designation){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation) ;
+                }
+
+
+                template += '</span>';
+                template += '</div>';
+                return template;
+            }
         },
 
     });

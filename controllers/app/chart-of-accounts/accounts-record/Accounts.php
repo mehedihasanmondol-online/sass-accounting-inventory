@@ -81,15 +81,50 @@ class Accounts
     }
 
 
-    public function get_report_accounts($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$start_date,$end_date,$additional_service_ids=array(),$connector_ids=array(),$user_id_view=false,$skip=0,$limit=0,$with_name_description=false){
+    public function get_report_accounts($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$start_date,$end_date,$additional_service_ids=array(),$connector_ids=array(),$user_id_view=false,$skip=0,$limit=0,$with_name_description=false,$inventory_type=0,$size=0){
         $columns = $this->assistant->crud->columns_by_model(new App\Accounts\Model\AccountsReportView());
         $join_sql = "";
         if ($with_name_description){
-            $join_sql = "left join accounts_heads on accounts_heads.id = accounts.account_id
+            $join_sql = " left join accounts_heads on accounts_heads.id = accounts.account_id
                 left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id  
                 left join primary_accounts on primary_accounts.id = secondary_accounts.primary_account_id 
                 ";
         }
+
+        if ($inventory_type and $size){
+            $join_sql .= "
+             left join combined_additional_stocks on combined_additional_stocks.combined_stock_id = accounts.additional_service_id  
+             
+             left join item_inventory_types  on item_inventory_types.id = combined_additional_stocks.inventory_type_id 
+             
+             left join item_sizes  on item_sizes.id = combined_additional_stocks.size_id 
+          
+             
+            ";
+
+        }
+
+        elseif ($inventory_type){
+            $join_sql .= "
+             left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = accounts.additional_service_id  
+             
+             left join item_inventory_types  on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+             
+            ";
+
+        }
+        elseif ($size){
+            $join_sql .= "
+             left join branch_item_sizes on branch_item_sizes.branch_item_size_id = accounts.additional_service_id  
+             
+             left join item_sizes  on item_sizes.id = branch_item_sizes.item_size_id 
+             
+            ";
+
+        }
+        
+
+
         $sql = " $join_sql
                 left join documents on documents.document_id = accounts.document_id 
                 
@@ -130,9 +165,12 @@ class Accounts
         }
 
 
-        if (!$additional_service_ids){
-            $additional_service_ids[] = "";
+        if (!$size and !$inventory_type){
+            if (!$additional_service_ids){
+                $additional_service_ids[] = "";
+            }
         }
+
 
         if (!$connector_ids){
             $connector_ids[] = "";
@@ -148,6 +186,18 @@ class Accounts
             $join_connector_ids = $this->assistant->crud->sql_in_maker($connector_ids);
             $sql .= " and accounts.connector_id in ($join_connector_ids) ";
         }
+
+        if ($inventory_type){
+            $sql .= " and item_inventory_types.inventory_type_id = :inventory_type  ";
+            $sql_data[':inventory_type'] = $inventory_type;
+        }
+        if ($size){
+            $sql .= " and item_sizes.size_id = :size_id  ";
+            $sql_data[':size_id'] = $size;
+        }
+
+
+
 
         if ($transaction_method){
             $sql .= " and accounts.transaction_method = :transaction_method ";

@@ -14,8 +14,20 @@ class TransactionReport
     public $end_date = "";
     public $account_ids = array();
     public $user_ids = array();
+    public $connector_ids = array();
     public $branch_ids = array();
+    public $branch_item_ids = array();
     public $transaction_method = '';
+
+    public $sale_reference = "";
+    public $item_id = "";
+    public $category_id = "";
+    public $group_id = "";
+    public $size_id = "";
+    public $inventory_type_id = "";
+    public $brand_id = "";
+
+
     public $settings;
     public $limit = 200;
 
@@ -27,6 +39,9 @@ class TransactionReport
         $this->assistant = new CommonAssistant($connection);
         $this->settings = new Setting($this->assistant->crud->connection);
         $this->settings->update_property();
+        $this->settings->update_item_additional_fields_property();
+        $this->settings->update_required_document_property();
+        $this->settings->set_manufacture_item_additional_field();
     }
     public function form_data_validation($update_rules=array()){
         $debugger_instance = new Debugger();
@@ -59,6 +74,30 @@ class TransactionReport
         $this->user_ids = $_REQUEST['user_id'] ?? $this->user_ids;
         $this->branch_ids = $_REQUEST['branch_id'] ?? $this->branch_ids;
 
+        $this->sale_reference = $_REQUEST['reference'] ?? $this->sale_reference;
+        $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
+        $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
+        $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
+        $this->size_id = $_REQUEST['size'] ?? $this->size_id;
+        $this->inventory_type_id = $_REQUEST['inventory_type'] ?? $this->inventory_type_id;
+        $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
+
+
+        if (($this->inventory_type_id and !$this->size_id) or (!$this->inventory_type_id and $this->size_id)){
+            if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+
+                throw new Exception("Size and Inventory type required");
+
+
+            }
+        }
+
+
+
+
+        if ($this->sale_reference){
+            $this->connector_ids[] = $this->sale_reference;
+        }
 
         if (!$this->account_ids){
             $this->account_ids = 'all';
@@ -104,6 +143,53 @@ class TransactionReport
             $this->transaction_method = "accural";
         }
 
+        $item_filter_keys = array();
+
+        if ($this->brand_id or $this->category_id or $this->group_id or $this->item_id){
+            $sql = "left join items on items.item_id = branch_items.item_id 
+            where branch_items.id > :initial
+            ";
+            $sql_data = array(
+                ":initial" => 0
+            );
+
+            if ($this->item_id){
+                $sql .= " and branch_items.item_id = :item_id ";
+                $sql_data[':item_id'] = $this->item_id;
+                $item_filter_keys[] = "Item";
+            }
+
+            if ($this->category_id){
+                $sql .= " and items.category_id = :category_id ";
+                $sql_data[':category_id'] = $this->category_id;
+                $item_filter_keys[] = "Category";
+            }
+            if ($this->brand_id){
+                $sql .= " and items.brand_id = :brand_id ";
+                $sql_data[':brand_id'] = $this->brand_id;
+                $item_filter_keys[] = "Brand";
+            }
+            if ($this->group_id){
+                $sql .= " and items.group_id = :group_id ";
+                $sql_data[':group_id'] = $this->group_id;
+                $item_filter_keys[] = "Group";
+            }
+            if ($this->branch_ids){
+                $join_branch_ids = $this->assistant->crud->sql_in_maker($this->branch_ids);
+                $sql .= " and branch_items.branch_id in($join_branch_ids)";
+            }
+
+            $branch_items = $this->assistant->crud->retriever("branch_items","branch_items.branch_item_id" ,$sql,$sql_data,true);
+
+            foreach ($branch_items as $branch_item){
+                $this->branch_item_ids[] = $branch_item['branch_item_id'];
+            }
+        }
+        if ($item_filter_keys and !$this->branch_item_ids){
+            throw new Exception("Any item not found with ".join(", ",$item_filter_keys));
+        }
+
+
 
         return true;
     }
@@ -121,6 +207,7 @@ class TransactionReport
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
             $document_type_instance = new DocumentType();
+            $report_action_instance = new ReportAction();
             $document_types = $document_type_instance->document_types;
             $document_type_options = array();
             foreach ($document_types as $document_type){
@@ -194,7 +281,7 @@ class TransactionReport
                 if (!$loop_finish){
                     $last_ending_balances = array();
                     if ($current_ending_account_ids){
-                        $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->user_ids,array(), $this->transaction_method,$ending_balance_date,array(),array());
+                        $last_ending_balances = (new AccountsEndingBalance($this->assistant->crud->connection))->get_ending_balances($current_ending_account_ids,$this->branch_ids,$this->user_ids,$this->branch_item_ids, $this->transaction_method,$ending_balance_date,array(),$this->connector_ids,$this->inventory_type_id,$this->size_id);
 
                     }
 
@@ -202,9 +289,9 @@ class TransactionReport
 
                         $ending_balance_data = $array_instance->query_in_array($last_ending_balances,array(
                             "account_id" => $account['id']
-                        ));
+                        ),true);
 
-                        $ending_balance = $ending_balance_data['amount'] ?? 0;
+                        $ending_balance = $report_action_instance->amount_collector($ending_balance_data);
 
                         if (!$ending_balance_data){
                             $ending_balance = $process_data[$account['id']]['ending_balance'];
@@ -221,9 +308,9 @@ class TransactionReport
 
 
 
-                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->user_ids,array(),$this->transaction_method,$this->start_date,$this->end_date,array(),array(),false,
+                        $filter_data = (new Accounts($this->assistant->crud->connection))->get_report_accounts(array($account['id']),$this->branch_ids,$this->user_ids,$this->branch_item_ids,$this->transaction_method,$this->start_date,$this->end_date,array(),$this->connector_ids,false,
                             $process_data[$account['id']]['offset'],
-                            $this->limit
+                            $this->limit,false,$this->inventory_type_id,$this->size_id
                         );
 
                         if (!$filter_data){
@@ -355,6 +442,27 @@ class TransactionReport
                 
             }
 
+            $item_instance = new Item($this->assistant->crud->connection);
+            if ($this->item_id){
+                $item_instance->update_properties($this->item_id);
+
+                $report_info .= "<p>Item: ".$item_instance->name;
+                $report_info_array[] = "Item: ".$item_instance->name;
+            }
+            if ($this->sale_reference){
+                $profile_instance->update_properties($this->sale_reference);
+
+                $report_info .= "<p>Reference: ".$profile_instance->name;
+                $report_info_array[] = "Reference: ".$profile_instance->name;
+            }
+            $tag_ids = array($this->group_id,$this->category_id,$this->inventory_type_id,$this->size_id,$this->brand_id);
+            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
+            foreach ($tags as $tag_info){
+                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+            }
+
+
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
@@ -456,6 +564,7 @@ class TransactionReport
         }catch (Exception $exception){
             $debugger->add_message($exception->getMessage());
         }
+
 
 
         return $debugger;

@@ -150,9 +150,9 @@ class AccountsEndingBalance
 //        return $last_ending_balances;
 //    }
 
-    public function get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
+    public function get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array(),$inventory_type=0,$size=0){
 
-        return $this->v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array());
+        return $this->v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array(),$inventory_type,$size);
     }
 
     public function v2_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
@@ -238,7 +238,7 @@ class AccountsEndingBalance
 
         return $last_ending_balances;
     }
-    public function v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array()){
+    public function v3_get_ending_balances($account_ids,$branch_ids,$user_ids,$service_ids,$transaction_method,$date,$additional_service_ids=array(),$connector_ids=array(),$inventory_type=0,$size=0){
         $columns = "*";
         if ($transaction_method == 'accural'){
             $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceAccuralReportView());
@@ -250,18 +250,53 @@ class AccountsEndingBalance
             $columns = $this->assistant->crud->columns_by_model(new App\AccountsEndingBalance\Model\AccountsEndingBalanceCashEquivalentReportView());
         }
 
+        $join_sql = "";
+        if ($inventory_type and $size){
+            $join_sql .= "
+             left join combined_additional_stocks on combined_additional_stocks.combined_stock_id = sub_table.additional_service_id  
+             
+             left join item_inventory_types  on item_inventory_types.id = combined_additional_stocks.inventory_type_id 
+             
+             left join item_sizes  on item_sizes.id = combined_additional_stocks.size_id 
+          
+             
+            ";
+        }
+        elseif ($inventory_type){
+            $join_sql .= "
+             left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = sub_table.additional_service_id  
+             
+             left join item_inventory_types  on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+             
+            ";
+
+        }
+        elseif ($size){
+            $join_sql .= "
+             left join branch_item_sizes on branch_item_sizes.branch_item_size_id = sub_table.additional_service_id  
+             
+             left join item_sizes  on item_sizes.id = branch_item_sizes.item_size_id 
+             
+            ";
+
+        }
+
+
 
         $sql = "
-            
+            $join_sql
             where sub_table.id > :initial
             ";
         $sql_data = array(
             ":initial" => 0,
         );
 
-        if (!$additional_service_ids){
-            $additional_service_ids[] = "";
+        if (!$size and !$inventory_type){
+            if (!$additional_service_ids){
+                $additional_service_ids[] = "";
+            }
         }
+
         if (!$connector_ids){
             $connector_ids[] = "";
         }
@@ -309,7 +344,19 @@ class AccountsEndingBalance
             $join_connector_ids = $this->assistant->crud->sql_in_maker($connector_ids);
             $sql .= " and sub_table.connector_id in ($join_connector_ids) ";
         }
-        
+
+        if ($inventory_type){
+            $sql .= " and item_inventory_types.inventory_type_id = :inventory_type  ";
+            $sql_data[':inventory_type'] = $inventory_type;
+        }
+        if ($size){
+            $sql .= " and item_sizes.size_id = :size_id  ";
+            $sql_data[':size_id'] = $size;
+        }
+
+
+
+
 
         if ($date){
             $sql .= ' and DATE(sub_table.time) <= :date ';
@@ -319,8 +366,18 @@ class AccountsEndingBalance
             throw new Exception("Date empty");
         }
 
-        $sql = " where id in( select max(sub_table.id) as m_id from accounts_ending_balances as sub_table $sql group by sub_table.account_id ) ";
+        $group_by = array("sub_table.account_id");
+        if ($inventory_type and $size){
+            $group_by[] = "sub_table.additional_service_id";
+        }
 
+        if ($service_ids){
+            $group_by[] = "sub_table.service_id";
+        }
+        $join_group_by = join(",",$group_by);
+        $sql = " where id in( select max(sub_table.id) as m_id from accounts_ending_balances as sub_table $sql 
+        group by  $join_group_by
+        ) ";
 
         $last_ending_balances = $this->assistant->crud->retriever("accounts_ending_balances",$columns,$sql,$sql_data,true);
 

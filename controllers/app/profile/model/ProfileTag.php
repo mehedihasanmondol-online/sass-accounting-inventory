@@ -37,6 +37,7 @@ class ProfileTagView {
     public function __construct()
     {
         $this->tag_id = "profile_tags.tag_id";
+        $this->user_id = "profile_tags.user_id";
 
     }
 }

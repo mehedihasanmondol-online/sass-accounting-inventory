@@ -686,23 +686,15 @@
 
 
         function estimate_controllers($keyword,$skip=0,$controller_type=null){
-            $result = array();
-            if ($controller_type == "admin"){
-                $request_instance = new Admin();
-                $result = $request_instance->estimate_admins(array(
-                    "search_keyword" => $keyword,
-                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
-                    "designation" => $_REQUEST['designation'] ?? '',
-                    "tag" => $_REQUEST['tag'] ?? '',
-                ),100,$skip)->conclusion();
-            }
-            elseif ($controller_type == "doctor"){
-                $request_instance = new Doctor();
-                $result = $request_instance->estimate_doctors(array(
-                    "search_keyword" => $keyword,
-                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
-                ),100,$skip)->conclusion();
-            }
+            echo $controller_type;
+            $request_instance = new Profile();
+            $profile_type = $_REQUEST['profile_type'] ?? '';
+            $result = $request_instance->estimate_sale_reference(array(
+                "search_keyword" => $keyword,
+                "user_ids" => $_REQUEST['controller_ids'] ?? '',
+                "sale_reference" => $_REQUEST['sale_reference'] ?? false,
+                "profile_type" => $profile_type ? $profile_type : $controller_type  ,
+            ),100,$skip)->conclusion();
 
             return $result;
 

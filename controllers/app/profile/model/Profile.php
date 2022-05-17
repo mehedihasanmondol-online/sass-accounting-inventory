@@ -54,6 +54,7 @@ class ProfileView extends Profile {
 class ProfileListSelectizeView extends Profile {
 
     public $user_type = "profiles.type as user_type";
+    public $designation = "designation_tag.tag as designation";
 
     public function __construct()
     {
