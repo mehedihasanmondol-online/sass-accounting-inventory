@@ -33,15 +33,22 @@ class Vendor extends Profile
         $columns = $this->assistant->crud->columns_by_model(new App\Vendor\Model\VendorView());
         $sql = "left join profiles on vendors.user_id = profiles.user_id 
         left join tags as vendor_type_tag on vendor_type_tag.id = vendors.vendor_type 
+        
+        left join accounts_last_updates as balance_update on balance_update.user_id = vendors.user_id and 
+        balance_update.account_id = :payable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+        balance_update.additional_service_id = '' and balance_update.connector_id = ''   
+        
         where vendors.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("vendors",$columns,$sql,array(
-            ":user_id" => $user_id
+            ":user_id" => $user_id,
+            ":payable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_payable_account()
+
         ));
 
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
-        $this->balance = $this->assistant->number->amount($this->balance,2);
+        $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
 
         return true;
     }

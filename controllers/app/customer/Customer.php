@@ -36,15 +36,22 @@ class Customer extends Profile
         $sql = "left join profiles on customers.user_id = profiles.user_id 
         left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
         left join tags as location_tag on location_tag.id = customers.location  
+        
+        left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
+        balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
+        balance_update.additional_service_id = '' and balance_update.connector_id = ''   
+        
+        
         where customers.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
-            ":user_id" => $user_id
+            ":user_id" => $user_id,
+            ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account()
         ));
 
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
-        $this->balance = $this->assistant->number->amount($this->balance,2);
+        $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
 
         if ($result){
             $this->assigned = 1;
