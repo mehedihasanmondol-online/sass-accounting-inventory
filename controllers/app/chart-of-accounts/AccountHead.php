@@ -671,7 +671,7 @@ class AccountHead
 
         $data_table = new DataTable("accounts_heads");
         try{
-            $data_table->column_update("balance","accounts_last_updates.cash_equivalent_balance");
+            $data_table->column_update("balance","bank_update.cash_equivalent_balance");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -681,8 +681,11 @@ class AccountHead
 
         $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashDataTableView());
         $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
-        left join accounts_last_updates on accounts_last_updates.account_id = accounts_heads.id and accounts_last_updates.source_id = :source_id and accounts_last_updates.advance_source_id = :advance_source_id 
-         and accounts_last_updates.branch_id = :branch_id 
+        
+        left join accounts_last_updates as bank_update on bank_update.service_id = '' and 
+        bank_update.account_id = accounts_heads.id and bank_update.branch_id = '' and 
+        bank_update.additional_service_id = '' and bank_update.connector_id = '' and bank_update.user_id = ''   
+            
          left join branch_bank_cashes on branch_bank_cashes.bank_id = accounts_heads.id and branch_bank_cashes.branch_id = '$branch_id' 
           
           where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
@@ -694,9 +697,6 @@ class AccountHead
         $data = array(
             ":delete" => 2,
             ":branch_active" => 1,
-            ":source_id" => '',
-            ":advance_source_id" => '',
-            ":branch_id" => '',
             ":secondary_delete" => 2,
             ":secondary_account_id" => $bank_cash_account,
         );

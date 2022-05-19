@@ -112,7 +112,7 @@ class AccountHeadBankCashBalanceView extends AccountHead {
 }
 
 class AccountHeadBankCashDataTableView extends AccountHead {
-    public $balance = "accounts_last_updates.cash_equivalent_balance as balance ";
+    public $balance = "bank_update.cash_equivalent_balance as balance ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";
