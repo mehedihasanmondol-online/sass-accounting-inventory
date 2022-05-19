@@ -45,6 +45,8 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                 new_request:1,
                                 report_tag:$scope.report_tag
                             };
+
+
                             Object.assign(required_data,default_data);
                             other.data = required_data;
                             Models.request_sender($http,"get","transactions_report",function (response) {
@@ -295,7 +297,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             });
 
                             Models.scroll_finish('.transaction-report',function () {
-                                if (!$scope.request_pending && !$scope.finish){
+                                if (!$scope.request_pending && !$scope.finish && !$scope.process_data){
                                     $scope.update_report(function () {},{
                                         finished_account_index:$scope.finished_account_index,
                                         new_request:0,
