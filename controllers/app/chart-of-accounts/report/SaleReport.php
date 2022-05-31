@@ -187,22 +187,10 @@ class SaleReport
 
             $debugger->add_property('change_out_data',$change_out_data->data);
 
-            $invoice_total = $this->assistant->number->amount($sale_data->invoice_total,2);
-            $return_total = $this->assistant->number->amount($sale_data->return_total,2);
-            $bonus_total = $this->assistant->number->amount($sale_data->bonus_total,2);
-            $change_total = $this->assistant->number->amount($sale_data->change_total,2);
-            $change_out_total = $this->assistant->number->amount($change_out_data->change_out_total,2);
-            $cancel_total = $this->assistant->number->amount($sale_data->cancel_total,2);
 
-            $net_sale = $invoice_total + $change_out_total - $return_total - $cancel_total - $change_total - $bonus_total;
-
-            $debugger->add_property('invoice_total',$invoice_total);
-            $debugger->add_property('return_total',$return_total);
-            $debugger->add_property('bonus_total',$bonus_total);
-            $debugger->add_property('change_in_total',$change_total);
-            $debugger->add_property('cancel_total',$cancel_total);
-            $debugger->add_property('change_out_total',$change_out_total);
-            $debugger->add_property('net_sale',$this->assistant->number->amount($net_sale,2));
+            $debugger->add_property('invoice_total',$sale_data->invoice_total + $change_out_data->change_out_total);
+            $debugger->add_property('cogs_total',$sale_data->cogs_total + $change_out_data->cogs_total);
+            $debugger->add_property('gross_profit_total',$sale_data->gross_profit_total + $change_out_data->gross_profit_total);
 
             if ($export){
                 $excel_rows = array();
@@ -215,24 +203,17 @@ class SaleReport
 
 
                     $excel_rows[] = array("simple_row" => "");
-                    $excel_rows[] = array("general_row" => array(
-                        "Invoice","","Change out","","Return","","Cancel","","Change in","","Bonus","","Total sale"
-                    ));
-
-                    $excel_rows[] = array("general_row" => array(
-                        $invoice_total,"+",$change_out_total,"-",$return_total,"-",$cancel_total,"-",$change_total,"-",$bonus_total,"=",$net_sale
-                    ));
 
                     foreach ($report_info_array as $line){
                         $excel_rows[] = array("simple_row" => $line);
                     }
                     $excel_rows[] = $debugger->data;
 
-                    if ($change_out_total){
-                        $excel_rows[] = array("simple_row" => "Change out");
-                        $excel_rows[] = $change_out_data->data;
-
-                    }
+//                    if ($change_out_total){
+//                        $excel_rows[] = array("simple_row" => "Change out");
+//                        $excel_rows[] = $change_out_data->data;
+//
+//                    }
 
 
 

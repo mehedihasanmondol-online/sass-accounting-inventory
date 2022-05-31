@@ -177,51 +177,20 @@
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">+</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Change out</span>
-                            <span class="uk-display-block ">((change_out_total))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
                             <span class="uk-display-block ">-</span>
                         </div>
+
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Return</span>
-                            <span class="uk-display-block ">((return_total))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">-</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Cancel</span>
-                            <span class="uk-display-block ">((cancel_total))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">-</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Change in</span>
-                            <span class="uk-display-block ">((change_in_total))</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom"> </span>
-                            <span class="uk-display-block ">-</span>
-                        </div>
-                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Bonus</span>
-                            <span class="uk-display-block ">((bonus_total))</span>
+                            <span class="uk-display-block uk-margin-bottom">COGS</span>
+                            <span class="uk-display-block ">((cogs_total))</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                             <span class="uk-display-block uk-margin-bottom"> </span>
                             <span class="uk-display-block ">=</span>
                         </div>
                         <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
-                            <span class="uk-display-block uk-margin-bottom">Total sale</span>
-                            <span class="uk-display-block ">((total)) ((currency))</span>
+                            <span class="uk-display-block uk-margin-bottom">Gross profit</span>
+                            <span class="uk-display-block ">((gross_profit_total))</span>
                         </div>
 
 
@@ -233,8 +202,6 @@
                             <tr>
                                 <th>Date</th>
                                 <th>Item name</th>
-
-                                <th>Sale QTY</th>
                                 <th>Delivered QTY</th>
 
                                 <th class="uk-text-right">COGS</th>
@@ -326,12 +293,6 @@
             </a>
         </td>
 
-        <td>{{flat_quantity}}
-            {{#if item_additional_fields.size}}
-            {{else}}
-            {{default_unit_name}}
-            {{/if}}
-        </td>
         <td>{{net_delivered_quantity}}
             {{#if item_additional_fields.size}}
             {{else}}

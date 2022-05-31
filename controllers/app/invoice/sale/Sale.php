@@ -540,12 +540,12 @@ class Sale
             else{
                 $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
             }
-            $debugger->data[$index]['balance_due'] = $this->assistant->number->amount($item['balance_due'],2);
+            $debugger->data[$index]['balance_due'] = $this->assistant->number->amount($item['net_payable_amount'] - $item['total_paid_amount'],2);
+            $item['balance_due'] = $debugger->data[$index]['balance_due'];
             $debugger->data[$index]['net_payable_amount'] = $this->assistant->number->amount($item['net_payable_amount'],2);
             $debugger->data[$index]['total_paid_amount'] = $this->assistant->number->amount($item['total_paid_amount'],2);
 
             $debugger->data[$index]['document_type'] = $document_type_option->type_label;
-            $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
 
             $invoice_total += $item['net_payable_amount'];
@@ -1587,6 +1587,30 @@ class Sale
             )
         ));
     }
+
+    public function update_cancel_amount($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_sales","total_cancel_amount = total_cancel_amount + :amount where document_id = :document_id",array(
+            ":document_id" => $document_id,
+            ":amount" => $amount,
+        ));
+    }
+
+    public function update_change_amount($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_sales","change_total = change_total + :amount where document_id = :document_id",array(
+            ":document_id" => $document_id,
+            ":amount" => $amount,
+        ));
+    }
+
+    public function update_return_amount($amount,$document_id){
+        return $this->assistant->crud->modifier("invoice_sales","total_return_amount = total_return_amount + :amount where document_id = :document_id",array(
+            ":document_id" => $document_id,
+            ":amount" => $amount,
+        ));
+    }
+
+
+
 
 
 

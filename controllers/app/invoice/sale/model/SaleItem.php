@@ -78,6 +78,7 @@ class SaleItemView extends SaleItem {
         $this->line_total = "invoice_sale_items.line_total";
         $this->vat = "invoice_sale_items.vat";
         $this->grand_line_total = "invoice_sale_items.grand_line_total";
+        $this->flat_rate = "invoice_sale_items.flat_rate";
     }
 }
 

@@ -20,6 +20,23 @@ class SaleItem
 
     }
 
+    public function update_properties($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\SaleItem\Model\SaleItemView());
+        $sql = "
+        where invoice_sale_items.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
     public function create(){
         return $this->assistant->crud->creator("invoice_sale_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
@@ -247,20 +264,20 @@ class SaleItem
         }
 
 
-        
 
+
+        $sql .= " having net_delivered_quantity > 0 ";
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
+
         }
         $debugger->data = $this->assistant->crud->retriever("invoice_sale_items",$columns,$sql,$data,true);
         $document_type_option = (new Document($this->assistant->crud->connection))->document_type_option_info(1,1);
 
         $invoice_total = 0;
-        $return_total = 0;
-        $bonus_total = 0;
-        $change_total = 0;
-        $cancel_total = 0;
+        $cogs_total = 0;
+        $gross_profit_total = 0;
 
         foreach ($debugger->data as $index => $item){
             if ($date_type == 'issue_date'){
@@ -281,26 +298,22 @@ class SaleItem
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
 
+            $item['cogs_per_quantity'] = $this->assistant->number->amount($item['cogs_per_quantity']);
             $debugger->data[$index]['cogs'] = $item['net_delivered_quantity'] * $item['cogs_per_quantity'];
 
+            $debugger->data[$index]['line_total'] = $item['net_delivered_quantity'] * $item['flat_rate'];
 
-            $debugger->data[$index]['line_total'] = $item['line_total'] + $item['return_amount'] - $item['cancel_amount'] - $item['change_amount'] - $item['bonus_amount'];
+            $debugger->data[$index]['gross_profit'] = $debugger->data[$index]['line_total'] - $debugger->data[$index]['cogs'];
 
-            $debugger->data[$index]['gross_profit'] = $item['delivered_amount'] - $debugger->data[$index]['cogs'];
+            $invoice_total += $debugger->data[$index]['line_total'];
+            $cogs_total += $debugger->data[$index]['cogs'];
+            $gross_profit_total += $debugger->data[$index]['gross_profit'];
 
-
-            $invoice_total += $item['line_total'];
-            $return_total += $item['return_amount'];
-            $change_total += $item['change_amount'];
-            $cancel_total += $item['cancel_amount'];
-            $bonus_total += $item['bonus_amount'];
         }
 
         $debugger->add_property('invoice_total',$invoice_total);
-        $debugger->add_property('return_total',$return_total);
-        $debugger->add_property('bonus_total',$bonus_total);
-        $debugger->add_property('change_total',$change_total);
-        $debugger->add_property('cancel_total',$cancel_total);
+        $debugger->add_property('cogs_total',$cogs_total);
+        $debugger->add_property('gross_profit_total',$gross_profit_total);
 
 
         $debugger->status = 1;
@@ -332,6 +345,10 @@ class SaleItem
     }
 
     public function item_canceled_increment($flat_quantity,$branch_item_id,$document_id){
+
+        $this->update_properties($document_id);
+        (new Sale($this->assistant->crud->connection))->update_cancel_amount($flat_quantity * $this->flat_rate,$document_id);
+
         return $this->assistant->crud->modifier("invoice_sale_items","canceled_quantity = canceled_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
@@ -341,6 +358,9 @@ class SaleItem
     }
 
     public function item_return_increment($flat_quantity,$branch_item_id,$document_id){
+        $this->update_properties($document_id);
+        (new Sale($this->assistant->crud->connection))->update_return_amount($flat_quantity * $this->flat_rate,$document_id);
+
         return $this->assistant->crud->modifier("invoice_sale_items","return_quantity = return_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
@@ -348,7 +368,11 @@ class SaleItem
         ));
 
     }
+
     public function item_change_increment($flat_quantity,$branch_item_id,$document_id){
+        $this->update_properties($document_id);
+        (new Sale($this->assistant->crud->connection))->update_change_amount($flat_quantity * $this->flat_rate,$document_id);
+
         return $this->assistant->crud->modifier("invoice_sale_items","changed_quantity = changed_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,

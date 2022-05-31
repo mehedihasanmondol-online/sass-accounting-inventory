@@ -24,13 +24,11 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             $timeout(function () {
                                 $scope.change_in_data = response.change_in_data;
                                 $scope.change_out_data = response.change_out_data;
-                                $scope.total = response.net_sale;
-                                $scope.return_total = response.return_total;
-                                $scope.change_in_total = response.change_in_total;
-                                $scope.change_out_total = response.change_out_total;
+
                                 $scope.invoice_total = response.invoice_total;
-                                $scope.cancel_total = response.cancel_total;
-                                $scope.bonus_total = response.bonus_total;
+                                $scope.cogs_total = response.cogs_total;
+                                $scope.gross_profit_total = response.gross_profit_total;
+
                                 $scope.start_date = response.start_date;
                                 $scope.end_date = response.end_date;
                                 $scope.report_info = response.report_info;

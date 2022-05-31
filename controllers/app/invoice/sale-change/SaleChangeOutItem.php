@@ -174,6 +174,8 @@ class SaleChangeOutItem
         $document_type_option = (new Document($this->assistant->crud->connection))->document_type_option_info(1,4);
 
         $change_out_total = 0;
+        $cogs_total = 0;
+        $gross_profit_total = 0;
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
@@ -185,9 +187,13 @@ class SaleChangeOutItem
             $debugger->data[$index]['gross_profit'] = $item['line_total'] - $item['cogs'];
 
             $change_out_total += $item['line_total'];
+            $cogs_total += $item['cogs'];
+            $gross_profit_total += $debugger->data[$index]['gross_profit'];
         }
 
         $debugger->add_property('change_out_total',$change_out_total);
+        $debugger->add_property('cogs_total',$cogs_total);
+        $debugger->add_property('gross_profit_total',$gross_profit_total);
 
 
         $debugger->status = 1;

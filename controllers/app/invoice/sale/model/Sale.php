@@ -237,12 +237,11 @@ class SaleReportView extends Sale {
     public $net_invoice_amount = "documents.type";
     public $customer_name = "profiles.name as customer_name";
     public $customer_id = "profiles.member_id as customer_id";
-    public $balance_due = "invoice_sales.net_payable_amount - invoice_sales.total_paid_amount as balance_due";
     public $time = "documents.time";
     public function __construct()
     {
         $this->net_payable_amount = "invoice_sales.net_payable_amount";
-        $this->total_paid_amount = "invoice_sales.total_paid_amount";
+        $this->total_paid_amount = "invoice_sales.total_paid_amount + invoice_sales.total_return_amount + invoice_sales.change_total as total_paid_amount ";
         $this->issue_date = "invoice_sales.issue_date";
         $this->document_id = "invoice_sales.document_id";
     }
