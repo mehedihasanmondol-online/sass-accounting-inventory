@@ -268,6 +268,7 @@ class DeliveryChallan
             $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];
             $net_deliverable_quantity = $sale_item['flat_quantity'] - $sale_item['delivered_quantity'];
             $current_bonus_quantity = 0;
+            $bonus_line_total = 0;
             if ($current_total_delivered > $sale_item['flat_quantity']){
                 $current_bonus_quantity = $item['flat_quantity'] - $net_deliverable_quantity;
                 $challan_item_instance->flat_quantity = $net_deliverable_quantity;
@@ -276,13 +277,21 @@ class DeliveryChallan
                     ),true
                 ),$item['default_unit_id']);
 
-            }
+                $bonus_line_total = $unit_instance->item_unit_price($item['rate'],$item['unit_id'],'default',$array_instance->query_in_array($this->items_units,array(
+                    "item_id" => $item['item_id']
+                    ),true
+                ),$item['default_unit_id']);
 
+
+            }
 
             $challan_item_instance->bonus_quantity = $current_bonus_quantity;
 
+
             $this->items[$index]['bonus_quantity'] = $challan_item_instance->bonus_quantity;
             $this->items[$index]['flat_quantity'] = $challan_item_instance->flat_quantity;
+
+            $this->items[$index]['bonus_line_total'] = $bonus_line_total;
 
             $challan_item_instance->create();
 
@@ -362,13 +371,13 @@ class DeliveryChallan
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(7,'',$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
+            $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
                 join(',',$advance_sources),
                 join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
                 $item['flat_rate']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
-                $accounts_manager_instance->add_registry(63,'',$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
+                $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,
                     join(',',$advance_sources),
                     join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
                     $item['flat_rate']);
@@ -378,6 +387,7 @@ class DeliveryChallan
 
         return $accounts_manager_instance->execute();
     }
+  
 
 
 

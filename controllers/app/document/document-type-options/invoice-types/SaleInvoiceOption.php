@@ -17,6 +17,7 @@ class SaleInvoiceOption
             $this->add_element("discount",2);
             $this->add_element("vat",3);
             $this->add_element("item",4);
+            $this->add_element("Bonus item",116);
             $this->add_element("collection",5,'secondary_account');
             $this->add_element("round amount",6);
             $this->add_element("labor cost",62);

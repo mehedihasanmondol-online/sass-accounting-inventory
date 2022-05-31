@@ -532,6 +532,7 @@ class AccountsManager
                 $document_element_id = 75;
             }
 
+            $id_information = new IdInformation();
 
 
             foreach ($this->document_base_stock_update_instance->sync_data as $item){
@@ -539,6 +540,102 @@ class AccountsManager
                 if ($id_information_instance->id_type_name($item['branch_item_id']) == 'branch_item' and $document_element_id){
                     // purchase account entry
                     $accounts_manager_instance->add_registry($document_element_id,$document_instance->receiver_id,$item['branch_item_id'],$item['purchase_price'],"Cost of goods sold price => ".$item['description'],join(",",$item['additional_service_ids']),join(",",$item['connector_ids']));
+
+                    //// if delivery challan
+                    if ($this->document_type_option_id == 3){
+                        $delivery_challan = new DeliveryChallan($this->assistant->crud->connection);
+                        $delivery_challan->update_properties($this->document_id);
+                        $branch_item_size_id = 0;
+                        $branch_item_inventory_type_id = 0;
+
+                        foreach ($item['additional_service_ids'] as $line_additional_service_id){
+//                            if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
+//                                $additional_stock_id = $line_additional_service_id;
+//                                break;
+//                            }
+
+
+                            if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
+                                $branch_item_size_id = $line_additional_service_id;
+                                break;
+                            }
+
+
+                            if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_inventory_type'){
+                                $branch_item_inventory_type_id = $line_additional_service_id;
+                                break;
+                            }
+
+
+
+
+
+                        }
+
+
+                        $this->assistant->crud->modifier("invoice_sale_items",
+                            "line_purchase_price = line_purchase_price + :new_price 
+                            where document_id = :document_id 
+                            and branch_item_id = :branch_item_id
+                            and branch_item_size_id = :branch_item_size_id
+                            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+                            "
+                            ,array(
+                                ":new_price" => $item['purchase_price'],
+                                ":branch_item_id" => $item['branch_item_id'],
+                                ":document_id" => $delivery_challan->document_id_of,
+                                ":branch_item_size_id" => $branch_item_size_id,
+                                ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+                            ));
+
+                    }
+                    //// if change
+                    elseif ($this->document_type_option_id == 4){
+
+                        $branch_item_size_id = 0;
+                        $branch_item_inventory_type_id = 0;
+
+                        foreach ($item['additional_service_ids'] as $line_additional_service_id){
+//                            if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
+//                                $additional_stock_id = $line_additional_service_id;
+//                                break;
+//                            }
+
+
+                            if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
+                                $branch_item_size_id = $line_additional_service_id;
+                                break;
+                            }
+
+
+                            if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_inventory_type'){
+                                $branch_item_inventory_type_id = $line_additional_service_id;
+                                break;
+                            }
+
+
+
+
+
+                        }
+
+
+                        $this->assistant->crud->modifier("invoice_delivery_change_out_items",
+                            "line_purchase_price = line_purchase_price + :new_price 
+                            where document_id = :document_id 
+                            and branch_item_id = :branch_item_id
+                            and branch_item_size_id = :branch_item_size_id
+                            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+                            "
+                            ,array(
+                                ":new_price" => $item['purchase_price'],
+                                ":branch_item_id" => $item['branch_item_id'],
+                                ":document_id" => $this->document_id,
+                                ":branch_item_size_id" => $branch_item_size_id,
+                                ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+                            ));
+
+                    }
 
                 }
 

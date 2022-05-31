@@ -42,6 +42,7 @@ class DeliveryChallanView extends DeliveryChallan {
     public function __construct()
     {
         $this->document_id = "invoice_delivery_challans.document_id";
+        $this->document_id_of = "invoice_delivery_challans.document_id_of";
         $this->change_balance = "invoice_delivery_challans.change_balance";
         $this->change_in_total = "invoice_delivery_challans.change_in_total";
         $this->change_out_total = "invoice_delivery_challans.change_out_total";

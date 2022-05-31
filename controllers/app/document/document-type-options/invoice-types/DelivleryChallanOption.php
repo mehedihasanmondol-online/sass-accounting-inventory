@@ -15,15 +15,13 @@ class DelivleryChallanOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
             $this->add_element("Purchase price or inventory value",73);
+//            $this->add_element("Item",90);
+//            $this->add_element("Bonus Item",91);
 
         }
         else{
             $this->add_element("stock item",7);
             $this->add_element("bonus stock item",63);
-
-//            $this->add_element("size stock item",90);
-//            $this->add_element("bonus size stock item",91);
-
 
         }
 

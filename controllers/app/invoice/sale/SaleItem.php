@@ -150,27 +150,14 @@ class SaleItem
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
-        $sql = " left join documents on documents.document_id = invoice_sale_items.document_id 
+        $sql = "left join documents on documents.document_id = invoice_sale_items.document_id 
         left join invoice_sales on invoice_sales.document_id = invoice_sale_items.document_id 
-        left join user_sales_records on user_sales_records.document_id = invoice_sale_items.document_id 
-        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id 
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        left join customers on customers.user_id = documents.receiver_id 
+         left join user_sales_records on user_sales_records.document_id = invoice_sale_items.document_id 
         left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
-        left join tags as brand_tag on brand_tag.id = items.brand_id 
         left join item_units on item_units.id = items.default_unit_id 
         
-        left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_sale_items.branch_item_size_id 
-        left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
-        left join tags as size_tag on size_tag.id = item_sizes.size_id 
-        
-        left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_sale_items.branch_item_inventory_type_id 
-        left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
-        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
-        
-        
-        
+     
         where  documents.active != :delete ";
         $data = array(
             ":delete" => 2,
@@ -284,13 +271,19 @@ class SaleItem
             }
             $debugger->data[$index]['flat_rate'] = $this->assistant->number->amount($item['flat_rate'],2);
             $debugger->data[$index]['cancel_amount'] = $this->assistant->number->amount($item['cancel_amount'],2);
+            $debugger->data[$index]['delivered_quantity'] = $this->assistant->number->amount($item['delivered_quantity'],2);
             $debugger->data[$index]['return_amount'] = $this->assistant->number->amount($item['return_amount'],2);
             $debugger->data[$index]['change_amount'] = $this->assistant->number->amount($item['change_amount'],2);
             $debugger->data[$index]['flat_quantity'] = $this->assistant->number->amount($item['flat_quantity'],2);
-            $debugger->data[$index]['line_total'] = $this->assistant->number->amount($item['line_total'],2);
             $debugger->data[$index]['bonus_amount'] = $this->assistant->number->amount($item['bonus_amount'],2);
+            $debugger->data[$index]['cogs'] = $this->assistant->number->amount($item['cogs'],2);
             $debugger->data[$index]['document_type'] = $document_type_option->type_label;
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
+            $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
+
+            $debugger->data[$index]['line_total'] = $item['line_total'] + $item['return_amount'] - $item['cancel_amount'] - $item['change_amount'] - $item['bonus_amount'];
+            $debugger->data[$index]['gross_profit'] = $item['delivered_amount'] - $item['cogs'];
+
 
             $invoice_total += $item['line_total'];
             $return_total += $item['return_amount'];

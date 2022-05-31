@@ -297,7 +297,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                             });
 
                             Models.scroll_finish('.transaction-report',function () {
-                                if (!$scope.request_pending && !$scope.finish && !$scope.process_data){
+                                if (!$scope.request_pending && !$scope.finish && $scope.process_data !== undefined){
                                     $scope.update_report(function () {},{
                                         finished_account_index:$scope.finished_account_index,
                                         new_request:0,

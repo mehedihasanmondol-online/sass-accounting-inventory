@@ -228,21 +228,63 @@
                             <thead>
                             <tr>
                                 <th>Date</th>
-                                <th>Description</th>
-                                <th>Item amount</th>
+                                <th>Item name</th>
+
+                                <th>Sale QTY</th>
+                                <th>Delivered QTY</th>
+
+                                <th class="uk-text-right">COGS</th>
+                                <th class="uk-text-right">Gross profit</th>
+                                <th class="uk-text-right">Item amount</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr ng-repeat="row in rows">
-                                <td>((row.date))</td>
-                                <td>((row.description))</td>
-                                <td class="uk-text-right">((row.sale_total)) ((currency))</td>
+                            <tr class="footer-row total-row">
+
                             </tr>
+
+
 
                             </tbody>
                         </table>
 
+                       <div class="" ng-if="change_out_data.length">
+                            <h4>Change out</h4>
+                            <!--Change data-->
+                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                                <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item name</th>
+                                    <th>QTY</th>
+                                    <th class="uk-text-right">COGS</th>
+                                    <th class="uk-text-right">Gross profit</th>
+                                    <th class="uk-text-right">Change amount</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr ng-repeat="row in change_out_data">
+                                    <td>((row.time))</td>
+                                    <td>
+                                        <a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">
+                                        ((row.item_name))
+                                        </a>
+                                    </td>
+                                    <td>
+                                        ((row.flat_quantity))
+                                        <span ng-if="!item_additional_fields.size">((row.default_unit_name))
+                                        </span>
 
+                                    </td>
+                                    <td class="uk-text-right">((row.cogs)) ((currency))</td>
+                                    <td class="uk-text-right">((row.gross_profit)) ((currency))</td>
+                                    <td class="uk-text-right">((row.line_total)) ((currency))</td>
+                                </tr>
+
+
+                                </tbody>
+                            </table>
+                        </div>
 
 
                     </div>
@@ -273,10 +315,29 @@
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr class="data-row">
-        <td>{{date}}</td>
+        <td>{{time}}</td>
+        <td>
+            <a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">
+            {{item_name}}
+            </a>
+        </td>
 
-        <td>{{description}}</td>
-        <td class="uk-text-right">{{sale_amount}} {{currency}}</td>
+        <td>{{flat_quantity}}
+            {{#if item_additional_fields.size}}
+            {{else}}
+            {{default_unit_name}}
+            {{/if}}
+        </td>
+        <td>{{delivered_quantity}}
+            {{#if item_additional_fields.size}}
+            {{else}}
+            {{default_unit_name}}
+            {{/if}}
+        </td>
+
+        <td class="uk-text-right">{{cogs}} {{currency}}</td>
+        <td class="uk-text-right">{{gross_profit}} {{currency}}</td>
+        <td class="uk-text-right">{{line_total}} {{currency}}</td>
     </tr>
     {{/each}}
 </script>

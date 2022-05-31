@@ -19,14 +19,25 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             form_name:".report-form"
                         };
                         Models.request_sender($http,"get","sale_report",function (response) {
-                            console.log(response);
+                            // console.log(response);
                             $scope.report_switch = 1;
                             $timeout(function () {
+                                $scope.change_in_data = response.change_in_data;
+                                $scope.change_out_data = response.change_out_data;
+                                $scope.total = response.net_sale;
+                                $scope.return_total = response.return_total;
+                                $scope.change_in_total = response.change_in_total;
+                                $scope.change_out_total = response.change_out_total;
+                                $scope.invoice_total = response.invoice_total;
+                                $scope.cancel_total = response.cancel_total;
+                                $scope.bonus_total = response.bonus_total;
                                 $scope.start_date = response.start_date;
                                 $scope.end_date = response.end_date;
                                 $scope.report_info = response.report_info;
                                 $scope.print_time = response.print_time;
-                                $scope.rows = response.data;
+                                Models.load_data_by_scroll(response.data,$rootScope,function () {
+
+                                });
 
                                 let table = $(".uk-table").eq(0);
                                 if (table.length){

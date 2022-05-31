@@ -913,6 +913,16 @@ class Sale
                 "Sale item ".$description,join(',',$advance_sources),
                 join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
             );
+            // bonus item
+            $accounts_manager_instance->add_registry(
+                116,
+                $this->receiver_id,
+                $item['branch_item_id'],
+                $item['bonus_amount'],
+                "Sale bonus item ".$description,join(',',$advance_sources),
+                join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+            );
+
             // vat
             $accounts_manager_instance->add_registry(3,
                 $this->receiver_id,
