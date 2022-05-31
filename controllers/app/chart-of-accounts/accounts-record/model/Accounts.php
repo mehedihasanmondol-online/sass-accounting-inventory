@@ -138,6 +138,46 @@ class AccountsReportViewWithNameDescription extends Accounts {
     }
 }
 
+class AccountsSaleReportMysqlView extends Accounts {
+
+    public $document_type = "documents.type as document_type";
+    public $document_type_option = "documents.type_option as document_type_option";
+    public $sale_amount = "sum(case when accounts.transaction_type = 'credit' then accounts.amount else -1 * accounts.amount end) as sale_total";
+    public function __construct()
+    {
+        $this->document_id = "accounts.document_id";
+        $this->service_id = "accounts.service_id";
+        $this->description = "accounts.description";
+        $this->time = "accounts.time";
+
+    }
+}
+
+class AccountsSaleReportViewByView extends Accounts {
+
+    public $document_type = "ItemSales.document_type";
+    public $document_type_option = "ItemSales.document_type_option";
+    public $sale_total = "ItemSales.sale_total";
+    public $cogs = "
+    (
+        select
+           sum(case when accounts.transaction_type = 'debit' then accounts.amount else -1 * accounts.amount end) as cogs
+    
+         from accounts 
+         where accounts.account_id = :cogs_account_id and accounts.document_id = ItemSales.document_id and accounts.service_id = ItemSales.service_id 
+         group by accounts.service_id,accounts.document_id
+    ) as cogs
+    ";
+    public function __construct()
+    {
+        $this->document_id = "ItemSales.document_id";
+        $this->service_id = "ItemSales.service_id";
+        $this->description = "ItemSales.description";
+        $this->time = "ItemSales.time";
+
+    }
+}
+
 
 class AccountsSourceIdView extends Accounts {
 

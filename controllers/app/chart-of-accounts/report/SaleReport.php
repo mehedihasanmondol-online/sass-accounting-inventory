@@ -122,7 +122,7 @@ class SaleReport
                 $report_info_array[] = "Customer: ".$profile->name;
             }
 
-           if ($this->sale_person_id){
+            if ($this->sale_person_id){
                 $profile->update_properties($this->sale_person_id);
 
                 $report_info .= "<p>Sale reference: ".$profile->name;
@@ -150,99 +150,47 @@ class SaleReport
 
 
 
-            $sale_data = (new SaleItem($this->assistant->crud->connection))->get_sale_report_data(array(
-                "branch_id" => $this->branch_id,
-                "item_id" => $this->item_id,
-                "sale_person_id" => $this->sale_person_id,
-                "receiver_id" => $this->receiver_id,
-                "start_date" => $this->start_date,
-                "end_date" => $this->end_date,
-                "date_type" => $this->date_type,
-                "group_id" => $this->group_id,
-                "category_id" => $this->category_id,
-                "size_id" => $this->size_id,
-                "inventory_type_id" => $this->inventory_type_id,
-                "brand_id" => $this->brand_id,
-            ));
+
+            $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+            $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+            $sale_account = $accounts_mask_instance->get_mask_account_id("sale",$get_mask_list);
+            $cost_of_goods_sold_account = $accounts_mask_instance->get_mask_account_id("cost_of_goods_sold",$get_mask_list);
+
+            $view_columns = $this->assistant->crud->columns_by_model(new \App\Accounts\Model\AccountsSaleReportMysqlView());
+            $view_sql = "
+            CREATE OR REPLACE VIEW ItemSales AS 
+            select $view_columns 
+            from accounts 
+            left join documents on documents.document_id = accounts.document_id 
+            left join branch_items on branch_items.branch_item_id = accounts.service_id 
+            left join items on items.item_id = branch_items.item_id 
+            where accounts.account_id = '$sale_account' 
+            group by accounts.service_id,accounts.document_id 
+            
+            ";
+
+            $this->assistant->crud->connection->exec($view_sql);
 
 
-            $debugger->data = $sale_data->data;
-            $item_ids = array();
-            $document_ids = array();
-            foreach ($debugger->data as $item){
-                $item_ids[] = $item['item_id'];
-                $document_ids[] = $item['document_id'];
+            $columns = $this->assistant->crud->columns_by_model(new \App\Accounts\Model\AccountsSaleReportViewByView());
+            $sql = "
+            
+            where date(ItemSales.time) = :date 
+            
+            ";
 
+            $sql_data = array(
+                ":cogs_account_id" => $cost_of_goods_sold_account,
+                ":date" => $this->start_date,
+
+            );
+
+
+            $debugger->data = $this->assistant->crud->retriever("ItemSales",$columns,$sql,$sql_data,true);
+
+            foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['sale_total'] = $this->assistant->number->amount($item['sale_total']);
             }
-
-            $part_numbers = array();
-
-            if ($setting_instance->item_additional_fields['parts_number']) {
-                $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
-                foreach ($debugger->data as $index => $item) {
-
-                    $part_number_names = array();
-                    $filter = $array_instance->query_in_array($part_numbers, array(
-                        "item_id" => $item['item_id']
-                    ), true);
-                    foreach ($filter as $part_number) {
-                        $part_number_names[] = $part_number['part_number'];
-                    }
-                    if (!$part_number_names) {
-                        $part_number_names[] = "";
-                    }
-                    $part_number = join(", ", $part_number_names);
-                    $debugger->data[$index]['parts_number'] = $part_number;
-
-                }
-            }
-
-            $change_out_data = (new SaleChangeOutItem($this->assistant->crud->connection))->get_change_out_report_data(array(
-                "branch_id" => $this->branch_id,
-                "item_id" => $this->item_id,
-                "sale_person_id" => $this->sale_person_id,
-                "receiver_id" => $this->receiver_id,
-                "start_date" => $this->start_date,
-                "end_date" => $this->end_date,
-                "document_ids" => $document_ids
-            ));
-
-            if ($setting_instance->item_additional_fields['parts_number']) {
-                foreach ($change_out_data->data as $index => $item) {
-                    $part_number_names = array();
-                    $filter = $array_instance->query_in_array($part_numbers, array(
-                        "item_id" => $item['item_id']
-                    ), true);
-                    foreach ($filter as $part_number) {
-                        $part_number_names[] = $part_number['part_number'];
-                    }
-                    if (!$part_number_names) {
-                        $part_number_names[] = "";
-                    }
-                    $part_number = join(", ", $part_number_names);
-                    $change_out_data->data[$index]['parts_number'] = $part_number;
-
-                }
-            }
-
-            $debugger->add_property('change_out_data',$change_out_data->data);
-
-            $invoice_total = $this->assistant->number->amount($sale_data->invoice_total,2);
-            $return_total = $this->assistant->number->amount($sale_data->return_total,2);
-            $bonus_total = $this->assistant->number->amount($sale_data->bonus_total,2);
-            $change_total = $this->assistant->number->amount($sale_data->change_total,2);
-            $change_out_total = $this->assistant->number->amount($change_out_data->change_out_total,2);
-            $cancel_total = $this->assistant->number->amount($sale_data->cancel_total,2);
-
-            $net_sale = $invoice_total + $change_out_total - $return_total - $cancel_total - $change_total - $bonus_total;
-
-            $debugger->add_property('invoice_total',$invoice_total);
-            $debugger->add_property('return_total',$return_total);
-            $debugger->add_property('bonus_total',$bonus_total);
-            $debugger->add_property('change_in_total',$change_total);
-            $debugger->add_property('cancel_total',$cancel_total);
-            $debugger->add_property('change_out_total',$change_out_total);
-            $debugger->add_property('net_sale',$this->assistant->number->amount($net_sale,2));
 
             if ($export){
                 $excel_rows = array();
@@ -255,26 +203,11 @@ class SaleReport
 
 
                     $excel_rows[] = array("simple_row" => "");
-                    $excel_rows[] = array("general_row" => array(
-                        "Invoice","","Change out","","Return","","Cancel","","Change in","","Bonus","","Total sale"
-                    ));
-
-                    $excel_rows[] = array("general_row" => array(
-                        $invoice_total,"+",$change_out_total,"-",$return_total,"-",$cancel_total,"-",$change_total,"-",$bonus_total,"=",$net_sale
-                    ));
 
                     foreach ($report_info_array as $line){
                         $excel_rows[] = array("simple_row" => $line);
                     }
                     $excel_rows[] = $debugger->data;
-
-                    if ($change_out_total){
-                        $excel_rows[] = array("simple_row" => "Change out");
-                        $excel_rows[] = $change_out_data->data;
-
-                    }
-
-
 
 
                     try{

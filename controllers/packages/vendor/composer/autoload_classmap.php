@@ -79,6 +79,7 @@ return array(
     'App\\Accounts\\Model\\AccountsListView' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
     'App\\Accounts\\Model\\AccountsReportView' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
     'App\\Accounts\\Model\\AccountsReportViewWithNameDescription' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
+    'App\\Accounts\\Model\\AccountsSaleReportMysqlView' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
     'App\\Accounts\\Model\\AccountsSchema' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
     'App\\Accounts\\Model\\AccountsServiceIdView' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',
     'App\\Accounts\\Model\\AccountsSourceIdView' => $baseDir . '/../app/chart-of-accounts/accounts-record/model/Accounts.php',

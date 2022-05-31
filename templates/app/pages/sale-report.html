@@ -227,231 +227,22 @@
                         <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                             <thead>
                             <tr>
-                                <th>Item name</th>
-                                <th ng-if="item_additional_fields.size">Size</th>
-                                <th>Brand</th>
-                                <th ng-if="item_additional_fields.model_number">Model</th>
-                                <th ng-if="item_additional_fields.style">Style</th>
-                                <th ng-if="item_additional_fields.parts_number">Parts No.</th>
-                                <th>QTY</th>
-                                <th>Document id</th>
                                 <th>Date</th>
-                                <th>Sales person</th>
-                                <th>Customer</th>
-                                <th class="">Address</th>
-                                <th class="uk-text-right">Rate</th>
-                                <th class="uk-text-right">Invoice amount</th>
-                                <th class="uk-text-right">Return amount</th>
-                                <th class="uk-text-right">Cancel amount</th>
-                                <th class="uk-text-right">Bonus amount</th>
+                                <th>Description</th>
+                                <th>Item amount</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in rows">
-                                <td>((row.item_name))</td>
-                                <td ng-if="item_additional_fields.size">((row.size))</td>
-                                <td>((row.brand_name))</td>
-                                <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
-                                <td ng-if="item_additional_fields.style">((row.style))</td>
-                                <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
-                                <td>((row.flat_quantity)) ((row.unit_name))</td>
-                                <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
-
-                                <td>((row.sales_person_name))</td>
                                 <td>((row.date))</td>
-                                <td>((row.company_name))</td>
-                                <td>((row.location))</td>
-                                <td>((row.english_address))</td>
-                                <td class="uk-text-right">((row.rate)) ((currency))</td>
-                                <td class="uk-text-right">((row.line_total)) ((currency))</td>
-                                <td class="uk-text-right">((row.return_total)) ((currency))</td>
-                                <td class="uk-text-right">((row.cancel_total)) ((currency))</td>
-                                <td class="uk-text-right">((row.bonus_amount)) ((currency))</td>
+                                <td>((row.description))</td>
+                                <td class="uk-text-right">((row.sale_total)) ((currency))</td>
                             </tr>
-                            <tr class="footer-row total-row">
-                                <td class="uk-text-bold">Total</td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.size"></td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.model_number"></td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.style"></td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.parts_number"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold uk-text-right">((invoice_total)) ((currency))</td>
-                                <td class="uk-text-bold uk-text-right">((return_total)) ((currency))</td>
-
-                                <td class="uk-text-right uk-text-bold"> ((cancel_total)) ((currency))</td>
-                                <td class="uk-text-right uk-text-bold"> ((bonus_total)) ((currency))</td>
-                            </tr>
-                            <tr ng-if="!change_out_data.length" class="footer-row">
-                                <td class="uk-text-bold">
-                                    Grand Total
-                                </td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.size"></td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.model_number"></td>
-                                <td class="uk-text-bold" ng-if="item_additional_fields.style"></td>
-                                <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-                                <td class="uk-text-bold"></td>
-
-                                <td class="uk-text-right uk-text-bold" colspan="2"> ((total)) ((currency))</td>
-                            </tr>
-
 
                             </tbody>
                         </table>
 
-                        <div class="" ng-if="change_in_data.length">
-                            <h4>Change in</h4>
-                            <!--Change in data-->
-                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
-                                <thead>
-                                <tr>
-                                    <th>Item name</th>
-                                    <th ng-if="item_additional_fields.size">Size</th>
-                                    <th>Brand</th>
-                                    <th ng-if="item_additional_fields.model_number">Model</th>
-                                    <th ng-if="item_additional_fields.style">Model</th>
-                                    <th ng-if="item_additional_fields.parts_number">Parts number</th>
-                                    <th>QTY</th>
-                                    <th>Document id</th>
-                                    <th>Date</th>
-                                    <th>Customer</th>
 
-                                    <th class="">Location</th>
-                                    <th class="uk-text-right">Rate</th>
-                                    <th class="uk-text-right">Change amount</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="row in change_in_data">
-                                    <td>((row.item_name))</td>
-                                    <td ng-if="item_additional_fields.size">((row.size))</td>
-                                    <td>((row.brand_name))</td>
-                                    <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
-                                    <td ng-if="item_additional_fields.style">((row.model_number))</td>
-                                    <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
-                                    <td>((row.flat_quantity)) ((row.unit_name))</td>
-                                    <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
-
-                                    <td>((row.date))</td>
-                                    <td>((row.company_name))</td>
-                                    <td>((row.location))</td>
-                                    <td class="uk-text-right">((row.rate)) ((currency))</td>
-                                    <td class="uk-text-right">((row.line_total)) ((currency))</td>
-                                </tr>
-                                <tr class="footer-row">
-                                    <td class="uk-text-bold">
-                                        Total
-                                    </td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.style"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold uk-text-right">((change_in_total)) ((currency))</td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="" ng-if="change_out_data.length">
-                            <h4>Change out</h4>
-                            <!--Change data-->
-                            <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
-                                <thead>
-                                <tr>
-                                    <th>Item name</th>
-                                    <th ng-if="item_additional_fields.size">Size</th>
-                                    <th>Brand</th>
-                                    <th ng-if="item_additional_fields.model_number">Model</th>
-                                    <th ng-if="item_additional_fields.style">Model</th>
-                                    <th ng-if="item_additional_fields.parts_number">Parts No.</th>
-                                    <th>QTY</th>
-                                    <th>Document id</th>
-                                    <th>Date</th>
-                                    <th>Customer</th>
-
-                                    <th class="uk-text-right">Rate</th>
-                                    <th class="uk-text-right">Change amount</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr ng-repeat="row in change_out_data">
-                                    <td>((row.item_name))
-                                    </td>
-                                    <td ng-if="item_additional_fields.size">((row.size))</td>
-                                    <td>((row.brand))</td>
-                                    <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
-                                    <td ng-if="item_additional_fields.style">((row.model_number))</td>
-                                    <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
-                                    <td>((row.flat_quantity))
-                                        <span ng-if="!item_additional_fields.size">((row.default_unit_name))</span>
-
-
-                                    </td>
-                                    <td><a target="_blank" href="((row.document_type))/((row.document_type_option))/((row.document_id))">((row.document_member_id))</a> </td>
-                                    <td>((row.time))</td>
-                                    <td>((row.receiver_name))</td>
-
-                                    <td class="uk-text-right">((row.flat_rate)) ((currency))</td>
-                                    <td class="uk-text-right">((row.line_total)) ((currency))</td>
-                                </tr>
-                                <tr class="footer-row">
-                                    <td class="uk-text-bold">
-                                        Total
-                                    </td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.style"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold uk-text-right">((change_out_total)) ((currency))</td>
-                                </tr>
-
-                                <tr class="footer-row"  ng-if="change_out_data.length">
-                                    <td class="uk-text-bold">
-                                        Grand total
-                                    </td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.model_number"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.style"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.size"></td>
-                                    <td class="uk-text-bold"  ng-if="item_additional_fields.parts_number"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold"></td>
-                                    <td class="uk-text-bold uk-text-right" colspan="2">((total)) ((currency))</td>
-                                </tr>
-
-                                </tbody>
-                            </table>
-                        </div>
 
 
                     </div>
@@ -482,41 +273,10 @@
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr class="data-row">
-        <td>{{item_name}}
-        </td>
-        {{#if item_additional_fields.size}}
-        <td>{{size}}</td>
-        {{/if}}
-        <td>{{brand}}</td>
-        {{#if item_additional_fields.model_number}}
-        <td>{{model_number}}</td>
-        {{/if}}
-        {{#if item_additional_fields.style}}
-        <td>{{style}}</td>
-        {{/if}}
+        <td>{{date}}</td>
 
-
-        {{#if item_additional_fields.parts_number}}
-        <td>{{parts_number}}</td>
-        {{/if}}
-
-        <td>{{flat_quantity}}
-            {{#if item_additional_fields.size}}
-            {{else}}
-            {{default_unit_name}}
-            {{/if}}
-        </td>
-        <td><a target="_blank" href="{{document_type}}/{{document_type_option}}/{{document_id}}">{{document_member_id}}</a> </td>
-
-        <td>{{time}}</td>
-        <td>{{sales_person_name}}</td>
-        <td>{{receiver_name}}</td>
-        <td>{{receiver_address}}</td>
-        <td class="uk-text-right">{{flat_rate}} {{currency}}</td>
-        <td class="uk-text-right">{{line_total}} {{currency}}</td>
-        <td class="uk-text-right">{{return_amount}} {{currency}}</td>
-        <td class="uk-text-right">{{cancel_amount}} {{currency}}</td>
-        <td class="uk-text-right">{{bonus_amount}} {{currency}}</td>
+        <td>{{description}}</td>
+        <td class="uk-text-right">{{sale_amount}} {{currency}}</td>
     </tr>
     {{/each}}
 </script>

@@ -1,5 +1,5 @@
 <?php
-echo str_replace("()","(replaced value)","bulk collection ()");
+echo -1 * -10;
 
 
 
