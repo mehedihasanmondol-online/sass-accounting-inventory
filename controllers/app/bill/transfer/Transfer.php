@@ -400,8 +400,8 @@ class Transfer
                 "flat_rate" => 0,
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
-                "branch_item_size_id" => $item_sizes[$index] ?? 0,
-                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
+                "branch_item_size_id" => $item_sizes[$index] ?? '',
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
@@ -452,7 +452,7 @@ class Transfer
             $item = $this->items[$index];
 
             $stock_ids = array(
-                "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
+                "branch_item_size_id" => $item['branch_item_size_id'] ?? '',
                 "branch_item_id" => $branch_item_id,
                 "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );
@@ -561,7 +561,7 @@ class Transfer
             $item = $this->receive_items[$index];
 
             $stock_ids = array(
-                "branch_item_size_id" => $item['branch_item_size_id'] ?? 0,
+                "branch_item_size_id" => $item['branch_item_size_id'] ?? '',
                 "branch_item_id" => $item['branch_item_id'],
                 "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
             );

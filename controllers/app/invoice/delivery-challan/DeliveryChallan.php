@@ -258,8 +258,8 @@ class DeliveryChallan
             $challan_item_instance->quantity = $item['quantity'];
             $challan_item_instance->unit_id = $item['unit_id'];
             $challan_item_instance->flat_quantity = $item['flat_quantity'];
-            $challan_item_instance->branch_item_size_id = $item['branch_item_size_id'] ?? 0;
-            $challan_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'] ?? 0;
+            $challan_item_instance->branch_item_size_id = $item['branch_item_size_id'] ?? '';
+            $challan_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'] ?? '';
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];
             $challan_item_instance->invoice_bonus_quantity_available = $item['invoice_bonus_available'];

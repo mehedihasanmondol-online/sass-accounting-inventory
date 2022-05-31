@@ -545,8 +545,8 @@ class AccountsManager
                     if ($this->document_type_option_id == 3){
                         $delivery_challan = new DeliveryChallan($this->assistant->crud->connection);
                         $delivery_challan->update_properties($this->document_id);
-                        $branch_item_size_id = 0;
-                        $branch_item_inventory_type_id = 0;
+                        $branch_item_size_id = '';
+                        $branch_item_inventory_type_id = '';
 
                         foreach ($item['additional_service_ids'] as $line_additional_service_id){
 //                            if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
@@ -592,8 +592,8 @@ class AccountsManager
                     //// if change
                     elseif ($this->document_type_option_id == 4){
 
-                        $branch_item_size_id = 0;
-                        $branch_item_inventory_type_id = 0;
+                        $branch_item_size_id = '';
+                        $branch_item_inventory_type_id = '';
 
                         foreach ($item['additional_service_ids'] as $line_additional_service_id){
 //                            if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){

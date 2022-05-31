@@ -27,12 +27,12 @@ class BranchItem
     public $purchase_price = 0;
     public $item_name = "";
     public $item_size_name = "";
-    public $branch_item_size_id = 0;
-    public $combined_stock_id = 0;
+    public $branch_item_size_id = '';
+    public $combined_stock_id = '';
     public $size_id = 0;
     
     public $item_inventory_type_name = "";
-    public $branch_item_inventory_type_id = 0;
+    public $branch_item_inventory_type_id = '';
     public $inventory_type_id = 0;
     
 
