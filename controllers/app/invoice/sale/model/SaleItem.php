@@ -130,9 +130,9 @@ class SaleActualReportView extends SaleItem {
     public $cancel_amount = "invoice_sale_items.flat_rate * invoice_sale_items.canceled_quantity as cancel_amount";
     public $return_amount = "invoice_sale_items.flat_rate * invoice_sale_items.return_quantity as return_amount";
     public $change_amount = "invoice_sale_items.flat_rate * invoice_sale_items.changed_quantity as change_amount";
-    public $delivered_amount = "invoice_sale_items.flat_rate * invoice_sale_items.delivered_quantity as delivered_amount";
-    public $cogs = "invoice_sale_items.line_purchase_price as cogs";
-
+    public $net_delivered_quantity = "invoice_sale_items.delivered_quantity - invoice_sale_items.changed_quantity - invoice_sale_items.return_quantity as net_delivered_quantity";
+    public $delivered_amount = "invoice_sale_items.flat_rate * (invoice_sale_items.delivered_quantity - invoice_sale_items.changed_quantity - invoice_sale_items.return_quantity) as delivered_amount";
+    public $cogs_per_quantity = "invoice_sale_items.line_purchase_price / invoice_sale_items.delivered_quantity as cogs_per_quantity";
 
     public $item_name = "items.name as item_name";
     public $item_id = "items.item_id";
@@ -145,6 +145,7 @@ class SaleActualReportView extends SaleItem {
     public function __construct()
     {
         $this->flat_rate = "invoice_sale_items.flat_rate";
+        $this->line_purchase_price = "invoice_sale_items.line_purchase_price";
         $this->flat_quantity = "invoice_sale_items.flat_quantity";
         $this->delivered_quantity = "invoice_sale_items.delivered_quantity";
         $this->line_total = "invoice_sale_items.line_total";

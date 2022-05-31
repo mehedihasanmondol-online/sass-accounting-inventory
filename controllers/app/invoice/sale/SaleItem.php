@@ -276,13 +276,17 @@ class SaleItem
             $debugger->data[$index]['change_amount'] = $this->assistant->number->amount($item['change_amount'],2);
             $debugger->data[$index]['flat_quantity'] = $this->assistant->number->amount($item['flat_quantity'],2);
             $debugger->data[$index]['bonus_amount'] = $this->assistant->number->amount($item['bonus_amount'],2);
-            $debugger->data[$index]['cogs'] = $this->assistant->number->amount($item['cogs'],2);
+            $debugger->data[$index]['net_delivered_quantity'] = $this->assistant->number->amount($item['net_delivered_quantity'],2);
             $debugger->data[$index]['document_type'] = $document_type_option->type_label;
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
             $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
 
+            $debugger->data[$index]['cogs'] = $item['net_delivered_quantity'] * $item['cogs_per_quantity'];
+
+
             $debugger->data[$index]['line_total'] = $item['line_total'] + $item['return_amount'] - $item['cancel_amount'] - $item['change_amount'] - $item['bonus_amount'];
-            $debugger->data[$index]['gross_profit'] = $item['delivered_amount'] - $item['cogs'];
+
+            $debugger->data[$index]['gross_profit'] = $item['delivered_amount'] - $debugger->data[$index]['cogs'];
 
 
             $invoice_total += $item['line_total'];
