@@ -617,6 +617,7 @@ return array(
     'CustomerBulkMessage' => $baseDir . '/../app/conversation/CustomerBulkMessage.php',
     'CustomerConversation' => $baseDir . '/../app/conversation/CustomerConversation.php',
     'CustomerConversationPair' => $baseDir . '/../app/conversation/CustomerConversationPair.php',
+    'CustomerSaleReport' => $baseDir . '/../app/chart-of-accounts/report/CustomerSaleReport.php',
     'CustomerVendorBalanceUpdateTrait' => $baseDir . '/../share/CustomerVendorBalanceUpdateTrait.php',
     'CustomizeRules\\GreaterThan' => $baseDir . '/customization/rakit-validator/GreaterThan.php',
     'CustomizeRules\\Interger' => $baseDir . '/customization/rakit-validator/Interger.php',

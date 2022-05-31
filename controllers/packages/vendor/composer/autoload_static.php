@@ -848,6 +848,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'CustomerBulkMessage' => __DIR__ . '/../..' . '/../app/conversation/CustomerBulkMessage.php',
         'CustomerConversation' => __DIR__ . '/../..' . '/../app/conversation/CustomerConversation.php',
         'CustomerConversationPair' => __DIR__ . '/../..' . '/../app/conversation/CustomerConversationPair.php',
+        'CustomerSaleReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CustomerSaleReport.php',
         'CustomerVendorBalanceUpdateTrait' => __DIR__ . '/../..' . '/../share/CustomerVendorBalanceUpdateTrait.php',
         'CustomizeRules\\GreaterThan' => __DIR__ . '/../..' . '/customization/rakit-validator/GreaterThan.php',
         'CustomizeRules\\Interger' => __DIR__ . '/../..' . '/customization/rakit-validator/Interger.php',

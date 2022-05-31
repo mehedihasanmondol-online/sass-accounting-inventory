@@ -1019,7 +1019,7 @@ class Menu
                 "id" => 106,
                 "menu_name" => "Sales",
                 "parent_id" => 105,
-                "link" => "sales-report",
+                "link" => "sales-report/customer",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",

@@ -229,3 +229,22 @@ class UserDocumentView extends Sale {
         $this->document_id = "documents.document_id";
     }
 }
+
+class SaleReportView extends Sale {
+    public $member_id = "documents.member_id";
+    public $type_option = "documents.type_option";
+    public $type = "documents.type";
+    public $net_invoice_amount = "documents.type";
+    public $customer_name = "profiles.name as customer_name";
+    public $customer_id = "profiles.member_id as customer_id";
+    public $balance_due = "invoice_sales.net_payable_amount - invoice_sales.total_paid_amount as balance_due";
+    public $time = "documents.time";
+    public function __construct()
+    {
+        $this->net_payable_amount = "invoice_sales.net_payable_amount";
+        $this->total_paid_amount = "invoice_sales.total_paid_amount";
+        $this->issue_date = "invoice_sales.issue_date";
+        $this->document_id = "invoice_sales.document_id";
+    }
+}
+

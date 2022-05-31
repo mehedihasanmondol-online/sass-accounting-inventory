@@ -452,6 +452,120 @@ class Sale
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+    public function get_sale_report_data($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
+        $sale_person_id = $requirement['sale_person_id'] ?? '';
+        $branch_id = $requirement['branch_id'] ?? '';
+        $date_type = $requirement['date_type'] ?? '';
+
+
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\Sale\Model\SaleReportView());
+        $sql = "left join documents on documents.document_id = invoice_sales.document_id 
+        left join profiles on profiles.user_id = documents.receiver_id 
+        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
+        
+        where  documents.active != :delete ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+        if ($date_type == 'issue_date'){
+            if ($start_date){
+                $sql .= " and DATE(invoice_sales.issue_date)>=:start_date ";
+                $data[':start_date'] = $start_date;
+
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(invoice_sales.issue_date)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
+        }
+        else{
+            if ($start_date){
+                $sql .= " and DATE(documents.time)>=:start_date ";
+                $data[':start_date'] = $start_date;
+
+            }
+
+            if ($end_date){
+                $sql .= " and DATE(documents.time)<=:end_date ";
+                $data[':end_date'] = $end_date;
+
+            }
+        }
+
+
+
+
+        if ($receiver_id){
+            $sql .= " and documents.receiver_id = :user_id ";
+            $data[':user_id'] = $receiver_id;
+
+        }
+
+        if ($sale_person_id){
+            $sql .= " and user_sales_records.user_id = :sale_person_id ";
+            $data[':sale_person_id'] = $sale_person_id;
+
+        }
+
+        if ($branch_id){
+            $sql .= " and documents.branch_id = :branch_id ";
+            $data[':branch_id'] = $branch_id;
+
+        }
+
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,true);
+        $document_type_option = (new Document($this->assistant->crud->connection))->document_type_option_info(1,1);
+
+        $invoice_total = 0;
+        $total_paid = 0;
+        $balance_due = 0;
+
+
+        foreach ($debugger->data as $index => $item){
+            if ($date_type == 'issue_date'){
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['issue_date']);
+            }
+            else{
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+            }
+            $debugger->data[$index]['balance_due'] = $this->assistant->number->amount($item['balance_due'],2);
+            $debugger->data[$index]['net_payable_amount'] = $this->assistant->number->amount($item['net_payable_amount'],2);
+            $debugger->data[$index]['total_paid_amount'] = $this->assistant->number->amount($item['total_paid_amount'],2);
+
+            $debugger->data[$index]['document_type'] = $document_type_option->type_label;
+            $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
+            $debugger->data[$index]['document_type_option'] = $document_type_option->type_option_label;
+
+            $invoice_total += $item['net_payable_amount'];
+            $total_paid += $item['total_paid_amount'];
+            $balance_due += $item['balance_due'];
+        }
+
+        $debugger->add_property('invoice_total',$invoice_total);
+        $debugger->add_property('total_paid',$total_paid);
+        $debugger->add_property('balance_due',$balance_due);
+
+
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", 0 ? 0 : 1);
+        return $debugger;
+
+    }
+
 
     public function today_sales(){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDashboardView());
