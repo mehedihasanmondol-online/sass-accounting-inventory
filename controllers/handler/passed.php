@@ -293,6 +293,11 @@
             $request_instance = new SaleDraftClone();
             return $request_instance->add()->conclusion();
         }
+        function add_purchase_clone(){
+            $request_instance = new PurchaseDraftClone();
+            return $request_instance->add()->conclusion();
+        }
+
 
         function add_invoice_draft(){
             $request_instance = new SaleDraft();

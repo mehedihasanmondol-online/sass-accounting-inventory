@@ -54,7 +54,18 @@ class PurchaseItemView extends PurchaseItem {
         $this->grand_line_total = "bill_purchase_items.grand_line_total";
     }
 }
-
+class PurchaseItemCopyView extends PurchaseItem {
+    public function __construct()
+    {
+        $this->quantity = "bill_purchase_items.quantity";
+        $this->branch_item_id = "bill_purchase_items.branch_item_id";
+        $this->unit_id = "bill_purchase_items.unit_id";
+        $this->branch_item_size_id = "bill_purchase_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "bill_purchase_items.branch_item_inventory_type_id";
+        $this->rate = "bill_purchase_items.rate";
+        $this->vat_type = "bill_purchase_items.vat_type";
+    }
+}
 class PurchaseItemDocumentView extends PurchaseItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";

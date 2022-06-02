@@ -24,6 +24,16 @@ class PurchaseItem
         return $this->assistant->crud->creator("bill_purchase_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
     }
 
+    public function get_copy_purchase_items($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\purchaseItem\Model\purchaseItemCopyView());
+        $sql = " 
+        where bill_purchase_items.document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+        return $result = $this->assistant->crud->retriever("bill_purchase_items",$columns,$sql,$data,true);
+    }
+
     public function get_purchase_items($document_id){
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();

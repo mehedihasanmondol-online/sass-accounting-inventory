@@ -2315,6 +2315,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     if ($scope.document_sub_type === "sale"){
                                         function_name = "add_invoice_clone";
                                     }
+                                    else if ($scope.document_sub_type === "purchase"){
+                                        function_name = "add_purchase_clone";
+                                    }
+
                                     else if ($scope.document_sub_type === "stock_recognition"){
                                         function_name = "add_stock_recognition_clone";
                                     }

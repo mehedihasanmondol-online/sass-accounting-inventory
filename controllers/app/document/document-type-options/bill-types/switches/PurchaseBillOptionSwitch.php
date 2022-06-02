@@ -15,6 +15,7 @@ class PurchaseBillOptionSwitch extends \App\Document\Model\DocumentActionSwitch
         $this->delete = 1;
         $this->edit = 1;
         $this->check = 1;
+        $this->clone = 1;
         $this->payment = 1;
         $this->return = 1;
         $this->lc = 1;
