@@ -34,6 +34,15 @@ class DoctorSaleRecordSchema implements \ModelInterface {
 }
 
 class DoctorSaleRecordView extends DoctorSaleRecord {
+    public function __construct()
+    {
+        $this->user_id = "doctor_sale_records.user_id";
+        $this->document_id = "doctor_sale_records.document_id";
+        $this->institute_id = "doctor_sale_records.institute_id";
+    }
+}
+
+class DoctorSaleRecordDetailsView extends DoctorSaleRecord {
     public $doctor_name = "doctor_profile.name as doctor_name";
     public $doctor_institute_name = "institute_tag.tag as doctor_institute_name";
     public $doctor_id = "doctor_sale_records.user_id as doctor_id";

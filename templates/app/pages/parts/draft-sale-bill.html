@@ -354,7 +354,16 @@
                         <span class="uk-input-group-addon">To:</span>
                         <div>
                             <select class="user-selector" name="receiver_id" data-default-value="{{receiver_id}}">
-                                <option value="">Customer</option>
+                                <option value="">
+                                    {{#ifCond document_type '==' 'Invoice'}}
+                                    Customer
+                                    {{/ifCond}}
+                                    {{#ifCond document_type '==' 'Bill'}}
+                                    Supplier
+                                    {{/ifCond}}
+
+
+                                </option>
 
                             </select>
                         </div>
@@ -680,11 +689,14 @@
                         {{/ifCond}}
                         {{/ifCond}}
 
+                        {{#ifCond document_type '==' '1'}}
+
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale reference">
                             <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
                                 <option value="">Sale reference</option>
                             </select>
                         </div>
+                        {{/ifCond}}
                         <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
                             <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                                 <option value="">Coordinator</option>
@@ -697,7 +709,16 @@
             </div>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
-                    <button type="button" class="md-btn md-btn-primary" data-button-name="save_invoice" >Save invoice</button>
+                    <button type="button" class="md-btn md-btn-primary" data-button-name="save_invoice" >Save
+                        {{#ifCond document_type '==' '1'}}
+                        invoice
+                        {{/ifCond}}
+
+                        {{#ifCond document_type '==' '2'}}
+                        purchase
+                        {{/ifCond}}
+
+                    </button>
                     <button type="button" class="md-btn md-btn-flat-primary" data-button-name="save" >Save draft</button>
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
 

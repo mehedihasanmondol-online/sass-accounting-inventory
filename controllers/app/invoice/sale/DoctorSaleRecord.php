@@ -51,6 +51,9 @@ class DoctorSaleRecord
         return true;
     }
     public function update(){
+        if (!$this->assigned){
+            return $this->create();
+        }
         return $this->assistant->crud->modifier("doctor_sale_records","where document_id = :document_id",array(
             "updates" => array(
                 "user_id" => $this->user_id,

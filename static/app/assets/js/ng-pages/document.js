@@ -132,6 +132,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     },
                                     {
                                         type: "bill",
+                                        option:"draft",
+                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                        add_button:false,
+                                    },
+                                    {
+                                        type: "bill",
                                         option:"return",
                                         resource_url:'templates/app/pages/parts/bill-return.html',
                                         add_button:false,
@@ -1603,7 +1609,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit cash sales draft
-                                        else if ($scope.document_sub_type === "draft"){
+                                        else if ($scope.document_sub_type === "draft" && $scope.doc_type === "invoice"){
                                             let edit_data = $('#document_edit_form').data();
                                             let document_id = edit_data.document_id;
                                             let logged_user_type = Models.logged_user_type($rootScope);
@@ -1670,6 +1676,102 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 let send_type = "update";
                                                 if (button_name === "save_invoice"){
                                                     function_name = "draft_to_invoice";
+                                                    send_type = "post";
+                                                }
+                                                Models.request_sender($http,send_type,function_name,function (data) {
+                                                    document_save_process = 0;
+                                                    if (data.status){
+                                                        $scope.initial_current_date = moment().format("YYYY-MM-DD");
+                                                        if(send_type === "update"){
+                                                            altair_documents.open_document($http,$scope,document_id);
+                                                        }
+                                                        else{
+                                                            let index = Models.index_number($scope.rows, "document_id", document_id);
+                                                            if (index !== -1) {
+                                                                $scope.rows.splice(index, 1);
+                                                                $timeout(function () {
+                                                                    altair_documents.open_document($http, $scope);
+                                                                });
+                                                            }
+                                                        }
+
+                                                    }
+                                                    // console.log(data);
+
+                                                },[],other,$scope);
+                                            }
+
+
+                                        }
+
+                                        /// edit bill purchase draft
+                                        else if ($scope.document_sub_type === "draft" && $scope.doc_type === "bill"){
+                                            let edit_data = $('#document_edit_form').data();
+                                            let document_id = edit_data.document_id;
+                                            let logged_user_type = Models.logged_user_type($rootScope);
+                                            let worker_id = null;
+                                            /// check then new customer / vendor data saved
+                                            let user_selectize = $(".user-selector").get(0).selectize;
+                                            let selected_value = user_selectize.getValue();
+                                            if (selected_value !== ""){
+                                                let user_options = Models.get_list_from_selectize(user_selectize);
+                                                let user_filter_keys = {
+                                                    value: selected_value
+                                                };
+                                                let filter_user = Models.filter_in_array(user_options,user_filter_keys);
+                                                if (filter_user){
+                                                    let user_label = filter_user.label;
+                                                    if (user_label === selected_value){
+                                                        Models.notify("Save new user data first");
+                                                        return ;
+                                                    }
+                                                }
+                                            }
+
+                                            let discount_type = "flat";
+                                            if ($(".discount-type").length){
+                                                let discount_attr = $(".discount-type button.uk-active").attr('data-type');
+                                                if (discount_attr === "percent"){
+                                                    discount_type = "percent";
+                                                }
+                                            }
+                                            let vat_type = "flat";
+                                            if ($(".vat-type").length){
+                                                let vat_attr = $(".vat-type button.uk-active").attr('data-type');
+                                                if (vat_attr === "percent"){
+                                                    vat_type = "percent";
+                                                }
+                                            }
+
+
+                                            let other = {
+                                                form_name:$(this).closest("form"),
+                                                data:{
+                                                    type_option:$scope.document_sub_type,
+                                                    discount_type:discount_type,
+                                                    vat_type:vat_type,
+                                                    document_type:$scope.doc_type,
+                                                    document_row_id:edit_data.document_row_id,
+                                                    document_id:edit_data.document_id,
+                                                }
+                                            };
+
+                                            if (!$("[name='discount']").length){
+                                                other.data.discount = 0;
+                                            }
+                                            if (!$("[name='vat']").length){
+                                                other.data.vat = 0;
+                                            }
+
+
+
+                                            $scope.rootScope = $rootScope;
+                                            if (!document_save_process) {
+                                                document_save_process = 1;
+                                                let function_name = "edit_purchase_draft";
+                                                let send_type = "update";
+                                                if (button_name === "save_invoice"){
+                                                    function_name = "draft_to_purchase";
                                                     send_type = "post";
                                                 }
                                                 Models.request_sender($http,send_type,function_name,function (data) {

@@ -68,6 +68,8 @@ class PurchaseDraftCopyView extends PurchaseDraftView {
 
 class PurchaseDraftDocumentView extends PurchaseDraftView {
     public $receiver_id = "documents.receiver_id";
+    public $document_type = "documents.type as document_type";
+    public $document_type_option = "documents.type_option as document_type_option";
 
 
 }

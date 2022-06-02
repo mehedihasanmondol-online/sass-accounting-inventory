@@ -350,6 +350,11 @@
             $request_instance = new SaleDraftClone();
             return $request_instance->draft_to_sale()->conclusion();
         }
+        function draft_to_purchase(){
+            $request_instance = new PurchaseDraftClone();
+            return $request_instance->draft_to_Purchase()->conclusion();
+        }
+
 
         function draft_to_stock_in(){
             $request_instance = new StockInClone();

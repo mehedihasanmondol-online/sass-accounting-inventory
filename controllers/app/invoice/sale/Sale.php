@@ -1353,6 +1353,7 @@ class Sale
     }
     public function edit_sale_person(){
         $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+        $sale_record_instance->update_properties($this->document_id);
         $sale_record_instance->user_id = $this->sale_person;
         $sale_record_instance->document_id = $this->document_id;
         $sale_record_instance->update();
@@ -1360,6 +1361,7 @@ class Sale
     
     public function edit_doctor_sale_person(){
         $doctor_sale_record_instance = new DoctorSaleRecord($this->assistant->crud->connection);
+        $doctor_sale_record_instance->update_properties($this->document_id);
         $doctor_sale_record_instance->user_id = $this->doctor;
         $doctor_sale_record_instance->institute_id = $this->doctor_institute;
         $doctor_sale_record_instance->document_id = $this->document_id;

@@ -99,6 +99,7 @@ class PurchaseDraft extends Purchase
     }
     public function get_draft_document($document_id){
 
+
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseDraft\Model\PurchaseDraftDocumentView());
         $sql = " left join documents on documents.document_id = bill_draft_purchases.document_id 
         where bill_draft_purchases.document_id = :document_id";
@@ -109,14 +110,13 @@ class PurchaseDraft extends Purchase
         //নিচের মডেলটাকে Document view ধরে query result থেকে যা আসবে তা এই মডেল্ এর সাথে merge করে দিতে হবে।
         $draft_document = new \App\PurchaseDraft\Model\PurchaseDraftDocumentView();
 
-
         foreach ($this->assistant->crud->retriever("bill_draft_purchases",$columns,$sql,$data) as $key => $value){
             $draft_document->$key = $value;
         }
 
         $draft_document_custom_property_view = new \App\PurchaseDraft\Model\PurchaseDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
-        $invoice_instance = new InvoiceType();
+        $invoice_instance = new BillType();
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $draft_item_instance = new PurchaseDraftItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
@@ -144,6 +144,7 @@ class PurchaseDraft extends Purchase
 
         }
         $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
+
 
 
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\PurchaseDraft\Model\PurchaseDraftDocumentView(),$draft_document),get_object_vars($draft_document_custom_property_view),$document_action_permissions);

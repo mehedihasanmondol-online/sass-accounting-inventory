@@ -15,8 +15,8 @@ class PurchaseDraftClone
     use SupportImageActionTrait;
     use ActivityActionTrait;
 
-    public $document_type_option_id = 21;
-    public $document_type_id = 1;
+    public $document_type_option_id = 42;
+    public $document_type_id = 2;
     public $Purchase_document_id = "";
     public $branch_id = "";
     public $receiver_id = "";

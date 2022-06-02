@@ -260,6 +260,11 @@
             $request_instance = new SaleDraft();
             return $request_instance->edit()->conclusion();
         }
+        function edit_purchase_draft(){
+            $request_instance = new PurchaseDraftEdit();
+            return $request_instance->edit()->conclusion();
+        }
+
 
         function edit_stock_in_draft(){
             $request_instance = new StockInDraftEdit();

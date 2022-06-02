@@ -33,9 +33,17 @@ class SaleRecordSchema implements \ModelInterface {
 }
 
 class SaleRecordView extends SaleRecord {
+    public function __construct()
+    {
+        $this->user_id = "user_sales_records.user_id";
+    }
+}
+
+class SaleRecordDetailsView extends SaleRecord {
     public $name = "sale_person_profile.name as sale_person_name";
     public function __construct()
     {
         $this->user_id = "user_sales_records.user_id";
     }
 }
+

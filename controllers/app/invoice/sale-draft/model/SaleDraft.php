@@ -70,6 +70,8 @@ class SaleDraftCopyView extends SaleDraftView {
 
 class SaleDraftDocumentView extends SaleDraftView {
     public $receiver_id = "documents.receiver_id";
+    public $document_type = "documents.type as document_type";
+    public $document_type_option = "documents.type as document_type_option";
 
 
 }
