@@ -181,16 +181,14 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                     $timeout(function () {
                         options = {
                             type:"item_size",
-                            class_name:".size-chooser",
-                            multiple:true
+                            class_name:".size-chooser"
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 
                         },options);
                         options = {
                             type:"item_inventory_type",
-                            class_name:".inventory-type-chooser",
-                            multiple:true
+                            class_name:".inventory-type-chooser"
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 

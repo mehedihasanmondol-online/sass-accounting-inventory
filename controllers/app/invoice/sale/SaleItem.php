@@ -165,6 +165,25 @@ class SaleItem
         $inventory_type_id = $requirement['inventory_type_id'] ?? '';
         $brand_id = $requirement['brand_id'] ?? '';
 
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+        $settings->update_property();
+        $settings->update_item_additional_fields_property();
+        $settings->update_required_document_property();
+        $settings->set_manufacture_item_additional_field();
+
+        $join_sql = "";
+        if ($settings->item_additional_fields['size']){
+            $join_sql .= " left join branch_item_sizes on branch_item_sizes.branch_item_size_id = invoice_sale_items.branch_item_size_id 
+            left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
+            left join tags as size_tag on size_tag.id = item_sizes.size_id ";
+        }
+        if ($settings->is_manufacture_switch_on()){
+            $join_sql .= " left join branch_item_inventory_types on branch_item_inventory_types.branch_item_inventory_type_id = invoice_sale_items.branch_item_inventory_type_id 
+            left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+            left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id ";
+        }
+
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleItem\Model\SaleActualReportView());
         $sql = "left join documents on documents.document_id = invoice_sale_items.document_id 
@@ -174,7 +193,8 @@ class SaleItem
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = items.default_unit_id 
         
-     
+        $join_sql
+        
         where  documents.active != :delete ";
         $data = array(
             ":delete" => 2,
