@@ -14,6 +14,7 @@ trait TransferItemTrait{
     public $branch_item_id = "";
     public $branch_item_size_id = "";
     public $branch_item_inventory_type_id = "";
+    public $combined_stock_id = "";
     public $unit_id = "";
     public $quantity = "";
     public $flat_quantity = "";

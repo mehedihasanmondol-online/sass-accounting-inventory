@@ -24,6 +24,7 @@ trait PurchaseItemTrait{
     public $return_quantity = "";
     public $branch_item_size_id = "";
     public $branch_item_inventory_type_id = "";
+    public $combined_stock_id = "";
 }
 
 class PurchaseItem

@@ -15,6 +15,7 @@ trait DeliveryChallanItemTrait{
     public $unit_id = "";
     public $branch_item_size_id = "";
     public $branch_item_inventory_type_id = "";
+    public $combined_stock_id = "";
     public $quantity = "";
     public $rate = "";
     public $line_total = "";
