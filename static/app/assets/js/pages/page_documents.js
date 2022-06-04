@@ -161,7 +161,13 @@ altair_documents  = {
                         /// item selectize
 
                         if ($(".document-service-name").length){
+
                             let item_selectize = $(".document-service-name").get(0).selectize;
+
+                            if ($scope.document_sub_type === 'change'){
+                                item_selectize = $(".change-in-document-service-name").get(0).selectize;
+                            }
+
                             Models.scroll_by_document_service(".user-info");
                             // console.log(item_selectize);
                             if (item_selectize !== undefined){
@@ -1649,6 +1655,7 @@ altair_documents  = {
 
                         $(this.$input).closest(".service-item").find(".changeable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='change_in_rate[]']").val(rate);
+                        $(this.$input).closest(".service-item").find("[name='change_in_quantity[]']").focus();
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".change-in-document-service-inventory-type"));
@@ -1679,6 +1686,7 @@ altair_documents  = {
                             });
                             inventory_type_selectize.setValue(inventory_type_id);
                             let item_element = $(this.$input).closest(".service-item").find("select.change-in-document-service-name");
+                            $(this.$input).closest(".service-item").find("select.change-in-document-service-name").closest('.uk-input-group').find('.inventory-type-tooltip-fixed').remove();
                             item_element.before("<span class='inventory-type-tooltip-fixed uk-text-muted uk-text-small'> "+inventory_type_name+"</span>");
 
                         }

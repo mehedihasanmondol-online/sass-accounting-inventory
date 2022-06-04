@@ -17,6 +17,7 @@ class ItemInventoryType
         "raw_material" => "Raw material",
         "pipeline" => "Pipeline",
         "finish_goods" => "Finish goods",
+        "refurbished" => "Refurbished",
 
     );
 
