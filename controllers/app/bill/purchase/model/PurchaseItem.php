@@ -63,6 +63,7 @@ class PurchaseItemCopyView extends PurchaseItem {
         $this->unit_id = "bill_purchase_items.unit_id";
         $this->branch_item_size_id = "bill_purchase_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_purchase_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "bill_purchase_items.combined_stock_id";
         $this->rate = "bill_purchase_items.rate";
         $this->vat_type = "bill_purchase_items.vat_type";
     }

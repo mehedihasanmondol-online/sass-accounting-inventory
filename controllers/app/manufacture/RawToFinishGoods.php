@@ -668,6 +668,7 @@ class RawToFinishGoods
             $new_goods_item_instance->branch_item_id = $item['branch_item_id'];
             $new_goods_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $new_goods_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $new_goods_item_instance->combined_stock_id = $item['combined_stock_id'];
             $new_goods_item_instance->quantity = $item['quantity'];
             $new_goods_item_instance->flat_quantity = $item['flat_quantity'];
             $new_goods_item_instance->rate = $item['rate'];
@@ -684,6 +685,7 @@ class RawToFinishGoods
             $material_item_instance->branch_item_id = $item['branch_item_id'];
             $material_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $material_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $material_item_instance->combined_stock_id = $item['combined_stock_id'];
             $material_item_instance->quantity = $item['quantity'];
             $material_item_instance->flat_quantity = $item['flat_quantity'];
             $material_item_instance->rate = $item['rate'];

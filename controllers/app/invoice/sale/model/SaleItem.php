@@ -65,6 +65,7 @@ class SaleItemCopyView extends SaleItem {
         $this->unit_id = "invoice_sale_items.unit_id";
         $this->branch_item_size_id = "invoice_sale_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_sale_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "invoice_sale_items.combined_stock_id";
         $this->rate = "invoice_sale_items.rate";
         $this->flat_vat = "invoice_sale_items.flat_vat";
         $this->vat_type = "invoice_sale_items.vat_type";

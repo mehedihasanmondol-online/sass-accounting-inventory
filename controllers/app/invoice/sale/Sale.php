@@ -1086,6 +1086,7 @@ class Sale
             $sale_item_instance->unit_id = $item['unit_id'];
             $sale_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $sale_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $sale_item_instance->combined_stock_id = $item['combined_stock_id'];
             $sale_item_instance->document_id = $this->document_id;
             $sale_item_instance->vat = $item['vat'];
             $sale_item_instance->vat_type = $item['vat_type'];

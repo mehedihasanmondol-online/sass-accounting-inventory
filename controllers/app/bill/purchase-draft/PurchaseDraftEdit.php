@@ -308,6 +308,7 @@ class PurchaseDraftEdit
             $Purchase_draft_item_instance->branch_item_id = $item['branch_item_id'];
             $Purchase_draft_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $Purchase_draft_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $Purchase_draft_item_instance->combined_stock_id = $item['combined_stock_id'];
             $Purchase_draft_item_instance->quantity = $item['quantity'];
             $Purchase_draft_item_instance->flat_quantity = $item['flat_quantity'];
             $Purchase_draft_item_instance->rate = $item['rate'];

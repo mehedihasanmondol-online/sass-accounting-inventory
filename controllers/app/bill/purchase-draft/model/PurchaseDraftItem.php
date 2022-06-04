@@ -45,6 +45,7 @@ class PurchaseDraftCopyItemView extends PurchaseDraftItem {
         $this->branch_item_id = "bill_draft_purchase_items.branch_item_id";
         $this->branch_item_size_id = "bill_draft_purchase_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "bill_draft_purchase_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "bill_draft_purchase_items.combined_stock_id";
         $this->unit_id = "bill_draft_purchase_items.unit_id";
         $this->quantity = "bill_draft_purchase_items.quantity";
         $this->rate = "bill_draft_purchase_items.rate";

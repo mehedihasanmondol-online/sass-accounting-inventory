@@ -376,6 +376,7 @@ class PurchaseReturn
             $purchase_return_item_instance->branch_item_id = $item['branch_item_id'];
             $purchase_return_item_instance->branch_item_size_id = $item['branch_item_size_id'];
             $purchase_return_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $purchase_return_item_instance->combined_stock_id = $item['combined_stock_id'];
             $purchase_return_item_instance->document_id = $this->document_id;
             $purchase_return_item_instance->rate = $item['rate'];
             $purchase_return_item_instance->quantity = $item['quantity'];

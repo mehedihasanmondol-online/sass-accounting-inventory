@@ -512,6 +512,7 @@ class SaleChange
                     "branch_item_id" => $item[$item_type.'_branch_item_id'],
                     "branch_item_size_id" => $item[$item_type.'_branch_item_size_id'],
                     "branch_item_inventory_type_id" => $item[$item_type.'_branch_item_inventory_type_id'],
+                    "combined_stock_id" => $item[$item_type.'combined_stock_id'],
                 ),$item[$item_type.'_flat_quantity'],$validation);
 
                 foreach ($stock_validation as $key => $value){
@@ -651,6 +652,7 @@ class SaleChange
             $sale_change_in_item_instance->branch_item_id = $item['change_in_branch_item_id'];
             $sale_change_in_item_instance->branch_item_size_id = $item['change_in_branch_item_size_id'];
             $sale_change_in_item_instance->branch_item_inventory_type_id = $item['change_in_branch_item_inventory_type_id'];
+            $sale_change_in_item_instance->combined_stock_id = $item['change_in_combined_stock_id'];
             $sale_change_in_item_instance->document_id = $this->document_id;
             $sale_change_in_item_instance->rate = $item['change_in_rate'];
             $sale_change_in_item_instance->flat_rate = $item['change_in_flat_rate'];
@@ -664,6 +666,7 @@ class SaleChange
             $sale_change_out_item_instance->branch_item_id = $item['change_out_branch_item_id'];
             $sale_change_out_item_instance->branch_item_size_id = $item['change_out_branch_item_size_id'];
             $sale_change_out_item_instance->branch_item_inventory_type_id = $item['change_out_branch_item_inventory_type_id'];
+            $sale_change_out_item_instance->combined_stock_id = $item['change_out_combined_stock_id'];
             $sale_change_out_item_instance->document_id = $this->document_id;
             $sale_change_out_item_instance->rate = $item['change_out_rate'];
             $sale_change_out_item_instance->flat_rate = $item['change_out_flat_rate'];

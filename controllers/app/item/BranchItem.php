@@ -856,6 +856,7 @@ class BranchItem
         $increment_instance->branch_item_id = $this->branch_item_id;
         $increment_instance->branch_item_inventory_type_id = $this->branch_item_inventory_type_id;
         $increment_instance->branch_item_size_id = $this->branch_item_size_id;
+        $increment_instance->combined_stock_id = $this->combined_stock_id;
         $increment_instance->unit_id = $this->unit_id;
         $increment_instance->rate = $this->rate;
         $increment_instance->time = $this->time;
