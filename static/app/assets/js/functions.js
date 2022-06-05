@@ -2338,14 +2338,39 @@ Models.deleter = function ($http,$rootScope,table_name,id,call_back) {
 
     }
 
+};
 
+Models.get_tags = function ($http,$rootScope,call_back,tag_type) {
+    if ($rootScope.tags === undefined){
+        $rootScope.tags = [];
+    }
 
+    let filter = Models.filter_in_array($rootScope.tags,{
+        type:tag_type
+    },true);
 
+    if (filter.length){
+        call_back(filter);
+    }
+    else{
+        Models.request_sender($http,"get","tags",function (data) {
+            if (data.status){
+
+                data.data.forEach(function (item) {
+                    $rootScope.tags.push(item);
+                });
+                call_back(data.data);
+            }
+        },["'"+tag_type+"'"])
+
+    }
+
+    return true;
 
 };
 
 
-Models.tag_chooser = function ($http,$scope,call_back,options) {
+Models.tag_chooser = function ($http,$scope,call_back,options,$rootScope=null) {
 
     let default_options = {
         class_name:".tag-chooser",
@@ -2448,9 +2473,8 @@ Models.tag_chooser = function ($http,$scope,call_back,options) {
         let element = tag_chooser.find("select");
 
         if (default_options.type){
-            Models.request_sender($http,"get","tags",function (data) {
-                if (data.status){
-                    let data_list = data.data;
+            if ($rootScope) {
+                Models.get_tags($http,$rootScope,function (data_list) {
                     for (let item of data_list){
                         let obj = {
                             value:item.id,
@@ -2461,8 +2485,26 @@ Models.tag_chooser = function ($http,$scope,call_back,options) {
                     selectize_options.options = list;
                     Models.custom_selectize(element,selectize_options);
 
-                }
-            },["'"+default_options.type+"'"])
+                },default_options.type)
+            }
+            else{
+                Models.request_sender($http,"get","tags",function (data) {
+                    if (data.status){
+                        let data_list = data.data;
+                        for (let item of data_list){
+                            let obj = {
+                                value:item.id,
+                                label:item.tag
+                            };
+                            list.push(obj);
+                        }
+                        selectize_options.options = list;
+                        Models.custom_selectize(element,selectize_options);
+
+                    }
+                },["'"+default_options.type+"'"])
+            }
+
         }
         else{
             list = default_options.data_list;
@@ -2525,18 +2567,24 @@ Models.tag_chooser = function ($http,$scope,call_back,options) {
                         tags:unregister_tags
                     }
                 };
+
                 Models.request_sender($http,"post","add_tag",function (data) {
                     if (data.status){
                         let selectize = parent.get(0).selectize;
                         let update_data = data.data;
+
                         for (let info of update_data){
                             let update_tag = info.tag;
                             let update_id = info.id;
                             info.label = update_tag;
                             info.value = update_id;
+                            info.type = default_options.type;
 
                             selectize.updateOption(update_tag,info);
                             list.push(info);
+                            if ($rootScope){
+                                $rootScope.tags.push(info);
+                            }
                         }
 
                         selectize.refreshItems();
@@ -2770,6 +2818,7 @@ Models.get_items = function ($http,$rootScope,call_back) {
     }
 
 };
+
 
 
 

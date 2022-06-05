@@ -127,7 +127,7 @@ altair_documents  = {
                             chemist_form.find("[name='mobile']").focus();
                         }
                     });
-                },options);
+                },options,$scope.root);
 
                 // if (stock_recognition && default_user_id === undefined){
                 //     setTimeout(function () {
@@ -995,7 +995,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
                 options = {
                     type:"item_group",
@@ -1003,7 +1003,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
                 options = {
                     type:"item_category",
@@ -1011,7 +1011,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
                 options = {
                     type:"item_rack",
@@ -1020,7 +1020,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
                 options = {
                     type:"item_size",
@@ -1029,7 +1029,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
 
                 options = {
@@ -1039,7 +1039,7 @@ altair_documents  = {
                 };
                 Models.tag_chooser($http,$scope,function (element) {
 
-                },options);
+                },options,$scope.root);
 
 
             }
