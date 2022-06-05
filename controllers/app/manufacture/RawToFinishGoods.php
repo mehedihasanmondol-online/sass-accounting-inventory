@@ -362,6 +362,10 @@ class RawToFinishGoods
             else if ($item['stock_type'] == "refurbished" and $this->document_type_option_id == 43){
                 $this->material_items[] = $item;
             }
+            else if ($item['stock_type'] == "raw_material" and $this->document_type_option_id == 43){
+                $this->material_items[] = $item;
+            }
+
 
             else{
                 $this->new_items[] = $item;

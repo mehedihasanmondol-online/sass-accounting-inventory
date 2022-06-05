@@ -165,6 +165,7 @@
                         {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
                         {{#ifCond document_type_option '==' 41}}Finish goods{{/ifCond}}
                         {{#ifCond document_type_option '==' 40}}Pipeline items{{/ifCond}}
+                        {{#ifCond document_type_option '==' 43}}Finish goods{{/ifCond}}
                     </h3>
 
                     <table class="uk-table">
@@ -216,6 +217,7 @@
                         {{#ifCond document_type_option '==' 14}}Raw materials{{/ifCond}}
                         {{#ifCond document_type_option '==' 41}}Pipeline items{{/ifCond}}
                         {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+                        {{#ifCond document_type_option '==' 43}}Materials{{/ifCond}}
 
                     </h3>
                     <table class="uk-table">
@@ -300,6 +302,7 @@
                                     {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
                                     {{#ifCond document_type_option '==' 41}}Pipeline item{{/ifCond}}
                                     {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 43}}Material{{/ifCond}}
                                     total:</td>
                                 <td class="uk-text-right">{{material_grand_total}} {{currency}}</td>
                             </tr>
@@ -308,6 +311,7 @@
                                     {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
                                     {{#ifCond document_type_option '==' 41}}Finish goods{{/ifCond}}
                                     {{#ifCond document_type_option '==' 40}}Pipeline items{{/ifCond}}
+                                    {{#ifCond document_type_option '==' 43}}Finish goods{{/ifCond}}
 
                                     total:</td>
                                 <td class="uk-text-right">{{grand_total}} {{currency}}</td>
@@ -521,9 +525,12 @@
                     <hr class="hr">
 
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_refurbished_raw_material_append_service_btn" data-uk-tooltip="" title="Add raw material"><i class="material-icons md-24">add</i> </a>
+
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_raw_material_append_service_btn" data-uk-tooltip="" title="Add Material (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
                     </div>
                 </div>
+
 
             </div>
             {{/ifCond}}

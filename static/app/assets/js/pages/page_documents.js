@@ -1215,7 +1215,7 @@ altair_documents  = {
 
             altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false,false,false,$scope.document_sub_type === 'refurbished_to_finish_goods');
         }
-        let append_service = function(clicked_button) {
+        let append_service = function(clicked_button,data_type=null) {
             let $invoice_services = $(clicked_button).closest('.items-area').find('#form_document_services');
 
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
@@ -1226,7 +1226,7 @@ altair_documents  = {
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
                 document_type_option:$scope.document_sub_type,
-                stock_type:$invoice_services.attr('data-type')
+                stock_type:data_type ? data_type : $invoice_services.attr('data-type')
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -1267,6 +1267,28 @@ altair_documents  = {
             }
 
         });
+
+        $('#document_form_refurbished_raw_material_append_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to invoice form
+            let service = append_service(this,'raw_material');
+            let new_service = service.find(".service-item:nth-last-of-type(1)");
+            let item_element = new_service.find(".document-service-name");
+            if (item_element.length){
+                /// item selectize
+                let item_selectize = item_element.get(0).selectize;
+                let previous_service_item = Models.previous_service_item_elem(new_service);
+                if (previous_service_item){
+                    Models.scroll_by_document_service(previous_service_item);
+                }
+                else{
+                    Models.scroll_by_document_service(item_selectize);
+                }
+            }
+
+        });
+
 
     },
 
