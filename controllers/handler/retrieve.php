@@ -472,7 +472,6 @@
                         ),$limit,$skip)->conclusion();
                     }
 
-
                     elseif ($document_type == "bill" and $document_type_option == "purchase"){
                         $request_instance = new Purchase();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -548,6 +547,11 @@
                         $request_instance = new PipeLineToFinishGoods();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
+                    elseif ($document_type == "manufacture" and $document_type_option == "refurbished_to_finish_goods"){
+                        $request_instance = new RefurbishedToFinishGoods();
+                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                    }
+
 
 
 
@@ -1031,6 +1035,11 @@
                 $request_instance = new PipeLineToFinishGoods();
                 $result = $request_instance->get_document($document_id);
             }
+            elseif ($document_type_option == "refurbished_to_finish_goods" and $document_type == "manufacture"){
+                $request_instance = new RefurbishedToFinishGoods();
+                $result = $request_instance->get_document($document_id);
+            }
+
 
 
 

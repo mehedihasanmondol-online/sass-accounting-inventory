@@ -351,7 +351,7 @@
                         <div class="uk-input-group">
                             <span class="uk-input-group-addon">To:</span>
                             <div data-uk-tooltip="" title=" {{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}">
-                                <select class="user-selector" name="receiver_id">
+                                <select class="user-selector double-selectize-height" name="receiver_id">
                                     <option value="">{{#ifCond document_type_option '===' 'collection_from_customer'}} Customer {{/ifCond}} {{#ifCond document_type_option '===' 'payment_to_supplier'}} Supplier {{/ifCond}}</option>
                                 </select>
                             </div>
@@ -529,12 +529,10 @@
     </div>
 </script>
 <script type="user-template" class="user-template">
-    <div class="uk-input-group uk-margin-top">
-        <span class="uk-input-group-addon"></span>
-        <div>
-            <!--<p class="uk-text-small">Email: {{email}}</p>-->
-            <p class="uk-text-small">{{address}}</p>
-            <div class="uk-text-small">{{contact_person}}</div>
-        </div>
+    <div class="uk-margin-top">
+
+        <div class="uk-text-small">{{address}}</div>
+        <div class="uk-text-small">{{contact_person}}</div>
+
     </div>
 </script>

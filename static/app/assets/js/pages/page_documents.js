@@ -213,7 +213,7 @@ altair_documents  = {
                         let name_field = user_form.find("[name='company_name']");
                         name_field.val(value);
                         Models.scroll_by_document_service(user_form);
-                        altair_uikit.reinitialize_grid_margin();
+
                         Models.update_inputs();
                         name_field.focus();
                         $(".user-info").html("");
@@ -227,6 +227,7 @@ altair_documents  = {
                 else{
                     $(".add-new-vendor-button").addClass("uk-hidden");
                 }
+                altair_uikit.reinitialize_grid_margin();
             }
         },$scope);
 
@@ -337,7 +338,7 @@ altair_documents  = {
                     altair_documents.return_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline" || $scope.document_sub_type === "pipeline_to_finish_goods"){
+                else if ($scope.doc_type === "manufacture" ){
                     // manufacture template
                     altair_documents.manufacture_form_requirement($scope,$http);
 
@@ -1173,6 +1174,15 @@ altair_documents  = {
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                             document_type_option:$scope.document_type_option
                         }));
+                        
+                        let default_refurbished_items_template = $("#default_refurbished_items_template").html() || '';
+                        $("#form_document_services[data-type='refurbished']").html(Models.compiler(default_refurbished_items_template,{
+                            refurbished_items:response.data.refurbished_items,
+                            software_info:Models.software_info($scope.root),
+                            manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                            document_type_option:$scope.document_type_option
+                        }));
+                        
 
 
                         altair_documents.manufacture_form_requirement($scope,$http,true);
@@ -1203,7 +1213,7 @@ altair_documents  = {
 
 
 
-            altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false,false,false,false);
+            altair_documents.item_selectize_requirement(key_name,true,$http,$scope,false,false,false,$scope.document_sub_type === 'refurbished_to_finish_goods');
         }
         let append_service = function(clicked_button) {
             let $invoice_services = $(clicked_button).closest('.items-area').find('#form_document_services');
@@ -1237,7 +1247,7 @@ altair_documents  = {
 
 
 
-        $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn,#document_form_finish_goods_append_service_btn').on('click', function (e) {
+        $('#document_form_append_service_btn,#document_form_raw_material_append_service_btn,#document_form_finish_goods_append_service_btn,#document_form_refurbished_append_service_btn').on('click', function (e) {
             e.stopImmediatePropagation();
             e.preventDefault();
             // append service to invoice form

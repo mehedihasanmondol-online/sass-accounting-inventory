@@ -23,7 +23,7 @@ class CombinedAdditionalStock
     }
 
     public function update_properties($item_id,$branch_id,$size_id,$inventory_type_id){
-        $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedAdditionalStockView());
+        $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedAdditionalStockBranchItemView());
         $sql = "
         left join branch_items on branch_items.branch_item_id = combined_additional_stocks.branch_item_id 
         left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 

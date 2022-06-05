@@ -200,7 +200,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 if (value === ""){
                     if (Models.get_list_from_selectize(this).length <= 1){
                         let key_data = $rootScope[default_options.key_name];
-                        default_options.addOptions(that,key_data.items);
+                        default_options.addOptions(this,key_data.items);
                         this.refreshOptions();
                     }
 

@@ -39,6 +39,10 @@
         function add_manufacture_pipeline_to_finish_goods(){
             return (new PipeLineToFinishGoods())->add()->conclusion();
         }
+        function add_manufacture_refurbished_to_finish_goods(){
+            return (new RefurbishedToFinishGoods())->add()->conclusion();
+        }
+
 
 
         function add_manufacture_raw_to_pipeline(){

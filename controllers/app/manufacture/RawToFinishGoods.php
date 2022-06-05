@@ -359,6 +359,10 @@ class RawToFinishGoods
             else if ($item['stock_type'] == "pipeline" and $this->document_type_option_id == 41){
                 $this->material_items[] = $item;
             }
+            else if ($item['stock_type'] == "refurbished" and $this->document_type_option_id == 43){
+                $this->material_items[] = $item;
+            }
+
             else{
                 $this->new_items[] = $item;
             }
@@ -539,6 +543,11 @@ class RawToFinishGoods
             $new_goods_document_element_id = 113;
             $material_document_element_id = 112;
         }
+        elseif ($this->document_type_option_id == 43){
+            $new_goods_document_element_id = 118;
+            $material_document_element_id = 117;
+        }
+
 
 
         foreach ($this->new_items as $item){
@@ -603,10 +612,15 @@ class RawToFinishGoods
             $material_document_element_id = 108;
         }
 
-        if ($this->document_type_option_id == 41){
+        elseif ($this->document_type_option_id == 41){
             $new_goods_document_element_id = 115;
             $material_document_element_id = 114;
         }
+        elseif ($this->document_type_option_id == 43){
+            $new_goods_document_element_id = 120;
+            $material_document_element_id = 119;
+        }
+
 
 
 

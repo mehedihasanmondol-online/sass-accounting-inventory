@@ -273,6 +273,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         resource_url:'templates/app/pages/parts/manufacture.html',
                                         add_button:true,
                                     },
+                                    {
+                                        type: "manufacture",
+                                        option:"refurbished_to_finish_goods",
+                                        resource_url:'templates/app/pages/parts/manufacture.html',
+                                        add_button:true,
+                                    },
+
 
 
 
@@ -1293,7 +1300,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         /// add manufacture
-                                        else if ($scope.document_sub_type === "raw_to_finish_goods" || $scope.document_sub_type === "raw_to_pipeline" || $scope.document_sub_type === "pipeline_to_finish_goods"){
+                                        else if ($scope.doc_type === "manufacture"){
                                             let logged_user_type = Models.logged_user_type($rootScope);
 
                                             let other = {
@@ -1311,9 +1318,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 if ($scope.document_sub_type === "raw_to_pipeline"){
                                                     function_name = "add_manufacture_raw_to_pipeline";
                                                 }
-                                                if ($scope.document_sub_type === "pipeline_to_finish_goods"){
+                                                else if ($scope.document_sub_type === "pipeline_to_finish_goods"){
                                                     function_name = "add_manufacture_pipeline_to_finish_goods";
                                                 }
+                                                else if ($scope.document_sub_type === "refurbished_to_finish_goods"){
+                                                    function_name = "add_manufacture_refurbished_to_finish_goods";
+                                                }
+
 
 
                                                 Models.request_sender($http,"post",function_name,function (data) {
