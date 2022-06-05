@@ -1367,6 +1367,11 @@ class other{
             $request_instance = new PipeLineToFinishGoods();
             $result = $request_instance->delete($document_id)->conclusion();
         }
+        elseif ($document_sub_type == "refurbished_to_finish_goods" and $document_type == "manufacture"){
+            $request_instance = new RefurbishedToFinishGoods();
+            $result = $request_instance->delete($document_id)->conclusion();
+        }
+
 
         return $result;
     }
