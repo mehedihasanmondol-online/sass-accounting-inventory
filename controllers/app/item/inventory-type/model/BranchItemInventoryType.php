@@ -67,7 +67,8 @@ class BranchItemInventoryTypeBranchItemView {
         $this->branch_item_inventory_type_id = "branch_item_inventory_types.branch_item_inventory_type_id";
         $this->item_inventory_type_id = "branch_item_inventory_types.item_inventory_type_id";
         $this->item_id = "branch_item_inventory_types.item_id";
-        $this->stock = "branch_item_inventory_types.stock";
+        $this->stock = "case when stock_update.id is null then 0 else stock_update.accural_balance end as stock";
+        $this->active = "branch_item_inventory_types.active";
 
     }
 }

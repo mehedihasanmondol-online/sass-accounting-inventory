@@ -67,7 +67,7 @@ class BranchItemSizeBranchItemView {
         $this->branch_item_size_id = "branch_item_sizes.branch_item_size_id";
         $this->item_size_id = "branch_item_sizes.item_size_id";
         $this->item_id = "branch_item_sizes.item_id";
-        $this->stock = "branch_item_sizes.stock";
+        $this->stock = "case when stock_update.id is null then 0 else stock_update.accural_balance end as stock";
 
     }
 }

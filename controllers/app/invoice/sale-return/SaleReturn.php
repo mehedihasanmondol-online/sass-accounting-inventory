@@ -30,6 +30,7 @@ class SaleReturn
     public $challan_ids = array();
     public $settings;
     public $manufacture = 0;
+    public $refurbish_return = 0;
 
     public $sale_document_ids = array();
     public $sale_connector_data = array();
@@ -310,6 +311,7 @@ class SaleReturn
         $this->challan_ids = $_REQUEST['challan_id'] ?? $this->challan_ids;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
         $this->policy_reduce = $_REQUEST['policy_reduce'] ?? $this->policy_reduce;
+        $this->refurbish_return = $_REQUEST['refurbish_return'] ?? $this->refurbish_return;
         $this->policy_reduce = empty($this->policy_reduce) ? 0 : $this->policy_reduce;
         $this->branch_id = $this->assistant->client->logged_branch_id();
 
@@ -369,6 +371,7 @@ class SaleReturn
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
 
         $stock_type_instance = new ItemStockType();
+        $inventory_type_recommended_tags = (new ItemInventoryType($this->assistant->crud->connection))->recommended_tags;
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
@@ -400,6 +403,7 @@ class SaleReturn
             "combined_stocks" => $combined_stocks,
         );
 
+
         foreach ($this->branch_item_ids as $index => $branch_item_id){
             //filter branch item
             $filter = $array_instance->query_in_array($this->branch_items,array(
@@ -425,6 +429,20 @@ class SaleReturn
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
 
+            /// change inventory type id by refurbish inventory type id
+            if ($this->refurbish_return){
+                $refurbish_type = $array_instance->query_in_array($branch_item_inventory_types,array(
+                    "inventory_type" => $inventory_type_recommended_tags['refurbished'],
+                    "active" => 1
+                ));
+                if (!$refurbish_type){
+                    throw new Exception("Refurbish tag not set in ".$filter['name']);
+                }
+                else{
+                    $arranged_item['branch_item_inventory_type_id'] = $refurbish_type['branch_item_inventory_type_id'];
+                }
+
+            }
 
             $this->items[] = $arranged_item;
             $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));

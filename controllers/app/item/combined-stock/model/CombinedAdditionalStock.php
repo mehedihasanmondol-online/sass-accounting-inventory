@@ -61,7 +61,7 @@ class CombinedAdditionalStockBranchItemView {
         $this->size_id = "combined_additional_stocks.size_id";
         $this->inventory_type_id = "combined_additional_stocks.inventory_type_id";
         $this->combined_stock_id = "combined_additional_stocks.combined_stock_id";
-        $this->stock = "combined_additional_stocks.stock";
+        $this->stock = "case when stock_update.id is null then 0 else stock_update.accural_balance end as stock";
 
     }
 }

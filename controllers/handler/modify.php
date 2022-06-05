@@ -167,6 +167,24 @@
             $request_instance = new ManufactureTemplate();
             return $request_instance->update()->conclusion();
         }
+        function edit_manufacture(){
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+            $request_instance = null;
+            if ($document_type_option == "raw_to_finish_goods"){
+                $request_instance = new RawToFinishGoods();
+            }
+            elseif ($document_type_option == "raw_to_pipeline"){
+                $request_instance = new RawToPipeLine();
+            }
+            elseif ($document_type_option == "pipeline_to_finish_goods"){
+                $request_instance = new PipeLineToFinishGoods();
+            }
+            elseif ($document_type_option == "refurbished_to_finish_goods"){
+                $request_instance = new RefurbishedToFinishGoods();
+            }
+            return $request_instance->edit()->conclusion();
+        }
+
 
         function change_payment_request_status(){
             $request_instance = new Payment();
