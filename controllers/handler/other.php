@@ -756,6 +756,7 @@ class other{
         $truncate_tables = array();
         $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities",
             "bill_damage_outs","bill_damage_out_items","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items","bill_transfers","bill_transfer_items",
+            "bill_draft_purchases","bill_draft_purchase_items",
             "branch_item_increments","doctor_sale_records","checked_documents","documents","document_base_stocks","document_coordinators","document_element_transactions","document_helpers",
 
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
@@ -763,6 +764,9 @@ class other{
 
             "manufacture_pipeline_to_finish_goods","manufacture_pipeline_to_finish_goods_items","manufacture_pipeline_to_finish_goods_material_items","manufacture_raw_to_finish_goods","manufacture_raw_to_finish_goods_items",
             "manufacture_raw_to_finish_goods_material_items","manufacture_raw_to_pipelines","manufacture_raw_to_pipeline_items","manufacture_raw_to_pipeline_material_items",
+
+            "manufacture_refurbished_to_finish_goods","manufacture_refurbished_to_finish_goods_items","manufacture_refurbished_to_finish_goods_material_items",
+
             "payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
             "sms_recharges","sms_reports","transfer_earnings","user_sales_records"
         );
