@@ -66,7 +66,7 @@ class DoctorSaleRecord
     }
 
     public function sale_record_info($document_id){
-        $columns = $this->assistant->crud->columns_by_model(new \App\DoctorSaleRecord\Model\DoctorSaleRecordView());
+        $columns = $this->assistant->crud->columns_by_model(new \App\DoctorSaleRecord\Model\DoctorSaleRecordDetailsView());
 
         $sql = "left join profiles as doctor_profile on doctor_profile.user_id = doctor_sale_records.user_id 
         left join tags as institute_tag on institute_tag.id = doctor_sale_records.institute_id 

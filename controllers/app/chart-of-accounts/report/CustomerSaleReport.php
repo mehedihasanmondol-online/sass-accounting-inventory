@@ -16,6 +16,8 @@ class CustomerSaleReport
     public $receiver_id = "";
     public $branch_id = "";
     public $date_type = "";
+    public $doctor_id = "";
+    public $institute_id = "";
 
     public function __construct($connection = null)
     {
@@ -53,6 +55,8 @@ class CustomerSaleReport
         $this->end_date = $_REQUEST['end_date'] ?? $this->end_date;
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->date_type = $_REQUEST['date_type'] ?? $this->date_type;
+        $this->doctor_id = $_REQUEST['doctor'] ?? $this->doctor_id;
+        $this->institute_id = $_REQUEST['institute'] ?? $this->institute_id;
 
 
         if ($this->branch_id == 'all'){
@@ -106,12 +110,26 @@ class CustomerSaleReport
                 $report_info_array[] = "Customer: ".$profile->name;
             }
 
+            if ($this->doctor_id){
+                $profile->update_properties($this->doctor_id);
+
+                $report_info .= "<p>Doctor: ".$profile->name;
+                $report_info_array[] = "Doctor: ".$profile->name;
+            }
             if ($this->sale_person_id){
                 $profile->update_properties($this->sale_person_id);
 
                 $report_info .= "<p>Sale reference: ".$profile->name;
                 $report_info_array[] = "Sale reference: ".$profile->name;
             }
+
+            $tag_ids = array($this->institute_id);
+            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
+            foreach ($tags as $tag_info){
+                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+            }
+
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
@@ -132,7 +150,9 @@ class CustomerSaleReport
                 "receiver_id" => $this->receiver_id,
                 "start_date" => $this->start_date,
                 "end_date" => $this->end_date,
-                "date_type" => $this->date_type
+                "date_type" => $this->date_type,
+                "doctor" => $this->doctor_id,
+                "institute" => $this->institute_id,
             ));
 
 

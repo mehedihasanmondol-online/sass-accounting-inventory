@@ -27,7 +27,7 @@
                         </div>
 
                         <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Sales reference">
-                            <select class="sales-person-selectize " name="sales_person">
+                            <select class="sales-person-selectize double-selectize-height" name="sales_person">
                                 <option value="">Reference</option>
                             </select>
                         </div>
@@ -38,34 +38,52 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Date type">
-                            <select class="date-type-selectize" name="date_type">
-                                <option value="">Date type</option>
+
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Doctor" ng-if="doctor_and_patient">
+                            <select class="doctor-selectize double-selectize-height" name="doctor">
+                                <option value="">Doctor</option>
                             </select>
                         </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="doctor_and_patient">
+                            <div class="uk-input-group institute-tag-chooser " data-uk-tooltip="" title="Chamber">
+                                <select name="institute">
+                                    <option value="">Chamber</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+
 
                         <div class="uk-width-medium-1-1"></div>
 
-                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Shortcut range">
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">
                             <select class="date-shortcut-selectize " >
                                 <option value="">Shortcut</option>
                             </select>
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>From</label>
                                 <input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
 
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4">
+                        <div class="uk-width-medium-2-10">
                             <div class="uk-input-group" data-uk-tooltip="" title="To">
                                 <label>To</label>
                                 <input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD',minDate:'((date_range_start_date))',maxDate:'((date_range_end_date))'}" value="" required>
 
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 uk-text-right">
+                        <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Date type">
+                            <select class="date-type-selectize" name="date_type">
+                                <option value="">Date type</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-2-10 uk-text-right">
                             <button class="md-btn md-btn-primary">Update report</button>
                         </div>
 

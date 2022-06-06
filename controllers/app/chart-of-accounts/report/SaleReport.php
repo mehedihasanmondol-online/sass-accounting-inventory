@@ -13,6 +13,8 @@ class SaleReport
     public $start_date = "";
     public $end_date = "";
     public $sale_person_id = "";
+    public $doctor_id = "";
+    public $institute_id = "";
     public $receiver_id = "";
     public $branch_id = "";
     public $item_id = "";
@@ -65,6 +67,8 @@ class SaleReport
         $this->size_id = $_REQUEST['size'] ?? $this->size_id;
         $this->inventory_type_id = $_REQUEST['inventory_type'] ?? $this->inventory_type_id;
         $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
+        $this->doctor_id = $_REQUEST['doctor'] ?? $this->doctor_id;
+        $this->institute_id = $_REQUEST['institute'] ?? $this->institute_id;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -128,10 +132,17 @@ class SaleReport
                 $report_info .= "<p>Sale reference: ".$profile->name;
                 $report_info_array[] = "Sale reference: ".$profile->name;
             }
+            if ($this->doctor_id){
+                $profile->update_properties($this->doctor_id);
+
+                $report_info .= "<p>Doctor: ".$profile->name;
+                $report_info_array[] = "Doctor: ".$profile->name;
+            }
+
             $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
             $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
 
-            $tag_ids = array($this->group_id,$this->category_id,$this->inventory_type_id,$this->size_id);
+            $tag_ids = array($this->group_id,$this->category_id,$this->inventory_type_id,$this->size_id,$this->institute_id);
             $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
             foreach ($tags as $tag_info){
                 $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
@@ -163,7 +174,10 @@ class SaleReport
                 "size_id" => $this->size_id,
                 "inventory_type_id" => $this->inventory_type_id,
                 "brand_id" => $this->brand_id,
+                "doctor" => $this->doctor_id,
+                "institute" => $this->institute_id,
             ));
+
 
 
             $debugger->data = $sale_data->data;

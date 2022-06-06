@@ -164,6 +164,8 @@ class SaleItem
         $size_id = $requirement['size_id'] ?? '';
         $inventory_type_id = $requirement['inventory_type_id'] ?? '';
         $brand_id = $requirement['brand_id'] ?? '';
+        $doctor = $requirement['doctor'] ?? '';
+        $institute = $requirement['institute'] ?? '';
 
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
@@ -189,6 +191,7 @@ class SaleItem
         $sql = "left join documents on documents.document_id = invoice_sale_items.document_id 
         left join invoice_sales on invoice_sales.document_id = invoice_sale_items.document_id 
          left join user_sales_records on user_sales_records.document_id = invoice_sale_items.document_id 
+         left join doctor_sale_records on doctor_sale_records.document_id = invoice_sale_items.document_id 
         left join branch_items on branch_items.branch_item_id = invoice_sale_items.branch_item_id 
         left join items on items.item_id = branch_items.item_id 
         left join item_units on item_units.id = items.default_unit_id 
@@ -244,6 +247,18 @@ class SaleItem
         if ($sale_person_id){
             $sql .= " and user_sales_records.user_id = :sale_person_id ";
             $data[':sale_person_id'] = $sale_person_id;
+
+        }
+
+        if ($doctor){
+            $sql .= " and doctor_sale_records.user_id = :doctor_id ";
+            $data[':doctor_id'] = $doctor;
+
+        }
+
+        if ($institute){
+            $sql .= " and doctor_sale_records.institute_id = :institute_id ";
+            $data[':institute_id'] = $institute;
 
         }
 

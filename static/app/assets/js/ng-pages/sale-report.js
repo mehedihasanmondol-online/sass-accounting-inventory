@@ -13,6 +13,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+                    $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
@@ -142,6 +143,11 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                                 element:".sales-person-selectize",
                                 controller_type:'admin',
                             });
+                            Models.controller_finder($http,$rootScope,{
+                                element:".doctor-selectize",
+                                controller_type:'doctor',
+                            });
+
                             Models.branch_finder($http,$rootScope,{
                                 element:".report-branch-selectize",
                                 onInitialize:function (instance) {
@@ -187,6 +193,16 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                             type:"item_category",
                             class_name:".category-chooser",
                             editable:false,
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"doctor_institute",
+                            class_name:".institute-tag-chooser",
+                            editable:false
+
                         };
                         Models.tag_chooser($http,$scope,function (element) {
 
