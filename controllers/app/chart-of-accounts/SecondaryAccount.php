@@ -208,7 +208,7 @@ class SecondaryAccount
                 //update secondary account
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("secondary_accounts",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":id" => $this->id
                     )

@@ -174,7 +174,7 @@ class BusinessType
                 //update business category
                 $sql = "where id = :id ";
                 $this->assistant->crud->modifier("business_categories",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":id" => $this->id
                     )

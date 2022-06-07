@@ -288,7 +288,7 @@ class Vendor extends Profile
                 //update vendor
                 $sql = "where user_id = :user_id ";
                 $this->assistant->crud->modifier("vendors",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":user_id" => $this->user_id
                     )

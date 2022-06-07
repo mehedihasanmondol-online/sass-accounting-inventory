@@ -433,7 +433,7 @@ class Branch
                 //update branch
                 $sql = "where branch_id = :branch_id ";
                 $this->assistant->crud->modifier("branches",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":branch_id" => $this->branch_id
                     )

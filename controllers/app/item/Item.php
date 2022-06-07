@@ -1015,7 +1015,7 @@ class Item
                 //update item
                 $sql = "where item_id = :item_id ";
                 $this->assistant->crud->modifier("items",$sql,array(
-                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":item_id" => $this->item_id
                     )
