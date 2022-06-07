@@ -128,6 +128,25 @@
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
 
+                        <div class="therapy-schedule" ng-if="doctor_and_patient && user_type == 'customer'">
+                            <hr class="md-hr">
+                            <div class="uk-margin-top" data-dynamic-fields="field_template_modal"></div>
+                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                    <div class="uk-width-1-1">
+                                        <div class="uk-input-group">
+                                            <label>Therapy date</label>
+                                            <input name="therapy_dates[]" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+
+                                            <span class="uk-input-group-addon">
+                                            <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+                                        </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </script>
+                        </div>
+
 
                         <div class="uk-grid uk-hidden-medium uk-hidden-large uk-margin-large-top" data-uk-grid-margin>
                             <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
@@ -137,6 +156,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
 

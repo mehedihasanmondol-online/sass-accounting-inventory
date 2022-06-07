@@ -173,6 +173,9 @@ class PatientStatementReport
 
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
+                if (!$debugger->data[$index]['age']){
+                    $debugger->data[$index]['age'] = "0 Year";
+                }
                 $debugger->data[$index]['status'] = $item['active'];
                 if ($item['death_date'] != '0000-00-00'){
                     $debugger->data[$index]['status'] = 3;

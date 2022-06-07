@@ -4310,8 +4310,8 @@ Models.date_shortcut_of_report = function(call_back=function () {},options = {})
     date_options.push({
         label:'Last data',
         value:'Today',
-        start_date:default_options.end_date ,
-        end_date:default_options.end_date ,
+        start_date:Number(moment(default_options.end_date).format('x')) > Number(moment(current_date).format('x')) ? current_date :default_options.end_date ,
+        end_date:Number(moment(default_options.end_date).format('x')) > Number(moment(current_date).format('x')) ? current_date :default_options.end_date ,
 
     });
 

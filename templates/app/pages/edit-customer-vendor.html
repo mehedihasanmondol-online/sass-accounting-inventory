@@ -143,8 +143,37 @@
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
 
+                        <div class="therapy-schedule" ng-if="doctor_and_patient && user_type == 'customer'">
+                            <hr class="md-hr">
+                            <div class="uk-margin-top" dynamic-fields-counter="((total_schedule_date))" data-dynamic-fields="field_template_modal"></div>
+                            <script id="field_template_modal" type="text/x-handlebars-template">
+                                <div class="uk-grid form_section" data-uk-grid-margin="">
+                                    <div class="uk-width-1-1">
+                                        <div class="uk-input-group">
+                                            <label>Therapy date</label>
+                                            <input name="therapy_dates[]" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{date}}">
+
+
+                                            <span class="uk-input-group-addon">
+                                                {{#if delete_button}}
+                                                <a href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                    {{else}}
+                                                <a href="#" class="btnSectionClone"><i class="material-icons md-24">&#xE146;</i></a>
+
+                                                    {{/if}}
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </script>
+                        </div>
+
                     </div>
                 </div>
+
+
+
                 <div class="uk-grid uk-grid-width-medium-1-1" data-uk-grid="{gutter: 20}" data-show-delay="280" >
                     <!--- Title settings -->
                     <div>

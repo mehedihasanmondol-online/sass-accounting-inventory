@@ -22,6 +22,9 @@ class Customer extends Profile
     public $assigned = 0;
     public $age = 0;
 
+    public $therapy_schedule_date_string = '';
+    public $therapy_schedule_dates = array();
+
     use CustomerVendorBalanceUpdateTrait;
 
     public function __construct($connection=null)
@@ -59,6 +62,9 @@ class Customer extends Profile
         $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
 
         $this->age = $this->assistant->time->age_calculator($this->birth_date,true,false,false);
+        if (!$this->age){
+            $this->age = "0 Year";
+        }
         if ($this->death_date == '0000-00-00'){
             $this->death_date = "";
         }
@@ -69,10 +75,23 @@ class Customer extends Profile
             $this->assigned = 0;
         }
 
+        $therapy_schedules = (new CustomerTherapySchedule($this->assistant->crud->connection))->get_schedules($user_id);
+        $therapy_schedule_dates = array();
+        foreach ($therapy_schedules as $therapy_schedule){
+            $therapy_schedule_dates[] = $therapy_schedule['date'];
+        }
+
+        $this->therapy_schedule_date_string = join(", ",$therapy_schedule_dates);
+        $this->therapy_schedule_dates = $therapy_schedule_dates;
+
+
         return true;
     }
+
+
+
     public function get_customer(){
-        return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerView(),$this);
+        return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerPropertyView(),$this);
     }
     public function get_first_entry_date(){
         $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' limit 1");
@@ -251,6 +270,8 @@ class Customer extends Profile
                 //save customer
                 $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
+                $this->save_patient_schedules();
+
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);
                 $debugger_instance->add_property('user_id',$this->user_id);
@@ -319,6 +340,9 @@ class Customer extends Profile
                         ":user_id" => $this->user_id
                     )
                 ));
+
+                (new CustomerTherapySchedule($this->assistant->crud->connection))->delete_schedules($this->user_id);
+                $this->save_patient_schedules();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){
@@ -454,6 +478,15 @@ class Customer extends Profile
         return true;
     }
 
+    public function save_patient_schedules(){
+        $schedule_instance = new CustomerTherapySchedule($this->assistant->crud->connection);
+        foreach (($_REQUEST['therapy_dates'] ?? array()) as $date){
+            $schedule_instance->user_id = $this->user_id;
+            $schedule_instance->date = $date;
+            $schedule_instance->create();
+        }
+        return true;
+    }
 
     public function delete($user_id){
         $debugger = new Debugger();

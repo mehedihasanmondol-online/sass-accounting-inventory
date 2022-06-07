@@ -330,6 +330,17 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function patient_schedule_dates(){
+            $debugger = new Debugger();
+            $request_instance = new CustomerTherapySchedule();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function audit_dates(){
             $debugger = new Debugger();
@@ -1160,6 +1171,10 @@
         function patient_statement_report($export=false){
             return (new PatientStatementReport())->get_report($export)->conclusion();
         }
+        function patient_therapy_report($export=false){
+            return (new PatientTherapyReport())->get_report($export)->conclusion();
+        }
+
 
 
         function customer_balance_report($export=false){

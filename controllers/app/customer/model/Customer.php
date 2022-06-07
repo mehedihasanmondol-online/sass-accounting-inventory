@@ -79,6 +79,11 @@ class CustomerView extends Customer {
     }
 }
 
+class CustomerPropertyView extends CustomerView {
+    public $therapy_schedule_date_string = true;
+    public $therapy_schedule_dates = true;
+}
+
 class CustomerListView extends Customer {
 
 }
@@ -138,6 +143,7 @@ class PatientListView extends Customer {
     public function __construct()
     {
 
+        $this->user_id = "customers.user_id";
         $this->contact_person = "customers.contact_person";
         $this->active = "customers.active";
         $this->gender = "customers.gender";
