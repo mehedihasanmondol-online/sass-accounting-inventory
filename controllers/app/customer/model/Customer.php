@@ -22,6 +22,7 @@ trait CustomerTrait{
     public $time =  "";
     public $balance =  "";
 
+    public $death_date =  "";
     public $birth_date =  "";
     public $gender =  "";
     public $doctor =  "";
@@ -64,6 +65,7 @@ class CustomerView extends Customer {
         $this->contact_person = "customers.contact_person";
         $this->second_contact = "customers.second_contact";
         $this->birth_date = "customers.birth_date";
+        $this->death_date = "customers.death_date";
         $this->gender = "customers.gender";
         $this->active = "customers.active";
         $this->patient = "customers.patient";
@@ -124,6 +126,25 @@ class CustomerListDataTableView extends Customer {
         $this->time = "customers.time";
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
+
+    }
+}
+
+class PatientListView extends Customer {
+    public $member_id = "profiles.member_id";
+    public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
+
+    public function __construct()
+    {
+
+        $this->contact_person = "customers.contact_person";
+        $this->active = "customers.active";
+        $this->gender = "customers.gender";
+        $this->address = "customers.address";
+        $this->birth_date = "customers.birth_date";
+        $this->death_date = "customers.death_date";
+        $this->time = "customers.time";
 
     }
 }

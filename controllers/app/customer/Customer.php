@@ -59,6 +59,9 @@ class Customer extends Profile
         $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
 
         $this->age = $this->assistant->time->age_calculator($this->birth_date,true,false,false);
+        if ($this->death_date == '0000-00-00'){
+            $this->death_date = "";
+        }
         if ($result){
             $this->assigned = 1;
         }
@@ -70,6 +73,15 @@ class Customer extends Profile
     }
     public function get_customer(){
         return $this->assistant->crud->object_vars_by_model(new App\Customer\Model\CustomerView(),$this);
+    }
+    public function get_first_entry_date(){
+        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' limit 1");
+        return $result['date'] ?? date("Y-m-d");
+    }
+
+    public function get_last_entry_date(){
+        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' order by time desc limit 1");
+        return $result['date'] ?? date("Y-m-d");
     }
     public function update_config_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerConfigView());
@@ -358,6 +370,7 @@ class Customer extends Profile
             'name'                  => 'required',
             'mobile'                => 'required|integer|min:10',
             'address_line_1'           => 'required',
+            'death_date'           => 'date',
         ];
         $rules = array_merge($rules,$update_rules);
 
@@ -419,6 +432,7 @@ class Customer extends Profile
         $this->sale_person = $_REQUEST['sales_person'] ?? $this->sale_person;
         $this->location = $_REQUEST['area'] ?? $this->location;
         $this->birth_date = $_REQUEST['birth_date'] ?? $this->birth_date;
+        $this->death_date = $_REQUEST['death_date'] ?? $this->death_date;
         $this->gender = $_REQUEST['gender'] ?? $this->gender;
         $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
         $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;

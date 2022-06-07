@@ -1,0 +1,167 @@
+<div id="page_content_inner" ng-controller="patient_statement_report">
+    <h3 class="uk-margin-bottom"> ((page_title))
+        <div class="uk-button-dropdown hidden-print uk-float-right" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+
+                        <div class="uk-width-medium-1-4 uk-margin-bottom" data-uk-tooltip="" title="Doctor" >
+                            <select class="doctor-selectize double-selectize-height" name="doctor">
+                                <option value="">Doctor</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group institute-tag-chooser " data-uk-tooltip="" title="Chamber">
+                                <select name="doctor_institute">
+                                    <option value="">Chamber</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4" data-uk-tooltip="" title="Status">
+                            <select class="status-selectize double-selectize-height" name="active">
+                                <option value="">Status</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-4 uk-text-right">
+                            <button class="md-btn md-btn-primary">Update report</button>
+                        </div>
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch">
+                <div class="details report-view-table">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-4-10">
+                            <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-6-10">
+                            <div class="md-btn-group discount-type" data-uk-button-radio="{target:'.md-discount-btn'}">
+                                <a href="patient-report/statement" class="md-btn md-discount-btn md-btn-wave waves-effect waves-button uk-active" data-type="percent" style="min-width: auto;">Statement</a>
+                                <a href="patient-report/new_patient" class="md-btn md-discount-btn md-btn-wave waves-effect waves-button " data-type="percent" style="min-width: auto;">New patient</a>
+                                <a href="patient-report/therapy"  class="md-btn md-discount-btn md-btn-wave waves-effect waves-button " data-type="flat" style="min-width:auto">Therapy</a>
+                            </div>
+                            <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
+                                <button class="md-btn md-btn-small" data-uk-tooltip="" title="Column selector"><i class="material-icons">view_module</i> </button>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <div class="md-card-content">
+                                        <ul class="uk-nav uk-nav-dropdown column-selector-parent">
+
+                                        </ul>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uk-text-center md-bg-grey-100 uk-margin-top calculation-summery">
+                        <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
+                            <span class="uk-display-block uk-margin-bottom">Total</span>
+                            <span class="uk-display-block ">((total_customer))</span>
+                        </div>
+
+                    </div>
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                            <thead>
+                            <tr>
+                                <th>Patient name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Mobile</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr class="footer-row total-row">
+
+                            </tr>
+
+
+
+                            </tbody>
+                        </table>
+
+
+                    </div>
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+            <div ng-if="!report_switch" class="uk-margin-large-top">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
+<script type="column-selector-template" class="columns-template">
+    {{#each this}}
+    <li style="margin-top: 5px">
+        <input type="checkbox" {{#if status}}checked{{/if}} data-number="{{id}}" id="col_{{id}}" data-md-icheck />
+        <label for="col_{{id}}" class="inline-label">{{name}}</label>
+    </li>
+    {{/each}}
+</script>
+
+<script class="row-template" type="row-template">
+    {{#each this}}
+    <tr class="data-row">
+        <td>
+            <a target="_blank" href="customer/{{member_id}}">
+            {{name}}
+            </a>
+        </td>
+
+        <td>{{age}}</td>
+        <td>{{gender}}</td>
+        <td>{{mobile}}</td>
+        <td>{{address}}</td>
+        <td>
+            {{#ifCond status '==' 1}}
+            <span class="uk-badge uk-badge-success">Alive</span>
+            {{/ifCond}}
+            {{#ifCond status '==' 0}}
+            <span class="uk-badge uk-badge-warning">Deactivated</span>
+            {{/ifCond}}
+            {{#ifCond status '==' 3}}
+            <span class="uk-badge uk-badge-danger">Dead</span>
+            {{/ifCond}}
+
+
+        </td>
+    </tr>
+    {{/each}}
+</script>
+

@@ -1060,6 +1060,8 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
+
             array(
                 "id" => 176,
                 "menu_name" => "Cash Book",
@@ -1094,6 +1096,20 @@ class Menu
                 "menu_name" => "To be paid out",
                 "parent_id" => 105,
                 "link" => "supplier-balance-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 195,
+                "menu_name" => "Patient",
+                "parent_id" => 105,
+                "link" => "patient-report/statement",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",
@@ -1413,6 +1429,8 @@ class Menu
 
         );
 
+
+
         $list = array_merge($top_menus,$list);
         $remove_list = array();
 
@@ -1452,6 +1470,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->doctor_and_patient){
+            $index = $array_instance->index_number_in_array($list,"link","patient-report/statement");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         if (!$setting_instance->pos){
             $index = $array_instance->index_number_in_array($list,"link","pos");
