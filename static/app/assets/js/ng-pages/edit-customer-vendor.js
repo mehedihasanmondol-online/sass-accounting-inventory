@@ -12,8 +12,10 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
         Models.get_basic_info($http,$rootScope,function () {
             let user_id = $routeParams.user_id;
             $scope.is_main_domain = Models.is_main_domain($rootScope);
+            $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
             Models.request_sender($http,"get","customer_vendor_info",function (data) {
                 $scope.user = data;
+                $scope.user.patient = Number(data.patient);
                 $scope.user_type = Models.id_type_name(data.user_id,$rootScope);
                 if ($scope.user_type === "vendor"){
                     $scope.page_title = "Edit supplier";
@@ -22,8 +24,6 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                 if (Models.connection){
                     $scope.member_id = data.member_id;
                 }
-
-
 
                 $timeout(function () {
                     Models.init_requirement();
@@ -53,6 +53,84 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                     Models.tag_chooser($http,$scope,function (element) {
 
                     },options);
+
+                    $scope.patient_requirement = {
+                        open:function () {
+                            $('.patient-requirement').removeClass("uk-hidden");
+                            altair_uikit.reinitialize_grid_margin();
+                        },
+                        close:function () {
+                            $('.patient-requirement').addClass("uk-hidden");
+                        }
+                    };
+
+                    if ($scope.user.patient){
+                        $scope.patient_requirement.open();
+                    }
+                    else{
+                        $scope.patient_requirement.close();
+                    }
+
+                    $("#user_edit_patient").change(function () {
+                        let status = $(this).prop("checked");
+                        if (status){
+                            $scope.patient_requirement.open();
+                        }
+                        else{
+                            $scope.patient_requirement.close();
+                        }
+
+                    });
+
+
+                    $scope.options = [];
+                    for (let i=0; i<=100; i++){
+                        let current_year = moment().format("YYYY") - i;
+                        $scope.options.push({
+                            label:i+" Year",
+                            value:current_year+"-01-01"
+                        });
+                    }
+
+                    Models.custom_selectize(".age-selectize",{
+                        options:$scope.options,
+                        sortField:false,
+                        onInitialize:function () {
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+                    Models.custom_selectize(".gender-selectize",{
+                        onInitialize:function () {
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+
+                    Models.custom_selectize(".doctor-institute-selectize");
+
+                    Models.controller_finder($http,$rootScope,{
+                        element:".doctor-selectize",
+                        controller_type:'doctor',
+                        onChange:function (value,instance) {
+                            Models.request_sender($http,"get","doctor_institutes",function (response) {
+                                let institute_instance = Models.get_selectize_instance(".doctor-institute-selectize");
+                                if (institute_instance){
+                                    institute_instance.clearOptions();
+
+                                    response.data.forEach(function (option) {
+                                        institute_instance.addOption({
+                                            label:option.tag_name,
+                                            value:option.tag_id
+                                        });
+                                    });
+
+
+                                    institute_instance.setValue($(institute_instance.$input).attr("data-default-value"));
+
+                                }
+                            },["'"+value+"'"]);
+                        }
+                    });
+
 
 
                     Models.controller_finder($http,$rootScope,{

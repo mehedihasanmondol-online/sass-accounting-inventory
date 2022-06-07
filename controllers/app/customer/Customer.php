@@ -20,6 +20,7 @@ class Customer extends Profile
     public $type = "";
     public $amount = 0;
     public $assigned = 0;
+    public $age = 0;
 
     use CustomerVendorBalanceUpdateTrait;
 
@@ -37,6 +38,10 @@ class Customer extends Profile
         left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
         left join tags as location_tag on location_tag.id = customers.location  
         
+        left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
+        left join tags as chamber_tag on chamber_tag.id = customers.doctor_institute  
+        
+        
         left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
         balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
         balance_update.additional_service_id = '' and balance_update.connector_id = ''   
@@ -53,12 +58,14 @@ class Customer extends Profile
         }
         $this->balance = $this->assistant->number->negative_number($this->assistant->number->amount($this->balance,2));
 
+        $this->age = $this->assistant->time->age_calculator($this->birth_date,true,false,false);
         if ($result){
             $this->assigned = 1;
         }
         else{
             $this->assigned = 0;
         }
+
         return true;
     }
     public function get_customer(){
@@ -350,11 +357,21 @@ class Customer extends Profile
         if (isset($_REQUEST['from_document'])){
             unset($rules['bangla_name']);
         }
+
+        if (isset($_REQUEST['patient'])){
+            $rules['birth_date'] = "required";
+            $rules['gender'] = "required";
+            $rules['doctor'] = "required";
+            $rules['doctor_institute'] = "required";
+        }
+
         $validation = $validation_instance->validate($rules,array(
             "address_line_1" => "Address required",
             "bangla_name" => "Company name bangla required",
             "sales_person" => "Sales person required",
-            "area" => "Location required"
+            "area" => "Location required",
+            "doctor_institute" => "Chamber required",
+            "birth_date" => "Age required",
         ));
 
 
@@ -394,6 +411,12 @@ class Customer extends Profile
         $this->contact_person = $_REQUEST['contact_person'] ?? $this->contact_person;
         $this->sale_person = $_REQUEST['sales_person'] ?? $this->sale_person;
         $this->location = $_REQUEST['area'] ?? $this->location;
+        $this->birth_date = $_REQUEST['birth_date'] ?? $this->birth_date;
+        $this->gender = $_REQUEST['gender'] ?? $this->gender;
+        $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
+        $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
+        $this->patient = 0;
+        $this->patient = $_REQUEST['patient'] ?? $this->patient;
 
         /// password encripted by md5
         if (!$this->user_id){

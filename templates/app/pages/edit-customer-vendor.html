@@ -65,6 +65,44 @@
                                             <label>2nd contact</label>
                                             <input class="md-input" type="tel" name="second_contact" value="((user.second_contact))">
                                         </div>
+                                        <div class="uk-width-medium-1-2" ng-if="doctor_and_patient">
+                                            <div class="uk-form-row">
+                                                <input type="checkbox" ng-if="user.patient" checked data-switchery id="user_edit_patient" name="patient" value="1">
+                                                <input type="checkbox" ng-if="!user.patient" data-switchery id="user_edit_patient" name="patient" value="1">
+                                                <label for="user_edit_patient" class="inline-label">Patient</label>
+                                            </div>
+                                        </div>
+                                        <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
+                                                    <select class="age-selectize" name="birth_date" data-default-value="((user.birth_date))">
+                                                        <option value="">Age</option>
+                                                    </select>
+                                                </div>
+                                                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Gender" >
+                                                    <select class="gender-selectize" name="gender" data-default-value="((user.gender))">
+                                                        <option value="">Gender</option>
+                                                        <option>Male</option>
+                                                        <option>Female</option>
+                                                        <option>Other</option>
+                                                    </select>
+                                                </div>
+                                                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Doctor" >
+                                                    <select class="doctor-selectize" name="doctor" data-default-value="((user.doctor))">
+                                                        <option value="">Doctor</option>
+                                                    </select>
+                                                </div>
+                                                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Chamber">
+                                                    <select class="doctor-institute-selectize" data-default-value="((user.doctor_institute))" name="doctor_institute" >
+                                                        <option value="">Chamber</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+
 
 
 

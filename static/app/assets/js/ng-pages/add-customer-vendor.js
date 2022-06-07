@@ -32,6 +32,7 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
                     }
                 }
                 $scope.is_main_domain = Models.is_main_domain($rootScope);
+                $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
 
 
                 if (Models.is_main_domain($rootScope)){
@@ -75,6 +76,79 @@ app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','se
                     Models.tag_chooser($http,$scope,function (element) {
 
                     },options);
+
+                    $scope.patient_requirement = {
+                        open:function () {
+                            $('.patient-requirement').removeClass("uk-hidden");
+                            altair_uikit.reinitialize_grid_margin();
+                        },
+                        close:function () {
+                            $('.patient-requirement').addClass("uk-hidden");
+                        }
+                    };
+                    $scope.patient_requirement.close();
+
+                    $("#user_edit_patient").change(function () {
+                        let status = $(this).prop("checked");
+                        if (status){
+                            $scope.patient_requirement.open();
+                        }
+                        else{
+                            $scope.patient_requirement.close();
+                        }
+
+                    });
+
+
+                    $scope.options = [];
+                    for (let i=0; i<=100; i++){
+                        let current_year = moment().format("YYYY") - i;
+                        $scope.options.push({
+                            label:i+" Year",
+                            value:current_year+"-01-01"
+                        });
+                    }
+
+                    Models.custom_selectize(".age-selectize",{
+                        options:$scope.options,
+                        sortField:false,
+                        onInitialize:function () {
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+                    Models.custom_selectize(".gender-selectize",{
+                        onInitialize:function () {
+                            this.setValue($(this.$input).attr("data-default-value"));
+                        }
+                    });
+
+                    Models.custom_selectize(".doctor-institute-selectize");
+
+                    Models.controller_finder($http,$rootScope,{
+                        element:".doctor-selectize",
+                        controller_type:'doctor',
+                        onChange:function (value,instance) {
+                            Models.request_sender($http,"get","doctor_institutes",function (response) {
+                                let institute_instance = Models.get_selectize_instance(".doctor-institute-selectize");
+                                if (institute_instance){
+                                    institute_instance.clearOptions();
+
+                                    response.data.forEach(function (option) {
+                                        institute_instance.addOption({
+                                            label:option.tag_name,
+                                            value:option.tag_id
+                                        });
+                                    });
+
+
+                                    institute_instance.setValue($(institute_instance.$input).attr("data-default-value"));
+
+                                }
+                            },["'"+value+"'"]);
+                        }
+                    });
+
+
 
                     Models.controller_finder($http,$rootScope,{
                         element:".sales-person-selectize",

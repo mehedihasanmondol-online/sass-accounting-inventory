@@ -21,6 +21,12 @@ trait CustomerTrait{
     public $sale_person =  "";
     public $time =  "";
     public $balance =  "";
+
+    public $birth_date =  "";
+    public $gender =  "";
+    public $doctor =  "";
+    public $doctor_institute =  "";
+    public $patient =  "";
 }
 class Customer{
     use CustomerTrait;
@@ -46,7 +52,10 @@ class CustomerView extends Customer {
     public $image = "profiles.image";
     public $mobile = "profiles.mobile";
     public $sale_person_id = "customers.sale_person as sale_person_id";
+    public $doctor_name = "doctor_profile.name as doctor_name";
+    public $chamber = "chamber_tag.tag as chamber";
     public $password = "profiles.password";
+    public $age = "0 as age";
     public function __construct()
     {
         $this->user_id = "customers.user_id";
@@ -54,7 +63,12 @@ class CustomerView extends Customer {
         $this->address = "customers.address";
         $this->contact_person = "customers.contact_person";
         $this->second_contact = "customers.second_contact";
+        $this->birth_date = "customers.birth_date";
+        $this->gender = "customers.gender";
         $this->active = "customers.active";
+        $this->patient = "customers.patient";
+        $this->doctor = "customers.doctor";
+        $this->doctor_institute = "customers.doctor_institute";
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
         $this->address_in_english = "customers.address_in_english";

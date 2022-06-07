@@ -92,18 +92,27 @@ class Time
         }
         return date($format, strtotime($date_time));
     }
-    function age_calculator($birth_date){
+    function age_calculator($birth_date,$year=true,$month=true,$day=true){
         $age = $this->date_difference($birth_date,date("Y-m-d"),"%y,%m,%d");
         $age_data = array();
         $age_parts = explode(",",$age);
         if ($age_parts[0]){
-            $age_data[] = $age_parts[0]." Year ";
+            if ($year){
+                $age_data[] = $age_parts[0]." Year ";
+            }
+
         }
         if ($age_parts[1]){
-            $age_data[] = $age_parts[1]." Month";
+            if ($month){
+                $age_data[] = $age_parts[1]." Month";
+            }
+
         }
         if ($age_parts[2]){
-            $age_data[] = $age_parts[2]." Day ";
+            if ($day){
+                $age_data[] = $age_parts[2]." Day ";
+            }
+
         }
         return  join(" ",$age_data);
     }
