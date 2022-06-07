@@ -531,6 +531,22 @@ class AccountsManager
             elseif ($this->document_type_option_id == 13){
                 $document_element_id = 75;
             }
+            elseif ($this->document_type_option_id == 14){//raw to finish
+                $document_element_id = 50;
+            }
+            elseif ($this->document_type_option_id == 40){//raw to pipeline
+                $document_element_id = 106;
+            }
+            elseif ($this->document_type_option_id == 41){// pipeline to finish
+                $document_element_id = 112;
+            }
+            elseif ($this->document_type_option_id == 43){// refurbish to finish
+                $document_element_id = 117;
+            }
+
+
+
+
 
             $id_information = new IdInformation();
 

@@ -13,7 +13,7 @@ class RawToPipeLineOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("Raw materials",106);
+            $this->add_element("Raw materials purchase price",106);
             $this->add_element("Pipeline",107);
         }
         else{

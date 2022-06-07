@@ -13,7 +13,7 @@ class RefurbishedToFinishGoodsOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("Material",117);
+            $this->add_element("Material purchase price",117);
             $this->add_element("Finish goods",118);
         }
         else{

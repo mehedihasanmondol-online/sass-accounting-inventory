@@ -754,6 +754,17 @@ class Item
             $sql_data[':active'] = $active_status;
         }
 
+        if ($this->item_additional_fields['size']){
+            $sql .= " and item_sizes.active = :size_active";
+            $sql_data[':size_active'] = 1;
+        }
+
+        if ($this->manufacture){
+            $sql .= " and item_inventory_types.active = :inventory_type_active";
+            $sql_data[':inventory_type_active'] = 1;
+
+        }
+
 
 
 

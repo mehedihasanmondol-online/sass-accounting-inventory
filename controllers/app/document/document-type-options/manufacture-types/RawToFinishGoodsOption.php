@@ -13,7 +13,7 @@ class RawToFinishGoodsOption
     {
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial"){
-            $this->add_element("Raw materials",50);
+            $this->add_element("Raw materials purchase price",50);
             $this->add_element("Finish goods",52);
         }
         else{

@@ -652,9 +652,10 @@ altair_documents  = {
         Models.custom_selectize("#form_document_services .document-service-inventory-type",{
             dropDownAnimation:dropDownAnimation,
             onChange:function (value) {
-                if (inventory_type_tooltip){
-                    Models.inventory_type_setter_above_item(this);
-                }
+                // if (inventory_type_tooltip){
+                //
+                // }
+                Models.inventory_type_setter_above_item(this);
 
             },
 

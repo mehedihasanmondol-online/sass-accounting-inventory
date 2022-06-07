@@ -582,7 +582,7 @@ class other{
         $truncate_tables = array();
         $exclude_tables = array("accounts_default_map","accounts_heads","accounts_head_map","accounts_mask","accounts_report_templates",
             "business_categories","document_elements_in_accounts","primary_accounts","secondary_accounts",
-            "last_updates","profiles","settings","system_designers",
+            "last_updates","profiles","settings","system_designers","tags",
         );
         foreach ($db_schema as $table){
             $table_name = $table['table_name'];
@@ -616,10 +616,8 @@ class other{
             }
 
             /// delete last updates
-            $include_types = array("invoice_user_wise_item","bill_user_wise_item");
-            $join_include_types = $common->sql_in_maker($include_types);
             try{
-                $delete = $common->deleter("last_updates","where type in($join_include_types)",array());
+                $delete = $common->deleter("last_updates","where type != 'system_designer' ",array());
                 if (!$delete){
                     $return_object['errors'][] = "Last update data not delete";
                 }
