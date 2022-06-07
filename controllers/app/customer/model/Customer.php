@@ -93,6 +93,9 @@ class CustomerListSelectizeView extends Customer {
     public $mobile = "profiles.mobile";
     public $user_type = "profiles.type as user_type";
     public $sale_person_id = "customers.sale_person as sale_person_id";
+    public $doctor_name = "doctor_profile.name as doctor_name";
+    public $chamber = "chamber_tag.tag as chamber";
+    public $age = "0 as age";
 
     public function __construct()
     {
@@ -101,6 +104,9 @@ class CustomerListSelectizeView extends Customer {
         $this->location = "location_tag.tag as location";
         $this->address = "customers.address";
         $this->sale_person = "sale_person_info.name as sale_person_name";
+        $this->birth_date = "customers.birth_date";
+        $this->gender = "customers.gender";
+        $this->patient = "customers.patient";
 
     }
 }

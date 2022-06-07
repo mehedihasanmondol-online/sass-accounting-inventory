@@ -66,7 +66,7 @@
                                             <input class="md-input" type="tel" name="second_contact" >
                                         </div>
 
-                                        <div class="uk-width-medium-1-2" ng-if="doctor_and_patient">
+                                        <div class="uk-width-medium-1-2" ng-if="doctor_and_patient && user_type == 'customer'">
                                             <div class="uk-form-row">
                                                 <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
                                                 <label for="user_edit_patient" class="inline-label">Patient</label>
@@ -98,8 +98,6 @@
                                                     </select>
                                                 </div>
                                             </div>
-
-
                                         </div>
 
                                         

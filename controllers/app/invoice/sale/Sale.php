@@ -1011,6 +1011,14 @@ class Sale
         $this->total_cancel_amount = 0;
         $this->change_total = 0;
 
+        if ($this->settings->doctor_and_patient){
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_properties($this->receiver_id);
+            $this->doctor = $customer_instance->doctor;
+            $this->doctor_institute = $customer_instance->doctor_institute;
+        }
+
+
         return true;
     }
 

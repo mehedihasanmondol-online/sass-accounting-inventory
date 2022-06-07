@@ -65,7 +65,7 @@
                                             <label>2nd contact</label>
                                             <input class="md-input" type="tel" name="second_contact" value="((user.second_contact))">
                                         </div>
-                                        <div class="uk-width-medium-1-2" ng-if="doctor_and_patient">
+                                        <div class="uk-width-medium-1-2" ng-if="doctor_and_patient && user_type == 'customer'">
                                             <div class="uk-form-row">
                                                 <input type="checkbox" ng-if="user.patient" checked data-switchery id="user_edit_patient" name="patient" value="1">
                                                 <input type="checkbox" ng-if="!user.patient" data-switchery id="user_edit_patient" name="patient" value="1">

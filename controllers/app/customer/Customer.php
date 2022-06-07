@@ -120,7 +120,11 @@ class Customer extends Profile
 
         $sql = " left join profiles on profiles.user_id = customers.user_id  
         left join tags as location_tag on location_tag.id = customers.location  
-        left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person   
+        left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person 
+        
+        left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
+        left join tags as chamber_tag on chamber_tag.id = customers.doctor_institute    
+        
          where profiles.active = :active and 
         (
             customers.contact_person like :contact_person_keyword or 
@@ -153,6 +157,9 @@ class Customer extends Profile
 
         $columns = $this->assistant->crud->columns_by_model(new App\Customer\Model\CustomerListSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
+        foreach ( $debugger->data as $index => $item){
+            $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
+        }
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $user_ids ? 0 : 1);

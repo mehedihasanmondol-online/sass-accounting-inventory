@@ -931,6 +931,52 @@ altair_documents  = {
         });
 
         if (software_info.doctor_and_patient){
+
+            $scope.patient_requirement = {
+                open:function () {
+                    $('.patient-requirement').removeClass("uk-hidden");
+                    altair_uikit.reinitialize_grid_margin();
+                },
+                close:function () {
+                    $('.patient-requirement').addClass("uk-hidden");
+                }
+            };
+            $scope.patient_requirement.close();
+
+            $("#user_edit_patient").change(function () {
+                let status = $(this).prop("checked");
+                if (status){
+                    $scope.patient_requirement.open();
+                }
+                else{
+                    $scope.patient_requirement.close();
+                }
+
+            });
+
+
+            $scope.options = [];
+            for (let i=0; i<=100; i++){
+                let current_year = moment().format("YYYY") - i;
+                $scope.options.push({
+                    label:i+" Year",
+                    value:current_year+"-01-01"
+                });
+            }
+
+            Models.custom_selectize(".age-selectize",{
+                options:$scope.options,
+                sortField:false,
+                onInitialize:function () {
+                    this.setValue($(this.$input).attr("data-default-value"));
+                }
+            });
+            Models.custom_selectize(".gender-selectize",{
+                onInitialize:function () {
+                    this.setValue($(this.$input).attr("data-default-value"));
+                }
+            });
+
             Models.custom_selectize(".doctor-institute-selectize");
 
             Models.controller_finder($http,$rootScope,{
@@ -948,10 +994,16 @@ altair_documents  = {
                                     value:option.tag_id
                                 });
                             });
+
+
+                            institute_instance.setValue($(institute_instance.$input).attr("data-default-value"));
+
                         }
                     },["'"+value+"'"]);
                 }
             });
+
+
         }
 
 

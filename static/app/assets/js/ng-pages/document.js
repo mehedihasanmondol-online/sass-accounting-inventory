@@ -2457,6 +2457,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let english_address_field = user_form.find("[name='english_address']");
                                     let area_field = user_form.find("[name='area']");
                                     let sales_person = user_form.find("[name='sales_person']");
+                                    let doctor_field = user_form.find("[name='doctor']");
+                                    let doctor_institute_field = user_form.find("[name='doctor_institute']");
+                                    let gender_field = user_form.find("[name='gender']");
+                                    let birth_date_field = user_form.find("[name='birth_date']");
                                     let name = name_field.val();
                                     let company_name = company_name_field.val();
                                     let email = email_field.val();
@@ -2465,6 +2469,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let address_line_2 = address_line_2_field.val();
                                     let english_address = english_address_field.val();
                                     let area = area_field.val();
+
+                                    let birth_date = birth_date_field.val();
+                                    let doctor = doctor_field.val();
+                                    let doctor_institute = doctor_institute_field.val();
+                                    let gender = gender_field.val();
+
                                     let bangla_company_name = bangla_company_name_field.val();
                                     let other = {
                                         data:{
@@ -2477,15 +2487,25 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             address_line_2:address_line_2,
                                             english_address:english_address,
                                             contact_person:name,
+                                            birth_date:birth_date,
+                                            doctor:doctor,
+                                            doctor_institute:doctor_institute,
+                                            gender:gender,
                                             area:area,
                                             active:1,
                                             from_document:1
                                         }
                                     };
+
+                                    if (document.querySelector('#user_edit_patient').checked) {
+                                        other.data.patient = 1;
+                                    }
+
                                     if (sales_person.length){
                                         other.data.sales_person = sales_person.val();
                                     }
                                     $scope.rootScope = $rootScope;
+
                                     Models.request_sender($http,"post","add_customer_vendor",function (data) {
                                         if (data.status){
                                             let member_id = data.member_id;
@@ -2510,6 +2530,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     english_address_field.val("");
                                                     bangla_company_name_field.val("");
                                                     user_form.addClass("uk-hidden");
+
+                                                    if (document.querySelector('#user_edit_patient').checked) {
+                                                        Models.get_selectize_instance(doctor_field).setValue('');
+                                                        Models.get_selectize_instance(doctor_institute_field).setValue('');
+                                                        Models.get_selectize_instance(gender_field).setValue('');
+                                                        Models.get_selectize_instance(birth_date_field).setValue('');
+                                                    }
 
                                                     let template = $(".user-template").html();
                                                     let compile = Handlebars.compile(template)(data);
