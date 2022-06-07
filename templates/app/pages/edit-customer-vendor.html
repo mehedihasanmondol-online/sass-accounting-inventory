@@ -143,7 +143,7 @@
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
 
-                        <div class="therapy-schedule" ng-if="doctor_and_patient && user_type == 'customer'">
+                        <div class="therapy-schedule" ng-if="doctor_and_patient && user_type == 'customer' && user.patient">
                             <hr class="md-hr">
                             <div class="uk-margin-top" dynamic-fields-counter="((total_schedule_date))" data-dynamic-fields="field_template_modal"></div>
                             <script id="field_template_modal" type="text/x-handlebars-template">
