@@ -13,6 +13,8 @@ class Document
 
     use \App\Document\Model\DocumentTrait;
 
+    public $assigned = 0;
+
     public function __construct($connection=null)
     {
         $this->model = new App\Document\Model\Document();
@@ -29,6 +31,13 @@ class Document
         $result = $this->assistant->crud->retriever("documents",$columns,$sql,$data);
         foreach ($result as $key => $value){
             $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
         }
 
         return true;

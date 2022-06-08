@@ -201,6 +201,29 @@ class DocumentElementTransaction
 
     }
 
+    public function get_transactions_for_service_id_generate($document_id,$business_category_type,$amount,$description,$time=null){
+        $columns = $this->assistant->crud->columns_by_model(new App\DocumentElementTransaction\Model\DocumentElementTransactionView());
+        $sql = "  where document_element_transactions.document_id  = :document_id and  
+        document_element_transactions.business_category_type  = :business_category_type and 
+         document_element_transactions.amount = :amount and document_element_transactions.description = :description ";
+        $data = array(
+            ":document_id" => $document_id,
+            ":business_category_type" => $business_category_type,
+            ":amount" => $amount,
+            ":description" => $description,
+        );
+
+        if ($time){
+            $sql .= " and document_element_transactions.time = :time ";
+            $data[':time'] = $time;
+        }
+
+        return $this->assistant->crud->retriever("document_element_transactions",$columns,$sql,$data,true);
+
+
+    }
+
+
 
 
 

@@ -1,4 +1,14 @@
 1.) if stock increment problem of subjective amount
     execute > element-transaction-update-of-branch-item-increment
-2.)
+
+2.) update transaction fields
+    execute > transaction_update_by_new_fields
+
+3.) update sale_items,purchase_items etc. item_id matched by branch,
+    execute > unmatched-branch-item-in-document-tables-fix
+
+4.) transaction service id generate
+    execute > transaction_service_id_generator
+
+5.)
     execute > accounts-recalculation
