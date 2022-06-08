@@ -1209,7 +1209,7 @@ altair_documents  = {
                             finish_goods:response.data.finish_goods,
                             software_info:Models.software_info($scope.root),
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
-                            document_type_option:$scope.document_type_option
+                            document_type_option:$scope.document_sub_type
                         }));
 
                         let default_raw_material_items_template = $("#default_raw_material_items_template").html() || '';
@@ -1217,7 +1217,7 @@ altair_documents  = {
                             raw_materials:response.data.raw_materials,
                             software_info:Models.software_info($scope.root),
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
-                            document_type_option:$scope.document_type_option
+                            document_type_option:$scope.document_sub_type
                         }));
 
                         let default_pipeline_items_template = $("#default_pipeline_items_template").html() || '';
@@ -1225,7 +1225,7 @@ altair_documents  = {
                             pipeline_items:response.data.pipeline_items,
                             software_info:Models.software_info($scope.root),
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
-                            document_type_option:$scope.document_type_option
+                            document_type_option:$scope.document_sub_type
                         }));
                         
                         let default_refurbished_items_template = $("#default_refurbished_items_template").html() || '';
@@ -1233,7 +1233,7 @@ altair_documents  = {
                             refurbished_items:response.data.refurbished_items,
                             software_info:Models.software_info($scope.root),
                             manufacture_switch:Models.is_manufacture_switch_on($scope.root),
-                            document_type_option:$scope.document_type_option
+                            document_type_option:$scope.document_sub_type
                         }));
                         
 
@@ -1279,8 +1279,27 @@ altair_documents  = {
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
                 document_type_option:$scope.document_sub_type,
-                stock_type:data_type ? data_type : $invoice_services.attr('data-type')
+                stock_type:data_type ? data_type : $invoice_services.attr('data-type'),
             };
+            if ($scope.doc_type === 'manufacture'){
+                context.rate_field = 1;
+                if($scope.document_sub_type === 'raw_to_finish_goods' && context.stock_type === 'raw_material'){
+                    context.rate_field = 0;
+                }
+                else if($scope.document_sub_type === 'raw_to_pipeline' && context.stock_type === 'raw_material'){
+                    context.rate_field = 0;
+                }
+                else if($scope.document_sub_type === 'pipeline_to_finish_goods' && context.stock_type === 'pipeline'){
+                    context.rate_field = 0;
+                }
+                else if($scope.document_sub_type === 'refurbished_to_finish_goods' && context.stock_type === 'refurbished'){
+                    context.rate_field = 0;
+                }
+
+
+            }
+
+
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
             template = Handlebars.compile(template)(context);

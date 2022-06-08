@@ -229,13 +229,11 @@
                             <th>Size</th>
                             {{/if}}
                             <th>Brand</th>
-                            <th class="">Rate</th>
 
                             <th class="">QTY</th>
 
 
 
-                            <th class="uk-text-right">Total</th>
                         </tr>
 
                         </thead>
@@ -253,13 +251,9 @@
                             {{/if}}
 
                             <td>{{brand}} </td>
-                            <td>{{rate}} </td>
                             <td>{{quantity}} {{unit_name}}</td>
 
-                            <td class="uk-text-right">
 
-                                {{line_total}}
-                            </td>
                         </tr>
 
                         {{/each}}
@@ -297,15 +291,7 @@
                     </div>
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <table class="uk-table">
-                            <tr>
-                                <td>
-                                    {{#ifCond document_type_option '==' 14}}Raw material{{/ifCond}}
-                                    {{#ifCond document_type_option '==' 41}}Pipeline item{{/ifCond}}
-                                    {{#ifCond document_type_option '==' 40}}Raw material{{/ifCond}}
-                                    {{#ifCond document_type_option '==' 43}}Material{{/ifCond}}
-                                    total:</td>
-                                <td class="uk-text-right">{{material_grand_total}} {{currency}}</td>
-                            </tr>
+
                             <tr>
                                 <td>
                                     {{#ifCond document_type_option '==' 14}}Finish goods{{/ifCond}}
@@ -561,7 +547,7 @@
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 uk-text-right uk-margin-large-bottom">
                     <button type="button" class="md-btn  md-btn-primary"  data-button-name="save" data-uk-tooltip="" title="Ctrl+S">Save</button>
-
+                    <button type="reset" class="md-btn md-btn-flat add-cancel-button">Cancel</button>
                 </div>
             </div>
         </div>
@@ -835,7 +821,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10 uk-hidden {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -865,7 +851,7 @@
     {{#each pipeline_items}}
     <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
         <div class="uk-width-medium-1-10 uk-text-center">
-            <p class="uk-text-large">{{calc @index '+' 1}}.</p>
+            <p class="uk-text-large">{{calc @index '+' 1}}. </p>
         </div>
         <div class="uk-width-medium-9-10">
             <input type="hidden" value="pipeline" name="stock_type[]">
@@ -908,7 +894,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#ifCond ../document_type_option '==' 'pipeline_to_finish_goods'}}uk-hidden{{/ifCond}}">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -981,7 +967,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                 </div>
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}}">
+                <div class="uk-width-medium-2-10 uk-hidden {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}}">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
@@ -1069,31 +1055,31 @@
                     {{/if}}
                 </div>
 
-                <div class="uk-width-medium-2-10 old-item-field">
+                <div class="uk-width-medium-2-10 ">
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10 old-item-field">
+                <div class="uk-width-medium-2-10  {{#if rate_field}} {{else}} uk-hidden {{/if}}">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
                 {{#if software_info.item_additional_fields.size}}
-                <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
+                <div class="uk-width-medium-1-10 " data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
                     </select>
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="{{#if rate_field}}uk-width-medium-1-10 {{else}} uk-width-medium-2-10 {{/if}} {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
 
 
-                <div class="uk-width-medium-2-10 old-item-field">
+                <div class="uk-width-medium-2-10   {{#if rate_field}} {{else}} uk-hidden {{/if}}">
                     <label>Total</label>
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
