@@ -147,7 +147,7 @@ class Sale
 
 
     public function get_net_payable_amount(){
-        return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_return_amount + $this->total_cancel_amount));
+        return $this->assistant->number->amount($this->net_payable_amount - ($this->total_paid_amount + $this->total_cancel_amount));
     }
 
     public function get_sale_document($document_id,$only_calculation_fields=false){
@@ -1548,27 +1548,25 @@ class Sale
         $sale_items = $sale_item_instance->get_sale_items($document_id);
 
         $total_item = 0;
-        $total_adjusted = 0;
+        $total_delivered = 0;
         $total_canceled = 0;
 
         foreach ($sale_items as $item){
             $total_item += $item['flat_quantity'];
-            $total_adjusted += $item['delivered_quantity'] + $item['canceled_quantity'];
+            $total_delivered += $item['delivered_quantity'];
             $total_canceled += $item['canceled_quantity'];
         }
 
         $status = 0;
-        if ($total_adjusted < $total_item){
-            if ($total_adjusted){
-                $status = 2;
-            }
+
+        if ($total_delivered == 0){
+            $status = 0;
         }
-        elseif ($total_adjusted == $total_item){
+        elseif ($total_delivered + $total_canceled == $total_item){
             $status = 1;
         }
-
-        if ($total_canceled == $total_item){
-            $status = 3;
+        elseif ($total_item > $total_delivered){
+            $status = 2;
         }
 
 
@@ -1576,7 +1574,7 @@ class Sale
         $document_instance->update_delivery_status($document_id,$status);
 
 
-        if ($status == 3 or $status == 1){
+        if ($total_canceled == $total_item or $status == 1){
             $this->update_deliverable_status($document_id,0);
         }
         return $status;

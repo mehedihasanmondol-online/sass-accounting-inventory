@@ -186,13 +186,13 @@
                 {{#ifCond document_type '==' '1'}}
                 {{#if software_info.doctor_and_patient}}
                     {{#ifCond doctor_name '!==' ''}}
-                    <div>
+                    <div class="hidden-print">
                         <span class="uk-text-muted  uk-text-bold">Doctor: </span> {{doctor_name}}
                     </div>
                     {{/ifCond}}
 
                     {{#ifCond doctor_institute_name '!==' ''}}
-                    <div>
+                    <div class="hidden-print">
                         <span class="uk-text-muted  uk-text-bold">Chamber: </span> {{doctor_institute_name}}
                     </div>
                     {{/ifCond}}
@@ -220,26 +220,25 @@
                     {{#ifCond delivery_status '==' 0}}
                     <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
                     {{/ifCond}}
-                    {{#ifCond delivery_status '==' 2}}
-                    <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
-                    {{/ifCond}}
 
                     {{#ifCond delivery_status '==' 1}}
                     <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
                     {{/ifCond}}
-                    {{#ifCond delivery_status '==' 3}}
-                    <span class="uk-badge uk-badge-info uk-margin-top">Canceled</span>
+
+                    {{#ifCond delivery_status '==' 2}}
+                    <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
 
 
+
                 </p>
-                {{#if delivery_change_new_items.length }}
+                {{#if change_in_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info change-status uk-margin-top">Changed</span>
                 </p>
                 {{/if}}
 
-                {{#if undelivered_cancel_items.length }}
+                {{#if cancel_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info undelivered-cancel-status uk-margin-top">Canceled</span>
                 </p>
@@ -247,7 +246,7 @@
 
 
                 {{/ifCond}}
-                {{#if returns.length }}
+                {{#if return_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info return-status uk-margin-top">Returned</span>
                 </p>

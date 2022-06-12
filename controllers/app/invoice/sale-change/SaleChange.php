@@ -512,7 +512,7 @@ class SaleChange
                     "branch_item_id" => $item[$item_type.'_branch_item_id'],
                     "branch_item_size_id" => $item[$item_type.'_branch_item_size_id'],
                     "branch_item_inventory_type_id" => $item[$item_type.'_branch_item_inventory_type_id'],
-                    "combined_stock_id" => $item[$item_type.'combined_stock_id'],
+                    "combined_stock_id" => $item[$item_type.'_combined_stock_id'],
                 ),$item[$item_type.'_flat_quantity'],$validation);
 
                 foreach ($stock_validation as $key => $value){
