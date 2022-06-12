@@ -241,10 +241,10 @@ class Doctor extends Profile
             $this->form_data_collection();
 
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
-            $email_exist = parent::is_email_exist();
-            if ($email_exist){
-                $debugger_instance->add_message("Email already used");
-            }
+//            $email_exist = parent::is_email_exist();
+//            if ($email_exist){
+//                $debugger_instance->add_message("Email already used");
+//            }
 
             $mobile_exist = parent::is_mobile_exist();
             if ($mobile_exist){
@@ -344,7 +344,7 @@ class Doctor extends Profile
         $rules = [
             'name'                  => 'required',
 //            'member_id'             => 'required',
-            'email'                 => 'required|email',
+//            'email'                 => 'required|email',
             'mobile'                => 'required|integer|min:10',
             'designation'           => 'required',
             'password'              => 'required|min:8',
