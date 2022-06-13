@@ -45,6 +45,9 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                 select: function(event, data) {
                                                     // Display list of selected nodes
                                                     let selected_nodes = data.tree.getSelectedNodes();
+                                                    selected_nodes = Models.filter_in_array(selected_nodes,{
+                                                        children:null
+                                                    },true);
                                                     let stock_customization_elem = $(".stock-customization");
                                                     if (selected_nodes.length === 1){
                                                         let tree_info = selected_nodes[0];
@@ -449,7 +452,6 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                     },options);
 
-                                    console.log($scope.item.inventory_type_ids)
                                     options = {
                                         type:"item_inventory_type",
                                         class_name:".inventory-type-chooser",

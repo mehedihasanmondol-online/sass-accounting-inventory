@@ -22,6 +22,7 @@ class ReceiptPaymentToSupplierOption
         if ($session_manager->document_elements_type() == "financial") {
 
             $this->add_element("payment", 82, 'secondary_account');
+            $this->add_element("Purchase adjustment", 122);
 
             $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts", "payment_to_supplier");
 

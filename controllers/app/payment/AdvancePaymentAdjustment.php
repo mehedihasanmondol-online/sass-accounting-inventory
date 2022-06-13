@@ -117,6 +117,9 @@ class AdvancePaymentAdjustment
         $array_instance = new ArrayAction();
 
         try{
+            $settings = new Setting($this->assistant->crud->connection);
+            $settings->update_property();
+
             $payment_instance = new Payment($this->assistant->crud->connection);
             $payment_instance->accounts_entry_switch = 0;
             $payment_instance->update_properties($payment_document_id);
@@ -172,6 +175,13 @@ class AdvancePaymentAdjustment
                                 $auto_payment_instance->payment_document_id = $payment_instance->document_id;
                                 $auto_payment_instance->receipt_document_id = $document_instance->document_id;
                                 $auto_payment_instance->create();
+
+                                $account_manager = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$settings->business_type_id,$document_instance->branch_id,$document_instance->type_option);
+                                $account_manager->add_registry(121,$document_instance->receiver_id,'',$payment_amount,"Sale adjustment via bulk collection");
+                                $adjustment_account = $account_manager->execute();
+                                if (!$adjustment_account->status){
+                                    $debugger_instance->merge_issues_from_other($adjustment_account);
+                                }
                             }
 
                         }
@@ -222,6 +232,13 @@ class AdvancePaymentAdjustment
                                 $auto_payment_instance->payment_document_id = $payment_instance->document_id;
                                 $auto_payment_instance->receipt_document_id = $document_instance->document_id;
                                 $auto_payment_instance->create();
+
+                                $account_manager = new AccountsManager($this->assistant->crud->connection,$document_instance->document_id,$settings->business_type_id,$document_instance->branch_id,$document_instance->type_option);
+                                $account_manager->add_registry(122,$document_instance->receiver_id,'',$payment_amount,"Purchase adjustment via bulk payment");
+                                $adjustment_account = $account_manager->execute();
+                                if (!$adjustment_account->status){
+                                    $debugger_instance->merge_issues_from_other($adjustment_account);
+                                }
                             }
 
                         }

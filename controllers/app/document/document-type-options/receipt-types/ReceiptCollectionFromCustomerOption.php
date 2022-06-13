@@ -21,6 +21,7 @@ class ReceiptCollectionFromCustomerOption
         $session_manager = new SessionManager();
         if ($session_manager->document_elements_type() == "financial") {
             $this->add_element("collection", 81, 'secondary_account');
+            $this->add_element("Sale adjustment", 121);
             $mask_list = (new AccountsReportTemplate())->get_accounts_mask_list("voucher_accounts", "collection_from_customer");
 
 

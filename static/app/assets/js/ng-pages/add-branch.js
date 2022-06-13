@@ -69,7 +69,6 @@ app.register.controller("add_branch",['$scope','$http','$rootScope','service','$
                 let url = "/branches/"+$scope.type;
 
                 Models.add_action(data,$location,url);
-                Models.insert_branch_data_by_response_in_offline(data,$rootScope);
             }
 
         },["'"+$scope.type+"'"],other_data)
