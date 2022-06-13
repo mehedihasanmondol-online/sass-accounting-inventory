@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-47';
+let AppVersion = 'digitcare-48';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
@@ -9,7 +9,7 @@ let assets = [
     "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf",
     "manifest.json",
     "static/app/assets/img/spinners/spinner.gif",
-    // "/"
+    "/"
 ];
 
 function messageHandler(event) {

@@ -139,6 +139,8 @@ class PatientListView extends Customer {
     public $member_id = "profiles.member_id";
     public $mobile = "profiles.mobile";
     public $name = "profiles.name";
+    public $doctor_name = "doctor_profile.name as doctor_name";
+    public $doctor_institute_name = "institute_tag.tag as doctor_institute_name";
 
     public function __construct()
     {

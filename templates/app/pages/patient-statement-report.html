@@ -91,7 +91,10 @@
                         <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                             <thead>
                             <tr>
+                                <th>Reg. Date</th>
                                 <th>Patient name</th>
+                                <th>Doctor</th>
+                                <th>Chamber</th>
                                 <th>Age</th>
                                 <th>Gender</th>
                                 <th>Mobile</th>
@@ -138,12 +141,15 @@
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr class="data-row">
+        <td>{{time}}</td>
         <td>
             <a target="_blank" href="customer/{{member_id}}">
             {{name}}
             </a>
         </td>
 
+        <td>{{doctor_name}}</td>
+        <td>{{doctor_institute_name}}</td>
         <td>{{age}}</td>
         <td>{{gender}}</td>
         <td>{{mobile}}</td>

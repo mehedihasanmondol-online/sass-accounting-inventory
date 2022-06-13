@@ -118,7 +118,8 @@ class PatientStatementReport
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Customer\Model\PatientListView());
             $sql = "
-            
+            left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
+            left join tags as institute_tag on institute_tag.id = customers.doctor_institute 
             left join profiles on profiles.user_id = customers.user_id 
            
                 where customers.patient = :patient ";
@@ -173,6 +174,7 @@ class PatientStatementReport
 
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
                 if (!$debugger->data[$index]['age']){
                     $debugger->data[$index]['age'] = "0 Year";
                 }

@@ -78,27 +78,27 @@ class PatientTherapyReport
             $report_info_array = array($company_name);
 
             $profile_instance = new Profile($this->assistant->crud->connection);
-//            if ($this->doctor){
-//                $profile_instance->update_properties($this->doctor);
-//
-//                $report_info .= "<p>Doctor: ".$profile_instance->name;
-//                $report_info_array[] = "Doctor: ".$profile_instance->name;
-//            }
-//            $tag_ids = array($this->doctor_institute);
-//
-//            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
-//            foreach ($tags as $tag_info){
-//                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
-//                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
-//            }
-//
-//            if (strlen($this->active)){
-//                $status_names = array(
-//                    "Deactivate","Alive",'',"Died"
-//                );
-//                $report_info .= "<p>Status: ".$status_names[$this->active];
-//                $report_info_array[] = "Status: ".$status_names[$this->active];
-//            }
+            if ($this->doctor){
+                $profile_instance->update_properties($this->doctor);
+
+                $report_info .= "<p>Doctor: ".$profile_instance->name;
+                $report_info_array[] = "Doctor: ".$profile_instance->name;
+            }
+            $tag_ids = array($this->doctor_institute);
+
+            $tags = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($tag_ids);
+            foreach ($tags as $tag_info){
+                $report_info .= "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+                $report_info_array[] = "<p>".$string_instance->readable_text($tag_info['type']).": ".$tag_info['tag'];
+            }
+
+            if (strlen($this->active)){
+                $status_names = array(
+                    "Deactivate","Alive",'',"Died"
+                );
+                $report_info .= "<p>Status: ".$status_names[$this->active];
+                $report_info_array[] = "Status: ".$status_names[$this->active];
+            }
             if ($this->start_date and $this->end_date){
                 $report_info .= "<p>Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
                 $report_info_array[] = "Date range: ".$this->assistant->time->text_date_time("M d,Y",$this->start_date." 00:00:00")." to ".$this->assistant->time->text_date_time("M d,Y",$this->end_date." 00:00:00");
@@ -118,6 +118,8 @@ class PatientTherapyReport
 
             $columns = $this->assistant->crud->columns_by_model(new \App\Customer\Model\PatientListView());
             $sql = "
+            left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
+            left join tags as institute_tag on institute_tag.id = customers.doctor_institute 
             
             left join profiles on profiles.user_id = customers.user_id 
             left join patient_therapy_schedules on  patient_therapy_schedules.user_id = customers.user_id 
@@ -174,6 +176,8 @@ class PatientTherapyReport
 
             $schedule_instance = new CustomerTherapySchedule($this->assistant->crud->connection);
             foreach ($debugger->data as $index => $item){
+                $debugger->data[$index]['time'] = $this->assistant->time->text_date_time(TIME_FORMAT,$item['time']);
+
                 $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
                 if (!$debugger->data[$index]['age']){
                     $debugger->data[$index]['age'] = "0 Year";
