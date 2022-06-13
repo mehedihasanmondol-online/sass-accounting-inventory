@@ -294,6 +294,8 @@ class Sale
                 ),
                 (new DoctorSaleRecord($this->assistant->crud->connection))->sale_record_info($sale_document->document_id))
                 );
+
+
             }
 
             $result = array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
@@ -1014,8 +1016,11 @@ class Sale
         if ($this->settings->doctor_and_patient){
             $customer_instance = new Customer($this->assistant->crud->connection);
             $customer_instance->update_properties($this->receiver_id);
-            $this->doctor = $customer_instance->doctor;
-            $this->doctor_institute = $customer_instance->doctor_institute;
+            if ($customer_instance->patient){
+                $this->doctor = $customer_instance->doctor;
+                $this->doctor_institute = $customer_instance->doctor_institute;
+            }
+
         }
 
 
@@ -1387,12 +1392,12 @@ class Sale
     }
     
     public function edit_doctor_sale_person(){
-        $doctor_sale_record_instance = new DoctorSaleRecord($this->assistant->crud->connection);
-        $doctor_sale_record_instance->update_properties($this->document_id);
-        $doctor_sale_record_instance->user_id = $this->doctor;
-        $doctor_sale_record_instance->institute_id = $this->doctor_institute;
-        $doctor_sale_record_instance->document_id = $this->document_id;
-        $doctor_sale_record_instance->update();
+//        $doctor_sale_record_instance = new DoctorSaleRecord($this->assistant->crud->connection);
+//        $doctor_sale_record_instance->update_properties($this->document_id);
+//        $doctor_sale_record_instance->user_id = $this->doctor;
+//        $doctor_sale_record_instance->institute_id = $this->doctor_institute;
+//        $doctor_sale_record_instance->document_id = $this->document_id;
+//        $doctor_sale_record_instance->update();
     }
 
 
@@ -1444,6 +1449,8 @@ class Sale
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
                 $this->save_activity($this->document_id,"edit");
+                $this->assign_payment_status($this->document_id);
+
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

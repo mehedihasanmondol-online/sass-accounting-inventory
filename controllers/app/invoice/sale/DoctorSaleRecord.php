@@ -72,9 +72,14 @@ class DoctorSaleRecord
         left join tags as institute_tag on institute_tag.id = doctor_sale_records.institute_id 
         where document_id = :document_id
         ";
-        return $this->assistant->crud->retriever("doctor_sale_records",$columns,$sql,array(
+        $result = $this->assistant->crud->retriever("doctor_sale_records",$columns,$sql,array(
             ":document_id" => $document_id
         ));
+
+        if (!$result){
+            return array();
+        }
+        return $result;
     }
 
 }
