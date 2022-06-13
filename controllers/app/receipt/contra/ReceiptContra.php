@@ -73,7 +73,7 @@ class ReceiptContra
         left join branches as receive_branch on receive_branch.branch_id = receive_document.branch_id 
         left join checked_documents on checked_documents.document_id = receipts_contra.document_id 
         left join accounts_heads as bank_info on bank_info.id = receipts_contra.bank_id 
-        left join accounts_heads as receive_bank_info on receive_bank_info.id = receipts_contra.bank_id 
+        left join accounts_heads as receive_bank_info on receive_bank_info.id = receipts_contra.receive_bank_id 
         
         where receipts_contra.document_id = :document_id";
         $data = array(
@@ -282,7 +282,7 @@ class ReceiptContra
         $account_head_instance = new AccountHead($this->assistant->crud->connection);
         $account_head_instance->update_properties($this->bank_id);
         //amount
-        $accounts_manager_instance->add_registry(76,$this->receiver_id,'',$this->amount,"Transfer bank cash ",'',0,$this->bank_id,$account_head_instance->bank_type);
+        $accounts_manager_instance->add_registry(76,$this->receiver_id,'',$this->amount,"Transfer bank cash ",'','',0,$this->bank_id,$account_head_instance->bank_type);
 
         return $accounts_manager_instance->execute();
     }
