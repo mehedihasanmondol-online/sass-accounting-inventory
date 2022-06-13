@@ -258,6 +258,7 @@ altair_documents  = {
                         document_type: $scope.doc_type,
                         document_type_option: $scope.document_sub_type,
                         document_type_option_name:$scope.document_type_option_name,
+                        manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                     };
                     let user_type = "customer";
                     if ($scope.doc_type === "bill"){
