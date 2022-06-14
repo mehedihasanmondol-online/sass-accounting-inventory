@@ -1293,7 +1293,7 @@ altair_documents  = {
                 else if($scope.document_sub_type === 'pipeline_to_finish_goods' && context.stock_type === 'pipeline'){
                     context.rate_field = 0;
                 }
-                else if($scope.document_sub_type === 'refurbished_to_finish_goods' && context.stock_type === 'refurbished'){
+                else if($scope.document_sub_type === 'refurbished_to_finish_goods' && (context.stock_type === 'refurbished' || context.stock_type === 'raw_material')){
                     context.rate_field = 0;
                 }
 
