@@ -70,7 +70,7 @@
             <div class="uk-text-center md-bg-grey-100 uk-margin-top">
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Starting</span>
-                    <span class="uk-display-block md-24">((calculation.total_starting)) ((currency))</span>
+                    <span class="uk-display-block md-24">((calculation.total_starting | readable_number)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -78,7 +78,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Received</span>
-                    <span class="uk-display-block md-24">((calculation.total_inflow)) ((currency))</span>
+                    <span class="uk-display-block md-24">((calculation.total_inflow | readable_number)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -86,7 +86,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Payment</span>
-                    <span class="uk-display-block md-24">((calculation.total_outflow)) ((currency))</span>
+                    <span class="uk-display-block md-24">((calculation.total_outflow | readable_number)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -94,7 +94,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Current </span>
-                    <span class="uk-display-block md-24">((calculation.net_balance)) ((currency))</span>
+                    <span class="uk-display-block md-24">((calculation.net_balance | readable_number)) ((currency))</span>
                 </div>
 
 
@@ -120,15 +120,15 @@
                         <tbody>
                         <tr>
                             <td class="uk-text-center">Opening balance as on ((other_data.start_date))</td>
-                            <td class="uk-text-right">((calculation.total_starting)) ((currency))</td>
+                            <td class="uk-text-right">((calculation.total_starting | readable_number)) ((currency))</td>
                         </tr>
                         <tr ng-repeat="transaction in report_data.transactions.inflow">
                             <td>(($index + 1)). ((transaction.description))</td>
-                            <td class="uk-text-right">((transaction.amount)) ((currency))</td>
+                            <td class="uk-text-right">((transaction.amount | readable_number)) ((currency))</td>
                         </tr>
                         <tr>
                             <td class="uk-text-bold">Total received of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right uk-text-bold">((calculation.total_inflow)) ((currency))</td>
+                            <td class="uk-text-right uk-text-bold">((calculation.total_inflow | readable_number)) ((currency))</td>
                         </tr>
                         </tbody>
 
@@ -144,11 +144,11 @@
 
                         <tr ng-repeat="transaction in report_data.transactions.outflow">
                             <td>(($index + 1)). ((transaction.description))</td>
-                            <td class="uk-text-right">((transaction.amount)) ((currency))</td>
+                            <td class="uk-text-right">((transaction.amount | readable_number)) ((currency))</td>
                         </tr>
                         <tr>
                             <td class="uk-text-bold">Total payment of dated ((other_data.end_date))</td>
-                            <td class="uk-text-right uk-text-bold">((calculation.total_outflow)) ((currency))</td>
+                            <td class="uk-text-right uk-text-bold">((calculation.total_outflow | readable_number)) ((currency))</td>
                         </tr>
                         </tbody>
 

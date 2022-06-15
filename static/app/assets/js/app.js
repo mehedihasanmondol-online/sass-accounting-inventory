@@ -500,6 +500,13 @@ app.filter('readable_text', function() {
     };
 });
 
+app.filter('readable_number', function() {
+    return function(input,fraction_digit) {
+        input = input || 0;
+        return Models.readable_number(input,fraction_digit);
+    };
+});
+
 app.filter('branch_item_size_id', function() {
     return function(branch_item_id,sizes,cart_items) {
 

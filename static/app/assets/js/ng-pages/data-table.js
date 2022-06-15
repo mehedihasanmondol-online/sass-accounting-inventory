@@ -572,6 +572,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     },
                                     orderable:false
                                 },
+                                {
+                                    targets:1,
+                                    render:function (data) {
+                                        return Models.readable_number(data,1);
+                                    }
+                                },
+
 
 
                             ];

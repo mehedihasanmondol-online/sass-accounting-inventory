@@ -60,7 +60,7 @@
             <div class="uk-text-center md-bg-grey-100 uk-margin-top">
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">GROSS CASH INFLOW</span>
-                    <span class="uk-display-block md-24">((equation.gross_cash_inflow)) ((currency))</span>
+                    <span class="uk-display-block md-24">((equation.gross_cash_inflow | readable_number)) ((currency))</span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -68,7 +68,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">GROSS CASH OUTFLOW</span>
-                    <span class="uk-display-block md-24">((equation.gross_cash_outflow)) ((currency))</span>
+                    <span class="uk-display-block md-24">((equation.gross_cash_outflow | readable_number)) ((currency))</span>
                 </div>
 
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
@@ -77,7 +77,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">NET CASH CHANGE</span>
-                    <span class="uk-display-block md-24">((equation.net_cash_change)) ((currency))</span>
+                    <span class="uk-display-block md-24">((equation.net_cash_change | readable_number)) ((currency))</span>
                 </div>
 
 
@@ -187,13 +187,13 @@
     {{#each secondary_accounts}}
     <tr>
         <td>{{name}}</td>
-        <td class="uk-text-right"> {{total}} {{../../currency}}</td>
+        <td class="uk-text-right"> {{readable_number total 0}} {{../../currency}}</td>
     </tr>
     {{/each}}
 
     <tr class="uk-text-bold">
         <td>Net cash from {{name}}</td>
-        <td class="uk-text-right"> {{total}} {{../currency}}</td>
+        <td class="uk-text-right"> {{readable_number total 0}} {{../currency}}</td>
     </tr>
     <tr class="empty-row">
         <td> </td>
@@ -221,18 +221,18 @@
         <tr class="">
             <td><a target="_blank" href="transactions-report/{{../../../report_type}}/all/{{../../../start_date}}/{{../../../end_date}}/{{id}}/{{../../../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
 
-            <td class="uk-text-right">{{amount}} {{../../../currency}}</td>
+            <td class="uk-text-right">{{readable_number amount 0}} {{../../../currency}}</td>
         </tr>
         {{/each}}
         <tr class="">
             <td><span class="uk-margin-left">Total {{name}}</span></td>
-            <td class="uk-text-right">{{total}} {{../../currency}}</td>
+            <td class="uk-text-right">{{readable_number total 0}} {{../../currency}}</td>
         </tr>
 
     {{/each}}
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{total}} {{../currency}}</td>
+        <td class="uk-text-right">{{readable_number total 0}} {{../currency}}</td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>
@@ -247,7 +247,7 @@
     <tr class="report-heading-row">
         <td class="uk-text-bold">Starting Balance</td>
         <td class="uk-text-right">
-            {{equation.total_starting_balance}} {{currency}}
+            {{readable_number equation.total_starting_balance 0}} {{currency}}
             <span class="uk-display-block uk-text-muted uk-text-small">
                 As of {{start_date}}
             </span>
@@ -255,21 +255,21 @@
     </tr>
     <tr class="">
         <td>Gross cash inflow</td>
-        <td class="uk-text-right">{{equation.gross_cash_inflow}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.gross_cash_inflow 0}} {{currency}} </td>
     </tr>
     <tr class="">
         <td>Gross cash outflow</td>
-        <td class="uk-text-right">{{equation.gross_cash_outflow}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.gross_cash_outflow 0}} {{currency}} </td>
     </tr>
     <tr class="">
         <td>Net cash change</td>
-        <td class="uk-text-right">{{equation.net_cash_change}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.net_cash_change 0}} {{currency}} </td>
     </tr>
 
     <tr class="report-heading-row">
         <td class="uk-text-bold">Ending Balance</td>
         <td class="uk-text-right">
-            {{equation.total_ending_balance}} {{currency}}
+            {{readable_number equation.total_ending_balance 0}} {{currency}}
             <span class="uk-display-block uk-text-muted uk-text-small">
                 As of {{end_date}}
             </span>
@@ -286,14 +286,14 @@
     {{#each equation.data}}
     <tr class="report-heading-row">
         <td class="uk-text-bold"><a target="_blank" href="transactions-report/{{../report_type}}/all/{{../start_date}}/{{../start_date}}/{{id}}/{{../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        <td class="uk-text-right">{{starting_balance}} {{../currency}} </td>
+        <td class="uk-text-right">{{readable_number starting_balance 0}} {{../currency}} </td>
     </tr>
     {{/each}}
 
     <tr class="uk-text-bold">
         <td>Total starting balance</td>
         <td class="uk-text-right">
-            {{equation.total_starting_balance}} {{currency}}
+            {{readable_number equation.total_starting_balance 0}} {{currency}}
             <span class="uk-display-block uk-text-muted uk-text-small">
                 As of {{start_date}}
             </span>
@@ -301,15 +301,15 @@
     </tr>
     <tr class="">
         <td>Gross cash inflow</td>
-        <td class="uk-text-right">{{equation.gross_cash_inflow}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.gross_cash_inflow 0}} {{currency}} </td>
     </tr>
     <tr class="">
         <td>Gross cash outflow</td>
-        <td class="uk-text-right">{{equation.gross_cash_outflow}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.gross_cash_outflow 0}} {{currency}} </td>
     </tr>
     <tr class="">
         <td>Net cash change</td>
-        <td class="uk-text-right">{{equation.net_cash_change}} {{currency}} </td>
+        <td class="uk-text-right">{{readable_number equation.net_cash_change 0}} {{currency}} </td>
     </tr>
 
     <tr class="report-heading-row">
@@ -319,14 +319,14 @@
     {{#each equation.data}}
     <tr class="report-heading-row">
         <td class="uk-text-bold"><a target="_blank" href="transactions-report/{{../report_type}}/all/{{../start_date}}/{{../end_date}}/{{id}}/{{../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
-        <td class="uk-text-right">{{ending_balance}} {{../currency}} </td>
+        <td class="uk-text-right">{{readable_number ending_balance 0}} {{../currency}} </td>
     </tr>
     {{/each}}
 
     <tr class="uk-text-bold">
         <td>Total ending balance</td>
         <td class="uk-text-right">
-            {{equation.total_ending_balance}} {{currency}}
+            {{readable_number equation.total_ending_balance 0}} {{currency}}
             <span class="uk-display-block uk-text-muted uk-text-small">
                 As of {{end_date}}
             </span>

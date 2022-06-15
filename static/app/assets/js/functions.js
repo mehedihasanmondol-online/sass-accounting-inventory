@@ -2688,6 +2688,16 @@ Models.readable_text = function(programing_text = "mahadi_hasan"){
     return total;
 
 };
+Models.readable_number = function(number,fraction_digit=0){
+    if (fraction_digit){
+        fraction_digit = 2;
+    }
+    else{
+        fraction_digit = 0;
+    }
+    return Number(number).toLocaleString("hi-IN",{ minimumFractionDigits: fraction_digit });
+};
+
 Models.page_title_generator = function ($location,$scope,$rootScope) {
     let page_name = Models.page_name($location,[2]);
     let basic_info = $rootScope.basic_info;

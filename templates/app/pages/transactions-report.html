@@ -197,7 +197,7 @@
         </td>
 
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{starting_balance}} {{../currency}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number starting_balance 0}} {{../currency}}</span>
         </td>
     </tr>
     {{#each rows}}
@@ -209,9 +209,9 @@
 
 
         </td>
-        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{amount}} {{../../currency}}  {{/ifCond}}</td>
-        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{amount}} {{../../currency}} {{/ifCond}}</td>
-        <td class="uk-text-right line-amount"> {{line_balance}} {{../../currency}}</td>
+        <td class="debit-amount">{{#ifCond transaction_type '===' 'debit'}} {{readable_number amount 0}} {{../../currency}}  {{/ifCond}}</td>
+        <td class="credit-amount">{{#ifCond transaction_type '===' 'credit'}} {{readable_number amount 0}} {{../../currency}} {{/ifCond}}</td>
+        <td class="uk-text-right line-amount"> {{readable_number line_balance 0}} {{../../currency}}</td>
 
 
     </tr>
@@ -221,10 +221,10 @@
         <td colspan="2">
             <span class="uk-display-block uk-text-bold">Totals and Ending Balance</span>
         </td>
-        <td class="debit">{{total_debit}} {{../currency}}</td>
-        <td class="credit">{{total_credit}} {{../currency}}</td>
+        <td class="debit">{{readable_number total_debit 0}} {{../currency}}</td>
+        <td class="credit">{{readable_number total_credit 0}} {{../currency}}</td>
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{ending_balance}} {{../currency}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number ending_balance 0}} {{../currency}}</span>
         </td>
     </tr>
     <tr class="report-heading-row">
@@ -234,7 +234,7 @@
         </td>
 
         <td>
-            <span class="uk-display-block uk-text-bold uk-text-right">{{account_change}} {{../currency}}</span>
+            <span class="uk-display-block uk-text-bold uk-text-right">{{readable_number account_change 0}} {{../currency}}</span>
         </td>
     </tr>
     <tr class="empty-row">

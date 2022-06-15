@@ -66,7 +66,7 @@
             <div class="uk-text-center md-bg-grey-100 uk-margin-top">
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">Bank and cash</span>
-                    <span class="uk-display-block md-24">((equation.bank_cash.amount)) ((currency)) </span>
+                    <span class="uk-display-block md-24">((equation.bank_cash.amount | readable_number)) ((currency)) </span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -74,7 +74,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">To be received</span>
-                    <span class="uk-display-block md-24">((equation.account_receivable.amount)) ((currency)) </span>
+                    <span class="uk-display-block md-24">((equation.account_receivable.amount | readable_number)) ((currency)) </span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -82,7 +82,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom">To be paid out</span>
-                    <span class="uk-display-block md-24">((equation.account_payable.amount)) ((currency)) </span>
+                    <span class="uk-display-block md-24">((equation.account_payable.amount | readable_number)) ((currency)) </span>
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"> </span>
@@ -90,7 +90,7 @@
                 </div>
                 <div class="uk-display-inline-block uk-margin-top uk-margin-bottom uk-margin-right">
                     <span class="uk-display-block uk-margin-bottom"></span>
-                    <span class="uk-display-block md-24">((equation.net)) ((currency)) </span>
+                    <span class="uk-display-block md-24">((equation.net | readable_number)) ((currency)) </span>
                 </div>
 
 
@@ -167,12 +167,12 @@
     {{#each this.groups}}
         <tr class="">
             <td>Total {{name}}</td>
-            <td class="uk-text-right">{{total}} {{../../currency}} </td>
+            <td class="uk-text-right">{{readable_number total 0}} {{../../currency}} </td>
         </tr>
     {{/each}}
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{total}} {{../currency}} </td>
+        <td class="uk-text-right">{{readable_number total 0}} {{../currency}} </td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>
@@ -199,21 +199,21 @@
         <tr class="">
             <td><a target="_blank" href="transactions-report/{{../../../report_type}}/all/{{../../../start_date}}/{{../../../end_date}}/{{id}}/{{../../../branch_id}}" class="uk-margin-left"> {{name}} <i class="material-icons">call_made</i></a></td>
 
-            <td class="uk-text-right">{{amount}} {{../../../currency}} </td>
+            <td class="uk-text-right">{{readable_number amount 0}} {{../../../currency}} </td>
         </tr>
         {{/each}}
 
         {{#ifCond name '!==' ''}}
         <tr class="">
             <td><span class="uk-margin-left">Total {{name}}</span></td>
-            <td class="uk-text-right">{{total}} {{../../currency}} </td>
+            <td class="uk-text-right">{{readable_number total 0}} {{../../currency}} </td>
         </tr>
         {{/ifCond}}
 
     {{/each}}
     <tr class="uk-text-bold">
         <td>Total {{name}}</td>
-        <td class="uk-text-right">{{total}} {{../currency}} </td>
+        <td class="uk-text-right">{{readable_number total 0}} {{../currency}} </td>
     </tr>
     <tr class="empty-row">
         <td class=""> </td>

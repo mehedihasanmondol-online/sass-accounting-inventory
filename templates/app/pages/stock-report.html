@@ -154,11 +154,11 @@
                                 <td>((row.category_name))</td>
 
                                 <td>((row.group_name))</td>
-                                <td>((row.total_stock))
+                                <td>((row.total_stock | readable_number))
                                     <span ng-if="!item_additional_fields.size">((row.unit_name))</span>
 
                                 </td>
-                                <td>((row.total_stock_value)) ((currency))</td>
+                                <td>((row.total_stock_value | readable_number)) ((currency))</td>
                             </tr>
                             </tbody>
 
