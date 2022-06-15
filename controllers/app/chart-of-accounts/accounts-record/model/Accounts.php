@@ -111,6 +111,7 @@ class AccountsReportView extends Accounts {
     public $document_type_option = "documents.type_option as document_type_option";
     public function __construct()
     {
+        $this->id = "accounts.id";
         $this->document_id = "accounts.document_id";
         $this->account_id = "accounts.account_id";
         $this->description = "accounts.description";

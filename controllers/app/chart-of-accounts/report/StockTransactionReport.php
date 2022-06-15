@@ -281,6 +281,7 @@ class StockTransactionReport
 
 
                             array_multisort(array_column($filter_data, 'time'), SORT_ASC, $filter_data);
+                            array_multisort(array_column($filter_data, 'id'), SORT_ASC, $filter_data);
                             foreach ($filter_data as $index => $item){
                                 $filter_data[$index]['amount'] = $this->assistant->number->amount($item['amount']);
                                 $document_type = $array_instance->query_in_array($document_types,array('id' => $item['document_type']));

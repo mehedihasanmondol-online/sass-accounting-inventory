@@ -206,7 +206,7 @@
 
                             <td class="uk-text-right">
 
-                                {{line_total}}
+                                {{readable_number line_total 1}}
                             </td>
                         </tr>
 
@@ -300,7 +300,7 @@
                                     {{#ifCond document_type_option '==' 43}}Finish goods{{/ifCond}}
 
                                     total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{currency}}</td>
+                                <td class="uk-text-right">{{readable_number grand_total 1}} {{currency}}</td>
                             </tr>
 
                         </table>

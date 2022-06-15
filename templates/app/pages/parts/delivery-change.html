@@ -134,8 +134,8 @@
                             {{unit_name}}
                             {{/if}}
                         </td>
-                        <td>{{rate}} </td>
-                        <td class="uk-text-right">{{line_total}} </td>
+                        <td>{{readable_number rate 1}} </td>
+                        <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
 
                     {{/each}}
@@ -179,8 +179,8 @@
                             {{unit_name}}
                             {{/if}}
                         </td>
-                        <td>{{rate}} </td>
-                        <td class="uk-text-right">{{line_total}} </td>
+                        <td>{{readable_number rate 1}} </td>
+                        <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
 
                     {{/each}}
@@ -231,16 +231,16 @@
                 <table class="uk-table">
                     <tr>
                         <td>Change in total:</td>
-                        <td class="uk-text-right">{{change_in_total}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number change_in_total 1}} {{currency}}</td>
                     </tr>
                     <tr>
                         <td>Change out total:</td>
-                        <td class="uk-text-right">{{change_out_total}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number change_out_total 1}} {{currency}}</td>
                     </tr>
 
                     <tr>
                         <td>Grand Total:</td>
-                        <td class="uk-text-right">{{grand_total}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number grand_total 1}} {{currency}}</td>
                     </tr>
 
 
@@ -253,11 +253,11 @@
 
                     <tr>
                         <th>Net payable amount</th>
-                        <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{currency}}</td>
+                        <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{currency}}</td>
                     </tr>
                     <tr>
                         <td>Balance due</td>
-                        <td class="uk-text-right ">{{payment_amount}} {{currency}}</td>
+                        <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>
                     </tr>
                 </table>
 

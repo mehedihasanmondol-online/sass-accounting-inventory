@@ -345,10 +345,12 @@
                             <th class="">QTY</th>
                             {{/ifCond}}
 
-                            {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
-                            {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                            <th class="">Vat</th>
-                            {{/ifCond}}
+                            {{#ifCond document_type '==' '1'}}
+                                {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                                {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                                <th class="">Vat</th>
+                                {{/ifCond}}
+                                {{/ifCond}}
                             {{/ifCond}}
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <th class="">Commission</th>
@@ -377,7 +379,7 @@
 
 
                             <td>{{brand}} </td>
-                            <td>{{rate}} </td>
+                            <td>{{readable_number rate 1}} </td>
                             {{#ifCond ../document_type '==' '1'}}
                             <td>{{quantity}}
                                 {{#ifCond selected_unit_bonus_quantity '>' '0'}}
@@ -391,10 +393,12 @@
                             <td>{{quantity}} {{unit_name}}</td>
                             {{/ifCond}}
 
-                            {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
-                            {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                            <td>{{flat_vat}}</td>
-                            {{/ifCond}}
+                            {{#ifCond ../document_type '==' '1'}}
+                                {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
+                                {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                                <td>{{readable_number flat_vat 1}}</td>
+                                {{/ifCond}}
+                                {{/ifCond}}
                             {{/ifCond}}
 
                             {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
@@ -403,10 +407,10 @@
                             <td class="uk-text-right">
                                 {{#ifCond bonus_quantity '===' '0'}}
                                     {{#ifCond bonus_amount '>' 0}}
-                                            ({{bonus_amount}})
+                                            ({{readable_number bonus_amount 1}})
                                     {{/ifCond}}
                                 {{/ifCond}}
-                                {{grand_line_total}}
+                                {{readable_number grand_line_total 1}}
                             </td>
                         </tr>
                         {{#if ../customization}}
@@ -612,35 +616,35 @@
                         <table class="uk-table">
                             <tr>
                                 <td>Item value:</td>
-                                <td class="uk-text-right">{{actual_total_price}}
+                                <td class="uk-text-right">{{readable_number actual_total_price 1}}
                                     {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
                                 </td>
                             </tr>
                             {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
-                                <td class="uk-text-right">{{total_vat}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_vat 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond total_labor_cost '>' 0}}
                             <tr>
                                 <td>Labor cost:</td>
-                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_labor_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond  total_transport_cost '>' 0}}
                             <tr>
                                 <td>Transport cost:</td>
-                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
                                 <td>Commission:</td>
-                                <td class="uk-text-right">{{total_commission}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_commission 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -649,34 +653,34 @@
                             {{#ifCond bonus_total '>' 0}}
                             <tr>
                                 <td>Promotional discount:</td>
-                                <td class="uk-text-right">{{bonus_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number bonus_total 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             <tr>
                                 <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number grand_total 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{#ifCond flat_discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{flat_discount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number flat_discount 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
                                 <td>Rounding:</td>
-                                <td class="uk-text-right">{{round_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number round_amount 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
-                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             <tr>
                                 <td>Balance due</td>
-                                <td class="uk-text-right ">{{payment_amount}} {{currency}}</td>
+                                <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>
                             </tr>
 
                         </table>

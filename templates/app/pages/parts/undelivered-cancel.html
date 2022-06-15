@@ -118,7 +118,7 @@
                             <th>Brand</th>
                             <th class="">Rate</th>
                             <th class="">Quantity</th>
-                            <th class="">Total</th>
+                            <th class="uk-text-right">Total</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -141,14 +141,14 @@
                         {{/if}}
                         <td>{{brand}}</td>
 
-                        <td>{{rate}}</td>
+                        <td>{{readable_number rate 1}}</td>
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size}}
                             {{else}}
                             {{unit_name}}
                             {{/if}}
                         </td>
-                        <td>{{line_total}}</td>
+                        <td class="uk-text-right">{{readable_number line_total 1}}</td>
 
                     </tr>
                     {{/each}}
@@ -181,7 +181,7 @@
                 <table class="uk-table">
                     <tr>
                         <td>Total:</td>
-                        <td class="uk-text-right">{{total_amount}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number total_amount 1}} {{currency}}</td>
                     </tr>
 
                     <!--{{#ifCond round_amount '>' 0}}-->

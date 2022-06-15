@@ -149,8 +149,8 @@
                             {{unit_name}}
                             {{/if}}
                         </td>
-                        <td>{{rate}} </td>
-                        <td class="uk-text-right">{{line_total}} </td>
+                        <td>{{readable_number rate 1}} </td>
+                        <td class="uk-text-right">{{readable_number line_total 1}} </td>
                     </tr>
 
                     {{/each}}
@@ -200,7 +200,7 @@
                 <table class="uk-table">
                     <tr>
                         <td>Total:</td>
-                        <td class="uk-text-right">{{grand_total}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number grand_total 1}} {{currency}}</td>
                     </tr>
                     {{#ifCond total_policy_reduce '>' 0}}
                     <tr>
@@ -209,7 +209,7 @@
                     </tr>
                     <tr>
                         <td>Total policy reduce:</td>
-                        <td class="uk-text-right">{{total_policy_reduce}} {{currency}}</td>
+                        <td class="uk-text-right">{{readable_number total_policy_reduce 1}} {{currency}}</td>
                     </tr>
                     {{/ifCond}}
 
@@ -222,11 +222,11 @@
 
                     <tr>
                         <th>Net payable amount</th>
-                        <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{currency}}</td>
+                        <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{currency}}</td>
                     </tr>
                     <tr>
                         <td>Balance due</td>
-                        <td class="uk-text-right ">{{payment_amount}} {{currency}}</td>
+                        <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>
                     </tr>
                 </table>
 
