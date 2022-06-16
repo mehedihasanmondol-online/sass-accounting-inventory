@@ -72,7 +72,7 @@
                                                 <label for="user_edit_patient" class="inline-label">Patient</label>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                        <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement" ng-if="doctor_and_patient">
                                             <div class="uk-grid" data-uk-grid-margin="">
                                                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
                                                     <select class="age-selectize" name="birth_date" data-default-value="((user.birth_date))">

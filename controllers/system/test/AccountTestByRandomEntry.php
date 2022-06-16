@@ -16,18 +16,24 @@ class AccountTestByRandomEntry
     }
 
     public function get_branches(){
-        return $this->assistant->crud->retriever("branches","branch_id","",array(),true);
+        return $this->assistant->crud->retriever("branches","branch_id","where active = :active",array(
+            ":active" => 1
+        ),true);
     }
 
     public function get_customers(){
-        return $this->assistant->crud->retriever("customers","user_id","",array(),true);
+        return $this->assistant->crud->retriever("customers","user_id","where active = :active",array(
+            ":active" => 1
+        ),true);
     }
 
     public function branch_items($branch_id){
         return $this->assistant->crud->retriever("branch_items","branch_item_id,default_unit_id","
         left join items on items.item_id = branch_items.item_id 
-        where branch_id = :branch_id ",array(
-            ":branch_id" => $branch_id
+        where branch_id = :branch_id and items.active = :active  and branch_items.active = :b_active ",array(
+            ":branch_id" => $branch_id,
+            ":active" => 1,
+            ":b_active" => 1,
         ),true);
     }
     public function first_device(){
@@ -66,38 +72,21 @@ class AccountTestByRandomEntry
                     $_REQUEST['quantity'] = array();
                     $_REQUEST['item_unit'] = array();
                     $branch_items = $this->branch_items($branch['branch_id']);
-//                    $total_items = count($branch_items);
-//
-//
-//                    $max_item = 5;
-//                    if ($total_items >= $max_item){
-//
-//                    }
-//                    else{
-//                        $max_item = $total_items;
-//                    }
-//
-//                    $i = 0;
-//                    while ( true){
-//                        $branch_item = $branch_items[rand(0,$total_items - 1)];
-//                        $_REQUEST['branch_item_id'][] = $branch_item['branch_item_id'];
-//                        $_REQUEST['rate'][] = rand(1000,99999);
-//                        $_REQUEST['quantity'][] = rand(1,1000);
-//                        $_REQUEST['item_unit'][] = $branch_item['default_unit_id'];
-//                        if ($i >=$max_item){
-//                            break;
-//                        }
-//                        $i++;
-//
-//                    }
 
+                    $start_time = $this->assistant->time->current_time_stamp();
+                    $entry_item_amount = 20;
 
+                    $inserted = 0;
                     foreach ( $branch_items as $branch_item){
                         $_REQUEST['branch_item_id'][] = $branch_item['branch_item_id'];
                         $_REQUEST['rate'][] = rand(1000,99999);
                         $_REQUEST['quantity'][] = rand(1,1000);
                         $_REQUEST['item_unit'][] = $branch_item['default_unit_id'];
 
+                        if ($inserted >= $entry_item_amount){
+                            break;
+                        }
+                        $inserted++;
 
                     }
 
@@ -125,6 +114,7 @@ class AccountTestByRandomEntry
                             $total_invoice++;
                         }
                         echo "total invoice added: $total_invoice \n";
+                        echo "Time per invoice: ".$this->assistant->time->date_difference($start_time,$this->assistant->time->current_time_stamp())."\n";
                     }
 
 
