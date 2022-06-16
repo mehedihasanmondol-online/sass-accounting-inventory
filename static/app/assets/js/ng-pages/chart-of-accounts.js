@@ -331,6 +331,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                     $scope.bank_type_initiate = function(){
                         Models.custom_selectize(".bank-type-selectize",{
+                            dropDownAnimation:false,
                             onInitialize:function () {
                                 let instance = this;
                                 Models.get_bank_cash_types($http,$rootScope,function (types) {

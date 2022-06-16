@@ -60,6 +60,10 @@ class AccountsManager
         if ($this->settings->form_issue_date_is_current_date and isset($_REQUEST['issue_date'])){
             $this->time = $_REQUEST['issue_date']." ".date("H:i:s");
         }
+        else if (isset($_REQUEST['issue_date']) and isset($_REQUEST['test_entry'])){
+            $this->time = $_REQUEST['issue_date']." ".date("H:i:s");
+        }
+
 
 
         if ($time){
@@ -863,6 +867,13 @@ class AccountsManager
                                         $accounts_last_update_instance->additional_service_id = $additional_service_id;
                                         $accounts_last_update_instance->connector_id = $connector_id;
 
+
+                                        $accounts_last_update_instance->update_properties($account_id, $branch_id, $user_id,$branch_item_id, $additional_service_id,$connector_id);
+
+                                        if (!$accounts_last_update_instance->assigned) {
+                                            $accounts_last_update_instance->add();
+                                        }
+
                                         $balance = $this->assistant->number->amount($balance, 2);
                                         $total_credit = $this->assistant->number->amount($total_credit, 2);
                                         $total_debit = $this->assistant->number->amount($total_debit, 2);
@@ -1146,7 +1157,7 @@ class AccountsManager
             }
 
 
-            $this->assign_accounts_last_updates();
+//            $this->assign_accounts_last_updates();
             $this->change_accounts_last_updates();
             $this->insert_accounts_ending_balances();
 

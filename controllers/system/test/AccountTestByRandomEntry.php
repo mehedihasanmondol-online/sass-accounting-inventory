@@ -74,7 +74,8 @@ class AccountTestByRandomEntry
                     $branch_items = $this->branch_items($branch['branch_id']);
 
                     $start_time = $this->assistant->time->current_time_stamp();
-                    $entry_item_amount = 20;
+//                    $entry_item_amount = 20;
+                    $entry_item_amount = rand(1,count($branch_items));
 
                     $inserted = 0;
                     foreach ( $branch_items as $branch_item){
@@ -97,11 +98,13 @@ class AccountTestByRandomEntry
                         $_REQUEST['type_option'] = 'sale';
                         $_REQUEST['note'] = 'From test';
                         $_REQUEST['discount'] = 10;
+                        $_REQUEST['discount_type'] = 'flat';
                         $_REQUEST['due_day'] = 2;
                         $_REQUEST['transport_cost'] = 15;
                         $_REQUEST['labor_cost'] = 3;
                         $_REQUEST['receiver_id'] = $customer['user_id'];
                         $_REQUEST['issue_date'] = $start_date;
+                        $_REQUEST['test_entry'] = true;
                         $_REQUEST['sale_person'] = $this->assistant->client->logged_user_id();
                         $sale_instance = new Sale($this->assistant->crud->connection);
 
