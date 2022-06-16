@@ -89,15 +89,13 @@
                                             <div class="uk-grid "  data-uk-grid-margin>
 
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="company">Company name</label>
+                                                    <label for="company">Name</label>
                                                     <input class="md-input" type="text" name="company_name" id="company" >
                                                 </div>
-                                                {{#ifCond document_type '==' '1'}}
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="bangla_company">Company name (Bangla)</label>
-                                                    <input class="md-input" type="text" name="bangla_company_name" id="bangla_company" >
+                                                    <label for="mobile">Mobile</label>
+                                                    <input class="md-input" type="tel" name="mobile" id="mobile" >
                                                 </div>
-                                                {{/ifCond}}
 
                                                 <div class="uk-width-medium-1-1 parsley-row">
                                                     <label>Contact person</label>
@@ -105,52 +103,50 @@
                                                 </div>
 
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="mobile">Mobile</label>
-                                                    <input class="md-input" type="tel" name="mobile" id="mobile" >
-                                                </div>
-                                                {{#ifCond document_type '==' '1'}}
-                                                <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
-                                                        <select name="area" >
-                                                            <option value="">Location</option>
-                                                        </select>
-                                                        <span class="uk-input-group-addon">
-                                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                {{/ifCond}}
-                                                <div class="uk-width-medium-1-1">
                                                     <label>Address</label>
                                                     <input type="text" class="md-input" name="address_line_1">
                                                 </div>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Address in english</label>
-                                                    <input type="text" class="md-input" name="english_address">
-                                                </div>
 
-                                                {{#ifCond document_type '==' '1'}}
-                                                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sales person">
-                                                    <select class="sales-person-selectize" name="sales_person">
-                                                        <option value="">Sales person</option>
-                                                    </select>
-                                                </div>
-                                                {{/ifCond}}
+                                                {{#ifCond user_type '==' 'customer'}}
+                                                {{#if doctor_and_patient}}
 
-                                                {{#ifCond document_type '==' 'bill'}}
-                                                <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Supplier type">
-                                                        <select name="ware_house_type" >
-                                                            <option value="">Supplier type</option>
-                                                        </select>
-                                                        <span class="uk-input-group-addon">
-                                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                                        </span>
+                                                <div class="uk-width-medium-1-2" >
+                                                    <div class="uk-form-row">
+                                                        <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
+                                                        <label for="user_edit_patient" class="inline-label">Patient</label>
                                                     </div>
                                                 </div>
+
+                                                <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
+                                                            <select class="age-selectize" name="birth_date" >
+                                                                <option value="">Age</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Gender" >
+                                                            <select class="gender-selectize" name="gender" >
+                                                                <option value="">Gender</option>
+                                                                <option>Male</option>
+                                                                <option>Female</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Doctor" >
+                                                            <select class="doctor-selectize" name="doctor" >
+                                                                <option value="">Doctor</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Chamber">
+                                                            <select class="doctor-institute-selectize" name="doctor_institute" >
+                                                                <option value="">Chamber</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {{/if}}
                                                 {{/ifCond}}
+
 
                                             </div>
                                         </div>

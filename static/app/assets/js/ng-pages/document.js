@@ -2497,9 +2497,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
                                     };
 
-                                    if (document.querySelector('#user_edit_patient').checked) {
-                                        other.data.patient = 1;
+                                    if ($('#user_edit_patient').length){
+                                        if (document.querySelector('#user_edit_patient').checked) {
+                                            other.data.patient = 1;
+                                        }
                                     }
+
 
                                     if (sales_person.length){
                                         other.data.sales_person = sales_person.val();
@@ -2531,11 +2534,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                     bangla_company_name_field.val("");
                                                     user_form.addClass("uk-hidden");
 
-                                                    if (document.querySelector('#user_edit_patient').checked) {
-                                                        Models.get_selectize_instance(doctor_field).setValue('');
-                                                        Models.get_selectize_instance(doctor_institute_field).setValue('');
-                                                        Models.get_selectize_instance(gender_field).setValue('');
-                                                        Models.get_selectize_instance(birth_date_field).setValue('');
+                                                    if ($('#user_edit_patient').length) {
+                                                        if (document.querySelector('#user_edit_patient').checked) {
+                                                            Models.get_selectize_instance(doctor_field).setValue('');
+                                                            Models.get_selectize_instance(doctor_institute_field).setValue('');
+                                                            Models.get_selectize_instance(gender_field).setValue('');
+                                                            Models.get_selectize_instance(birth_date_field).setValue('');
+                                                        }
                                                     }
 
                                                     let template = $(".user-template").html();

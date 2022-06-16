@@ -1342,8 +1342,9 @@
                                                 </div>
 
                                                 {{#ifCond user_type '==' 'customer'}}
+                                                {{#if doctor_and_patient}}
 
-                                                <div class="uk-width-medium-1-2" ng-if="doctor_and_patient && user_type == 'customer'">
+                                                <div class="uk-width-medium-1-2" >
                                                     <div class="uk-form-row">
                                                         <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
                                                         <label for="user_edit_patient" class="inline-label">Patient</label>
@@ -1377,6 +1378,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
+                                                {{/if}}
                                                 {{/ifCond}}
 
 

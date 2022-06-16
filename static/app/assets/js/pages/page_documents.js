@@ -259,6 +259,7 @@ altair_documents  = {
                         document_type_option: $scope.document_sub_type,
                         document_type_option_name:$scope.document_type_option_name,
                         manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                        doctor_and_patient:Models.software_setting_by_key('doctor_and_patient',$scope.root),
                     };
                     let user_type = "customer";
                     if ($scope.doc_type === "bill"){
@@ -2189,6 +2190,7 @@ altair_documents  = {
             document_data.adjustment_discount = Number(document_data.adjustment_discount);
             document_data.currency = $scope.root.currency;
             document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
+            document_data.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$scope.root);
             let $document_form_template = $('#document_edit_form_template');
             if (param_edit_form){
                 $document_form_template = param_edit_form;
