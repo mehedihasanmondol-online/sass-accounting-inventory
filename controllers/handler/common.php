@@ -1176,7 +1176,7 @@ class common extends db
 
                     }
 
-                    echo "<pre>".$update_query;
+//                    echo "<pre>".$update_query;
                     if ($update_query){
                         try{
                             $old_connection->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING );
