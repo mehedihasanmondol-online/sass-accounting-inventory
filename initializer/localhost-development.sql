@@ -3,7 +3,7 @@
 -- Host: localhost	Database: accounting_inventory
 -- ------------------------------------------------------
 -- Server version 	5.5.5-10.1.33-MariaDB
--- Date: Thu, 16 Jun 2022 18:03:52 +0600
+-- Date: Sat, 18 Jun 2022 15:21:10 +0600
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -82,7 +82,7 @@ CREATE TABLE `accounts` (
   KEY `user_id` (`user_id`) USING BTREE,
   KEY `account_id` (`account_id`) USING BTREE,
   KEY `service_id` (`service_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1309 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=1285 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -157,7 +157,7 @@ CREATE TABLE `accounts_ending_balances` (
   `total_cash_equivalent_balance_debit` decimal(25,10) NOT NULL,
   `total_cash_balance_debit` decimal(25,10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `multi_column_index` (`user_id`,`service_id`,`additional_service_id`,`account_id`,`time`,`branch_id`,`connector_id`)
+  KEY `multi_column_index` (`branch_id`,`account_id`,`user_id`,`service_id`,`additional_service_id`,`connector_id`,`time`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6649 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -277,7 +277,7 @@ CREATE TABLE `accounts_last_updates` (
   `total_cash_equivalent_balance_debit` decimal(25,10) NOT NULL,
   `total_cash_balance_debit` decimal(25,10) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `multi_column_index` (`account_id`,`branch_id`,`user_id`,`service_id`,`additional_service_id`,`connector_id`)
+  KEY `multi_column_index` (`branch_id`,`account_id`,`user_id`,`service_id`,`additional_service_id`,`connector_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1489 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -1973,7 +1973,7 @@ CREATE TABLE `documents` (
   KEY `time` (`time`),
   KEY `member_id` (`member_id`),
   KEY `receiver_id` (`receiver_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2437,7 +2437,7 @@ CREATE TABLE `invoice_sale_items` (
   KEY `branch_item_id` (`branch_item_id`) USING BTREE,
   KEY `branch_item_size_id` (`branch_item_size_id`),
   KEY `branch_item_inventory_type_id` (`branch_item_inventory_type_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=196 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=193 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2590,7 +2590,7 @@ CREATE TABLE `invoice_sales` (
   KEY `sales_coordinator` (`sales_coordinator`),
   KEY `memo_number` (`memo_number`),
   KEY `document_id` (`document_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -4979,7 +4979,7 @@ CREATE TABLE `user_sales_records` (
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`),
   KEY `document_id` (`document_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -5043,4 +5043,4 @@ COMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on: Thu, 16 Jun 2022 18:03:55 +0600
+-- Dump completed on: Sat, 18 Jun 2022 15:21:13 +0600
