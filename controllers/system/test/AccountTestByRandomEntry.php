@@ -74,11 +74,11 @@ class AccountTestByRandomEntry
                     $branch_items = $this->branch_items($branch['branch_id']);
 
                     $start_time = $this->assistant->time->current_time_stamp();
-                    $entry_item_amount = 20;
-//                    $entry_item_amount = rand(1,count($branch_items));
-
+                    $entry_item_amount = 10;
                     $inserted = 0;
-                    foreach ( $branch_items as $branch_item){
+                    while(true){
+                        $current_index = rand(1,count($branch_items ) - 1);
+                        $branch_item = $branch_items[$current_index];
                         $_REQUEST['branch_item_id'][] = $branch_item['branch_item_id'];
                         $_REQUEST['rate'][] = rand(1000,99999);
                         $_REQUEST['quantity'][] = rand(1,1000);
