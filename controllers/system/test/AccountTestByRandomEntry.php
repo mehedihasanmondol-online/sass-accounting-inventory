@@ -74,8 +74,8 @@ class AccountTestByRandomEntry
                     $branch_items = $this->branch_items($branch['branch_id']);
 
                     $start_time = $this->assistant->time->current_time_stamp();
-//                    $entry_item_amount = 20;
-                    $entry_item_amount = rand(1,count($branch_items));
+                    $entry_item_amount = 20;
+//                    $entry_item_amount = rand(1,count($branch_items));
 
                     $inserted = 0;
                     foreach ( $branch_items as $branch_item){

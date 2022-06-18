@@ -111,7 +111,7 @@ app.register.controller("document_elements_in_accounts",['$scope','$http','$root
                                            $timeout(function () {
                                                $scope.block_render(that);
                                            },1000);
-                                           
+
                                        });
 
 
