@@ -700,7 +700,7 @@ class AccountsManager
                 $registry['document_element_id'],
                 $registry['user_id'],$registry['service_id'],
                 $registry['amount'],
-                "Cost of goods sold price ".$registry['description'],
+                "Reverse Cost of goods sold price ".$registry['description'],
                 $registry['additional_service_id'],$registry['connector_id'],
                 $registry['subjective_amount'],
                 $registry['secondary_alternate_account_id'],

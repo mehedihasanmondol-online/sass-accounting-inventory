@@ -134,24 +134,45 @@ class AccountsRecalculation
 //                                    echo "Business type: ".$type." running \n ";
                                     $element_transactions = $document_element_transaction_instance->get_transactions_for_recalculate($item['document_id'],$type,$item['time']);
                                     $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-                                    $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],false,$item['time']);
-                                    foreach ($element_transactions as $element_transaction){
-                                        $accounts_manager->add_registry($element_transaction['document_element_id'],
-                                            $element_transaction['user_id'],
-                                            $element_transaction['service_id'],
-                                            $this->assistant->number->amount($element_transaction['amount']),
-                                            "".$element_transaction['description'],
-                                            $element_transaction['additional_service_id'],
-                                            $element_transaction['connector_id'],
-                                            $element_transaction['subjective_amount'],
-                                            $element_transaction['secondary_alternate_account_id'],
-                                            $element_transaction['tag']);
+                                    foreach (array("positive","negative") as $operator){
+                                        $executable_transactions = array();
+                                        $cogs_generate_switch = true;
+                                        if ($operator == "positive"){
+                                            $executable_transactions = $array_instance->query_in_array($element_transactions,array(
+                                                "amount" => 0
+                                            ),true,">");
+
+                                        }
+                                        else{
+                                            $cogs_generate_switch = false;
+                                            $executable_transactions = $array_instance->query_in_array($element_transactions,array(
+                                                "amount" => 0
+                                            ),true,"<");
+
+                                        }
+
+                                        $accounts_manager = new AccountsManager($this->assistant->crud->connection,$item['document_id'],$business_type_id,$item['branch_id'],$item['document_type_option_id'],false,$item['time'],$cogs_generate_switch);
+                                        foreach ($executable_transactions as $element_transaction){
+                                            $accounts_manager->add_registry($element_transaction['document_element_id'],
+                                                $element_transaction['user_id'],
+                                                $element_transaction['service_id'],
+                                                $this->assistant->number->amount($element_transaction['amount']),
+                                                "".$element_transaction['description'],
+                                                $element_transaction['additional_service_id'],
+                                                $element_transaction['connector_id'],
+                                                $element_transaction['subjective_amount'],
+                                                $element_transaction['secondary_alternate_account_id'],
+                                                $element_transaction['tag']);
+                                        }
+
+                                        $generate = $accounts_manager->execute();
+                                        if (!$generate->status){
+                                            $debugger->merge_issues_from_other($generate);
+                                        }
+
+
                                     }
 
-                                    $generate = $accounts_manager->execute();
-                                    if (!$generate->status){
-                                        $debugger->merge_issues_from_other($generate);
-                                    }
 //                                    echo "Business type: ".$type." accounts generate done \n ";
 
                                 }
