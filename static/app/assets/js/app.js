@@ -1336,8 +1336,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
         if (leave_confirm){
             if (!confirm("The draft dosen't save yet, save draft.")) {
-                $rootScope.redirectable_url = $location.path();
-                $event.preventDefault();
+                // $rootScope.redirectable_url = $location.path();
+                // $event.preventDefault();
             }
             else{
                 $rootScope.redirectable_url = $location.path();
