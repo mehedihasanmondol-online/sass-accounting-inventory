@@ -605,6 +605,27 @@ class RawToFinishGoods
 
 
 
+        foreach ($this->material_items as $item){
+            $advance_sources = array();
+            // item stock account entry
+            $description = $item['name'];
+            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                $advance_sources[] = $item['combined_stock_id'];
+                $description .= ' - '.$item['size'];
+                $description .= " - ".$item['inventory_type'];
+            }
+            elseif ($this->settings->item_additional_fields['size']){
+                $advance_sources[] = $item['branch_item_size_id'];
+                $description .= ' - '.$item['size'];
+            }
+
+            elseif ($this->manufacture){
+                $advance_sources[] = $item['branch_item_inventory_type_id'];
+                $description .= " - ".$item['inventory_type'];
+            }
+
+            $accounts_manager_instance->add_registry($material_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+        }
 
         foreach ($this->new_items as $item){
             $advance_sources = array();
@@ -628,27 +649,7 @@ class RawToFinishGoods
             $accounts_manager_instance->add_registry($new_goods_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
         }
 
-        foreach ($this->material_items as $item){
-            $advance_sources = array();
-            // item stock account entry
-            $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
-                $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
-            }
-            elseif ($this->settings->item_additional_fields['size']){
-                $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
-            }
 
-            elseif ($this->manufacture){
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
-            }
-
-            $accounts_manager_instance->add_registry($material_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
-        }
 
 
         return $accounts_manager_instance->execute();

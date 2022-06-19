@@ -34,7 +34,7 @@ class AccountsDeleteAdjustment
                 "business_category_type" => $type
             ),true);
             $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
-            $accounts_manager = new AccountsManager($this->assistant->crud->connection,$this->document_id,$business_type_id,$this->branch_id,$this->document_type_option_id);
+            $accounts_manager = new AccountsManager($this->assistant->crud->connection,$this->document_id,$business_type_id,$this->branch_id,$this->document_type_option_id,true,null,false);
             foreach ($transactions as $transaction){
                 $accounts_manager->add_registry($transaction['document_element_id'],
                     $transaction['user_id'],$transaction['service_id'],

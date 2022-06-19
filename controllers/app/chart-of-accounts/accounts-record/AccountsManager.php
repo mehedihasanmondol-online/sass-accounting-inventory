@@ -10,6 +10,7 @@ class AccountsManager
 {
     public $assistant;
     public $registries = array();
+    public $anti_cogs_registries = array();
 
     public $business_type_id = "";
     public $document_type_option_id = "";
@@ -247,6 +248,11 @@ class AccountsManager
                             }
                             else{
                                 $stock_create = true;
+                                $this->anti_cogs_registries[] = array_merge($registry,array(
+                                    "amount" => $registry['subjective_amount'] * $registry['amount'],
+                                    "subjective_amount" => 0,
+                                    "document_element_id" => $this->cogs_document_element_id(),
+                                ));
                             }
 
                         }
@@ -503,6 +509,42 @@ class AccountsManager
         return $debugger;
     }
 
+    public function cogs_document_element_id(){
+        $document_element_id = 0;
+
+        if ($this->document_type_option_id == 7){
+            $document_element_id = 71;
+        }
+        elseif ($this->document_type_option_id == 8){
+            $document_element_id = 72;
+        }
+        elseif ($this->document_type_option_id == 10){
+            $document_element_id = 70;
+
+        }
+        elseif ($this->document_type_option_id == 3){
+            $document_element_id = 73;
+        }
+        elseif ($this->document_type_option_id == 4){
+            $document_element_id = 74;
+        }
+        elseif ($this->document_type_option_id == 13){
+            $document_element_id = 75;
+        }
+        elseif ($this->document_type_option_id == 14){//raw to finish
+            $document_element_id = 50;
+        }
+        elseif ($this->document_type_option_id == 40){//raw to pipeline
+            $document_element_id = 106;
+        }
+        elseif ($this->document_type_option_id == 41){// pipeline to finish
+            $document_element_id = 112;
+        }
+        elseif ($this->document_type_option_id == 43){// refurbish to finish
+            $document_element_id = 117;
+        }
+        return $document_element_id;
+    }
     public function cogs_accounts_entry(){
         $debugger = new Debugger();
         $id_information_instance = new IdInformation();
@@ -514,43 +556,7 @@ class AccountsManager
 
             $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id,false,$this->time);
 
-            $document_element_id = 0;
-
-            if ($this->document_type_option_id == 7){
-                $document_element_id = 71;
-            }
-            elseif ($this->document_type_option_id == 8){
-                $document_element_id = 72;
-            }
-            elseif ($this->document_type_option_id == 10){
-                $document_element_id = 70;
-
-            }
-            elseif ($this->document_type_option_id == 3){
-                $document_element_id = 73;
-            }
-            elseif ($this->document_type_option_id == 4){
-                $document_element_id = 74;
-            }
-            elseif ($this->document_type_option_id == 13){
-                $document_element_id = 75;
-            }
-            elseif ($this->document_type_option_id == 14){//raw to finish
-                $document_element_id = 50;
-            }
-            elseif ($this->document_type_option_id == 40){//raw to pipeline
-                $document_element_id = 106;
-            }
-            elseif ($this->document_type_option_id == 41){// pipeline to finish
-                $document_element_id = 112;
-            }
-            elseif ($this->document_type_option_id == 43){// refurbish to finish
-                $document_element_id = 117;
-            }
-
-
-
-
+            $document_element_id = $this->cogs_document_element_id();
 
             $id_information = new IdInformation();
 
@@ -684,7 +690,36 @@ class AccountsManager
         }
         return $debugger;
     }
+    
+    public function reverse_cogs(){
+        $debugger = new Debugger();
 
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$this->settings->business_type_id,$this->branch_id,$this->document_type_option_id,false,$this->time);
+        foreach ($this->anti_cogs_registries as $registry){
+            $accounts_manager_instance->add_registry(
+                $registry['document_element_id'],
+                $registry['user_id'],$registry['service_id'],
+                $registry['amount'],
+                "Cost of goods sold price ".$registry['description'],
+                $registry['additional_service_id'],$registry['connector_id'],
+                $registry['subjective_amount'],
+                $registry['secondary_alternate_account_id'],
+                $registry['tag']
+            );
+
+        }
+
+        $response = $accounts_manager_instance->execute();
+        if (!$response->status){
+            $debugger->merge_issues_from_other($response);
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+    
     public function insert_accounts(){
         $accounts_instance = new Accounts($this->assistant->crud->connection);
         foreach ($this->accounts_entries as $entry){
@@ -932,13 +967,22 @@ class AccountsManager
             $this->insert_accounts_ending_balances();
 
             if ($this->business_type_id == $this->settings->stock_business_type_id){
-                $cogs_result = $this->cogs_accounts_entry();
-                if (!$cogs_result->status){
-                    $debugger->merge_issues_from_other($cogs_result);
+                if ($this->cogs_generate){
+                    $cogs_result = $this->cogs_accounts_entry();
+                    if (!$cogs_result->status){
+                        $debugger->merge_issues_from_other($cogs_result);
+                    }
                 }
+
                 $check = $this->pending_stock_adjustment_checker();
                 if (!$check->status){
                     $debugger->merge_issues_from_other($check);
+                }
+                if ($this->anti_cogs_registries){
+                    $reverse_cogs = $this->reverse_cogs();
+                    if (!$reverse_cogs->status){
+                        $debugger->merge_issues_from_other($reverse_cogs);
+                    }
                 }
             }
 
