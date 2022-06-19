@@ -52,6 +52,12 @@ class PurchaseDraftView extends PurchaseDraft {
         $this->total_labor_cost = "bill_draft_purchases.total_labor_cost";
         $this->total_transport_cost = "bill_draft_purchases.total_transport_cost";
         $this->due_day = "bill_draft_purchases.due_day";
+        $this->lc_date = "bill_draft_purchases.lc_date";
+        $this->lc_number = "bill_draft_purchases.lc_number";
+        $this->ind_date = "bill_draft_purchases.ind_date";
+        $this->ind_number = "bill_draft_purchases.ind_number";
+        $this->exchange_rate = "bill_draft_purchases.exchange_rate";
+        $this->exchange_currency = "bill_draft_purchases.exchange_currency";
     }
 }
 

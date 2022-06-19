@@ -275,7 +275,7 @@
         }
 
         function edit_cash_sale_draft(){
-            $request_instance = new SaleDraft();
+            $request_instance = new SaleDraftEdit();
             return $request_instance->edit()->conclusion();
         }
         function edit_purchase_draft(){

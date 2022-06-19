@@ -2350,9 +2350,29 @@ altair_documents  = {
 
                         }
 
+
                         else if($scope.document_sub_type === "stock-in-draft"){
                             altair_documents.requisition_form_requirement($scope,$http,true);
                         }
+
+                        if ($scope.doc_type === 'bill' && ($scope.document_sub_type === 'purchase' || $scope.document_sub_type === 'draft'  )){
+
+                            $('#lc').on('ifChecked', function(event){
+                                $(".lc-field").removeClass("uk-hidden");
+                                altair_uikit.reinitialize_grid_margin();
+                            });
+                            $('#lc').on('ifUnchecked', function(event){
+                                $(".lc-field").addClass("uk-hidden");
+                                altair_uikit.reinitialize_grid_margin();
+                            });
+                            if (document_data.lc){
+                                $('#lc').iCheck('check');
+                            }
+
+
+
+                        }
+
 
                         if (!Models.fast_sale_mode()){
                             Models.init_requirement();

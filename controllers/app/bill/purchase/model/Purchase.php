@@ -32,6 +32,8 @@ trait PurchaseTrait{
     public $bank_reconciliation = "";
     public $notify_date = "";
     public $memo_number = "";
+    public $ind_number = "";
+    public $ind_date = "";
     public $lc_number = "";
     public $lc_date = "";
     public $exchange_rate = "";
@@ -78,6 +80,12 @@ class PurchaseView extends Purchase {
         $this->total_labor_cost = "bill_purchases.total_labor_cost";
         $this->total_transport_cost = "bill_purchases.total_transport_cost";
         $this->due_day = "bill_purchases.due_day";
+        $this->exchange_currency = 'bill_purchases.exchange_currency';
+        $this->exchange_rate = 'bill_purchases.exchange_rate';
+        $this->lc_date = 'bill_purchases.lc_date';
+        $this->lc_number = 'bill_purchases.lc_number';
+        $this->ind_number = 'bill_purchases.ind_number';
+        $this->ind_date = 'bill_purchases.ind_date';
     }
 }
 
@@ -100,10 +108,7 @@ class PurchaseDocumentView extends PurchaseView {
     public function __construct()
     {
         parent::__construct();
-        $this->exchange_currency = 'bill_purchases.exchange_currency';
-        $this->exchange_rate = 'bill_purchases.exchange_rate';
-        $this->lc_date = 'bill_purchases.lc_date';
-        $this->lc_number = 'bill_purchases.lc_number';
+
     }
 }
 
@@ -122,6 +127,8 @@ class PurchaseDocumentCustomPropertyView{
     public $return_adjustment = 0;
     public $lc_available = 0;
     public $lc_view = 0;
+    public $ind_raw_date = 0;
+    public $lc_raw_date = 0;
     public $customization = 0;
     public $date_format_issue_date = "";
     public $activities = array();

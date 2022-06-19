@@ -134,24 +134,31 @@
                 </div>
                 {{/if}}
 
-                {{#ifCond document_type '==' '2'}}
-                    {{#ifCond lc_number '!==' ''}}
-                    <div>
-                        <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
-                    </div>
-                    {{/ifCond}}
-                {{/ifCond}}
-
                 {{#if lc_available}}
+                    {{#ifCond document_type '==' '2'}}
+                        {{#ifCond lc_number '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond lc_date '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
+                        </div>
+                        {{/ifCond}}
 
-                {{#ifCond document_type '==' '2'}}
-                    {{#ifCond lc_date '!==' ''}}
-                    <div>
-                        <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
-                    </div>
+                        {{#ifCond ind_number '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">IND number:</span> {{ind_number}}
+                        </div>
+                        {{/ifCond}}
+                        {{#ifCond ind_date '!==' ''}}
+                        <div>
+                            <span class="uk-text-muted  uk-text-bold">IND date:</span> {{ind_date}}
+                        </div>
+                        {{/ifCond}}
+
                     {{/ifCond}}
-                {{/ifCond}}
-
                 {{/if}}
 
 
@@ -193,7 +200,7 @@
 
                     {{#ifCond doctor_institute_name '!==' ''}}
                     <div class="hidden-print">
-                        <span class="uk-text-muted  uk-text-bold">Chamber: </span> {{doctor_institute_name}}
+                        <span class="uk-text-muted  uk-text-bold">Hospital: </span> {{doctor_institute_name}}
                     </div>
                     {{/ifCond}}
 
@@ -1371,9 +1378,9 @@
                                                                 <option value="">Doctor</option>
                                                             </select>
                                                         </div>
-                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Chamber">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Hospital">
                                                             <select class="doctor-institute-selectize" name="doctor_institute" >
-                                                                <option value="">Chamber</option>
+                                                                <option value="">Hospital</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -1438,21 +1445,6 @@
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
 
-                {{#if software_info.doctor_and_patient}}
-                {{#ifCond document_type '==' 'invoice'}}
-                <!--<div class="uk-width-medium-5-10" data-uk-tooltip="" title="Doctor">-->
-                    <!--<select class="doctor-selectize" name="doctor">-->
-                        <!--<option value="">Doctor</option>-->
-                    <!--</select>-->
-                <!--</div>-->
-                <!--<div class="uk-width-medium-4-10">-->
-                    <!--<select class="doctor-institute-selectize" name="doctor_institute" data-uk-tooltip="" title="Chamber">-->
-                        <!--<option value="">Chamber</option>-->
-                    <!--</select>-->
-                <!--</div>-->
-                {{/ifCond}}
-
-                {{/if}}
 
                 <div class="uk-width-medium-2-10">
                     <label>
@@ -1483,30 +1475,32 @@
                     </p>
                 </div>
 
-                <div class="uk-width-medium-3-10 lc-field uk-hidden">
-                    <label>Ind number</label>
-                    <input name="ind_number" class="md-input" >
-                </div>
-                <div class="uk-width-medium-3-10 lc-field uk-hidden">
-                    <label>Ind date</label>
-                    <input name="ind_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
-                </div>
-                <div class="uk-width-medium-3-10 lc-field uk-hidden">
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>LC number</label>
                     <input name="ind_number" class="md-input" >
                 </div>
-                <div class="uk-width-medium-3-10 lc-field uk-hidden">
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>LC date</label>
                     <input name="lc_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
 
-                <div class="uk-width-medium-2-10 lc-field uk-hidden">
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>Exchange rate</label>
                     <input name="exchange_rate" class="md-input" >
                 </div>
-                <div class="uk-width-medium-2-10 lc-field uk-hidden">
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>Currency</label>
                     <input name="exchange_currency" class="md-input">
+                </div>
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>IND number</label>
+                    <input name="ind_number" class="md-input" >
+                </div>
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>IND date</label>
+                    <input name="ind_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
 
 
@@ -1626,8 +1620,9 @@
                 </div>
                 <div class="uk-width-medium-3-10">
                     <label>LC date</label>
-                    <input name="lc_date" class="md-input" value="{{lc_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                    <input name="lc_date" class="md-input" value="{{lc_raw_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
+
                 <div class="uk-width-medium-2-10">
                     <label>Exchange rate</label>
                     <input name="exchange_rate" class="md-input" value="{{exchange_rate}}">
@@ -1637,14 +1632,25 @@
                     <input name="exchange_currency" class="md-input" value="{{exchange_currency}}">
                 </div>
 
+                <div class="uk-width-medium-3-10">
+                    <label>IND number</label>
+                    <input name="ind_number" class="md-input" value="{{ind_number}}">
+                </div>
+                <div class="uk-width-medium-3-10">
+                    <label>IND date</label>
+                    <input name="ind_date" class="md-input" value="{{ind_raw_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                </div>
+
 
                 {{/ifCond}}
 
+                {{#ifCond document_type_option '==' 1}}
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">
                     <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
                         <option value="">Sale reference</option>
                     </select>
                 </div>
+                {{/ifCond}}
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
                     <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                         <option value="">Coordinator</option>
@@ -1704,7 +1710,7 @@
             {{#ifCond patient '==' '1'}}
             <div class="uk-text-small">Age: {{age}} |  Gender: {{gender}}</div>
 
-            <div class="uk-text-small">Doctor: {{doctor_name}} | Chamber: {{chamber}}</div>
+            <div class="uk-text-small">Doctor: {{doctor_name}} | Hospital: {{chamber}}</div>
 
             {{/ifCond}}
 

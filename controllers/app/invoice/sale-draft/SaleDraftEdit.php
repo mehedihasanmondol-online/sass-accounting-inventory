@@ -164,8 +164,9 @@ class SaleDraftEdit
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
-                "branch_item_size_id" => $item_sizes[$index] ?? 0,
-                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
+                "branch_item_size_id" => $item_sizes[$index] ?? '',
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "combined_stock_id" => '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -359,6 +360,10 @@ class SaleDraftEdit
     public function form_data_collection(){
         $this->duplication_remove_of_request_items();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+
+        $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
+        $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
+
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
@@ -381,6 +386,13 @@ class SaleDraftEdit
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
         $this->deliverable = 1;
+
+        if (!$this->due_day){
+            $this->due_day = 0;
+        }
+        $this->due_date = $this->assistant->time->due_date($this->issue_date,$this->due_day);
+        $this->notify_date = $this->due_date;
+
 
 
         return true;
@@ -419,8 +431,10 @@ class SaleDraftEdit
     }
     public function edit_sale_person(){
         $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+
         $sale_record_instance->user_id = $this->sale_person;
         $sale_record_instance->document_id = $this->document_id;
+        $sale_record_instance->update_properties($this->document_id);
         $sale_record_instance->update();
     }
 
@@ -474,6 +488,8 @@ class SaleDraftEdit
                 $this->remove_coordinators();
                 // save coordinators record
                 $this->save_coordinators();
+                // sale person save
+                $this->edit_sale_person();
 
                 $this->save_activity($this->document_id,"edit");
                 $debugger_instance->add_property("document_id",$this->document_id);

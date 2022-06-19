@@ -137,9 +137,9 @@
                                                                 <option value="">Doctor</option>
                                                             </select>
                                                         </div>
-                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Chamber">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Hospital">
                                                             <select class="doctor-institute-selectize" name="doctor_institute" >
-                                                                <option value="">Chamber</option>
+                                                                <option value="">Hospital</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -207,7 +207,14 @@
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-3">
-                    <label>Memo number</label>
+                    <label>
+                        {{#ifCond document_type '==' 'invoice'}}
+                        Invoice
+                        {{/ifCond}}
+                        {{#ifCond document_type '==' 'bill'}}
+                        Bill
+                        {{/ifCond}}
+                        number</label>
                     <input name="memo_number" class="md-input">
                 </div>
                 <div class="uk-width-medium-1-3">
@@ -289,11 +296,11 @@
     <form action="" class="uk-form-stacked add-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                {{#ifCond document_type '==' 'Invoice'}}
+                {{#ifCond document_type '==' '1'}}
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
 
-                {{#ifCond document_type '==' 'Bill'}}
+                {{#ifCond document_type '==' '2'}}
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Supplier/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
                 {{#if delete}}
@@ -352,10 +359,10 @@
                         <div>
                             <select class="user-selector" name="receiver_id" data-default-value="{{receiver_id}}">
                                 <option value="">
-                                    {{#ifCond document_type '==' 'Invoice'}}
+                                    {{#ifCond document_type '==' '1'}}
                                     Customer
                                     {{/ifCond}}
-                                    {{#ifCond document_type '==' 'Bill'}}
+                                    {{#ifCond document_type '==' '2'}}
                                     Supplier
                                     {{/ifCond}}
 
@@ -377,15 +384,13 @@
                                             <div class="uk-grid "  data-uk-grid-margin>
 
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="company">Company name</label>
+                                                    <label for="company">Name</label>
                                                     <input class="md-input" type="text" name="company_name" id="company" >
                                                 </div>
-                                                {{#ifCond document_type '==' 'invoice'}}
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="bangla_company">Company name (Bangla)</label>
-                                                    <input class="md-input" type="text" name="bangla_company_name" id="bangla_company" >
+                                                    <label for="mobile">Mobile</label>
+                                                    <input class="md-input" type="tel" name="mobile" id="mobile" >
                                                 </div>
-                                                {{/ifCond}}
 
                                                 <div class="uk-width-medium-1-1 parsley-row">
                                                     <label>Contact person</label>
@@ -393,52 +398,50 @@
                                                 </div>
 
                                                 <div class="uk-width-medium-1-1">
-                                                    <label for="mobile">Mobile</label>
-                                                    <input class="md-input" type="tel" name="mobile" id="mobile" >
-                                                </div>
-                                                {{#ifCond document_type '==' 'invoice'}}
-                                                <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
-                                                        <select name="area" >
-                                                            <option value="">Location</option>
-                                                        </select>
-                                                        <span class="uk-input-group-addon">
-                                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                {{/ifCond}}
-                                                <div class="uk-width-medium-1-1">
                                                     <label>Address</label>
                                                     <input type="text" class="md-input" name="address_line_1">
                                                 </div>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Address in english</label>
-                                                    <input type="text" class="md-input" name="english_address">
-                                                </div>
 
-                                                {{#ifCond document_type '==' 'invoice'}}
-                                                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sales person">
-                                                    <select class="sales-person-selectize" name="sales_person">
-                                                        <option value="">Sales person</option>
-                                                    </select>
-                                                </div>
-                                                {{/ifCond}}
+                                                {{#ifCond user_type '==' 'customer'}}
+                                                {{#if doctor_and_patient}}
 
-                                                {{#ifCond document_type '==' 'bill'}}
-                                                <div class="uk-width-medium-1-1">
-                                                    <div class="uk-input-group ware-house-type" data-uk-tooltip="" title="Supplier type">
-                                                        <select name="ware_house_type" >
-                                                            <option value="">Supplier type</option>
-                                                        </select>
-                                                        <span class="uk-input-group-addon">
-                                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete">delete_forever</i>
-                                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save">save</i>
-                                                        </span>
+                                                <div class="uk-width-medium-1-2" >
+                                                    <div class="uk-form-row">
+                                                        <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
+                                                        <label for="user_edit_patient" class="inline-label">Patient</label>
                                                     </div>
                                                 </div>
+
+                                                <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
+                                                            <select class="age-selectize" name="birth_date" >
+                                                                <option value="">Age</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Gender" >
+                                                            <select class="gender-selectize" name="gender" >
+                                                                <option value="">Gender</option>
+                                                                <option>Male</option>
+                                                                <option>Female</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Doctor" >
+                                                            <select class="doctor-selectize" name="doctor" >
+                                                                <option value="">Doctor</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Hospital">
+                                                            <select class="doctor-institute-selectize" name="doctor_institute" >
+                                                                <option value="">Hospital</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {{/if}}
                                                 {{/ifCond}}
+
 
                                             </div>
                                         </div>
@@ -556,15 +559,6 @@
                                     <input type="hidden" name="vat[]" readonly>
                                     {{/ifCond}}
 
-                                    {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
-                                    <div class="uk-width-medium-3-10">
-                                        <label>Commission</label>
-                                        <input type="text" class="md-input" name="commission[]">
-                                    </div>
-                                    {{/ifCond}}
-                                    {{#ifCond ../software_info.invoice_bill_options.commission '==' 0}}
-                                    <input type="hidden" name="commission[]">
-                                    {{/ifCond}}
 
                                     {{#ifCond ../software_info.invoice_bill_options.vat '==' 1}}
                                     <div class="uk-width-medium-2-10">
@@ -576,15 +570,6 @@
                                     <input type="hidden" name="total_vat[]" readonly/>
                                     {{/ifCond}}
 
-                                    {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
-                                    <div class="uk-width-medium-3-10">
-                                        <label>Total commission</label>
-                                        <input type="text" class="md-input" name="total_commission[]" readonly/>
-                                    </div>
-                                    {{/ifCond}}
-                                    {{#ifCond ../software_info.invoice_bill_options.commission '==' 0}}
-                                    <input type="hidden"  name="total_commission[]" readonly/>
-                                    {{/ifCond}}
 
                                     <div class="uk-width-medium-2-10">
                                         <label>Total</label>
@@ -602,31 +587,73 @@
                     <hr class="hr">
                     <div id="form_transport_services"></div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
-                        {{#ifCond software_info.invoice_bill_options.special_item '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_special_service_btn" data-uk-tooltip="" title="Add special item"><i class="material-icons md-24">add</i> </a>
-                        {{/ifCond}}
 
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
-                        {{#ifCond software_info.invoice_bill_options.transport '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_transport_btn" data-uk-tooltip="" title="Add transport"><i class="material-icons md-24">local_shipping</i></a>
-                        {{/ifCond}}
+
                     </div>
                 </div>
             </div>
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-3">
-                    <label>Memo number</label>
+                <div class="uk-width-medium-2-10">
+                    <label>
+                        {{#ifCond document_type '==' '1'}}
+                        Invoice
+                        {{/ifCond}}
+                        {{#ifCond document_type '==' '2'}}
+                        Bill
+                        {{/ifCond}}
+                        number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-3-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input" value="{{total_transport_cost}}">
                 </div>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-3-10">
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
+
+                {{#ifCond document_type '==' '2'}}
+                <div class="uk-width-medium-2-10">
+                    <p>
+                        <input type="checkbox" name="lc" id="lc" data-md-icheck />
+                        <label for="lc" class="inline-label">LC</label>
+                    </p>
+                </div>
+
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>LC number</label>
+                    <input name="ind_number" class="md-input"  value="{{ind_number}}">
+                </div>
+                <div class="uk-width-medium-1-4 lc-field uk-hidden" >
+                    <label>LC date</label>
+                    <input name="lc_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{lc_date}}">
+                </div>
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden" >
+                    <label>Exchange rate</label>
+                    <input name="exchange_rate" class="md-input"  value="{{exchange_rate}}">
+                </div>
+                <div class="uk-width-medium-1-4 lc-field uk-hidden" >
+                    <label>Currency</label>
+                    <input name="exchange_currency" class="md-input" value="{{exchange_currency}}">
+                </div>
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden" >
+                    <label>IND number</label>
+                    <input name="ind_number" class="md-input"  value="{{ind_number}}">
+                </div>
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>IND date</label>
+                    <input name="ind_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{ind_date}}">
+                </div>
+
+
+                {{/ifCond}}
+
 
 
 

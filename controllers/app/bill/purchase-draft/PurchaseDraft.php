@@ -114,6 +114,10 @@ class PurchaseDraft extends Purchase
             $draft_document->$key = $value;
         }
 
+        $draft_document->lc_date = $draft_document->lc_date == "0000-00-00" ? '' : $draft_document->lc_date;
+        $draft_document->ind_date = $draft_document->ind_date == "0000-00-00" ? '' : $draft_document->ind_date;
+
+
         $draft_document_custom_property_view = new \App\PurchaseDraft\Model\PurchaseDocumentCustomPropertyView();
         $array_instance = new ArrayAction();
         $invoice_instance = new BillType();
@@ -133,6 +137,7 @@ class PurchaseDraft extends Purchase
 
             $draft_document->total_labor_cost = $this->assistant->number->amount($draft_document->total_labor_cost,2);
             $draft_document->total_transport_cost = $this->assistant->number->amount($draft_document->total_transport_cost,2);
+            $draft_document->exchange_rate = $this->assistant->number->amount($draft_document->exchange_rate,2);
             $draft_document->discount = $this->assistant->number->amount($draft_document->discount,2);
             $draft_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
 

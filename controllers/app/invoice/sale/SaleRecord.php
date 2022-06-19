@@ -34,6 +34,8 @@ class SaleRecord
             $this->$key = $value;
         }
 
+        $this->document_id = $document_id;
+
         if ($result){
             $this->assigned = 1;
         }

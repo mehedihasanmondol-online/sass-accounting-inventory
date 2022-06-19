@@ -31,6 +31,8 @@ class Purchase
     public $settings;
     public $manufacture = 0;
     public $lc = 0;
+    public $ind_raw_date = "";
+    public $lc_raw_date = "";
 
 
     public function __construct($connection = null)
@@ -119,11 +121,9 @@ class Purchase
         }
 
         $purchase_document->exchange_rate = $this->assistant->number->amount($purchase_document->exchange_rate);
-        $purchase_document->lc_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
 
-        if ($purchase_document->lc_date){
-            $purchase_document->lc_date = $this->assistant->time->text_date_time("j M, Y ",$purchase_document->lc_date." 00:00:00");
-        }
+
+
 
 //        $this->assistant->print_array($_REQUEST);
         $lc = $_REQUEST['lc'] ?? false;
@@ -178,6 +178,20 @@ class Purchase
         $document_action_permissions = array();
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();
+
+        $purchase_document->lc_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
+        $purchase_document->ind_date = $purchase_document->ind_date == "0000-00-00" ? '' : $purchase_document->ind_date;
+        $purchase_document_custom_property_view->ind_raw_date = $purchase_document->ind_date == "0000-00-00" ? '' : $purchase_document->ind_date;
+        $purchase_document_custom_property_view->lc_raw_date = $purchase_document->lc_date == "0000-00-00" ? '' : $purchase_document->lc_date;
+
+        if ($purchase_document->lc_date){
+            $purchase_document->lc_date = $this->assistant->time->text_date_time("j M, Y ",$purchase_document->lc_date." 00:00:00");
+
+        }
+        if ($purchase_document->ind_date){
+            $purchase_document->ind_date = $this->assistant->time->text_date_time("j M, Y ",$purchase_document->ind_date." 00:00:00");
+        }
+
 
         if (!$only_calculation_fields){
             $purchase_document_custom_property_view->different_date = 0;
@@ -633,8 +647,11 @@ class Purchase
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
+        $this->ind_number = $_REQUEST['ind_number'] ?? $this->ind_number;
+        $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
         $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
         $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
         $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
         $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
@@ -642,6 +659,8 @@ class Purchase
 
         $this->lc = $_REQUEST['lc'] ?? $this->lc;
         if (!$this->lc){
+            $this->ind_number = "";
+            $this->ind_date = "";
             $this->lc_number = "";
             $this->lc_date = "";
             $this->exchange_currency = "";
@@ -921,6 +940,8 @@ class Purchase
         $this->total_transport_cost = $_REQUEST['transport_cost'] ?? $this->total_transport_cost;
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
 
+        $this->ind_number = $_REQUEST['ind_number'] ?? $this->ind_number;
+        $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
         $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
         $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
         $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
@@ -994,6 +1015,8 @@ class Purchase
                 "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
                 "memo_number" => $this->memo_number,
+                "ind_number" => $this->ind_number,
+                "ind_date" => $this->ind_date,
                 "lc_number" => $this->lc_number,
                 "lc_date" => $this->lc_date,
                 "exchange_rate" => $this->exchange_rate,

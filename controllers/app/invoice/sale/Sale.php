@@ -1003,7 +1003,7 @@ class Sale
         $this->deliverable = 1;
 
         if (!$this->due_day){
-            $this->due_day = 1;
+            $this->due_day = 0;
         }
         $this->due_date = $this->assistant->time->due_date($this->issue_date,$this->due_day);
         $this->notify_date = $this->due_date;

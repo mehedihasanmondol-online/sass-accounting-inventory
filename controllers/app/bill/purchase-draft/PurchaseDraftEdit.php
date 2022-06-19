@@ -31,6 +31,7 @@ class PurchaseDraftEdit
     public $Purchase_person = "";
     public $settings;
     public $manufacture = 0;
+    public $lc = 0;
 
     public function __construct($connection = null)
     {
@@ -165,8 +166,9 @@ class PurchaseDraftEdit
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
-                "branch_item_size_id" => $item_sizes[$index] ?? 0,
-                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? 0,
+                "branch_item_size_id" => $item_sizes[$index] ?? '',
+                "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "combined_stock_id" => $item_inventory_types[$index] ?? '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -298,6 +300,25 @@ class PurchaseDraftEdit
         $this->total_transport_cost = empty($this->total_transport_cost) ? 0 : $this->total_transport_cost;
 
 
+        $this->ind_number = $_REQUEST['ind_number'] ?? $this->ind_number;
+        $this->ind_date = $_REQUEST['ind_date'] ?? $this->ind_date;
+        $this->lc_number = $_REQUEST['lc_number'] ?? $this->lc_number;
+        $this->lc_date = $_REQUEST['lc_date'] ?? $this->lc_date;
+
+        $this->exchange_currency = $_REQUEST['exchange_currency'] ?? $this->exchange_currency;
+        $this->exchange_rate = $_REQUEST['exchange_rate'] ?? $this->exchange_rate;
+        $this->exchange_rate = !$this->exchange_rate ? 0 : $this->exchange_rate;
+        $this->exchange_currency = !$this->exchange_currency ? '$' : $this->exchange_currency;
+
+        $this->lc = $_REQUEST['lc'] ?? $this->lc;
+        if (!$this->lc){
+            $this->ind_number = "";
+            $this->ind_date = "";
+            $this->lc_number = "";
+            $this->lc_date = "";
+            $this->exchange_currency = "";
+            $this->exchange_rate = "";
+        }
 
         return true;
     }

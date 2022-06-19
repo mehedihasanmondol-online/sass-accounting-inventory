@@ -414,7 +414,7 @@ class Customer extends Profile
             "bangla_name" => "Company name bangla required",
             "sales_person" => "Sales person required",
             "area" => "Location required",
-            "doctor_institute" => "Chamber required",
+            "doctor_institute" => "Hospital required",
             "birth_date" => "Age required",
         ));
 
