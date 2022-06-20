@@ -70,6 +70,10 @@
     }
     $sub_domain_software_info = array();
 
+    if (!$software_info['appVersion']){
+        $compress = 0;
+    }
+    
 //    $compress = 0;
 ?>
 
