@@ -13,6 +13,7 @@ class PWAConfiguration
     public $theme_color = "";
     public $background_color = "";
     public $image = "";
+    public $appVersion = "";
     public $before_image = "";
 
     public function required_file_create(){
@@ -50,17 +51,19 @@ class PWAConfiguration
             $_GET['appId'] = '';
             $_GET['appDesc'] = '';
 
-            $_GET['appVersion'] = '';
+            $_GET['appVersion'] = $this->appVersion;
             $_GET['lang'] = '';
             $_GET['orientation'] = '';
-            $_GET['swTemplate'] = '';
-            $_GET['swFilename'] = '';
+            $_GET['swTemplate'] = PROJECT_ROOT.'initializer/pwa-config/sw.js';
+            $_GET['swFilename'] = PROJECT_ROOT.'sw.js';
             $_GET['fileTypes'] = '';
             $_GET['ignoreFolders'] = '';
             $_GET['fileSizeLimit'] = '';
             $_GET['ignoreFiles'] = '';
             $_GET['cacheName'] = '';
             $_GET['pngQuality'] = 0;
+            $_GET['author'] = '';
+            $_GET['copyRight'] = '';
 
             $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.png';
 
@@ -71,6 +74,11 @@ class PWAConfiguration
             PWAssist::saveParameters();
             PWAssist::createIcons();
             PWAssist::createManifest();
+            PWAssist::createSW();
+
+            $_REQUEST['value'] = $this->appVersion;
+            $_REQUEST['type'] = 'software_appVersion';
+            (new Setting())->update_from_request();
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -126,6 +134,7 @@ class PWAConfiguration
         $this->theme_color = $_REQUEST['theme_color'] ?? $this->theme_color;
         $this->background_color = $_REQUEST['background_color'] ?? $this->background_color;
         $this->before_image = $_REQUEST['before_image'] ?? $this->before_image;
+        $this->appVersion = $_REQUEST['appVersion'] ?? $this->appVersion;
 
 
         return true;

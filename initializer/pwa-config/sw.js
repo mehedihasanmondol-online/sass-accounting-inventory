@@ -1,4 +1,4 @@
-let AppVersion = 'digitcare-55';
+let AppVersion = 'digitCare-cache-{version}';
 let assets = [
     "templates/app/pages/offline.html?version="+AppVersion,
     "static/app/assets/img/default/no-image.png?version="+AppVersion,
@@ -7,9 +7,9 @@ let assets = [
     "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff2",
     "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.woff",
     "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf",
-    "manifest.json",
+    "manifest.json?version="+AppVersion,
     "static/app/assets/img/spinners/spinner.gif",
-    "/"
+    "/?version="+AppVersion
 ];
 
 function messageHandler(event) {
@@ -136,26 +136,6 @@ self.addEventListener("fetch",function (event) {
                     });
                 }
 
-
-
-
-                // return res || fetch(event.request).then(response => {
-                //
-                //     let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
-                //     const url =  new URL(event.request.url);
-                //     let extension = extentionOfUrl(url.pathname);
-                //
-                //     let extension_allow = 0;
-                //     if (cacheables_extensions.indexOf(extension) !== -1){
-                //         extension_allow = 1;
-                //     }
-                //     if (event.request.method.toLowerCase() !== "post" && response.status === 200 && extension_allow){
-                //         cache.put(event.request, response.clone());
-                //     }
-                //
-                //     // console.log(event.request.url);
-                //     return response;
-                // });
             })
         }).catch(function (error) {
             console.info(error);

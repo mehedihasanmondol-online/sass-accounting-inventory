@@ -391,11 +391,12 @@ EOHTM;
     public static function createSW() {
 
         $log = [];
-        self::$_fl = array("'" . self::$cfg['startUri'] . "'");
-        self::_scanDir(self::$cfg['startFolder']);
+//        self::$_fl = array("'" . self::$cfg['startUri'] . "'");
+//        self::_scanDir(self::$cfg['startFolder']);
         $dateCreate = date('d.m.Y H:i:s');
-        $filelist = implode(",\n  ", self::$_fl);
-        $sw_tplname = __DIR__ . DIRECTORY_SEPARATOR . self::$cfg['swTemplate'];
+//        $filelist = implode(",\n  ", self::$_fl);
+        $sw_tplname = self::$cfg['swTemplate'];
+
         $dynamicTest = "";
         $dynamicPart = explode(',', self::$cfg['dynamicPart']);
         foreach($dynamicPart as $dypart) {
@@ -412,70 +413,8 @@ EOHTM;
 // Author {author}
 // Copyright {copyright}
 // version: {version}
-var dataCacheName = 'data-{cachename}-v{version}';
-var cacheName = '{cachename}-{version}';
 
-var filesToCache = [
-  {filelist}
-];
-
-self.addEventListener('install', function(e) {
-  console.log('[ServiceWorker] Install');
-  e.waitUntil(
-    caches.open(cacheName).then(function(cache) {
-      console.log('[ServiceWorker] Caching app shell');
-      return cache.addAll(filesToCache);
-    })
-  );
-});
-
-self.addEventListener('activate', function(e) {
-  console.log('[ServiceWorker] Activate');
-  e.waitUntil(
-    caches.keys().then(function(keyList) {
-      return Promise.all(keyList.map(function(key) {
-        if (key !== cacheName && key !== dataCacheName) {
-          console.log('[ServiceWorker] Removing old cache', key);
-          return caches.delete(key);
-        }
-      }));
-    })
-  );
-  return self.clients.claim();
-});
-
-self.addEventListener('fetch', function(e) {
-  console.log('[Service Worker] Fetch', e.request.url);
-  // All requests with "dynamic parts" in parameter treated as non-cached, to be performed!
-  var isDynamic = false;
-  {dynamicTest}
-  if (isDynamic) {
-    /* When the request URL contains "dynamic mark", the app is asking for fresh data */
-    e.respondWith(
-      caches.open(dataCacheName).then(function(cache) {
-        return fetch(e.request).then(function(response){
-          cache.put(e.request.url, response.clone());
-          return response;
-        });
-      })
-    );
-  } else {
-    /*
-     * The app is asking for app shell files. In this scenario the app uses the
-     * "Cache, falling back to the network" offline strategy
-     */
-    e.respondWith(
-      caches.match(event.request).then(function(resp) {
-        return resp || fetch(event.request).then(function(response) {
-          return caches.open(dataCacheName).then(function(cache) {
-            cache.put(event.request, response.clone());
-            return response;
-          });
-        });
-      })
-    );
-  }
-});
+service worker code here
 EOJS;
         }
         $appname = (self::$cfg['appName']) ? self::$cfg['appName'] :
@@ -488,8 +427,6 @@ EOJS;
          ,'{cachename}'    => self::$cfg['cacheName']
          ,'{app_name}'     => $appname
          ,'{app_desc}'     => self::$cfg['appDesc']
-         ,'{filelist}' => $filelist
-         ,'{dynamicTest}'  => $dynamicTest
         );
 
         # add user-defined cfg values to replace list

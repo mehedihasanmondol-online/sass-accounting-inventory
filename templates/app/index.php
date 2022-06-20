@@ -64,8 +64,8 @@
         "accounting-inventory.com",
         "localhost",
     );
-//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $compress = 0;
     }
     $sub_domain_software_info = array();
@@ -84,8 +84,8 @@
         <meta name="theme-color" content="#2196f3"/>
         <title><?php echo $software_title ?></title>
         <base href="<?php echo PROJECT_BASE;?>"/>
-        <link rel="icon" href="<?php echo $software_favicon ?>">
-        <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png">
+        <link rel="icon" href="<?php echo $software_favicon ?>?version=<?php echo $software_info['appVersion'] ?>">
+        <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png?version=<?php echo $software_info['appVersion'] ?>">
         <style>
             @media (max-width: 767px) {
                 .uk-visible-medium {
@@ -163,14 +163,14 @@
 
         <?php endif ?>
 
-        <link rel="manifest" href="manifest.json">
+        <link rel="manifest" href="manifest.json?version=<?php echo $software_info['appVersion'] ?>">
         <?php if ($sub_domain_software_info){?>
 
         <meta property="og:url"           content="<?php echo $protocol."://".$main_domain. $_SERVER['REQUEST_URI']?>" />
         <meta property="og:type"          content="website" />
         <meta property="og:title"         content="<?php echo $sub_domain_software_info['title'] ?>" />
         <meta property="og:description"   content="<?php echo strip_tags($sub_domain_software_info['share_description']) ?>" />
-        <meta property="og:image"         content="<?php echo $protocol."://".$main_domain."/". $sub_domain_software_info['share_image'] ?>" />
+        <meta property="og:image"         content="<?php echo $protocol."://".$main_domain."/". $sub_domain_software_info['share_image'] ?>?version=<?php echo $software_info['appVersion'] ?>" />
         <?php } ?>
 
     </head>
@@ -212,7 +212,7 @@
                 </div>
 
                 <div class="uk-float-left">
-                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif" alt="Loading image">
+                    <img class="dotted-login" src="static/app/assets/img/spinners/dotted.gif?version=<?php echo $software_info['appVersion'] ?>" alt="Loading image">
                 </div>
 
             </div>
@@ -258,7 +258,7 @@
             <li class="offline-symbol"><a data-uk-tooltip="" title="Offline activated" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">offline_pin</i></a></li>
         </script>
         <script>
-            var AppVersion = 0;
+            var AppVersion = <?php echo $software_info['appVersion'] ?>;
         </script>
 
         <?php
@@ -269,13 +269,7 @@
                 if (compress){
                     if("serviceWorker" in navigator){
                         navigator.serviceWorker.ready.then( registration => {
-                            registration.active.postMessage("GetVersion");
-                        });
-
-                        navigator.serviceWorker.addEventListener('message', event => {
-                            if (event.data.type === 'GetVersion') {
-                                AppVersion = event.data.version;
-                            }
+                            // registration.active.postMessage("GetVersion");
 
                             /// initial load
                             let js_element = document.createElement("script");
@@ -286,25 +280,34 @@
 
                         });
 
+                        // navigator.serviceWorker.addEventListener('message', event => {
+                        //     if (event.data.type === 'GetVersion') {
+                        //         AppVersion = event.data.version;
+                        //     }
+                        //
+                        //
+                        //
+                        // });
+
                         navigator.serviceWorker.register("sw.js")
                             .then(function (reg) {
                                 console.log("Service worker registered");
 
-                                reg.onupdatefound = () => {
-                                    const installingWorker = reg.installing;
-                                    installingWorker.onstatechange = (r) => {
-                                        if (installingWorker.state === 'installed' &&
-                                            navigator.serviceWorker.controller) {
-                                            // Preferably, display a message asking the user to reload...
-                                            Models.confirm(function () {
-                                                location.reload();
-                                            },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-
-
-                                        }
-
-                                    };
-                                };
+                                // reg.onupdatefound = () => {
+                                //     const installingWorker = reg.installing;
+                                //     installingWorker.onstatechange = (r) => {
+                                //         if (installingWorker.state === 'installed' &&
+                                //             navigator.serviceWorker.controller) {
+                                //             // Preferably, display a message asking the user to reload...
+                                //             Models.confirm(function () {
+                                //                 location.reload();
+                                //             },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
+                                //
+                                //
+                                //         }
+                                //
+                                //     };
+                                // };
 
                             }).catch(function (result) {
                             console.log("Service worker registration failed");
@@ -315,53 +318,6 @@
             </script>
         <?php else:?>
 
-            <script>
-                // if("serviceWorker" in navigator){
-                //     navigator.serviceWorker.ready.then( registration => {
-                //         registration.active.postMessage("GetVersion");
-                //     });
-                //
-                //     navigator.serviceWorker.addEventListener('message', event => {
-                //         if (event.data.type === 'GetVersion') {
-                //             AppVersion = event.data.version;
-                //         }
-                //
-                //
-                //         /// initial load
-                //         // let js_element = document.createElement("script");
-                //         // js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
-                //         // let body = document.getElementsByTagName('body')[0];
-                //         // body.appendChild(js_element);
-                //         // /// initial load end
-                //
-                //     });
-                //
-                //     navigator.serviceWorker.register("sw.js")
-                //         .then(function (reg) {
-                //             console.log("Service worker registered");
-                //
-                //             reg.onupdatefound = () => {
-                //                 const installingWorker = reg.installing;
-                //                 installingWorker.onstatechange = (r) => {
-                //                     if (installingWorker.state === 'installed' &&
-                //                         navigator.serviceWorker.controller) {
-                //                         // Preferably, display a message asking the user to reload...
-                //                         Models.confirm(function () {
-                //                             location.reload();
-                //                         },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-                //
-                //
-                //                     }
-                //
-                //                 };
-                //             };
-                //
-                //         }).catch(function (result) {
-                //         console.log("Service worker registration failed");
-                //         console.log(result);
-                //     });
-                // }
-            </script>
         <!-- common functions -->
 
         <script src="static/app/assets/js/common.min.js"></script>
