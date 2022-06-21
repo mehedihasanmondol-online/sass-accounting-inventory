@@ -1109,10 +1109,14 @@ class Item
         $array_instance = new ArrayAction();
         $item_inventory_type_instance =  new ItemInventoryType($this->assistant->crud->connection);
         $before_inventory_types = $item_inventory_type_instance->get_item_inventory_types($this->item_id,0);
+        $recommended_tags = array_values($item_inventory_type_instance->recommended_tags);
         $new_inventory_types = array();
         $updatable_inventory_types = array();
 
         $item_inventory_type_instance->delete_item_inventory_types($this->item_id);
+
+
+        $tags_information = (new Tag($this->assistant->crud->connection))->get_list_by_tag_ids($this->inventory_type_ids);
 
 
         foreach ($this->inventory_type_ids as $item_inventory_type_id){
@@ -1121,6 +1125,20 @@ class Item
             }
             else{
                 $updatable_inventory_types[] = $item_inventory_type_id;
+            }
+
+            $tag_info = $array_instance->query_in_array($tags_information,array(
+                "id" => $item_inventory_type_id
+            ));
+            if ($tag_info){
+
+                $index_number = $array_instance->index_number_in_list($recommended_tags,$tag_info['tag']);
+                if (!strlen($index_number)){
+                    throw new Exception("Invalid tags! Valid tags in (".join(", ",$recommended_tags).")");
+                }
+            }
+            else{
+                throw new Exception("Tag not found");
             }
         }
 
