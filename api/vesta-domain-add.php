@@ -1,4 +1,5 @@
 <?php
+include ($_SERVER['DOCUMENT_ROOT'] . '/inc/main.php');
 
 // Server credentials
 $vst_hostname = 'digitcare.click';
@@ -7,18 +8,20 @@ $vst_password = 'Y9wy8GxvEH';
 $vst_returncode = 'yes';
 $vst_command = 'v-add-domain';
 
-$username = '';
+$username = 'admin';
+$sub_domain = '';
 if (isset($_REQUEST['sub_domain'])){
-    $username = $_REQUEST['sub_domain'];
+    $sub_domain = $_REQUEST['sub_domain'];
 }
 
-if (!$username){
+if (!$sub_domain){
     echo "Domain not found";
     return;
 }
+
 // New Domain
 
-$domain = $username.'.'.$vst_hostname;
+$domain = $sub_domain.'.'.$vst_hostname;
 
 // Prepare POST query
 $postvars = array(
