@@ -23,8 +23,7 @@ $output=null;
 $retval=null;
 $command = "
 rm -rf /home/admin/web/$domain/public_html/{,.[!.],..?}*;
-rm /home/admin/web/$domain/public_html;
-rm -d /home/admin/web/$domain/public_html;
+rm -rf /home/admin/web/$domain/public_html;
 ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 
 ";
