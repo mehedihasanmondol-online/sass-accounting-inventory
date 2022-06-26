@@ -6,5 +6,10 @@
  * Time: 12:09 PM
  */
 
-
+$output=null;
+$retval=null;
+exec('whoami', $output, $retval);
+echo "Returned with status $retval and output:\n";
+print_r($output);
 exec ('sudo mkdir test-folder');
+echo 'done';
