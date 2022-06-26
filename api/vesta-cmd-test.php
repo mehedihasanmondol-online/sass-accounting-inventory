@@ -35,5 +35,5 @@ exec($command, $output, $retval);
 if($retval == 0) {
     echo "Soft link has been successfuly created\n ";
 } else {
-    echo "Query returned error code: " .$answer. "\n ";
+    echo "Query returned error code: " .$retval. "\n ";
 }
