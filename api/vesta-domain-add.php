@@ -97,13 +97,10 @@ $domain = $sub_domain.".".$main_domain;
 
 $output=null;
 $retval=null;
-$command = "
-rm -rf /home/admin/web/$domain/public_html/{,.[!.],..?}*;
+$command = "rm -rf /home/admin/web/$domain/public_html/{,.[!.],..?}*;
 rm /home/admin/web/$domain/public_html;
 rm -d /home/admin/web/$domain/public_html;
-ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
-
-";
+ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain";
 //
 exec($command, $output, $retval);
 
