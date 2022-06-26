@@ -1,4 +1,6 @@
 <?php
+////vesta all command information for api
+/// https://github.com/serghey-rodin/vesta/tree/master/bin
 
 // Server credentials
 $vst_hostname = 'digitcare.click';
@@ -106,12 +108,13 @@ ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 exec($command, $output, $retval);
 
 // Check result
-if($retval == 0) {
-    echo "Soft link has been successfuly created\n ";
-} else {
-    echo "Query returned error code: " .$answer. "\n ";
-}
 
+if ($retval != 0) {
+    echo ' Soft link Error code: ', $retval;
+}
+else{
+    echo "Soft link has been successfuly created\n ";
+}
 
 
 ?>
