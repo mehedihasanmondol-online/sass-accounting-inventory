@@ -11,6 +11,11 @@ $username = '';
 if (isset($_REQUEST['sub_domain'])){
     $username = $_REQUEST['sub_domain'];
 }
+
+if (!$username){
+    echo "Domain not found";
+    return;
+}
 // New Domain
 
 $domain = $username.'.'.$vst_hostname;
