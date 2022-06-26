@@ -6,14 +6,32 @@
  * Time: 12:09 PM
  */
 
+$sub_domain = "";
+if (isset($argv)){
+    parse_str($argv[1],$params);
+    $sub_domain=$params['sub_domain'];
+}
+elseif (isset($_REQUEST['sub_domain'])){
+    $sub_domain=$_REQUEST['sub_domain'];
+}
+
+$main_domain = "digitcare.click";
+
+$domain = $sub_domain.".".$main_domain;
+
 $output=null;
 $retval=null;
-exec('
-rm -rf /home/admin/web/company1.digitcare.click/public_html/{,.[!.],..?}*;
-rm /home/admin/web/company1.digitcare.click/public_html;
-rm -d /home/admin/web/company1.digitcare.click/public_html;
-ln -s /home/admin/web/digitcare.click/public_html /home/admin/web/company1.digitcare.click
+$command = "
+rm -rf /home/admin/web/$domain/public_html/{,.[!.],..?}*;
+rm /home/admin/web/$domain/public_html;
+rm -d /home/admin/web/$domain/public_html;
+ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 
-    ', $output, $retval);
+";
+//
+exec($command, $output, $retval);
 echo "Returned with status $retval and output:\n";
 print_r($output);
+
+echo "<pre>";
+echo $command;
