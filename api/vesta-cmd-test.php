@@ -31,8 +31,9 @@ ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 //
 exec($command, $output, $retval);
 
-echo "Returned with status $retval and output:\n";
-print_r($output);
-
-echo "<pre>";
-echo $command;
+// Check result
+if($retval == 0) {
+    echo "Soft link has been successfuly created\n ";
+} else {
+    echo "Query returned error code: " .$answer. "\n ";
+}
