@@ -8,8 +8,6 @@
 
 $output=null;
 $retval=null;
-exec('whoami', $output, $retval);
+exec('sudo mkdir test-folder', $output, $retval);
 echo "Returned with status $retval and output:\n";
 print_r($output);
-exec ('sudo mkdir test-folder');
-echo 'done';
