@@ -4,7 +4,7 @@
 $vst_hostname = 'digitcare.click';
 $vst_username = 'admin';
 $vst_password = 'Y9wy8GxvEH';
-$vst_returncode = 'yes';
+$vst_returncode = 'no';
 $vst_command = 'v-add-domain';
 
 $username = 'admin';
