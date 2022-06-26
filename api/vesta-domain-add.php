@@ -1,5 +1,4 @@
 <?php
-include ($_SERVER['DOCUMENT_ROOT'] . '/inc/main.php');
 
 // Server credentials
 $vst_hostname = 'digitcare.click';
@@ -32,7 +31,6 @@ $postvars = array(
     'arg1' => $username,
     'arg2' => $domain
 );
-$postdata = http_build_query($postvars);
 
 // Send POST query via cURL
 $postdata = http_build_query($postvars);
