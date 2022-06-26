@@ -9,7 +9,7 @@ let assets = [
     "static/app/assets/icons/material-design-icons/MaterialIcons-Regular.ttf",
     "manifest.json?version="+AppVersion,
     "static/app/assets/img/spinners/spinner.gif",
-    "/?version="+AppVersion
+    "/"
 ];
 
 function messageHandler(event) {
