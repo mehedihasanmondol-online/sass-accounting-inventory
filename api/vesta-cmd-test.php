@@ -29,7 +29,7 @@ ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 
 ";
 //
-echo $command;
+echo "<pre>".$command;
 exec($command, $output, $retval);
 
 // Check result
