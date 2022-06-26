@@ -30,6 +30,7 @@ ln -s /home/admin/web/$main_domain/public_html /home/admin/web/$domain
 ";
 //
 exec($command, $output, $retval);
+
 echo "Returned with status $retval and output:\n";
 print_r($output);
 
