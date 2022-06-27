@@ -12,6 +12,7 @@ class ServerManagement
     public $vesta_user_name = "admin";
     public $vesta_login_user_name = "admin";
     public $vesta_login_password = "Y9wy8GxvEH";
+    public $error_messages = array();
     public function __construct()
     {
         if (file_exists(PROJECT_ROOT.'.env')){
@@ -23,14 +24,45 @@ class ServerManagement
 
             }
         }
+        $this->error_messages = array(
+            "Command has been successfuly performed",
+            "Not enough arguments provided",
+            "Object or argument is not valid",
+            "Object doesn't exist",
+            "Object already exists",
+            "Object is suspended",
+            "Object is already unsuspended",
+            "Object can't be deleted because is used by the other object",
+            "Object cannot be created because of hosting package limits",
+            "Wrong password",
+            "Object cannot be accessed be the user",
+            "Subsystem is disabled",
+            "Configuration is broken",
+            "Not enough disk space to complete the action",
+            "Server is to busy to complete the action",
+            "Connection failed. Host is unreachable",
+            "FTP server is not responding",
+            "Database server is not responding",
+            "RRDtool failed to update the database",
+            "Update operation failed",
+            "Service restart failed",
+        );
     }
 
-    function vesta_command_execute($vst_command,$arguments_data){
+
+    function check_and_throw_vesta_exception($code,$success_codes=array(0)){
+        if (!in_array($code, $success_codes))
+        {
+            throw new Exception($this->error_messages[$code]);
+        }
+    }
+
+    function vesta_command_execute($vst_command,$arguments_data,$data_response=false){
         // Prepare POST query
         $postvars = array_merge(array(
             'user' => $this->vesta_login_user_name,
             'password' => $this->vesta_login_password,
-            'returncode' => 'no', // THIS IS THE MOST IMPORTANT THING
+            'returncode' => $data_response ? 'no' : 'yes',
             'cmd' => $vst_command,
             'arg1' => $this->vesta_user_name,
         ),$arguments_data);
@@ -45,12 +77,14 @@ class ServerManagement
         curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
+
         return curl_exec($curl);
+
     }
     function cron_list(){
         $answer = $this->vesta_command_execute('v-list-cron-jobs',array(
             'arg2' => 'json' // THIS LINE OPTIONAL
-        ));
+        ),true);
         return json_decode($answer,true);
 
     }
@@ -139,22 +173,61 @@ class ServerManagement
             'arg2' => $domain
         ));
         // Check result
-        if($answer != 0) {
-            throw new Exception("Vesta domain add return error code ".$answer);
-        }
+        $this->check_and_throw_vesta_exception($answer,array(0,4));
 
         /// add lest entry for https or ssl certificate add
         $answer = $this->vesta_command_execute('v-add-letsencrypt-domain',array(
             'arg2' => $domain
         ));
+
         // Check result
-        if($answer != 0) {
-            throw new Exception("Vesta add domain ssl certificate return error code ".$answer);
-        }
+        $this->check_and_throw_vesta_exception($answer,array(0,4,15));
         return true;
 
     }
 
+    function add_db(){
+        $string_instance = new StringAction();
+        $db_info = array(
+            'host_name' => 'localhost',//hostname
+            'db_name' => $string_instance->generateRandomString(10),//db name
+            'user_name' => $string_instance->generateRandomString(10),//username
+            'password' => $string_instance->generateRandomString(15),//password
+        );
+        $answer = $this->vesta_command_execute('v-add-database',array(
+            'arg2' => $db_info['db_name'],//db name
+            'arg3' => $db_info['user_name'],//username
+            'arg4' => $db_info['password'],//password
+        ));
+
+        // Check result
+        $this->check_and_throw_vesta_exception($answer);
+
+        return $db_info;
+
+    }
+
+    function import_db($db_info){
+        try {
+            $db_engine = "mysql";
+            $db_host = $db_info['host_name'];
+            $db_name = $db_info['db_name'];
+            $db_user_name = $db_info['user_name'];
+            $db_password = $db_info['password'];
+            $dump = new Rah\Danpu\Dump;
+            $dump
+                ->file(PROJECT_ROOT.'initializer/localhost-development.sql')
+                ->dsn("$db_engine:dbname=$db_name;host=$db_host")
+                ->user($db_user_name)
+                ->pass($db_password)
+                ->tmp(PROJECT_ROOT.'initializer/customer-db/tmp');
+
+            new Rah\Danpu\Import($dump);
+        } catch (Exception $e) {
+            throw new Exception('Import failed with message: ' . $e->getMessage());
+        }
+        return true;
+    }
     function app_assets_clone($domain,$server_domain){
         $output=null;
         $retval=null;
@@ -173,6 +246,9 @@ class ServerManagement
         return true;
 
     }
+
+
+
 
 
     function cpanel_info(){

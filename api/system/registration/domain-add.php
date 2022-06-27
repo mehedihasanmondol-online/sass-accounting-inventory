@@ -11,19 +11,28 @@ require_once PROJECT_ROOT."api/security.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST"){
+if ($_SERVER["REQUEST_METHOD"] == "GET"){
     if (isset($_REQUEST['domain']) and isset($_REQUEST['server_domain'])){
         $server_manager = new ServerManagement();
         try{
             $server_manager->add_domain($_REQUEST['domain']);
-            $assets_clone = $server_manager->app_assets_clone($_REQUEST['domain'],$_REQUEST['server_domain']);
-            if ($assets_clone){
-                $response->add_message("Domain add with app assets clone");
+            $server_manager->app_assets_clone($_REQUEST['domain'],$_REQUEST['server_domain']);
+            $db_add = $server_manager->add_db();
+            $response->data['db_info'] = $db_add;
+            $db_import = $server_manager->import_db($db_add);
+
+            if ($db_import){
+                $response->add_message("Domain setup done");
+                $response->status = 1;
             }
+
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());
         }
 
+    }
+    else{
+        $response->add_message('Required information not defined');
     }
 
 }

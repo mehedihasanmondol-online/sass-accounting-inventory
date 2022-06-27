@@ -48,4 +48,10 @@ class StringAction
         }
         return $result;
     }
+
+    function make_key_of_string($string){
+        return strtolower(preg_replace("/([-]+|[.]+|[ ]+)/","_",$string));
+
+    }
+
 }

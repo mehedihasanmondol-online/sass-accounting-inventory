@@ -1,31 +1,11 @@
 <?php
-    $arr1 = array(
-        array(
-            "name" => "Hasan",
-            "age" => 19,
-        ),
-        array(
-            "name" => "Mahadi",
-            "age" => 19
-        )
+//require_once "define.php";
+//try{
+//    $status = (new ServerManagement())->add_db();
+//    print_r($status);
+//}catch (Exception $exception){
+//    echo $exception->getMessage();
+//}
+//
 
-    );
-    $arr2 = array(
-        array(
-            "name" => "Mahadi",
-            "age" => 19,
-        ),
-        array(
-            "name" => "Hasan",
-            "age" => 19,
-        )
-
-    );
-
-
-    if ($arr1 != $arr2){
-        echo "not matched";
-    }
-    else{
-        echo "matched";
-    }
+echo $_SERVER['HTTP_HOST'];
