@@ -83,7 +83,7 @@ class CronReport
 
     public function update_cron($cron_type,$status){
         $array_instance = new ArrayAction();
-        $cron_manager = new CronManager();
+        $cron_manager = new ServerManagement();
         $cron_info = $array_instance->query_in_array($this->cron_types,array(
             "label" => $cron_type
         ));
@@ -199,7 +199,7 @@ class CronReport
             ));
 
             if ($cron_info){
-                $cron_manager = new CronManager();
+                $cron_manager = new ServerManagement();
                 $cron_list = $cron_manager->cron_list();
                 $debugger->add_property('cron_list',$cron_list);
                 if ($array_instance->query_in_array($cron_list,array("CMD" => $cron_info['command']))){
