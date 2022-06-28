@@ -172,6 +172,8 @@ class ServerManagement
         $answer = $this->vesta_command_execute('v-add-domain',array(
             'arg2' => $domain
         ));
+        
+        echo $answer."<br>";
         // Check result
         $this->check_and_throw_vesta_exception($answer,array(0,4));
         return true;
