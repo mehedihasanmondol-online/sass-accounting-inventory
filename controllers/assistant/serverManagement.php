@@ -51,13 +51,10 @@ class ServerManagement
 
 
     function check_and_throw_vesta_exception($code,$success_codes=array(0)){
-        if ($code == 0){
-
-        }
-        elseif (!in_array($code, $success_codes)){
+        if (!in_array($code, $success_codes))
+        {
             throw new Exception($this->error_messages[$code]);
         }
-
     }
 
     function vesta_command_execute($vst_command,$arguments_data,$data_response=false){
@@ -172,36 +169,13 @@ class ServerManagement
 
     function add_domain($domain){
 
-        // Prepare POST query
-        $postvars = array_merge(array(
-            'user' => $this->vesta_login_user_name,
-            'password' => $this->vesta_login_password,
-            'returncode' => 'yes',
-            'cmd' => 'v-add-domain',
-            'arg1' => $this->vesta_user_name,
-            'arg2' => $domain,
-        ));
-
-        $postdata = http_build_query($postvars);
-
-        // Send POST query via cURL
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'https://' . $this->vesta_hostname . ':8083/api/');
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($curl, CURLOPT_POST, true);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
-
-        $answer = curl_exec($curl);
-
-// Check result
-        if($answer == 0) {
-            echo "Domain has been successfuly created\n";
-        } else {
-            echo "Query returned error code: " .$answer. "\n";
-        }
-
+        $answer = $this->vesta_command_execute('v-add-domain',array(
+            'arg2' => $domain
+        ),true);
+        echo $answer;
+        
+        // Check result
+        $this->check_and_throw_vesta_exception($answer,array(0,4));
         return true;
 
     }
