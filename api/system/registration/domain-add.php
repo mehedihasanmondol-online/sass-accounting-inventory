@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             $server_manager->app_assets_clone($_REQUEST['domain'],$_REQUEST['server_domain']);
             $db_add = $server_manager->add_db();
             $response->data['db_info'] = $db_add;
-            $db_import = $server_manager->import_db($db_add);
+//            $db_import = $server_manager->import_db($db_add);
 
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());
