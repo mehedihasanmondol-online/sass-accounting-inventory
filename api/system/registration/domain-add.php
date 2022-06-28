@@ -21,13 +21,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             $response->data['db_info'] = $db_add;
             $db_import = $server_manager->import_db($db_add);
 
-            if ($db_import){
-                $response->add_message("Domain setup done");
-                $response->status = 1;
-            }
-
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());
+        }
+
+        if (!$response->issue_found()){
+            $response->add_message("Domain setup done");
+            $response->status = 1;
         }
 
     }
