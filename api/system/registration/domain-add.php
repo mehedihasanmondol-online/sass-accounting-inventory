@@ -11,7 +11,7 @@ require_once PROJECT_ROOT."api/security.php";
 require_once PROJECT_ROOT . "controllers/packages/vendor/autoload.php";
 $response = new Debugger();
 
-if ($_SERVER["REQUEST_METHOD"] == "GET"){
+if ($_SERVER["REQUEST_METHOD"] == "POST"){
     if (isset($_REQUEST['domain']) and isset($_REQUEST['server_domain'])){
         $server_manager = new ServerManagement();
         try{
