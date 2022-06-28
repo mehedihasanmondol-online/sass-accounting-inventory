@@ -173,12 +173,16 @@ class ServerManagement
     function add_domain($domain){
 
         $answer = $this->vesta_command_execute('v-add-domain',array(
-            'arg2' => $domain
+            'arg2' => $domain,
+            'returncode' => 'yes',
         ),true);
 
-        echo $answer." with breack <br>";
-        // Check result
-        $this->check_and_throw_vesta_exception($answer,array(0,4));
+        if($answer == 0) {
+            echo "Domain has been successfuly created\n";
+        } else {
+            echo "Query returned error code: " .$answer. "\n";
+        }
+
         return true;
 
     }
