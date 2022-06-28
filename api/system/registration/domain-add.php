@@ -5,7 +5,6 @@
  * Date: 7/7/2021
  * Time: 9:37 AM
  */
-header('Content-Type: application/json');
 
 require_once '../../../define.php';
 require_once PROJECT_ROOT."api/security.php";
