@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     if (isset($_REQUEST['domain']) and isset($_REQUEST['server_domain'])){
         $server_manager = new ServerManagement();
         try{
-//            $server_manager->add_domain($_REQUEST['domain']);
+            $server_manager->add_domain($_REQUEST['domain']);
 //            $server_manager->add_domain_ssl($_REQUEST['domain']);
 //            $server_manager->app_assets_clone($_REQUEST['domain'],$_REQUEST['server_domain']);
             $db_add = $server_manager->add_db();
