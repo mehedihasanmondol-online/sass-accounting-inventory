@@ -171,7 +171,7 @@ class ServerManagement
 
         $answer = $this->vesta_command_execute('v-add-domain',array(
             'arg2' => $domain
-        ));
+        ),true);
 
         echo $answer." and break <br>";
         // Check result
