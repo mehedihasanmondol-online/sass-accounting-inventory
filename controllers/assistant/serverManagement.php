@@ -174,6 +174,11 @@ class ServerManagement
         ));
         // Check result
         $this->check_and_throw_vesta_exception($answer,array(0,4));
+        return true;
+
+    }
+
+    function add_domain_ssl($domain){
 
         /// add lest entry for https or ssl certificate add
         $answer = $this->vesta_command_execute('v-add-letsencrypt-domain',array(
@@ -185,6 +190,7 @@ class ServerManagement
         return true;
 
     }
+
 
     function add_db(){
         $string_instance = new StringAction();
