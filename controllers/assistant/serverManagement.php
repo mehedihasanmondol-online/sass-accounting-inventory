@@ -173,7 +173,7 @@ class ServerManagement
             'arg2' => $domain
         ));
         // Check result
-        $this->check_and_throw_vesta_exception($answer,array(0,4));
+        $this->check_and_throw_vesta_exception($answer,array("",0,4));
         return true;
 
     }
