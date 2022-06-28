@@ -8,4 +8,7 @@
 //}
 //
 
-echo $_SERVER['HTTP_HOST'];
+require_once "define.php";
+require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
+
+$response = (new ServerManagement())->add_domain("company8.digitcare.click");
