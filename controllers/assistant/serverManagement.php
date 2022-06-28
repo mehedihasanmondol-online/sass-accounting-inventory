@@ -172,11 +172,30 @@ class ServerManagement
 
     function add_domain($domain){
 
-        $answer = $this->vesta_command_execute('v-add-domain',array(
-            'arg2' => $domain,
+        // Prepare POST query
+        $postvars = array_merge(array(
+            'user' => $this->vesta_login_user_name,
+            'password' => $this->vesta_login_password,
             'returncode' => 'yes',
-        ),true);
+            'cmd' => 'v-add-domain',
+            'arg1' => $this->vesta_user_name,
+            'arg2' => $domain,
+        ));
 
+        $postdata = http_build_query($postvars);
+
+        // Send POST query via cURL
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_URL, 'https://' . $this->vesta_hostname . ':8083/api/');
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($curl, CURLOPT_POST, true);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, $postdata);
+
+        $answer = curl_exec($curl);
+
+// Check result
         if($answer == 0) {
             echo "Domain has been successfuly created\n";
         } else {
