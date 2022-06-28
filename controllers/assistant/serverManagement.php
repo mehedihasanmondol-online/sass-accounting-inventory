@@ -71,7 +71,7 @@ class ServerManagement
 
         // Send POST query via cURL
         $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, 'http://' . $this->vesta_hostname . ':8083/api/');
+        curl_setopt($curl, CURLOPT_URL, 'https://' . $this->vesta_hostname . ':8083/api/');
         curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
