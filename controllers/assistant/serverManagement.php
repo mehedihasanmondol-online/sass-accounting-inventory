@@ -51,10 +51,13 @@ class ServerManagement
 
 
     function check_and_throw_vesta_exception($code,$success_codes=array(0)){
-        if (!in_array($code, $success_codes))
-        {
+        if ($code == 0){
+
+        }
+        elseif (!in_array($code, $success_codes)){
             throw new Exception($this->error_messages[$code]);
         }
+
     }
 
     function vesta_command_execute($vst_command,$arguments_data,$data_response=false){
@@ -171,9 +174,7 @@ class ServerManagement
 
         $answer = $this->vesta_command_execute('v-add-domain',array(
             'arg2' => $domain
-        ),true);
-
-        echo $answer." and break <br>";
+        ));
         // Check result
         $this->check_and_throw_vesta_exception($answer,array(0,4));
         return true;
