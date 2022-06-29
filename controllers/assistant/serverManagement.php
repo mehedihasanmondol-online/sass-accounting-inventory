@@ -209,6 +209,8 @@ class ServerManagement
         // Check result
         $this->check_and_throw_vesta_exception($answer);
 
+        $db_info['db_name'] = $this->vesta_user_name."_".$db_info['db_name'];
+        $db_info['user_name'] = $this->vesta_user_name."_".$db_info['user_name'];
         return $db_info;
 
     }
