@@ -16,6 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         $server_manager = new ServerManagement();
         try{
             $server_manager->add_domain($_REQUEST['domain']);
+            $server_manager->add_domain_ssl($_REQUEST['domain']);
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());
         }
