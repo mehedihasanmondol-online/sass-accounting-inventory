@@ -222,13 +222,14 @@ class ServerManagement
             $db_name = $db_info['db_name'];
             $db_user_name = $db_info['user_name'];
             $db_password = $db_info['password'];
+            $tmp_dir = ini_get('upload_tmp_dir') ? ini_get('upload_tmp_dir') : sys_get_temp_dir();
             $dump = new Rah\Danpu\Dump;
             $dump
                 ->file(PROJECT_ROOT.'initializer/localhost-development.sql')
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)
-                ->tmp(sys_get_temp_dir());
+                ->tmp($tmp_dir);
 
             new Rah\Danpu\Import($dump);
         } catch (Exception $e) {
