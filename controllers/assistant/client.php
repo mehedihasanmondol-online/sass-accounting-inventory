@@ -20,6 +20,12 @@ class Client
             $server_name = $_SERVER['SERVER_NAME'];
         }
 
+
+        if ($server_name == 'localhost' and isset($argv)){
+            parse_str($argv[1],$params);
+            $server_name=$params['domain'];
+        }
+
         if ($server_name == 'localhost' and (new Server())->is_online_host()){
             $part_of_project_root = explode("/",rtrim(str_replace("\\","/",PROJECT_ROOT),'/'));
             $domain_name_folder = $part_of_project_root[count($part_of_project_root) - 2];
@@ -29,20 +35,13 @@ class Client
         }
         /// remove (www.) if available of this name string
         $server_name = preg_replace("/www\./","",$server_name,1);
-        /// devide name string
-        $explode = explode(".",$server_name);
-        /// is sub domain available ? if explode count = 3 then its true or false
-        if (count($explode) == 3){
-            $sub_domain = $explode[0];
-            // remove sub domain part
-            $server_name = preg_replace("/".$sub_domain."\./","",$server_name,1);
-        }
 
         if($this->serverAssistant->site_port() != 80 && $this->serverAssistant->site_port() != 443){
             $server_name .= ":".$this->serverAssistant->site_port();
         }
         return $server_name;
     }
+
     function is_main_domain(){
         return true;
     }

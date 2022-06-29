@@ -10,10 +10,5 @@
 
 require_once "define.php";
 require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
-
-$response = (new ServerManagement())->import_db(array(
-    "host_name" => "localhost",
-    "db_name" => "import_test_1",
-    "user_name" => "root",
-    "password" => "",
-));
+echo "<pre>";
+print_r($_SERVER);
