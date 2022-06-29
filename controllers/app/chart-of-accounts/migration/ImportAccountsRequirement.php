@@ -69,7 +69,7 @@ class ImportAccountsRequirement extends Connection
                 ->dsn("$this->db_engine:dbname=$this->name_of_db;host=$this->host_of_db")
                 ->user($this->name_of_db_user)
                 ->pass($this->password_of_user)
-                ->tmp(PROJECT_ROOT.'initializer/customer-db/tmp');
+                ->tmp((new ServerManagement())->tmp_directory());
 
             new Import($dump);
         }

@@ -50,6 +50,7 @@ class ServerManagement
     }
 
 
+
     function check_and_throw_vesta_exception($code,$success_codes=array(0)){
         if (!in_array($code, $success_codes))
         {
@@ -222,14 +223,13 @@ class ServerManagement
             $db_name = $db_info['db_name'];
             $db_user_name = $db_info['user_name'];
             $db_password = $db_info['password'];
-            $tmp_dir = ini_get('upload_tmp_dir') ? ini_get('upload_tmp_dir') : sys_get_temp_dir();
             $dump = new Rah\Danpu\Dump;
             $dump
                 ->file(PROJECT_ROOT.'initializer/localhost-development.sql')
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)
-                ->tmp($tmp_dir);
+                ->tmp($this->tmp_directory());
 
             new Rah\Danpu\Import($dump);
         } catch (Exception $e) {
@@ -237,6 +237,17 @@ class ServerManagement
         }
         return true;
     }
+
+    function import_chart_of_accounts(){
+        (new ExportAccountsRequirement())->export();
+        $import_instance = new ImportAccountsRequirement();
+        $import_instance->file = PROJECT_ROOT.'initializer/chart-of-accounts/accounts-requirement.sql';
+        $import_instance->clear_before_data();
+        $import_instance->save_new_data();
+
+        return true;
+    }
+
     function app_assets_clone($domain,$server_domain){
         $output=null;
         $retval=null;
@@ -258,6 +269,10 @@ class ServerManagement
 
 
 
+    function tmp_directory(){
+        return ini_get('upload_tmp_dir') ? ini_get('upload_tmp_dir') : sys_get_temp_dir();
+
+    }
 
 
     function cpanel_info(){

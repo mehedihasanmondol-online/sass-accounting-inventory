@@ -19,6 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             $db_add = $server_manager->add_db();
             $response->data['db_info'] = $db_add;
             $db_import = $server_manager->import_db($db_add);
+            $server_manager->import_chart_of_accounts();
 
         }catch (Exception $exception){
             $response->add_error($exception->getMessage());
