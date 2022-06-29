@@ -226,7 +226,7 @@ class ServerManagement
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)
-                ->tmp(PROJECT_ROOT.'initializer/customer-db/tmp');
+                ->tmp(sys_get_temp_dir());
 
             new Rah\Danpu\Import($dump);
         } catch (Exception $e) {

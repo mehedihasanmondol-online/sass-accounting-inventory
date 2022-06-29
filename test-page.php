@@ -11,4 +11,9 @@
 require_once "define.php";
 require_once(PROJECT_ROOT."controllers/packages/vendor/autoload.php");
 
-$response = (new ServerManagement())->add_domain("company8.digitcare.click");
+$response = (new ServerManagement())->import_db(array(
+    "host_name" => "localhost",
+    "db_name" => "import_test_1",
+    "user_name" => "root",
+    "password" => "",
+));
