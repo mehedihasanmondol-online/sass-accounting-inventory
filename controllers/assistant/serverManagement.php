@@ -68,17 +68,6 @@ class ServerManagement
             'arg1' => $this->vesta_user_name,
         ),$arguments_data);
 
-        echo "<pre>";
-        print_r('https://' . $this->vesta_hostname . ':8083/api/');
-        print_r(array(
-            'user' => $this->vesta_login_user_name,
-            'password' => $this->vesta_login_password,
-            'returncode' => $data_response ? 'no' : 'yes',
-            'cmd' => $vst_command,
-            'arg1' => $this->vesta_user_name,
-        ));
-
-
         $postdata = http_build_query($postvars);
 
         // Send POST query via cURL
