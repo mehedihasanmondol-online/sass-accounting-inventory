@@ -348,6 +348,42 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                             }
                         });
                     };
+                    $scope.account_group_render = function (parent_id) {
+                        Models.request_sender($http,"get","account_source_childes",function (response) {
+
+                            if (response.data !== undefined){
+
+                                let grand_child_template = $(".grand-child-template").html();
+                                if (grand_child_template !== undefined){
+
+                                    let i = 0;
+                                    for (let item of response.data) {
+                                        response.data[i].delete_switch = delete_switch;
+                                        i++;
+                                    }
+
+                                    let grand_child_output = Models.compiler(grand_child_template,response.data);
+                                    $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);
+                                    for(let account of response.data){
+                                        let account_id = account.id;
+
+                                        let child_element = $("[data-grand-child-id='"+account_id+"']");
+                                        child_element.find(".account-info").data("account_info",account);
+
+                                    }
+                                    altair_md.checkbox_radio();
+
+                                }
+
+
+
+
+                            }
+                            $scope.bank_type_initiate();
+                        },["'"+parent_id+"'"]);
+
+                    };
+
 
                     $scope.render_accounts = function(){
 
@@ -458,39 +494,10 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                                             for (let child of secondary_accounts){
                                                 let parent_id = child.id;
+                                                $timeout(function () {
+                                                    $scope.account_group_render(parent_id);
+                                                },1000);
 
-                                                Models.request_sender($http,"get","account_source_childes",function (response) {
-
-                                                    if (response.data !== undefined){
-
-                                                        let grand_child_template = $(".grand-child-template").html();
-                                                        if (grand_child_template !== undefined){
-
-                                                            let i = 0;
-                                                            for (let item of response.data) {
-                                                                response.data[i].delete_switch = delete_switch;
-                                                                i++;
-                                                            }
-
-                                                            let grand_child_output = Models.compiler(grand_child_template,response.data);
-                                                            $("#chart_of_accounts_content .sub-category [data-id='"+parent_id+"']").html(grand_child_output);
-                                                            for(let account of response.data){
-                                                                let account_id = account.id;
-
-                                                                let child_element = $("[data-grand-child-id='"+account_id+"']");
-                                                                child_element.find(".account-info").data("account_info",account);
-
-                                                            }
-                                                            altair_md.checkbox_radio();
-
-                                                        }
-
-
-
-
-                                                    }
-                                                    $scope.bank_type_initiate();
-                                                },["'"+parent_id+"'"]);
                                             }
 
                                         }
@@ -516,6 +523,8 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
 
                     };
                     $scope.render_accounts();
+
+
                 }
                 else{
                     $location.path("chart-of-accounts/"+Models.software_setting_by_key("business_type_id",$rootScope));
