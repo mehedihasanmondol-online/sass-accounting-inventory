@@ -19,7 +19,6 @@ class FileAction
             "challan" => "static/app/assets/img/default/challan.png",
             "no_image" => "static/app/assets/img/default/no-image.png",
             "question" => "static/app/assets/img/default/question.jpg",
-            "doctor_patient" => "static/app/assets/img/gallery/doctor-patient.jpg",
         );
         if ($all_data){
             return $data;
@@ -42,28 +41,53 @@ class FileAction
         return $directory."/";
     }
 
-    function compress_image($source_url, $destination_url, $quality=50)
+    function compress_image($source_url, $destination_url=null, $quality=50)
     {
+        $image_info = array(
+            "stream" => "",
+            "extension" => ""
+        );
         try{
             $image = null;
-            if (file_exists($source_url)){
-                $info = getimagesize($source_url);
-                if ($info['mime'] == 'image/jpeg') $image = imagecreatefromjpeg($source_url);
+            $info = getimagesize($source_url);
+            if (!$destination_url){
+                ob_start();
+            }
+
+            if ($info['mime'] == 'image/jpeg') {
+                $image = imagecreatefromjpeg($source_url);
                 if ($image){
-                    $result = imagejpeg($image, $destination_url, $quality);
+                    imagewebp($image, $destination_url, $quality);
+                    $image_info['extension'] = "webp";
                 }
+            }
+            elseif ($info['mime'] == 'image/png') {
+                $image = imagecreatefrompng($source_url);
+                if ($image){
+                    imagewebp($image, $destination_url, $quality);
+                    $image_info['extension'] = "webp";
+                }
+            }
+
+
+            if (!$destination_url){
+                $image_info['stream'] = ob_get_contents();
+                ob_end_clean();
             }
 
 
         }catch (Exception $exception){
 
         }
-        return true;
+
+        return $image_info;
     }
 
     function image_uploader($input_name,$prefix,$default=''){
         $debugger_instance = new Debugger();
 
+        $settings_instance = new Setting();
+        $cloud_storage_bucket = new CloudStorageBucket();
         /// if expected file missing or empty
         if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
             $default_image = $this->default_image($default);
@@ -71,6 +95,10 @@ class FileAction
                 $data = array(
                     "file_path" => $default_image
                 );
+                if ($settings_instance->external_storage){
+                    $data['file_path'] = $cloud_storage_bucket->file_prefix.$data['file_path'];
+                }
+
                 $debugger_instance->status = 1;
                 $debugger_instance->data = $data;
             }
@@ -78,60 +106,88 @@ class FileAction
         }
 
         $directory = "media/images/".date("Y/m/d");
-        $date_root = PROJECT_ROOT.$directory;
-        if (!file_exists($date_root)){
-            $status = mkdir($date_root,0777,true);
-            if (!$status){
-                $debugger_instance->add_error("Folder not created");
-                return $debugger_instance;
-            }
-        }
-        $storage = new \Upload\Storage\FileSystem($date_root);
-        $file = new \Upload\File($input_name, $storage);
-
         // Optionally you can rename the file on upload
         $new_filename = uniqid();
         $total_file_name = $prefix.$new_filename;
         $total_file_name = preg_replace("/\s+/","_",$total_file_name);
-        $file->setName($total_file_name);
+        if ($settings_instance->external_storage){
+            $data = array(
+                'file_path'  => '',
+            );
 
-        // Validate file upload
-        // MimeType List => http://www.iana.org/assignments/media-types/media-types.xhtml
-        $file->addValidations(array(
-            // Ensure file is of type "image/png"
-            new \Upload\Validation\Mimetype(array('image/png', 'image/gif','image/jpg','image/jpeg')),
+            try{
+                $compress = $this->compress_image($_FILES[$input_name]['tmp_name']);
+                if ($compress['stream']){
+                    $data['file_path'] = $cloud_storage_bucket->upload_raw_stream($compress['stream'],
+                        $directory."/".$total_file_name.'.'.$compress['extension']);
+                }
+                else{
+                    $data['file_path'] = $cloud_storage_bucket->upload_file($_FILES[$input_name]['tmp_name'],
+                        $directory."/".$total_file_name.'.'.(pathinfo($_FILES[$input_name]['name'])['extension']));
+                }
 
-            //You can also add multi mimetype validation
-            //new \Upload\Validation\Mimetype(array('image/png', 'image/gif'))
+            }catch (Exception $exception){
+                $debugger_instance->add_error($exception->getMessage());
+            }
 
-            // Ensure file is no larger than 5M (use "B", "K", M", or "G")
-            new \Upload\Validation\Size('100M')
-        ));
-
-        // Access data about the file that has been uploaded
-        $data = array(
-            'file_path'  => $directory."/".$file->getNameWithExtension(),
-        );
-        $this->compress_image(PROJECT_ROOT.$data['file_path'],PROJECT_ROOT.$data['file_path']);
-
-        // Try to upload file
-        try {
-            // Success!
-            $file->upload();
-        } catch (\Exception $e) {
-            // Fail!
-            $errors = $file->getErrors();
-            $debugger_instance->add_error($errors);
         }
+        else{
+            $date_root = PROJECT_ROOT.$directory;
+            if (!file_exists($date_root)){
+                $status = mkdir($date_root,0777,true);
+                if (!$status){
+                    $debugger_instance->add_error("Folder not created");
+                    return $debugger_instance;
+                }
+            }
+            $storage = new \Upload\Storage\FileSystem($date_root);
+            $file = new \Upload\File($input_name, $storage);
+
+
+            $file->setName($total_file_name);
+
+            // Validate file upload
+            // MimeType List => http://www.iana.org/assignments/media-types/media-types.xhtml
+            $file->addValidations(array(
+                // Ensure file is of type "image/png"
+                new \Upload\Validation\Mimetype(array('image/png', 'image/gif','image/jpg','image/jpeg')),
+
+                //You can also add multi mimetype validation
+                //new \Upload\Validation\Mimetype(array('image/png', 'image/gif'))
+
+                // Ensure file is no larger than 5M (use "B", "K", M", or "G")
+                new \Upload\Validation\Size('100M')
+            ));
+
+            // Access data about the file that has been uploaded
+            $data = array(
+                'file_path'  => $directory."/".$file->getNameWithExtension(),
+            );
+            $this->compress_image(PROJECT_ROOT.$data['file_path'],PROJECT_ROOT.$data['file_path']);
+
+            // Try to upload file
+            try {
+                // Success!
+                $file->upload();
+            } catch (\Exception $e) {
+                // Fail!
+                $errors = $file->getErrors();
+                $debugger_instance->add_error($errors);
+            }
+        }
+
         if (!$debugger_instance->issue_found()){
             $debugger_instance->status = 1;
             $debugger_instance->data = $data;
         }
         return $debugger_instance;
     }
+
     function multiple_image_uploader($input_name,$prefix,$default=''){
         $debugger = new Debugger();
         $list_of_files = array();
+        $settings_instance = new Setting();
+        $cloud_storage_bucket = new CloudStorageBucket();
         /// if expected file missing or empty
         if (!isset($_FILES[$input_name]['name']) or empty($_FILES[$input_name]['name'])){
             $default_image = $this->default_image($default);
@@ -139,6 +195,10 @@ class FileAction
                 $data = array(
                     "file_path" => $default_image
                 );
+                if ($settings_instance->external_storage){
+                    $data['file_path'] = $cloud_storage_bucket->file_prefix.$data['file_path'];
+                }
+
                 $list_of_files[] = $data;
             }
 
@@ -146,13 +206,16 @@ class FileAction
         else{
             $directory = "media/images/".date("Y/m/d");
             $date_root = PROJECT_ROOT.$directory;
-            if (!file_exists($date_root)){
-                $status = mkdir($date_root,0777,true);
-                if (!$status){
-                    $debugger->add_error("Folder not created");
-                    return $debugger;
+            if (!$settings_instance->external_storage){
+                if (!file_exists($date_root)){
+                    $status = mkdir($date_root,0777,true);
+                    if (!$status){
+                        $debugger->add_error("Folder not created");
+                        return $debugger;
+                    }
                 }
             }
+
 
             foreach ($_FILES[$input_name]['name'] as $index => $name){
                 if ($name){
@@ -182,17 +245,47 @@ class FileAction
 
                         $total_file_name = preg_replace("/\s+/","_",$total_file_name);
                         $file_path = $directory."/".$total_file_name;
-                        $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
-                        if ($file_move){
-                            $list_of_files[] = array(
-                                "file_path" => $file_path,
-                                "index" => $index,
-                            );
-                            $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
+
+                        if ($settings_instance->external_storage){
+                            try{
+
+                                $compress = $this->compress_image($tmp_file);
+                                if ($compress['stream']){
+                                    $list_of_files[] = array(
+                                        "file_path" => $cloud_storage_bucket->upload_raw_stream($compress['stream'],$file_path.'.'.$compress['extension']),
+                                        "index" => $index,
+                                    );
+
+                                }
+                                else{
+                                    $list_of_files[] = array(
+                                        "file_path" => $cloud_storage_bucket->upload_file($tmp_file,$file_path),
+                                        "index" => $index,
+                                    );
+                                }
+
+
+                            }catch (Exception $exception){
+                                $debugger->add_error($exception->getMessage());
+                            }
+
+
+
                         }
                         else{
-                            $debugger->add_error( $sl. " file upload failed");
+                            $file_move = move_uploaded_file($tmp_file,$date_root."/".$total_file_name);
+                            if ($file_move){
+                                $list_of_files[] = array(
+                                    "file_path" => $file_path,
+                                    "index" => $index,
+                                );
+                                $this->compress_image(PROJECT_ROOT.$file_path,PROJECT_ROOT.$file_path);
+                            }
+                            else{
+                                $debugger->add_error( $sl. " file upload failed");
+                            }
                         }
+
                     }
                 }
             }
@@ -240,23 +333,45 @@ class FileAction
         return $destination;
     }
     function file_deleter($file_name){
+
         $result = true;
         $default_images = $this->default_image("",true);
-        foreach ($default_images as $image){
-            $image_name = PROJECT_ROOT.$image;
-            if($file_name == $image_name){
-                return true;
+
+        $settings_instance = new Setting();
+        $cloud_storage_bucket = new CloudStorageBucket();
+        if ($settings_instance->external_storage){
+            foreach ($default_images as $image){
+                $image_name = $cloud_storage_bucket->file_prefix.$image;
+                if($file_name == $image_name){
+                    return true;
+                }
             }
-        }
-        if (file_exists($file_name)){
-            $status = unlink($file_name);
-            if (!$status){
-                $result = false;
+
+            $file_explode = explode($cloud_storage_bucket->file_prefix,$file_name);
+            $bucket_file_name = $file_explode[1] ?? '';
+            if ($bucket_file_name){
+                $result = $cloud_storage_bucket->delete_file($bucket_file_name);
             }
+
         }
         else{
-            $result = true;
+            foreach ($default_images as $image){
+                $image_name = PROJECT_ROOT.$image;
+                if($file_name == $image_name){
+                    return true;
+                }
+            }
+            if (file_exists($file_name)){
+                $status = unlink($file_name);
+                if (!$status){
+                    $result = false;
+                }
+            }
+            else{
+                $result = true;
+            }
         }
+
         return $result;
     }
 

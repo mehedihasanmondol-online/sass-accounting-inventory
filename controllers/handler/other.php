@@ -1269,6 +1269,9 @@ class other{
 
         return $return_object;
     }
+    function support_document_deleter($id){
+        return (new SupportImage())->delete($id)->conclusion();
+    }
 
     function document_deleter($document_id,$document_sub_type,$document_type){
         $result = array();

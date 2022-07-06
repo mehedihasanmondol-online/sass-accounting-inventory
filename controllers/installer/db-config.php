@@ -31,30 +31,15 @@
                         }
                         else{
                             try{
+                                (new WebSiteHandShack());/// session config saved in __construct method
 
-                                // Send POST query via cURL
-                                $curl = curl_init();
-                                curl_setopt($curl, CURLOPT_URL, 'https://digit.care/api/system/CustomerDomainConfig.php?domain='.(new Client())->main_domain());
-                                curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
-                                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-                                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+                                $this->db_host = $_SESSION['mysql_host_name'];
+                                $this->db_name = $_SESSION['db_name'];
+                                $this->db_user_name = $_SESSION['db_user_name'];
+                                $this->db_password = $_SESSION['db_password'];
 
-                                $raw_response = curl_exec($curl);
-                                $response = json_decode($raw_response,true);
-                                $status = $response['status'] ?? 0;
-                                if ($status){
-                                    $_SESSION['domain_config'] = $response['data'];
-
-                                    $this->db_host = $_SESSION['mysql_host_name'];
-                                    $this->db_name = $_SESSION['db_name'];
-                                    $this->db_user_name = $_SESSION['db_user_name'];
-                                    $this->db_password = $_SESSION['db_password'];
-                                }
-                                else{
-                                    die($raw_response);
-                                }
                             }catch (Exception $exception){
-                                die($exception->getMessage());
+
                             }
 
                         }

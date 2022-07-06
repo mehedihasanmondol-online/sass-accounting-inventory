@@ -61,6 +61,7 @@ class SettingPropertyView{
     public $invoice_optional_inputs = true;
     public $doctor_and_patient = true;
     public $appVersion = true;
+    public $external_storage = true;
 }
 
 class BranchSettingPropertyView{

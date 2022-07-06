@@ -42,6 +42,7 @@ class Setting
     public $form_issue_date_is_current_date = 0;
     public $doctor_and_patient = 0;
     public $appVersion = 0;
+    public $external_storage = 1;
 
     public $file = "";
 

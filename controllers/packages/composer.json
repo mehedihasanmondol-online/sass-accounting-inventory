@@ -23,7 +23,8 @@
         "nimmneun/onesheet": "^1.2",
         "mauretto78/array-query": "^1.19",
         "m1/env": "^2.2",
-        "minishlink/web-push": "^6.0"
+        "minishlink/web-push": "^6.0",
+        "google/cloud-storage": "^1.27"
     },
     "autoload": {
         "classmap": [

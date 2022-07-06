@@ -26,12 +26,15 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'R' => 
         array (
+            'Rize\\' => 5,
             'Rakit\\Validation\\' => 17,
         ),
         'P' => 
         array (
+            'Psr\\Log\\' => 8,
             'Psr\\Http\\Message\\' => 17,
             'Psr\\Http\\Client\\' => 16,
+            'Psr\\Cache\\' => 10,
             'Picqer\\Barcode\\' => 15,
         ),
         'O' => 
@@ -40,6 +43,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         ),
         'M' => 
         array (
+            'Monolog\\' => 8,
             'Minishlink\\WebPush\\' => 19,
             'Mike42\\' => 7,
             'MatthiasMullie\\PathConverter\\' => 29,
@@ -63,9 +67,14 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
             'GuzzleHttp\\Psr7\\' => 16,
             'GuzzleHttp\\Promise\\' => 19,
             'GuzzleHttp\\' => 11,
+            'Google\\Cloud\\Storage\\' => 21,
+            'Google\\Cloud\\Core\\' => 18,
+            'Google\\CRC32\\' => 13,
+            'Google\\Auth\\' => 12,
         ),
         'F' => 
         array (
+            'Firebase\\JWT\\' => 13,
             'FG\\' => 3,
         ),
         'E' => 
@@ -108,9 +117,17 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/sendgrid/php-http-client/lib',
         ),
+        'Rize\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/rize/uri-template/src/Rize',
+        ),
         'Rakit\\Validation\\' => 
         array (
             0 => __DIR__ . '/..' . '/rakit/validation/src',
+        ),
+        'Psr\\Log\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
         'Psr\\Http\\Message\\' => 
         array (
@@ -121,6 +138,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
+        'Psr\\Cache\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/cache/src',
+        ),
         'Picqer\\Barcode\\' => 
         array (
             0 => __DIR__ . '/..' . '/picqer/php-barcode-generator/src',
@@ -128,6 +149,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'OneSheet\\' => 
         array (
             0 => __DIR__ . '/..' . '/nimmneun/onesheet/src/OneSheet',
+        ),
+        'Monolog\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
         'Minishlink\\WebPush\\' => 
         array (
@@ -185,6 +210,26 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'GuzzleHttp\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
+        ),
+        'Google\\Cloud\\Storage\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/google/cloud-storage/src',
+        ),
+        'Google\\Cloud\\Core\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/google/cloud-core/src',
+        ),
+        'Google\\CRC32\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/google/crc32/src',
+        ),
+        'Google\\Auth\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/google/auth/src',
+        ),
+        'Firebase\\JWT\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
         'FG\\' => 
         array (
@@ -858,6 +903,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'CashFlowReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/CashFlowReport.php',
         'CheckDocument' => __DIR__ . '/../..' . '/../app/document/check-document/CheckDocument.php',
         'Client' => __DIR__ . '/../..' . '/../assistant/client.php',
+        'CloudStorageBucket' => __DIR__ . '/../..' . '/../system/google-cloud/bucket-storage/CloudStorageBucket.php',
         'CombinedAdditionalStock' => __DIR__ . '/../..' . '/../app/item/combined-stock/CombinedAdditionalStock.php',
         'CommonAssistant' => __DIR__ . '/../..' . '/../share/commonAssistant.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
@@ -1199,6 +1245,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'Unit' => __DIR__ . '/../..' . '/../app/item/Unit.php',
         'UnmatchedBranchItemWithBranchMatch' => __DIR__ . '/../..' . '/../app/chart-of-accounts/migration/element-transaction-fixer/UnmatchedBranchItemWithBranchMatch.php',
         'Vendor' => __DIR__ . '/../..' . '/../app/vendor/Vendor.php',
+        'WebSiteHandShack' => __DIR__ . '/../..' . '/../system/WebSiteHandShack.php',
         'common' => __DIR__ . '/../..' . '/../handler/common.php',
         'cpanelAPI' => __DIR__ . '/../..' . '/other/cpanel-UAPI-class/cpaneluapi.class.php',
         'data_validator' => __DIR__ . '/../..' . '/../handler/validator.php',

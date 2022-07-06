@@ -891,7 +891,11 @@ Models.init_requirement = function(){
 };
 
 Models.dropify = function(options={},elem='.dropify'){
-  return $(elem).dropify(options);
+    let default_options = {
+        imgFileExtensions:['png', 'jpg', 'jpeg', 'gif', 'bmp','webp']
+    };
+    Object.assign(default_options,options);
+  return $(elem).dropify(default_options);
 };
 
 Models.demo_countries_init = function(element = ".countries"){
