@@ -171,7 +171,7 @@
 
         <?php endif ?>
 
-        <link crossorigin="use-credentials" rel="manifest" href="<?php echo $web_site_hand_shack->manifest_file(); ?>?version=<?php echo $software_info['appVersion'] ?>">
+        <link rel="manifest" href="manifest.json?version=<?php echo $software_info['appVersion'] ?>">
 
     </head>
     <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
