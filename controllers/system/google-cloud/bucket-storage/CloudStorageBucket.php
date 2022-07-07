@@ -112,14 +112,8 @@ class CloudStorageBucket
          $maxAgeSeconds = 3600;
 
         $bucket->update([
-            'cors' => [
-                [
-                    'method' => [$method],
-                    'origin' => [$origin],
-                    'responseHeader' => [$responseHeader],
-                    'maxAgeSeconds' => $maxAgeSeconds,
-                ]
-            ]
+            'cors' => null,
+
         ]);
 
     }
