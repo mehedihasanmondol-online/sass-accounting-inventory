@@ -320,9 +320,9 @@
         <script>
 
             /// initial load
-            let js_element = document.createElement("script");
+            var js_element = document.createElement("script");
             js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
-            let body = document.getElementsByTagName('body')[0];
+            var body = document.getElementsByTagName('body')[0];
             body.appendChild(js_element);
         </script>
 
