@@ -280,7 +280,7 @@
 
                     });
 
-                    navigator.serviceWorker.register("<?php echo $web_site_hand_shack->sw_file(); ?>")
+                    navigator.serviceWorker.register("sw.js")
                         .then(function (reg) {
                             console.log("Service worker registered");
 
