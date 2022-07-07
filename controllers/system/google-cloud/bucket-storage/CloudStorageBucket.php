@@ -70,9 +70,14 @@ class CloudStorageBucket
             'keyFilePath' => $this->secret_file,
         ]);
 
-        $bucket = $storage->bucket($this->bucket_name);
-        $object = $bucket->object($path);
-        $object->delete();
+        try{
+            $bucket = $storage->bucket($this->bucket_name);
+            $object = $bucket->object($path);
+            $object->delete();
+        }catch (Exception $exception){
+
+        }
+
 
         return true;
     }

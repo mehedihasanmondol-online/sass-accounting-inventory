@@ -20,6 +20,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         array (
             'SendGrid\\Stats\\' => 15,
             'SendGrid\\Mail\\' => 14,
+            'SendGrid\\Helper\\' => 16,
             'SendGrid\\EventWebhook\\' => 22,
             'SendGrid\\Contacts\\' => 18,
             'SendGrid\\' => 9,
@@ -104,6 +105,10 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'SendGrid\\Mail\\' => 
         array (
             0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/mail',
+        ),
+        'SendGrid\\Helper\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/sendgrid/sendgrid/lib/helper',
         ),
         'SendGrid\\EventWebhook\\' => 
         array (
