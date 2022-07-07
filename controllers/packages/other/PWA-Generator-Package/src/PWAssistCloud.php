@@ -16,7 +16,7 @@ class PWAssistCloud extends PWAssist {
         $cloud_storage = new CloudStorageBucket();
         $web_site_instance = new WebSiteHandShack();
         try {
-            $xml = simplexml_load_file($cloud_storage->file_prefix.$web_site_instance->customer_id."/".self::PWA_CONFIGFILE);
+            $xml = simplexml_load_file($cloud_storage->file_bucket_prefix.$web_site_instance->customer_id."/".self::PWA_CONFIGFILE);
         }
         catch (Exception $e) {
             die ('Wrong XML in pwa_config.xml. Job aborted: '. $e->getMessage());
