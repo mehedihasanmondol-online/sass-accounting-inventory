@@ -13,6 +13,7 @@
     $protocol = $server_instance->site_protocol();
     $main_domain = $client_instance->main_domain();
 
+
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
     if ($setting_instance->assistant->client->logged_user_type() !== 'system_designer' and $setting_instance->assistant->client->logged_user_id()){
@@ -58,23 +59,30 @@
 
     }
 
+    $web_site_hand_shack = new WebSiteHandShack();
+
     $browser_name = $client_instance->getBrowser()['name'];
+    $service_worker = 1;
     $compress = 1;
+
     $local_servers = array(
         "accounting-inventory.com",
         "localhost",
     );
-    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
-//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
-        $compress = 0;
-    }
-    $sub_domain_software_info = array();
 
-    if (!$software_info['appVersion']){
+//    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
+    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
+        $service_worker = 0;
         $compress = 0;
     }
-    
-//    $compress = 0;
+
+    if (!$web_site_hand_shack->sw_file()){
+        $service_worker = 0;
+    }
+
+
+
+
 ?>
 
 <!doctype html>
@@ -145,14 +153,11 @@
             }
         </style>
 
-        <?php if ($compress):?>
         <style class="consider">
             html{font:400 14px/20px "Helvetica Neue", Helvetica, Arial, sans-serif;text-size-adjust:100%;background:rgb(236, 236, 236);color:rgb(68, 68, 68);height:100%;overflow:hidden auto;}body{margin:0px;min-height:100%;font:400 14px/1.42857 Roboto, sans-serif;padding-top:48px;box-sizing:border-box;}article, aside, details, figcaption, figure, footer, header, main, nav, section, summary{display:block;}#header_main{background:rgb(25, 118, 210);box-shadow:rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;padding:0px 25px;height:48px;left:0px;position:fixed;right:0px;top:0px;z-index:1104;}#header_main, #page_content, #top_bar{will-change:margin;transition:margin 280ms ease 0s;}.sidebar_main_open #header_main, .sidebar_main_open #page_content, .sidebar_main_open #top_bar{margin-left:240px;}.disable_transitions #header_main, .disable_transitions #header_main .sSwitch .sSwitchIcon, .disable_transitions #header_main .sSwitch .sSwitchIcon::after, .disable_transitions #header_main .sSwitch .sSwitchIcon::before, .disable_transitions #page_content, .disable_transitions #sidebar_main, .disable_transitions #top_bar{transition:none 0s ease 0s !important;}.uk-navbar{background:rgb(245, 245, 245);color:rgb(68, 68, 68);border:1px solid rgba(0, 0, 0, 0.06);border-radius:4px;}#header_main .uk-navbar{border:none;background:0px 0px;}#sidebar_main{width:240px;border-right:1px solid rgba(0, 0, 0, 0.12);position:fixed;height:100%;top:0px;bottom:0px;left:0px;transform:translate3d(-240px, 0px, 0px);z-index:1204;background:rgb(255, 255, 255);transition:all 280ms cubic-bezier(0.4, 0, 0.2, 1) 0s;}#sidebar_main, #sidebar_main *, #sidebar_main ::after, #sidebar_main ::before, #sidebar_main::after, #sidebar_main::before{box-sizing:border-box;}.sidebar_main_open #sidebar_main{transform:translate3d(0px, 0px, 0px);}#sidebar_main .sidebar_main_header{height:89px;border-bottom:1px solid rgba(0, 0, 0, 0.12);margin-bottom:20px;background-image:url("static/app/assets/img/sidebar_head_bg.png");background-repeat:no-repeat;background-position:0px 0px;position:relative;}#page_content_inner{padding:24px 24px 100px;}h1, h2, h3, h4, h5, h6{margin:0px 0px 15px;font-family:Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;font-weight:500;color:rgb(68, 68, 68);text-transform:none;}.uk-h1, h1{font-size:36px;line-height:42px;}
 
         </style>
-
-        <?php else: ?>
-
+        <?php if (!$compress):?>
             <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
             <!-- altair admin -->
             <link rel="stylesheet" href="static/app/assets/css/main.css" media="all">
@@ -167,15 +172,7 @@
 
         <?php endif ?>
 
-        <link rel="manifest" href="manifest.json?version=<?php echo $software_info['appVersion'] ?>">
-        <?php if ($sub_domain_software_info){?>
-
-        <meta property="og:url"           content="<?php echo $protocol."://".$main_domain. $_SERVER['REQUEST_URI']?>" />
-        <meta property="og:type"          content="website" />
-        <meta property="og:title"         content="<?php echo $sub_domain_software_info['title'] ?>" />
-        <meta property="og:description"   content="<?php echo strip_tags($sub_domain_software_info['share_description']) ?>" />
-        <meta property="og:image"         content="<?php echo $protocol."://".$main_domain."/". $sub_domain_software_info['share_image'] ?>?version=<?php echo $software_info['appVersion'] ?>" />
-        <?php } ?>
+        <link rel="manifest" href="<?php echo $web_site_hand_shack->manifest_file(); ?>?version=<?php echo $software_info['appVersion'] ?>">
 
     </head>
     <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
@@ -266,61 +263,38 @@
         </script>
 
         <?php
-            echo "<script> let compress = $compress;  let offline_switch = $software_offline_switch;  </script>";
+            echo "<script> let offline_switch = $software_offline_switch;  </script>";
         ?>
-        <?php if ($compress):?>
+
+        <?php if ($service_worker):?>
             <script>
-                if (compress){
-                    if("serviceWorker" in navigator){
-                        navigator.serviceWorker.ready.then( registration => {
-                            // registration.active.postMessage("GetVersion");
+                if("serviceWorker" in navigator){
+                    navigator.serviceWorker.ready.then( registration => {
+                        <?php if ($compress): ?>
+                        /// initial load
+                        let js_element = document.createElement("script");
+                        js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
+                        let body = document.getElementsByTagName('body')[0];
+                        body.appendChild(js_element);
+                        <?php endif; ?>
+                        /// initial load end
 
-                            /// initial load
-                            let js_element = document.createElement("script");
-                            js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
-                            let body = document.getElementsByTagName('body')[0];
-                            body.appendChild(js_element);
-                            /// initial load end
+                    });
 
-                        });
+                    navigator.serviceWorker.register(<?php echo $web_site_hand_shack->sw_file(); ?>)
+                        .then(function (reg) {
+                            console.log("Service worker registered");
 
-                        // navigator.serviceWorker.addEventListener('message', event => {
-                        //     if (event.data.type === 'GetVersion') {
-                        //         AppVersion = event.data.version;
-                        //     }
-                        //
-                        //
-                        //
-                        // });
 
-                        navigator.serviceWorker.register("sw.js")
-                            .then(function (reg) {
-                                console.log("Service worker registered");
-
-                                // reg.onupdatefound = () => {
-                                //     const installingWorker = reg.installing;
-                                //     installingWorker.onstatechange = (r) => {
-                                //         if (installingWorker.state === 'installed' &&
-                                //             navigator.serviceWorker.controller) {
-                                //             // Preferably, display a message asking the user to reload...
-                                //             Models.confirm(function () {
-                                //                 location.reload();
-                                //             },"New version found, Update now. <br> <span class='uk-text-small uk-text-muted'> </span>");
-                                //
-                                //
-                                //         }
-                                //
-                                //     };
-                                // };
-
-                            }).catch(function (result) {
-                            console.log("Service worker registration failed");
-                            console.log(result);
-                        });
-                    }
+                        }).catch(function (result) {
+                        console.log("Service worker registration failed");
+                        console.log(result);
+                    });
                 }
             </script>
-        <?php else:?>
+        <?php endif;?>
+
+        <?php if(!$compress):?>
 
         <!-- common functions -->
 

@@ -10,18 +10,16 @@ use Google\Cloud\Storage\StorageClient;
 
 class CloudStorageBucket
 {
-    public $assistant;
-
-
     public $project_id = 'storied-glazing-340216';
     public $bucket_name = 'digi-care-asian-user-bucket';
     public $secret_file = "";
     public $file_prefix = "https://cdn.digitcare.click/";
+    public $file_bucket_prefix = 'https://storage.googleapis.com/';
 
     public function __construct()
     {
         $this->secret_file = PROJECT_ROOT.'controllers/system/google-cloud/bucket-storage/storied-glazing-340216-44e94b608cb4.json';
-
+        $this->file_bucket_prefix .= $this->bucket_name."/";
     }
 
 
@@ -78,6 +76,17 @@ class CloudStorageBucket
 
         return true;
     }
+    function is_file_exist($path){
+
+        $storage = new StorageClient([
+            'keyFilePath' => $this->secret_file,
+        ]);
+
+        $bucket = $storage->bucket($this->bucket_name);
+        $object = $bucket->object($path);
+        return $object->exists();
+    }
+
 
 
 

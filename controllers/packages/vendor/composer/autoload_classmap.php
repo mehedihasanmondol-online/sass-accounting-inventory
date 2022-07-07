@@ -743,6 +743,7 @@ return array(
     'OpeningBalanceUserOption' => $baseDir . '/../app/document/document-type-options/opening-balance-types/OpeningBalanceUserOption.php',
     'PWAConfiguration' => $baseDir . '/../system/PWAConfiguration.php',
     'PWAssist' => $baseDir . '/other/PWA-Generator-Package/src/PWAssist.php',
+    'PWAssistCloud' => $baseDir . '/other/PWA-Generator-Package/src/PWAssistCloud.php',
     'Page' => $baseDir . '/../authentication/Page.php',
     'PageComponent' => $baseDir . '/../system/PageComponent.php',
     'PageRequirementModel' => $baseDir . '/../app/chart-of-accounts/report/page-requirement/PageRequirementModel.php',

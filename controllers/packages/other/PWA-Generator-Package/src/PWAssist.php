@@ -12,20 +12,20 @@
 class PWAssist {
 
     const MANIFEST_NAME = 'manifest.json';
-    const PWA_CONFIGFILE = PROJECT_ROOT.'initializer/pwa-config/pwa_config.xml';
+    const PWA_CONFIGFILE = 'initializer/pwa-config/pwa_config.xml';
     const VERSION = '0.10';
 
     static $BR = '<br>';
 
     private static $_inConcole = false;
-    private static $_fl = array();
+    protected static $_fl = array();
 
-    private static $_skip_keys = array(
+    protected static $_skip_keys = array(
       'created_date','fileTypes','ignoreFolders','ignoreFiles','fileSizeLimit','dynamicTest'
     );
 
     // default configuration
-    private static $defaultCfg = array(
+    protected static $defaultCfg = array(
       'appName' => 'My Application'
       ,'copyRight' => 'My Company'
       ,'author' => 'Noname'
@@ -56,7 +56,7 @@ class PWAssist {
 
     private static $_swTemplates = array();
 
-    private static $cfg = array();
+    protected static $cfg = array();
     /**
     * Add or replace ignore-folders names
     *
@@ -99,9 +99,9 @@ class PWAssist {
 
     public static function loadConfig($options='') {
 
-        if (is_file(self::PWA_CONFIGFILE)) {
+        if (is_file(PROJECT_ROOT.self::PWA_CONFIGFILE)) {
             try {
-                $xml = simplexml_load_file(self::PWA_CONFIGFILE);
+                $xml = simplexml_load_file(PROJECT_ROOT.self::PWA_CONFIGFILE);
             }
             catch (Exception $e) {
                 die ('Wrong XML in pwa_config.xml. Job aborted: '. $e->getMessage());
@@ -395,13 +395,13 @@ EOHTM;
 //        self::_scanDir(self::$cfg['startFolder']);
         $dateCreate = date('d.m.Y H:i:s');
 //        $filelist = implode(",\n  ", self::$_fl);
-        $sw_tplname = self::$cfg['swTemplate'];
+        $sw_tplname = PROJECT_ROOT.self::$cfg['swTemplate'];
 
         $dynamicTest = "";
-        $dynamicPart = explode(',', self::$cfg['dynamicPart']);
-        foreach($dynamicPart as $dypart) {
-            $dynamicTest .= "\n  if(e.request.url.indexOf('$dypart') > -1) isDynamic = true;";
-        }
+//        $dynamicPart = explode(',', self::$cfg['dynamicPart']);
+//        foreach($dynamicPart as $dypart) {
+//            $dynamicTest .= "\n  if(e.request.url.indexOf('$dypart') > -1) isDynamic = true;";
+//        }
 
         if (!empty(self::$cfg['swTemplate']) && is_file($sw_tplname)) $swCode = file_get_contents($sw_tplname);
         else {
@@ -436,9 +436,9 @@ EOJS;
         }
 
         $swCode = strtr($swCode, $replarr);
-        file_put_contents(self::$cfg['swFilename'], $swCode);
+        file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
         return (
-          'File created: '. self::$cfg['swFilename'] . self::$BR . '- Files to be cached by service worker: '
+          'File created: '. PROJECT_ROOT.self::$cfg['swFilename'] . self::$BR . '- Files to be cached by service worker: '
             . count(self::$_fl) . self::$BR
         );
 
@@ -460,7 +460,7 @@ EOJS;
             $cfgbody .= "  <$key>" . htmlentities($newval) . "</$key>\n";
         }
         $cfgbody .= "</PWA-config>";
-        file_put_contents(self::PWA_CONFIGFILE, $cfgbody);
+        file_put_contents(PROJECT_ROOT.self::PWA_CONFIGFILE, $cfgbody);
         self::loadConfig($options); // re-read changed configuration
     }
     /**
@@ -576,8 +576,8 @@ EOJSON;
 
         if (count($files)) foreach($files as $onef) {
             $basename = basename($onef);
-            if ($basename === self::$cfg['swFilename']) continue;
-            if ($basename === self::MANIFEST_NAME) continue;
+            if ($basename === PROJECT_ROOT.self::$cfg['swFilename']) continue;
+            if ($basename === PROJECT_ROOT.self::MANIFEST_NAME) continue;
             if ($sizeLimit>0 && filesize($onef) > $sizeLimit)
                 continue;
             if (realpath($onef) === realpath($thisfile)) continue;

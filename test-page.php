@@ -65,7 +65,8 @@ if (isset($_REQUEST['save'])){
 
 }
 
-
+$cloud_storage = new CloudStorageBucket();
+$cloud_storage->upload_raw_stream('<h1>hellow</h1>',"hellow.html");
 ?>
 
 <form method="post" action="" enctype="multipart/form-data">

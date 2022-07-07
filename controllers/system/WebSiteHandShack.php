@@ -25,6 +25,10 @@ class WebSiteHandShack
 
     public function __construct()
     {
+        if ((new Server())->is_localhost()){
+            $this->site_address = "http://localhost/";
+        }
+
         if (isset($_SESSION['domain_config'])){
             $this->customer_id = $_SESSION['domain_config']['customer_id'];
         }
@@ -35,6 +39,26 @@ class WebSiteHandShack
         }
 
     }
+
+    public function sw_file()
+    {
+        $result = '';
+        if (isset($_SESSION['domain_config'])){
+            $result =  $_SESSION['domain_config']['sw_file'];
+        }
+        return $result;
+    }
+
+    public function manifest_file()
+    {
+        $result = '';
+        if (isset($_SESSION['domain_config'])){
+            $result =  $_SESSION['domain_config']['manifest_file'];
+        }
+        return $result;
+    }
+
+
 
     public function get_domain_config(){
         $config = $this->default_config;

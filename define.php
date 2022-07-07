@@ -43,6 +43,7 @@
     $setting_instance = new Setting();
     $setting_instance->update_property();
     $software_info = $setting_instance->get_setting();
+    $software_info['appVersion'] = $setting_instance->appVersion;
     if ($software_info){
         if (isset($software_info['time_zone'])){
             $timezone = $software_info['time_zone'];

@@ -83,7 +83,7 @@ class FileAction
         return $image_info;
     }
 
-    function image_uploader($input_name,$prefix,$default=''){
+    function image_uploader($input_name,$prefix,$default='',$with_compress=true){
         $debugger_instance = new Debugger();
 
         $settings_instance = new Setting();
@@ -116,15 +116,22 @@ class FileAction
             );
 
             try{
-                $compress = $this->compress_image($_FILES[$input_name]['tmp_name']);
-                if ($compress['stream']){
-                    $data['file_path'] = $cloud_storage_bucket->upload_raw_stream($compress['stream'],
-                        $directory."/".$total_file_name.'.'.$compress['extension']);
+                if ($with_compress){
+                    $compress = $this->compress_image($_FILES[$input_name]['tmp_name']);
+                    if ($compress['stream']){
+                        $data['file_path'] = $cloud_storage_bucket->upload_raw_stream($compress['stream'],
+                            $directory."/".$total_file_name.'.'.$compress['extension']);
+                    }
+                    else{
+                        $data['file_path'] = $cloud_storage_bucket->upload_file($_FILES[$input_name]['tmp_name'],
+                            $directory."/".$total_file_name.'.'.(pathinfo($_FILES[$input_name]['name'])['extension']));
+                    }
                 }
                 else{
                     $data['file_path'] = $cloud_storage_bucket->upload_file($_FILES[$input_name]['tmp_name'],
                         $directory."/".$total_file_name.'.'.(pathinfo($_FILES[$input_name]['name'])['extension']));
                 }
+
 
             }catch (Exception $exception){
                 $debugger_instance->add_error($exception->getMessage());
