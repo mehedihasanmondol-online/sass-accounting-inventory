@@ -21,6 +21,8 @@ RewriteRule ^angular-route.min.js.map static/app/assets/js/angular-route.min.js.
 RewriteRule ^angular-sanitize.min.js.map static/app/assets/js/angular-sanitize.min.js.map [L]
 
 RewriteRule ^favicon.png static/app/assets/img/favicon.png [L]
+RewriteRule ^manifest.json https://cdn.digitcare.click/49/manifest.json [L]
+RewriteRule ^sw.js https://cdn.digitcare.click/49/sw.js [L]
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
