@@ -1125,48 +1125,7 @@ class other{
     }
 
     function logout(){
-
-        $return_object = array(
-            "status" => 1,
-            "errors" => array(),
-            "messages" => array()
-        );
-        if (isset($_SESSION['sub_domain'])){
-            // store sub domain sessions
-            $sub_domain = $_SESSION['sub_domain'];
-            $is_domain_adjustment = $is_main_domain = null;
-            if (isset($_SESSION['is_domain_adjustment'])){
-                $is_domain_adjustment = $_SESSION['is_domain_adjustment'];
-            }
-            if (isset($_SESSION['is_main_domain'])){
-                $is_main_domain = $_SESSION['is_main_domain'];
-            }
-
-            /// clear all session
-            session_unset();
-            $_SESSION['sub_domain'] = $sub_domain;
-            if ($is_domain_adjustment){
-                $_SESSION['is_domain_adjustment'] = $is_domain_adjustment;
-            }
-            if ($is_main_domain){
-                $_SESSION['is_main_domain'] = $is_main_domain;
-            }
-
-        }
-        else{
-            session_unset();
-        }
-
-//            session_destroy();
-        $protocol = $this->common->site_protocol();
-        $main_domain = $this->common->main_domain();
-        $root_path = $protocol.'://'.$main_domain.'/login';
-//            if ($this->common->sub_domain() and $this->common->is_domain_adjustment()){
-//                $root_path = $protocol.'://'.$main_domain.'/login';
-//            }
-
-        $return_object['redirect_url'] = $root_path;
-        return $return_object;
+        return (new Login())->logout();
     }
     function deleter($table_name,$id){
 

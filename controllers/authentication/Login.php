@@ -205,4 +205,19 @@ class Login
         }
         return $debugger_instance;
     }
+    function logout(){
+
+        $return_object = array(
+            "status" => 1,
+            "errors" => array(),
+            "messages" => array()
+        );
+
+        session_unset();
+        $protocol = (new Server())->site_protocol();
+        $main_domain = (new Client())->main_domain();
+        $root_path = $protocol.'://'.$main_domain.'/login';
+        $return_object['redirect_url'] = $root_path;
+        return $return_object;
+    }
 }
