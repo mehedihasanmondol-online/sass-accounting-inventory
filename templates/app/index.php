@@ -80,6 +80,8 @@
         $service_worker = 0;
     }
 
+    $compress = 0;
+
 
 
 
