@@ -280,9 +280,7 @@
 
                     });
 
-                    navigator.serviceWorker.register("pwa/sw.js",{
-                        {scope: '<?php echo (new Client())->main_domain(); ?>'}
-                    })
+                    navigator.serviceWorker.register("pwa/sw.js",{scope: '<?php echo (new Client())->main_domain(); ?>'})
                         .then(function (reg) {
                             console.log("Service worker registered");
 
