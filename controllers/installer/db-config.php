@@ -24,19 +24,19 @@
                 else{
                     if ((new Server())->is_online_host()){
                         if (isset($_SESSION['domain_config'])){
-                            $this->db_host = $_SESSION['mysql_host_name'];
-                            $this->db_name = $_SESSION['db_name'];
-                            $this->db_user_name = $_SESSION['db_user_name'];
-                            $this->db_password = $_SESSION['db_password'];
+                            $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
+                            $this->db_name = $_SESSION['domain_config']['db_name'];
+                            $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
+                            $this->db_password = $_SESSION['domain_config']['db_password'];
                         }
                         else{
                             try{
                                 (new WebSiteHandShack());/// session config saved in __construct method
 
-                                $this->db_host = $_SESSION['mysql_host_name'];
-                                $this->db_name = $_SESSION['db_name'];
-                                $this->db_user_name = $_SESSION['db_user_name'];
-                                $this->db_password = $_SESSION['db_password'];
+                                $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
+                                $this->db_name = $_SESSION['domain_config']['db_name'];
+                                $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
+                                $this->db_password = $_SESSION['domain_config']['db_password'];
 
                             }catch (Exception $exception){
 
