@@ -80,6 +80,8 @@
         $service_worker = 0;
     }
 
+    echo "<pre>";
+    print_r($_SESSION);
 
 
 
