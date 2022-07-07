@@ -307,7 +307,6 @@
         <!-- plugins -->
         <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
         <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
-<!--        <script src="static/app/assets/js/run.js"></script>-->
         <script src="static/app/assets/js/angular.min.js"></script>
         <script src="static/app/assets/js/angular-route.min.js"></script>
         <script src="static/app/assets/js/angular-sanitize.min.js"></script>
@@ -316,6 +315,16 @@
         <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js"></script>
         <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js"></script>
         <script src="static/app/assets/js/app.js"></script>
+
+        <?php elseif (!$service_worker and $compress):?>
+        <script>
+
+            /// initial load
+            let js_element = document.createElement("script");
+            js_element.src =  "static/app/assets/js/index.js?version="+AppVersion;
+            let body = document.getElementsByTagName('body')[0];
+            body.appendChild(js_element);
+        </script>
 
         <?php endif ?>
         <style class="dynamic-class"></style>
