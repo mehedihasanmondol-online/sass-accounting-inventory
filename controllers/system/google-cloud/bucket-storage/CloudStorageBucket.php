@@ -92,6 +92,38 @@ class CloudStorageBucket
         return $object->exists();
     }
 
+    function cors_info(){
+        $storage = new StorageClient([
+            'keyFilePath' => $this->secret_file,
+        ]);
+
+        $bucket = $storage->bucket($this->bucket_name);
+        return $bucket->info();
+    }
+    function update_cors(){
+        $storage = new StorageClient([
+            'keyFilePath' => $this->secret_file,
+        ]);
+
+        $bucket = $storage->bucket($this->bucket_name);
+         $method = 'GET';
+         $origin = 'https://company122noyon.digitcare.click';
+         $responseHeader = 'Content-Type';
+         $maxAgeSeconds = 3600;
+
+        $bucket->update([
+            'cors' => [
+                [
+                    'method' => [$method],
+                    'origin' => [$origin],
+                    'responseHeader' => [$responseHeader],
+                    'maxAgeSeconds' => $maxAgeSeconds,
+                ]
+            ]
+        ]);
+
+    }
+
 
 
 
