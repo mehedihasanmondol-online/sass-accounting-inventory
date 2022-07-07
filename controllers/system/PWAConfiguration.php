@@ -59,7 +59,7 @@ class PWAConfiguration
             $_GET['appId'] = '';
             $_GET['appDesc'] = '';
 
-            $_GET['appVersion'] = $this->appVersion;
+            $_GET['appVersion'] = $this->settings->appVersion;
             $_GET['lang'] = '';
             $_GET['orientation'] = '';
 

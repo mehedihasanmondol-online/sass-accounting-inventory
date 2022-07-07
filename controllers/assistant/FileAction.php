@@ -170,7 +170,7 @@ class FileAction
             $data = array(
                 'file_path'  => $directory."/".$file->getNameWithExtension(),
             );
-            $this->compress_image(PROJECT_ROOT.$data['file_path'],PROJECT_ROOT.$data['file_path']);
+//            $this->compress_image(PROJECT_ROOT.$data['file_path'],PROJECT_ROOT.$data['file_path']);
 
             // Try to upload file
             try {
