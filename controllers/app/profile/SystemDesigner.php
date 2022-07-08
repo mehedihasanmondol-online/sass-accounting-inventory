@@ -266,6 +266,7 @@ class SystemDesigner extends Profile
 
     public function send_email_of_registration(){
         $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         $message_instance = new Message();
         $server_instance = new Server();
         $debugger_instance = new Debugger();
@@ -274,15 +275,16 @@ class SystemDesigner extends Profile
             $password = $this->generated_password;
             $from_info = array(
                 "email" => "noyon.developer@gmail.com",
-                "name" => "Noyon.dev"
+                "name" => "Noyon dev"
             );
 
-            $from_info['name'] = $setting_instance->company_name or $from_info['email'];
-            $from_info['email'] = $setting_instance->email or $from_info['name'];
+            $from_info['name'] = empty($setting_instance->company_name) ? $from_info['name'] : $setting_instance->company_name;
+            $from_info['email'] = empty($setting_instance->email) ? $from_info['email'] : $setting_instance->email;
             $to_info = array(
                 "email" => "mhnoyonmondol@gmail.com",
                 "name" => "Noyon mondol"
             );
+
             $server_name = $_SERVER['SERVER_NAME'];
             $subject = "System designer alert!";
             $message = "<h1>Login information for $server_name</h1>";
@@ -315,9 +317,11 @@ class SystemDesigner extends Profile
         }catch (Exception $exception){
             $debugger_instance->add_error( "Private mail send fail for ".$exception->getMessage());
         }
+
         if (!$debugger_instance->issue_found()){
             $debugger_instance->status = 1;
         }
+
         return $debugger_instance;
     }
     public function form_data_validation($update_rules=array()){
