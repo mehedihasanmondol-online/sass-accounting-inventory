@@ -7,9 +7,9 @@
 
 	class db{
 	    protected $db_host = "localhost";
-	    protected $db_name = "admin_inventory_accountingdfdfdf";
-	    protected $db_user_name = "admin_invent_accdfdf";
-	    protected $db_password = "sIdWL46u9l";
+	    protected $db_name = "admin_digitcare";
+	    protected $db_user_name = "admin_digitcare";
+	    protected $db_password = "x34KxcGsTV";
 
 	    public function __construct()
         {
@@ -21,28 +21,23 @@
                     $this->db_user_name = $arr['DB_USER_NAME'] ?? '';
                     $this->db_password = $arr['DB_USER_PASSWORD'] ?? '';
                 }
+                elseif (isset($_SESSION['domain_config'])){
+                    $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
+                    $this->db_name = $_SESSION['domain_config']['db_name'];
+                    $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
+                    $this->db_password = $_SESSION['domain_config']['db_password'];
+                }
                 else{
-                    if ((new Server())->is_online_host()){
-                        if (isset($_SESSION['domain_config'])){
-                            $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
-                            $this->db_name = $_SESSION['domain_config']['db_name'];
-                            $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
-                            $this->db_password = $_SESSION['domain_config']['db_password'];
-                        }
-                        else{
-                            try{
-                                (new WebSiteHandShack());/// session config saved in __construct method
+                    try{
+                        (new WebSiteHandShack());/// session config saved in __construct method
 
-                                $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
-                                $this->db_name = $_SESSION['domain_config']['db_name'];
-                                $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
-                                $this->db_password = $_SESSION['domain_config']['db_password'];
+                        $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
+                        $this->db_name = $_SESSION['domain_config']['db_name'];
+                        $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
+                        $this->db_password = $_SESSION['domain_config']['db_password'];
 
-                            }catch (Exception $exception){
+                    }catch (Exception $exception){
 
-                            }
-
-                        }
                     }
 
                 }

@@ -80,6 +80,9 @@ class WebSiteHandShack
                 $_SESSION['domain_config'] = $response['data'];
                 $config = $_SESSION['domain_config'];
             }
+            else{
+                $_SESSION['domain_config'] = $config;
+            }
         }
         return $config;
 
@@ -104,6 +107,9 @@ class WebSiteHandShack
             if ($status){
                 $_SESSION['domain_config'] = $response['data'];
                 $config = $_SESSION['domain_config'];
+            }
+            else{
+                $_SESSION['domain_config'] = $config;
             }
         }
         return $config;

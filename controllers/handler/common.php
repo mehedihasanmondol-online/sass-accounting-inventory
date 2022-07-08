@@ -52,7 +52,7 @@ class common extends db
                 $this->connection = $this->main_domain_connection;
             } catch (PDOException $e) {
                 $this->connection_status = 0;
-//                die("connection off");
+                die("Database connection failed");
             }
 
 

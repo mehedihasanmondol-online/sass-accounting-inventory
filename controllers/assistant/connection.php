@@ -41,7 +41,7 @@ class Connection extends db
                 $this->connection = $pdo;
 
             } catch (PDOException $e) {
-//                die("connection off");
+                die("Database connection failed");
             }
         }
 
