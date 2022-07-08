@@ -79,7 +79,7 @@ class PWAConfiguration
             $_GET['copyRight'] = '';
             $_GET['swTemplate'] = 'initializer/pwa-config/sw.js';
             $_GET['swFilename'] = $this->customer_id.'-sw.js';
-            $_GET['manifestFilename'] = $this->customer_id.'-manifest.js';
+            $_GET['manifestFilename'] = $this->customer_id.'-manifest.json';
             $_GET['pwaConfigFile'] = $this->pwa_config_file;
 
             $this->required_file_create();
