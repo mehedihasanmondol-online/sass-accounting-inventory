@@ -11,7 +11,6 @@
 
 class PWAssist {
 
-    const MANIFEST_NAME = 'manifest.json';
     const PWA_CONFIGFILE = 'initializer/pwa-config/pwa_config.xml';
     const VERSION = '0.10';
 
@@ -35,6 +34,8 @@ class PWAssist {
       ,'appVersion' => '1'
       ,'swTemplate' => 'PWAssist.sw-template.js'
       ,'swFilename' => 'service-worker.js'
+      ,'manifestFilename' => 'manifest.js'
+      ,'pwaConfigFile' => 'initializer/pwa-config/pwa_config.xml'
       ,'fileTypes' => 'js,htm,html,css,png,gif,jpg,ttf,woff,eot,svg,json'
       ,'ignoreFolders' =>  '.git,tmp,temp'
       ,'ignoreFiles' => '.gitignore,_temp.*,todo.*,manifest.json,*.log,*.tmp'
@@ -99,9 +100,11 @@ class PWAssist {
 
     public static function loadConfig($options='') {
 
-        if (is_file(PROJECT_ROOT.self::PWA_CONFIGFILE)) {
+        $config_file = $_GET['pwaConfigFile'] ?? self::PWA_CONFIGFILE;
+
+        if (is_file(PROJECT_ROOT.$config_file)) {
             try {
-                $xml = simplexml_load_file(PROJECT_ROOT.self::PWA_CONFIGFILE);
+                $xml = simplexml_load_file(PROJECT_ROOT.$config_file);
             }
             catch (Exception $e) {
                 die ('Wrong XML in pwa_config.xml. Job aborted: '. $e->getMessage());
@@ -391,17 +394,8 @@ EOHTM;
     public static function createSW() {
 
         $log = [];
-//        self::$_fl = array("'" . self::$cfg['startUri'] . "'");
-//        self::_scanDir(self::$cfg['startFolder']);
-        $dateCreate = date('d.m.Y H:i:s');
-//        $filelist = implode(",\n  ", self::$_fl);
-        $sw_tplname = PROJECT_ROOT.self::$cfg['swTemplate'];
 
-        $dynamicTest = "";
-//        $dynamicPart = explode(',', self::$cfg['dynamicPart']);
-//        foreach($dynamicPart as $dypart) {
-//            $dynamicTest .= "\n  if(e.request.url.indexOf('$dypart') > -1) isDynamic = true;";
-//        }
+        $sw_tplname = PROJECT_ROOT.self::$cfg['swTemplate'];
 
         if (!empty(self::$cfg['swTemplate']) && is_file($sw_tplname)) $swCode = file_get_contents($sw_tplname);
         else {
@@ -436,11 +430,8 @@ EOJS;
         }
 
         $swCode = strtr($swCode, $replarr);
-        file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
-        return (
-          'File created: '. PROJECT_ROOT.self::$cfg['swFilename'] . self::$BR . '- Files to be cached by service worker: '
-            . count(self::$_fl) . self::$BR
-        );
+        return file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
+
 
     }
 
@@ -460,7 +451,7 @@ EOJS;
             $cfgbody .= "  <$key>" . htmlentities($newval) . "</$key>\n";
         }
         $cfgbody .= "</PWA-config>";
-        file_put_contents(PROJECT_ROOT.self::PWA_CONFIGFILE, $cfgbody);
+        file_put_contents(PROJECT_ROOT. ($pars['pwaConfigFile'] ?? self::PWA_CONFIGFILE), $cfgbody);
         self::loadConfig($options); // re-read changed configuration
     }
     /**
@@ -495,9 +486,8 @@ EOJS;
 }
 EOJSON;
 
-        file_put_contents(($cfg['startFolder'] . self::MANIFEST_NAME), $manifestBody);
-        return "Manifest createdm size: " .self::MANIFEST_NAME
-          . ', size: ' . filesize($cfg['startFolder'] . self::MANIFEST_NAME);
+        return file_put_contents(($cfg['startFolder'] . self::$cfg['manifestFilename']), $manifestBody);
+
     }
 
     public static function createIcons() {

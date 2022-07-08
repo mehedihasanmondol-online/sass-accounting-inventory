@@ -19,16 +19,22 @@ class PWAConfiguration
 
     public $manifest_file = "";
     public $sw_file = "";
+    public $pwa_config_folder = "media/pwa-config";
+    public $pwa_config_file = "";
+    public $customer_id = 0;
     public function __construct()
     {
         $this->settings = new Setting();
+        $this->customer_id = (new WebSiteHandShack())->customer_id;
+        $this->pwa_config_file = $this->pwa_config_folder."/".$this->customer_id.'/pwa_config.xml';
     }
 
     public function required_file_create(){
         $file_action = new FileAction();
-        $file_action->folder_maker("initializer/pwa-config");
+        $file_action->folder_maker($this->pwa_config_folder."/".$this->customer_id);
         $file_action->folder_maker("static/app/assets/icons/pwa");
     }
+
     public function make(){
         $debugger_instance = new Debugger();
         try{
@@ -72,34 +78,32 @@ class PWAConfiguration
             $_GET['author'] = '';
             $_GET['copyRight'] = '';
             $_GET['swTemplate'] = 'initializer/pwa-config/sw.js';
+            $_GET['swFilename'] = $this->customer_id.'-sw.js';
+            $_GET['manifestFilename'] = $this->customer_id.'-manifest.js';
+            $_GET['pwaConfigFile'] = $this->pwa_config_file;
 
-            $_GET['swFilename'] = 'sw.js';
+            $this->required_file_create();
+
+
             if ($this->settings->external_storage){
                 $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.webp';
-
 
                 PWAssistCloud::saveParameters();
                 PWAssistCloud::createIcons();
                 $this->manifest_file = PWAssistCloud::createManifest();
                 $this->sw_file = PWAssistCloud::createSW();
-
                 $this->update_domain_config();
-
-
             }
             else{
-
-
                 $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.png';
-                $this->required_file_create();
-
                 PWAssist::saveParameters();
                 PWAssist::createIcons();
                 PWAssist::createManifest();
                 PWAssist::createSW();
 
-            }
 
+
+            }
 
             $_GET['dynamicPart'] = '';
 
@@ -148,23 +152,9 @@ class PWAConfiguration
     }
     public function get(){
         $debugger = new Debugger();
-        if (!$this->settings->external_storage){
-            if (file_exists(PROJECT_ROOT.'initializer/pwa-config/pwa_config.xml')){
-                $get = file_get_contents(PROJECT_ROOT.'initializer/pwa-config/pwa_config.xml');
-                $arr = simplexml_load_string($get);
-                $debugger->data = $arr;
-            }
-        }
-        else{
-            $cloud_storage = new CloudStorageBucket();
-            $web_site_instance = new WebSiteHandShack();
-
-            if ($cloud_storage->is_file_exist($web_site_instance->customer_id.'/initializer/pwa-config/pwa_config.xml')){
-
-                $arr = simplexml_load_file($cloud_storage->get_file_updated_uri($web_site_instance->customer_id.'/initializer/pwa-config/pwa_config.xml'));
-                $debugger->data = $arr;
-            }
-
+        if (file_exists(PROJECT_ROOT.$this->pwa_config_file)){
+            $arr = simplexml_load_file(PROJECT_ROOT.$this->pwa_config_file);
+            $debugger->data = $arr;
         }
         if ($debugger->data){
             $debugger->status = 1;

@@ -88,7 +88,7 @@ self.addEventListener("fetch",function (event) {
 
                     if (!navigator.onLine){
 
-                        let image_extensions = ["png","jpg","gif","jpeg"];
+                        let image_extensions = ["png","jpg","gif","jpeg","webp"];
                         if (image_extensions.indexOf(extension) !== -1){
                             return caches.match("static/app/assets/img/default/no-image.png?version="+AppVersion);
                         }
@@ -121,7 +121,7 @@ self.addEventListener("fetch",function (event) {
 
                     return fetch(event.request).then(response => {
 
-                        let cacheables_extensions = ["png","jpg","gif","jpeg","js","css","html","ico"];
+                        let cacheables_extensions = ["png","jpg","gif","jpeg","webp","js","css","html","ico"];
 
                         let extension_allow = 0;
                         if (cacheables_extensions.indexOf(extension) !== -1){

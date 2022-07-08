@@ -63,34 +63,25 @@
     $web_site_hand_shack = new WebSiteHandShack();
 
     $browser_name = $client_instance->getBrowser()['name'];
-    $service_worker = 1;
+    $service_worker = 0;
     $compress = 1;
+
+    if (file_exists($web_site_hand_shack->customer_id."-sw.js")){
+        $service_worker = 1;
+    }
+
 
     $local_servers = array(
         "accounting-inventory.com",
         "localhost",
     );
 
+
     if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
 //    if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and strtolower($protocol) != "https"){
         $service_worker = 0;
         $compress = 0;
     }
-
-    if (!$web_site_hand_shack->sw_file()){
-        $service_worker = 0;
-    }
-
-    //// create sw and manifest for every request
-    if ($setting_instance->external_storage and $service_worker){
-        PWAssistCloud::createSW();
-        PWAssistCloud::createManifest();
-    }
-    elseif (!$setting_instance->external_storage and $service_worker){
-        PWAssist::createSW();
-        PWAssist::createManifest();
-    }
-
 
 
 
@@ -183,7 +174,7 @@
 
         <?php endif ?>
 
-        <link rel="manifest" href="manifest.json?version=<?php echo $software_info['appVersion'] ?>">
+        <link rel="manifest" href="<?php echo $web_site_hand_shack->customer_id; ?>-manifest.json?version=<?php echo $software_info['appVersion'] ?>">
 
     </head>
     <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
@@ -292,7 +283,7 @@
 
                     });
 
-                    navigator.serviceWorker.register("sw.js")
+                    navigator.serviceWorker.register("<?php echo $web_site_hand_shack->customer_id; ?>-sw.js")
                         .then(function (reg) {
                             console.log("Service worker registered");
 

@@ -11,54 +11,6 @@
 
 class PWAssistCloud extends PWAssist {
 
-    public static function loadConfig($options='') {
-
-        $cloud_storage = new CloudStorageBucket();
-        $web_site_instance = new WebSiteHandShack();
-        try {
-            $xml = simplexml_load_file($cloud_storage->get_file_updated_uri($web_site_instance->customer_id."/".self::PWA_CONFIGFILE));
-        }
-        catch (Exception $e) {
-            die ('Wrong XML in pwa_config.xml. Job aborted: '. $e->getMessage());
-        }
-        if (is_object($xml))
-            foreach($xml->children() as $id => $val) {
-                if ($val!=='') self::$cfg[$id] = (string)$val;
-            }
-        else echo "Wrong XML in pwa_config.xml ignored!".self::$BR;
-
-
-        if (is_array($options)) foreach($options as $id => $val) {
-            if (!empty($val)) self::$cfg[$id] = (string)$val;
-        }
-
-    }
-
-    public static function saveParameters($options='') {
-
-
-        $pars = array_merge($_GET, $_POST);
-
-        $cfg = self::$defaultCfg;
-        // save updated cfg to XML:
-        $cfgbody = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<PWA-config>\n";
-        foreach ($cfg as $key=>$val) {
-            # if (is_array($val)) $val = implode(',', $val);
-            $newval = (isset($pars[$key]) ? trim($pars[$key]) : $val);
-            if ($newval === $val)
-                continue; // don't save default values
-
-            $cfgbody .= "  <$key>" . htmlentities($newval) . "</$key>\n";
-        }
-        $cfgbody .= "</PWA-config>";
-
-        $cloud_storage = new CloudStorageBucket();
-        $cloud_storage->upload_raw_stream($cfgbody,self::PWA_CONFIGFILE);
-
-        self::loadConfig($options); // re-read changed configuration
-
-
-    }
     public static function createIcons() {
         if (empty(self::$cfg['baseIcon'])) return '';
         if (!function_exists('imagecopyresized')) return 'GD not installed in Your PHP configuration, icons not created';
@@ -139,24 +91,13 @@ class PWAssistCloud extends PWAssist {
 EOJSON;
 
 
-        return file_put_contents(($cfg['startFolder'] . self::MANIFEST_NAME), $manifestBody);
+        file_put_contents(($cfg['startFolder'] . self::$cfg['manifestFilename']), $manifestBody);
+        return self::$cfg['manifestFilename'];
 
     }
 
     public static function createSW() {
-
-        $log = [];
-//        self::$_fl = array("'" . self::$cfg['startUri'] . "'");
-//        self::_scanDir(self::$cfg['startFolder']);
-        $dateCreate = date('d.m.Y H:i:s');
-//        $filelist = implode(",\n  ", self::$_fl);
         $sw_tplname = PROJECT_ROOT.self::$cfg['swTemplate'];
-
-        $dynamicTest = "";
-//        $dynamicPart = explode(',', self::$cfg['dynamicPart']);
-//        foreach($dynamicPart as $dypart) {
-//            $dynamicTest .= "\n  if(e.request.url.indexOf('$dypart') > -1) isDynamic = true;";
-//        }
 
         if (!empty(self::$cfg['swTemplate']) && is_file($sw_tplname)) $swCode = file_get_contents($sw_tplname);
         else {
@@ -191,7 +132,8 @@ EOJS;
         }
 
         $swCode = strtr($swCode, $replarr);
-        return file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
+        file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
+        return self::$cfg['swFilename'];
 
     }
 
