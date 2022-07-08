@@ -22,6 +22,10 @@
                     $this->db_password = $arr['DB_USER_PASSWORD'] ?? '';
                 }
                 elseif(($arr['S_MODE'] ?? false)){// SASS mode
+                    if (isset($_REQUEST['server_support'])){
+                        return true;
+                    }
+
                     if (isset($_SESSION['domain_config'])){
                         $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
                         $this->db_name = $_SESSION['domain_config']['db_name'];
