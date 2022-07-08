@@ -105,7 +105,7 @@ class FileAction
             return $debugger_instance;
         }
 
-        $directory = "media/images/".date("Y/m/d");
+        $directory = "uploads/media/images/".date("Y/m/d");
         // Optionally you can rename the file on upload
         $new_filename = uniqid();
         $total_file_name = $prefix.$new_filename;
@@ -211,7 +211,7 @@ class FileAction
 
         }
         else{
-            $directory = "media/images/".date("Y/m/d");
+            $directory = "uploads/media/images/".date("Y/m/d");
             $date_root = PROJECT_ROOT.$directory;
             if (!$settings_instance->external_storage){
                 if (!file_exists($date_root)){

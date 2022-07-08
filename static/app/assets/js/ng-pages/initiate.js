@@ -16,24 +16,7 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
             Models.add_action(data,$location);
         });
     };
-    $scope.backup_format = function () {
-        Models.request_sender($http,'other','sub_domain_db_format_backup',function (data,status) {
-            if (data.status){
-                Models.add_action(data,$location);
-            }
 
-        });
-    };
-
-    $scope.update_databases = function () {
-        Models.request_sender($http,'other','sub_domain_database_update',function (data,status) {
-            if(data.status){
-                $scope.initiate_data.database_update = data.update_info;
-                Models.add_action(data,$location);
-            }
-
-        });
-    };
     $scope.main_domain_database_update = function () {
         Models.request_sender($http,'other','main_domain_database_update',function (data,status) {
             if (data.status){
@@ -49,15 +32,7 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
 
                 let main_domain = Models.main_domain($rootScope);
                 let site_protocol = Models.site_protocol($rootScope);
-                let link = site_protocol + "://" + main_domain + "/initializer/" + main_domain;
-                if (Models.is_online_host($rootScope)){
-                    link += '-production.sql';
-                }
-                else{
-                    link += '-development.sql';
-                }
-
-
+                let link = site_protocol + "://" + main_domain + "/"+data.data;
                 Models.file_downloader($http,{
                     file_path:link,
                     file_name:"Database file "
@@ -77,7 +52,7 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
 
                 let main_domain = Models.main_domain($rootScope);
                 let site_protocol = Models.site_protocol($rootScope);
-                let link = site_protocol + "://" + main_domain + "/initializer/chart-of-accounts/accounts-requirement.sql";
+                let link = site_protocol + "://" + main_domain + "/" + data.data;
 
                 Models.file_downloader($http,{
                     file_path:link,
@@ -148,20 +123,6 @@ app.register.controller("initiate",['$scope','$http','$rootScope','service','$lo
         });
 
     };
-
-
-    $scope.stock_fix_by_generated_data = function () {
-        Models.confirm(function () {
-            Models.request_sender($http,'other','stock_fix_by_generated_data',function (data,status) {
-                if (data.status){
-                    Models.add_action(data,$location);
-                }
-
-            });
-        },"Are you sure? Last ending balance will be clear and stock has been changed.");
-
-    };
-
 
 
 

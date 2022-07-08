@@ -309,218 +309,7 @@ class other{
 
         return $table_schema;
     }
-    function sub_domain_db_format_backup(){
-        $return_object = array(
-            "status" => 1,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $common = $this->common;
-        $requirement = array(
-            "latest_db" => array(
-                "db_host" => "",
-                "db_name" => "",
-                "db_user_name" => "",
-                "db_password" => "",
-            ),
-            "old_db" => array(
-                "db_host" => "",
-                "db_name" => "",
-                "db_user_name" => "",
-                "db_password" => "",
-            ),
-        );
 
-        $main_connection = null;
-        $backup_connection = null;
-
-        // connection of customer database format
-        try {
-            $local_format_db_info = new local_format_db();
-            $db_host = $local_format_db_info->db_host;
-            $db_name = $local_format_db_info->db_name;
-            $db_user_name = $local_format_db_info->db_user_name;
-            $db_password = $local_format_db_info->db_password;
-            if ($common->is_online_host()){
-                $format_helper_db = new format_db();
-                $db_host = $format_helper_db->db_host;
-                $db_name = $format_helper_db->db_name;
-                $db_user_name = $format_helper_db->db_user_name;
-                $db_password = $format_helper_db->db_password;
-            }
-            $requirement['old_db']['db_host'] = $db_host;
-            $requirement['old_db']['db_name'] = $db_name;
-            $requirement['old_db']['db_user_name'] = $db_user_name;
-            $requirement['old_db']['db_password'] = $db_password;
-            $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-            $backup_connection = $pdo;
-
-        } catch (PDOException $e) {
-            $return_object['errors'][] = "Sub domain format db connection error";
-        }
-        //connection of main domain database
-        if ($common->is_main_domain()) {
-            $common->connection = $common->main_domain_connection;
-            $main_connection_info = array();
-            try{
-                $main_connection_info = $common->db_info();
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-
-            try {
-                $db_host = $main_connection_info['db_host'];
-                $db_name = $main_connection_info['db_name'];
-                $db_user_name = $main_connection_info['db_user_name'];
-                $db_password = $main_connection_info['db_password'];
-                $requirement['latest_db']['db_host'] = $db_host;
-                $requirement['latest_db']['db_name'] = $db_name;
-                $requirement['latest_db']['db_user_name'] = $db_user_name;
-                $requirement['latest_db']['db_password'] = $db_password;
-                $pdo = new PDO("mysql:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-                $main_connection = $pdo;
-            } catch (PDOException $e) {
-                $return_object['errors'][] = "Main db connection error";
-            }
-        }
-        else{
-            $return_object['messages'][] = "Not allow from sub domain";
-        }
-
-        //// empty for all tables in format helper db
-        $db_schema = $common->get_db_tables_schema($backup_connection);
-        $truncate_tables = array();
-        foreach ($db_schema as $table){
-            $table_name = $table['table_name'];
-            $truncate_tables[] = "TRUNCATE `".$table_name."`";
-        }
-        $truncate_sql = join(";",$truncate_tables);
-        try{
-            $backup_connection->exec($truncate_sql);
-        }catch (Exception $exception){
-            $return_object['errors'][] = $exception->getMessage();
-        }
-
-        if ($common->error_in_object($return_object)){
-            return $return_object;
-        }
-        else{
-            $update_customer_format = $common->db_schema_update($requirement);
-            if ($update_customer_format['status']){
-                $required_data_tables = [
-                    "accounts_categories","accounts_maps","business_categories","mapping","map_sources","bank_cashes",
-                    ];
-
-                function insert_query_with_data($connection,$table_name){
-                    $new_query = "";
-                    $other = new other($connection);
-                    $table_data = $other->db_table_data($connection,$table_name);
-                    if ($table_data){
-                        $columns_names = $other->common->column_names_by_table($connection,$table_name);
-                        if (!$columns_names){
-                            throw new Exception("Column names not found of $table_name");
-                        }
-
-                        $last_item = $table_data[count($table_data) - 1];
-                        $auto_increment_id = $last_item['id'] + 1;
-                        $new_query .= " INSERT INTO `$table_name` (";
-                        $columns_for_join  = array();
-                        foreach ($columns_names as $column_name){
-                            $columns_for_join[] = "`$column_name`";
-                        }
-                        $new_query .= join(",",$columns_for_join);
-                        $new_query .= ") VALUES \n ";
-                        $table_data_list = array();
-                        foreach ($table_data as $tag_info){
-                            $data_string = "(";
-                            $data_for_join = array();
-                            foreach ($columns_names as $column_name){
-                                $column_data = addslashes($tag_info[$column_name]);
-                                $data_for_join[] = "'$column_data'";
-                            }
-                            $data_string .= join(",",$data_for_join);
-                            $data_string .= ")";
-                            $table_data_list[] = $data_string;
-                        }
-                        $join_table_data = join(",\n",$table_data_list).";\n";
-                        $new_query .= $join_table_data;
-                        $new_query .= "ALTER TABLE `$table_name` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=$auto_increment_id;\n";
-
-                    }
-                    return $new_query;
-
-                }
-
-                $query = "";
-
-                foreach ($required_data_tables as $table_name){
-                    try{
-                        $query .= insert_query_with_data($main_connection,$table_name);
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-
-                /// update tables
-                $backup_connection->exec("START TRANSACTION; ".$query." COMMIT;");
-
-                /// generate format backup
-
-                try {
-                    /// get last updates table data only bank cashes of main db
-                    $bank_cashes_last_updates = $common->retriever("last_updates","*","where type = :type",array(
-                        ":type" => "bank_cash"
-                    ),true);
-                    $columns = "type,type_option,value,user_row_id,device,time,source";
-                    $values = ":type,:type_option,:value,:user_row_id,:device,:time,:source";
-                    $save_data = array();
-                    foreach ($bank_cashes_last_updates as $last_update){
-                        $save_data[] = array(
-                            ":type" => $last_update['type'],
-                            ":type_option" => $last_update['type_option'],
-                            ":value" => $last_update['value'],
-                            ":user_row_id" => $last_update['user_row_id'],
-                            ":device" => $last_update['device'],
-                            ":time" => $last_update['time'],
-                            ":source" => $last_update['source'],
-                        );
-                    }
-                    $save_bank_cash_last_updates = $common->creator("last_updates",$columns,$values,$save_data,true,$backup_connection);
-                    if (!$save_bank_cash_last_updates){
-                        $return_object['errors'][] = "Bank cash last updates not assign";
-                        return $return_object;
-                    }
-                    $db_engine = "mysql";
-                    $db_name = $requirement['old_db']['db_name'];
-                    $db_host = $requirement['old_db']['db_host'];
-                    $db_user_name = $requirement['old_db']['db_user_name'];
-                    $db_password = $requirement['old_db']['db_password'];
-                    $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
-                    $backup_url = project_root.'initializer/customer-db/blank_heeshab_db.sql';
-                    if (!$common->file_deleter($backup_url)){
-                        $return_object['errors'][] = "Before file not deleted";
-                    }
-                    $dump->start($backup_url);
-                } catch (\Exception $e) {
-                    $return_object['errors'][] = 'Backup generate failed with message: ' . $e->getMessage();
-                }
-
-
-            }
-            else{
-                $return_object['messages'] = array_merge($return_object['messages'],$update_customer_format['messages']);
-                $return_object['errors'] = array_merge($return_object['errors'],$update_customer_format['errors']);
-            }
-        }
-        if (!$common->error_in_object($return_object)){
-            $return_object['status'] = 1;
-            $return_object['messages'][] = "Backup done";
-        }
-
-
-        return $return_object;
-
-    }
     function main_database_backup(){
         $debugger = new Debugger();
 
@@ -528,8 +317,6 @@ class other{
 
             /// generate format backup
             try {
-                $main_domain = $this->assistant->client->main_domain();
-
                 $db_info = (new Connection($this->assistant->crud->connection))->db_info();
                 $db_engine = "mysql";
                 $db_name = $db_info['db_name'];
@@ -537,20 +324,24 @@ class other{
                 $db_user_name = $db_info['db_user_name'];
                 $db_password = $db_info['db_password'];
                 $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
+                $file_instance = new FileAction();
 
-                $backup_url = PROJECT_ROOT.'initializer/'.$main_domain;
+                $folder = 'uploads/export/database';
+                $file_url = $file_instance->folder_maker($folder);
+
                 if ((new Server())->is_online_host()){
-                    $backup_url .= '-production.sql';
+                    $file_url .= 'production.sql';
                 }
                 else{
-                    $backup_url .= '-development.sql';
+                    $file_url .= 'development.sql';
                 }
 
-                if (!(new FileAction())->file_deleter($backup_url)){
+                if (!$file_instance->file_deleter(PROJECT_ROOT.$file_url)){
                     $return_object['errors'][] = "Before file not deleted";
                 }
+                $debugger->data = $file_url;
 
-                $dump->start($backup_url);
+                $dump->start(PROJECT_ROOT.$file_url);
 
             } catch (Exception $e) {
                 $return_object['errors'][] = 'Backup generate failed with message: ' . $e->getMessage();
@@ -577,6 +368,8 @@ class other{
             "messages" => array()
         );
         $common = new common();
+        $array_instance = new ArrayAction();
+        $crud = new Crud($common->connection);
 
         $db_schema = $common->get_db_tables_schema($common->connection);
         $truncate_tables = array();
@@ -584,9 +377,11 @@ class other{
             "business_categories","document_elements_in_accounts","primary_accounts","secondary_accounts",
             "last_updates","profiles","settings","system_designers","tags",
         );
+
+
         foreach ($db_schema as $table){
             $table_name = $table['table_name'];
-            if (!strlen($common->index_number_in_list($exclude_tables,$table_name))){
+            if (!strlen($array_instance->index_number_in_list($exclude_tables,$table_name))){
                 $truncate_tables[] = "TRUNCATE `".$table_name."`";
             }
         }
@@ -594,7 +389,7 @@ class other{
         try{
             $common->connection->exec($truncate_sql);
             //// back cashes balance empty
-            $bank_balance_empty = $common->modifier("bank_cashes","balance = :balance",array(
+            $bank_balance_empty = $crud->modifier("bank_cashes","balance = :balance",array(
                 ":balance" => 0
             ));
             if (!$bank_balance_empty){
@@ -605,9 +400,9 @@ class other{
 
             /// delete tags without designation,blood group
             $exclude_tag_types = array("designation","blood_group");
-            $join_exclude_tags = $common->sql_in_maker($exclude_tag_types);
+            $join_exclude_tags = $crud->sql_in_maker($exclude_tag_types);
             try{
-                $delete = $common->deleter("tags","where type not in($join_exclude_tags)",array());
+                $delete = $crud->deleter("tags","where type not in($join_exclude_tags)",array());
                 if (!$delete){
                     $return_object['errors'][] = "Tags data not delete";
                 }
@@ -617,7 +412,7 @@ class other{
 
             /// delete last updates
             try{
-                $delete = $common->deleter("last_updates","where type != 'system_designer' ",array());
+                $delete = $crud->deleter("last_updates","where type != 'system_designer' ",array());
                 if (!$delete){
                     $return_object['errors'][] = "Last update data not delete";
                 }
@@ -627,7 +422,7 @@ class other{
 
             /// delete controllers without system designer and devices
             try{
-                $delete = $common->deleter("profiles","where type != :type",array(
+                $delete = $crud->deleter("profiles","where type != :type",array(
                     ":type" => "system_designer"
                 ));
                 if (!$delete){
@@ -640,7 +435,7 @@ class other{
 
             /// delete settings
             try{
-                $delete = $common->deleter("settings","where (type not like :type) or (type like :also_type and source != :empty) ",array(
+                $delete = $crud->deleter("settings","where (type not like :type) or (type like :also_type and source != :empty) ",array(
                     ":type" => "software_%",
                     ":also_type" => "software_%",
                     ":empty" => "",
@@ -751,6 +546,7 @@ class other{
             "messages" => array()
         );
         $common = $this->common;
+        $crud = new Crud($common->connection);
         $truncate_tables = array();
         $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities",
             "bill_damage_outs","bill_damage_out_items","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items","bill_transfers","bill_transfer_items",
@@ -777,27 +573,27 @@ class other{
 
             $common->connection->exec($truncate_sql);
             //// back cashes balance empty
-            $bank_balance_empty = $common->modifier("branch_items","stock = :stock,stock_value = :stock_value",array(
+            $bank_balance_empty = $crud->modifier("branch_items","stock = :stock,stock_value = :stock_value",array(
                 ":stock" => 0,
                 ":stock_value" => 0,
             ));
-            $bank_balance_empty = $common->modifier("branch_item_sizes","stock = :stock,stock_value = :stock_value",array(
+            $bank_balance_empty = $crud->modifier("branch_item_sizes","stock = :stock,stock_value = :stock_value",array(
                 ":stock" => 0,
                 ":stock_value" => 0
             ));
-            $bank_balance_empty = $common->modifier("branch_item_inventory_types","stock = :stock,stock_value = :stock_value",array(
+            $bank_balance_empty = $crud->modifier("branch_item_inventory_types","stock = :stock,stock_value = :stock_value",array(
                 ":stock" => 0,
                 ":stock_value" => 0,
             ));
-            $bank_balance_empty = $common->modifier("combined_additional_stocks","stock = :stock,stock_value = :stock_value",array(
+            $bank_balance_empty = $crud->modifier("combined_additional_stocks","stock = :stock,stock_value = :stock_value",array(
                 ":stock" => 0,
                 ":stock_value" => 0,
             ));
 
-            $bank_balance_empty = $common->modifier("customers","balance = :balance",array(
+            $bank_balance_empty = $crud->modifier("customers","balance = :balance",array(
                 ":balance" => 0
             ));
-            $bank_balance_empty = $common->modifier("vendors","balance = :balance",array(
+            $bank_balance_empty = $crud->modifier("vendors","balance = :balance",array(
                 ":balance" => 0
             ));
 
@@ -816,81 +612,6 @@ class other{
         }
         return $return_object;
     }
-    function stock_fix_by_generated_data(){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $common = $this->common;
-        set_time_limit(0);
-
-        try{
-            $common->connection->exec("TRUNCATE `accounts_ending_balances`; TRUNCATE `analytics_last_updates`");
-
-            //// back cashes balance empty
-            $limit = 1000;
-            while(true){
-                $get_new_endings = $common->retriever("generated_accounts_ending_balances","*","limit $limit",array(),true);
-                if (!$get_new_endings){
-                    break;
-                }
-
-                if ($get_new_endings){
-                    $total_rows = count($get_new_endings);
-                    $first_id = $get_new_endings[0]['id'];
-                    $last_id = $get_new_endings[$total_rows - 1]['id'];
-
-                    foreach ($get_new_endings as $index => $item){
-                        unset($get_new_endings[$index]['id']);
-                    }
-
-                    $columns = "source_id,account_id,amount,time,branch_id,method,document_source_wise_total,total_debit,total_credit";
-                    $values = ":source_id,:account_id,:amount,:time,:branch_id,:method,:document_source_wise_total,:total_debit,:total_credit";
-                    $save = $common->creator("accounts_ending_balances",$columns,$values,$get_new_endings,true);
-                    $delete = $common->deleter("generated_accounts_ending_balances","where id between :start_id and :end_id",array(
-                        ":start_id" => $first_id,
-                        ":end_id" => $last_id,
-                    ));
-                }
-            }
-
-            while(true){
-                $get_new_stocks = $common->retriever("generated_stocks","*","limit $limit",array(),true);
-                if (!$get_new_stocks){
-                    break;
-                }
-
-                if ($get_new_stocks){
-                    $total_rows = count($get_new_stocks);
-                    $first_id = $get_new_stocks[0]['id'];
-                    $last_id = $get_new_stocks[$total_rows - 1]['id'];
-
-                    foreach ($get_new_stocks as $index => $item){
-                        unset($get_new_stocks[$index]['id']);
-                    }
-
-                    $sql = "stock = :amount where branch_id = :branch_id and branch_item_id = :branch_item_id ";
-                    $save = $common->modifier("branch_items",$sql,$get_new_stocks,true);
-                    $delete = $common->deleter("generated_stocks","where id between :start_id and :end_id",array(
-                        ":start_id" => $first_id,
-                        ":end_id" => $last_id,
-                    ));
-                }
-
-            }
-
-        }catch (Exception $exception){
-            $return_object['errors'][] = $exception->getMessage();
-        }
-
-        if (!$common->error_in_object($return_object)){
-            $return_object['status'] = 1;
-            $return_object['messages'][] = "Stock migration done";
-        }
-
-        return $return_object;
-    }
 
     function db_table_data($connection,$table_name){
         $sql = "";
@@ -903,158 +624,7 @@ class other{
         return $finds;
     }
 
-    function sub_domain_database_update($customer_id=""){
-        $return_object = array(
-            "status" => 0,
-            "errors" => array(),
-            "messages" => array()
-        );
-        $common = $this->common;
-        if ($common->is_main_domain()){
-            $common->connection = $common->main_domain_connection;
-            // get all companies data
-            $companies_sql = "inner join sub_domains on sub_domains.customer_id = customer_vendors.user_id 
-             where customer_vendors.active != :delete";
-            $companies_sql_data = array(
-                ":delete" => 2
-            );
-            if ($customer_id){
-                $companies_sql .= " and customer_vendors.user_id = :customer_id";
-                $companies_sql_data[':customer_id'] = $customer_id;
-            }
-            $companies_columns = "sub_domains.*";
-            $companies = $common->retriever("customer_vendors",$companies_columns,$companies_sql,$companies_sql_data,true);
 
-            // update companies database update status as (not update / 0)
-            $update_sql = "database_update = :update where active != :delete";
-            $update_sql_data = array(
-                ":delete" => 2,
-                ":update" => 0,
-            );
-            if ($customer_id){
-                $update_sql .= " and user_id = :user_id";
-                $update_sql_data[':user_id'] = $customer_id;
-            }
-            try{
-                $update = $common->modifier("customer_vendors",$update_sql,$update_sql_data);
-                if (!$update){
-                    $return_object['errors'][] = "Database update status failed";
-                }
-            }catch (Exception $exception){
-                $return_object['errors'][] = $exception->getMessage();
-            }
-            if (!$common->error_in_object($return_object)){
-                $main_db_info = array();
-                try{
-                    $main_db_info = $common->db_info();
-                }catch (Exception $exception){
-                    $return_object['errors'][] = $exception->getMessage();
-                }
-
-                $updates_entries = array();
-                $time = $common->custom_time();
-                $total_error = 0;
-                foreach ($companies as $company){
-                    $requirement = array(
-                        "latest_db" => array(
-                            "db_host" => $main_db_info['db_host'],
-                            "db_name" => $main_db_info['db_name'],
-                            "db_user_name" => $main_db_info['db_user_name'],
-                            "db_password" => $main_db_info['db_password'],
-                        ),
-                        "old_db" => array(
-                            "db_host" => $company['db_host'],
-                            "db_name" => $company['db_name'],
-                            "db_user_name" => $company['db_user_name'],
-                            "db_password" => $company['db_password'],
-                        ),
-                    );
-                    $update_db = $common->db_schema_update($requirement);
-                    $return_object['errors'] = $update_db['errors'];
-                    $return_object['messages'] = $update_db['messages'];
-                    if ($common->error_in_object($return_object)){
-                        $messages = array_merge($return_object['errors'],$return_object['messages']);
-                        $message = join(".\n",$messages);
-                        $updates_entries[] = array(
-                            ":database_update_time" => $time,
-                            ":database_update" => 0,
-                            ":database_update_message" => $message,
-                            ":user_id" => $company['customer_id'],
-                        );
-                        $total_error++;
-                    }
-                    else{
-                        $updates_entries[] = array(
-                            ":database_update_time" => $time,
-                            ":database_update" => 1,
-                            ":database_update_message" => "Up to date",
-                            ":user_id" => $company['customer_id'],
-                        );
-                    }
-                }
-
-                // update status
-                if ($updates_entries){
-                    try{
-                        $update_sql = "database_update = :database_update,database_update_time=:database_update_time,
-                        database_update_message=:database_update_message where user_id = :user_id";
-                        $update_status = $common->modifier("customer_vendors",$update_sql,$updates_entries,true);
-                        if (!$update_status){
-                            $return_object['errors'][] = "Update status not change";
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-
-                if (!$customer_id){
-                    // send notification
-                    $columns = "type,user_id,sender_id,short_message,message,read_status,branch_id,active,time";
-                    $values = ":type,:user_id,:sender_id,:short_message,:message,:read_status,:branch_id,:active,:time";
-                    $sql_data = array(
-                        ":type" => "database_update",
-                        ":user_id" => "",
-                        ":sender_id" => "system",
-                        ":short_message" => "Error found ($total_error)",
-                        ":message" => "Total ($total_error) error found in companies database update",
-                        ":read_status" => 0,
-                        ":branch_id" => "",
-                        ":active" => 1,
-                        ":time" => $time
-                    );
-                    if (!$total_error){
-                        $sql_data[':short_message'] = "Database update done";
-                        $sql_data[':message'] = "Up to date";
-                    }
-                    try{
-                        $send_notification = $common->creator("notifications",$columns,$values,$sql_data);
-                        if (!$send_notification){
-                            $return_object['errors'][] = "Error notification not send";
-                        }
-                        else{
-                            $update_message = "<span class='uk-text-bold'>Last update info:</span><br>";
-                            $update_message .= $sql_data[':message'];
-                            $update_message .= "<br>At : ".$sql_data[':time'];
-                            $return_object['update_info'] = $update_message;
-                        }
-                    }catch (Exception $exception){
-                        $return_object['errors'][] = $exception->getMessage();
-                    }
-                }
-
-            }
-
-        }
-        else{
-            $return_object['errors'][] = "This option is only for main domain.";
-        }
-        if (!$common->error_in_object($return_object)){
-            $return_object['status'] = 1;
-            $return_object['messages'][] = "Done";
-        }
-        return $return_object;
-
-    }
     function main_domain_database_update(){
         $return_object = array(
             "status" => 0,
@@ -1071,7 +641,7 @@ class other{
                 $return_object['errors'][] = $exception->getMessage();
             }
 
-            if ($common->is_online_host()){
+            if ((new Server())->is_online_host()){
                 $schema_update_db_info = new latest_db_for_schema_update();
             }
             else{
@@ -1155,28 +725,6 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
-        elseif ($table_name == "about_page_videos"){
-            $request_instance = new AboutPageVideo();
-            $result = $request_instance->delete($id)->conclusion();
-
-        }
-        elseif ($table_name == "teams"){
-            $request_instance = new AboutPageTeam();
-            $result = $request_instance->delete($id)->conclusion();
-
-        }
-        elseif ($table_name == "features"){
-            $request_instance = new AboutPageFeature();
-            $result = $request_instance->delete($id)->conclusion();
-
-        }
-        elseif ($table_name == "about_page_brands"){
-            $request_instance = new AboutPageBrand();
-            $result = $request_instance->delete($id)->conclusion();
-
-        }
-
-
 
 
         elseif ($table_name == "business_categories"){
@@ -1357,7 +905,7 @@ class other{
                         ":id" => $tag_id
                     );
                 }
-                $delete = $this->common->modifier("tags",$sql,$delete_data,true);
+                $delete = (new Crud($this->common->connection))->modifier("tags",$sql,$delete_data,true);
                 if (!$delete){
                     $return_object['errors'][] = "Tags delete failed";
                 }

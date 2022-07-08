@@ -225,7 +225,7 @@ class ServerManagement
             $db_password = $db_info['password'];
             $dump = new Rah\Danpu\Dump;
             $dump
-                ->file(PROJECT_ROOT.'initializer/localhost-development.sql')
+                ->file(PROJECT_ROOT.'uploads/export/database/development.sql')
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)
@@ -241,7 +241,7 @@ class ServerManagement
     function import_chart_of_accounts(){
         (new ExportAccountsRequirement())->export();
         $import_instance = new ImportAccountsRequirement();
-        $import_instance->file = PROJECT_ROOT.'initializer/chart-of-accounts/accounts-requirement.sql';
+        $import_instance->file = PROJECT_ROOT.'uploads/export/chart-of-accounts/accounts-requirement.sql';
         $import_instance->clear_before_data();
         $import_instance->save_new_data();
 

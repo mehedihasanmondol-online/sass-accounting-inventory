@@ -10,10 +10,11 @@ use Ifsnop\Mysqldump as IMysqldump;
 
 class ExportAccountsRequirement extends Connection
 {
+    public $folder = 'uploads/export/chart-of-accounts';
     public function __construct()
     {
         parent::__construct();
-        (new FileAction())->folder_maker('initializer/chart-of-accounts');
+        (new FileAction())->folder_maker($this->folder);
     }
 
 
@@ -26,13 +27,15 @@ class ExportAccountsRequirement extends Connection
                 'include-tables' => (new AccountsRequirement())->included_tables
             ));
 
-            $backup_url = PROJECT_ROOT.'initializer/chart-of-accounts/accounts-requirement.sql';
-
+            $file = $this->folder.'/accounts-requirement.sql';
+            $backup_url = PROJECT_ROOT.$file;
             if (!(new FileAction())->file_deleter($backup_url)){
                 $debugger->add_error("Before file not deleted");
             }
 
             $dump->start($backup_url);
+
+            $debugger->data = $file;
 
 
         } catch (Exception $e) {

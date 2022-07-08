@@ -19,8 +19,9 @@ class PWAConfiguration
 
     public $manifest_file = "";
     public $sw_file = "";
-    public $pwa_config_folder = "media/pwa-config";
+    public $pwa_config_folder = "uploads/pwa-config";
     public $pwa_config_file = "";
+    public $pwa_icon_folder = "uploads/media/icons/pwa";
     public $customer_id = 0;
     public function __construct()
     {
@@ -32,7 +33,7 @@ class PWAConfiguration
     public function required_file_create(){
         $file_action = new FileAction();
         $file_action->folder_maker($this->pwa_config_folder."/".$this->customer_id);
-        $file_action->folder_maker("static/app/assets/icons/pwa");
+        $file_action->folder_maker($this->pwa_icon_folder."/".$this->customer_id);
     }
 
     public function make(){
@@ -86,7 +87,7 @@ class PWAConfiguration
 
 
             if ($this->settings->external_storage){
-                $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.webp';
+                $_GET['iconFilenameTemplate'] = $this->pwa_icon_folder.'/icon-{size}.webp';
 
                 PWAssistCloud::saveParameters();
                 PWAssistCloud::createIcons();
@@ -95,7 +96,7 @@ class PWAConfiguration
                 $this->update_domain_config();
             }
             else{
-                $_GET['iconFilenameTemplate'] = 'static/app/assets/icons/pwa/icon-{size}.png';
+                $_GET['iconFilenameTemplate'] = $this->pwa_icon_folder."/".$this->customer_id.'/icon-{size}.png';
                 PWAssist::saveParameters();
                 PWAssist::createIcons();
                 PWAssist::createManifest();

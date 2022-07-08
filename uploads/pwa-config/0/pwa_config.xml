@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PWA-config>
+  <appName>Company7</appName>
+  <copyRight></copyRight>
+  <author></author>
+  <appId></appId>
+  <appDesc></appDesc>
+  <appShortName>Digitcare</appShortName>
+  <appVersion>0.5</appVersion>
+  <swTemplate>initializer/pwa-config/sw.js</swTemplate>
+  <swFilename>0-sw.js</swFilename>
+  <manifestFilename>0-manifest.json</manifestFilename>
+  <pwaConfigFile>uploads/pwa-config/0/pwa_config.xml</pwaConfigFile>
+  <fileTypes></fileTypes>
+  <ignoreFolders></ignoreFolders>
+  <ignoreFiles></ignoreFiles>
+  <fileSizeLimit></fileSizeLimit>
+  <startUri>/</startUri>
+  <startFolder>C:\xampp\htdocs\accounting-inventory/</startFolder>
+  <cacheName></cacheName>
+  <lang></lang>
+  <iconResolutions>72,96,128,144,152,192,384,512</iconResolutions>
+  <orientation></orientation>
+  <baseIcon>https://cdn.digitcare.click/0/uploads/media/images/2022/07/09/pwa_image62c882d7b623a.png</baseIcon>
+  <iconFilenameTemplate>uploads/media/icons/pwa/icon-{size}.webp</iconFilenameTemplate>
+  <backgroundColor>white</backgroundColor>
+  <themeColor>blue</themeColor>
+  <pngQuality>0</pngQuality>
+</PWA-config>
