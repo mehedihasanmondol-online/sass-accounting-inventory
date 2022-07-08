@@ -86,7 +86,7 @@ class Message
         );
         $user_id = "page71";
         $password = "Page71123";
-        if ($this->is_online_host()){
+        if ((new Server())->is_online_host()){
             $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
             $server_response=file_get_contents($url);
             $server_response=json_decode($server_response,true);

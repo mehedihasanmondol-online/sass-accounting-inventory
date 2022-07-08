@@ -273,8 +273,8 @@ class SystemDesigner extends Profile
             $mobile_number = $this->mobile;
             $password = $this->generated_password;
             $from_info = array(
-                "email" => "mahadirahman23@gmail.com",
-                "name" => "Mahadi hasan"
+                "email" => "noyon.developer@gmail.com",
+                "name" => "Noyon.dev"
             );
 
             $from_info['name'] = $setting_instance->company_name or $from_info['email'];
