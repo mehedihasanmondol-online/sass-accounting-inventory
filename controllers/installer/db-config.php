@@ -21,26 +21,29 @@
                     $this->db_user_name = $arr['DB_USER_NAME'] ?? '';
                     $this->db_password = $arr['DB_USER_PASSWORD'] ?? '';
                 }
-                elseif (isset($_SESSION['domain_config'])){
-                    $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
-                    $this->db_name = $_SESSION['domain_config']['db_name'];
-                    $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
-                    $this->db_password = $_SESSION['domain_config']['db_password'];
-                }
-                else{
-                    try{
-                        (new WebSiteHandShack());/// session config saved in __construct method
-
+                elseif(($arr['S_MODE'] ?? false)){// SASS mode
+                    if (isset($_SESSION['domain_config'])){
                         $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
                         $this->db_name = $_SESSION['domain_config']['db_name'];
                         $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
                         $this->db_password = $_SESSION['domain_config']['db_password'];
+                    }
+                    else{
+                        try{
+                            (new WebSiteHandShack());/// session config saved in __construct method
 
-                    }catch (Exception $exception){
+                            $this->db_host = $_SESSION['domain_config']['mysql_host_name'];
+                            $this->db_name = $_SESSION['domain_config']['db_name'];
+                            $this->db_user_name = $_SESSION['domain_config']['db_user_name'];
+                            $this->db_password = $_SESSION['domain_config']['db_password'];
+
+                        }catch (Exception $exception){
+
+                        }
 
                     }
-
                 }
+
             }
 
         }
