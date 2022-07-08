@@ -16,7 +16,7 @@ class PWAssistCloud extends PWAssist {
         $cloud_storage = new CloudStorageBucket();
         $web_site_instance = new WebSiteHandShack();
         try {
-            $xml = simplexml_load_file($cloud_storage->file_bucket_prefix.$web_site_instance->customer_id."/".self::PWA_CONFIGFILE);
+            $xml = simplexml_load_file($cloud_storage->get_file_updated_uri($web_site_instance->customer_id."/".self::PWA_CONFIGFILE));
         }
         catch (Exception $e) {
             die ('Wrong XML in pwa_config.xml. Job aborted: '. $e->getMessage());
@@ -116,7 +116,7 @@ class PWAssistCloud extends PWAssist {
 
         foreach(explode(',',$cfg['iconResolutions']) as $res) {
             $rr = "{$res}x{$res}";
-            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']);
+            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']."?appVersion=".$cfg['appVersion']);
             $iconsbody[] = "{ \"src\": \"$iconName\", \"sizes\": \"$rr\", \"type\": \"image/webp\" }";
         }
         $iconsText = implode("\n    ,", $iconsbody);
@@ -139,7 +139,7 @@ class PWAssistCloud extends PWAssist {
 EOJSON;
 
 
-        return $cloud_storage->upload_raw_stream($manifestBody,self::MANIFEST_NAME);
+        return file_put_contents(($cfg['startFolder'] . self::MANIFEST_NAME), $manifestBody);
 
     }
 
@@ -191,8 +191,7 @@ EOJS;
         }
 
         $swCode = strtr($swCode, $replarr);
-        $cloud_storage = new CloudStorageBucket();
-        return $cloud_storage->upload_raw_stream($swCode,self::$cfg['swFilename']);
+        return file_put_contents(PROJECT_ROOT.self::$cfg['swFilename'], $swCode);
 
     }
 

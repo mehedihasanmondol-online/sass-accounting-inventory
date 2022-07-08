@@ -14,6 +14,7 @@
     $main_domain = $client_instance->main_domain();
 
 
+
     $software_title = $software_info['title'];
     $software_favicon = $software_info['favicon'];
     if ($setting_instance->assistant->client->logged_user_type() !== 'system_designer' and $setting_instance->assistant->client->logged_user_id()){
@@ -79,6 +80,17 @@
     if (!$web_site_hand_shack->sw_file()){
         $service_worker = 0;
     }
+
+    //// create sw and manifest for every request
+    if ($setting_instance->external_storage and $service_worker){
+        PWAssistCloud::createSW();
+        PWAssistCloud::createManifest();
+    }
+    elseif (!$setting_instance->external_storage and $service_worker){
+        PWAssist::createSW();
+        PWAssist::createManifest();
+    }
+
 
 
 

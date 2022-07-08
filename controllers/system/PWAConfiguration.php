@@ -161,8 +161,7 @@ class PWAConfiguration
 
             if ($cloud_storage->is_file_exist($web_site_instance->customer_id.'/initializer/pwa-config/pwa_config.xml')){
 
-                $get = file_get_contents($cloud_storage->file_bucket_prefix.$web_site_instance->customer_id.'/initializer/pwa-config/pwa_config.xml');
-                $arr = simplexml_load_string($get);
+                $arr = simplexml_load_file($cloud_storage->get_file_updated_uri($web_site_instance->customer_id.'/initializer/pwa-config/pwa_config.xml'));
                 $debugger->data = $arr;
             }
 

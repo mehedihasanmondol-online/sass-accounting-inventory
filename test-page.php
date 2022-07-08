@@ -19,8 +19,7 @@
 require_once 'define.php';
 echo "<pre>";
 $cloud_storage = new CloudStorageBucket();
-$cloud_storage->update_cors();
-print_r($cloud_storage->cors_info());
+print_r($cloud_storage->get_file_updated_uri('0/initializer/pwa-config/pwa_config.xml'));
 ?>
 
 

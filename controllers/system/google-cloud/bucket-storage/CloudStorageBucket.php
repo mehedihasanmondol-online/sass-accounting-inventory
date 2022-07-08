@@ -91,6 +91,23 @@ class CloudStorageBucket
         $object = $bucket->object($path);
         return $object->exists();
     }
+    function get_file($path){
+        $storage = new StorageClient([
+            'keyFilePath' => $this->secret_file,
+        ]);
+
+        $bucket = $storage->bucket($this->bucket_name);
+        return $bucket->object($path);
+    }
+
+    function get_file_updated_uri($path){
+        $storage = new StorageClient([
+            'keyFilePath' => $this->secret_file,
+        ]);
+
+        $bucket = $storage->bucket($this->bucket_name);
+        return $this->file_prefix.$path."?generation=".$bucket->object($path)->info()['generation'];
+    }
 
     function cors_info(){
         $storage = new StorageClient([
