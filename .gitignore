@@ -7,3 +7,4 @@
 /static/app/assets/icons/pwa/*
 /manifest.json
 /sw.js
+/test-page.php
