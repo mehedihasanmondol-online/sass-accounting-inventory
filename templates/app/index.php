@@ -99,7 +99,13 @@
         <title><?php echo $software_title ?></title>
         <base href="<?php echo PROJECT_BASE;?>"/>
         <link rel="icon" href="<?php echo $software_favicon ?>?version=<?php echo $software_info['appVersion'] ?>">
+        <?php if ($setting_instance->external_storage): ?>
+        <link rel="apple-touch-icon" href="<?php echo (new CloudStorageBucket())->file_prefix.$web_site_hand_shack->customer_id ?>/static/app/assets/icons/pwa/icon-192.webp?version=<?php echo $software_info['appVersion'] ?>">
+        <?php else: ?>
+
         <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png?version=<?php echo $software_info['appVersion'] ?>">
+
+        <?php endif; ?>
         <style>
             @media (max-width: 767px) {
                 .uk-visible-medium {
@@ -173,9 +179,9 @@
             <link rel="stylesheet" href="static/app/assets/css/style.css" media="all">
 
         <?php endif ?>
-
+        <?php if ($service_worker): ?>
         <link rel="manifest" href="<?php echo $web_site_hand_shack->customer_id; ?>-manifest.json?version=<?php echo $software_info['appVersion'] ?>">
-
+        <?php endif; ?>
     </head>
     <body class="disable_transitions sidebar_main_open sidebar_main_swipe page_heading_active ((document_switch | if : 'header_double_height'))  ((logged | if : '' : '' : 'login_page login_page_v2'))" ng-controller="basic">
         <!-- main header -->
