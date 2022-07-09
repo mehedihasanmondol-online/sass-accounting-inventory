@@ -179,6 +179,51 @@ class ServerManagement
 
     }
 
+    function delete_domain($domain){
+
+        $answer = $this->vesta_command_execute('v-delete-domain',array(
+            'arg2' => $domain
+        ));
+        // Check result
+        $this->check_and_throw_vesta_exception($answer,array(0));
+        return true;
+
+    }
+
+    function delete_database($database){
+
+        $answer = $this->vesta_command_execute('v-delete-database',array(
+            'arg2' => $database
+        ));
+        // Check result
+        $this->check_and_throw_vesta_exception($answer,array(0,3));
+        return true;
+
+    }
+
+    function delete_pwa_config($customer_id){
+        $sw_config_file = PROJECT_ROOT.$customer_id."-sw.js";
+        $manifest_config_file = PROJECT_ROOT.$customer_id."-manifest.json";
+        if (file_exists($sw_config_file)){
+            unlink($sw_config_file);
+        }
+
+        if (file_exists($manifest_config_file)){
+            unlink($manifest_config_file);
+        }
+
+        $pwa_config_instance = new PWAConfiguration($customer_id);
+        if (file_exists(PROJECT_ROOT.$pwa_config_instance->pwa_config_file)){
+            unlink(PROJECT_ROOT.$pwa_config_instance->pwa_config_file);
+        }
+
+        return true;
+
+    }
+
+
+
+
     function add_domain_ssl($domain){
 
         /// add lest entry for https or ssl certificate add

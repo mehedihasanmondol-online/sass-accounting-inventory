@@ -23,10 +23,14 @@ class PWAConfiguration
     public $pwa_config_file = "";
     public $pwa_icon_folder = "uploads/media/icons/pwa";
     public $customer_id = 0;
-    public function __construct()
+    public function __construct($customer_id=0)
     {
         $this->settings = new Setting();
         $this->customer_id = (new WebSiteHandShack())->customer_id;
+        if ($customer_id){
+            $this->customer_id = $customer_id;
+        }
+
         $this->pwa_config_file = $this->pwa_config_folder."/".$this->customer_id.'/pwa_config.xml';
     }
 
