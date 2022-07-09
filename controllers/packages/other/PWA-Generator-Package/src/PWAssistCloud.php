@@ -95,6 +95,10 @@ EOJSON;
         return self::$cfg['manifestFilename'];
 
     }
+    public static function setVersion($version) {
+        self::$cfg['appVersion'] = $version;
+
+    }
 
     public static function createSW() {
         $sw_tplname = PROJECT_ROOT.self::$cfg['swTemplate'];
