@@ -45,10 +45,12 @@ class CloudStorageBucket
         return $this->file_prefix.$file_name;
     }
 
-    function upload_raw_stream($raw_stream,$destination_path){
+    function upload_raw_stream($raw_stream,$destination_path,$with_customer_id=true){
         $web_site_instance = new WebSiteHandShack();
-        $file_name = $web_site_instance->customer_id."/".$destination_path;
-
+        $file_name = $destination_path;
+        if ($with_customer_id){
+            $file_name = $web_site_instance->customer_id."/".$destination_path;
+        }
         $storage = new StorageClient([
             'keyFilePath' => $this->secret_file,
         ]);
