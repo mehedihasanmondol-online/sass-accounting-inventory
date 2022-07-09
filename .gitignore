@@ -1,4 +1,5 @@
 /media
+/uploads
 /.idea
 /initializer/pwa-config/pwa_config.xml
 /initializer/chart-of-accounts/accounts-requirement.sql
