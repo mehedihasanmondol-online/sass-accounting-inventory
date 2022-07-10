@@ -326,14 +326,15 @@ class other{
                 $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
                 $file_instance = new FileAction();
 
-                $folder = 'uploads/export/database';
-                $file_url = $file_instance->folder_maker($folder);
+                $file_url = '';
 
                 if ((new Server())->is_online_host()){
-                    $file_url .= 'production.sql';
+                    $folder = 'uploads/export/database';
+                    $file_url = $file_instance->folder_maker($folder).'production.sql';
                 }
                 else{
-                    $file_url .= 'development.sql';
+                    $folder = 'initializer/export/database';
+                    $file_url = $file_instance->folder_maker($folder).'development.sql';
                 }
 
                 if (!$file_instance->file_deleter(PROJECT_ROOT.$file_url)){

@@ -270,7 +270,7 @@ class ServerManagement
             $db_password = $db_info['password'];
             $dump = new Rah\Danpu\Dump;
             $dump
-                ->file(PROJECT_ROOT.'uploads/export/database/development.sql')
+                ->file(PROJECT_ROOT.'initializer/export/database/development.sql')
                 ->dsn("$db_engine:dbname=$db_name;host=$db_host")
                 ->user($db_user_name)
                 ->pass($db_password)
