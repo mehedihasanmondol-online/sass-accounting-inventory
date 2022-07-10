@@ -189,6 +189,16 @@ class ServerManagement
         return true;
 
     }
+    function delete_domain_ssl($domain){
+        $answer = $this->vesta_command_execute('v-delete-letsencrypt-domain',array(
+            'arg2' => $domain
+        ));
+        // Check result
+        $this->check_and_throw_vesta_exception($answer,array(0,3));
+        return true;
+
+    }
+
 
     function delete_database($database){
 
