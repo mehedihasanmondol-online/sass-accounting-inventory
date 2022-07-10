@@ -33,7 +33,7 @@ class FileAction
         $result = "";
         $date_root = PROJECT_ROOT.$directory;
         if (!file_exists($date_root)){
-            $status = mkdir($date_root,0755,true);
+            $status = mkdir($date_root,0777,true);
             if (!$status){
                 return "";
             }
@@ -140,13 +140,7 @@ class FileAction
         }
         else{
             $date_root = PROJECT_ROOT.$directory;
-            if (!file_exists($date_root)){
-                $status = mkdir($date_root,0777,true);
-                if (!$status){
-                    $debugger_instance->add_error("Folder not created");
-                    return $debugger_instance;
-                }
-            }
+            $this->folder_maker($directory);
             $storage = new \Upload\Storage\FileSystem($date_root);
             $file = new \Upload\File($input_name, $storage);
 
@@ -214,13 +208,8 @@ class FileAction
             $directory = "uploads/media/images/".date("Y/m/d");
             $date_root = PROJECT_ROOT.$directory;
             if (!$settings_instance->external_storage){
-                if (!file_exists($date_root)){
-                    $status = mkdir($date_root,0777,true);
-                    if (!$status){
-                        $debugger->add_error("Folder not created");
-                        return $debugger;
-                    }
-                }
+                $this->folder_maker($directory);
+
             }
 
 
