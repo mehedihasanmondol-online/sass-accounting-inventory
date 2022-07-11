@@ -22,6 +22,7 @@
         if (!$root_page){
             $root_page = 'home';
         }
+        echo $root_page." page<pre>";
 
         if (!strlen((new ArrayAction())->index_number_in_list($non_requirement_pages,$root_page))){
             if ($software_info['app_active_status'] == 3){
