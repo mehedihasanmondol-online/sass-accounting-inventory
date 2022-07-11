@@ -250,6 +250,11 @@ class ServerManagement
         ));
         // Check result
         $this->check_and_throw_vesta_exception($answer,array(0,4));
+
+        if (!$this->is_domain_ssl_active($domain)){
+            throw new Exception("Lets encrypt status is no");
+        }
+
         return true;
 
     }
