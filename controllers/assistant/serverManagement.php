@@ -170,7 +170,7 @@ class ServerManagement
 
     function add_domain($domain){
 
-        $answer = $this->vesta_command_execute('v-add-domain',array(
+        $answer = $this->vesta_command_execute('v-add-web-domain',array(
             'arg2' => $domain
         ));
         // Check result
@@ -179,16 +179,19 @@ class ServerManagement
 
     }
 
+
     function delete_domain($domain){
 
-        $answer = $this->vesta_command_execute('v-delete-domain',array(
+        $answer = $this->vesta_command_execute('v-delete-web-domain',array(
             'arg2' => $domain
         ));
         // Check result
-        $this->check_and_throw_vesta_exception($answer,array(0));
+        $this->check_and_throw_vesta_exception($answer,array(0,3));
         return true;
 
     }
+
+
     function delete_domain_ssl($domain){
         $answer = $this->vesta_command_execute('v-delete-letsencrypt-domain',array(
             'arg2' => $domain
@@ -198,6 +201,7 @@ class ServerManagement
         return true;
 
     }
+
 
 
     function delete_database($database){
@@ -236,17 +240,37 @@ class ServerManagement
 
     function add_domain_ssl($domain){
 
+        if ($this->is_domain_ssl_active($domain)){
+            return true;
+        }
+
         /// add lest entry for https or ssl certificate add
         $answer = $this->vesta_command_execute('v-add-letsencrypt-domain',array(
             'arg2' => $domain
         ));
-
         // Check result
-        $this->check_and_throw_vesta_exception($answer,array(0,4,15));
+        $this->check_and_throw_vesta_exception($answer,array(0,4));
         return true;
 
     }
 
+    function is_domain_ssl_active($domain){
+        $answer = $this->vesta_command_execute('v-list-web-domain',array(
+            'arg2' => $domain,
+            'arg3' => 'json',
+        ),true);
+        $response = json_decode($answer,true);
+        $domain_info = $response[$domain] ?? array();
+        $ssl = $domain_info['LETSENCRYPT'] ?? 'no';
+        if ($ssl == 'no'){
+            return 0;
+        }
+        else{
+            return 1;
+        }
+
+
+    }
 
     function add_db(){
         $string_instance = new StringAction();
