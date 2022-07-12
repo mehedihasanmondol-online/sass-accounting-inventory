@@ -61,6 +61,10 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 service.main_menu_reload();
                 $rootScope.logged_user_type = Models.logged_user_type($rootScope);
 
+                if (!$rootScope.active_status_action([])){
+                    return;
+                }
+
                 if ($rootScope.logged_user_type !== 'system_designer'){
                     if ($rootScope.basic_info.software_info.app_active_status == 3){
                         window.location = '/suspend-domain.php';

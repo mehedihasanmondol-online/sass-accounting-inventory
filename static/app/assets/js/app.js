@@ -297,6 +297,21 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
        login_recommended_url:'templates/app/pages/login-recommend.html?version='+AppVersion,
    };
 
+   $rootScope.active_status_action = function (exclude_pages=null) {
+       let result = true;
+       if ($rootScope.logged_user_type !== 'system_designer' && $rootScope.logged_user_type && Models.software_setting_by_key('app_active_status',$rootScope) == 3){
+           let free_pages = ['login','logout'];
+           if (exclude_pages){
+               free_pages = exclude_pages;
+           }
+           if (free_pages.indexOf(Models.page_name($location)) === -1){
+               window.location = 'suspend-domain.php';
+               result = false;
+           }
+       }
+       return result;
+   };
+
 }]);
 
 app.filter('range', [function() {
@@ -844,9 +859,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         // });
         // console.log(result);
 
+
         Models.offline_db_init($scope,$http,function () {
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function (data) {
+
 
                     let offline_settings = Models.user_setting_by_key("offline",$rootScope);
 
@@ -885,6 +902,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                     let basic_info = data;
                     $rootScope.logged_user_type = Models.logged_user_type($rootScope);
+
+                    if (!$rootScope.active_status_action()){
+                        return;
+                    }
+
                     let logged_user_id = basic_info.logged_user_id;
                     if (logged_user_id !== undefined){
                         if ($rootScope.logged_user_type !== 'customer'){
