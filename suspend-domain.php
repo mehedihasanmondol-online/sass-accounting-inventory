@@ -54,7 +54,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <p class="uk-text-large">
                 Contact your app provider.
             </p>
-<!--            <a href="#" onclick="history.go(-1);return false;">Go back to previous page</a>-->
+            <a href="#" onclick="history.go(-1);return false;">Go back to previous page</a>
         </div>
     </div>
 

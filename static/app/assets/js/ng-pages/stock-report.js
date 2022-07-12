@@ -22,6 +22,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                             if (response.status){
                                 $scope.rows = response.data;
                                 $scope.report_info = response.report_info;
+                                $scope.total_stock_value = response.total_stock_value;
                                 $scope.print_time = response.print_time;
                             }
                             $scope.report_switch = 1;
