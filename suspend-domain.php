@@ -45,15 +45,17 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
     <div class="error_page_header">
         <div class="uk-width-8-10 uk-container-center">
-            SORRY!
+            SORRY
         </div>
     </div>
     <div class="error_page_content">
         <div class="uk-width-8-10 uk-container-center">
-            <p class="heading_b">Temporary out of service.</p>
+            <p class="heading_b">Temporarily out of service.</p>
             <p class="uk-text-large">
-                Contact <a href="tel:8801719883366" style="color:inherit;">+8801719883366</a>
+                Contact <a href="tel:8801719883366" style="color:inherit;">+8801719883366</a> for more information
             </p>
+         
+
             <a href="#" onclick="history.go(-1);return false;">Go back to previous page</a>
         </div>
     </div>
