@@ -66,24 +66,30 @@ class WebSiteHandShack
             $config = $_SESSION['domain_config'];
         }
         else{
-            // Send POST query via cURL
-            $curl = curl_init();
-            curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/system/CustomerDomainConfig.php?domain='.(new Client())->main_domain());
-            curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
+            $app_env = new AppENV();
+            $config['customer_id'] = $app_env->EXTERNAL_STORAGE;
+            if ($app_env->S_MODE){
+                // Send POST query via cURL
+                $curl = curl_init();
+                curl_setopt($curl, CURLOPT_URL, $this->site_address.'api/system/CustomerDomainConfig.php?domain='.(new Client())->main_domain());
+                curl_setopt($curl, CURLOPT_RETURNTRANSFER,true);
+                curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
 
-            $raw_response = curl_exec($curl);
-            $response = json_decode($raw_response,true);
-            $status = $response['status'] ?? 0;
-            if ($status){
-                $_SESSION['domain_config'] = $response['data'];
-                $config = $_SESSION['domain_config'];
+                $raw_response = curl_exec($curl);
+                $response = json_decode($raw_response,true);
+                $status = $response['status'] ?? 0;
+
+                if ($status){
+                    $config = $response['data'];
+                }
+
             }
-            else{
-                $_SESSION['domain_config'] = $config;
-            }
+
         }
+
+        $_SESSION['domain_config'] = $config;
+
         return $config;
 
     }
@@ -105,13 +111,11 @@ class WebSiteHandShack
             $response = json_decode($raw_response,true);
             $status = $response['status'] ?? 0;
             if ($status){
-                $_SESSION['domain_config'] = $response['data'];
-                $config = $_SESSION['domain_config'];
-            }
-            else{
-                $_SESSION['domain_config'] = $config;
+                $config = $response['data'];
             }
         }
+
+        $_SESSION['domain_config'] = $config;
         return $config;
 
     }

@@ -30,6 +30,7 @@ return array(
     'Admin' => $baseDir . '/../app/profile/Admin.php',
     'AdvancePaymentAdjustment' => $baseDir . '/../app/payment/AdvancePaymentAdjustment.php',
     'AppActivation' => $baseDir . '/../system/app-activation/AppActivation.php',
+    'AppENV' => $baseDir . '/../system/AppENV.php',
     'AppRenderRequirement' => $baseDir . '/../system/AppRenderRequirement.php',
     'App\\AccountHeadMap\\Model\\AccountHeadMap' => $baseDir . '/../app/chart-of-accounts/model/AccountHeadMap.php',
     'App\\AccountHeadMap\\Model\\AccountHeadMapListView' => $baseDir . '/../app/chart-of-accounts/model/AccountHeadMap.php',
