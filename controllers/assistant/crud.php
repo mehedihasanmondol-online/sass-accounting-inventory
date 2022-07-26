@@ -49,10 +49,10 @@ class Crud
         return $find_data;
     }
     function data_counter($table_name,$sql,$data=array()){
-        $columns = "count(".$table_name.".id)";
+        $columns = $table_name.".id";
         $query = $this->connection->prepare("select $columns from $table_name $sql");
         $query->execute($data);
-        $count = $query->fetchColumn();
+        $count = $query->rowCount();
         return $count;
     }
 
