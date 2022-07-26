@@ -61,10 +61,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                         // if multiple branch switch off . the branch selector hidden
                         let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                         if (!multiple_branch_setting){
-                            $scope.permission_parts_switch = 0;
+                            $scope.permission_branches_switch = 0;
                         }
-
-
 
                         Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
 
