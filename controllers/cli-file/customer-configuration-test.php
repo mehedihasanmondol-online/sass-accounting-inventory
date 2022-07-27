@@ -2,9 +2,8 @@
 
 set_time_limit(0);
 
-require_once(dirname(__FILE__) . '/../../define.php');
+require_once(dirname(__FILE__) . '/../packages/vendor/autoload.php');
 
-$assistant = new CommonAssistant();
 $limit = 500;
 
 class WebSiteHandShackTest
@@ -53,5 +52,5 @@ class WebSiteHandShackTest
     }
 }
 
-$assistant->print_array((new WebSiteHandShackTest())->get_domain_config());
+print_r((new WebSiteHandShackTest())->get_domain_config());
 ?>
