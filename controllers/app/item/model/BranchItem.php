@@ -85,6 +85,21 @@ class BranchItemRateView {
     }
 }
 
+class StockView {
+    use BranchItemTrait;
+    public $purchase_price = "items.purchase_price";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+        $this->active = "branch_items.active";
+        $this->average_rate = "branch_items.average_rate";
+        $this->stock = "stock_update.accural_balance as stock";
+
+    }
+}
+
 
 class BranchItemStockView {
     use BranchItemTrait;

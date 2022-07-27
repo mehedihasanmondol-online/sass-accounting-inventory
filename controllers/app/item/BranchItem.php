@@ -83,6 +83,29 @@ class BranchItem
 
     }
 
+    public function stock_info($item_id,$branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\StockView());
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
+        
+        where branch_items.item_id = :item_id and branch_items.branch_id = :branch_id ";
+        $data = array(
+            ":item_id" => $item_id,
+            ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
+        );
+        $result = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data);
+        if ($result){
+            $result['stock'] = $this->assistant->number->amount($result['stock'],2);
+            $result['purchase_price'] = $this->assistant->number->amount($result['purchase_price'],2);
+        }
+        return $result;
+    }
+
     public function update_properties_by_branch_item_id($branch_item_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemMigrationView());
         $sql = "left join items on items.item_id = branch_items.item_id 

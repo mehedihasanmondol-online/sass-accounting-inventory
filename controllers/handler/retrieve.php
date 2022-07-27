@@ -914,8 +914,7 @@
         function stock_info($item_id,$branch_id){
 
             $request_instance = new BranchItem();
-            $request_instance->update_properties($item_id,$branch_id);
-            return $request_instance->get_branch_item();
+            return $request_instance->stock_info($item_id,$branch_id);
         }
 
         function get_user_documents($user_id,$document_type_option,$document_type){
