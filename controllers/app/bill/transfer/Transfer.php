@@ -360,6 +360,7 @@ class Transfer
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
+
         $branch_item_sizes = array();
         if ($setting_instance->item_additional_fields['size']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
@@ -373,6 +374,7 @@ class Transfer
         if ($this->manufacture and $this->settings->item_additional_fields['size']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
         }
+
 
         $stock_wise_data = array(
             "sizes" => $branch_item_sizes,
@@ -417,6 +419,7 @@ class Transfer
 
             $this->item_ids[] = $item_id;
         }
+
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
 
         foreach ($this->items as $index => $item){
@@ -471,6 +474,7 @@ class Transfer
 
         // receive branch এ সিলেক্টেড আইটেম গুলোর branch item id,branch item size id assign করা আছে কিনা তা চেক করে নিচ্ছি
         $branch_items_of_receive_branch = $branch_item_instance->branch_items_of_branch($this->item_ids,$this->branch_id);
+
 
         $receive_branch_item_ids = array();
         foreach ($this->items as $index => $item){

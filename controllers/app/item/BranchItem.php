@@ -153,17 +153,66 @@ class BranchItem
     }
 
     public function branch_items_of_branch($item_ids,$branch_id){
+        $setting_instance = $this->settings;
+        $array_instance = new ArrayAction();
+        
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
         $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
         $sql = "left join items on items.item_id = branch_items.item_id 
         left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        
+        left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
+        stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
+        stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = '' 
+        
         where branch_items.branch_id = :branch_id and branch_items.item_id in($join_item_ids) ";
         $data = array(
             ":branch_id" => $branch_id,
+            ":stock_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_stock_account()
         );
 
-        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+        $filtered_data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
+
+
+        $branch_item_ids = array();
+        foreach ($filtered_data as $item){
+            $branch_item_ids[] = $item['branch_item_id'];
+        }
+        $items_sizes = array();
+        if ($setting_instance->item_additional_fields['size']) {
+            $size_instance = new BranchItemSize($this->assistant->crud->connection);
+            $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
+        }
+
+        $items_inventory_types = array();
+        if ($this->manufacture) {
+            $inventory_type_instance = new BranchItemInventoryType($this->assistant->crud->connection);
+            $items_inventory_types = $inventory_type_instance->get_multiple_branch_item_inventory_types($branch_item_ids);
+        }
+
+        $items_combined_stocks = array();
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+            $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
+            $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($branch_item_ids);
+        }
+
+
+        foreach ($branch_item_ids as $index => $branch_item_id){
+            $filtered_data[$index]['sizes'] = $array_instance->query_in_array($items_sizes,array(
+                "branch_item_id" => $branch_item_id
+            ),true);
+            $filtered_data[$index]['inventory_types'] = $array_instance->query_in_array($items_inventory_types,array(
+                "branch_item_id" => $branch_item_id
+            ),true);
+
+            $filtered_data[$index]['combines_stocks'] = $array_instance->query_in_array($items_combined_stocks,array(
+                "branch_item_id" => $branch_item_id
+            ),true);
+
+
+        }
+        return $filtered_data;
     }
 
 
@@ -529,7 +578,7 @@ class BranchItem
 
         if ($stock_required){
             $sql .= " and stock_update.accural_balance > :minimum_stock ";
-            $sql_data[':minimum_stock'] = 1;
+            $sql_data[':minimum_stock'] = 0;
 
 
         }
