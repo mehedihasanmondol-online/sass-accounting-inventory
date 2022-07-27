@@ -25,6 +25,31 @@ class WebSiteHandShackTest
         'child_domain' => '',
     );
 
+    function main_domain(){
+        $server_name = "localhost";
+        if (isset($_SERVER['SERVER_NAME'])){
+            $server_name = $_SERVER['SERVER_NAME'];
+        }
+
+
+        if ($server_name == 'localhost' and isset($argv)){
+            parse_str($argv[1],$params);
+            $server_name=$params['domain'];
+        }
+
+        if ($server_name == 'localhost' and (new Server())->is_online_host()){
+            $part_of_project_root = explode("/",rtrim(str_replace("\\","/",PROJECT_ROOT),'/'));
+            $domain_name_folder = $part_of_project_root[count($part_of_project_root) - 2];
+            if ($domain_name_folder){
+                $server_name = $domain_name_folder;
+            }
+        }
+        /// remove (www.) if available of this name string
+        $server_name = preg_replace("/www\./","",$server_name,1);
+
+        return $server_name;
+    }
+
     public function get_domain_config()
     {
         $config = $this->default_config;
@@ -48,7 +73,7 @@ class WebSiteHandShackTest
 
         }
 
-        echo $this->site_address . 'api/system/CustomerDomainConfig.php?domain=' . (new Client())->main_domain();
+//        echo $this->site_address . 'api/system/CustomerDomainConfig.php?domain=' . (new Client())->main_domain();
 
 
         return $config;
@@ -56,5 +81,6 @@ class WebSiteHandShackTest
     }
 }
 
-$assistant->print_array((new WebSiteHandShackTest())->get_domain_config());
+$assistant->print_array((new WebSiteHandShackTest())->main_domain());
+
 ?>
