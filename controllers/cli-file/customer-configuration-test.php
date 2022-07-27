@@ -29,12 +29,14 @@ class WebSiteHandShackTest
         $server_name = "localhost";
         if (isset($_SERVER['SERVER_NAME'])){
             $server_name = $_SERVER['SERVER_NAME'];
+            echo $server_name." 1 <br>";
         }
 
 
         if ($server_name == 'localhost' and isset($argv)){
             parse_str($argv[1],$params);
             $server_name=$params['domain'];
+            echo $server_name." 2 <br>";
         }
 
         if ($server_name == 'localhost' and (new Server())->is_online_host()){
@@ -43,6 +45,7 @@ class WebSiteHandShackTest
             if ($domain_name_folder){
                 $server_name = $domain_name_folder;
             }
+            echo $server_name." 3 <br>";
         }
         /// remove (www.) if available of this name string
         $server_name = preg_replace("/www\./","",$server_name,1);
