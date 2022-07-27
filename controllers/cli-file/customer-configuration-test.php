@@ -4,6 +4,8 @@ set_time_limit(0);
 
 require_once(dirname(__FILE__) . '/../packages/vendor/autoload.php');
 
+define("PROJECT_ROOT","/home/admin/web/server1.digitcare.click/public_html");
+$assistant = new CommonAssistant();
 $limit = 500;
 
 class WebSiteHandShackTest
@@ -52,5 +54,5 @@ class WebSiteHandShackTest
     }
 }
 
-print_r((new WebSiteHandShackTest())->get_domain_config());
+$assistant->print_array((new WebSiteHandShackTest())->get_domain_config());
 ?>
