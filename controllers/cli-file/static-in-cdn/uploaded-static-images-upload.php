@@ -9,7 +9,6 @@ $debugger = new Debugger();
 $cloud_storage = new CloudStorageBucket();
 try{
 
-    $assistant->print_array((new WebSiteHandShack())->get_domain_config());
     $tables = array(
 //        "admins" => array("nid","signature"),
         "branches" => array("banner","logo"),
@@ -29,17 +28,17 @@ try{
                 if (file_exists(PROJECT_ROOT.$item[$field])){
                     echo "uploading ".$item[$field]." \n";
                     $file_link = $cloud_storage->upload_file(PROJECT_ROOT.$item[$field],$item[$field]);
-//                    $status = $assistant->crud->modifier($table,"where id = :id",array(
-//                        "updates" => array(
-//                            $field => $file_link
-//                        ),
-//                        "condition_data" => array(
-//                            ":id" => $item['id']
-//                        )
-//                    ));
-//                    if ($status){
-//                        echo $table." updated by cloud file of ".$file_link." \n";
-//                    }
+                    $status = $assistant->crud->modifier($table,"where id = :id",array(
+                        "updates" => array(
+                            $field => $file_link
+                        ),
+                        "condition_data" => array(
+                            ":id" => $item['id']
+                        )
+                    ));
+                    if ($status){
+                        echo $table." updated by cloud file of ".$file_link." \n";
+                    }
 
 
                 }
