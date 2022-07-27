@@ -8,6 +8,8 @@ $assistant = new CommonAssistant();
 $debugger = new Debugger();
 $cloud_storage = new CloudStorageBucket();
 try{
+
+    $assistant->print_array((new WebSiteHandShack())->get_domain_config());
     $tables = array(
 //        "admins" => array("nid","signature"),
         "branches" => array("banner","logo"),
