@@ -48,6 +48,8 @@ class WebSiteHandShackTest
 
         }
 
+        echo $this->site_address . 'api/system/CustomerDomainConfig.php?domain=' . (new Client())->main_domain();
+
 
         return $config;
 
