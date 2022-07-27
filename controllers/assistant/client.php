@@ -15,6 +15,7 @@ class Client
     }
 
     function main_domain(){
+        global $argv;
         $server_name = "localhost";
         if (isset($_SERVER['SERVER_NAME'])){
             $server_name = $_SERVER['SERVER_NAME'];
