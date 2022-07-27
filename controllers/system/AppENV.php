@@ -15,8 +15,8 @@ class AppENV
     public $VESTA_HOST_NAME = "";
     public $VESTA_USER_NAME = "";
     public $VESTA_PASSWORD = "";
-    public $S_MODE = "";
-    public $EXTERNAL_STORAGE = "";
+    public $S_MODE = false;
+    public $EXTERNAL_STORAGE = 0;
 
 
     public $db_found = 0;
