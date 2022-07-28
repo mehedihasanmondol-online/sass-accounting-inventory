@@ -166,6 +166,7 @@ class CustomerBalanceReportView extends Customer {
 
         $this->balance = "balance_update.accural_balance as balance";
         $this->contact_person = "customers.contact_person";
+        $this->address = "customers.address";
 
     }
 }

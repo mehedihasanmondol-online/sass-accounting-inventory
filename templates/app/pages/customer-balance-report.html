@@ -105,6 +105,7 @@
                                 <th>Name</th>
                                 <th>Contact person</th>
                                 <th>Mobile</th>
+                                <th>Address</th>
                                 <th class="uk-text-right">Balance</th>
 
                             </tr>
@@ -114,10 +115,12 @@
                                 <td>((row.name))</td>
                                 <td>((row.contact_person))</td>
                                 <td>((row.mobile))</td>
+                                <td>((row.address))</td>
                                 <td class="uk-text-right">((row.balance)) ((currency))</td>
                             </tr>
                             <tr class="footer-row total-row">
                                 <td class="uk-text-bold">Total</td>
+                                <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold"></td>
                                 <td class="uk-text-bold uk-text-right">((equation.net_balance)) ((currency))</td>
@@ -161,6 +164,7 @@
         <td>{{name}}</td>
         <td>{{contact_person}}</td>
         <td>{{mobile}}</td>
+        <td>{{address}}</td>
         <td class="uk-text-right">{{balance}} {{currency}}</td>
     </tr>
     {{/each}}
