@@ -17,13 +17,13 @@ if (isset($argv)){
 try{
 
     $tables = array(
-//        "admins" => array("nid","signature"),
+        "admins" => array("nid","signature"),
         "branches" => array("banner","logo"),
-//        "doctors" => array("nid","signature"),
-//        "system_designers" => array("nid","signature"),
-//        "items" => array("image"),
-//        "profiles" => array("image"),
-//        "support_images" => array("image"),
+        "doctors" => array("nid","signature"),
+        "system_designers" => array("nid","signature"),
+        "items" => array("image"),
+        "profiles" => array("image"),
+        "support_images" => array("image"),
     );
 
     foreach ($tables as $table => $fields){
