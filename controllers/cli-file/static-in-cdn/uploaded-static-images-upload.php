@@ -31,24 +31,27 @@ try{
         $files_result = $assistant->crud->retriever($table,join(",",array_merge($fields,array('id'))),"",array(),true);
         foreach ($files_result as $item){
             foreach ($fields as $field){
-                echo "Preparing $field : ".$file_root.$item[$field]." \n";
-                if (file_exists($file_root.$item[$field])){
-                    echo " File exist and uploading ".$item[$field]." \n";
-                    $file_link = $cloud_storage->upload_file($file_root.$item[$field],$item[$field]);
-                    $status = $assistant->crud->modifier($table,"where id = :id",array(
-                        "updates" => array(
-                            $field => $file_link
-                        ),
-                        "condition_data" => array(
-                            ":id" => $item['id']
-                        )
-                    ));
-                    if ($status){
-                        echo $table." updated by cloud file of ".$file_link." \n";
+                if ($item[$field]){
+                    echo "Preparing $field : ".$file_root.$item[$field]." \n";
+                    if (file_exists($file_root.$item[$field])){
+                        echo " File exist and uploading ".$item[$field]." \n";
+                        $file_link = $cloud_storage->upload_file($file_root.$item[$field],$item[$field]);
+                        $status = $assistant->crud->modifier($table,"where id = :id",array(
+                            "updates" => array(
+                                $field => $file_link
+                            ),
+                            "condition_data" => array(
+                                ":id" => $item['id']
+                            )
+                        ));
+                        if ($status){
+                            echo $table." updated by cloud file of ".$file_link." \n";
+                        }
+
+
                     }
-
-
                 }
+
             }
         }
     }
