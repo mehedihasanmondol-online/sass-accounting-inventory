@@ -148,7 +148,8 @@
 
                                 <th class="">Group</th>
                                 <th class="">Stock</th>
-                                <th class="">Value</th>
+                                <th class="">Inventory</th>
+                                <th class="">Avg unit</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -168,6 +169,7 @@
 
                                 </td>
                                 <td>((row.total_stock_value | readable_number)) ((currency))</td>
+                                <td>((row.unit_price | readable_number)) ((currency))</td>
                             </tr>
                             </tbody>
 

@@ -22,9 +22,8 @@ class ExcelSheetFile
     public function __construct()
     {
 
-        (new \FileAction())->folder_maker('initializer/tmp');
 
-        $this->filePath = PROJECT_ROOT."initializer/tmp" . DIRECTORY_SEPARATOR . uniqid(null, 1) . '.xml';
+        $this->filePath = (new \FileAction())->tmp_directory() . DIRECTORY_SEPARATOR . uniqid(null, 1) . '.xml';
         if (!$this->filePointer = fopen($this->filePath, 'wb+')) {
             throw new \RuntimeException("Failed to create temporary sheet file {$this->filePath}!");
         }

@@ -24,6 +24,10 @@ class Crud
         $find_data = array();
         try{
 
+            if (!$multiple_data){
+                $sql .= " limit 1 ";
+            }
+
             $query = $this->connection->prepare("select $columns from $table_name $sql");
             $query->execute($data);
 

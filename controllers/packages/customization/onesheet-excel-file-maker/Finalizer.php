@@ -55,7 +55,7 @@ class ExcelFinalizer
      */
     public function finalize($output)
     {
-        $zipFileUrl = PROJECT_ROOT."initializer/tmp" . '/' . uniqid();
+        $zipFileUrl = (new \FileAction())->tmp_directory() . '/' . uniqid();
 
         $this->fillZipWithFileContents($zipFileUrl);
         if (!$this->zip->close()) {
