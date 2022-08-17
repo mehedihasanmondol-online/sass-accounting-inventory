@@ -24,9 +24,15 @@ class Crud
         $find_data = array();
         try{
 
+            /// this solution important but consequence is very high. so think deep and apply this query update
+            /// because many query have already limit tag attached before apply remove tag where previously used
 //            if (!$multiple_data){
 //                $sql .= " limit 1 ";
 //            }
+
+
+
+            
 
             $query = $this->connection->prepare("select $columns from $table_name $sql");
             $query->execute($data);
