@@ -134,7 +134,7 @@ class StockReport
 
             foreach ($debugger->data as $index => $item){
                 $total_stock_value += $item['total_stock_value'];
-                $debugger->data[$index]['unit_price'] = $this->assistant->number->is_divisional($item['total_stock_value'],$item['total_stock']) ? $item['total_stock_value'] / $item['total_stock'] : 0;
+                $debugger->data[$index]['unit_price'] = $this->assistant->number->amount($this->assistant->number->is_divisional($item['total_stock_value'],$item['total_stock']) ? $item['total_stock_value'] / $item['total_stock'] : 0);
             }
             $debugger->add_property('total_stock_value',$total_stock_value);
 
