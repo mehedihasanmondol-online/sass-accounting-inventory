@@ -23,8 +23,11 @@ class Client
 
 
         if ($server_name == 'localhost' and isset($argv)){
-            parse_str($argv[1],$params);
-            $server_name=$params['domain'];
+            if (isset($argv[1])){
+                parse_str($argv[1],$params);
+                $server_name=$params['domain'];
+            }
+
         }
 
         if ($server_name == 'localhost' and (new Server())->is_online_host()){
@@ -101,12 +104,12 @@ class Client
                 //we will have two since we are not using 'other' argument yet
                 //see if version is before or after the name
                 if (strripos($u_agent, "Version") < strripos($u_agent, $ub)) {
-                    $version = $matches['version'][0];
+                    $version = $matches['version'][0] ?? '';
                 } else {
-                    $version = $matches['version'][1];
+                    $version = $matches['version'][1] ?? '';
                 }
             } else {
-                $version = $matches['version'][0];
+                $version = $matches['version'][0] ?? '';
             }
 
             // check if we have a number

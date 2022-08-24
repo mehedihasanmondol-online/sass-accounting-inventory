@@ -57,7 +57,7 @@ class ExcelFile
                 }
 
                 $file_name = $type." ".$logged_user_row_id." ".$device_id."_excel_data_".date('d-m-Y H-i A').".xlsx";
-                $folder = "media/export/".date("d/m/Y");
+                $folder = "uploads/export/".date("d/m/Y");
                 $folder_maker = $file_instance->folder_maker($folder);
                 if ($folder_maker){
                     $full_file_path = $folder_maker.$file_name;
