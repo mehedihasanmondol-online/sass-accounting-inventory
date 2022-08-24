@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 0.9;
+    public $appVersion = 1.0;
 
 
     public $title = "Erp from page71.org";
