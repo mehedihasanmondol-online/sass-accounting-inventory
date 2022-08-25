@@ -46,6 +46,8 @@ class Setting
     public $doctor_and_patient = 0;
     public $external_storage = 1;
 
+    public $service = array();
+
 
     public $file = "";
 
@@ -59,12 +61,18 @@ class Setting
             "date" => date("Y-m-d"),
             "time" => date("H:i"),
         );
+        $this->service = array(
+            "active" => 0,
+            "default_process_status" => array(),
+        );
+
 
         $this->invoice_optional_inputs = array(
             "vat_type" => "item", // invoice,item
             "vat" => 0,
             "add_item" => 0
         );
+
 
 
     }
@@ -91,6 +99,20 @@ class Setting
         $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView);
         $find = $this->assistant->crud->retriever("settings",$columns,$sql,$sql_data,true);
 
+        /// task for backdated setting
+        //service
+        $service_index = (new ArrayAction())->index_number_in_array($find,"type","software_service");
+        if (strlen($service_index)){
+            if ($find[$service_index]['time'] < '2022-08-24 00:00:01'){
+                unset($find[$service_index]);
+                $find = array_values($find);
+            }
+
+        }
+
+
+
+        ///***end task***///
         $decoder = new TableDataDecoder();
         $new_setting = $decoder->settings_merge($find,$default_setting);
         foreach ($new_setting as $key => $value){
@@ -218,13 +240,15 @@ class Setting
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
         return $this->assistant->crud->modifier("settings",$sql,array(
             'updates' => array(
-                "value" => $this->value
+                "value" => $this->value,
+                "time" => $this->assistant->time->current_time_stamp(),
             ),
             "condition_data" => array(
                 ":type" => $this->type,
                 ":type_option" => $this->type_option,
                 ":user_id" => $this->user_id,
                 ":device" => $this->device,
+
             )
         ));
     }
@@ -371,61 +395,6 @@ class Setting
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assign();
-
-                /// cron delete and add for invoice auto delete
-                if ($this->type){
-                    $type_explode = explode("software_",$this->type);
-                    $type = $type_explode[1] ?? '';
-
-                    $array_instance = new ArrayAction();
-                    $cron_instance = new CronReport($this->assistant->crud->connection);
-                    $cron_info = $array_instance->query_in_array($cron_instance->cron_types,array(
-                        "label" => $type
-                    ));
-
-                    if ($cron_info and (new Server())->is_online_host()){
-                        $cron_manager = new CronManager();
-                        $cron_manager->cron_delete($cron_info['command']);
-                        if ($this->value){
-
-                            $value_decode = json_decode($this->value,true);
-                            $value_decode['day'] = empty($value_decode['day']) ? 0 : $value_decode['day'];
-                            $value_decode['hour'] = empty($value_decode['hour']) ? 0 : $value_decode['hour'];
-                            $value_decode['active'] = empty($value_decode['active']) ? 0 : $value_decode['hour'];
-
-                            if ($value_decode['day'] or $value_decode['hour']){
-                                if ($value_decode['active']){
-                                    if ($value_decode['day'] == 1 ){
-                                        $value_decode['day'] = "*";
-                                    }
-                                    elseif ($value_decode['day'] > 1){
-                                        $value_decode['day'] = "*/".$value_decode['day'];
-                                    }
-                                    elseif ($value_decode['day'] < 1){
-                                        if ($value_decode['hour'] == 1){
-                                            $value_decode['day'] = "*";
-                                            $value_decode['hour'] = "*";
-                                        }
-                                        elseif ($value_decode['hour'] > 1){
-                                            $value_decode['day'] = "*";
-                                            $value_decode['hour'] = "*/".$value_decode['hour'];
-                                        }
-                                    }
-
-                                    $cron_manager->cron_add($cron_info['command'],array(
-                                        "hour" => $value_decode['hour'],
-                                        "day" => $value_decode['day'],
-                                        "minute" => 0,
-                                    ));
-                                }
-
-                            }
-
-                        }
-                    }
-
-
-                }
 
                 if ($this->file){
                     $debugger_instance->add_property("file",$this->file);

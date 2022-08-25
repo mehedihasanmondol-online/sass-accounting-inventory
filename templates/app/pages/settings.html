@@ -1018,6 +1018,53 @@
             </div>
         </div>
 
+        <!--- Service settings -->
+        <div ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Service feature
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Service
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="service">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.service.active" checked data-switchery id="service_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.service.active" data-switchery id="service_active" name="active" value="1">
+                                        <label for="service_active" class="inline-label">Active</label>
+                                    </div>
+                                </div>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Default Status">
+                                        <select name="service_process_status" multiple>
+                                            <option value="">Status</option>
+                                        </select>
+                                        <span class="uk-input-group-addon">
+                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
     </div>
 </div>

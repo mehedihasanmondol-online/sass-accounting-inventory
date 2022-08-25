@@ -40,6 +40,7 @@ class SettingView
 {
     public $type = "settings.type";
     public $value = "settings.value";
+    public $time = "settings.time";
 }
 class SettingPropertyView{
     public $title = true;
@@ -61,6 +62,7 @@ class SettingPropertyView{
     public $invoice_optional_inputs = true;
     public $doctor_and_patient = true;
     public $external_storage = true;
+    public $service = true;
 }
 
 class BranchSettingPropertyView{

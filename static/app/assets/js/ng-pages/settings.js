@@ -65,6 +65,18 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                         }
 
+                        // service default status selector
+                        let options = {
+                            type:"service_process_status",
+                            class_name:".service-default-status-tag-chooser",
+                            default_value:data.service.default_process_status,
+                            multiple:true
+
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
 
                     });
                 });
@@ -193,6 +205,31 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                             };
                             other.data = data;
                         }
+                        else if (form_type === 'service'){
+                            other.form_name = this_form;
+                            let active = 0;
+                            let default_process_status = [];
+                            let status = this_form.find("[name='active']").prop("checked");
+                            if (status){
+                                active = 1;
+                            }
+                            let default_status_selectize = Models.get_selectize_instance(this_form.find("[name='service_process_status']"));
+                            if (default_status_selectize){
+                                default_process_status = default_status_selectize.getValue();
+                            }
+                            let obj = {
+                                default_process_status:default_process_status,
+                                active:active
+                            };
+
+                            let value = JSON.stringify(obj);
+                            let data = {
+                                type: "software_"+form_type,
+                                value: value,
+                            };
+                            other.data = data;
+                        }
+
                         else if (form_type === 'offline'){
                             other.form_name = this_form;
                             let active = 0;

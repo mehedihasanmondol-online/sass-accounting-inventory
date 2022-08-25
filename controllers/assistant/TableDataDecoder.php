@@ -55,6 +55,7 @@ class TableDataDecoder
             "about_page_text_section_2",
             "about_page_contact",
             "about_page_copyright_section",
+            "service",
         );
 
     }
