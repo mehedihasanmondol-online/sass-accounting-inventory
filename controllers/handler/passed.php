@@ -424,6 +424,11 @@
             $request_instance = new Route();
             return $request_instance->add_routed_history();
         }
+        function add_service(){
+            $request_instance = new Service();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
 

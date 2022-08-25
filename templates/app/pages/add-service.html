@@ -1,0 +1,69 @@
+
+        <div id="page_content_inner" data-ng-controller="add_service">
+            <form method="post" class="add-service" id="form" data-ng-submit="submit()">
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Add new service</h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-large-1-2 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Service name</label>
+                                            <input class="md-input item-name-field" type="text" name="name" required  value="">
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
+                                            <label>Cost</label>
+                                            <input class="md-input item-price-field" type="tel" name="cost" value="0" >
+                                        </div>
+
+                                        <div class="uk-width-medium-1-1 parsley-row">
+                                            <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Process status">
+                                                <select name="process_status[]" multiple>
+                                                    <option value="">Process status</option>
+                                                </select>
+                                                <span class="uk-input-group-addon">
+                                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                                </span>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-large-1-2 uk-margin-top">
+
+                                    <div class="uk-grid"  data-uk-grid-margin>
+                                        <div class="uk-width-large-1-1 parsley-row">
+
+                                            <div class="uk-form-row">
+                                                <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                <label for="user_edit_active" class="inline-label">Active</label>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="uk-grid">
+                                <div class="uk-width-large-1-2">
+                                    <button class="md-btn md-btn-primary" data-button-name="save" >Save</button>
+                                    <button type="button" data-ng-click="previous_page()" class="md-btn md-btn-flat">Cancel</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>

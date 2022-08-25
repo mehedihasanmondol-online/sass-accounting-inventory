@@ -726,6 +726,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "services"){
+            $request_instance = new Service();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
 
 
         elseif ($table_name == "business_categories"){

@@ -1,0 +1,59 @@
+
+        <div id="page_content_inner" data-ng-controller="service">
+            <form method="post" class="add-store" id="form" >
+                <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
+                    <div class="uk-width-large-1-11">
+                        <div class="md-card user_content">
+                            <h4 class="heading_c uk-margin-bottom ">Service information <a href="edit-service/((service.id))" class="uk-float-right" data-uk-tooltip="" title="Edit"><i class="material-icons md-icon">create</i> </a></h4>
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-large-1-2 parsley-row">
+                                    <div class="uk-grid "  data-uk-grid-margin>
+                                        <div class="uk-width-medium-1-1">
+                                            <ul class="md-list">
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Name</span>
+                                                        <span class="uk-text-small uk-text-muted">((service.name))</span>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Cost</span>
+                                                        <span class="uk-text-small uk-text-muted">((service.cost)) </span>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Process status</span>
+                                                        <span class="uk-text-small uk-text-muted">((service.process_status_names)) </span>
+                                                    </div>
+                                                </li>
+
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-large-1-2 uk-margin-top">
+
+                                    <div class="uk-form-row" >
+                                        <input disabled type="checkbox" ng-if="service.active" checked data-switchery id="user_edit_active" name="active" value="1">
+                                        <input disabled type="checkbox" ng-if="!service.active" data-switchery id="user_edit_active" name="active" value="1">
+                                        <label for="user_edit_active" class="inline-label">Active</label>
+                                    </div>
+                                    
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+

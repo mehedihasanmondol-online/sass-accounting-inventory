@@ -1,5 +1,96 @@
 // data tables
 app.register.controller("data_table",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    Models.list_of_add_buttons = function () {
+        let data = [
+            {
+                link:"add-item",
+                name:"Add item",
+                label:"items"
+            },
+            {
+                link:"chart-of-accounts",
+                name:"Add Bank cash",
+                label:"bank-cashes"
+            },
+
+
+            {
+                link:"add-item",
+                name:"Add item",
+                label:"branch-items"
+            },
+            // {
+            //     link:"add-bank-cash",
+            //     name:"Add bank cash",
+            //     label:"bank-cashes"
+            // },
+            {
+                link:"add-customer",
+                name:"Add customer",
+                label:"customers"
+            },
+            {
+                link:"add-vendor",
+                name:"Add vendor",
+                label:"vendors"
+            },
+            {
+                link:"add-company",
+                name:"Add company",
+                label:"companies"
+            },
+            {
+                link:"add-transport",
+                name:"Add transport",
+                label:"transports"
+            },
+            {
+                link:"add-special-item",
+                name:"Add special item",
+                label:"special-items"
+            },
+            {
+                link:"add-business-category",
+                name:"Add business category",
+                label:"business-categories"
+            },
+            {
+                link:"add-accounts-map",
+                name:"Add accounts map",
+                label:"accounts-maps"
+            },
+            {
+                link:"add-accounts-category",
+                name:"Add accounts category",
+                label:"accounts-categories"
+            },
+            {
+                link:"add-new-dynamic-page",
+                name:"Add new page",
+                label:"dynamic-page-manager"
+            },
+            {
+                link:"add-new-video",
+                name:"Add new video",
+                label:"video-manager"
+            },
+            {
+                link:"add-manufacture-template",
+                name:"Add new manufacture template",
+                label:"manufacture-templates"
+            },
+            {
+                link:"add-service",
+                name:"Add new service",
+                label:"services"
+            },
+
+
+
+        ];
+        return data;
+    };
+
     Models.data_table_resource(function () {
         Models.handlebars_resource(function () {
             Models.get_basic_info($http,$rootScope,function (basic_info) {
@@ -214,6 +305,77 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "services"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Services";
+                            $scope.collection_name = "services";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+
+                                        let html = $(".service-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:2,
+                                    render:function (data) {
+                                       return data.process_status
+                                    },
+                                    orderable:false
+                                },
+                                {
+                                    targets:3,
+                                    render:function (data) {
+                                        let html = $(".active-status-action").html() || '';
+                                        return Handlebars.compile(html)({
+                                            active:data
+                                        });
+                                    },
+                                },
+
+
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"cost",
+                                    name:"Cost"
+                                },
+                                {
+                                    label:null,
+                                    name:"Process status"
+                                },
+                                {
+                                    label:'active',
+                                    name:"Active"
+                                },
+
+
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
                         else if (page_name === "manufacture-templates"){
 
                             $scope.query_data = {};

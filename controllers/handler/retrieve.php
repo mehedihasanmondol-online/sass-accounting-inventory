@@ -61,6 +61,13 @@
             return $setting_instance->get_all_setting();
         }
 
+        public function  initial_software_info(){
+            $setting_instance = new Setting();
+            $setting_instance->update_property();
+            return $setting_instance->get_all_setting();
+        }
+
+
         public function  customer_bulk_message_template(){
             $debugger = new Debugger();
             $setting_instance = new Setting();
@@ -707,9 +714,16 @@
                     $request_instance = new BusinessType();
                     $result = $request_instance->data_table_format_list()->data;
                 }
+            }
+            elseif ($table_name == "services"){
+                if ($data_table_request){
+                    $request_instance = new Service();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
 
 
             }
+
 
 
             return $result;
@@ -903,6 +917,13 @@
             $request_instance->update_properties($item_id);
             return $request_instance->get_item();
         }
+
+        function service_info($id){
+            $request_instance = new Service();
+            $request_instance->update_properties($id);
+            return $request_instance->get_service();
+        }
+
 
         function manufacture_template($id){
             $request_instance = new ManufactureTemplate();
