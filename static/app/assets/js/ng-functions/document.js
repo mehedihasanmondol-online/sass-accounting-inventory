@@ -346,6 +346,251 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
 
     return default_options;
 };
+Models.service_finder = function ($http,$rootScope,options = {},$scope=null) {
+    let default_options = {
+        key_name:null,
+        document_type:null,
+        parent_ids:[],
+        element:".additional-service-finder",
+        set_first:false,
+        find_user_id:true,
+        initial_load:true,
+        dropDownAnimation:false,
+        shortcut_tooltip:true,
+        onChange:function () {
+
+        },
+        onInitialize:function () {
+
+        },
+        addOptions:function (instance,options) {
+
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.id;
+                instance.addOption(item);
+
+            }
+
+        }
+    };
+
+    Object.assign(default_options,options);
+
+    if ($rootScope[default_options.key_name] === undefined){
+        $rootScope[default_options.key_name] = {
+            items:[],
+            skip:[]
+        };
+    }
+    let create = false;
+    if (default_options.create){
+        create = function(input) {
+            let new_item = {};
+            new_item.name = input;
+            new_item.label = input;
+            new_item.value = input;
+            new_item.created = true;
+            new_item.id = input;
+            return new_item;
+        };
+    }
+
+    function search(that,keyword,call_back=function () {},default_service_id=null,refresh=true){
+        let skip = 0;
+        let key_data = $rootScope[default_options.key_name];
+        let skip_data = key_data.skip;
+        let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+        if (keyword_index !== -1){
+            skip = skip_data[keyword_index].amount;
+        }
+
+        let other = {
+            data:{}
+        };
+        if (default_service_id){
+            other.data.service_ids = default_service_id;
+        }
+
+        let user_id = "";
+        if (default_options.find_user_id){
+            let user_selectize = Models.get_selectize_instance(".user-selector");
+            if (user_selectize){
+                other.data.user_id = user_selectize.getValue();
+                user_id = user_selectize.getValue();
+            }
+
+        }
+
+
+        Models.request_sender($http,"get","estimate_services",function (response) {
+
+            if (response.data !== undefined){
+                let key_data = $rootScope[default_options.key_name];
+
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
+                }
+
+                key_data.items = key_data.items.concat(response.data);
+
+
+                if (that){
+                    default_options.addOptions(that,response.data);
+
+                    if (response.limit_action && keyword.length){
+                        that.refreshOptions();
+                    }
+
+                }
+                call_back(response.data);
+
+            }
+
+        },["'"+keyword+"'",skip],other);
+    }
+
+    function ready(call_back){
+        let elements = $(default_options.element).not(".selectized");
+        if (elements.length > 1){
+            let service_ids = [];
+            let items  = $rootScope[default_options.key_name].items;
+            for (let element of elements){
+                let service_id = element.getAttribute("data-default-value");
+                if (service_id !== undefined && service_id){
+                    let filter_exist = Models.filter_in_array(items,{id:service_id});
+                    if (!filter_exist){
+                        service_ids.push(service_id);
+                    }
+
+                }
+            }
+            if (service_ids.length){
+                search(null,"",function () {
+                    call_back();
+                },service_ids,false);
+            }
+            else{
+                call_back();
+            }
+
+        }
+        else{
+            call_back();
+        }
+    }
+    ready(function () {
+        Models.custom_selectize(default_options.element,{
+            dropDownAnimation:default_options.dropDownAnimation,
+            create,
+            onChange:function(value){
+                if (value === ""){
+                    if (Models.get_list_from_selectize(this).length <= 1){
+                        let key_data = $rootScope[default_options.key_name];
+                        default_options.addOptions(this,key_data.items);
+                        this.refreshOptions();
+                    }
+
+                }
+                default_options.onChange(value,this);
+                let instance = this;
+
+                Models.selectize_height_reinitialized(this);
+            },
+            onInitialize:function () {
+                let that = this;
+                let default_value = $(that.$input).attr("data-default-value");
+                let items  = $rootScope[default_options.key_name].items;
+
+                if (default_options.initial_load){
+                    if (default_value !== undefined){
+                        let filter_default = Models.filter_in_array(items,{id:default_value});
+
+                        if (filter_default){
+                            filter_default.label = filter_default.name;
+                            filter_default.value = filter_default.id;
+                            if (default_options.stock_required){
+                                if (filter_default.stock > 0){
+                                    that.addOption(filter_default);
+                                }
+                            }
+                            else{
+                                that.addOption(filter_default);
+                            }
+
+                            that.setValue(default_value);
+
+                            default_options.onInitialize(that);
+                        }
+                        else{
+                            search(that,"",function () {
+                                that.setValue(default_value);
+                                default_options.onInitialize(that);
+                            },default_value,false);
+                        }
+                    }
+                    else{
+                        if (!items.length){
+                            search(that,"",function (items) {
+                                if (default_options.set_first && items.length){
+                                    that.setValue(items[0].id);
+                                }
+                                default_options.onInitialize(that);
+                            },null,false);
+
+                        }
+                        else{
+                            default_options.addOptions(that,items);
+
+                            if (default_options.set_first && items.length){
+                                that.setValue(items[0].id);
+                            }
+                            default_options.onInitialize(that);
+                        }
+                    }
+
+
+                }
+
+                $(that.$wrapper).on("keyup","input",function (e) {
+                    let keyCode = e.keyCode || e.which;
+                    if ($(this).val() !== ''){
+                        if (e.ctrlKey && keyCode === 32) {
+                            e.preventDefault();
+                            search(that,$(this).val());
+                            // Ctrl+space pressed
+                            return false;
+                        }
+                    }
+
+                });
+
+                if (default_options.shortcut_tooltip){
+                    let title = "Press (Ctrl+space) for more";
+                    $(that.$wrapper).attr("data-uk-tooltip","").attr("title",title);
+                }
+
+            },
+            onType:function (value) {
+                let that = this;
+                if (!that.currentResults.total){
+                    search(that,value);
+                }
+
+            }
+        });
+    });
+
+    return default_options;
+};
+
 Models.item_units = function($http,item_info,call_back){
     if (item_info.units !== undefined){
         call_back(item_info.units);

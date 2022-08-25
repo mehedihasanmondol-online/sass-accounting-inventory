@@ -57,6 +57,23 @@ class Service
 
     }
 
+    public function get_multiple_item_services($ids){
+        if (gettype($ids) != 'array'){
+            $ids = explode(",",$ids);
+        }
+        $join_ids = $this->assistant->crud->sql_in_maker($ids);
+        $columns = $this->assistant->crud->columns_by_model(new \App\Service\Model\ServiceView());
+        $sql = "
+        where services.id in($join_ids) and services.active = :active ";
+        $data = array(
+            ":active" => 1,
+        );
+        if (!$ids){
+            return array();
+        }
+        return $this->assistant->crud->retriever("services",$columns,$sql,$data,true);
+    }
+
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
@@ -119,42 +136,24 @@ class Service
 
     }
 
-    public function estimate_Services($requirement=array(),$limit=0,$skip=0){
+    public function estimate_services($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
-        $inventory_type_recommended_tags = (new ServiceInventoryType())->recommended_tags;
         $search_keyword = $requirement['search_keyword'] ?? '';
         $search_keyword = trim($search_keyword);
-        $Service_ids = $requirement['Service_ids'] ?? '';
-        $branch_id = $requirement['branch_id'] ?? '';
-        $inventory_type = $requirement['inventory_type'] ?? '';
-        if (gettype($Service_ids) != 'array'){
-            $Service_ids = explode(",",$Service_ids);
+        $service_ids = $requirement['service_ids'] ?? '';
+        if (gettype($service_ids) != 'array'){
+            $service_ids = explode(",",$service_ids);
         }
 
-        $Service_ids = $array_instance->remove_empty_elements($Service_ids);
+        $service_ids = $array_instance->remove_empty_elements($service_ids);
 
         $sql = " 
-        left join Service_units as default_unit_info on default_unit_info.id = services.default_unit_id 
-        
-        left join Service_part_numbers on Service_part_numbers.Service_id = services.Service_id 
-        left join tags as part_number_tag on part_number_tag.id = Service_part_numbers.part_number_id 
-        
-        left join Service_inventory_types on Service_inventory_types.Service_id = services.Service_id and Service_inventory_types.active = '1'
-        left join tags as inventory_type_tag on inventory_type_tag.id = Service_inventory_types.inventory_type_id 
        
-        left join tags as brand_tag on brand_tag.id = services.brand_id  
-        left join tags as group_tag on group_tag.id = services.group_id 
-        left join tags as category_tag on category_tag.id = services.group_id 
          where services.active = :active and 
         (
-        services.name like :name_keyword or 
-        services.code like :code_keyword or 
-        services.barcode like :barcode_keyword or
-        brand_tag.tag like :brand_keyword or 
-        group_tag.tag like :group_keyword or 
-        category_tag.tag like :category_keyword or
-        part_number_tag.tag like :part_keyword 
+        services.name like :name_keyword
+        
         ) 
         ";
 
@@ -162,88 +161,40 @@ class Service
         $sql_data = array(
             ":active" => 1,
             ":name_keyword" => "%".$search_keyword."%",
-            ":code_keyword" => "%".$search_keyword."%",
-            ":barcode_keyword" => "%".$search_keyword."%",
-            ":brand_keyword" => "%".$search_keyword."%",
-            ":group_keyword" => "%".$search_keyword."%",
-            ":category_keyword" => "%".$search_keyword."%",
-            ":part_keyword" => "%".$search_keyword."%",
         );
 
-        if ($Service_ids){
-            $join_Service_ids = $this->assistant->crud->sql_in_maker($Service_ids);
-            $sql .= " and services.Service_id in($join_Service_ids) ";
+        if ($service_ids){
+            $join_service_ids = $this->assistant->crud->sql_in_maker($service_ids);
+            $sql .= " and services.id in($join_service_ids) ";
         }
 
-        if ($inventory_type){
-            $sql .= " and inventory_type_tag.tag = :inventory_type ";
-            $sql_data[':inventory_type'] = $inventory_type_recommended_tags[$inventory_type];
-        }
 
-        $sql .= " group by services.Service_id limit $skip,$limit ";
+        $sql .= "  limit $skip,$limit ";
 
-        $columns = $this->assistant->crud->columns_by_model(new App\Service\Model\ServiceSelectizeView());
+        $columns = $this->assistant->crud->columns_by_model(new App\Service\Model\ServiceView());
         $debugger->data = $this->assistant->crud->retriever("services",$columns,$sql,$sql_data,true);
 
 
-        $search_Service_ids = array();
-        foreach ($debugger->data as $Service) {
-            $search_Service_ids[] = $Service['Service_id'];
+        $search_service_ids = array();
+        foreach ($debugger->data as $service) {
+            $search_service_ids[] = $service['id'];
 
         }
 
-        if ($this->Service_additional_fields['parts_number']) {
-            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_Service_part_numbers($search_Service_ids);
-            foreach ($debugger->data as $index => $Service) {
+        $process_status_list = (new ServiceProcessStatus($this->assistant->crud->connection))->get_multiple_service_process_status($service_ids);
 
-                $part_number_names = array();
-                $filter = $array_instance->query_in_array($part_numbers, array(
-                    "Service_id" => $Service['Service_id']
-                ), true);
-                foreach ($filter as $part_number) {
-                    $part_number_names[] = $part_number['part_number'];
-                }
-                if (!$part_number_names) {
-                    $part_number_names[] = "";
-                }
-                $part_number = join(", ", $part_number_names);
-                $debugger->data[$index]['parts_number'] = $part_number;
+        foreach ($debugger->data as $index => $service){
+            $debugger->data[$index]['cost'] = $this->assistant->number->amount($service['cost'],2);
+            $debugger->data[$index]['process_status'] = $filter = $array_instance->query_in_array($process_status_list, array(
+                "service_id" => $service['id']
+            ), true);
 
-            }
+
         }
-
-        $Services_sizes = array();
-        if ($this->Service_additional_fields['size']) {
-            $size_instance = new ServiceSize($this->assistant->crud->connection);
-            $Services_sizes = $size_instance->get_multiple_Service_sizes($search_Service_ids);
-        }
-
-        $Services_inventory_types = array();
-        if ($this->manufacture) {
-            $inventory_type_instance = new ServiceInventoryType($this->assistant->crud->connection);
-            $Services_inventory_types = $inventory_type_instance->get_multiple_Service_inventory_types($search_Service_ids);
-        }
-
-        if ($this->Service_additional_fields['size']) {
-            foreach ($search_Service_ids as $index => $Service_id) {
-                $debugger->data[$index]['sizes'] = $array_instance->query_in_array($Services_sizes, array(
-                    "Service_id" => $Service_id
-                ), true);
-            }
-        }
-
-        if ($this->manufacture) {
-            foreach ($search_Service_ids as $index => $Service_id) {
-                $debugger->data[$index]['inventory_types'] = $array_instance->query_in_array($Services_inventory_types, array(
-                    "Service_id" => $Service_id
-                ), true);
-            }
-        }
-
 
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
-        $debugger->add_property("limit_action", $Service_ids ? 0 : 1);
+        $debugger->add_property("limit_action", $service_ids ? 0 : 1);
 
         return $debugger;
     }

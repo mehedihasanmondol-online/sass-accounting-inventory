@@ -24,6 +24,7 @@ class Sale
     public $branch_item_ids = array();
     public $branch_items = array();
     public $item_ids = array();
+
     public $item_units = array();
     public $promotion_rules = array();
     public $receiver_id = "";
@@ -37,6 +38,9 @@ class Sale
     public $doctor_institute = "";
     public $settings;
     public $manufacture = 0;
+
+    public $services = array();
+    public $service_ids = array();
 
     public function __construct($connection = null)
     {
@@ -179,6 +183,7 @@ class Sale
 
         $sale_document->total_paid_amount = $this->assistant->number->amount($sale_document->total_paid_amount,2);
         $sale_document->grand_total = $this->assistant->number->amount($sale_document->grand_total,2);
+        $sale_document->service_total = $this->assistant->number->amount($sale_document->service_total,2);
         $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
         $sale_document->bonus_total= $this->assistant->number->amount($sale_document->bonus_total,2);
         $sale_document->actual_total_price= $this->assistant->number->amount($sale_document->actual_total_price,2);
@@ -196,6 +201,7 @@ class Sale
         $invoice_instance = new InvoiceType();
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $sale_service_instance = new SaleService($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
             "id" => $this->document_type_option_id
@@ -226,6 +232,9 @@ class Sale
             $sale_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id,$coordinators);
             $sale_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
             $sale_document_custom_property_view->items = $sale_item_instance->get_sale_items($document_id);
+            if ($this->settings->service['active']){
+                $sale_document_custom_property_view->services = $sale_service_instance->get_sale_services($document_id);
+            }
             $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
             $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($sale_document_custom_property_view->support_images){
@@ -700,6 +709,7 @@ class Sale
             "rate.*" => "required|numeric|positive_number",
             "quantity" => "array",
             "quantity.*" => "required|numeric|positive_number",
+            "cost.*" => "required|numeric|positive_number",
 
             "item_unit" => "array",
             "item_unit.*" => "required",
@@ -862,11 +872,40 @@ class Sale
 
 
     }
+    public function form_service_data_collection(){
+        $array_instance = new ArrayAction();
+        $this->service_ids = $_REQUEST['service_id'] ?? array();
+        $costs = $_REQUEST['cost'] ?? array();
+
+        $services = (new Service($this->assistant->crud->connection))->get_multiple_item_services($this->service_ids);
+        foreach ($this->service_ids as $index => $service_id){
+
+            $service = $array_instance->query_in_array($services,array(
+                "id" => $service_id
+            ));
+            $name = $service['name'] ?? '';
+            if (!$name){
+                throw new Exception("Service info not found sl. ".($index + 1));
+            }
+            $this->services[] = array(
+                "service_id" => $service_id,
+                "cost" => $costs[$index],
+                "name" => $name,
+
+            );
+
+        }
+
+
+
+    }
+
     public function calculation(){
         $number_instance = new NumberAction();
 
         $calculated_data = array(
             "grand_total" => 0,
+            "service_total" => 0,
             "actual_total" => 0,
             "total_purchase_price" => 0,
             "total_vat" => 0,
@@ -897,6 +936,14 @@ class Sale
 
         }
 
+        if ($this->settings->service['active']){
+            foreach ($this->services as $service){
+                $calculated_data['grand_total'] += $service['cost'];
+                $calculated_data['service_total'] += $service['cost'];
+            }
+        }
+
+
         if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
             $calculated_data['total_vat'] = $this->vat;
 
@@ -908,6 +955,7 @@ class Sale
 
         $this->grand_total = ($calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost) - $calculated_data['total_bonus_amount'];
         $this->actual_total_price = $calculated_data['actual_total'];
+        $this->service_total = $calculated_data['service_total'];
         $this->bonus_total = $calculated_data['total_bonus_amount'];
         $this->total_vat = $calculated_data['total_vat'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
@@ -1079,6 +1127,25 @@ class Sale
             );
         }
 
+        if ($this->settings->service['active']){
+            foreach ($this->services as $service){
+                $advance_sources = array();
+                $description = $service['name'];
+                // item
+                $accounts_manager_instance->add_registry(
+                    123,
+                    $this->receiver_id,
+                    $service['service_id'],
+                    $service['cost'],
+                    "Sale service ".$description,join(',',$advance_sources),
+                    join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person)))
+                );
+
+            }
+        }
+
+
+
         /// invoice base vat accounts entry
         if ($this->settings->invoice_optional_inputs['vat'] and $this->settings->invoice_optional_inputs['vat_type'] == 'invoice'){
             // vat
@@ -1100,6 +1167,7 @@ class Sale
 
         return $accounts_manager_instance->execute();
     }
+
 
     public function save_sale_items(){
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
@@ -1127,6 +1195,17 @@ class Sale
         }
         return true;
     }
+    public function save_sale_services(){
+        $sale_service_instance = new SaleService($this->assistant->crud->connection);
+        foreach ($this->services as $item){
+            $sale_service_instance->document_id = $this->document_id;
+            $sale_service_instance->service_id = $item['service_id'];
+            $sale_service_instance->cost = $item['cost'];
+            $sale_service_instance->create();
+        }
+        return true;
+    }
+    
     public function sale_person_record(){
         if ($this->sale_person){
             $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
@@ -1170,6 +1249,9 @@ class Sale
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
             $this->form_item_data_collection();
+            if ($this->settings->service['active']){
+                $this->form_service_data_collection();
+            }
 
             $this->calculation();
 
@@ -1191,6 +1273,13 @@ class Sale
 
                 //save invoice items information
                 $this->save_sale_items();
+
+                //save invoice items information
+                if ($this->settings->service['active']){
+                    $this->save_sale_services();
+                }
+
+
 
                 /// sale person  record
                 $this->sale_person_record();

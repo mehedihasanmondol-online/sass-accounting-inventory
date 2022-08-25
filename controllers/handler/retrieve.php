@@ -852,6 +852,18 @@
 
         }
 
+        function estimate_services($keyword,$skip){
+
+
+            $request_instance = new Service();
+            return $request_instance->estimate_services(array(
+                "search_keyword" => $keyword,
+                "service_ids" => $_REQUEST['service_ids'] ?? '',
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function pipeline_to_finish_goods_conversion_data($document_id){
             $request_instance = new PipeLineToFinishGoods();
             return $request_instance->pipeline_to_finish_goods_conversion_data($document_id)->conclusion();

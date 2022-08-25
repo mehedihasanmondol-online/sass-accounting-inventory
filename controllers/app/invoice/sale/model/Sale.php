@@ -45,6 +45,7 @@ trait SaleTrait{
     public $deliverable = "";
     public $bonus_total = "";
     public $adjustment_discount = "";
+    public $service_total = "";
 }
 class Sale
 {
@@ -90,6 +91,7 @@ class SaleView extends Sale {
         $this->total_labor_cost = "invoice_sales.total_labor_cost";
         $this->total_transport_cost = "invoice_sales.total_transport_cost";
         $this->adjustment_discount = "invoice_sales.adjustment_discount";
+        $this->service_total = "invoice_sales.service_total";
         $this->due_day = "invoice_sales.due_day";
     }
 }
@@ -145,6 +147,7 @@ class SaleDocumentCustomPropertyView{
     public $coordinator_names = "";
     public $coordinator_ids = "";
     public $items = array();
+    public $services = array();
     public $amount_as_words = "";
     public $support_images = "";
     public $support_image_available = 0;

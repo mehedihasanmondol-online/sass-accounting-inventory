@@ -1513,6 +1513,14 @@ class Menu
             }
         }
 
+        if (!$setting_instance->service['active']){
+            $index = $array_instance->index_number_in_array($list,"link","services");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
+
 
 
         foreach ($remove_list as $index){

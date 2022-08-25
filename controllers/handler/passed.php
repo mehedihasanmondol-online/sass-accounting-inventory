@@ -101,6 +101,19 @@
             }
             return $result;
         }
+
+        function add_service_from_document(){
+            $request_instance = new Service();
+            $_REQUEST['active'] = 1;
+            $_REQUEST['from_document'] = 1;
+            $result = $request_instance->add()->conclusion();
+            if ($result['status']){
+                $request_instance->update_properties($request_instance->id);
+                $result['data'] = $request_instance->get_service();
+            }
+            return $result;
+        }
+
         function add_customer_conversation_message(){
             return (new CustomerConversation())->add()->conclusion();
 
