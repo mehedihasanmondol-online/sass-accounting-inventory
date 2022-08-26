@@ -181,7 +181,7 @@ class Service
 
         }
 
-        $process_status_list = (new ServiceProcessStatus($this->assistant->crud->connection))->get_multiple_service_process_status($service_ids);
+        $process_status_list = (new ServiceProcessStatus($this->assistant->crud->connection))->get_multiple_service_process_status($search_service_ids);
 
         foreach ($debugger->data as $index => $service){
             $debugger->data[$index]['cost'] = $this->assistant->number->amount($service['cost'],2);

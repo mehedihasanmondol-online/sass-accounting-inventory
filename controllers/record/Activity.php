@@ -34,6 +34,7 @@ class Activity
             "delete" => "delete",
             "payment" => "credit_card",
             "check" => "check",
+            "process_status" => "playlist_add_check",
         );
 
         return $icon_list[$action] ?? 'info';

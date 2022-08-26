@@ -16,6 +16,7 @@ trait ActivityActionTrait
             "delete" => "deleted",
             "edit" => "edited",
             "check" => "checked",
+            "process_status" => "process status added",
         );
         $activity_instance = new Activity($this->assistant->crud->connection);
         $document_instance = new Document($this->assistant->crud->connection);

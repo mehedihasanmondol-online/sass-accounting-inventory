@@ -17,6 +17,7 @@ class ProfileTag
         "sale_reference" => "Sale",
         "assign_by" => "Assign",
         "coordinator" => "Coordinator",
+        "processor" => "Processor",
     );
 
     public function __construct($connection=null)

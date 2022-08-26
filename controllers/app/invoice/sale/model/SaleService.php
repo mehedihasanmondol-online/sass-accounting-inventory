@@ -13,6 +13,7 @@ trait SaleServiceTrait{
     public $document_id = "";
     public $service_id = "";
     public $cost = "";
+    public $last_status_id = "";
 
 }
 
@@ -40,6 +41,7 @@ class SaleServiceCopyView extends SaleService {
     {
         $this->service_id = "invoice_sale_services.service_id";
         $this->cost = "invoice_sale_services.cost";
+        $this->last_status_id = "invoice_sale_services.last_status_id";
     }
 }
 
@@ -48,14 +50,17 @@ class SaleServiceView extends SaleService {
     {
         $this->service_id = "invoice_sale_services.service_id";
         $this->cost = "invoice_sale_services.cost";
+        $this->last_status_id = "invoice_sale_services.last_status_id";
     }
 }
 
 class SaleServiceDocumentView extends SaleService {
 
     public $name = "services.name";
+    public $last_status = "case when tags.id is null then 'Not assign' else tags.tag end as last_status";
     public function __construct()
     {
+        $this->id = "invoice_sale_services.id";
         $this->service_id = "invoice_sale_services.service_id";
         $this->cost = "invoice_sale_services.cost";
     }

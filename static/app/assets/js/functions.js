@@ -4810,6 +4810,26 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
         },
         add_options:function (instance,options) {
+            if (default_options.designation){
+                options = Models.filter_in_array(options,{
+                    designation:default_options.designation
+                },true,false,true);
+            }
+            if (default_options.controller_type){
+                options = Models.filter_in_array(options,{
+                    user_type:default_options.controller_type
+                },true,false,true);
+            }
+            
+            if (default_options.tag){
+                options = options.filter(function (item) {
+                    let tags = item.tag.split(", ");
+                    if (tags.indexOf(default_options.tag) !== -1) {
+                        return true;
+                    }
+                });
+            }
+
             let groups = [];
             for (let item of options){
                 item.label = item.name;

@@ -118,6 +118,11 @@
             return (new CustomerConversation())->add()->conclusion();
 
         }
+        function add_sale_process_status(){
+            return (new SaleServiceProcessStatus())->add()->conclusion();
+
+        }
+
 
 
         function create_new_pair(){

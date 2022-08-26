@@ -57,6 +57,37 @@ trait DocumentDuplicateItemRemover
             }
         }
 
+
+        /// service duplication কত বার হয়েছে তা বের করে নিয়ে duplication service মুছে ফেলতে হবে।
+        $data_list = array();
+
+        foreach ($_REQUEST['service_id'] as $index => $service_id){
+            $costs = $_REQUEST['quantity'] ?? array();
+            $item = array(
+                "service_id" => $service_id,
+                "cost" => $costs[$index]
+            );
+
+            $search = $array_instance->query_in_array($data_list,array(
+                "service_id" => $item['service_id'],
+            ));
+            if (!$search){
+                $data_list[] = $item;
+            }
+        }
+
+        $_REQUEST['service_id'] = array();
+        $_REQUEST['cost'] = array();
+
+        foreach ($data_list as $index => $item){
+            foreach ($item as $key => $value){
+                $_REQUEST[$key][$index] = $value;
+            }
+        }
+
+
+
+
         return true;
     }
 }

@@ -3298,6 +3298,8 @@ altair_documents  = {
                             });
 
 
+
+
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
@@ -3399,7 +3401,7 @@ altair_documents  = {
 
 
                             });
-                            Models.init_requirement();
+
 
 
                             $('#select_all').on('ifChecked', function(event){
@@ -3586,6 +3588,68 @@ altair_documents  = {
                                     Models.init_requirement();
                                 });
                             });
+
+                            $(".service-report-view-type button").click(function (e) {
+                                let type = $(this).attr("data-type");
+                                if (type === "summary"){
+                                    $(".service-details-view-line").addClass("uk-hidden");
+                                }
+                                else{
+                                    $(".service-details-view-line").removeClass("uk-hidden");
+                                }
+                            });
+                            Models.controller_finder($http,$rootScope,{
+                                element:".processor-selectize",
+                                controller_type:'admin',
+                                tag:$scope.root.basic_info.profile_tag_types.processor,
+                            });
+
+                            $(".line-form").each(function () {
+                                let line = $(this);
+                                Models.custom_selectize(line.find(".status-selectize"),{
+                                    onInitialize:function () {
+                                        let instance = this;
+                                        let service_info = Models.filter_in_array($document_preview.data().services || [],{
+                                            service_id:line.attr("data-service-id")
+                                        });
+
+                                        (service_info.process_status || []).forEach(function (item) {
+                                            instance.addOption({
+                                                label:item.process_status,
+                                                value:item.status_id
+                                            });
+                                        })
+
+
+                                    }
+                                });
+                            });
+
+                            $("#page_content").on("click",".process-status-update",function (e) {
+                                e.preventDefault();
+                                e.stopImmediatePropagation();
+                                let form = $(this).closest(".line-form");
+                                let other = {
+                                    data:{
+                                        sale_service_id:form.attr("data-sale-service-id"),
+                                        document_id:$document_preview.data().document_id,
+                                        user_id:Models.get_selectize_instance(form.find(".processor-selectize")).getValue(),
+                                        status_id:Models.get_selectize_instance(form.find(".status-selectize")).getValue(),
+                                    }
+                                };
+                                Models.request_sender($http,"post","add_sale_process_status",function (response) {
+                                    if (response.status){
+                                        altair_documents.open_document($http,$scope,$document_preview.data().document_id);
+                                    }
+                                },[],other);
+                            });
+
+
+
+
+
+
+                            Models.init_requirement();
                         })
                     }
 
@@ -3678,7 +3742,7 @@ altair_documents  = {
 
                 $(".changed-view-type button").click(function (e) {
                     function all_close() {
-                        $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table").addClass("uk-hidden");
+                        $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table,.sale-service-process-status-table").addClass("uk-hidden");
                     }
                     let type = $(this).attr("data-type");
                     if (type === 'delivered'){
@@ -3710,6 +3774,11 @@ altair_documents  = {
                         all_close();
                         $(".payment-table").removeClass("uk-hidden");
                     }
+                    else if (type === 'process_status'){
+                        all_close();
+                        $(".sale-service-process-status-table").removeClass("uk-hidden");
+                    }
+
 
 
 

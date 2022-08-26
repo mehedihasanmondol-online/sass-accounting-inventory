@@ -549,15 +549,34 @@
                 </form>
 
             </div>
+
             {{#ifCond software_info.service.active '==' 1}}
+
+            <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
+            <div class="uk-width-medium-4-10 hr-line">
+                <hr class="uk-grid-divider">
+            </div>
+            <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                <div class="md-btn-group uk-margin-small-top service-report-view-type" data-uk-button-radio="{target:'.service-btn'}">
+                    <button class="md-btn service-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Service</button>
+                    <button class="md-btn service-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process">Process</button>
+
+
+                </div>
+            </div>
+            <div class="uk-width-medium-4-10 hr-line">
+                <hr class="uk-grid-divider">
+            </div>
+
             <div class="uk-width-medium-1-1">
-                <label>Services</label>
+
                 <table class="uk-table">
                     <thead>
                     <tr class="uk-text-upper uk-text-bold">
                         <th>Sl</th>
                         <th>Service name</th>
                         <th>Cost</th>
+                        <th>Status</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -566,6 +585,34 @@
                         <td>{{calc @index '+' 1}}. </td>
                         <td>{{name}}</td>
                         <td>{{cost}}</td>
+                        <td>{{last_status}}</td>
+                    </tr>
+
+                    <tr class="uk-table-middle service-details-view-line uk-hidden">
+                        <td colspan="4" class="form-area">
+                            <div class="line-form" data-service-id="{{service_id}}" data-sale-service-id="{{id}}">
+                                <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
+                                    <tr class="stock-out-row stock-adjust-view">
+                                        <td data-uk-tooltip="" title="Processor">
+                                            <select name="processor" class="processor-selectize">
+                                                <option value="">Processor</option>
+                                            </select>
+                                        </td>
+                                        <td class="quantity-selector-area" data-uk-tooltip="" title="Status">
+                                            <select name="status" class="status-selectize">
+                                                <option value="">Status</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <i class="material-icons md-icon process-status-update">save</i>
+                                        </td>
+
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </td>
+
                     </tr>
                     {{/each}}
                     </tbody>
@@ -885,6 +932,13 @@
                                     {{#if cancel_items.length}}
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="undelivered_cancel">Canceled</button>
                                     {{/if}}
+
+                                    {{#ifCond software_info.service.active '==' 1}}
+                                        {{#if process_status_list.length}}
+                                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process_status">Process status</button>
+                                        {{/if}}
+                                    {{/ifCond}}
+
 
 
 
@@ -1211,6 +1265,40 @@
                                     </table>
                                 </div>
                                 {{/ifCond}}
+
+                                <!--sale service process status items-->
+                                {{#ifCond document_type '==' '1'}}
+                                    {{#ifCond software_info.service.active '==' 1}}
+                                    <div class="sale-service-process-status-table uk-hidden">
+                                        <table class="uk-table">
+                                            <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Service</th>
+                                                <th>Status</th>
+                                                <th>Processor</th>
+
+                                            </tr>
+
+                                            </thead>
+                                            <tbody>
+
+                                            {{#each process_status_list}}
+                                            <tr>
+                                                <td>{{time}}</td>
+                                                <td>{{service_name}}</td>
+                                                <td>{{process_status}}</td>
+                                                <td>{{processor_name}}</td>
+
+                                            </tr>
+                                            {{/each}}
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {{/ifCond}}
+                                {{/ifCond}}
+
 
                             </div>
 
