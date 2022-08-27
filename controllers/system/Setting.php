@@ -13,10 +13,10 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 1.0;
+    public $appVersion = 1.1;
 
 
-    public $title = "Erp from page71.org";
+    public $title = "digitCare ERP";
     public $currency = "$";
     public $time_zone = "Asia/Dhaka";
     public $time_format = "d m Y";
