@@ -540,11 +540,13 @@ ul.tree > li[class="child"] > .tree-user .exchange_action {
 	height: 39px;
 	display: none;
 }
+
 .block-delete-button {
 	height: 18px;
 	display: inline-block;
 }
-.service-item:hover .block-delete-button i,.transport-item:hover .block-delete-button i,.special-service-item:hover .block-delete-button i {
+
+.service-item:hover .block-delete-button i,.additional-service-item:hover .block-delete-button i,.transport-item:hover .block-delete-button i,.special-service-item:hover .block-delete-button i {
 	display: block;
 }
 .block-delete-button i:hover {

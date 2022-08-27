@@ -222,7 +222,9 @@
 
 
 
+
                 {{#ifCond document_type '==' '1'}}
+                {{#if items.length}}
                 <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
                     {{#ifCond delivery_status '==' 0}}
                     <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
@@ -239,6 +241,7 @@
 
 
                 </p>
+                {{/if}}
                 {{#if change_in_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info change-status uk-margin-top">Changed</span>
@@ -325,11 +328,13 @@
         {{/if}}
 
         <div class="uk-grid uk-margin-large-bottom">
+            {{#if items.length}}
             <div class="uk-width-medium-1-1">
                 <form class="save-all-form">
 
 
                     <table class="uk-table">
+
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
@@ -549,10 +554,13 @@
                 </form>
 
             </div>
+            {{/if}}
 
             {{#ifCond software_info.service.active '==' 1}}
 
+            {{#if items.length}}
             <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
+            {{/if}}
             <div class="uk-width-medium-4-10 hr-line">
                 <hr class="uk-grid-divider">
             </div>
@@ -694,18 +702,22 @@
                     </div>
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <table class="uk-table">
+                            {{#ifCond actual_total_price '>' 0}}
                             <tr>
                                 <td>Item value:</td>
                                 <td class="uk-text-right">{{readable_number actual_total_price 1}}
                                     {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
                                 </td>
                             </tr>
+                            {{/ifCond}}
                             {{#ifCond software_info.service.active '==' 1}}
+                            {{#ifCond service_total '>' 0}}
                             <tr>
                                 <td>Service value:</td>
                                 <td class="uk-text-right">{{readable_number service_total 1}} {{currency}}
                                 </td>
                             </tr>
+                            {{/ifCond}}
                             {{/ifCond}}
 
                             {{#ifCond total_vat '>' 0}}
@@ -1553,11 +1565,11 @@
                     <hr class="hr">
                     <div id="form_additional_services"></div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
+
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
-
                     </div>
                 </div>
             </div>

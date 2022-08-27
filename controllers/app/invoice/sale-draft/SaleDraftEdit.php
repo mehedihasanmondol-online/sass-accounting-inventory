@@ -61,24 +61,72 @@ class SaleDraftEdit
             'discount' => 'numeric|positive_number',
             'transport_cost' => 'numeric|positive_number',
             'labor_cost' => 'numeric|positive_number',
-
-            //// sale items
-            'branch_item_id' => 'array|required',
-            "branch_item_id.*" => "required",
-            "rate" => "array",
-            "rate.*" => "required|numeric|positive_number",
-            "quantity" => "array",
-            "quantity.*" => "required|numeric|positive_number",
-
-            "item_unit" => "array",
-            "item_unit.*" => "required",
-
-            "item_size" => "array",
-            "item_size.*" => "required",
-            "item_inventory_type" => "array",
-            "item_inventory_type.*" => "required",
             
         ];
+
+        if ($this->settings->service['active']){
+            $branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
+            $service_ids = $_REQUEST['service_id'] ?? array();
+            if ($branch_item_ids){
+                $rules = array_merge($rules,array(
+                    //// sale items
+                    'branch_item_id' => 'array|required',
+                    "branch_item_id.*" => "required",
+                    "rate" => "array",
+                    "rate.*" => "required|numeric|positive_number",
+                    "quantity" => "array",
+                    "quantity.*" => "required|numeric|positive_number",
+
+                    "item_unit" => "array",
+                    "item_unit.*" => "required",
+
+                    "item_size" => "array",
+                    "item_size.*" => "required",
+
+                    "item_inventory_type" => "array",
+                    "item_inventory_type.*" => "required",
+                ));
+            }
+
+            if($service_ids){
+                $rules = array_merge($rules,array(
+                    //// sale services
+                    "service_id" => "array",
+                    "service_id.*" => "required",
+                    "cost" => "array",
+                    "cost.*" => "required|numeric|positive_number",
+
+                ));
+            }
+
+            if (!$branch_item_ids and !$service_ids){
+                throw new Exception("At least 1 Item or Service required");
+            }
+
+
+        }
+        else{
+            $rules = array_merge($rules,array(
+                //// sale items
+                'branch_item_id' => 'array|required',
+                "branch_item_id.*" => "required",
+                "rate" => "array",
+                "rate.*" => "required|numeric|positive_number",
+                "quantity" => "array",
+                "quantity.*" => "required|numeric|positive_number",
+                "cost.*" => "required|numeric|positive_number",
+
+                "item_unit" => "array",
+                "item_unit.*" => "required",
+
+                "item_size" => "array",
+                "item_size.*" => "required",
+
+                "item_inventory_type" => "array",
+                "item_inventory_type.*" => "required",
+            ));
+        }
+
 
         if (!$this->settings->item_additional_fields['size']){
             unset($rules['item_size']);

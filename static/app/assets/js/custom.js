@@ -28,6 +28,7 @@ $(document).ready(function () {
     $("body").on("click",".block-delete-button i",function () {
         let service = $(this).closest(".service-item");
         let transport_item = $(this).closest(".transport-item");
+        let additional_service_item = $(this).closest(".additional-service-item");
         let special_service_item = $(this).closest(".special-service-item");
         if (service.length){
             let hr = service.prev("hr");
@@ -40,12 +41,20 @@ $(document).ready(function () {
             hr.remove();
             service.remove();
         }
+
         else if(special_service_item.length){
             let service = $(this).closest(".special-service-item");
             let hr = service.prev("hr");
             hr.remove();
             service.remove();
         }
+        else if(additional_service_item.length){
+            let service = $(this).closest(".additional-service-item");
+            let hr = service.prev("hr");
+            hr.remove();
+            service.remove();
+        }
+
         $("#document_form input").eq(3).keyup();
 
 

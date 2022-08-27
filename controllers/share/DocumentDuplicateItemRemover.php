@@ -14,7 +14,7 @@ trait DocumentDuplicateItemRemover
         /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
         $data_list = array();
 
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
+        foreach (($_REQUEST['branch_item_id'] ?? array()) as $index => $branch_item_id){
             $item_quantities = $_REQUEST['quantity'] ?? array();
             $item_units = $_REQUEST['item_unit'] ?? array();
             $item_rates = $_REQUEST['rate'] ?? array();
