@@ -904,6 +904,8 @@ altair_documents  = {
                             else{
                                 this_service.find("[name='cost[]']").focus().select();
                             }
+
+                            $(this_service).data(service_info);
                             setTimeout(function () {
                                 invoice_calculation.calculation();
                             },500);

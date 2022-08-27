@@ -61,7 +61,7 @@ trait DocumentDuplicateItemRemover
         /// service duplication কত বার হয়েছে তা বের করে নিয়ে duplication service মুছে ফেলতে হবে।
         $data_list = array();
 
-        foreach ($_REQUEST['service_id'] as $index => $service_id){
+        foreach (($_REQUEST['service_id'] ?? array()) as $index => $service_id){
             $costs = $_REQUEST['cost'] ?? array();
             $item = array(
                 "service_id" => $service_id,

@@ -1947,6 +1947,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
 
         let actual_total_price = 0;
+        let service_total = 0;
         let total_labor_cost = 0;
         let total_transport_cost = 0;
         let total_commission = 0;
@@ -2016,6 +2017,17 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
             });
 
+            if(Models.software_setting_by_key('service',$scope.root).active == 1){
+                $(".additional-service-item").each(function () {
+                    service_total += Number($(this).find("[name='cost[]']").val());
+
+                });
+
+
+            }
+
+
+
             // total transport cost
             let transport_cost_calculation = Models.transport_cost_calculation();
             total_transport_cost = Number(transport_cost_calculation.total);
@@ -2041,7 +2053,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
         
 
         // grand total
-        grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat) - total_commission - total_bonus_amount;
+        grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat + service_total) - total_commission - total_bonus_amount;
         grand_total = Models.amount(grand_total);
 
         // discount
