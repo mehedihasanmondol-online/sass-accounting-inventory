@@ -32,15 +32,6 @@ class common extends db
                 $this->password_of_user = $local_db_info->db_password;
                 
             }
-            elseif (isset($_SERVER['HTTP_HOST'])){
-                if ($_SERVER['HTTP_HOST'] == "digitcaretest.xyz" and (new Server())->is_online_host()){
-                    $test_db_info = new online_test_db();
-                    $this->host_of_db = $test_db_info->db_host;
-                    $this->name_of_db = $test_db_info->db_name;
-                    $this->name_of_db_user = $test_db_info->db_user_name;
-                    $this->password_of_user = $test_db_info->db_password;
-                }
-            }
 
             $this->initial_data = new initial_data();
             /// main domain connection

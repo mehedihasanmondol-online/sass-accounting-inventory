@@ -903,6 +903,7 @@ return array(
     'ServerManagement' => $baseDir . '/../assistant/serverManagement.php',
     'Service' => $baseDir . '/../app/service/Service.php',
     'ServiceProcessStatus' => $baseDir . '/../app/service/ServiceProcessStatus.php',
+    'ServiceSaleReport' => $baseDir . '/../app/chart-of-accounts/report/ServiceSaleReport.php',
     'SessionManager' => $baseDir . '/../assistant/SessionManager.php',
     'Setting' => $baseDir . '/../system/Setting.php',
     'SettingsByProfile' => $baseDir . '/../app/profile/SettingsByProfile.php',

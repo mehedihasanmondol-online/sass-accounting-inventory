@@ -73,3 +73,19 @@ class SaleServiceDocumentView extends SaleService {
 class SaleServiceDocumentCustomPropertyView{
     public $name = true;
 }
+
+
+class SaleServiceActualReportView extends SaleService {
+
+    public $service_name = "services.name as service_name";
+    public $time = "documents.time";
+    public $issue_date = "invoice_sales.issue_date";
+    public $document_member_id = "documents.member_id as document_member_id ";
+
+
+    public function __construct()
+    {
+        $this->cost = "invoice_sale_services.cost";
+
+    }
+}

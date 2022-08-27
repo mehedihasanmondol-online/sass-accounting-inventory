@@ -1184,6 +1184,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'ServerManagement' => __DIR__ . '/../..' . '/../assistant/serverManagement.php',
         'Service' => __DIR__ . '/../..' . '/../app/service/Service.php',
         'ServiceProcessStatus' => __DIR__ . '/../..' . '/../app/service/ServiceProcessStatus.php',
+        'ServiceSaleReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/ServiceSaleReport.php',
         'SessionManager' => __DIR__ . '/../..' . '/../assistant/SessionManager.php',
         'Setting' => __DIR__ . '/../..' . '/../system/Setting.php',
         'SettingsByProfile' => __DIR__ . '/../..' . '/../app/profile/SettingsByProfile.php',

@@ -155,7 +155,7 @@ var urls = {
     edit_dynamic_page:{"url":"/edit-dynamic-page/:id","page":"edit-dynamic-page"},
     add_new_video:{"url":"/add-new-video","page":"add-new-video"},
     edit_video:{"url":"/edit-video/:id","page":"edit-video"},
-    sale_report:{"url":"/sales-report/:report_type","page":"sales-report","controllers":["sales-report","sale-report","customer-sale-report"]},
+    sale_report:{"url":"/sales-report/:report_type","page":"sales-report","controllers":["sales-report","sale-report","customer-sale-report","service-sale-report"]},
     patient_report:{"url":"/patient-report/:report_type","page":"patient-report","controllers":["patient-report","patient-statement-report","new-patient-statement-report","patient-therapy-report"]},
     customer_balance_report:{"url":"/customer-balance-report","page":"customer-balance-report"},
     supplier_balance_report:{"url":"/supplier-balance-report","page":"supplier-balance-report"},

@@ -14,6 +14,7 @@ app.register.controller("sale_report",['$scope','$http','$rootScope','service','
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
                     $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
+                    $scope.service_active = Number(Models.software_setting_by_key('service',$rootScope).active);
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
