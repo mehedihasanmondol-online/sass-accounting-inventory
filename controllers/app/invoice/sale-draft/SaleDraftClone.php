@@ -98,6 +98,23 @@ class SaleDraftClone
 
     }
 
+    public function copy_sale_services_table(){
+        $sale_draft_item_instance = new SaleDraftService($this->assistant->crud->connection);
+        $sale_item_instance = new SaleService($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_copy_sale_services($this->sale_document_id);
+        $sale_draft_item_instance->document_id = $this->document_id;
+        foreach ($sale_items as $item){
+            foreach (get_object_vars(new \App\SaleDraftService\Model\SaleDraftCopyServiceView()) as $key => $value){
+                if ($value and ($item[$key] ?? '')){
+                    $sale_draft_item_instance->$key = $item[$key];
+                }
+            }
+            $sale_draft_item_instance->create();
+        }
+
+    }
+
+
     public function copy_coordinator_table(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $coordinators = $coordinator_instance->get_coordinators($this->sale_document_id);
@@ -156,6 +173,7 @@ class SaleDraftClone
                 /// save information
                 $this->copy_sale_table();
                 $this->copy_sale_items_table();
+                $this->copy_sale_services_table();
                 $this->copy_coordinator_table();
                 $this->copy_support_image_table();
 

@@ -860,7 +860,7 @@ altair_documents  = {
                         if (new_item_response.status){
                             new_item_response.data.label = new_item_response.data.name;
                             new_item_response.data.value = new_item_response.data.branch_item_id;
-                            $rootScope['branch_item'].items.push(new_item_response.data);
+                            $rootScope[key_name].items.push(new_item_response.data);
                             instance.updateOption(value,new_item_response.data);
                             instance.setValue(new_item_response.data.branch_item_id);
                             altair_documents.new_item_field_off(this_service);
@@ -875,6 +875,96 @@ altair_documents  = {
         },$scope);
 
     },
+    service_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,create=false){
+        
+        Models.service_finder($http,$scope.root,{
+            key_name:key_name,
+            document_type:$scope.doc_type,
+            dropDownAnimation:dropDownAnimation,
+            shortcut_tooltip:false,
+            create,
+            onChange:function (value,instance) {
+                let list = Models.get_list_from_selectize(instance);
+                // filter this item info
+                let service_info = Models.custom_filter(list,"id",value);
+                let this_service = $(instance.$input).closest(".additional-service-item");
+                let new_created = false;
+                altair_documents.new_service_field_off(this_service);
+                if (service_info !== undefined){
+
+                    if (service_info.created){
+                        new_created = true;
+                        altair_documents.new_service_field_on(this_service);
+                    }
+                    else{
+                        setTimeout(function () {
+                            if (value !== ""){
+                                this_service.find("[name='cost[]']").val(service_info.cost).focus().select();
+                            }
+                            setTimeout(function () {
+                                invoice_calculation.calculation();
+                            },500);
+
+                        },200);
+
+
+                    }
+
+
+                }
+
+            },
+            onInitialize:function (instance) {
+                $(instance.$input).closest('.additional-service-item').find(".new-service-save-button").click(function () {
+                    let value = instance.getValue();
+                    let this_service = $(instance.$input).closest('.additional-service-item');
+                    let process_status_selectize = Models.get_selectize_instance(this_service.find("[name='process_status[]']"));
+                    let process_status_values = [];
+                    if (process_status_selectize){
+                        process_status_values = process_status_selectize.getValue();
+                    }
+
+                   
+                    let data_list = [];
+                    for (let value of process_status_values){
+                        data_list.push({
+                            name:"process_status[]",
+                            value: value
+                        });
+
+                    }
+                    
+
+                    let other = {
+                        data:{
+                            name:value,
+                            active:1,
+                            cost:this_service.find("[name='new_cost']").val(),
+                        },
+                        data_list
+                    };
+
+
+                    Models.request_sender($http,"post","add_service_from_document",function (new_service_response) {
+                        if (new_service_response.status){
+                            new_service_response.data.label = new_service_response.data.name;
+                            new_service_response.data.value = new_service_response.data.id;
+                            $rootScope[key_name].items.push(new_service_response.data);
+                            instance.updateOption(value,new_service_response.data);
+                            instance.setValue(new_service_response.data.id);
+                            altair_documents.new_service_field_off(this_service);
+
+                        }
+                        else{
+                            instance.removeOption(value);
+                        }
+                    },[],other);
+                });
+            }
+        },$scope);
+
+    },
+
     new_item_field_off:function(service_item){
         $(service_item).find(".new-item-field").addClass("uk-hidden");
         $(service_item).find(".old-item-field").removeClass("uk-hidden");
@@ -896,6 +986,19 @@ altair_documents  = {
         $(service_item).find(".new-item-field").removeClass("uk-hidden");
         $(service_item).find(".old-item-field").addClass("uk-hidden");
     },
+    new_service_field_off:function(service_service){
+        $(service_service).find(".new-service-field").addClass("uk-hidden");
+        $(service_service).find(".old-service-field").removeClass("uk-hidden");
+
+        $(service_service).find("[name='new_cost']").val("0");
+
+
+    },
+    new_service_field_on:function(service_service){
+        $(service_service).find(".new-service-field").removeClass("uk-hidden");
+        $(service_service).find(".old-service-field").addClass("uk-hidden");
+    },
+
 
 
     invoice_bill_form_requirement:function($scope,$http,edit=false){
@@ -1135,6 +1238,72 @@ altair_documents  = {
 
             return services;
         };
+        let append_additional_service = function() {
+            let $invoice_services = $document_form.find('#form_additional_services');
+                if (edit){
+                    $invoice_services = $document_edit_form.find('#form_additional_services');
+                }
+            let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
+
+            let context = {
+                service_id:service_id,
+                document_type_option:$scope.document_sub_type
+            };
+            let $document_form_template_services = $('#document_form_template_additional_services');
+            let template = $document_form_template_services.html();
+            template = Handlebars.compile(template)(context);
+            let services = $invoice_services.append(template);
+            // invoice md inputs
+            if (!Models.fast_sale_mode()){
+                altair_md.inputs();
+                // invoice textarea autosize
+                altair_forms.textarea_autosize();
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+
+                let options = {
+                    type:"service_process_status",
+                    class_name:".service-default-status-tag-chooser",
+                    default_value:Models.software_setting_by_key('service',$scope.root).default_process_status,
+                    multiple:true
+
+                };
+                Models.tag_chooser($http,$scope,function (element) {},options);
+
+
+            }
+            altair_documents.new_service_field_off($(".additional-service-item:nth-last-of-type(1)"));
+
+
+            if ($scope.doc_type === 'invoice'){
+                let dropDownAnimation = true;
+                if (Models.fast_sale_mode()){
+                    dropDownAnimation = false;
+                }
+
+                let stock_required = false;
+                let key_name = "additional_service";
+
+                $scope.http = $http;
+
+                let service_create = false;
+                if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'purchase'){
+                    service_create = true;
+                }
+
+
+                if (Models.fast_sale_mode()){
+                    service_create = false;
+                }
+
+                altair_documents.service_selectize_requirement(key_name,dropDownAnimation,$http,$scope,service_create);
+
+
+            }
+
+
+            return services;
+        };
 
 
         append_service();
@@ -1164,6 +1333,13 @@ altair_documents  = {
             }
 
         });
+        $('#document_form_append_additional_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to invoice form
+            let service = append_additional_service();
+        });
+
         $('.calculate-button').on('click', function (e) {
             e.stopImmediatePropagation();
             invoice_calculation.calculation(true);
@@ -2191,6 +2367,7 @@ altair_documents  = {
             document_data.currency = $scope.root.currency;
             document_data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
             document_data.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$scope.root);
+            document_data.software_info = Models.software_info($scope.root);
             let $document_form_template = $('#document_edit_form_template');
             if (param_edit_form){
                 $document_form_template = param_edit_form;
@@ -2300,6 +2477,10 @@ altair_documents  = {
                                 controller_type:'admin',
                                 tag:$scope.root.basic_info.profile_tag_types.sale_reference,
                             });
+
+                            if (Models.software_setting_by_key('service',$scope.root).active == 1){
+                                
+                            }
 
                         }
                         else if ($scope.doc_type === 'receipt'){
@@ -3122,6 +3303,8 @@ altair_documents  = {
                             });
 
 
+
+
                             $(".report-view-type button").click(function (e) {
                                 let type = $(this).attr("data-type");
                                 function all_close() {
@@ -3223,7 +3406,7 @@ altair_documents  = {
 
 
                             });
-                            Models.init_requirement();
+
 
 
                             $('#select_all').on('ifChecked', function(event){
@@ -3410,6 +3593,68 @@ altair_documents  = {
                                     Models.init_requirement();
                                 });
                             });
+
+                            $(".service-report-view-type button").click(function (e) {
+                                let type = $(this).attr("data-type");
+                                if (type === "summary"){
+                                    $(".service-details-view-line").addClass("uk-hidden");
+                                }
+                                else{
+                                    $(".service-details-view-line").removeClass("uk-hidden");
+                                }
+                            });
+                            Models.controller_finder($http,$rootScope,{
+                                element:".processor-selectize",
+                                controller_type:'admin',
+                                tag:$scope.root.basic_info.profile_tag_types.processor,
+                            });
+
+                            $(".line-form").each(function () {
+                                let line = $(this);
+                                Models.custom_selectize(line.find(".status-selectize"),{
+                                    onInitialize:function () {
+                                        let instance = this;
+                                        let service_info = Models.filter_in_array($document_preview.data().services || [],{
+                                            service_id:line.attr("data-service-id")
+                                        });
+
+                                        (service_info.process_status || []).forEach(function (item) {
+                                            instance.addOption({
+                                                label:item.process_status,
+                                                value:item.status_id
+                                            });
+                                        })
+
+
+                                    }
+                                });
+                            });
+
+                            $("#page_content").on("click",".process-status-update",function (e) {
+                                e.preventDefault();
+                                e.stopImmediatePropagation();
+                                let form = $(this).closest(".line-form");
+                                let other = {
+                                    data:{
+                                        sale_service_id:form.attr("data-sale-service-id"),
+                                        document_id:$document_preview.data().document_id,
+                                        user_id:Models.get_selectize_instance(form.find(".processor-selectize")).getValue(),
+                                        status_id:Models.get_selectize_instance(form.find(".status-selectize")).getValue(),
+                                    }
+                                };
+                                Models.request_sender($http,"post","add_sale_process_status",function (response) {
+                                    if (response.status){
+                                        altair_documents.open_document($http,$scope,$document_preview.data().document_id);
+                                    }
+                                },[],other);
+                            });
+
+
+
+
+
+
+                            Models.init_requirement();
                         })
                     }
 
@@ -3502,7 +3747,7 @@ altair_documents  = {
 
                 $(".changed-view-type button").click(function (e) {
                     function all_close() {
-                        $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table").addClass("uk-hidden");
+                        $(".delivered-items-table,.returned-items-table,.change-in-items-table,.change-out-items-table,.undelivered-items-table,.undelivered-cancel-items-table,.payment-table,.sale-service-process-status-table").addClass("uk-hidden");
                     }
                     let type = $(this).attr("data-type");
                     if (type === 'delivered'){
@@ -3534,6 +3779,11 @@ altair_documents  = {
                         all_close();
                         $(".payment-table").removeClass("uk-hidden");
                     }
+                    else if (type === 'process_status'){
+                        all_close();
+                        $(".sale-service-process-status-table").removeClass("uk-hidden");
+                    }
+
 
 
 

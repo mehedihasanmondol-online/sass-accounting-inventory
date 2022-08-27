@@ -14,6 +14,7 @@ class SaleDraftEdit
     use \App\Sale\Model\SaleTrait;
     use SupportImageActionTrait;
     use ActivityActionTrait;
+    use DocumentDuplicateItemRemover;
 
     public $document_type_option_id = 21;
     public $document_type_id = 1;
@@ -31,6 +32,8 @@ class SaleDraftEdit
     public $sale_person = "";
     public $settings;
     public $manufacture = 0;
+    public $services = array();
+    public $service_ids = array();
 
     public function __construct($connection = null)
     {
@@ -100,39 +103,7 @@ class SaleDraftEdit
         return $debugger_instance;
     }
 
-    public function duplication_remove_of_request_items(){
-        $array_instance = new ArrayAction();
 
-        /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
-
-        $merge_data = array();
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
-            $quantity = $_REQUEST['quantity'][$index];
-            if (isset($merge_data[$branch_item_id])){
-                $merge_data[$branch_item_id]['quantity'] += $quantity;
-                $merge_data[$branch_item_id]['time_of_item'] += 1;
-            }
-            else{
-                $merge_data[$branch_item_id] = array(
-                    "quantity" => $quantity,
-                    "time_of_item" => 1
-                );
-            }
-        }
-
-        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
-
-        foreach ($merge_data as $branch_item_id => $item){
-            if ($item['time_of_item'] > 1){
-                $index_of_item = $array_instance->index_number_in_list($_REQUEST['branch_item_id'],$branch_item_id);
-                if (strlen($index_of_item)){
-                    $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
-                }
-            }
-        }
-
-        return true;
-    }
 
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
@@ -181,12 +152,41 @@ class SaleDraftEdit
         $this->item_units = $unit_instance->get_multiple_item_units($this->item_ids);
         $this->promotion_rules = $promotion_rule_instance->get_multiple_item_promotion_rules($this->item_ids);
     }
+    public function form_service_data_collection(){
+        $array_instance = new ArrayAction();
+        $this->service_ids = $_REQUEST['service_id'] ?? array();
+        $costs = $_REQUEST['cost'] ?? array();
+
+        $services = (new Service($this->assistant->crud->connection))->get_multiple_item_services($this->service_ids);
+        foreach ($this->service_ids as $index => $service_id){
+
+            $service = $array_instance->query_in_array($services,array(
+                "id" => $service_id
+            ));
+            $name = $service['name'] ?? '';
+            if (!$name){
+                throw new Exception("Service info not found sl. ".($index + 1));
+            }
+            $this->services[] = array(
+                "service_id" => $service_id,
+                "cost" => $costs[$index],
+                "name" => $name,
+
+            );
+
+        }
+
+
+
+    }
+
     public function calculation(){
         $number_instance = new NumberAction();
 
         $calculated_data = array(
             "grand_total" => 0,
             "actual_total" => 0,
+            "service_total" => 0,
             "total_purchase_price" => 0,
             "total_vat" => 0,
             "discount" => 0,
@@ -212,6 +212,13 @@ class SaleDraftEdit
             $this->items[$index]['bonus_quantity'] = $line_calculation['bonus_quantity'];
 
 
+        }
+
+        if ($this->settings->service['active']){
+            foreach ($this->services as $service){
+                $calculated_data['grand_total'] += $service['cost'];
+                $calculated_data['service_total'] += $service['cost'];
+            }
         }
 
         $this->grand_total = ($calculated_data['grand_total'] + $this->total_transport_cost + $this->total_labor_cost) - $calculated_data['total_bonus_amount'];
@@ -421,6 +428,16 @@ class SaleDraftEdit
         }
         return true;
     }
+    public function save_sale_services(){
+        $sale_service_instance = new SaleDraftService($this->assistant->crud->connection);
+        foreach ($this->services as $item){
+            $sale_service_instance->document_id = $this->document_id;
+            $sale_service_instance->service_id = $item['service_id'];
+            $sale_service_instance->cost = $item['cost'];
+            $sale_service_instance->create();
+        }
+        return true;
+    }
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         foreach ($this->sales_coordinator_ids as $coordinator_id){
@@ -459,6 +476,9 @@ class SaleDraftEdit
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
             $this->form_item_data_collection();
+            if ($this->settings->service['active']){
+                $this->form_service_data_collection();
+            }
 
             $this->calculation();
 
@@ -473,11 +493,18 @@ class SaleDraftEdit
                 /// save draft sale information
                 $this->edit_self();
 
+
                 //remove before items
                 $this->remove_before_items();
-
                 //save invoice items information
                 $this->save_sale_draft_items();
+
+                if ($this->settings->service['active']){
+                    //remove before services
+                    $this->remove_before_services();
+
+                    $this->save_sale_services();
+                }
 
                 // save document profs
                 $image_upload = $this->save_images();
@@ -519,6 +546,13 @@ class SaleDraftEdit
         return $sale_draft_instance->remove_draft_sale_items($this->document_id);
 
     }
+
+    public function remove_before_services(){
+        $sale_draft_instance = new SaleDraftService($this->assistant->crud->connection);
+        return $sale_draft_instance->remove_draft_sale_services($this->document_id);
+
+    }
+
 
 
 }

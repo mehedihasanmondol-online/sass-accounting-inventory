@@ -62,7 +62,7 @@ trait DocumentDuplicateItemRemover
         $data_list = array();
 
         foreach ($_REQUEST['service_id'] as $index => $service_id){
-            $costs = $_REQUEST['quantity'] ?? array();
+            $costs = $_REQUEST['cost'] ?? array();
             $item = array(
                 "service_id" => $service_id,
                 "cost" => $costs[$index]

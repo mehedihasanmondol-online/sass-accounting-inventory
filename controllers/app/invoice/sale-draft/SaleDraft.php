@@ -121,6 +121,7 @@ class SaleDraft extends Sale
         $invoice_instance = new InvoiceType();
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);
+        $draft_service_instance = new SaleDraftService($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
             "id" => $this->document_type_option_id
@@ -131,6 +132,11 @@ class SaleDraft extends Sale
         }
         if ($draft_document->document_id){
             $draft_document_custom_property_view->items = $draft_item_instance->get_draft_sale_items($document_id);
+            if ($this->settings->service['active']){
+                $draft_document_custom_property_view->services = $draft_service_instance->get_draft_sale_services($document_id);
+
+            }
+
             $draft_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id);
 
             $draft_document->total_labor_cost = $this->assistant->number->amount($draft_document->total_labor_cost,2);
@@ -180,6 +186,19 @@ class SaleDraft extends Sale
         return true;
     }
 
+    public function save_draft_services(){
+        $draft_item_instance = new SaleDraftService($this->assistant->crud->connection);
+        $draft_item_instance->document_id = $this->document_id;
+        foreach ($this->services as $item){
+            $draft_item_instance->service_id = $item['service_id'];
+            $draft_item_instance->cost = $item['cost'];
+
+            $draft_item_instance->create();
+        }
+        return true;
+    }
+
+
 
     public function create(){
         //save  draft
@@ -198,6 +217,9 @@ class SaleDraft extends Sale
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
             $this->form_item_data_collection();
+            if ($this->settings->service['active']){
+                $this->form_service_data_collection();
+            }
 
             $this->calculation();
 
@@ -220,6 +242,13 @@ class SaleDraft extends Sale
 
                 //save draft items information
                 $this->save_draft_items();
+
+                if ($this->settings->service['active']){
+                    //save draft services information
+                    $this->save_draft_services();
+                }
+
+
 
 
                 // save document profs

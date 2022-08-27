@@ -81,6 +81,7 @@ class SaleDocumentCustomPropertyView{
     public $document_type_option_name = "";
     public $coordinator_ids = "";
     public $items = array();
+    public $services = array();
     public $support_images = "";
     public $support_image_available = 0;
     public $date_format_issue_date = "";
