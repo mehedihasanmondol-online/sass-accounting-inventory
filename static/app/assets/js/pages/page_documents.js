@@ -970,6 +970,25 @@ altair_documents  = {
 
     },
 
+    focus_last_item_field: function(){
+        setTimeout(function () {
+            let selectize = Models.get_selectize_instance($(".service-item:last-child select.document-service-name"));
+            if (selectize){
+                selectize.focus();
+            }
+        },500);
+
+    },
+    focus_last_service_field: function(){
+        setTimeout(function () {
+            let selectize = Models.get_selectize_instance($(".additional-service-item:last-child select.document-additional-service-name"));
+            if (selectize){
+                selectize.focus();
+            }
+        },500);
+
+    },
+
     new_item_field_off:function(service_item){
         $(service_item).find(".new-item-field").addClass("uk-hidden");
         $(service_item).find(".old-item-field").removeClass("uk-hidden");
@@ -1344,6 +1363,8 @@ altair_documents  = {
                     Models.scroll_by_document_service(item_selectize);
                 }
             }
+            altair_documents.focus_last_item_field();
+
 
         });
         $('#document_form_append_additional_service_btn').on('click', function (e) {
@@ -1351,6 +1372,7 @@ altair_documents  = {
             e.preventDefault();
             // append service to invoice form
             let service = append_additional_service();
+            altair_documents.focus_last_service_field();
         });
 
         $('.calculate-button').on('click', function (e) {
@@ -3634,6 +3656,8 @@ altair_documents  = {
                                                 label:item.process_status,
                                                 value:item.status_id
                                             });
+
+                                            instance.setValue($(instance.$input).attr("data-default-value"));
                                         })
 
 

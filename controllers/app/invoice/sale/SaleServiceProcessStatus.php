@@ -72,7 +72,7 @@ class SaleServiceProcessStatus
                 /// save status
                 $this->create();
 
-                (new SaleService($this->assistant->crud->connection))->update_status($this->sale_service_id,$this->status_id);
+                (new SaleService($this->assistant->crud->connection))->update_status($this->sale_service_id,$this->status_id,$this->user_id);
 
                 $this->save_activity($this->document_id,"process_status");
 

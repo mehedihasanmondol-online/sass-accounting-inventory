@@ -14,6 +14,7 @@ trait SaleServiceTrait{
     public $service_id = "";
     public $cost = "";
     public $last_status_id = "";
+    public $last_processor_id = "";
 
 }
 
@@ -62,6 +63,8 @@ class SaleServiceDocumentView extends SaleService {
     {
         $this->id = "invoice_sale_services.id";
         $this->service_id = "invoice_sale_services.service_id";
+        $this->last_processor_id = "invoice_sale_services.last_processor_id";
+        $this->last_status_id = "invoice_sale_services.last_status_id";
         $this->cost = "invoice_sale_services.cost";
     }
 }

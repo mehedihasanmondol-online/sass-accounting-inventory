@@ -534,6 +534,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     });
                                 };
 
+
                                 /// new line maker by ctrl+enter button
                                 $("#page_content").on("keyup","#document_form [name='row_number'],#document_edit_form [name='row_number']",function (e) {
                                     if ($("#document_form").hasClass("disabled")){
@@ -643,13 +644,24 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     }
                                     else if(e.type === "keydown") {
-                                        if (e.ctrlKey && keyCode === 13) {
+
+                                        if (e.ctrlKey && e.altKey && keyCode === 13 && $("#document_form_append_additional_service_btn").length) {
                                             e.stopImmediatePropagation();
                                             e.preventDefault();
-                                            $("#document_form_append_service_btn").click();
+                                            $("#document_form_append_additional_service_btn").click();
                                             return false;
 
                                         }
+
+                                        else if (e.ctrlKey && keyCode === 13) {
+                                            e.stopImmediatePropagation();
+                                            e.preventDefault();
+                                            $("#document_form_append_service_btn").click();
+                                            altair_documents.focus_last_item_field();
+                                            return false;
+
+                                        }
+
                                         else if (e.ctrlKey && keyCode === 83) {
                                             e.stopImmediatePropagation();
                                             e.preventDefault();
@@ -674,6 +686,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     e.stopImmediatePropagation();
                                     let keyCode = e.keyCode || e.which;
                                     if (e.type === "keydown"){
+
+
                                         if (e.ctrlKey && keyCode === 83) {
                                             e.preventDefault();
                                             // Ctrl-s pressed
@@ -692,6 +706,15 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             $(".calculate-button").click();
                                             return false;
                                         }
+                                        else if (e.ctrlKey && e.altKey && keyCode === 13 && $("#document_form_append_additional_service_btn").length) {
+                                            e.stopImmediatePropagation();
+                                            e.preventDefault();
+                                            if (e.target.nodeName.toLowerCase() !== 'input') {
+                                                $("#document_form_append_additional_service_btn").click();
+                                                return false;
+                                            }
+
+                                        }
 
 
                                         else if (e.ctrlKey && keyCode === 13) {
@@ -699,6 +722,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             if (e.target.nodeName.toLowerCase() !== 'input') {
                                                 // Ctrl-enter pressed
                                                 $("#document_form_append_service_btn").click();
+                                                altair_documents.focus_last_item_field();
                                                 return false;
                                             }
 

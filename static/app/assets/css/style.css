@@ -1995,7 +1995,7 @@ span.fancytree-title .uk-dropdown p {
 	width: 100%;
 }
 
-.selectize-dropdown.document-service-name{
+.selectize-dropdown.document-service-name,.selectize-dropdown.document-additional-service-name{
     margin-top: 0px;
 }
 .material-icons.close-button {

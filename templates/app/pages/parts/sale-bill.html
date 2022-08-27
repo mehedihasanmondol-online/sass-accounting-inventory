@@ -592,14 +592,14 @@
                         <td colspan="4" class="form-area">
                             <div class="line-form" data-service-id="{{service_id}}" data-sale-service-id="{{id}}">
                                 <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
-                                    <tr class="stock-out-row stock-adjust-view">
-                                        <td data-uk-tooltip="" title="Processor">
-                                            <select name="processor" class="processor-selectize">
+                                    <tr class="">
+                                        <td data-uk-tooltip="" title="Processor" style="width:50%">
+                                            <select name="processor" class="processor-selectize" data-default-value="{{last_processor_id}}">
                                                 <option value="">Processor</option>
                                             </select>
                                         </td>
                                         <td class="quantity-selector-area" data-uk-tooltip="" title="Status">
-                                            <select name="status" class="status-selectize">
+                                            <select name="status" class="status-selectize" data-default-value="{{last_status_id}}">
                                                 <option value="">Status</option>
                                             </select>
                                         </td>
@@ -1554,7 +1554,7 @@
                     <div id="form_additional_services"></div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
                         {{#ifCond software_info.service.active '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service"><i class="material-icons md-24">add</i></a>
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
 
@@ -2059,7 +2059,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Service">
+                <div class="uk-width-medium-7-10" data-uk-tooltip="" title="Service">
 
                     <select type="text" class="document-additional-service-name additional-service-finder" name="service_id[]" >
                         <option value="">Service</option>
@@ -2071,9 +2071,9 @@
                     <label>Cost</label>
                     <input type="tel" class="md-input" name="cost[]" >
                 </div>
+                <div class="uk-width-medium-1-1"></div>
 
-
-                <div class="uk-width-medium-4-10 parsley-row new-service-field">
+                <div class="uk-width-medium-7-10 parsley-row new-service-field">
                     <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Process status">
                         <select name="process_status[]" multiple>
                             <option value="">Process status</option>

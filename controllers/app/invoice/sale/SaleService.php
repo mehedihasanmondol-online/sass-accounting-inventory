@@ -79,10 +79,11 @@ class SaleService
 
     }
 
-    public function update_status($id,$status_id){
+    public function update_status($id,$status_id,$processor_id){
         return $this->assistant->crud->modifier("invoice_sale_services","where id = :id",array(
             "updates" => array(
                 "last_status_id" => $status_id,
+                "last_processor_id" => $processor_id,
             ),
             "condition_data" => array(
                 ":id" => $id
