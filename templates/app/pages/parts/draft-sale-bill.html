@@ -593,7 +593,7 @@
                             </div>
                             <div class="uk-width-medium-9-10">
                                 <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                                    <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Service">
+                                    <div class="uk-width-medium-7-10" data-uk-tooltip="" title="Service">
 
                                         <select type="text" class="document-additional-service-name additional-service-finder" name="service_id[]"  data-default-value="{{service_id}}">
                                             <option value="">Service</option>
@@ -636,7 +636,7 @@
                     </div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
                         {{#ifCond software_info.service.active '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service"><i class="material-icons md-24">add</i></a>
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
 
@@ -834,7 +834,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" >
+                <div class="uk-width-medium-4-10" >
                     {{#if manufacture_switch}}
 
                     <div class="uk-input-group" >
@@ -867,7 +867,7 @@
                     {{/if}}
                 </div>
 
-                <div class="uk-width-medium-2-10 old-item-field">
+                <div class="uk-width-medium-1-10 old-item-field">
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
@@ -1027,7 +1027,7 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Service">
+                <div class="uk-width-medium-7-10" data-uk-tooltip="" title="Service">
 
                     <select type="text" class="document-additional-service-name additional-service-finder" name="service_id[]" >
                         <option value="">Service</option>
@@ -1041,7 +1041,7 @@
                 </div>
 
 
-                <div class="uk-width-medium-4-10 parsley-row new-service-field">
+                <div class="uk-width-medium-7-10 parsley-row new-service-field">
                     <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Process status">
                         <select name="process_status[]" multiple>
                             <option value="">Process status</option>
