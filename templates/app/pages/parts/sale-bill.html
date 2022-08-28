@@ -557,24 +557,35 @@
             {{/if}}
 
             {{#ifCond software_info.service.active '==' 1}}
-
+            {{#if items.length}}
             {{#if services.length}}
             <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
+            {{/if}}
+            {{/if}}
 
-            <div class="uk-width-medium-4-10 hr-line">
-                <hr class="uk-grid-divider">
-            </div>
-            <div class="uk-width-medium-2-10 info-buttons uk-text-center">
-                <div class="md-btn-group uk-margin-small-top service-report-view-type" data-uk-button-radio="{target:'.service-btn'}">
-                    <button class="md-btn service-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Service</button>
-                    <button class="md-btn service-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process">Process</button>
+            {{#if services.length}}
+
+            <div class="uk-width-1-1 hidden-print">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-4-10 hr-line">
+                        <hr class="uk-grid-divider">
+                    </div>
+                    <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                        <div class="md-btn-group uk-margin-small-top service-report-view-type" data-uk-button-radio="{target:'.service-btn'}">
+                            <button class="md-btn service-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Service</button>
+                            <button class="md-btn service-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process">Process</button>
 
 
+                        </div>
+                    </div>
+                    <div class="uk-width-medium-4-10 hr-line">
+                        <hr class="uk-grid-divider">
+                    </div>
                 </div>
             </div>
-            <div class="uk-width-medium-4-10 hr-line">
-                <hr class="uk-grid-divider">
-            </div>
+
+
+
 
             <div class="uk-width-medium-1-1">
 
@@ -1568,8 +1579,11 @@
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
 
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+
+                        {{#ifCond document_type '==' 'invoice'}}
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
+                        {{/ifCond}}
                         {{/ifCond}}
                     </div>
                 </div>

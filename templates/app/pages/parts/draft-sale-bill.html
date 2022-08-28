@@ -3,7 +3,7 @@
     <form action="" class="uk-form-stacked add-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                {{#ifCond document_type '==' '1'}}
+                {{#ifCond document_type '==' 'invoice'}}
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
 
@@ -194,9 +194,13 @@
                     <div id="form_additional_services"></div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+
+                        {{#ifCond document_type '==' 'invoice'}}
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service"><i class="material-icons md-24">add</i></a>
                         {{/ifCond}}
+                        {{/ifCond}}
+
                     </div>
                 </div>
             </div>
@@ -580,7 +584,9 @@
                         </div>
                         {{/each}}
                     </div>
+
                     <hr class="hr">
+                    {{#ifCond document_type '==' '1'}}
                     <div id="form_additional_services">
                         {{#each services}}
                         <div class="uk-grid additional-service-item" data-uk-grid-margin  data-service-number="{{calc @index '+' 1}}">
@@ -629,13 +635,17 @@
                                 </div>
                             </div>
                         </div>
+
                         {{/each}}
                     </div>
+                    {{/ifCond}}
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
 
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
+                        {{#ifCond document_type '==' '1'}}
                         {{#ifCond software_info.service.active '==' 1}}
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
+                        {{/ifCond}}
                         {{/ifCond}}
                     </div>
                 </div>
