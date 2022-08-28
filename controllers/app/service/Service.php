@@ -319,8 +319,8 @@ class Service
         $rules = [
             'name' => 'required',
             'cost' => 'required|numeric|min:1|positive_number',
-            'process_status' => 'array|required',
-            'process_status.*' => 'required',
+//            'process_status' => 'array|required',
+//            'process_status.*' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -362,7 +362,7 @@ class Service
 
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->cost = $_REQUEST['cost'] ?? $this->cost;
-        $this->process_status_ids = $_REQUEST['process_status'] ?? $this->process_status_ids;
+        $this->process_status_ids = $_REQUEST['process_status'] ?? array();
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

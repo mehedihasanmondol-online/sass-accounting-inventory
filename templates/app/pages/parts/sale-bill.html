@@ -558,9 +558,9 @@
 
             {{#ifCond software_info.service.active '==' 1}}
 
-            {{#if items.length}}
+            {{#if services.length}}
             <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
-            {{/if}}
+
             <div class="uk-width-medium-4-10 hr-line">
                 <hr class="uk-grid-divider">
             </div>
@@ -627,6 +627,7 @@
 
                 </table>
             </div>
+            {{/if}}
             {{/ifCond}}
             <div class="uk-width-medium-1-1 details-view-content">
                 <div class="uk-grid" data-uk-grid-margin="">
