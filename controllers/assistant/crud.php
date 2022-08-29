@@ -104,6 +104,22 @@ class Crud
                         }
                         $query = $this->connection->prepare("update $table_name set $sql");
                     }
+                    else{
+                        if (isset($item['updates'])){
+                            $new_item = array();
+                            $set_columns = array();
+                            foreach ($item['updates'] as $key => $value){
+                                $new_item[":".$key] = $value;
+                                $set_columns[] = $key."=:".$key;
+                            }
+                            $sql = join(", ",$set_columns)." ";
+                            $sql .= $param_sql;
+                            $item = array_merge($new_item,$item['condition_data']);
+
+                        }
+                        $query = $this->connection->prepare("update $table_name set $sql");
+                    }
+                    
 
                     $send = $query->execute($item);
                     if (!$send){
