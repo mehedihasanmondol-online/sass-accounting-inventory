@@ -65,7 +65,7 @@
 
     $browser_name = $client_instance->getBrowser()['name'];
     $service_worker = 0;
-    $compress = 1;
+    $compress = 0;
 
     if (file_exists($web_site_hand_shack->customer_id."-sw.js")){
         $service_worker = 1;
