@@ -68,7 +68,7 @@ class PWAssistCloud extends PWAssist {
 
         foreach(explode(',',$cfg['iconResolutions']) as $res) {
             $rr = "{$res}x{$res}";
-            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']);
+            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']."?appVersion=".$cfg['appVersion']);
             $iconsbody[] = "{ \"src\": \"$iconName\", \"sizes\": \"$rr\", \"type\": \"image/png\" }";
         }
         $iconsText = implode("\n    ,", $iconsbody);
