@@ -91,7 +91,7 @@ class PWAConfiguration
 
 
             if ($this->settings->external_storage){
-                $_GET['iconFilenameTemplate'] = $this->pwa_icon_folder.'/icon-{size}.webp';
+                $_GET['iconFilenameTemplate'] = $this->pwa_icon_folder.'/icon-{size}.png';
 
                 PWAssistCloud::saveParameters();
                 PWAssistCloud::createIcons();

@@ -46,7 +46,7 @@ class PWAssistCloud extends PWAssist {
             // imagecopyresampled($newimg, $img,0,0,0,0,$sizeX,$sizeY,$old_x,$old_y); imagecopyresized
             imagecopyresampled($img2,$srcImg,0,0,0,0,$newSize,$newSize,$srcWidth,$srcHeight);
             ob_start();
-            imagewebp($img2,null, self::$cfg['pngQuality']);
+            imagepng($img2,null, self::$cfg['pngQuality']);
             $image_stream = ob_get_contents();
             ob_end_clean();
             $cloud_storage = new CloudStorageBucket();
@@ -68,8 +68,8 @@ class PWAssistCloud extends PWAssist {
 
         foreach(explode(',',$cfg['iconResolutions']) as $res) {
             $rr = "{$res}x{$res}";
-            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']);
-            $iconsbody[] = "{ \"src\": \"$iconName\", \"sizes\": \"$rr\", \"type\": \"image/webp\" }";
+            $iconName = str_replace('{size}', "$res" , $cloud_storage->file_prefix.$web_site_instance->customer_id."/".$cfg['iconFilenameTemplate']."?appVersion=".$cfg['appVersion']);
+            $iconsbody[] = "{ \"src\": \"$iconName\", \"sizes\": \"$rr\", \"type\": \"image/png\" }";
         }
         $iconsText = implode("\n    ,", $iconsbody);
         $manifestBody = <<< EOJSON
