@@ -119,7 +119,7 @@ class Crud
                         }
                         $query = $this->connection->prepare("update $table_name set $sql");
                     }
-                    
+
 
                     $send = $query->execute($item);
                     if (!$send){
