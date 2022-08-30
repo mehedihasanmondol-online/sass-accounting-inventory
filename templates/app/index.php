@@ -101,7 +101,7 @@
         <base href="<?php echo PROJECT_BASE;?>"/>
         <link rel="icon" href="<?php echo $software_favicon ?>?version=<?php echo $software_info['appVersion'] ?>">
         <?php if ($setting_instance->external_storage): ?>
-        <link rel="apple-touch-icon" href="<?php echo (new CloudStorageBucket())->file_prefix.$web_site_hand_shack->customer_id ?>/static/app/assets/icons/pwa/icon-192.webp?version=<?php echo $software_info['appVersion'] ?>">
+        <link rel="apple-touch-icon" href="<?php echo (new CloudStorageBucket())->file_prefix.$web_site_hand_shack->customer_id ?>/static/app/assets/icons/heeshab/icon-192.webp?version=<?php echo $software_info['appVersion'] ?>">
         <?php else: ?>
 
         <link rel="apple-touch-icon" href="static/app/assets/icons/pwa/icon-192.png?version=<?php echo $software_info['appVersion'] ?>">
