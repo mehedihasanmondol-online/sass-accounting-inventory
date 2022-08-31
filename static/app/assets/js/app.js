@@ -1350,6 +1350,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
     $scope.$on('$routeChangeStart', function($event, next, current,prev) {
+        Models.ng_page_nivigation_on();
         let invoice_content_open = $("#document_form #invoice-form-content:visible").length;
         let page_name = Models.page_name($location,[2],$rootScope.previous_page_url);
         let leave_confirm = false;
@@ -1423,6 +1424,11 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
             },[],other);
         }
+
+        setTimeout(function () {
+            Models.ng_page_nivigation_off();
+        },500);
+
 
 
     });

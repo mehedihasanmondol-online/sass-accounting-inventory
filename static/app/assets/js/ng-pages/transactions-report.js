@@ -155,6 +155,65 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                             if (account_id !== undefined){
                                                 that.setValue(account_id);
                                             }
+
+
+                                            Models.date_shortcut_of_report(function (instance) {
+                                                let required_data = {};
+                                                let date_shortcut_options = Models.get_list_from_selectize(instance);
+                                                if (user_id !== undefined){
+                                                    required_data.user_id = user_id;
+                                                }
+
+                                                if (start_date !== undefined){
+                                                    $("[name='start_date']").val(start_date);
+                                                    required_data.start_date = start_date;
+                                                }
+                                                if (end_date !== undefined){
+                                                    $("[name='end_date']").val(end_date);
+                                                    required_data.end_date = end_date;
+                                                }
+                                                let shortcut_option = Models.filter_in_array(date_shortcut_options,{
+                                                    start_date:start_date,
+                                                    end_date:end_date,
+                                                });
+                                                if (shortcut_option){
+                                                    instance.setValue(shortcut_option.value,"silent");
+                                                }
+                                                else if(start_date !== undefined || end_date !== undefined){
+                                                    instance.setValue("Custom","silent");
+                                                }
+
+                                                if (account_id !== undefined){
+                                                    required_data.accounts_id = account_id;
+                                                }
+                                                if (branch_id !== undefined){
+                                                    required_data.branch_id = branch_id;
+                                                }
+
+                                                $scope.update_report(function () {
+
+                                                },required_data);
+                                            },{
+                                                start_date:response.data.start_date,
+                                                end_date:response.data.end_date,
+                                                default_value:'Today'
+                                            });
+
+                                            Models.scroll_finish('.transaction-report',function () {
+                                                if (!$scope.request_pending && !$scope.finish && $scope.process_data !== undefined){
+                                                    $scope.update_report(function () {},{
+                                                        finished_account_index:$scope.finished_account_index,
+                                                        new_request:0,
+                                                        process_data:JSON.stringify($scope.process_data),
+
+                                                    },false)
+                                                }
+
+
+
+                                            });
+
+
                                         }
                                     },["'"+Models.software_setting_by_key('business_type_id',$rootScope)+"'"]);
                                 }
@@ -254,61 +313,7 @@ app.register.controller("transactions_report",['$scope','$http','$rootScope','se
                                 }
                             });
 
-                            Models.date_shortcut_of_report(function (instance) {
-                                let required_data = {};
-                                let date_shortcut_options = Models.get_list_from_selectize(instance);
-                                if (user_id !== undefined){
-                                    required_data.user_id = user_id;
-                                }
 
-                                if (start_date !== undefined){
-                                    $("[name='start_date']").val(start_date);
-                                    required_data.start_date = start_date;
-                                }
-                                if (end_date !== undefined){
-                                    $("[name='end_date']").val(end_date);
-                                    required_data.end_date = end_date;
-                                }
-                                let shortcut_option = Models.filter_in_array(date_shortcut_options,{
-                                    start_date:start_date,
-                                    end_date:end_date,
-                                });
-                                if (shortcut_option){
-                                    instance.setValue(shortcut_option.value,"silent");
-                                }
-                                else if(start_date !== undefined || end_date !== undefined){
-                                    instance.setValue("Custom","silent");
-                                }
-
-                                if (account_id !== undefined){
-                                    required_data.accounts_id = account_id;
-                                }
-                                if (branch_id !== undefined){
-                                    required_data.branch_id = branch_id;
-                                }
-
-                                $scope.update_report(function () {
-
-                                },required_data);
-                            },{
-                                start_date:response.data.start_date,
-                                end_date:response.data.end_date,
-                                default_value:'Today'
-                            });
-
-                            Models.scroll_finish('.transaction-report',function () {
-                                if (!$scope.request_pending && !$scope.finish && $scope.process_data !== undefined){
-                                    $scope.update_report(function () {},{
-                                        finished_account_index:$scope.finished_account_index,
-                                        new_request:0,
-                                        process_data:JSON.stringify($scope.process_data),
-
-                                    },false)
-                                }
-
-
-
-                            });
 
                             Models.init_requirement();
 

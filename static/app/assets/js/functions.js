@@ -4164,6 +4164,23 @@ Models.data_sync_loading_off = (function () {
     data_sync_from_offline_running = 0;
 });
 
+Models.ng_page_nivigation_on = (function () {
+    $(".menu_section .current_section a").each(function () {
+        if ($(this).attr('href') !== ''){
+            $(this).addClass("disabled")
+        }
+    });
+});
+
+Models.ng_page_nivigation_off = (function () {
+    $(".menu_section a").each(function () {
+        if ($(this).attr('href') !== ''){
+            $(this).removeClass("disabled")
+        }
+    });
+});
+
+
 
 Models.is_offline_permission = function ($rootScope) {
     let result = false;

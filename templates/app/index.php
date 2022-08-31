@@ -33,9 +33,13 @@
 
     }
 
+    $local_servers = array(
+        "accounting-inventory.com",
+        "localhost",
+    );
 
     $software_offline_switch = 0;
-    if ($_SERVER['SERVER_NAME'] != "localhost"){
+    if (!strlen($array_instance->index_number_in_list($local_servers,$_SERVER['SERVER_NAME']))){
         $https = $software_info['https'];
         if ($https){
             $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
@@ -72,10 +76,7 @@
     }
 
 
-    $local_servers = array(
-        "accounting-inventory.com",
-        "localhost",
-    );
+
 
 
     if (strlen($array_instance->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
