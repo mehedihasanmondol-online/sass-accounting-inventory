@@ -134,32 +134,30 @@
                 </div>
                 {{/if}}
 
-                {{#if lc_available}}
-                    {{#ifCond document_type '==' '2'}}
-                        {{#ifCond lc_number '!==' ''}}
-                        <div>
-                            <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
-                        </div>
-                        {{/ifCond}}
-                        {{#ifCond lc_date '!==' ''}}
-                        <div>
-                            <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
-                        </div>
-                        {{/ifCond}}
-
-                        {{#ifCond ind_number '!==' ''}}
-                        <div>
-                            <span class="uk-text-muted  uk-text-bold">IND number:</span> {{ind_number}}
-                        </div>
-                        {{/ifCond}}
-                        {{#ifCond ind_date '!==' ''}}
-                        <div>
-                            <span class="uk-text-muted  uk-text-bold">IND date:</span> {{ind_date}}
-                        </div>
-                        {{/ifCond}}
-
+                {{#ifCond document_type '==' '2'}}
+                    {{#ifCond lc_number '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
+                    </div>
                     {{/ifCond}}
-                {{/if}}
+                    {{#ifCond lc_date '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
+                    </div>
+                    {{/ifCond}}
+
+                    {{#ifCond ind_number '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">IND number:</span> {{ind_number}}
+                    </div>
+                    {{/ifCond}}
+                    {{#ifCond ind_date '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">IND date:</span> {{ind_date}}
+                    </div>
+                    {{/ifCond}}
+
+                {{/ifCond}}
 
 
 
