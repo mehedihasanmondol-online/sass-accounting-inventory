@@ -39,6 +39,7 @@
             "../share/",
             "../system/",
             "../interface/",
+            "../device/",
             "../installer/"
         ]
     }

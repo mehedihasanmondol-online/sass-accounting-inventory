@@ -146,6 +146,9 @@ class Setting
     }
 
 
+
+
+
     function update_required_document_property(){
         $document_types = (new DocumentTypeSetter($this->assistant->crud->connection,false))->document_types;
 

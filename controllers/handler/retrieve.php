@@ -1320,6 +1320,13 @@
             return $debugger->conclusion();
         }
 
+        function user_settings_requirement(){
+            $debugger = new Debugger();
+            $debugger->data['printer_types'] = (new PosPrinter())->printer_types;
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
 

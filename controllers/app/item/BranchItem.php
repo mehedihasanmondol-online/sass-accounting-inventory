@@ -607,7 +607,7 @@ class BranchItem
         }
 
 
-        if ($inventory_type and !$branch_item_ids){
+        if ($this->manufacture and $inventory_type and !$branch_item_ids){
             $sql .= " and inventory_type_tag.tag = :inventory_type ";
             $sql_data[':inventory_type'] = $inventory_type_recommended_tags[$inventory_type];
         }

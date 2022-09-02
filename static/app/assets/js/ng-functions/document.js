@@ -1875,7 +1875,7 @@ Models.item_line_total_calculation = function(item_info,$scope=null,service_item
     return return_object;
 };
 
-Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_fields=null,stock_types=[]){
+Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_fields=null,stock_types=[],stock_out_message=false){
     let current_stock = 0;
     if (Models.stock_additional_filed_switch($rootScope)){
         if (!stock_types.length){
@@ -1893,7 +1893,6 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
             let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
                 branch_item_inventory_type_id:stock_ids.branch_item_inventory_type_id
             });
-
             if (size_info && inventory_type_info){
                 let combined_stock = Models.filter_in_array(item_info.combined_stocks,{
                     size_id:size_info.item_size_id || '',
@@ -1903,15 +1902,21 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
                 if (combined_stock && combined_stock.stock > 0){
                     current_stock = combined_stock.stock;
                 }
+                else{
+                    if (stock_out_message){
+                        Models.notify(item_info.name + " - " + size_info.size + " - " + inventory_type_info.inventory_type + " out of stock");
+                    }
+                }
             }
 
-
-            
         }
         else{
+
             stock_types.forEach(function (item,index) {
                 if (item_additional_fields[item['additional_field_key']]) {
                     let stocks = item_info[item['data_list_key']];
+                    console.log(stocks);
+                    console.log(item);
 
                     let filter_obj = {};
                     filter_obj[item['column_name']] = stock_ids[item['column_name']];
@@ -1919,6 +1924,13 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
                     if (expected_stock && expected_stock.stock > 0){
                         current_stock = expected_stock.stock;
                     }
+                    else{
+                        if (stock_out_message){
+                            Models.notify(item_info.name + " - " + (expected_stock[item.name_column] || '') + " out of stock");
+                        }
+                    }
+
+
 
                 }
             });
@@ -1928,6 +1940,11 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
     else{
         if (item_info && item_info.stock > 0) {
             current_stock = item_info.stock;
+        }
+        else{
+            if (stock_out_message){
+                Models.notify(item_info.name + " out of stock");
+            }
         }
     }
 

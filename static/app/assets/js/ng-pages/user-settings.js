@@ -1,52 +1,53 @@
 app.register.controller("user_settings",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     Models.get_basic_info($http,$rootScope,function (basic_info) {
-
-        Models.request_sender($http,"get","settings_by_controller",function (data) {
-            $scope.settings = data;
-            // console.log(data);
-            $timeout(function () {
-                Models.init_requirement();
-                let overlay = altair_md.card_overlay();
-                let printer_types = data.printer_types;
-                // console.log(data);
-                Models.custom_selectize(".printer-type-selector",{
-                    onInitialize:function () {
-                        for (let item of printer_types){
-                            item.label = item.name;
-                            this.addOption(item);
-                        }
-                        if (data.pos_print.printer_type !== ""){
-                            this.setValue(data.pos_print.printer_type);
-                            $("[name='printer_value']").val(data.pos_print.printer_value);
-                        }
-                    },
-                    onChange:function (value) {
-                        $("[name='printer_value']").val("");
-                        let printer_info = Models.filter_in_array(printer_types,{value:value});
-                        let printer_value_element = $(".printer-value");
-                        if (printer_info){
-                            printer_value_element.removeClass("uk-hidden");
-                            printer_value_element.find("label").text(printer_info.placeholder);
-                            if (printer_info.value === "mobile_bluetooth"){
+        Models.request_sender($http,"get","user_settings_requirement",function (requirement) {
+            Models.request_sender($http,"get","settings_by_controller",function (response) {
+                $scope.settings = response.data;
+                console.log(response)
+                $timeout(function () {
+                    Models.init_requirement();
+                    let overlay = altair_md.card_overlay();
+                    // console.log(data);
+                    Models.custom_selectize(".printer-type-selector",{
+                        onInitialize:function () {
+                            for (let item of requirement.data.printer_types){
+                                item.label = item.name;
+                                this.addOption(item);
+                            }
+                            if ($scope.settings.pos_print.printer_type !== ""){
+                                this.setValue($scope.settings.pos_print.printer_type);
+                                $("[name='printer_value']").val($scope.settings.pos_print.printer_value);
+                            }
+                        },
+                        onChange:function (value) {
+                            $("[name='printer_value']").val("");
+                            let printer_info = Models.filter_in_array(requirement.data.printer_types,{value:value});
+                            let printer_value_element = $(".printer-value");
+                            if (printer_info){
+                                printer_value_element.removeClass("uk-hidden");
+                                printer_value_element.find("label").text(printer_info.placeholder);
+                                if (printer_info.value === "mobile_bluetooth"){
+                                    printer_value_element.addClass("uk-hidden");
+                                }
+                                else if(printer_info.value === $scope.settings.pos_print.printer_type){
+                                    $("[name='printer_value']").val($scope.settings.pos_print.printer_value);
+                                }
+                            }
+                            else{
                                 printer_value_element.addClass("uk-hidden");
                             }
-                            else if(printer_info.value === data.pos_print.printer_type){
-                                $("[name='printer_value']").val(data.pos_print.printer_value);
-                            }
+                            setTimeout(function() {
+                                // reinitialize uikit margin
+                                altair_uikit.reinitialize_grid_margin();
+                                Models.init_requirement();
+                            },290);
+                            overlay.rearrange();
                         }
-                        else{
-                            printer_value_element.addClass("uk-hidden");
-                        }
-                        setTimeout(function() {
-                            // reinitialize uikit margin
-                            altair_uikit.reinitialize_grid_margin();
-                            Models.init_requirement();
-                        },290);
-                        overlay.rearrange();
-                    }
+                    });
                 });
             });
         });
+
         /// update settings
         $scope.submit = function(event){
             let target_elem = $(event.target);

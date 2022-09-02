@@ -802,13 +802,14 @@ Models.$http = function($http,data,call_back,loading = true,request_url="request
                 if (loading){
                     Models.loading_off();
                 }
-                call_back(data,status);
+
                 if (validation){
                     Models.informer(data);
                     if (typeof data !== "object"){
                         Models.server_response(data);
                     }
                 }
+                call_back(data,status);
 
             },
             function(response) {

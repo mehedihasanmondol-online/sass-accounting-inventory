@@ -32,6 +32,7 @@
             <div class="uk-dropdown uk-dropdown-small">
                 <ul class="uk-nav js-uk-prevent">
                     <li><a class="allow-offline" href="profile/((basic_info.logged_user.member_id))">My profile</a></li>
+                    <li ng-if="basic_info.software_info.pos == 1"><a href="user-settings" >Settings</a></li>
                     <li><a class="allow-offline" href="logout">Logout</a></li>
                 </ul>
             </div>

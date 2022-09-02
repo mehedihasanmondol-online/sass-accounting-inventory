@@ -139,9 +139,9 @@ class PosOrder
                             }
 
                             $_REQUEST['value'] = $this->bank_id;
-                            $_REQUEST['type'] = 'software_payment_method';
+                            $_REQUEST['type'] = 'payment_method';
 
-                            $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request(true);
+                            $setting_update = (new SettingsByProfile($this->assistant->crud->connection))->update_from_request(true);
                             if (!$setting_update->status){
                                 $debugger->merge_issues_from_other($setting_update);
                             }

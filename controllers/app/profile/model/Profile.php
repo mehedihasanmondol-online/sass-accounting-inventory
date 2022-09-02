@@ -85,4 +85,5 @@ class ProfileDocumentSalePersonView {
 class ControllerSettingPropertyView{
     public $pos_layout_type = true;
     public $payment_method = true;
+    public $pos_print = true;
 }

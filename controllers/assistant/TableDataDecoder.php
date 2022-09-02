@@ -46,6 +46,7 @@ class TableDataDecoder
             "pos_print_notes",
             "about_page_attention",
             "pos_print_logo",
+            "pos_print",
             "offline",
             "balance_sheet_template",
             "cash_flow_template",
@@ -60,13 +61,13 @@ class TableDataDecoder
 
     }
 
-    function settings_merge($new_db_settings_result,$default_settings=array()){
+    function settings_merge($new_db_settings_result,$default_settings=array(),$user_settings=false){
         $array_action = new ArrayAction();
         $software_info = $default_settings;
 
         foreach ($default_settings as $key => $value){
             $filter_keys = array(
-                "type" => "software_".$key
+                "type" => !$user_settings ? "software_".$key : $key
             );
             $filter = $array_action->filter_in_array($new_db_settings_result,$filter_keys,false);
             if($filter){

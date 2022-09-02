@@ -41,6 +41,9 @@ class SettingView
     public $type = "settings.type";
     public $value = "settings.value";
     public $time = "settings.time";
+    public $user_id = "settings.user_id";
+    public $device = "settings.device";
+
 }
 class SettingPropertyView{
     public $title = true;
@@ -77,6 +80,10 @@ class DocumentSettingPropertyView{
 class PosSettingPropertyView{
     public $pos = true;
 }
+class PosPrintSettingPropertyView{
+    public $pos_print = true;
+}
+
 class EngagementSettingPropertyView{
     public $engagement = true;
 }

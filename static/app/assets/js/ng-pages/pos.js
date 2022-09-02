@@ -156,34 +156,6 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         };
 
                         $scope.contact_list_init();
-                        $scope.size_selectize_init = function(){
-                            $timeout(function () {
-                                Models.custom_selectize(".size-selectize",{
-                                    onInitialize:function () {
-                                        this.setValue($(this.$input).attr("data-default-value"),"silent");
-                                    },
-                                    onChange:function (value) {
-                                        if (value === ''){
-                                            Models.notify('Select a size');
-                                        }
-                                        else{
-                                            let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
-                                            let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
-                                            if (index !== -1){
-                                                let item = $scope.cart[index];
-                                                $scope.$applyAsync(function () {
-                                                    Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value);
-
-                                                });
-
-                                            }
-
-                                        }
-                                    }
-                                });
-                            });
-                        };
-                        
                         $scope.inventory_type_selectize_init = function(){
                             $timeout(function () {
                                 Models.custom_selectize(".inventory-type-selectize",{
@@ -201,6 +173,43 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 });
                             });
                         };
+                        $scope.size_selectize_init = function(){
+                            $timeout(function () {
+                                Models.custom_selectize(".size-selectize",{
+                                    onInitialize:function () {
+                                        this.setValue($(this.$input).attr("data-default-value"),"silent");
+                                    },
+                                    onChange:function (value) {
+                                        let instance = this;
+                                        if (value === ''){
+                                            Models.notify('Select a size');
+                                        }
+                                        else{
+                                            let inventory_type_selectize = Models.get_selectize_instance($(instance.$input).closest(".products-item").find(".inventory-type-selectize"));
+                                            let inventory_type_id = 0;
+                                            if (inventory_type_selectize){
+                                                inventory_type_id = inventory_type_selectize.getValue();
+                                            }
+                                            let branch_item_id = $(this.$input).closest('.products-item').attr("data-item-id");
+                                            let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);
+                                            if (index !== -1){
+                                                let item = $scope.cart[index];
+                                                $scope.$applyAsync(function () {
+                                                    if (!Models.add_to_cart($rootScope,$scope, branch_item_id,item.quantity,true,null,value,inventory_type_id)){
+                                                        instance.setValue(item.branch_item_size_id,'silent');
+                                                    }
+
+                                                });
+
+                                            }
+
+                                        }
+                                    }
+                                });
+                            });
+                        };
+                        
+
                         
 
                         $timeout(function () {

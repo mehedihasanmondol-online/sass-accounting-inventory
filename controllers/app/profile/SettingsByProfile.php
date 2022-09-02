@@ -6,134 +6,107 @@
  * Time: 9:30 PM
  */
 
-class SettingsByProfile
+class SettingsByProfile extends Setting
 {
-    public $model;
-    public $assistant;
-
     public $type = "";
     public $value = "";
     public $type_option = "controller";
 
     public $pos_layout_type = "grid";
     public $payment_method = "";
-
-    function __construct($connection=null)
-    {
-        $this->model = new System\Setting\Model\Setting();
-        $this->assistant = new CommonAssistant($connection);
-
-    }
-
-    function update_property(){
-        $default_setting = $this->get_setting();
-        return $this->property_updater($default_setting);
-    }
+    public $pos_print = array();
 
     function property_updater($default_setting){
         $query_labels = array();
         foreach ($default_setting as $key => $value){
-            $query_labels[] = "software_".$key;
+            $query_labels[] = $key;
         }
 
-        $sql = "where type_option = :type_option and user_id = :user_id and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
+        $sql = "where type_option = :type_option and user_id = :user_id and device = :device and type in(".$this->assistant->crud->sql_in_maker($query_labels).")";
         $sql_data = array(
             ":type_option" => "controller",
             ":user_id" => $this->assistant->client->logged_user_id(),
+            ":device" => $this->assistant->client->logged_user_device(),
         );
 
         $columns = $this->assistant->crud->columns_by_model(new System\Setting\Model\SettingView);
         $find = $this->assistant->crud->retriever("settings",$columns,$sql,$sql_data,true);
 
         $decoder = new TableDataDecoder();
-        $new_setting = $decoder->settings_merge($find,$default_setting);
+        $new_setting = $decoder->settings_merge($find,$default_setting,true);
         foreach ($new_setting as $key => $value){
             $this->$key = $value;
         }
         return true;
     }
+    public function update(){
 
-    function get_setting(){
-        return $this->assistant->crud->object_vars_by_model(new \App\Profile\Model\ControllerSettingPropertyView(),$this);
-    }
+        $array_action = new ArrayAction();
+        $data_decoder = new TableDataDecoder();
+        if(strlen($array_action->index_number_in_list($data_decoder->json_params,$this->type))){
+            $method_name = 'update_'.$this->type.'_property';
+            if (method_exists($this,$method_name)){
+                $this->$method_name();
+            }
 
-    public function form_data_validation(){
-        $debugger_instance = new Debugger();
-        $validation_instance = new DataValidator();
-        $rules = [
-            'type'                  => 'required',
-            'value'                 => 'required',
-        ];
-
-        $validation = $validation_instance->validate($rules);
-        if (!$validation->status){
-            $debugger_instance->messages = $validation->messages;
-        }
-        else{
-            $debugger_instance->status = 1;
+            $current_value = json_decode($this->value,true);
+            $type = $this->type;
+            $default_value = $this->$type;
+            $this->value = json_encode(array_merge($default_value,$current_value));
         }
 
-        return $debugger_instance;
+        $sql = "where type=:type and type_option=:type_option and user_id=:user_id and device=:device";
+        return $this->assistant->crud->modifier("settings",$sql,array(
+            'updates' => array(
+                "value" => $this->value,
+                "time" => $this->assistant->time->current_time_stamp(),
+            ),
+            "condition_data" => array(
+                ":type" => $this->type,
+                ":type_option" => $this->type_option,
+                ":user_id" => $this->user_id,
+                ":device" => $this->device,
+
+            )
+        ));
     }
 
-    public function form_data_collection(){
-        $this->type = $_REQUEST['type'] ?? $this->type;
-        $this->value = $_REQUEST['value'] ?? $this->value;
-        return true;
+
+    function update_property(){
+        $this->pos_print = array(
+            "printer_type" => "",
+            "printer_value" => "",
+            "paper_size" => 48,
+        );
+
+        return $this->property_updater($this->assistant->crud->object_vars_by_model(new \App\Profile\Model\ControllerSettingPropertyView(),$this));
     }
 
     public function settings_by_controller(){
         $debugger = new Debugger();
         $this->update_property();
-        $debugger->data = $this->get_setting();
+        $debugger->data = $this->assistant->crud->object_vars_by_model(new \App\Profile\Model\ControllerSettingPropertyView(),$this);
         $debugger->status = 1;
         return $debugger;
     }
 
-    public function update(){
-        $settings_instance = new Setting($this->assistant->crud->connection);
-        $settings_instance->update_properties($this->type,$this->type_option,$this->assistant->client->logged_user_id(),$this->assistant->client->logged_user_device());
-        $settings_instance->value = $this->value;
-        return $settings_instance->assign();
+    function update_pos_print_property(){
+        $this->pos_print = array(
+            "printer_type" => "",
+            "printer_value" => "",
+            "paper_size" => 48,
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new \System\Setting\Model\PosPrintSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
     }
 
-    public function update_from_request(){
-        $debugger_instance = new Debugger();
-        try{
-            //প্রথমে  validation করতে হবে। step 1
-            $validation_result = $this->form_data_validation();
-            if (!$validation_result->status){
-                $debugger_instance->merge_issues_from_other($validation_result);
-                return $debugger_instance;
-            }
-
-            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
-            $this->form_data_collection();
 
 
-            if ($debugger_instance->issue_found()){
-                return $debugger_instance;
-            }
 
-            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
-                $this->assistant->crud->connection = $transaction->connection;
-                $this->update();
-
-                if (!$debugger_instance->issue_found()){
-                    $debugger_instance->add_message('updated');
-                    $debugger_instance->status = 1;
-                    $transaction->status = 1;
-                }
-
-            },function ($transaction) use(&$debugger_instance){/// on error call back
-                $debugger_instance->add_error($transaction->error);
-            },$this->assistant->crud->connection);
-
-
-        }catch (Exception $exception){
-            $debugger_instance->add_error($exception->getMessage());
-        }
-
-        return $debugger_instance;
+    public function update_from_request($by_user=true){
+        return parent::update_from_request(true);
     }
+
+
 }

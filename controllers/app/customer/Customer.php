@@ -547,7 +547,10 @@ class Customer extends Profile
             $customer_id = "";
             $setting_instance = new Setting($this->assistant->crud->connection);
             $setting_instance->update_properties('software_default_customer','','','');
-            if ($setting_instance->value){
+            $customer_instance = new Customer($this->assistant->crud->connection);
+            $customer_instance->update_properties($setting_instance->value);
+
+            if ($customer_instance->assigned and $customer_instance->active != 2){
                 $customer_id = $setting_instance->value;
             }
             else{
@@ -556,7 +559,7 @@ class Customer extends Profile
                 $_REQUEST['contact_person'] = "Unknown";
                 $_REQUEST['second_contact'] = "Unknown";
                 $_REQUEST['active'] = 1;
-                $_REQUEST['mobile'] = "0158745745845874";
+                $_REQUEST['mobile'] = "013123456523";
 
                 new MysqlTransaction(function ($transaction) use(&$debugger,&$setting_instance,&$customer_id){
                     $customer_add = $this->add();

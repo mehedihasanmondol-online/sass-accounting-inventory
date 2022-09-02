@@ -28,6 +28,7 @@
             return (new Setting())->update_from_request()->conclusion();
         }
 
+
         function advance_payment_adjustment($document_id){
             return (new AdvancePaymentAdjustment())->payments_adjustment($document_id)->conclusion();
         }
