@@ -93,7 +93,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                     if(common_index === -1){
                         let image_file_available = this_form.find("[name='image']").length;
                         let checkbox_available = this_form.find("[type='checkbox']").length;
-                        if (form_type === 'pos_print_logo'){
+                        if (form_type === 'pos_print_view'){
                             other.form_name = this_form;
                             let logo_switch = 0;
                             let active = $("#pos_print_logo").prop("checked");
@@ -101,11 +101,24 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                                 logo_switch = 1;
                             }
 
+                            let notes = [];
+                            this_form.find("[name='notes[]']").each(function () {
+                                notes.push($(this).val());
+                            });
+
+                            let obj = {
+                                logo_switch:logo_switch,
+                                image:'',
+                                notes
+                            };
+
+                            let value = JSON.stringify(obj);
                             let data = {
                                 type: "software_"+form_type,
-                                value: logo_switch,
-                                before_image:$scope.software[form_type].image
+                                value: value,
+                                before_file:$scope.software[form_type].image
                             };
+
                             other.data = data;
                         }
                         else if (form_type === 'pos'){

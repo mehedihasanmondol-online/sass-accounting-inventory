@@ -47,6 +47,7 @@ class Setting
     public $external_storage = 1;
 
     public $service = array();
+    public $pos_print_view = array();
 
 
     public $file = "";
@@ -181,6 +182,17 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_pos_print_view_property(){
+        $this->pos_print_view = array(
+            "logo_switch" => 0,
+            "image" => "",
+            "notes" => array(),
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new \System\Setting\Model\PosPrintViewSettingPropertyView(),$this);
+
+        return $this->property_updater($default_setting);
+    }
+
     function update_customer_bulk_message_template_property(){
         $this->customer_bulk_message_templates = array(
             "welcome" => "Welcome",
@@ -214,6 +226,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\BranchSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\DocumentSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosPrintViewSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
@@ -327,13 +340,9 @@ class Setting
 
     public function save_images(){
         $debugger = new Debugger();
-        if ($this->type == "software_favicon" or $this->type == "software_logo"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
+        if ($this->type == "software_favicon"  or $this->type == "software_login_banner" or $this->type == "software_share_image" ) {
             $file_instance = new FileAction();
             $before_file = $_REQUEST['before_file'] ?? '';
-            if (!$before_file){
-                $debugger->add_error("Before file missing");
-            }
-
             //upload  image
             $upload__image = $file_instance->image_uploader("image",$this->type);
             if ($upload__image->status){
@@ -349,7 +358,27 @@ class Setting
             }
 
         }
+        elseif ($this->type == "software_pos_print_view") {
+            $file_instance = new FileAction();
+            $before_file = $_REQUEST['before_file'] ?? '';
 
+
+            //upload  image
+            $upload__image = $file_instance->image_uploader("image",$this->type);
+            if ($upload__image->status){
+                $upload_data = $upload__image->data;
+                $this->file = $upload_data['file_path'];
+            }
+            else{
+                $this->file = $before_file;
+            }
+
+            $decode_value = json_decode($this->value,true);
+            $decode_value['image'] = $this->file;
+            $this->value = json_encode($decode_value);
+            $this->file = '';
+
+        }
 
         if (!$debugger->issue_found()){
             $debugger->status = 1;

@@ -684,6 +684,81 @@
                 </div>
             </div>
         </div>
+
+        <!--- Pos print view -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Pos print view
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Pos print view
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="pos_print_view">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.pos_print_view.logo_switch == 1" checked data-switchery id="pos_print_logo" name="active" value="1">
+                                        <input type="checkbox" ng-if="software.pos_print_view.logo_switch == 0" data-switchery id="pos_print_logo" name="active" value="1">
+                                        <label for="pos_print_logo" class="inline-label">Switch</label>
+                                    </div>
+                                    <div class="uk-form-row uk-margin-top">
+                                        <input type="file" class="dropify-logo" name="image" accept="image/*" data-default-file="((software.pos_print_view.image))">
+                                    </div>
+
+                                    <hr class="md-hr">
+                                    <div class="uk-grid form_section" id="d_form_row"  ng-repeat="info in software.pos_print_view.notes">
+                                        <div class="uk-width-1-1">
+                                            <div class="uk-input-group">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Enter note</label>
+                                                        <input class="md-input" type="text" name="notes[]" value="((info))" >
+                                                    </div>
+                                                </div>
+                                                <span class="uk-input-group-addon">
+                                                    <span class="uk-input-group-addon">
+                                                        <a ng-if="$last" href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>
+                                                        <a ng-if="!$last" href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="uk-grid form_section" id="d_form_row"  ng-if="!software.pos_print_view.notes.length">
+                                        <div class="uk-width-1-1">
+                                            <div class="uk-input-group">
+                                                <div class="uk-grid" data-uk-grid-margin="">
+                                                    <div class="uk-width-medium-1-1">
+                                                        <label>Enter note</label>
+                                                        <input class="md-input" type="text" name="notes[]" value="" >
+                                                    </div>
+                                                </div>
+                                                <span class="uk-input-group-addon">
+                                                    <span class="uk-input-group-addon">
+                                                        <a href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
         <!--- Engagement -->
         <div>
             <div class="md-card md-card-hover md-card-overlay">
@@ -754,107 +829,7 @@
                 </div>
             </div>
         </div>
-        <!--- Pos print logo -->
-        <!--<div>-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Pos print logo-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Pos print logo-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                        <!--<form class="software-company-name" data-type="pos_print_logo">-->
-                            <!--<div class="uk-grid" data-uk-grid-margin>-->
-                                <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                    <!--<div class="uk-form-row">-->
-                                        <!--<input type="checkbox" ng-if="software.pos_print_logo.logo_switch == 1" checked data-switchery id="pos_print_logo" name="active" value="1">-->
-                                        <!--<input type="checkbox" ng-if="software.pos_print_logo.logo_switch == 0" data-switchery id="pos_print_logo" name="active" value="1">-->
-                                        <!--<label for="pos_print_logo" class="inline-label">Switch</label>-->
-                                    <!--</div>-->
-                                    <!--<div class="uk-form-row uk-margin-top">-->
-                                        <!--<input type="file" class="dropify-logo" name="image" accept="image/*" data-default-file="((software.pos_print_logo.image))">-->
-                                    <!--</div>-->
 
-                                    <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                                <!--</div>-->
-
-                            <!--</div>-->
-                        <!--</form>-->
-                    <!--</div>-->
-
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-        <!--- Pos print footer notes settings -->
-        <!--<div>-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Pos print footer notes-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--POS print notes-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                        <!--<form class="software-company-name" data-type="pos_print_notes">-->
-                            <!--<div class="uk-grid" data-uk-grid-margin>-->
-                                <!--<div class="uk-width-1-1">-->
-                                    <!--<div class="uk-grid form_section" id="d_form_row"  ng-repeat="info in software.pos_print_notes">-->
-                                        <!--<div class="uk-width-1-1">-->
-                                            <!--<div class="uk-input-group">-->
-                                                <!--<div class="uk-grid" data-uk-grid-margin="">-->
-                                                    <!--<div class="uk-width-medium-1-1">-->
-                                                        <!--<label>Enter note</label>-->
-                                                        <!--<input class="md-input" type="text" name="notes[]" value="((info))" >-->
-                                                    <!--</div>-->
-                                                <!--</div>-->
-                                                <!--<span class="uk-input-group-addon">-->
-                                                    <!--<span class="uk-input-group-addon">-->
-                                                        <!--<a ng-if="$last" href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>-->
-                                                        <!--<a ng-if="!$last" href="#" class="btnSectionRemove"><i class="material-icons md-24">&#xE872;</i></a>-->
-                                                    <!--</span>-->
-                                                <!--</span>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-                                    <!--<div class="uk-grid form_section" id="d_form_row"  ng-if="!software.pos_print_notes.length">-->
-                                        <!--<div class="uk-width-1-1">-->
-                                            <!--<div class="uk-input-group">-->
-                                                <!--<div class="uk-grid" data-uk-grid-margin="">-->
-                                                    <!--<div class="uk-width-medium-1-1">-->
-                                                        <!--<label>Enter note</label>-->
-                                                        <!--<input class="md-input" type="text" name="notes[]" value="" >-->
-                                                    <!--</div>-->
-                                                <!--</div>-->
-                                                <!--<span class="uk-input-group-addon">-->
-                                                    <!--<span class="uk-input-group-addon">-->
-                                                        <!--<a href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>-->
-                                                    <!--</span>-->
-                                                <!--</span>-->
-                                            <!--</div>-->
-                                        <!--</div>-->
-                                    <!--</div>-->
-
-                                <!--</div>-->
-
-
-                                <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                    <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                                <!--</div>-->
-                            <!--</div>-->
-                        <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
 
         <!--- Invoice settings -->
         <div>

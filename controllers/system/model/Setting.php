@@ -100,6 +100,10 @@ class DoctorAndPatientSettingPropertyView{
     public $doctor_and_patient = true;
 }
 
+class PosPrintViewSettingPropertyView{
+    public $pos_print_view = true;
+}
+
 class CustomerBulkMessageTemplateSettingPropertyView{
     public $customer_bulk_message_templates = true;
     public $customer_bulk_promotion_switches = true;

@@ -47,6 +47,7 @@ class TableDataDecoder
             "about_page_attention",
             "pos_print_logo",
             "pos_print",
+            "pos_print_view",
             "offline",
             "balance_sheet_template",
             "cash_flow_template",

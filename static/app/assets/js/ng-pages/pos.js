@@ -686,44 +686,39 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     });
 
 
-                                    /// temporary solution of pos print
-                                    var myWindow = window.open("default-pos-print.php?document_id="+response.data.document_id, "_blank", "width=400");
-                                    myWindow.print();
-                                    myWindow.addEventListener('afterprint',function () {
-                                        myWindow.close();
-                                    });
+                                    let pos_print = Models.software_setting_by_key("pos_print",$rootScope);
+                                    if (pos_print.printer_type !== ''){
+                                        let document_id = response.data.document_id;
+                                        let form_data = Models.form_data_maker("",{document_id:document_id});
+                                        if (Models.connection){
+                                            Models.$http($http,form_data,function (data) {
+                                                let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
+                                                if (typeof data == "object"){
+                                                    Models.informer(data);
+                                                }
+                                                else{
+                                                    if (print_setting.printer_type === "mobile_bluetooth"){
+                                                        window.location.href = data;
+                                                    }
+                                                    else{
+                                                        Models.server_response(data);
+                                                    }
+                                                }
+                                            },true,"pos-print",false);
+                                        }
+                                        else{
+                                            Models.notify("Done and connection required for pos print");
+                                        }
 
-                                    let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
-                                    // if (pos_print_active){
-                                    //     let document_id = response.data.document_id;
-                                    //     let form_data = Models.form_data_maker("",{document_id:document_id});
-                                    //     if (Models.connection){
-                                    //         Models.$http($http,form_data,function (data) {
-                                    //             let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
-                                    //             if (typeof data == "object"){
-                                    //                 Models.informer(data);
-                                    //             }
-                                    //             else{
-                                    //                 if(print_setting){
-                                    //                     if (print_setting.printer_type === "mobile_bluetooth"){
-                                    //                         window.location.href = data;
-                                    //                     }
-                                    //                     else{
-                                    //                         Models.server_response(data);
-                                    //                     }
-                                    //
-                                    //                 }
-                                    //                 else{
-                                    //                     Models.notify("Pos print setting not found");
-                                    //                 }
-                                    //             }
-                                    //         },true,"pos-print",false);
-                                    //     }
-                                    //     else{
-                                    //         Models.notify("Done and connection required for pos print");
-                                    //     }
-                                    //
-                                    // }
+                                    }
+                                    else{
+                                        /// temporary solution of pos print
+                                        var myWindow = window.open("default-pos-print.php?document_id="+response.data.document_id, "_blank", "width=400");
+                                        myWindow.print();
+                                        myWindow.addEventListener('afterprint',function () {
+                                            myWindow.close();
+                                        });
+                                    }
                                 }
                                 else{
                                     $(".pos-payment-button").text("Failed");
