@@ -675,7 +675,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     $scope.sales_rows.unshift(response.data);
 
                                     /// update stock by last stock updates from response data
-                                    Models.update_stocks($rootScope,response.stock_updates);
+                                    // Models.update_stocks($rootScope,response.stock_updates);
 
                                     // $rootScope.bag_switch();
                                     $(".procceed-buttons").each(function () {
@@ -686,29 +686,37 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     });
 
 
-                                    let pos_print = Models.software_setting_by_key("pos_print",$rootScope);
-                                    if (pos_print.printer_type !== ''){
-                                        let document_id = response.data.document_id;
-                                        let form_data = Models.form_data_maker("",{document_id:document_id});
-                                        if (Models.connection){
-                                            Models.$http($http,form_data,function (data) {
-                                                let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
-                                                if (typeof data == "object"){
-                                                    Models.informer(data);
-                                                }
-                                                else{
-                                                    if (print_setting.printer_type === "mobile_bluetooth"){
-                                                        window.location.href = data;
+                                    let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
+                                    if (print_setting.printer_type !== ''){
+
+                                        Models.request_sender($http,"get","get_pos_print_data",function (response) {
+                                            if (response.status){
+                                                Models.$http($http,
+                                                    Models.form_data_maker("",
+                                                    {
+                                                        order_info:JSON.stringify(response.data.order_info),
+                                                        branch_info:JSON.stringify(response.data.branch_info),
+                                                        settings:JSON.stringify(response.data.settings),
+                                                        user_settings:JSON.stringify(response.data.user_settings),
+                                                    }),function (response) {
+
+                                                    if (typeof response == "object"){
+                                                        Models.informer(data);
                                                     }
                                                     else{
-                                                        Models.server_response(data);
+                                                        if (print_setting.printer_type === "mobile_bluetooth"){
+                                                            window.location.href = response;
+                                                        }
+                                                        else{
+                                                            Models.server_response(response);
+                                                        }
                                                     }
-                                                }
-                                            },true,"pos-print",false);
-                                        }
-                                        else{
-                                            Models.notify("Done and connection required for pos print");
-                                        }
+
+                                                },true,'http://127.0.0.1:5253/pos-print.php',false)
+                                                // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
+                                            }
+                                        },["'"+response.data.document_id+"'"]);
+
 
                                     }
                                     else{

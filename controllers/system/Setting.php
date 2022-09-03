@@ -364,7 +364,7 @@ class Setting
 
 
             //upload  image
-            $upload__image = $file_instance->image_uploader("image",$this->type);
+            $upload__image = $file_instance->image_uploader("image",$this->type,'',false);
             if ($upload__image->status){
                 $upload_data = $upload__image->data;
                 $this->file = $upload_data['file_path'];

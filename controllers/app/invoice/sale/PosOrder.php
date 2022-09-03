@@ -170,4 +170,29 @@ class PosOrder
 
         return $debugger;
     }
+
+    public function get_print_data($document_id){
+        $debugger = new Debugger();
+
+        $debugger->data['order_info'] = (new Sale($this->assistant->crud->connection))->get_sale_document($document_id);
+
+        $branch_instance = new Branch();
+        $branch_instance->update_properties($debugger->data['order_info']['branch_id']);
+        $debugger->data['branch_info'] = $branch_instance->get_branch();
+
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_property();
+        $settings->update_pos_print_view_property();
+        $debugger->data['settings'] = $settings->get_all_setting();
+
+        $user_settings = new SettingsByProfile($this->assistant->crud->connection);
+        $user_settings->update_property();
+
+        $debugger->data['user_settings'] = $user_settings->settings_by_controller()->data;
+        $debugger->status = 1;
+
+        return $debugger;
+    }
+
+
 }

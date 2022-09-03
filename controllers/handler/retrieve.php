@@ -1287,6 +1287,7 @@
             return $debugger->conclusion();
         }
 
+
         function get_stock_account(){
             $debugger = new Debugger();
             $debugger->data = (new AccountsMask())->get_stock_account();
@@ -1326,6 +1327,11 @@
             $debugger->data['printer_types'] = (new PosPrinter())->printer_types;
             $debugger->status = 1;
             return $debugger->conclusion();
+        }
+
+
+        function get_pos_print_data($document_id){
+            return (new PosOrder())->get_print_data($document_id)->conclusion();
         }
 
 
