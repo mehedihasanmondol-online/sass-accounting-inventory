@@ -57,18 +57,13 @@ Models.add_to_cart = function ($rootScope,$scope, branch_item_id, amount = 1,rep
             info_of_product = Models.custom_filter($scope.cart,"branch_item_id",branch_item_id);
         }
 
+
         if(info_of_product !== undefined){
 
             let stock = Models.stock_checker($rootScope,info_of_product,stock_ids,null,[],message_show);
 
             if (new_amount > stock){
-                return false;
-
-                // new_amount = Number(stock);
-                $(".cart-item[data-id='"+branch_item_id+"']").find(".quantity-manager .quantity").val(new_amount);
-            }
-            else{
-                stock = stock - new_amount;
+                new_amount = stock;
             }
 
             let index = Models.index_number($scope.cart,"branch_item_id",branch_item_id);

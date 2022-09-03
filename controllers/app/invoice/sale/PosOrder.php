@@ -135,7 +135,7 @@ class PosOrder
                                 $debugger->merge_issues_from_other($delivery);
                             }
                             else{
-                                $delivery->add_property('stock_updates',$delivery->stock_updates);
+                                $debugger->add_property('stock_updates',$delivery->stock_updates);
                             }
 
                             $_REQUEST['value'] = $this->bank_id;

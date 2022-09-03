@@ -675,7 +675,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     $scope.sales_rows.unshift(response.data);
 
                                     /// update stock by last stock updates from response data
-                                    // Models.update_stocks($rootScope,response.stock_updates);
+                                    Models.update_stocks($rootScope,response.stock_updates,$scope.rows);
 
                                     // $rootScope.bag_switch();
                                     $(".procceed-buttons").each(function () {

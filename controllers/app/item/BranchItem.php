@@ -229,7 +229,7 @@ class BranchItem
                 "branch_item_id" => $branch_item_id
             ),true);
 
-            $filtered_data[$index]['combines_stocks'] = $array_instance->query_in_array($items_combined_stocks,array(
+            $filtered_data[$index]['combined_stocks'] = $array_instance->query_in_array($items_combined_stocks,array(
                 "branch_item_id" => $branch_item_id
             ),true);
 
@@ -446,7 +446,7 @@ class BranchItem
                 "branch_item_id" => $branch_item_id
             ),true);
 
-            $data[$index]['combines_stocks'] = $array_instance->query_in_array($items_combined_stocks,array(
+            $data[$index]['combined_stocks'] = $array_instance->query_in_array($items_combined_stocks,array(
                 "branch_item_id" => $branch_item_id
             ),true);
 
