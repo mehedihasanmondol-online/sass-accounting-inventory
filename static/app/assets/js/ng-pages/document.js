@@ -7,6 +7,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
         "static/app/assets/js/pages/page_documents.js",
         "static/app/assets/js/ng-functions/document.js",
         "static/app/assets/js/ng-functions/item.js",
+        "static/app/assets/js/ng-functions/pos.js",
     ],function () {
         Models.dropify_resource(function () {
             Models.handlebars_resource(function () {
@@ -2434,31 +2435,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 /// document pos print
                                 $("#page_content").on("click",".pos-print",function () {
-                                    let document_id = $(this).attr("data-id");
-                                    let pos_print_active = Models.software_setting_by_key("pos",$rootScope);
-                                    if (pos_print_active){
-                                        let form_data = Models.form_data_maker("",{document_id:document_id});
-                                        Models.$http($http,form_data,function (data) {
-                                            let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
-                                            if (typeof data == "object"){
-                                                Models.informer(data);
-                                            }
-                                            else{
-                                                if(print_setting){
-                                                    if (print_setting.printer_type === "mobile_bluetooth"){
-                                                        window.location.href = data;
-                                                    }
-                                                    else{
-                                                        Models.server_response(data);
-                                                    }
-
-                                                }
-                                                else{
-                                                    Models.notify("Pos print setting not found");
-                                                }
-                                            }
-                                        },true,"pos-print",false);
-                                    }
+                                    Models.pos_print($http,$(this).attr("data-id"),$scope.root);
 
                                 });
 

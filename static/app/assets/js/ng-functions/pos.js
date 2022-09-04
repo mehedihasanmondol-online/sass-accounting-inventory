@@ -444,3 +444,47 @@ Models.sales_request_data_load = function ($http, $scope, $rootScope, $timeout,c
     }
 
 };
+
+
+Models.pos_print = function ($http,document_id,$rootScope) {
+    let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
+    if (print_setting.printer_type !== ''){
+        Models.request_sender($http,"get","get_pos_print_data",function (response) {
+            if (response.status){
+                Models.$http($http,
+                    Models.form_data_maker("",
+                        {
+                            order_info:JSON.stringify(response.data.order_info),
+                            branch_info:JSON.stringify(response.data.branch_info),
+                            settings:JSON.stringify(response.data.settings),
+                            user_settings:JSON.stringify(response.data.user_settings),
+                        }),function (response) {
+
+                            if (typeof response == "object"){
+                                Models.informer(data);
+                            }
+                            else{
+                                if (print_setting.printer_type === "mobile_bluetooth"){
+                                    window.location.href = response;
+                                }
+                                else{
+                                    Models.server_response(response);
+                                }
+                            }
+
+                        },true,'http://127.0.0.1:5253/pos-print.php',false)
+                    // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
+            }
+        },["'"+document_id+"'"]);
+
+
+    }
+    else{
+        /// temporary solution of pos print
+        var myWindow = window.open("default-pos-print.php?document_id="+response.data.document_id, "_blank", "width=400");
+        myWindow.print();
+        myWindow.addEventListener('afterprint',function () {
+            myWindow.close();
+        });
+    }
+};

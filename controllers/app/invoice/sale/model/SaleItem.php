@@ -110,6 +110,7 @@ class SaleItemDocumentView extends SaleItem {
         $this->flat_vat = "invoice_sale_items.flat_vat";
         $this->grand_line_total = "invoice_sale_items.grand_line_total";
         $this->bonus_quantity = "invoice_sale_items.bonus_quantity";
+        $this->bonus_amount = "invoice_sale_items.bonus_amount";
         $this->return_quantity = "invoice_sale_items.return_quantity";
         $this->changed_quantity = "invoice_sale_items.changed_quantity";
         $this->canceled_quantity = "invoice_sale_items.canceled_quantity";
