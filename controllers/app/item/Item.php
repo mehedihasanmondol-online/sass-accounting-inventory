@@ -215,6 +215,7 @@ class Item
                     $rule_of_bonus = $item_bonus_rules[0];
                 }
             }
+
             if ($rule_of_bonus){
                 $result['bonus_id'] = $rule_of_bonus['id'];
 
@@ -261,7 +262,7 @@ class Item
         $this->promotion_start_hour = $this->assistant->time->text_date_time("H:i",$this->promotion_start_time);
 
         $this->promotion_end_date = $this->assistant->time->text_date_time("Y-m-d",$this->promotion_end_time);
-        $this->promotion_end_hour = $this->assistant->time->text_date_time("H:i",$this->promotion_start_time);
+        $this->promotion_end_hour = $this->assistant->time->text_date_time("H:i",$this->promotion_end_time);
 
         /// promotion rules
         $this->promotion_rules = $promotion_rule_instance->get_promotion_rules($this->item_id);

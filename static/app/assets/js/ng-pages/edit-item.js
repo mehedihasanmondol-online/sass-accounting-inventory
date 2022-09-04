@@ -281,6 +281,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                     });
                                                 })
                                             }
+                                            console.log(bonus_rules)
                                             let multiple_data_list = [];
                                             for (let item of bonus_rules){
                                                 for(let key in item){
@@ -327,31 +328,32 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                     let before_rules = $scope.item.promotion_rules;
                                     $scope.last_manual_id = 1;
+
                                     $('[data-name="manual"]').attr("data-last-id",$scope.last_manual_id);
+                                    $scope.total_rule = 0;
+                                    if ($scope.item.promotion_category === 'manual'){
+                                        $scope.total_rule = $scope.item.promotion_rules.length;
+                                    }
                                     $scope.manual_rules_initiate = function(){
-                                        if (before_rules.length){
+                                        let wraper = $("[data-dynamic-fields]");
+                                        let template = $("#field_template_modal").html() || '';
+                                        let i = 0;
+                                        for (let rule of ($scope.item.promotion_category === 'manual' ? $scope.item.promotion_rules : [])){
+                                            Object.assign(rule,{
+                                                index:i,
+                                                delete_button:$scope.total_rule - 1 !== i,
+                                            });
 
-                                            let template = $(".bonus-rules-template").html();
-                                            if (template !== undefined){
-                                                let output = Models.compiler(template,before_rules);
-                                                $(".promotion #promotion_form li:nth-of-type(2)").html(output);
-                                                Models.init_requirement();
-                                                altair_uikit.reinitialize_grid_margin();
-                                                altair_forms.dynamic_fields_2(function (last_item) {
-                                                    let next_id = $scope.last_manual_id + 1;
-                                                    $scope.$apply(function () {
-                                                        $scope.last_manual_id = next_id;
-                                                    });
-                                                    let single_rule_template = $(".single-rule-template").html();
-                                                    if (single_rule_template !== undefined){
-                                                        let output = Models.compiler(single_rule_template,{id:next_id});
-                                                        last_item.html(output);
-                                                        Models.init_requirement();
-                                                    }
-
-                                                });
-                                            }
+                                            let output = Models.compiler(template,rule);
+                                            wraper.append(output);
+                                            i++;
                                         }
+                                        wraper.attr('dynamic-fields-counter',i);
+
+                                        altair_forms.dynamic_fields($(".manual-rules"),null,$scope.total_rule,function (element) {
+                                            altair_uikit.reinitialize_grid_margin();
+                                            Models.init_requirement();
+                                        });
 
                                     };
                                     $("#promotion_tabs").on("change.uk.tab",function (event,active) {
@@ -369,9 +371,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             ratio_tab.find("#"+default_check_id).iCheck("check");
 
                                         }
-                                        else if(tab_name === "manual" && $scope.item.promotion_category === "manual"){
-                                            $scope.manual_rules_initiate();
-                                        }
+
                                     });
 
 
@@ -381,7 +381,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
                                     if (Number($scope.item.promotion_category === "manual")){
                                         $(".promotion #promotion_tabs li:nth-of-type(2)").click();
-                                        $scope.manual_rules_initiate();
+
                                     }
                                     else{
                                         if (before_rules.length){
@@ -399,6 +399,8 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                             Models.init_requirement();
                                         }
                                     }
+
+                                    $scope.manual_rules_initiate();
 
 
                                     Models.item_unit_manager($http,$scope,{

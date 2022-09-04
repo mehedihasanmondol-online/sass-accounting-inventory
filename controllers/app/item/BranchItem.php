@@ -680,23 +680,26 @@ class BranchItem
             if ($debugger->data[$index]['promotion_start_time'] <= $current_time and $debugger->data[$index]['promotion_end_time'] >= $current_time ){
                 $debugger->data[$index]['promotion_status'] = 1;
             }
+
             $debugger->data[$index]['bonus_rules'] = array();
             $debugger->data[$index]['bonus_amount'] = 0;
             $debugger->data[$index]['bonus_price'] = 0;
             $debugger->data[$index]['bonus_quantity'] = 0;
+            $debugger->data[$index]['bonus_quantity'] = 0;
 
             if ($debugger->data[$index]['promotion_status']){
+                $debugger->data[$index]['bonus_rules'] = $array_instance->aasort_by_order($array_instance->query_in_array($promotion_rules,array("item_id" => $item_id),true),"sale_quantity","desc");
+
                 $bonus_calculation = $item_instance->item_bonus_calculation(array_merge($debugger->data[$index],array(
-                    "flat_quantity" => 1,
+                    "flat_quantity" => $this->assistant->number->amount($debugger->data[$index]['bonus_rules'][0]['sale_quantity']),
                     "flat_rate" => $debugger->data[$index]['selling_price'],
                     "rate" => $debugger->data[$index]['selling_price']
                 )),$promotion_rules);
 
                 $debugger->data[$index]['bonus_quantity'] = $bonus_calculation['bonus_quantity'];
                 $debugger->data[$index]['bonus_amount'] = $bonus_calculation['bonus_amount'];
-                $debugger->data[$index]['bonus_rules'] = $array_instance->query_in_array($promotion_rules,array("item_id" => $item_id),true);
                 if ($bonus_calculation['bonus_amount'] and !$bonus_calculation['bonus_quantity']){
-                    $get_data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] - $bonus_calculation['bonus_amount'];
+                    $debugger->data[$index]['bonus_price'] = $debugger->data[$index]['selling_price'] - $bonus_calculation['bonus_amount'];
                 }
             }
 

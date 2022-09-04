@@ -57,27 +57,29 @@
                                             ((item.name))
 
 
-                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0">
+                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0 && item.promotion_category == 'ratio'">
                                                 <span  class="uk-text-muted ">Price: <del>((item.selling_price)) ((currency))</del></span>
                                                 <span class="uk-display-block ">
-                                                    Price: ((item.bonus_price)) ((currency)) ( ((item.branch_item_size_id | item_size : item.sizes)) )
+                                                    Price: ((item.bonus_price)) ((currency))
                                                 </span>
-                                                <span ng-if="size_switch" class="uk-display-block ">
-                                                    Size: ((item.branch_item_size_id | item_size : item.sizes))
-                                                </span>
-
                                             </div>
+                                            <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price > 0 && item.promotion_category == 'manual'">
+                                                Price:((item.selling_price)) ((currency))
+                                            </div>
+
                                             <div class="sub-heading uk-text-muted uk-text-small" ng-if="item.bonus_price <= 0">
                                                 Price:((item.selling_price)) ((currency))
-                                                <span ng-if="size_switch" class="uk-display-block ">
-                                                    Size: ((item.branch_item_size_id | item_size : item.sizes))
-                                                </span>
                                             </div>
+                                            <span ng-if="size_switch" class="uk-display-block uk-text-muted uk-text-small">
+                                                Size: ((item.branch_item_size_id | item_size : item.sizes))
+                                            </span>
+
 
                                         </span>
                                     </td>
                                     <td class="" >
                                         <span class="cart-line-total">((item.selling_price * item.quantity)) ((currency))</span>
+                                        <span class="uk-margin-top uk-display-block" ng-if="item.bonus_amount > 0 && item.bonus_quantity <= 0" data-uk-tooltip="" title="Bonus amount">-((item.bonus_amount)) ((currency))</span>
                                     </td>
                                     <td>
                                         <div class="quantity-manager uk-text-center">
