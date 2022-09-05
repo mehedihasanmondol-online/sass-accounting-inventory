@@ -2054,20 +2054,20 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
         }
 
-        
+
+
         let vat_settings = Models.software_setting_by_key('invoice_optional_inputs',$scope.root);
         if (vat_settings.vat == 1 && vat_settings.vat_type === 'invoice'){
-            total_vat = $(".add-document").find("[name='vat']").val();
+            total_vat = $(".add-document").find("[name='vat']").val() || 0;
             total_vat = Number(total_vat);
             let vat_type = $(".vat-type .uk-active").attr("data-type");
-            
+
             if (vat_type === "percent"){
                 total_vat = (actual_total_price * total_vat) / 100;
             }
 
 
         }
-        
 
         // grand total
         grand_total = (actual_total_price + total_labor_cost + total_transport_cost + total_vat + service_total) - total_commission - total_bonus_amount;
