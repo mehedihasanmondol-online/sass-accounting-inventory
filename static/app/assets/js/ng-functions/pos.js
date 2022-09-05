@@ -482,7 +482,7 @@ Models.pos_print = function ($http,document_id,$rootScope) {
     }
     else{
         /// temporary solution of pos print
-        var myWindow = window.open("default-pos-print.php?document_id="+response.data.document_id, "_blank", "width=400");
+        var myWindow = window.open("default-pos-print.php?document_id="+document_id, "_blank", "width=400");
         myWindow.print();
         myWindow.addEventListener('afterprint',function () {
             myWindow.close();
