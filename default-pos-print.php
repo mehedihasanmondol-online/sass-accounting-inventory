@@ -117,7 +117,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <td>
                 <?php
                 echo $item['name'];
-                if (!$setting_instance->item_additional_fields['size']) {
+                if ($setting_instance->item_additional_fields['size']) {
                     echo " - " . $item['size'];
                 }
                 ?>
