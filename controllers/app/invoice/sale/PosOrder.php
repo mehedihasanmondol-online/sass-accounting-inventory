@@ -183,6 +183,7 @@ class PosOrder
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
         $settings->update_pos_print_view_property();
+        $settings->update_item_additional_fields_property();
         $debugger->data['settings'] = $settings->get_all_setting();
 
         $user_settings = new SettingsByProfile($this->assistant->crud->connection);

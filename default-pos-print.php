@@ -120,6 +120,10 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
                 if ($setting_instance->item_additional_fields['size']) {
                     echo " - " . $item['size'];
                 }
+                if ($setting_instance->item_additional_fields['inventory_type']) {
+                    echo " - " . $item['inventory_type'];
+                }
+
                 ?>
 
             </td>
@@ -153,20 +157,31 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <th>:</th>
             <th class="text-right"><?php echo $document['actual_total_price']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
-        <?php if ($document['total_vat']){ ?>
+        <?php if ($document['total_vat'] > 0){ ?>
         <tr>
             <th >Vat</th>
             <th>:</th>
             <th class="text-right"><?php echo $document['total_vat']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
         <?php } ?>
-        <?php if ($document['flat_discount']){ ?>
+
+        <?php if ($document['flat_discount'] > 0){ ?>
+            <tr>
+                <th>Discount</th>
+                <th>:</th>
+                <th class="text-right"><?php echo $document['flat_discount']; ?> <?php echo $software_info['currency']; ?></th>
+            </tr>
+        <?php } ?>
+
+        <?php if ($document['bonus_total'] > 0){ ?>
         <tr>
-            <th>Discount</th>
+            <th >Promotional discount</th>
             <th>:</th>
-            <th class="text-right"><?php echo $document['flat_discount']; ?> <?php echo $software_info['currency']; ?></th>
+            <th class="text-right"><?php echo $document['bonus_total']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
         <?php } ?>
+
+
         <tr>
             <th>Net payable amount</th>
             <th>:</th>
@@ -174,6 +189,58 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
         </tr>
 
     </table>
+
+    <?php
+        $item_discounts = (new ArrayAction())->query_in_array($document['items'],array(
+            "bonus_amount" => 0
+        ),true,'>');
+
+        if ($item_discounts){
+
+    ?>
+
+    <p class="uk-text-center pos-border-heading">
+        <span>::Item discounts::</span>
+    </p>
+    <table width="100%">
+        <tr class="uk-text-left">
+            <th>Sl</th>
+            <th>Item</th>
+            <th class="text-right">Price</th>
+
+        </tr>
+        <?php foreach ($item_discounts as $index => $item){?>
+        <tr class="uk-text-left">
+            <td><?php echo $index + 1; ?></td>
+            <td>
+                <?php
+                echo $item['name'];
+                if ($setting_instance->item_additional_fields['size']) {
+                    echo " - " . $item['size'];
+                }
+                if ($setting_instance->item_additional_fields['inventory_type']) {
+                    echo " - " . $item['inventory_type'];
+                }
+
+                echo ($item['bonus_quantity'] > 0 ? ' (free) ' : '(save)');
+
+                ?>
+            </td>
+            <td class="text-right">
+                <?php
+                    echo $item['bonus_quantity'] > 0 ? $item['bonus_quantity'].' '.$item['unit_name'] : $item['bonus_amount'].' '.$setting_instance->currency;
+                ?>
+            </td>
+
+        </tr>
+        <?php } ?>
+
+
+
+    </table>
+    <?php } ?>
+
+
 
     <?php } else{?>
     <h1>Document not found!</h1>
