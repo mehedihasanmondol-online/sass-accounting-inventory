@@ -715,7 +715,6 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     });
 
                                     $("[name='cash_given']").val('');
-                                    $('.payment-method-names').text('');
 
                                     Models.pos_print($http,response.data.document_id,$rootScope);
                                 }
