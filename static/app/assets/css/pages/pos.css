@@ -1,3 +1,53 @@
 .md-card-list-wrapper .md-card-list .products-item .md-card-list-item-subject {
     overflow: initial !important;
 }
+.cart-delete-button {
+    position: absolute;
+    left: 5px;
+    top: 15px;
+}
+.uk-table.cart-table tbody tr.cart-item:hover {
+    background: #c1f9f4;
+}
+
+.uk-table.cart-table tbody tr:hover .md-icon {
+    background: white !important;
+}
+
+.uk-table.cart-table tbody tr:hover .cart-delete-button {
+    visibility: visible !important;
+}
+
+
+.cart-delete-button .md-icon {
+    transition: none !important;
+}
+
+.payment-method-names {
+    margin: 0;
+    padding-left: 15px;
+}
+.payment-method-names {
+    margin: 0;
+    padding-left: 15px;
+    border-top: 1px solid #d7e1ea;
+    padding-top: 5px;
+}
+.cash-given-custom-field {
+    max-width: 100%;
+    padding: 7px 4px;
+    border: 1px solid #91ccc1;
+    border-color: rgba(0,0,0,.12);
+    font: 400 15px/18px Roboto,sans-serif;
+}
+
+#top_bar.pos-bar {
+    height: 65px;
+}
+
+.md-top-bar-actions-left .payment-method-names {
+    margin: 0;
+    padding-top: 5px;
+    padding-left: 0px;
+    border: none;
+}

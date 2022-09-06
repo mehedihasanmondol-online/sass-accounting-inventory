@@ -50,6 +50,25 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                     else{
                                         instance.setValue($scope.user_settings.payment_method);
                                     }
+                                },
+                                onChange:function (value,instance) {
+                                    $('.payment-method-names').text('');
+
+                                    let payment_form = $(instance.$input).closest(".payment-form");
+                                    let methods = [];
+                                    payment_form.find("select.payment-method-selectize").each(function () {
+                                        let instance = Models.get_selectize_instance(this);
+                                        let options = Models.get_list_from_selectize(instance);
+                                        let option = Models.filter_in_array(options,{
+                                            value:instance.getValue()
+                                        });
+                                        if (option){
+                                            methods.push(option.name);
+                                        }
+                                    });
+
+                                    $('.payment-method-names').text(methods.join(", "));
+
                                 }
                             });
 
@@ -350,13 +369,13 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         $scope.total_amount = 0;
                         $scope.total_item = 0;
+                        $scope.change_amount = 0;
                         $scope.calculate = function(){
-                            let cart_items = $scope.cart;
-                            let calculation = Models.invoice_bill_calculation($scope,true,cart_items);
+                            let calculation = Models.invoice_bill_calculation($scope,true,$scope.cart);
                             let calculate_data = calculation.calculation();
                             $scope.grand_total = calculate_data.grand_total;
                             $scope.actual_total_price = calculate_data.actual_total_price;
-                            $scope.total_item = cart_items.length;
+                            $scope.total_item = $scope.cart.length;
                             $scope.net_payable_amount = calculate_data.net_payable_amount;
                             $scope.round_amount = calculate_data.round_amount;
                             $scope.total_vat = calculate_data.total_vat;
@@ -366,11 +385,14 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             // $('.odometer').html($scope.total_amount);
 
 
-                            Models.init_requirement();
-                            if (!cart_items.length){
-                                Models.cart_size();
+                            if ($scope.cart.length){
+                                $scope.change_calculation();
                             }
 
+                            Models.init_requirement();
+                            if (!$scope.cart.length){
+                                Models.cart_size();
+                            }
 
 
                         };
@@ -513,6 +535,13 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             }
                         };
 
+                        $scope.change_calculation = function(event){
+                            if (event !== undefined){
+                                $scope.change_amount = Number($(event.target).val()) - $scope.net_payable_amount;
+
+                            }
+
+                        };
 
 
                         //
@@ -685,6 +714,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                         }
                                     });
 
+                                    $("[name='cash_given']").val('');
+                                    $('.payment-method-names').text('');
 
                                     Models.pos_print($http,response.data.document_id,$rootScope);
                                 }

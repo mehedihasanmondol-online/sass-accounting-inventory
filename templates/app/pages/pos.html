@@ -21,9 +21,21 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="uk-display-inline-block uk-margin-right ((cart.length | if : '' : '' : 'uk-hidden'))" style="width: 90px;vertical-align: top">
+                            <input type="tel" class="cash-given-custom-field" placeholder="Cash given" name="cash_given" data-ng-keyup="change_calculation($event)">
+                        </div>
+                        <div class="uk-display-inline-block uk-margin-right uk-text-muted uk-text-small " style="width: 100px">
+                            <span ng-if="change_amount > 0">Change <br> ((change_amount)) ((currency))</span>
+
+                        </div>
+
+
                         <div class="procceed-buttons uk-margin-left uk-display-inline-block " ng-if="cart.length">
                             <i data-uk-tooltip="" title="Clear cart" href="#" class="material-icons md-icon clear-button" data-ng-click="clear_cart()">clear_all</i>
                         </div>
+
+                        <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))" ></p>
+
                     </div>
                     <div class="md-top-bar-actions-right">
                         <a class="allow-offline" href="pos/grid" ng-if="layout_type == 'list' " data-uk-tooltip="" title="Layout style"><i class="md-icon material-icons">grid_on</i> </a>

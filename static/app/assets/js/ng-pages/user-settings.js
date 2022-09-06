@@ -3,7 +3,6 @@ app.register.controller("user_settings",['$scope','$http','$rootScope','service'
         Models.request_sender($http,"get","user_settings_requirement",function (requirement) {
             Models.request_sender($http,"get","settings_by_controller",function (response) {
                 $scope.settings = response.data;
-                console.log(response)
                 $timeout(function () {
                     Models.init_requirement();
                     let overlay = altair_md.card_overlay();

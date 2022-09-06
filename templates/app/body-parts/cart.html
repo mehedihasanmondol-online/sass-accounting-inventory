@@ -33,26 +33,29 @@
             <div class="  pos-content">
                 <div class="uk-grid" data-uk-grid-margin>
                     <div class="uk-width-1-1">
-                        <table class="uk-table uk-margin-bottom-remove heading-table">
-                            <thead>
-                            <tr>
-                                <th>Item Name</th>
-                                <th>Price</th>
-                                <th>Qnt</th>
-                                <th></th>
-                            </tr>
-                            </thead>
-                        </table>
-
                         <!-- hidden content for cart element manage -->
 
                         <div class="uk-overflow-container">
-                            <div class="cart-message"></div>
+
                             <table class="uk-table cart-table">
+                                <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Price</th>
+                                    <th>Qnt</th>
+                                </tr>
+                                </thead>
                                 <tbody>
+                                <tr ng-if="!cart.length">
+                                    <td colspan="3">
+                                        <div class="cart-message uk-text-center" ><h1>Cart empty</h1></div>
+                                    </td>
+                                </tr>
                                 <tr class="cart-item" ng-repeat="item in cart" data-id="((item.branch_item_id))">
-                                    <td class="">
+                                    <td class="uk-position-relative">
                                         <img class="img_thumb" ng-src="((item.image))" alt="">
+                                        <a href="#" class="cart-delete-button " style="visibility: hidden" ng-click="delete_cart_item($index, ((item.branch_item_id)) )"><i class="material-icons md-icon" style="color:md-color-cyan-700">close</i></a>
+
                                         <span  data-uk-tooltip="{pos:'top'}" title="((item.name))">
                                             ((item.name))
 
@@ -99,10 +102,7 @@
                                         </div>
 
                                     </td>
-                                    <td class=" cart-line-total-field"><a href="#" class="cart-delete-button" ng-click="delete_cart_item($index, ((item.branch_item_id)) )"><i class="material-icons " style="color:md-color-cyan-700">close</i></a>
-                                    </td>
                                 </tr>
-                                <div class="cart-message uk-text-center" ng-if="!cart.length"><h1>Cart empty</h1></div>
 
                                 </tbody>
                             </table>
@@ -134,10 +134,10 @@
                         <div class="total uk-margin-small-right">
                             <span class="uk-display-block">Total = ((actual_total_price)) ((currency))</span>
                             <span class="uk-display-block" ng-if="software_info.invoice_bill_options.vat == 1">Vat = ((total_vat)) ((currency))</span>
+                            <span ng-if="total_bonus_amount > 0" class="uk-display-block">Promotional discount = ((total_bonus_amount)) ((currency))</span>
                             <span class="uk-display-block">Discount = ((discount)) ((currency))</span>
-
                             <span class="uk-display-block">Net payable amount = ((net_payable_amount)) ((currency))</span>
-                            <span class="uk-display-block">Offer discount = ((total_bonus_amount)) ((currency))</span>
+                            <span ng-if="change_amount > 0" class="uk-display-block">Change = ((change_amount)) ((currency))</span>
 
                         </div>
                     </div>
@@ -176,7 +176,12 @@
                                 </ul>
                             </div>
                         </div>
+                        <div class="uk-display-inline-block ((cart.length | if : '' : '' : 'uk-hidden'))" style="width: 80px" >
+                            <label>Cash given</label>
+                            <input type="tel" class="md-input" name="cash_given" data-ng-keyup="change_calculation($event)">
+                        </div>
                     </div>
+                    <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))"></p>
 
                 </div>
 

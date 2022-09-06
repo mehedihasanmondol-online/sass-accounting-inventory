@@ -3110,7 +3110,11 @@ Models.payment_selectize = function($http,$rootScope,options={}){
     let default_options = {
         onInitialize:function () {
 
-        }
+        },
+        onChange:function () {
+
+        },
+
     };
 
     Object.assign(default_options,options);
@@ -3160,6 +3164,7 @@ Models.payment_selectize = function($http,$rootScope,options={}){
             }
 
             Models.payment_details_switch(type_name,reconciliation_required);
+            default_options.onChange(value,this);
 
         },
         render: {
