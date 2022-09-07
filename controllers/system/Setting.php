@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 2.7;
+    public $appVersion = 2.8;
 
 
     public $title = "digitCare ERP";
@@ -44,6 +44,7 @@ class Setting
 
     public $form_issue_date_is_current_date = 0;
     public $doctor_and_patient = 0;
+    public $distribution = 0;
     public $external_storage = 1;
 
     public $service = array();

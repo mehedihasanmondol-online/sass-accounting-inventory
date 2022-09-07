@@ -87,6 +87,7 @@ class PurchaseReturn
 
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturn\Model\PurchaseReturnBasicView());
         $sql = "left join documents on documents.document_id = bill_purchase_returns.document_id 
+        left join bill_purchases on bill_purchases.document_id = bill_purchase_returns.document_id_of 
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  
         left join profiles as vendor_profile on vendor_profile.user_id = documents.receiver_id 
         where documents.active != :delete ";
@@ -105,14 +106,24 @@ class PurchaseReturn
             $sql .= " and 
             ( 
             vendor_profile.name like :vendor_keyword or 
+            vendor_profile.mobile like :vendor_mobile_keyword or 
             documents.member_id like :member_keyword or 
+            
+            bill_purchases.memo_number like :memo_keyword or 
+            bill_purchases.lc_number like :lc_number_keyword or 
+            bill_purchases.ind_number like :ind_number_keyword or 
+            
             documents.time like :time_keyword 
             )
             ";
             $data = array_merge($data,array(
                 ":vendor_keyword" => "%$search_keyword%",
+                ":vendor_mobile_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",
+                ":memo_keyword" => "%$search_keyword%",
+                ":lc_number_keyword" => "%$search_keyword%",
+                ":ind_number_keyword" => "%$search_keyword%",
             ));
         }
 

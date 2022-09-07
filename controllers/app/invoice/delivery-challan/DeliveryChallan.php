@@ -192,6 +192,7 @@ class DeliveryChallan
             ( 
             creator_profile.name like :sale_person_keyword or 
             customer_profile.name like :customer_keyword or 
+            customer_profile.mobile like :customer_mobile_keyword or 
             invoice_sales.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             invoice_document.member_id like :invoice_member_keyword or 
@@ -201,6 +202,7 @@ class DeliveryChallan
             $data = array_merge($data,array(
                 ":sale_person_keyword" => "%$search_keyword%",
                 ":customer_keyword" => "%$search_keyword%",
+                ":customer_mobile_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":invoice_member_keyword" => "%$search_keyword%",
                 ":memo_keyword" => "%$search_keyword%",

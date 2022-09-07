@@ -99,12 +99,14 @@ class SaleChange
             $sql .= " and 
             ( 
             customer_profile.name like :customer_keyword or 
+            customer_profile.mobile like :customer_mobile_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
             )
             ";
             $data = array_merge($data,array(
                 ":customer_keyword" => "%$search_keyword%",
+                ":customer_mobile_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",
             ));

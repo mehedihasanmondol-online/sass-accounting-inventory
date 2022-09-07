@@ -87,15 +87,14 @@
                                     <td>
                                         <div class="quantity-manager uk-text-center">
                                             <div class="uk-display-inline-block uk-position-relative">
-                                                <input type="tel" min="0" class="quantity hover uk-text-center" value="((item.quantity))">
-                                                <div class="up-down-arrow">
-                                                    <button class="cart-item-add transparent-button" data-item-id="((item.branch_item_id))" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">
-                                                        <i class="material-icons">keyboard_arrow_up</i>
-                                                    </button>
-                                                    <button class="cart-item-remove transparent-button ((item.quantity | if : 'disabled' : '1' : ''))" data-item-id="((item.branch_item_id))" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">
-                                                        <i class="material-icons">keyboard_arrow_down</i>
-                                                    </button>
-                                                </div>
+                                                <button class="cart-item-add transparent-button" data-item-id="((item.branch_item_id))" data-ng-click="add_to_cart( ((item.branch_item_id)) ,$event)">
+                                                    <i class="material-icons">keyboard_arrow_up</i>
+                                                </button>
+
+                                                <input type="tel" min="0" class="quantity hover uk-text-center" value="((item.quantity))" ng-init="quantity=item.quantity" ng-model="item.quantity" data-ng-keyup="add_to_cart( item.branch_item_id ,$event, item.quantity )">
+                                                <button class="cart-item-remove transparent-button ((item.quantity | if : 'disabled' : '1' : ''))" data-item-id="((item.branch_item_id))" data-ng-click="left_to_cart( ((item.branch_item_id)) ,$event)">
+                                                    <i class="material-icons">keyboard_arrow_down</i>
+                                                </button>
                                             </div>
 
                                             <span class="uk-margin-top uk-display-block" ng-if="item.bonus_quantity > 0" data-uk-tooltip="" title="Bonus quantity">+((item.bonus_quantity))</span>

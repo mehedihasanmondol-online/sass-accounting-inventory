@@ -420,6 +420,7 @@ class Sale
             ( 
             creator_profile.name like :sale_person_keyword or 
             customer_profile.name like :customer_keyword or 
+            customer_profile.mobile like :customer_mobile_keyword or 
             invoice_sales.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
@@ -428,6 +429,7 @@ class Sale
             $data = array_merge($data,array(
                 ":sale_person_keyword" => "%$search_keyword%",
                 ":customer_keyword" => "%$search_keyword%",
+                ":customer_mobile_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":memo_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",

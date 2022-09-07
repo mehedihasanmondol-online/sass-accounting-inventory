@@ -87,6 +87,8 @@ class IdInformation
             "branch_item_inventory_type" =>"028",
             "combined_additional_stock" =>"029",
             "doctor" =>"030",
+            "distributor" =>"031",
+            "sale_representative" =>"032",
         );
         if ($type){
             if (isset($data[$type])){
@@ -200,6 +202,8 @@ class IdInformation
             "office" =>"O",
             "item" =>"I",
             "doctor" =>"DOC",
+            "distributor" =>"DIS",
+            "sale_representative" =>"SR",
 
         );
 

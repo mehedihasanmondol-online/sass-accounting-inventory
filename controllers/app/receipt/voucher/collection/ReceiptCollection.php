@@ -219,12 +219,20 @@ class ReceiptCollection
         if ($search_keyword){
             $sql .= " and 
             ( 
+            creator_profile.name like :creator_name_keyword or 
+            creator_profile.mobile like :creator_mobile_keyword or 
+            profiles.name like :receiver_keyword or 
+            profiles.mobile like :receiver_mobile_keyword or 
             receipts.memo_number like :memo_keyword or 
             documents.member_id like :member_keyword or 
             documents.time like :time_keyword 
             )
             ";
             $data = array_merge($data,array(
+                ":creator_name_keyword" => "%$search_keyword%",
+                ":creator_mobile_keyword" => "%$search_keyword%",
+                ":receiver_keyword" => "%$search_keyword%",
+                ":receiver_mobile_keyword" => "%$search_keyword%",
                 ":member_keyword" => "%$search_keyword%",
                 ":memo_keyword" => "%$search_keyword%",
                 ":time_keyword" => "%$search_keyword%",

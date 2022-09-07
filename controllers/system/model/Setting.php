@@ -64,6 +64,7 @@ class SettingPropertyView{
     public $app_active_status = true;
     public $invoice_optional_inputs = true;
     public $doctor_and_patient = true;
+    public $distribution = true;
     public $external_storage = true;
     public $service = true;
 }

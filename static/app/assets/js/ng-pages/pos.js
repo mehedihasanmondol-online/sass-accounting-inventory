@@ -291,9 +291,13 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
 
                         },["'"+before_item+"'"]);
 
-                        $scope.add_to_cart = function(branch_item_id,$event=null){
+                        $scope.add_to_cart = function(branch_item_id,$event=null,quantity=0){
                             let branch_item_size_id = 0;
                             let branch_item_inventory_type_id = 0;
+                            if (quantity === ''){
+                                quantity = 1;
+                            }
+                            quantity = Number(quantity);
 
                             if ($event){
                                 $event.stopImmediatePropagation();
@@ -342,9 +346,8 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 }
                                 
                             }
+                            Models.add_to_cart($rootScope,$scope, branch_item_id,quantity ? quantity : 1,quantity,null,branch_item_size_id,branch_item_inventory_type_id);
 
-                            Models.add_to_cart($rootScope,$scope, branch_item_id,1,false,null,branch_item_size_id,branch_item_inventory_type_id);
-                            // console.log($scope.products);
                         };
                         $scope.delete_cart_item = function($index,branch_item_id){
                             $scope.cart.splice($index, 1);
@@ -569,10 +572,7 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                                 $("input[name='cart_name']").focus();
                             },500);
 
-
                         });
-
-
 
 
                         $("#page_content").on("click",".cart .discount-type button",function (e) {
