@@ -26,6 +26,7 @@ class Item
     public $promotion_start_hour = "";
     public $promotion_end_date = "";
     public $promotion_end_hour = "";
+    public $barcode_blob = "";
     public $rack_id = "";
     public $rack = "";
     public $rack_ids = array();
@@ -1477,7 +1478,7 @@ class Item
         }
 
         //upload logo image
-        $upload_image = $file_instance->image_uploader("logo","item image",$default_image_switch ? 'item' : '');
+        $upload_image = $file_instance->image_uploader("image","item image",$default_image_switch ? 'item' : '');
         if ($upload_image->status){
             $upload_data = $upload_image->data;
             $this->image = $upload_data['file_path'];

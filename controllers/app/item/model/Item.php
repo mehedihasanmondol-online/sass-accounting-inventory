@@ -283,6 +283,7 @@ class ItemPropertyView extends ItemView {
     public $inventory_type = true;
     public $inventory_type_ids = true;
     public $inventory_types = true;
-    
+    public $barcode_blob = true;
+
 
 }
