@@ -87,6 +87,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
     </div>
     <div>Invoice no:<?php echo $order_info['member_id'] ?></div>
+    <div>Customer: <?php echo $order_info['receiver_company_name'] ?></div>
 
     <?php
     if($settings['multiple_branch']){
