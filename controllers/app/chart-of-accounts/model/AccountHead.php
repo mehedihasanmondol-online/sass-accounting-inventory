@@ -144,7 +144,10 @@ class AccountHeadListNormalMapView extends AccountHead {
     public $document_element_assign = true;
     public $document_element_id = "case when document_element.id is null then group_element.document_element_id else document_element.document_element_id end as document_element_id ";
     public $branch_bank_assign = "case when branch_bank_cashes.active then 1 else 0 end as branch_bank_assign ";
-    public $accounts = "case when accounts.id then accounts.time else '' end as last_transaction ";
+    public $last_transaction = "case when accounts.id then 
+    (select accounts.time from accounts where accounts.account_id = accounts_heads.id order by accounts.time desc limit 1 ) 
+     else '' end as last_transaction 
+    ";
     public function __construct()
     {
         $this->name = "accounts_heads.name";

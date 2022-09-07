@@ -26,6 +26,7 @@ class CommonAssistant
     function print_array($value){
         echo "<pre>";
         print_r($value);
+        echo "</pre>";
     }
 
 

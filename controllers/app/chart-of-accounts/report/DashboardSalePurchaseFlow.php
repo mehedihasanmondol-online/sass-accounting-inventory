@@ -71,7 +71,7 @@ class DashboardSalePurchaseFlow
             $offset += $this->limit;
             foreach ($reports_data as $account){
 
-                $flow_type = "in";
+                $flow_type = "";
 
                 if (
                     strlen($array_instance->index_number_in_list($assets_names,strtolower($account['primary_account_name']))) or
@@ -81,22 +81,22 @@ class DashboardSalePurchaseFlow
                         $flow_type = "in";
 
                     }
-                    else{
-                        $flow_type = "out";
-                    }
+//                    else{
+//                        $flow_type = "out";
+//                    }
                 }
                 else{
                     if ($account['transaction_type'] == 'credit'){
                         $flow_type = "in";
                     }
-                    else{
-                        $flow_type = "out";
-                    }
+//                    else{
+//                        $flow_type = "out";
+//                    }
 
                 }
 
 
-                if ($account['amount']){
+                if ($account['amount'] and $flow_type){
                     $flow_key = "";
                     if ($account['account_id'] == $this->sale_account_id){
                         $flow_key = 'in_flow_data';
@@ -105,19 +105,10 @@ class DashboardSalePurchaseFlow
                         $flow_key = 'out_flow_data';
                     }
 
-                    if ($flow_type == "in"){
-                        $overview[$flow_key][] = array(
-                            "amount" => $this->assistant->number->amount($account['amount']),
-                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
-                        );
-                    }
-                    else{
-                        $overview[$flow_key][] = array(
-                            "amount" => $this->assistant->number->amount($this->assistant->number->negative_number($account['amount'])),
-                            "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
-                        );
-                    }
-
+                    $overview[$flow_key][] = array(
+                        "amount" => $this->assistant->number->amount($account['amount']),
+                        "date" => $this->assistant->time->text_date_time("Y-m-d H:00:00",$account['time']),
+                    );
                 }
             }
 
