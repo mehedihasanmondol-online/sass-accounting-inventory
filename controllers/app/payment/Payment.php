@@ -207,7 +207,7 @@ class Payment
         $columns = $this->assistant->crud->columns_by_model(new App\Payment\Model\PaymentRecordView());
         $sql = "left join documents on documents.document_id = payments.document_id 
         left join documents as root_document on root_document.document_id = payments.document_id_of 
-        
+        left join accounts_heads on accounts_heads.id = payments.bank_id 
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
         
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id  

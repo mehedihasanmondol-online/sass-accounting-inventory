@@ -55,9 +55,10 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address" value="((branch.address))"/>
                                         </div>
-
-
-                                        <div class="uk-width-medium-1-2 "></div>
+                                        <div class="uk-width-medium-1-2 ">
+                                            <label for="contact_number">Contact number</label>
+                                            <input class="md-input" type="text" id="contact_number" name="contact_number" value="((branch.contact_number))"/>
+                                        </div>
 
                                         <div class="uk-width-medium-1-2 ">
                                             <div class="uk-grid" data-uk-grid-margin="">
@@ -78,7 +79,6 @@
                                         </div>
 
                                         <div class="uk-width-medium-1-2">
-                                            <input type="hidden" name="contact_number" value="((branch.contact_number))">
                                             <input type="hidden" value="((branch.email))" name="email"/>
                                             <input type="hidden" name="web_address" value="((branch.web_address))">
                                             <input type="hidden" name="country" value="((branch.country))">

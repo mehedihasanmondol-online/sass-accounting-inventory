@@ -458,6 +458,7 @@ Models.pos_print = function ($http,document_id,$rootScope) {
                             branch_info:JSON.stringify(response.data.branch_info),
                             settings:JSON.stringify(response.data.settings),
                             user_settings:JSON.stringify(response.data.user_settings),
+                            server:response.data.server,
                             // download:true
                         }),function (response) {
 

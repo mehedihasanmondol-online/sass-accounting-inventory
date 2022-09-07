@@ -43,11 +43,8 @@ class Server
         return $result;
     }
     function site_protocol(){
-        $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
-//        if ($protocol == "http" and $this->is_online_host()){
-//            $protocol = "https";
-//        }
-        return $protocol;
+        return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
+
     }
     function site_port(){
         $port = 80;

@@ -528,6 +528,7 @@ class Branch
         $this->banner_switch = $_REQUEST['banner_switch'] ?? $this->banner_switch;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->address = $_REQUEST['address'] ?? $this->address;
+        $this->contact_number = $_REQUEST['contact_number'] ?? $this->contact_number;
         $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->incharge_person;
         $this->time = $this->assistant->time->current_time_stamp();
 

@@ -91,6 +91,7 @@ class PaymentRecordView extends Payment {
     public $type_option = "documents.type_option";
     public $root_type_option = "root_document.type_option as root_type_option";
     public $root_type = "root_document.type as root_type";
+    public $account_name = "accounts_heads.name as account_name";
 
     public function __construct()
     {

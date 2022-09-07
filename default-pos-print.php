@@ -58,45 +58,51 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 <body>
     <?php
         $setting_instance->update_item_additional_fields_property();
-        $document = (new Sale($setting_instance->assistant->crud->connection))->get_sale_document($_REQUEST['document_id'] ?? '');
-        if ($document){
+        $settings = $software_info;
 
+    $print_data = (new PosOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
+        if ($print_data){
+
+            $order_info = $print_data['order_info'];
+            $branch_info = $print_data['branch_info'];
+
+            $settings = $print_data['settings'];
+            $user_settings = $print_data['user_settings'];
+
+            $paper_size = $user_settings['pos_print']['paper_size'];
+            $printer_type = $user_settings['pos_print']['printer_type'];
+            $printer_value = $user_settings['pos_print']['printer_value'];
 
     ?>
 
+
     <div class="text-center">
-        <img src="<?php echo $software_info['logo'] ?>" height="100px">
-        <address class="display-block">
-            <?php echo $document['branch_name']; ?>
-        </address>
-        <span class="display-block"><?php echo $software_info['company_name'] ?></span>
+        <?php
+        if($settings['pos_print_view']['image'] and $settings['pos_print_view']['logo_switch']){
+            ?>
+        <img src="<?php echo $settings['pos_print_view']['image']; ?>" height="100px">
+        <?php } ?>
+
+        <h3><?php echo $settings['company_name'] ?></h3>
 
     </div>
-    <table >
-        <tr>
-            <th>Bill no</th>
-            <th>:</th>
-            <th><?php echo $document['member_id'] ?></th>
-        </tr>
-        <tr>
-            <td>Date</td>
-            <td>:</td>
-            <td>
-                <?php echo $document['issue_date'] ?>
-            </td>
-        </tr>
-        <tr>
-            <td>Customer id</td>
-            <td>:</td>
-            <td><?php echo $document['receiver_id']; ?></td>
-        </tr>
-        <tr>
-            <td>Customer name</td>
-            <td>:</td>
-            <td><?php echo $document['receiver_company_name']; ?></td>
-        </tr>
-    </table>
+    <div>Invoice no:<?php echo $order_info['member_id'] ?></div>
 
+    <?php
+    if($settings['multiple_branch']){
+        ?>
+        <div><?php echo $branch_info['name']; ?></div>
+    <?php } ?>
+
+    <div>Address: <?php echo $branch_info['address']; ?></div>
+    <div>Phone: <?php echo $branch_info['contact_number']; ?></div>
+
+
+    <div class="text-center">
+        == SALE ==
+        <br>
+        <br>
+    </div>
 
     <table width="100%" class="items">
         <tr class="uk-text-left">
@@ -109,7 +115,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <?php } ?>
             <th class="text-right">Total</th>
         </tr>
-        <?php foreach ($document['items'] as $index => $item){?>
+        <?php foreach ($order_info['items'] as $index => $item){?>
         <tr >
             <td>
                 <?php echo $index + 1; ?>.
@@ -155,29 +161,29 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
         <tr>
             <th>Total</th>
             <th>:</th>
-            <th class="text-right"><?php echo $document['actual_total_price']; ?> <?php echo $software_info['currency']; ?></th>
+            <th class="text-right"><?php echo $order_info['actual_total_price']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
-        <?php if ($document['total_vat'] > 0){ ?>
+        <?php if ($order_info['total_vat'] > 0){ ?>
         <tr>
             <th >Vat</th>
             <th>:</th>
-            <th class="text-right"><?php echo $document['total_vat']; ?> <?php echo $software_info['currency']; ?></th>
+            <th class="text-right"><?php echo $order_info['total_vat']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
         <?php } ?>
 
-        <?php if ($document['flat_discount'] > 0){ ?>
+        <?php if ($order_info['flat_discount'] > 0){ ?>
             <tr>
                 <th>Discount</th>
                 <th>:</th>
-                <th class="text-right"><?php echo $document['flat_discount']; ?> <?php echo $software_info['currency']; ?></th>
+                <th class="text-right"><?php echo $order_info['flat_discount']; ?> <?php echo $software_info['currency']; ?></th>
             </tr>
         <?php } ?>
 
-        <?php if ($document['bonus_total'] > 0){ ?>
+        <?php if ($order_info['bonus_total'] > 0){ ?>
         <tr>
             <th >Promotional discount</th>
             <th>:</th>
-            <th class="text-right"><?php echo $document['bonus_total']; ?> <?php echo $software_info['currency']; ?></th>
+            <th class="text-right"><?php echo $order_info['bonus_total']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
         <?php } ?>
 
@@ -185,13 +191,33 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
         <tr>
             <th>Net payable amount</th>
             <th>:</th>
-            <th class="text-right"><?php echo $document['net_payable_amount']; ?> <?php echo $software_info['currency']; ?></th>
+            <th class="text-right"><?php echo $order_info['net_payable_amount']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
+        <tr>
+            <th>Balance due</th>
+            <th>:</th>
+            <th class="text-right"><?php echo $order_info['payment_amount']; ?> <?php echo $software_info['currency']; ?></th>
+        </tr>
+        <tr>
+            <th>Payment by</th>
+            <th>:</th>
+            <th class="text-right">
+                <?php
+                $payment_account_names = array();
+                foreach ($order_info['payments'] as $payment){
+                    $payment_account_names[] = $payment['account_name'];
+                }
+                echo join(", ",$payment_account_names);
+                ?>
+            </th>
+        </tr>
+
+
 
     </table>
 
     <?php
-        $item_discounts = (new ArrayAction())->query_in_array($document['items'],array(
+        $item_discounts = (new ArrayAction())->query_in_array($order_info['items'],array(
             "bonus_amount" => 0
         ),true,'>');
 
@@ -199,7 +225,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
     ?>
 
-    <p class="uk-text-center pos-border-heading">
+    <p class="text-center pos-border-heading">
         <span>::Item discounts::</span>
     </p>
     <table width="100%">
@@ -239,7 +265,18 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
     </table>
     <?php } ?>
+            <hr>
 
+    <?php
+    $pos_print_notes = $settings['pos_print_view']['notes'];
+    if ($pos_print_notes){
+        foreach ($pos_print_notes as $note){
+
+    ?>
+        <div><?php echo $note; ?></div>
+        <?php } }?>
+
+            <div class="text-center"><?php echo date('l jS \of F Y h:i:s A'); ?></div>
 
 
     <?php } else{?>

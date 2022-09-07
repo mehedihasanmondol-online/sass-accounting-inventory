@@ -92,6 +92,7 @@ class SaleItem
             }
             $sale_document_item->delivered_quantity = $this->assistant->number->amount($sale_document_item->delivered_quantity);
             $sale_document_item->bonus_quantity = $this->assistant->number->amount($sale_document_item->bonus_quantity);
+            $sale_document_item->bonus_amount = $this->assistant->number->amount($sale_document_item->bonus_amount);
             $sale_document_item->return_quantity = $this->assistant->number->amount($sale_document_item->return_quantity);
             $sale_document_item->canceled_quantity = $this->assistant->number->amount($sale_document_item->canceled_quantity);
             $sale_document_item->flat_quantity = $this->assistant->number->amount($sale_document_item->flat_quantity);
