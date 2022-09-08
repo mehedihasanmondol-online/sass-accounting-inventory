@@ -50,7 +50,7 @@ trait CustomerVendorBalanceUpdateTrait
 
         $document_element_id = 0;
 
-        if ($id_information_instance->id_type_name($this->user_id) == "customer"){
+        if ($id_information_instance->id_type_name($this->user_id) == "customer" or $id_information_instance->id_type_name($this->user_id) == "distributor"){
             $document_element_id = 60;
         }
         else{

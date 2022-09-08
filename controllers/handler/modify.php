@@ -125,6 +125,13 @@
             }
             return $result;
         }
+
+        function edit_distributor(){
+            $request_instance = new Distributor();
+            return $request_instance->update()->conclusion();
+
+        }
+
         function edit_item(){
             $request_instance = new Item();
             return $request_instance->update()->conclusion();

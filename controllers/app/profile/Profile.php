@@ -380,6 +380,12 @@ class Profile
             $customer_instance->update_properties($user_id);
             $user_info = $customer_instance->get_customer();
         }
+        elseif($this->type == "distributor"){
+            $customer_instance = new Distributor($this->assistant->crud->connection);
+            $customer_instance->update_properties($user_id);
+            $user_info = $customer_instance->get_distributor();
+        }
+
         elseif($this->type == "doctor"){
             $customer_instance = new Doctor($this->assistant->crud->connection);
             $customer_instance->update_properties($user_id);

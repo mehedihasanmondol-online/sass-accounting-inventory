@@ -823,6 +823,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 197,
+                "menu_name" => "Distributor",
+                "parent_id" => 100,
+                "link" => "distributors",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 23,
                 "menu_name" => "Supplier",
                 "parent_id" => 100,
@@ -1491,6 +1506,20 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+
+        if ($setting_instance->distribution){
+            $index = $array_instance->index_number_in_array($list,"link","customers");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+        else{
+            $index = $array_instance->index_number_in_array($list,"link","distributors");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
 
         if (!$setting_instance->pos){

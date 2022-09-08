@@ -30,6 +30,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 label:"customers"
             },
             {
+                link:"add-distributor",
+                name:"Add distributor",
+                label:"distributors"
+            },
+
+            {
                 link:"add-vendor",
                 name:"Add vendor",
                 label:"vendors"
@@ -305,6 +311,58 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
+                        else if (page_name === "distributors"){
+
+                            $scope.query_data = {};
+                            $scope.page_title = "Distributors";
+                            $scope.collection_name = "customers";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let id_type = Models.id_type_name(data.user_id,$rootScope);
+                                        data.user_type = id_type;
+                                        let html = $(".customer-vendor-action").html();
+                                        let logged_user_type = Models.logged_user_type($rootScope);
+                                        data.logged_user_type = logged_user_type;
+                                        let template = Handlebars.compile(html)(data);
+                                        return template;
+                                    },
+                                    orderable:false
+                                }
+                            ];
+
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Name"
+                                },
+                                {
+                                    label:"mobile",
+                                    name:"Mobile"
+                                },
+                                {
+                                    label:"member_id",
+                                    name:"Member id"
+                                },
+                                {
+                                    label:"contact_person",
+                                    name:"Contact person"
+                                },
+
+                                {
+                                    label:"time",
+                                    name:"Time"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Action"
+                                },
+
+                            ];
+                        }
+
                         else if (page_name === "services"){
 
                             $scope.query_data = {};

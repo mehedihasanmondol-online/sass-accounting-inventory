@@ -214,7 +214,7 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
 
                     Models.request_sender($http,"post","customer_vendor_balance_update",function (data) {
                         if (data.status){
-                            $(".user-balance").val(data.balance);
+                            $scope.user.balance = data.balance;
                             $("[name='amount']").val(0);
                             Models.init_requirement();
                             Models.notify("Balance added");

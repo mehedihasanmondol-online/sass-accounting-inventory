@@ -65,6 +65,13 @@
 
             return $result;
         }
+
+        function add_distributor(){
+            $request_instance = new Distributor();
+            return $request_instance->add()->conclusion();
+
+        }
+
         function add_tag($type){
             $request_instance = new Tag();
             $tags = $_REQUEST['tags'] ?? '';
@@ -216,6 +223,10 @@
                 if ($id_information_instance->id_type_name($user_id) == "customer"){
                     $result = (new Customer())->balance_increment()->conclusion();
                 }
+                if ($id_information_instance->id_type_name($user_id) == "distributor"){
+                    $result = (new Customer())->balance_increment()->conclusion();
+                }
+
                 elseif ($id_information_instance->id_type_name($user_id) == "vendor"){
                     $result = (new Vendor())->balance_increment()->conclusion();
                 }

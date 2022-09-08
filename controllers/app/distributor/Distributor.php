@@ -33,16 +33,16 @@ class Distributor extends Profile
 
     public function update_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Distributor\Model\DistributorView());
-        $sql = "left join profiles on distributors.user_id = profiles.user_id 
-        left join tags as location_tag on location_tag.id = distributors.location  
+        $sql = "left join profiles on customers.user_id = profiles.user_id 
+        left join tags as location_tag on location_tag.id = customers.location  
         
-        left join accounts_last_updates as balance_update on balance_update.user_id = distributors.user_id and 
+        left join accounts_last_updates as balance_update on balance_update.user_id = customers.user_id and 
         balance_update.account_id = :receivable_account_id and balance_update.branch_id = '' and balance_update.service_id = '' and 
         balance_update.additional_service_id = '' and balance_update.connector_id = ''   
         
         
-        where distributors.user_id = :user_id ";
-        $result = $this->assistant->crud->retriever("distributors",$columns,$sql,array(
+        where customers.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
             ":user_id" => $user_id,
             ":receivable_account_id" => (new AccountsMask($this->assistant->crud->connection))->get_receivable_account()
         ));
@@ -69,18 +69,18 @@ class Distributor extends Profile
         return $this->assistant->crud->object_vars_by_model(new App\Distributor\Model\DistributorPropertyView(),$this);
     }
     public function get_first_entry_date(){
-        $result = $this->assistant->crud->retriever("distributors","date(time) as date","where patient = '1' limit 1");
+        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
 
     public function get_last_entry_date(){
-        $result = $this->assistant->crud->retriever("distributors","date(time) as date","where patient = '1' order by time desc limit 1");
+        $result = $this->assistant->crud->retriever("customers","date(time) as date","where patient = '1' order by time desc limit 1");
         return $result['date'] ?? date("Y-m-d");
     }
     public function update_config_properties($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Distributor\Model\DistributorConfigView());
-        $sql = "where distributors.user_id = :user_id ";
-        $result = $this->assistant->crud->retriever("distributors",$columns,$sql,array(
+        $sql = "where customers.user_id = :user_id ";
+        $result = $this->assistant->crud->retriever("customers",$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
@@ -93,16 +93,16 @@ class Distributor extends Profile
 
     public function distributor_document_data($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Distributor\Model\DistributorDocumentView());
-        $sql = "left join profiles on profiles.user_id = distributors.user_id 
-        where distributors.user_id = :user_id ";
-        return $this->assistant->crud->retriever("distributors",$columns,$sql,array(
+        $sql = "left join profiles on profiles.user_id = customers.user_id 
+        where customers.user_id = :user_id ";
+        return $this->assistant->crud->retriever("customers",$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
     }
 
     public function update_balance($user_id,$balance){
-        $this->assistant->crud->modifier("distributors","where user_id = :user_id",array(
+        $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
             "updates" => array(
                 "balance" => $balance
             ),
@@ -124,16 +124,16 @@ class Distributor extends Profile
         }
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
-        $sql = " left join profiles on profiles.user_id = distributors.user_id  
-        left join tags as location_tag on location_tag.id = distributors.location  
-        left join profiles as sale_person_info on sale_person_info.user_id = distributors.sale_person 
+        $sql = " left join profiles on profiles.user_id = customers.user_id  
+        left join tags as location_tag on location_tag.id = customers.location  
+        left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person 
         
-        left join profiles as doctor_profile on doctor_profile.user_id = distributors.doctor 
-        left join tags as chamber_tag on chamber_tag.id = distributors.doctor_institute    
+        left join profiles as doctor_profile on doctor_profile.user_id = customers.doctor 
+        left join tags as chamber_tag on chamber_tag.id = customers.doctor_institute    
         
          where profiles.active = :active and 
         (
-            distributors.contact_person like :contact_person_keyword or 
+            customers.contact_person like :contact_person_keyword or 
             profiles.name like :name_keyword or 
             sale_person_info.name like :sale_person_name_keyword or 
             profiles.mobile like :mobile_keyword or 
@@ -153,7 +153,7 @@ class Distributor extends Profile
 
         if ($user_ids){
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
-            $sql .= " and distributors.user_id in($join_user_ids) ";
+            $sql .= " and customers.user_id in($join_user_ids) ";
         }
 
         if ($limit){
@@ -162,7 +162,7 @@ class Distributor extends Profile
 
 
         $columns = $this->assistant->crud->columns_by_model(new App\Distributor\Model\DistributorListSelectizeView());
-        $debugger->data = $this->assistant->crud->retriever("distributors",$columns,$sql,$sql_data,true);
+        $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$sql_data,true);
         foreach ( $debugger->data as $index => $item){
             $debugger->data[$index]['age'] = $this->assistant->time->age_calculator($item['birth_date'],true,false,false);
         }
@@ -174,7 +174,7 @@ class Distributor extends Profile
     }
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();
-        $data_table = new DataTable("distributors");
+        $data_table = new DataTable("customers");
         try{
             $data_table->column_update("member_id","profiles.member_id");
 //            $data_table->column_update("sale_person","sale_person_profile.name");
@@ -189,10 +189,10 @@ class Distributor extends Profile
 
         $columns = $this->assistant->crud->columns_by_model(new App\Distributor\Model\DistributorListDataTableView());
 
-        $sql = " left join profiles on distributors.user_id = profiles.user_id 
-        left join profiles as sale_person_profile on sale_person_profile.user_id = distributors.sale_person 
-        left join tags as location_tag on location_tag.id = distributors.location  
-         where  distributors.active != :delete and $data_table->like_sql 
+        $sql = " left join profiles on customers.user_id = profiles.user_id 
+        left join profiles as sale_person_profile on sale_person_profile.user_id = customers.sale_person 
+        left join tags as location_tag on location_tag.id = customers.location  
+         where  customers.active != :delete and $data_table->like_sql 
          $data_table->order_sql
          ";
         $data = array(
@@ -243,9 +243,8 @@ class Distributor extends Profile
                 parent::create($this->type);
 
                 //save Distributor
-                $this->assistant->crud->creator("distributors",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
-                $this->save_patient_schedules();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);
@@ -309,7 +308,7 @@ class Distributor extends Profile
 
                 //update vendor
                 $sql = "where user_id = :user_id ";
-                $this->assistant->crud->modifier("distributors",$sql,array(
+                $this->assistant->crud->modifier("customers",$sql,array(
                     "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":user_id" => $this->user_id
@@ -420,20 +419,10 @@ class Distributor extends Profile
         $this->email = $_REQUEST['email'] ?? $this->email;
         $this->second_contact = $_REQUEST['second_contact'] ?? $this->second_contact;
         $this->address = $_REQUEST['address_line_1'] ?? $this->address;
-        $this->address_in_english =  $_REQUEST['english_address'] ?? $this->address_in_english;
         $this->time = $this->assistant->time->current_time_stamp();
         $this->name = $_REQUEST['name'] ?? $this->name;
-        $this->bangla_name = $_REQUEST['bangla_name'] ?? $this->bangla_name;
         $this->contact_person = $_REQUEST['contact_person'] ?? $this->contact_person;
-        $this->sale_person = $_REQUEST['sales_person'] ?? $this->sale_person;
-        $this->location = $_REQUEST['area'] ?? $this->location;
-        $this->birth_date = $_REQUEST['birth_date'] ?? $this->birth_date;
-        $this->death_date = $_REQUEST['death_date'] ?? $this->death_date;
-        $this->gender = $_REQUEST['gender'] ?? $this->gender;
-        $this->doctor = $_REQUEST['doctor'] ?? $this->doctor;
-        $this->doctor_institute = $_REQUEST['doctor_institute'] ?? $this->doctor_institute;
-        $this->patient = 0;
-        $this->patient = $_REQUEST['patient'] ?? $this->patient;
+        $this->location = $_REQUEST['location'] ?? $this->location;
 
         /// password encripted by md5
         if (!$this->user_id){
@@ -470,7 +459,7 @@ class Distributor extends Profile
                     )
                 ));
 
-                $this->assistant->crud->modifier("distributors","where user_id = :user_id",array(
+                $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
                     "updates" => array(
                         "active" => 2
                     ),
@@ -497,7 +486,7 @@ class Distributor extends Profile
     }
 
     public function sale_person_update($sale_person_id,$distributor_id){
-        return $this->assistant->crud->modifier("distributors","sale_person = :sale_person_id where user_id = :distributor_id",array(
+        return $this->assistant->crud->modifier("customers","sale_person = :sale_person_id where user_id = :distributor_id",array(
             ":sale_person_id" => $sale_person_id,
             ":distributor_id" => $distributor_id,
         ));

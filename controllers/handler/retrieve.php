@@ -203,6 +203,22 @@
             return $result;
         }
 
+        function distributor_info($user_id,$member_id = false){
+            $request_instance = new Profile();
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($user_id);
+                $result = $request_instance->user_info($request_instance->user_id);
+
+            }
+            else{
+                $result = $request_instance->user_info($user_id);
+            }
+
+            return $result;
+        }
+
+
         public function get_business_types($stock_type=0){
             $debugger = new Debugger();
             $debugger->data = (new BusinessType())->get_business_types($stock_type);
