@@ -168,17 +168,17 @@
 
         </style>
         <?php if (!$compress):?>
-            <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css" media="all">
+            <link rel="stylesheet" href="static/app/bower_components/uikit/css/uikit.almost-flat.min.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
             <!-- altair admin -->
-            <link rel="stylesheet" href="static/app/assets/css/main.css" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/main.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
             <!-- themes -->
-            <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css" media="all">
-            <link rel="stylesheet" href="static/app/assets/css/login_page.min.css" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/themes/themes_combined.min.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/login_page.min.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
 
 
 
-            <link rel="stylesheet" href="static/app/assets/css/print.css" media="all">
-            <link rel="stylesheet" href="static/app/assets/css/style.css" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/print.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
+            <link rel="stylesheet" href="static/app/assets/css/style.css?version=<?php echo $software_info['appVersion'] ?>" media="all">
 
         <?php endif ?>
         <?php if ($service_worker): ?>
@@ -308,23 +308,23 @@
 
         <!-- common functions -->
 
-        <script src="static/app/assets/js/common.min.js"></script>
-        <script src="static/app/assets/js/js_jquery.scrollTo-min.js"></script>
+        <script src="static/app/assets/js/common.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/js_jquery.scrollTo-min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
         <!-- uikit functions -->
-        <script src="static/app/assets/js/uikit_custom.js"></script>
+        <script src="static/app/assets/js/uikit_custom.js?version=<?php echo $software_info['appVersion'] ?>"></script>
         <!-- altair common functions/helpers -->
-        <script src="static/app/assets/js/altair_admin_common.js"></script>
+        <script src="static/app/assets/js/altair_admin_common.js?version=<?php echo $software_info['appVersion'] ?>"></script>
         <!-- plugins -->
-        <script src="static/app/assets/js/custom/uikit_fileinput.min.js"></script>
-        <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js"></script>
-        <script src="static/app/assets/js/angular.min.js"></script>
-        <script src="static/app/assets/js/angular-route.min.js"></script>
-        <script src="static/app/assets/js/angular-sanitize.min.js"></script>
-        <script src="static/app/assets/js/functions.js"></script>
-        <script src="static/app/assets/js/custom.js"></script>
-        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js"></script>
-        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js"></script>
-        <script src="static/app/assets/js/app.js"></script>
+        <script src="static/app/assets/js/custom/uikit_fileinput.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/bower_components/jquery-ui/jquery-ui.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/angular.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/angular-route.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/angular-sanitize.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/functions.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/custom.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.worker.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/plugins/JsStore-master/dist/jsstore.min.js?version=<?php echo $software_info['appVersion'] ?>"></script>
+        <script src="static/app/assets/js/app.js?version=<?php echo $software_info['appVersion'] ?>"></script>
 
         <?php elseif (!$service_worker and $compress):?>
         <script>
