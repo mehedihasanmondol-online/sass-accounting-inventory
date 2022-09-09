@@ -2075,7 +2075,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
 
         // discount
         if (pos){
-            discount = $(".calculation").find("[name='discount']").val();
+            discount = $(".calculation").find("[name='discount']").val() || 0;
             discount = Number(discount);
             discount_type = $(".discount-type .uk-active").attr("data-type");
         }

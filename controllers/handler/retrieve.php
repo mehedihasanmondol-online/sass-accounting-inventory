@@ -661,6 +661,13 @@
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }
+                else{
+                    $result = $request_instance->estimate_branch_items(array(
+                        "search_keyword" => $query_data['search_keyword'] ?? '',
+                        "inventory_type" => 'finish_goods',
+                    ),$limit,$skip,true)->conclusion();
+                }
+
 
             }
 
@@ -910,14 +917,15 @@
 
 
 
-        function cart_items($branch_item_ids){
+        function cart_items($branch_item_ids,$stock_required=1){
             $request_instance = new BranchItem();
             return $request_instance->estimate_branch_items(array(
                 "branch_item_ids" => $branch_item_ids,
-                "stock_required" => 1,
+                "stock_required" => $stock_required,
             ),0,0,true)->conclusion();
 
         }
+
 
 
         function estimate_items($keyword,$skip){

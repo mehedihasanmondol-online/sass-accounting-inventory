@@ -131,6 +131,7 @@ var urls = {
     self_corns:{"url":"/crons/:company_id?/:cron_type?","page":"crons"},
     notifications:{"url":"/notifications/:type?","page":"notifications"},
     pos:{"url":"/pos/:layout?","page":"pos"},
+    sale_order:{"url":"/sale-order/:layout?","page":"sale-order"},
     pos_print:{"url":"/pos-print/:order_id","page":"pos-print"},
     about_page_settings:{"url":"/about-page-settings","page":"about-page-settings"},
     add_business_category:{"url":"/add-business-category","page":"add-business-category"},

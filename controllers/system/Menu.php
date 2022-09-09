@@ -416,11 +416,25 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+//            array(
+//                "id" => 168,
+//                "menu_name" => "POS",
+//                "parent_id" => 95,
+//                "link" => "pos",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
             array(
-                "id" => 168,
-                "menu_name" => "POS",
+                "id" => 200,
+                "menu_name" => "Sale order",
                 "parent_id" => 95,
-                "link" => "pos",
+                "link" => "sale-order",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
@@ -430,6 +444,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
             array(
                 "id" => 182,
                 "menu_name" => "Invoice money receipt",
@@ -1559,6 +1574,11 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","sale-order");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
 
 
         }
