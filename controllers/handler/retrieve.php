@@ -645,7 +645,8 @@
             elseif ($table_name == "stores"){
                 $request_instance = new Store();
                 $result = $request_instance->get_stores(array(
-                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "distributor_id" => $query_data['distributor_id'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
 

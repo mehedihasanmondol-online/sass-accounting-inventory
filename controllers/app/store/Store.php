@@ -91,6 +91,7 @@ class Store
         $array_instance = new ArrayAction();
 
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $distributor_id = $requirement['distributor_id'] ?? '';
         $store_ids = $requirement['store_ids'] ?? '';
         if (gettype($store_ids) != 'array'){
             $store_ids = explode(",",$store_ids);
@@ -101,7 +102,7 @@ class Store
         $columns = $this->assistant->crud->columns_by_model(new App\Store\Model\StoreListView());
         $sql = "
         left join profiles as sale_representative_profile on sale_representative_profile.user_id = stores.sale_representative_id  
-        
+        left join sale_representative_distributors on sale_representative_distributors.user_id = stores.sale_representative_id 
          where  stores.active != :delete ";
         $data = array(
             ":delete" => 2,
@@ -112,6 +113,11 @@ class Store
             $sql .= " and (stores.name like :name) ";
             $data[':name'] = "%".$search_keyword."%";
         }
+        if ($distributor_id){
+            $sql .= " and sale_representative_distributors.distributor_id = :distributor_id ";
+            $data[':distributor_id'] = $distributor_id;
+        }
+
 
         if ($store_ids){
             $join_store_ids = $this->assistant->crud->sql_in_maker($store_ids);

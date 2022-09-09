@@ -10,6 +10,9 @@ app.register.controller("stores",['$scope','$http','$rootScope','service','$loca
     $scope.page_title = "Stores";
     $scope.reference_id = $routeParams.reference_id || null;
     $scope.reference_url_text = $scope.reference_id ? '/'+$scope.reference_id : '';
+    if ($scope.reference_id){
+        $scope.query_data.distributor_id = $scope.reference_id;
+    }
     Models.get_basic_info($http,$rootScope,function (data) {
         // console.log(Models.id_types);
         $scope.contact_list_init = function(){
