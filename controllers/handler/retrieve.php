@@ -1188,6 +1188,22 @@
             return $result;
         }
 
+        function store_info($store_id,$member_id = false){
+            $request_instance = new Store();
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($store_id);
+                $result = $request_instance->get_store();
+
+            }
+            else{
+                $request_instance->update_properties($store_id);
+                $result = $request_instance->get_store();
+            }
+            return $result;
+        }
+        
+
 
         function account_source_childes($parent_id,$extra_type=null){
             $request_instance = new AccountHead();

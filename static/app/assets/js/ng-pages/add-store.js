@@ -26,12 +26,13 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
                         class_name: ".country-tag-chooser",
                         type: "country"
                     };
+
                     Models.tag_chooser($http,$scope,function () {
 
                     },tag_options);
                     Models.controller_finder($http,$rootScope,{
-                        element:".incharge-person-selectize",
-                        controller_type:'admin'
+                        element:".sale-representative-selectize",
+                        controller_type:'sale_representative'
                     });
                 });
             });
@@ -45,7 +46,7 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
         };
         Models.request_sender($http,'post',"add_store",function (data) {
             if (data.status){
-                let url = "/stores/"+$scope.type;
+                let url = "/stores"+($scope.reference_id ? '/'+$scope.reference_id : '');
 
                 Models.add_action(data,$location,url);
             }

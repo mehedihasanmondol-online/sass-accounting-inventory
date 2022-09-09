@@ -105,7 +105,7 @@ class Distributor extends Profile
         $debugger = new Debugger();
         $debugger->data = array(
             "total_sale_representative" => (new SaleRepresentativeDistributor($this->assistant->crud->connection))->total_sale_representative($user_id),
-            "total_store" => 0,
+            "total_store" => (new Store($this->assistant->crud->connection))->total_store($user_id),
         );
 
 

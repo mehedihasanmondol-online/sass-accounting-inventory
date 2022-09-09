@@ -55,6 +55,8 @@ class Store
             $this->$key = $value;
         }
 
+
+
         return true;
 
     }
@@ -71,6 +73,16 @@ class Store
         return $this->assistant->crud->retriever("stores",$columns,$sql,array(
             ":store_id" => $store_id
         ));
+
+    }
+
+    public function total_store($distributor_id){
+        $sql = " left join sale_representative_distributors on sale_representative_distributors.user_id = stores.sale_representative_id 
+        where sale_representative_distributors.distributor_id = :distributor_id ";
+        $data = array(
+            ":distributor_id" => $distributor_id,
+        );
+        return $this->assistant->crud->data_counter("stores",$sql,$data);
 
     }
 
@@ -163,10 +175,9 @@ class Store
     }
 
 
-    public function add($type){
+    public function add(){
         $debugger_instance = new Debugger();
         try{
-            $this->type = $type;
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -304,7 +315,7 @@ class Store
         }
 
         //upload logo image
-        $upload_logo_image = $file_instance->image_uploader("logo",$this->type."logo",$default_image_switch ? 'logo' : '');
+        $upload_logo_image = $file_instance->image_uploader("logo","store logo",$default_image_switch ? 'logo' : '');
         if ($upload_logo_image->status){
             $upload_data = $upload_logo_image->data;
             $this->logo = $upload_data['file_path'];
@@ -314,7 +325,7 @@ class Store
         }
 
         //upload banner image
-        $upload_banner_image = $file_instance->image_uploader("banner",$this->type."banner",$default_image_switch ? 'long_banner' : '');
+        $upload_banner_image = $file_instance->image_uploader("banner","store banner",$default_image_switch ? 'long_banner' : '');
         if ($upload_banner_image->status){
             $upload_data = $upload_banner_image->data;
             $this->banner = $upload_data['file_path'];
@@ -357,13 +368,11 @@ class Store
     public function form_data_collection(){
 
         $this->active = 0;
-        $this->banner_switch = 0;
         $this->active = $_REQUEST['active'] ?? $this->active;
-        $this->banner_switch = $_REQUEST['banner_switch'] ?? $this->banner_switch;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->address = $_REQUEST['address'] ?? $this->address;
         $this->contact_number = $_REQUEST['contact_number'] ?? $this->contact_number;
-        $this->incharge_person = $_REQUEST['incharge_person'] ?? $this->incharge_person;
+        $this->sale_representative_id = $_REQUEST['sale_representative_id'] ?? $this->sale_representative_id;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

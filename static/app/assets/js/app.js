@@ -102,6 +102,7 @@ var urls = {
 
     add_store:{"url":"/add-store/:reference_id?","page":"add-store"},
     edit_store:{"url":"/edit-store/:store_id","page":"edit-store"},
+    store:{"url":"/store/:member_id","page":"store"},
 
     edit_show_room:{"url":"/edit-show-room/:show_room_id","page":"edit-show-room"},
     edit_my_company:{"url":"/edit-my-company/:branch_id","page":"edit-branch"},

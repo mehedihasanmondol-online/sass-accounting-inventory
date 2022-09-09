@@ -1,6 +1,6 @@
 <div id="page_content_inner" ng-controller="add_store">
     <h4>((page_title))</h4>
-    <form class="add-branch" data-ng-submit="submit()" id="form">
+    <form class="add-store" data-ng-submit="submit()" id="form">
         <div class="uk-grid print-area"  data-uk-grid-margin>
             <div class="uk-width-medium-10-10">
                 <!--<button ng-click="submit()" type="button">click</button>-->
@@ -58,17 +58,21 @@
                                             <label for="address">Address</label>
                                             <input class="md-input" type="text" id="address" name="address"/>
                                         </div>
+                                        
+                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale representative" >
+                                            <select class="sale-representative-selectize" name="sale_representative_id" >
+                                                <option value="">Sale representative</option>
+                                            </select>
+                                        </div>
 
+                                        <div class="uk-width-medium-1-2 "></div>
                                         <div class="uk-width-medium-1-2 ">
                                             <div class="uk-grid" data-uk-grid-margin="">
                                                 <div class="uk-width-medium-1-2">
                                                     <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
                                                     <label for="user_edit_active" class="inline-label">Active</label>
                                                 </div>
-                                                <div class="uk-width-medium-1-2">
-                                                    <input type="checkbox" checked data-switchery id="banner_switch" name="banner_switch" value="1">
-                                                    <label for="banner_switch" class="inline-label">Banner switch</label>
-                                                </div>
+
 
                                             </div>
                                         </div>

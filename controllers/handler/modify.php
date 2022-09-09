@@ -216,6 +216,11 @@
             $request_instance = new Branch();
             return $request_instance->update()->conclusion();
         }
+        function edit_store(){
+            $request_instance = new Store();
+            return $request_instance->update()->conclusion();
+        }
+        
 
 
         function edit_business_category(){

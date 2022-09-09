@@ -1,41 +1,20 @@
-// branch edit
-app.register.controller("edit_branch",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.page_title = "Edit branch";
+// store edit
+app.register.controller("edit_store",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    $scope.page_title = "Edit store";
     let latitude = 0;
     let longitude = 0;
 
     Models.dropify_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
-                $scope.type = Models.id_type_name($routeParams.branch_id,$rootScope);
-                let page_name = Models.page_name($location);
-                if (page_name === "edit-my-company"){
-                    $scope.page_title = "Edit my company";
-                }
-                if ($scope.type === "delivery_center"){
-                    $scope.page_title = "Edit delivery center";
-                }
-                else if ($scope.type === "office"){
-                    $scope.page_title = "Edit office";
-                }
-                else if ($scope.type === "factory"){
-                    $scope.page_title = "Edit factory";
-                }
-                else if ($scope.type === "warehouse"){
-                    $scope.page_title = "Edit warehouse";
-                }
-                else if ($scope.type === "showroom"){
-                    $scope.page_title = "Edit showroom";
-                }
-
-
-                let branch_id = $routeParams.branch_id;
+                $scope.type = Models.id_type_name($routeParams.store_id,$rootScope);
+                let store_id = $routeParams.store_id;
                 let member_id = "";
 
                 // Get profile information
-                Models.request_sender($http,"get","branch_info",function (data) {
+                Models.request_sender($http,"get","store_info",function (data) {
                     // console.log(data);
-                    $scope.branch = data;
+                    $scope.store = data;
                     $scope.name = data.name;
                     $scope.member_id = data.member_id;
                     member_id = data.member_id;
@@ -57,44 +36,37 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                         let tag_options = {
                             class_name: ".country-tag-chooser",
                             type: "country",
-                            default_value: $scope.branch.country
+                            default_value: $scope.store.country
                         };
                         Models.tag_chooser($http,$scope,function () {
 
                         },tag_options);
 
                         Models.controller_finder($http,$rootScope,{
-                            element:".incharge-person-selectize",
-                            controller_type:'admin'
+                            element:".sale-representative-selectize",
+                            controller_type:'sale_representative'
                         });
 
                     });
 
-                },["'"+branch_id+"'"]);
+                },["'"+store_id+"'"]);
 
                 $scope.submit = function () {
                     let others = {
-                        form_name:".edit-branch",
+                        form_name:".edit-store",
                         data: {
-                            branch_id:branch_id,
+                            store_id:store_id,
                             member_id:$scope.member_id,
-                            before_banner:$scope.branch.banner,
-                            before_logo:$scope.branch.logo,
+                            before_banner:$scope.store.banner,
+                            before_logo:$scope.store.logo,
                             edit:1,
                         }
                     };
 
-                    Models.request_sender($http,"update","edit_branch",function (data) {
+                    Models.request_sender($http,"update","edit_store",function (data) {
                         if (data.status){
-                            if (page_name === "edit-my-company"){
-                                let url = "/my-company/"+data.member_id;
-                                Models.add_action(data,$location,url);
-                            }
-                            else{
-                                let url = "/branches/"+$scope.type;
-                                Models.add_action(data,$location,url);
-                            }
-                            Models.insert_branch_data_by_response_in_offline(data,$rootScope);
+                            let url = "/stores"+($scope.reference_id ? '/' + $scope.reference_id : '');
+                            Models.add_action(data,$location,url);
 
                         }
                     },[],others);

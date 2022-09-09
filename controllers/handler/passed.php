@@ -434,6 +434,11 @@
             $request_instance = new Branch();
             return $request_instance->add($type)->conclusion();
         }
+        function add_store(){
+            $request_instance = new Store();
+            return $request_instance->add()->conclusion();
+        }
+
 
 
         function add_item_to_branch(){
