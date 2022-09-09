@@ -31,47 +31,80 @@
                             </ul>
                             <ul id="user_edit_tabs_content" class="uk-switcher uk-margin">
                                 <li>
-                                    <div class="uk-margin-top uk-margin-bottom">
-                                        <h3 class="full_width_in_card heading_c">
-                                            General info <a ng-if="dfdfdf" href="db-settings/((user.user_id))" class="uk-float-right" data-uk-tooltip="" title="Database settings"><i class="material-icons md-icon">settings_input_composite</i> </a>
-                                        </h3>
-                                        <div class="uk-grid" data-uk-grid-margin>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Name</b></label>
-                                                <br>
-                                                ((user.name))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label ><b>Mobile</b></label>
-                                                <br>
-                                                ((user.mobile))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Location</b></label>
-                                                <br>
-                                                ((user.location_name))
-                                            </div>
+                                    <div class="uk-grid">
+                                        <div class="uk-width-medium-3-10">
+                                            <h3 class="full_width_in_card heading_c">
+                                                Details
+                                            </h3>
+                                            <ul class="md-list md-list-addon">
+                                                <li>
+                                                    <div class="md-list-addon-element">
+                                                        <i class="md-list-addon-icon material-icons">accessibility</i>
+                                                    </div>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading"><a href="handlers/sale_representative/((user.user_id))">Sale representatives</a></span>
+                                                        <span class="uk-text-small uk-text-muted uk-text-truncate">Total ((summary.total_sale_representative))</span>
 
-                                            <div class="uk-width-medium-1-2">
-                                                <label ><b>Address</b></label>
-                                                <br>
-                                                ((user.address))
-                                            </div>
+                                                    </div>
+                                                </li>
 
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Contact person</b></label>
-                                                <br>
-                                                ((user.contact_person))
-                                            </div>
+                                                <li>
+                                                    <div class="md-list-addon-element">
+                                                        <i class="md-list-addon-icon material-icons">store</i>
+                                                    </div>
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading"><a href="shops/((user.user_id))">Stores</a></span>
+                                                        <span class="uk-text-small uk-text-muted uk-text-truncate">Total ((summary.total_store))</span>
+                                                    </div>
+                                                </li>
+
+                                            </ul>
 
 
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>2nd contact</b></label>
-                                                <br>
-                                                ((user.second_contact))
+                                        </div>
+                                        <div class="uk-width-medium-7-10">
+                                            <h3 class="full_width_in_card heading_c">
+                                                General info
+                                            </h3>
+                                            <div class="uk-grid" data-uk-grid-margin>
+                                                <div class="uk-width-medium-1-2">
+                                                    <label><b>Name</b></label>
+                                                    <br>
+                                                    ((user.name))
+                                                </div>
+                                                <div class="uk-width-medium-1-2">
+                                                    <label ><b>Mobile</b></label>
+                                                    <br>
+                                                    ((user.mobile))
+                                                </div>
+                                                <div class="uk-width-medium-1-2">
+                                                    <label><b>Location</b></label>
+                                                    <br>
+                                                    ((user.location_name))
+                                                </div>
+
+                                                <div class="uk-width-medium-1-2">
+                                                    <label ><b>Address</b></label>
+                                                    <br>
+                                                    ((user.address))
+                                                </div>
+
+                                                <div class="uk-width-medium-1-2">
+                                                    <label><b>Contact person</b></label>
+                                                    <br>
+                                                    ((user.contact_person))
+                                                </div>
+
+
+                                                <div class="uk-width-medium-1-2">
+                                                    <label><b>2nd contact</b></label>
+                                                    <br>
+                                                    ((user.second_contact))
+                                                </div>
+
+
+
                                             </div>
-
-
 
                                         </div>
 

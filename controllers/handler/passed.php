@@ -15,6 +15,11 @@
                 $request_instance = new Doctor();
                 return $request_instance->add()->conclusion();
             }
+            elseif ($controller_type == "sale_representative"){
+                $request_instance = new SaleRepresentative();
+                return $request_instance->add()->conclusion();
+            }
+
 
 
             $result = new Debugger();

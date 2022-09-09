@@ -405,6 +405,11 @@
         function password_checker(){
             return (new Profile())->password_checker()->conclusion();
         }
+        function distribution_summary_info($user_id){
+            return (new Distributor())->summary_info($user_id)->conclusion();
+        }
+
+
 
         function get_customer_last_chat(){
             return (new CustomerConversation())->customer_last_chat(array(
@@ -621,6 +626,14 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "sale_representatives"){
+                $request_instance = new SaleRepresentative();
+                $result = $request_instance->get_sale_representatives(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "distributor_id" => $query_data['reference_id'] ?? '',
+                ),$limit,$skip)->conclusion();
+            }
+
 
             elseif ($table_name == "branches"){
                 $request_instance = new Branch();
@@ -629,6 +642,13 @@
                     "type" => $query_data['type'] ?? '',
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "stores"){
+                $request_instance = new Store();
+                $result = $request_instance->get_stores(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
             elseif ($table_name == "branch_items"){
                 $request_instance = new BranchItem();
                 $pos_items = $query_data['pos'] ?? 0;

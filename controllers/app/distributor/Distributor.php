@@ -101,6 +101,21 @@ class Distributor extends Profile
 
     }
 
+    public function summary_info($user_id){
+        $debugger = new Debugger();
+        $debugger->data = array(
+            "total_sale_representative" => (new SaleRepresentativeDistributor($this->assistant->crud->connection))->total_sale_representative($user_id),
+            "total_store" => 0,
+        );
+
+
+        $debugger->status = 1;
+
+        return $debugger;
+
+    }
+
+
     public function update_balance($user_id,$balance){
         $this->assistant->crud->modifier("customers","where user_id = :user_id",array(
             "updates" => array(
@@ -112,6 +127,7 @@ class Distributor extends Profile
         ));
         return true;
     }
+
 
     public function estimate_distributors($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();

@@ -14,6 +14,8 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     $scope.worker_switch = 0;
     $scope.system_designer_switch = 0;
     $scope.doctor_switch = 0;
+    $scope.reference_id = $routeParams.reference_id || null;
+    $scope.reference_url_text = $scope.reference_id ? '/'+$scope.reference_id : '';
     $scope.all_switch_off = function(){
         $scope.all_switch = 0;
         $scope.admin_switch = 0;
@@ -21,6 +23,7 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
         $scope.worker_switch = 0;
         $scope.system_designer_switch = 0;
         $scope.doctor_switch = 0;
+        $scope.sale_representative_switch = 0;
     };
     let controller_type = $routeParams.controller_type;
     $scope.controller_type = controller_type;
@@ -44,6 +47,16 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
         $scope.doctor_switch = 1;
         $scope.collection_name = "doctors";
     }
+    else if(controller_type === "sale_representative"){
+        $scope.all_switch_off();
+        $scope.sale_representative_switch = 1;
+        $scope.collection_name = "sale_representatives";
+    }
+
+    if ($scope.reference_id){
+        $scope.query_data.reference_id = $scope.reference_id;
+    }
+
 
 
 
@@ -97,7 +110,6 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
                         $scope.rows.splice(index, 1);
                     }
                 }
-                console.log(data);
             })
 
         };
@@ -113,6 +125,10 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
                     prefix: prefix
                 }
             };
+
+            if ($scope.reference_id){
+                options.data.reference_id = $scope.reference_id;
+            }
 
             Models.export_data_from_data_table($http,options);
         }

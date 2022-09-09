@@ -836,6 +836,34 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+            array(
+                "id" => 198,
+                "menu_name" => "SR",
+                "parent_id" => 100,
+                "link" => "handlers/sale_representative",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 199,
+                "menu_name" => "Stores",
+                "parent_id" => 100,
+                "link" => "stores",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
 
             array(
                 "id" => 23,
@@ -953,6 +981,8 @@ class Menu
             ),
 
 
+
+
             array(
                 "id" => 7,
                 "menu_name" => "Admin",
@@ -967,6 +997,8 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
+
             array(
                 "id" => 192,
                 "menu_name" => "Doctor",
@@ -1512,12 +1544,23 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+
         }
         else{
             $index = $array_instance->index_number_in_array($list,"link","distributors");
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","handlers/sale_representative");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+            $index = $array_instance->index_number_in_array($list,"link","stores");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
+
         }
 
 

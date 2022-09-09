@@ -6,6 +6,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     $scope.permission_parts_branches = 0;
     $scope.device_permission = 0;
     $scope.mpo_switch = 0;
+    $scope.reference_id = $routeParams.reference_id || null;
     $scope.mpo_switch_on = function(){
         // assign territory selector
         let options = {
@@ -21,21 +22,8 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
     let controller_type = $routeParams.controller_type;
 
-    if (controller_type === "admin"){
-        $scope.page_title = "Add new admin";
-    }
-    else if(controller_type === "promoter"){
-        $scope.page_title = "Add new promoter";
-    }
-    else if(controller_type === "worker"){
-        $scope.page_title = "Add new worker";
-    }
-    else if(controller_type === "system_designer"){
-        $scope.page_title = "Add new system designer";
-    }
-    else if(controller_type === "doctor"){
-        $scope.page_title = "Add new doctor";
-    }
+    $scope.page_title = Models.readable_text($routeParams.controller_type || '');
+
 
     if ($scope.page_title !== ""){
         $scope.controller_type = controller_type;
@@ -206,10 +194,16 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                         $scope.submit = function () {
                             let others = {
                                 form_name:".add-controller",
-                                data:{}
+                                data:{
+
+                                }
                             };
                             others.data.login_schedule_switch = 0;
                             others.data.login_schedule = "";
+                            if ($scope.reference_id){
+                                others.data.reference_id = $scope.reference_id;
+                            }
+
                             let login_schedule_switch = $(".login-schedule [data-switchery]").prop("checked");
                             if (login_schedule_switch){
                                 others.data.login_schedule_switch = 1;
@@ -280,7 +274,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                         Models.add_action(data,$location);
                                     }
                                     else{
-                                        let url = "/profile/"+data.data.member_id;
+                                        let url = "/handlers/"+controller_type;
                                         Models.add_action(data,$location,url);
                                     }
 

@@ -391,6 +391,12 @@ class Profile
             $customer_instance->update_properties($user_id);
             $user_info = $customer_instance->get_doctor();
         }
+        elseif($this->type == "sale_representative"){
+            $customer_instance = new SaleRepresentative($this->assistant->crud->connection);
+            $customer_instance->update_properties($user_id);
+            $user_info = $customer_instance->get_sale_representative();
+        }
+
 
 
 
