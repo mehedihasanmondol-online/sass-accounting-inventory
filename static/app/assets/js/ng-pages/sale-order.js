@@ -74,60 +74,16 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                         }
 
-                        Models.request_sender($http,"get","get_default_customer",function (response) {
-                            $scope.default_customer_id = response.data.user_id;
-                            Models.customer_vendor_finder($http,$rootScope,{
-                                key_name:'customer',
-                                user_type:'customer',
-                                element:".user-selector",
-                                shortcut_tooltip:false,
-                                create:true,
-                                onInitialize:function (instance) {
-                                    if (response.data.user_id !== undefined){
-                                        response.data.label = response.data.name;
-                                        response.data.value = response.data.user_id;
-                                        instance.addOption(response.data);
-                                        instance.setValue(response.data.user_id);
-                                    }
-
-                                    $(".procceed-buttons .uk-button-dropdown").on("show.uk.dropdown",function (e) {
-                                        setTimeout(function () {
-                                            altair_uikit.reinitialize_grid_margin();
-                                        });
 
 
+                        Models.store_finder($http,$rootScope,{
+                            element:".report-store-selectize",
+                            sale_representative_id:Models.logged_user_id($rootScope),
+                            onInitialize:function (instance) {
 
-                                    });
-
-
-                                },
-                                onChange:function (value,instance) {
-
-                                    let button_dropdown = $(instance.$input).closest('.uk-button-dropdown');
-                                    let list = Models.get_list_from_selectize(instance);
-                                    let user_info = Models.filter_in_array(list,{user_id:value});
-
-                                    if(!user_info){
-                                        if (value !== ""){
-
-                                            let user_form = $(instance.$input).closest('.payment-form').find(".new-user-form");
-                                            user_form.removeClass("uk-hidden");
-                                            let name_field = user_form.find("[name='name']");
-                                            name_field.val(value);
-                                            Models.update_inputs();
-                                            name_field.focus();
-                                            UIkit.dropdown(button_dropdown).hide();
-                                            UIkit.dropdown(button_dropdown).show();
-                                        }
-
-                                    }
-
-
-                                }
-
-                            });
+                            },
+                            set_first:true
                         });
-
 
                     };
 
@@ -604,7 +560,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 }
                             }
 
-                            let receiver_id_selectize = Models.get_selectize_instance(cart_actions.find(".user-selector"));
+                            let receiver_id_selectize = Models.get_selectize_instance(cart_actions.find(".report-store-selectize"));
                             if (receiver_id_selectize){
                                 result.receiver_id = receiver_id_selectize.getValue();
                                 if (result.receiver_id === ''){
@@ -633,7 +589,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             let other = {
                                 form_name:form,
                                 data:{
-                                    type_option:"sale",
+                                    type_option:"sale_order",
                                     document_type:"invoice",
                                 }
                             };
@@ -641,13 +597,10 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                             let payment_requirement = $scope.payment_requirement(cart_actions);
                             Object.assign(other.data,payment_requirement);
-                            if (!payment_requirement.bank_id){
-                                Models.notify("Payment method required");
-                                return;
-                            }
+
 
                             if (!payment_requirement.receiver_id){
-                                Models.notify("Customer required");
+                                Models.notify("Store required");
                                 return;
                             }
 
@@ -691,20 +644,17 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                             }
                             other.data_list = data_list;
-                            let discount = $(".calculation").find("[name='discount']").val();
+                            let discount = $(".calculation").find("[name='discount']").val() || 0;
                             let discount_type = $(".discount-type .uk-active").attr("data-type");
                             other.data.discount = discount;
                             other.data.discount_type = discount_type;
                             $(".pos-payment-button").text("Loading...");
                             $scope.rootScope = $rootScope;
-                            Models.request_sender($http,"post","order",function (response) {
+                            Models.request_sender($http,"post","sale_order",function (response) {
                                 if(response.status){
-                                    $(".pos-payment-button").text("Payment");
+                                    $(".pos-payment-button").text("Order");
                                     $scope.clear_cart();
                                     $scope.sales_rows.unshift(response.data);
-
-                                    /// update stock by last stock updates from response data
-                                    Models.update_stocks($rootScope,response.stock_updates,$scope.rows);
 
                                     // $rootScope.bag_switch();
                                     $(".procceed-buttons").each(function () {
@@ -716,7 +666,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                     $("[name='cash_given']").val('');
 
-                                    Models.pos_print($http,response.data.document_id,$rootScope);
+                                    Models.pos_print($http,response.data.document_id,$rootScope,'get_pos_sale_order_print_data');
                                 }
                                 else{
                                     $(".pos-payment-button").text("Failed");

@@ -45,6 +45,7 @@ class AppRenderRequirementPropertyView{
     public $logged_customer_id = true;
     public $activate_worker = true;
     public $logged_branch_id = true;
+    public $logged_distributor_id = true;
     public $branches = true;
     public $last_activate_branch = true;
     public $logged_branch = true;

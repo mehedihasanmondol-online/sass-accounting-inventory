@@ -161,6 +161,17 @@ class DistributorBalanceReportView extends Distributor {
     }
 }
 
+class DistributorAsBranchView extends Distributor {
+    public $contact_number = "profiles.mobile as contact_number";
+    public $name = "profiles.name";
+
+    public function __construct()
+    {
+        $this->address = "customers.address";
+
+    }
+}
+
 class DistributorDocumentView extends Distributor {
 
     public $receiver_company_name = "profiles.name as receiver_company_name";

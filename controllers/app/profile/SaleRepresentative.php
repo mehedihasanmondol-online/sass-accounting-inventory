@@ -18,7 +18,7 @@ class SaleRepresentative extends Profile
     public $designation_id = "";
     public $blood_group_id = "";
 
-    public $distributor_id = array();
+    public $distributor_id = '';
 
 
     public function __construct($connection=null)
@@ -44,6 +44,9 @@ class SaleRepresentative extends Profile
         }
         $this->login_schedule = json_decode($this->login_schedule,true);
         $this->basic_salary = $this->assistant->number->amount($this->basic_salary);
+        $distributor_instance = new SaleRepresentativeDistributor($this->assistant->crud->connection);
+        $distributor_instance->update_properties($user_id);
+        $this->distributor_id = $distributor_instance->distributor_id;
 
         return true;
     }

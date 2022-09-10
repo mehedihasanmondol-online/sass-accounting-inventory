@@ -873,6 +873,17 @@
 
         }
 
+        function estimate_stores($keyword,$skip=0){
+            $request_instance = new Store();
+            return $request_instance->get_stores(array(
+                "search_keyword" => $keyword,
+                "store_ids" => $_REQUEST['store_ids'] ?? '',
+                "sale_representative_id" => $_REQUEST['sale_representative_id'] ?? ''
+            ),100,$skip)->conclusion();
+
+        }
+
+
         function estimate_receipt_items($keyword,$skip=0,$type=null){
             $request_instance = new AccountHead();
             return $request_instance->estimate_account_heads_in_element_match(array(
@@ -1394,6 +1405,10 @@
         function get_pos_print_data($document_id){
             return (new PosOrder())->get_print_data($document_id)->conclusion();
         }
+        function get_pos_sale_order_print_data($document_id){
+            return (new PosSaleOrder())->get_print_data($document_id)->conclusion();
+        }
+
 
 
 

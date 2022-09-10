@@ -30,6 +30,11 @@
             $request_instance = new PosOrder();
             return $request_instance->add()->conclusion();
         }
+        function sale_order(){
+            $request_instance = new PosSaleOrder();
+            return $request_instance->add()->conclusion();
+        }
+
         function add_delete_reason(){
             return (new DeleteReason())->add()->conclusion();
         }

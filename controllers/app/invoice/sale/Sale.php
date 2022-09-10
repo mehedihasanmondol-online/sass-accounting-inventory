@@ -882,6 +882,8 @@ class Sale
                 "combined_stock_id" => '',
                 "promotion_status" => $filter['promotion_status'],
                 "promotion_category" => $filter['promotion_category'],
+                "promotion_start_time" => $filter['promotion_start_time'],
+                "promotion_end_time" => $filter['promotion_end_time'],
                 "vat" => $filter['vat_amount'],
                 "vat_type" => $filter['vat_type'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))

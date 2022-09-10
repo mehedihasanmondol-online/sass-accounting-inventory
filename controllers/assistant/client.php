@@ -154,6 +154,10 @@ class Client
     function logged_user_device(){
         return $this->user_cookies_data()['device'];
     }
+    function logged_distributor_id(){
+        return $this->user_cookies_data()['logged_distributor_id'];
+    }
+
 
     function logged_branch_id(){
         $branch_id = "public";
@@ -170,13 +174,16 @@ class Client
         }
         return $customer_id;
     }
+
     function user_cookies_data(){
         $return_object = array(
             "logged_user_id" => "",
             "device" => "",
             "logged_user_row_id" => "",
             "logged_branch_id" => "public",
+            "logged_distributor_id" => "",
         );
+
         if (isset($_SESSION['logged_user_id'])){
             $return_object['logged_user_id'] = $_SESSION['logged_user_id'];
         }
@@ -189,6 +196,11 @@ class Client
         if (isset($_SESSION['logged_branch_id'])){
             $return_object['logged_branch_id'] = $_SESSION['logged_branch_id'];
         }
+
+        if (isset($_SESSION['logged_distributor_id'])){
+            $return_object['logged_distributor_id'] = $_SESSION['logged_distributor_id'];
+        }
+
 
         return $return_object;
     }
@@ -204,6 +216,10 @@ class Client
     function set_logged_user_row_id($row_id){
         $_SESSION['logged_user_row_id'] = $row_id;
     }
+    function set_distributor_id($distributor_id){
+        $_SESSION['logged_distributor_id'] = $distributor_id;
+    }
+
     function unset_logged_branch(){
         unset($_SESSION['logged_branch_id']);
     }
@@ -213,9 +229,15 @@ class Client
     function unset_logged_device(){
         unset($_SESSION['device']);
     }
+
     function unset_logged_user_row_id(){
         unset($_SESSION['logged_user_row_id']);
     }
+
+    function unset_distributor_id(){
+        unset($_SESSION['logged_distributor_id']);
+    }
+
 
 
 

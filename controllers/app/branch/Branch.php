@@ -37,6 +37,10 @@ class Branch
         ),
 
     );
+
+    public $default_distribution_branch_name = "Delivery center";
+
+
     public function __construct($connection = null)
     {
 

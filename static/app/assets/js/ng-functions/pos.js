@@ -446,10 +446,10 @@ Models.sales_request_data_load = function ($http, $scope, $rootScope, $timeout,c
 };
 
 
-Models.pos_print = function ($http,document_id,$rootScope) {
+Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos_print_data') {
     let print_setting = Models.user_setting_by_key("pos_print",$rootScope);
     if (print_setting.printer_type !== ''){
-        Models.request_sender($http,"get","get_pos_print_data",function (response) {
+        Models.request_sender($http,"get",function_name,function (response) {
             if (response.status){
                 Models.$http($http,
                     Models.form_data_maker("",
@@ -459,6 +459,7 @@ Models.pos_print = function ($http,document_id,$rootScope) {
                             settings:JSON.stringify(response.data.settings),
                             user_settings:JSON.stringify(response.data.user_settings),
                             server:response.data.server,
+                            sale_order_print:response.data.sale_order_print || 0,
                             // download:true
                         }),function (response) {
 
@@ -474,19 +475,27 @@ Models.pos_print = function ($http,document_id,$rootScope) {
                                 }
                             }
 
-                        },true,'http://127.0.0.1:5253/pos-print.php',false)
-                    // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
+                        // },true,'http://127.0.0.1:5253/pos-print.php',false)
+                    },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
             }
         },["'"+document_id+"'"]);
 
 
     }
     else{
+
         /// temporary solution of pos print
-        var myWindow = window.open("default-pos-print.php?document_id="+document_id, "_blank", "width=400");
+
+        if (function_name == 'get_pos_print_data') {
+            var myWindow = window.open("default-pos-print.php?document_id="+document_id, "_blank", "width=400");
+        }
+        else{
+            var myWindow = window.open("default-pos-print.php?document_id="+document_id+"&sale_order_print=1", "_blank", "width=400");
+        }
         myWindow.print();
         myWindow.addEventListener('afterprint',function () {
             myWindow.close();
         });
+
     }
 };

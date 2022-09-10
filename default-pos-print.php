@@ -57,10 +57,13 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 </head>
 <body>
     <?php
+        $sale_order_print = $_REQUEST['sale_order_print'] ?? 0;
+
         $setting_instance->update_item_additional_fields_property();
         $settings = $software_info;
 
-    $print_data = (new PosOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
+
+        $print_data = (new PosSaleOrder($setting_instance->assistant->crud->connection))->get_print_data($_REQUEST['document_id'] ?? '')->data;
         if ($print_data){
 
             $order_info = $print_data['order_info'];
@@ -86,8 +89,15 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
         <h3><?php echo $settings['company_name'] ?></h3>
 
     </div>
+
+    <?php if (!$sale_order_print){?>
     <div>Invoice no:<?php echo $order_info['member_id'] ?></div>
     <div>Customer: <?php echo $order_info['receiver_company_name'] ?></div>
+    <?php } else{?>
+                <div>Order:<?php echo $order_info['member_id'] ?></div>
+                <div>Store: <?php echo $order_info['receiver_company_name'] ?></div>
+
+            <?php } ?>
 
     <?php
     if($settings['multiple_branch']){
@@ -100,7 +110,11 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 
 
     <div class="text-center">
+        <?php if (!$sale_order_print){?>
         == SALE ==
+        <?php } else{?>
+            == Order ==
+        <?php } ?>
         <br>
         <br>
     </div>
@@ -194,6 +208,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <th>:</th>
             <th class="text-right"><?php echo $order_info['net_payable_amount']; ?> <?php echo $software_info['currency']; ?></th>
         </tr>
+        <?php if (!$sale_order_print){ ?>
         <tr>
             <th>Balance due</th>
             <th>:</th>
@@ -212,6 +227,7 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
                 ?>
             </th>
         </tr>
+        <?php } ?>
 
 
 

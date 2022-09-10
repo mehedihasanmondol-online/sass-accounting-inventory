@@ -37,6 +37,7 @@ class AppRenderRequirement
     public $logged_customer_id;
     public $activate_worker;
     public $logged_branch_id;
+    public $logged_distributor_id;
     public $branches = array();
     public $last_activate_branch;
     public $logged_branch;
@@ -118,6 +119,16 @@ class AppRenderRequirement
         if ($this->logged_branch_id){
             $branch_instance->update_properties($this->logged_branch_id);
             $this->logged_branch = $branch_instance->get_branch();
+        }
+
+        $this->logged_distributor_id = $this->assistant->client->logged_distributor_id();
+
+        if (!$this->logged_distributor_id and (new IdInformation())->id_type_name($this->logged_user_id) == 'sale_representative'){
+            $sr_distributor = new SaleRepresentativeDistributor($this->assistant->crud->connection);
+            $sr_distributor->update_properties($this->logged_user_id);
+            $this->logged_distributor_id = $sr_distributor->distributor_id;
+            $this->assistant->client->set_distributor_id($this->logged_distributor_id);
+
         }
 
 

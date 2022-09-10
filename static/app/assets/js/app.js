@@ -1192,159 +1192,171 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                    //     $location.path("/login");
                    // }
 
-                   let page = Models.page_name($location);
-                   let page_name = Models.page_name($location,[2]);
-                   let controller_type = Models.logged_user_type($rootScope);
-
-                   $scope.denied_page = function () {
-                       $rootScope.page_access = 0;
-                       $rootScope.denied_page_switch = 1;
-                       $rootScope.document_switch = 0;
-                       $rootScope.logged = 1;
-                       return false;
-                   };
+                   Models.get_main_menus($http,$rootScope,function (menu_list) {
+                       menu_list.forEach(function (item) {
+                           $scope.public_pages.push(item.link.split('/')[0]);
+                       });
 
 
-                   $scope.access_open = function () {
-                       $rootScope.page_access = 1;
-                       $rootScope.logged = 1;
-                       $rootScope.denied_page_switch = 0;
-                   };
-                   $scope.payment_check = function(){
-                       // check company balance is available if the site is sub domain
-                       if (Number(basic_data.company_balance) < 0 && !basic_data.is_main_domain){
-                           $scope.non_requirement_pages.push("payments");
-                           let optional_page = $scope.non_requirement_pages.indexOf(page_name);
-                           let root_optional_page = $scope.non_requirement_pages.indexOf(page);
-                           if (optional_page === -1 || root_optional_page === -1 ){
-                               Models.request_sender($http,"get","sub_domain_balance",function (balance_info) {
-                                   if (Number(balance_info.company_balance < 0)){
-                                       $location.path("/payments");
-                                   }
-                                   else{
-                                       $rootScope.basic_info.company_balance = balance_info.company_balance;
-                                   }
-                               });
-                           }
-                       }
-                   };
+                       let page = Models.page_name($location);
+                       let page_name = Models.page_name($location,[2]);
+                       let controller_type = Models.logged_user_type($rootScope);
 
-                   let logged_user_id = $rootScope.basic_info.logged_user_id;
+                       $scope.denied_page = function () {
+                           $rootScope.page_access = 0;
+                           $rootScope.denied_page_switch = 1;
+                           $rootScope.document_switch = 0;
+                           $rootScope.logged = 1;
+                           return false;
+                       };
 
-                   let public_page = $scope.public_pages.indexOf(page_name);
-                   let root_public_page = $scope.public_pages.indexOf(page);
 
-                   if (public_page !== -1){
-                       $scope.access_open();
-                       $scope.payment_check();
-                       return false;
-                   }
-                   else if (root_public_page !== -1 ){
-                       $scope.access_open();
-                       $scope.payment_check();
-                       return false;
-                   }
-                   else{
-                       $scope.payment_check();
-                       basic_data = $rootScope.basic_info;
-                       if (controller_type === "system_designer"){
-                           let root_initial_page = $scope.initial_pages.indexOf(page_name);
-                           let initial_page = $scope.initial_pages.indexOf(page);
-                           if ((initial_page === -1) && (root_initial_page === -1)){
-                               /// if branch not selected
-                               let logged_branch_id = basic_data.logged_branch_id;
-                               if (logged_branch_id === undefined){
-                                   if ($scope.login_check()) {
-                                       $location.path("/branch-error");
-                                   }
-
+                       $scope.access_open = function () {
+                           $rootScope.page_access = 1;
+                           $rootScope.logged = 1;
+                           $rootScope.denied_page_switch = 0;
+                       };
+                       $scope.payment_check = function(){
+                           // check company balance is available if the site is sub domain
+                           if (Number(basic_data.company_balance) < 0 && !basic_data.is_main_domain){
+                               $scope.non_requirement_pages.push("payments");
+                               let optional_page = $scope.non_requirement_pages.indexOf(page_name);
+                               let root_optional_page = $scope.non_requirement_pages.indexOf(page);
+                               if (optional_page === -1 || root_optional_page === -1 ){
+                                   Models.request_sender($http,"get","sub_domain_balance",function (balance_info) {
+                                       if (Number(balance_info.company_balance < 0)){
+                                           $location.path("/payments");
+                                       }
+                                       else{
+                                           $rootScope.basic_info.company_balance = balance_info.company_balance;
+                                       }
+                                   });
                                }
                            }
+                       };
+
+                       let logged_user_id = $rootScope.basic_info.logged_user_id;
+
+                       let public_page = $scope.public_pages.indexOf(page_name);
+                       let root_public_page = $scope.public_pages.indexOf(page);
+
+                       if (public_page !== -1){
+                           $scope.access_open();
+                           $scope.payment_check();
+                           return false;
+                       }
+                       else if (root_public_page !== -1 ){
+                           $scope.access_open();
+                           $scope.payment_check();
+                           return false;
                        }
                        else{
-                           /// if branch not selected
-                           let root_initial_page = $scope.branch_less_pages.indexOf(page_name);
-                           let initial_page = $scope.branch_less_pages.indexOf(page);
-                           if ((initial_page === -1) && (root_initial_page === -1)){
-                               /// if branch not selected
-                               let logged_branch_id = basic_data.logged_branch_id;
-                               if (logged_branch_id === undefined){
-                                   if ($scope.login_check()) {
-                                       $location.path("/branch-error");
-                                   }
+                           $scope.payment_check();
+                           basic_data = $rootScope.basic_info;
+                           if (controller_type === "system_designer"){
+                               let root_initial_page = $scope.initial_pages.indexOf(page_name);
+                               let initial_page = $scope.initial_pages.indexOf(page);
+                               if ((initial_page === -1) && (root_initial_page === -1)){
+                                   /// if branch not selected
+                                   let logged_branch_id = basic_data.logged_branch_id;
+                                   if (logged_branch_id === undefined){
+                                       if ($scope.login_check()) {
+                                           $location.path("/branch-error");
+                                       }
 
+                                   }
                                }
                            }
+                           else{
+                               /// if branch not selected
+                               let root_initial_page = $scope.branch_less_pages.indexOf(page_name);
+                               let initial_page = $scope.branch_less_pages.indexOf(page);
+                               if ((initial_page === -1) && (root_initial_page === -1)){
+                                   /// if branch not selected
+                                   let logged_branch_id = basic_data.logged_branch_id;
+                                   if (logged_branch_id === undefined){
+                                       if ($scope.login_check()) {
+                                           $location.path("/branch-error");
+                                       }
 
+                                   }
+                               }
+
+                           }
                        }
-                   }
 
-                   if (controller_type === "system_designer"){
-                       return ;
-                   }
-                   else{
-                       let software_info = basic_data.software_info;
-                       if (software_info !== undefined){
-                           let construction_mode = software_info.construction_mode;
-                           if (construction_mode !== undefined){
-                               let status = construction_mode.active;
-                               if (status){
-                                   $rootScope.construction_time = construction_mode.date +" "+ construction_mode.time;
-                                   // console.log($rootScope.construction_time);
-                                   if (Date.parse($rootScope.construction_time) > Date.now()) {
-                                       $location.path('/construction-mode');
-                                       let logged_user = $rootScope.basic_info.logged_user;
-                                       if (logged_user!==undefined){
-                                           let access_menus = logged_user.access_menus;
-                                           if (access_menus !== undefined){
-                                               $rootScope.basic_info.logged_user.access_menus = [];
-                                               service.main_menu_reload();
+                       if (controller_type === "system_designer"){
+                           return ;
+                       }
+                       else{
+                           let software_info = basic_data.software_info;
+                           if (software_info !== undefined){
+                               let construction_mode = software_info.construction_mode;
+                               if (construction_mode !== undefined){
+                                   let status = construction_mode.active;
+                                   if (status){
+                                       $rootScope.construction_time = construction_mode.date +" "+ construction_mode.time;
+                                       // console.log($rootScope.construction_time);
+                                       if (Date.parse($rootScope.construction_time) > Date.now()) {
+                                           $location.path('/construction-mode');
+                                           let logged_user = $rootScope.basic_info.logged_user;
+                                           if (logged_user!==undefined){
+                                               let access_menus = logged_user.access_menus;
+                                               if (access_menus !== undefined){
+                                                   $rootScope.basic_info.logged_user.access_menus = [];
+                                                   service.main_menu_reload();
+                                               }
                                            }
                                        }
-                                   }
 
-                               }
-                               else{
-                                   $rootScope.construction_time = null;
+                                   }
+                                   else{
+                                       $rootScope.construction_time = null;
+                                   }
                                }
                            }
                        }
-                   }
-                   if (page === "profile"){
-                       $rootScope.logged = 1;
-                       return ;
-                   }
-                   let user_access_menus = Models.user_access_menus($rootScope);
-                   let get_access_keys = [];
-
-                   if ($rootScope.basic_info !== undefined && user_access_menus !== undefined){
-                       for (let x of user_access_menus){
-                           get_access_keys.push(Number(x.value));
+                       if (page === "profile"){
+                           $rootScope.logged = 1;
+                           return ;
                        }
-                       Models.get_main_menus($http,$rootScope,function (main_menus) {
-                           let menu_info = Models.custom_filter(main_menus,"link",page_name);
-                           if (menu_info !== undefined){
-                               let menu_id = menu_info.id;
-                               let exist = get_access_keys.indexOf(menu_id);
-                               if (exist === -1){
-                                   $scope.denied_page();
+                       let user_access_menus = Models.user_access_menus($rootScope);
+                       let get_access_keys = [];
 
+                       if ($rootScope.basic_info !== undefined && user_access_menus !== undefined){
+                           for (let x of user_access_menus){
+                               get_access_keys.push(Number(x.value));
+                           }
+                           Models.get_main_menus($http,$rootScope,function (main_menus) {
+                               let menu_info = Models.custom_filter(main_menus,"link",page_name);
+                               if (menu_info !== undefined){
+                                   let menu_id = menu_info.id;
+                                   let exist = get_access_keys.indexOf(menu_id);
+                                   if (exist === -1){
+                                       $scope.denied_page();
+
+                                   }
+                                   else{
+                                       $scope.access_open();
+                                   }
                                }
+                               // else if (menu_info === undefined) {
+                               //     $scope.denied_page();
+                               // }
                                else{
                                    $scope.access_open();
                                }
-                           }
-                           // else if (menu_info === undefined) {
-                           //     $scope.denied_page();
-                           // }
-                           else{
-                               $scope.access_open();
-                           }
-                       })
-                   }
-                   else if(user_access_menus === undefined){
-                       $scope.denied_page();
-                   }
+                           })
+                       }
+                       else if(user_access_menus === undefined){
+                           $scope.denied_page();
+                       }
+
+
+                   });
+
+
+
                });
            }) ;
         });

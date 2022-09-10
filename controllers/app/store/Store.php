@@ -92,6 +92,7 @@ class Store
 
         $search_keyword = $requirement['search_keyword'] ?? '';
         $distributor_id = $requirement['distributor_id'] ?? '';
+        $sale_representative_id = $requirement['sale_representative_id'] ?? '';
         $store_ids = $requirement['store_ids'] ?? '';
         if (gettype($store_ids) != 'array'){
             $store_ids = explode(",",$store_ids);
@@ -117,6 +118,11 @@ class Store
             $sql .= " and sale_representative_distributors.distributor_id = :distributor_id ";
             $data[':distributor_id'] = $distributor_id;
         }
+        if ($sale_representative_id){
+            $sql .= " and stores.sale_representative_id = :sale_representative_id ";
+            $data[':sale_representative_id'] = $sale_representative_id;
+        }
+
 
 
         if ($store_ids){

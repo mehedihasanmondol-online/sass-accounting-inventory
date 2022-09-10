@@ -194,6 +194,13 @@ class Item
         $array_instance = new ArrayAction();
         $number_instance = $this->assistant->number;
         /// bonus calculation
+        ///
+        $item['promotion_status'] = 0;
+        $current_time = $this->assistant->time->current_time_stamp();
+        if ($item['promotion_start_time'] <= $current_time and $item['promotion_end_time'] >= $current_time ){
+            $item['promotion_status'] = 1;
+        }
+
         if ($item['promotion_status']){
             $rule_of_bonus = array();
 

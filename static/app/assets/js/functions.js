@@ -5829,6 +5829,239 @@ Models.branch_finder = function ($http,$rootScope,options = {}) {
     });
 };
 
+Models.store_finder = function ($http,$rootScope,options = {}) {
+    let default_options = {
+        key_name:"store_"+this.type,
+        element:".store-finder",
+        type:"",
+        create:false,
+        set_first:false,
+        sale_representative_id:0,
+        multiple:false,
+        initial_load:true,
+        address_view:true,
+        onChange:function () {
+
+        },
+        onInitialize:function () {
+
+        },
+        setDefaultValue:function (instance) {
+            let default_value_string = $(instance.$input).attr("data-default-value") || '';
+            let default_values = default_value_string.split(',').filter(function (item) {
+                return item.length;
+            });
+
+            if (default_values.length > 1){
+                for(let df_value of default_values){
+                    instance.addItem(df_value);
+                }
+            }
+            else{
+                instance.setValue(default_value_string);
+            }
+        },
+        add_options:function (instance,options) {
+
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.store_id;
+                instance.addOption(item);
+            }
+            
+        }
+    };
+    Object.assign(default_options,options);
+    if ($rootScope[default_options.key_name] === undefined){
+        $rootScope[default_options.key_name] = {
+            items:[],
+            skip:[]
+        };
+    }
+    function search(that,keyword,call_back=function () {},default_store_id=null){
+        let skip = 0;
+        let key_data = $rootScope[default_options.key_name];
+        let skip_data = key_data.skip;
+        let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+        if (keyword_index !== -1){
+            skip = skip_data[keyword_index].amount;
+        }
+
+        let other = {
+            data:{}
+        };
+        if (default_store_id){
+            other.data.store_ids = default_store_id;
+        }
+
+        if (default_options.sale_representative_id){
+            other.data.sale_representative_id = default_options.sale_representative_id;
+        }
+
+
+        Models.request_sender($http,"get","estimate_stores",function (response) {
+            if (response.data !== undefined){
+                let key_data = $rootScope[default_options.key_name];
+
+                if (response.limit_action){
+                    let skip_data = key_data.skip;
+                    let keyword_index = Models.index_number(key_data.skip,"keyword",keyword);
+                    if (keyword_index !== -1){
+                        skip_data[keyword_index].amount += response.data.length;
+                    }
+                    else{
+                        skip_data.push({keyword:keyword,amount:response.data.length});
+                    }
+                }
+
+                key_data.items = key_data.items.concat(response.data);
+
+                default_options.add_options(that,response.data);
+
+                if (response.limit_action && keyword.length){
+                    that.refreshOptions();
+                }
+
+                call_back(response.data);
+
+            }
+        },["'"+keyword+"'",skip],other);
+    }
+
+    let create = false;
+    let plugins = {};
+    if (default_options.multiple){
+        plugins = {
+            'remove_button': {
+                label: ''
+            }
+        };
+    }
+
+
+    Models.custom_selectize(default_options.element,{
+        create: create,
+        plugins,
+        searchField:["label",'name'],
+        onChange:function(value){
+            default_options.onChange(value,this);
+            Models.selectize_height_reinitialized(this);
+        },
+        onInitialize:function () {
+            let that = this;
+            if (default_options.initial_load){
+                let default_value = $(that.$input).attr("data-default-value");
+                let items  = $rootScope[default_options.key_name].items;
+                if (!items.length){
+
+                    if (default_value !== undefined){
+                        search(that,"",function () {
+                            default_options.setDefaultValue(that);
+
+                            default_options.onInitialize(that);
+                        },default_value);
+                    }
+                    else{
+                        search(that,"",function (items) {
+                            if (default_options.set_first){
+                                that.setValue(items[0].store_id);
+                            }
+                            default_options.onInitialize(that);
+                        });
+                    }
+
+
+                }
+                else{
+                    let store_ids = [];
+                    let default_values = (default_value || '').split(',').filter(function (item) {
+                        return item.length;
+                    });
+
+                    default_options.add_options(that,items);
+
+                    let default_item_available = store_ids.filter(function (value) {
+                        let status = false;
+                        if (default_values.indexOf(value) !== -1){
+                            status = true;
+                        }
+                        return status;
+                    });
+
+                    if (default_item_available.length === default_values.length){
+                        default_options.setDefaultValue(that);
+                    }
+                    else{
+                        search(that,"",function () {
+                            default_options.setDefaultValue(that);
+                            default_options.onInitialize(that);
+                        },default_value);
+                    }
+
+
+                    if (default_options.set_first){
+                        that.setValue(items[0].store_id);
+                    }
+                    default_options.onInitialize(that);
+                }
+            }
+            else{
+                default_options.onInitialize(that);
+            }
+            Models.selectize_height_reinitialized(this);
+
+
+            $(that.$wrapper).on("keyup","input",function (e) {
+                let keyCode = e.keyCode || e.which;
+                if ($(this).val() !== ''){
+                    if (e.ctrlKey && keyCode === 32) {
+                        e.preventDefault();
+                        search(that,$(this).val());
+                        // Ctrl+Space pressed
+                        return false;
+                    }
+                }
+
+            });
+
+        },
+        onType:function (value) {
+            let that = this;
+            if (!that.currentResults.total){
+                search(that,value);
+            }
+
+        },
+        render: {
+            option: function(data, escape) {
+                let template = '<div class="option">';
+                template += escape(data.name);
+                if (default_options.address_view){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                }
+
+
+                template += '</span>';
+                template += '</div>';
+                return template;
+
+            },
+            item: function(data, escape) {
+                let template = '<div class="item">';
+                template += escape(data.name);
+                if (default_options.address_view){
+                    template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.address) ;
+                }
+
+
+                template += '</span>';
+                template += '</div>';
+                return template;
+            }
+        },
+    });
+};
+
 Models.tag_finder = function ($http,$rootScope,options = {}) {
     let default_options = {
         key_name:this.type+"_tag",

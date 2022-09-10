@@ -222,6 +222,8 @@ class BranchItemStockSaleView {
     public $default_unit_id = "items.default_unit_id";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
+    public $promotion_end_time = "items.promotion_end_time";
+    public $promotion_start_time = "items.promotion_start_time";
     public $vat_amount = "items.vat_amount";
     public $vat_type = "items.vat_type";
     public function __construct()

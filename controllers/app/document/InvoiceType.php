@@ -22,6 +22,8 @@ class InvoiceType implements DocumentTypeMeta
         $this->add_document_option("Cancel",5,"cancel",(new UndeliveredCancelOption())->options,(new UndeliveredCancelOptionSwitch())->switch_list());
         $this->add_document_option("Invoice money receipt",31,"invoice_money_receipt",array(),array());
         $this->add_document_option("Change money receipt",32,"change_money_receipt",array(),array());
+        $this->add_document_option("Sale order",44,"sale_order");
+
 //        $this->add_document_option("Sale return money receipt",35,"sale_return_money_receipt",array(),array());
 
 
