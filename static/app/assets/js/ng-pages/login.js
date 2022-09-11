@@ -112,7 +112,7 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                     });
                 }
 
-                let redirect_page = "/profile/"+member_id;
+                let redirect_page = "/home";
                 if (data.last_routed_page){
                     redirect_page = data.last_routed_page;
                 }

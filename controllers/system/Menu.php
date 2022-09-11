@@ -1517,6 +1517,73 @@ class Menu
 
         );
 
+        if ($this->assistant->client->logged_user_type() == 'distributor'){
+            $list[] = array(
+                "id" => 202,
+                "menu_name" => "distributor",
+                "parent_id" => 0,
+                "link" => "distributor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+            $list[] = array(
+                "id" => 204,
+                "menu_name" => "edit-distributor",
+                "parent_id" => 0,
+                "link" => "edit-distributor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
+            $list[] = array(
+                "id" => 203,
+                "menu_name" => "sale representative",
+                "parent_id" => 0,
+                "link" => "handlers",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+            $list[] = array(
+                "id" => 205,
+                "menu_name" => "edit-profile",
+                "parent_id" => 0,
+                "link" => "edit-profile",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+            $list[] = array(
+                "id" => 206,
+                "menu_name" => "add-controller",
+                "parent_id" => 0,
+                "link" => "add-controller",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
+
+
+        }
+
 
 
         $list = array_merge($top_menus,$list);

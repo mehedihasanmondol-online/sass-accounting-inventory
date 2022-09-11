@@ -4,8 +4,13 @@ app.register.controller("profile",['$scope','$http','$rootScope','service','$loc
 
         $scope.logged_member_id = Models.logged_user($rootScope).member_id || '';
         $routeParams.member_id = $routeParams.member_id || $scope.logged_member_id;
+
         Models.request_sender($http,"get","controller_info",function (data) {
             $scope.user = data;
+            if (Models.logged_user_type($rootScope) === 'distributor' && Models.logged_user_id($rootScope) === data.user_id){
+                $location.path('/distributor/'+ $routeParams.member_id);
+            }
+
             // reformat joining date for date picker
             let joining_date = $scope.user.joining_date;
             let split = joining_date || "0000-00-00 00:00:00".split(" ");

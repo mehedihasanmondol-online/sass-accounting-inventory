@@ -453,13 +453,6 @@ class Distributor extends Profile
         $this->contact_person = $_REQUEST['contact_person'] ?? $this->contact_person;
         $this->location = $_REQUEST['location'] ?? $this->location;
 
-        /// password encripted by md5
-        if (!$this->user_id){
-            $string_instance = new StringAction();
-            $this->password = $string_instance->password_generator();
-        }
-
-        $this->generated_password = $this->password;
         $this->password = md5($this->password);
         if ($this->user_id and !$this->new_password){
             $this->password = $default_password;

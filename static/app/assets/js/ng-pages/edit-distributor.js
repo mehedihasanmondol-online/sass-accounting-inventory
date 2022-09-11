@@ -66,7 +66,13 @@ app.register.controller("edit_distributor",['$scope','$http','$rootScope','servi
 
                     Models.request_sender($http,"update","edit_distributor",function (data) {
                         if (data.status){
-                            Models.add_action(data,$location,'/distributors');
+                            if (Models.logged_user_type($rootScope) === 'distributor'){
+                                Models.add_action(data,$location,'/distributor/'+$scope.user.member_id);
+                            }
+                            else{
+                                Models.add_action(data,$location,'/distributors');
+                            }
+
                         }
                     },[],others,$scope);
                 };
