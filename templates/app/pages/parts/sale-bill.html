@@ -1881,7 +1881,6 @@
                         {{#each items}}
                         <div class="uk-grid service-item" data-uk-grid-margin data-service-number="{{calc @index '+' 1}}">
                             <div class="uk-width-medium-1-10 uk-text-center">
-                                <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
                                 <p class="uk-text-large">{{calc @index '+' 1}}.</p>
                             </div>
                             <div class="uk-width-medium-9-10">
@@ -1974,7 +1973,7 @@
 
                                     <div class="uk-width-medium-1-10 uk-text-right">
                                         <p>
-                                            <input type="checkbox" name="{{branch_item_id}}_select" id="item_{{branch_item_id}}" data-md-icheck />
+                                            <input type="checkbox" checked name="{{branch_item_id}}_select" id="item_{{branch_item_id}}" data-md-icheck />
                                             <label for="item_{{branch_item_id}}" class="inline-label"></label>
                                         </p>
                                         <input type="hidden" name="sale_order_item_ids[{{branch_item_id}}]" value="{{ids}}"/>
@@ -2119,10 +2118,18 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10 old-item-field">
+                {{#if requisition_mode}}
+                <div class="uk-width-medium-1-10 disabled " >
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
+                {{else}}
+                <div class="uk-width-medium-2-10 disabled " >
+                    <label>Rate</label>
+                    <input type="tel" class="md-input" name="rate[]" >
+                </div>
+
+                {{/if}}
 
                 {{#if software_info.item_additional_fields.size}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
@@ -2267,6 +2274,14 @@
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>
                 </div>
 
+                {{#if requisition_mode}}
+                <div class="uk-width-medium-1-10 uk-text-right">
+                    <p>
+                        <input type="checkbox" checked name="" id="{{service_id}}" data-md-icheck />
+                        <label for="{{service_id}}" class="inline-label"></label>
+                    </p>
+                </div>
+                {{/if}}
 
 
 

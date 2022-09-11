@@ -732,20 +732,15 @@ altair_documents  = {
         // append services to invoice form
         let append_service = function() {
             let $invoice_services = $document_form.find('#form_document_services');
-            if (edit){
-                $invoice_services = $document_edit_form.find('#form_document_services');
-            }
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
-            // $scope.$apply(function () {
-            //     $scope.invoice_service_id = service_id;
-            // });
             let context = {
                 software_info:software_info,
                 manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
-                document_type_option:$scope.document_sub_type
+                document_type_option:$scope.document_sub_type,
+                requisition_mode:$scope.requisition_mode,
             };
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
@@ -754,6 +749,7 @@ altair_documents  = {
             // invoice md inputs
             if (!Models.fast_sale_mode()){
                 altair_md.inputs();
+                altair_md.checkbox_radio();
                 // invoice textarea autosize
                 altair_forms.textarea_autosize();
                 // reinitialize uikit margin
@@ -776,10 +772,16 @@ altair_documents  = {
 
         append_service();
         if (edit){
-
             let last_item = $(".service-item:nth-last-of-type(1)");
             last_item.prev("hr").remove();
             last_item.remove();
+        }
+
+        if ($('.service-item').length){
+            $('#document_form_append_service_btn').addClass("uk-hidden");
+        }
+        else{
+            append_service();
         }
 
         $('#document_form_append_service_btn').on('click', function (e) {
@@ -995,6 +997,9 @@ altair_documents  = {
 
 
                     }
+                }
+                if ($scope.requisition_mode){
+                    this_service.find("input[data-md-icheck]").attr("name",value+"_select")
                 }
 
             },
