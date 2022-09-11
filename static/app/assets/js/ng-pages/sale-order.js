@@ -82,6 +82,24 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             onInitialize:function (instance) {
 
                             },
+                            onChange:function(value,instance){
+                                $('.payment-method-names').text('');
+
+                                let payment_form = $(instance.$input).closest(".payment-form");
+                                let methods = [];
+                                payment_form.find("select.report-store-selectize").each(function () {
+                                    let instance = Models.get_selectize_instance(this);
+                                    let options = Models.get_list_from_selectize(instance);
+                                    let option = Models.filter_in_array(options,{
+                                        value:instance.getValue()
+                                    });
+                                    if (option){
+                                        methods.push(option.name);
+                                    }
+                                });
+
+                                $('.payment-method-names').text(methods.join(", "));
+                            },
                             set_first:true
                         });
 
