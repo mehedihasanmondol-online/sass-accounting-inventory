@@ -406,11 +406,16 @@ class Document
             if ($id_type_name == "customer"){
                 $data = array_merge($data,(new Customer($this->assistant->crud->connection))->customer_document_data($receiver_id));
             }
+            elseif ($id_type_name == "store"){
+                $data = array_merge($data,(new Store($this->assistant->crud->connection))->store_document_data($receiver_id));
+            }
+
             else{
                 $data = array_merge($data,(new Vendor($this->assistant->crud->connection))->vendor_document_data($receiver_id));
             }
 
         }
+
 
         if ($branch_id){
             $data = array_merge($data,(new Branch($this->assistant->crud->connection))->branch_document_data($branch_id));

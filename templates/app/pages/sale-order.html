@@ -313,7 +313,6 @@
     <aside id="sidebar_secondary" class="tabbed_sidebar">
         <ul id="tabbed_sidebar" class="uk-tab uk-tab-icons uk-tab-grid" data-uk-tab="{connect:'#dashboard_sidebar_tabs', animation:'slide-horizontal'}">
             <li class="uk-active uk-width-1-3"><a href="#" data-uk-tooltip="" data-type="sales" title="Sales"><i class="material-icons">view_list</i></a></li>
-            <li class="uk-width-1-3 chat_sidebar_tab"><a href="#" data-uk-tooltip="" data-type="holds" title="Hold cart"><i class="material-icons">restore</i></a></li>
 
         </ul>
 
@@ -358,7 +357,6 @@
 
 
                                             </div>
-                                            <!--<button class="md-btn md-btn-flat md-btn-wave waves-effect waves-button uk-margin-bottom sale-delete" data-id="((sale.document_id))">Cancel this sale</button>-->
 
                                         </div>
                                     </li>
@@ -373,92 +371,7 @@
                         </div>
                     </div>
                 </li>
-                <li>
-                    <h4 class="heading_c uk-margin-small-bottom">Hold cart</h4>
-                    <div class="md-card-list-wrapper side_bar_list" >
-                        <div class="uk-width-medium-10-10 uk-container-center" >
-                            <div class="md-card-list uk-margin-bottom">
-                                <ul class="">
-                                    <li ng-repeat="hold_item in hold_rows" data-index="$index">
-                                        <div class="md-card-list-item-menu">
-                                            <a href="#" class="item-option rotate_initialize uk-display-inline-block"><i class="material-icons md-icon">expand_more</i></a>
-                                        </div>
-                                        <!-- add more -->
-                                        <span class="md-card-list-item-date">
-                                            <button class="md-btn  md-btn-primary md-btn-mini" data-uk-tooltip="" title="Restore in cart" data-ng-click="restore_in_cart($index)"><i class="material-icons " >add_shopping_cart</i></button>
-                                        </span>
 
-
-                                        <label class="pos-item-touch">
-                                            <div class="md-card-list-item-avatar-wrapper">
-
-                                            </div>
-                                            <div class="md-card-list-item-sender">
-
-                                            </div>
-                                            <div class="md-card-list-item-subject">
-                                                <div class="md-card-list-item-sender-small">
-
-                                                </div>
-                                                <span>
-                                                    ((hold_item.name))
-                                                </span>
-                                            </div>
-                                        </label>
-
-                                        <div class="md-card-list-item-content-wrapper">
-                                            <div class="md-card-list-item-content">
-
-                                                <div class="md-card">
-                                                    <div class="md-card-head">
-                                                        <div class="uk-grid">
-                                                            <div class="uk-width-1-2">
-                                                                <div class="uk-text-center">
-                                                                    <img ng-if="hold_item.user_info" class="md-card-head-avatar" ng-src="((hold_item.user_info.image))" alt=""/>
-                                                                    <img ng-if="!hold_item.user_info" class="md-card-head-avatar" ng-src="static/app/assets/img/default/profile.png" alt=""/>
-                                                                </div>
-                                                            </div>
-                                                            <div class="uk-width-1-2 uk-padding-remove">
-                                                                <h3 class="md-card-head-text uk-text-center">
-                                                                    ((hold_item.name))
-                                                                    <span ng-if="hold_item.discount !== ''">
-                                                                        <span class="uk-text-truncate" ng-if="hold_item.discount_type == 'flat'">Discount: ((hold_item.discount)) </span>
-                                                                    <span class="uk-text-truncate" ng-if="hold_item.discount_type == 'percent'">Discount: ((hold_item.discount))%</span>
-                                                                    </span>
-
-                                                                </h3>
-                                                            </div>
-                                                        </div>
-
-
-                                                    </div>
-                                                    <div class="md-card-content">
-                                                        <ul class="md-list">
-                                                            <li ng-repeat="item_info in hold_item.items_data">
-                                                                <div class="md-list-content">
-                                                                    <span class="md-list-heading">((item_info.name))</span>
-                                                                    <span class="uk-text-small uk-text-muted">Quantity: ((item_info.quantity))</span>
-                                                                </div>
-                                                            </li>
-
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </li>
-
-
-                                </ul>
-                                <div class="empty-block" ng-if="!hold_rows.length && first_load">
-                                    <h5 class="">Empty</h5>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </li>
             </ul>
         </div>
 
@@ -522,8 +435,8 @@
                     </h3>
                 </div>
                 <div class="uk-width-1-1">
+                    <a href="#" class="uk-text-danger pos-print" data-id={{document_id}}><i class="material-icons md-icon">print</i></a>
                     <div class="uk-margin-left uk-margin-right">
-                        <span class="uk-display-block">Email: {{receiver_email}}</span>
                         <span class="uk-display-block">Mobile: {{receiver_mobile_number}}</span>
                         <span class="uk-display-block">Address: {{receiver_address}}</span>
                     </div>

@@ -86,6 +86,7 @@ class Store
 
     }
 
+
     public function get_stores($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
         $array_instance = new ArrayAction();

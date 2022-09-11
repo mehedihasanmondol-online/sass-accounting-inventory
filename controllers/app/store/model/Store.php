@@ -78,6 +78,10 @@ class StoreListView extends Store {
 
 class StoreDocumentView extends Store {
     public $banner_image = "stores.banner as banner_image";
+    public $receiver_company_name = "stores.name as receiver_company_name";
+    public $receiver_mobile = "stores.contact_number as receiver_mobile_number";
+    public $receiver_address = "stores.address as receiver_address";
+
     public function __construct()
     {
        $this->name = "stores.name as store_name";

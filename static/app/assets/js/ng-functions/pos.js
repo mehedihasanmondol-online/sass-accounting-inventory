@@ -475,8 +475,8 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
                                 }
                             }
 
-                        // },true,'http://127.0.0.1:5253/pos-print.php',false)
-                    },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
+                        },true,'http://127.0.0.1:5253/pos-print.php',false)
+                    // },true,'http://localhost.com/pos-printer-middleware/pos-print.php',false)
             }
         },["'"+document_id+"'"]);
 

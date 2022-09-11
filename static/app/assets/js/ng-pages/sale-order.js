@@ -511,7 +511,8 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                         $scope.sales_query_data = {
                             pos:true,
                             document_type:'invoice',
-                            type_option:'sale'
+                            sale_representative_id:Models.logged_user_id($rootScope),
+                            type_option:'sale_order'
                         };
                         $scope.sales_next_load = 1;
                         $scope.sales_collection_name = "documents";
@@ -766,6 +767,11 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             }
                             user_form.addClass("uk-hidden");
                         });
+                        /// document pos print
+                        $("#page_content").on("click",".pos-print",function () {
+                            Models.pos_print($http,$(this).attr("data-id"),$rootScope,'get_pos_sale_order_print_data');
+
+                        });
 
                         //
 
@@ -787,7 +793,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                             },["'"+barcode+"'"]);
                         });
-                        $rootScope.bag_open();
+                        // $rootScope.bag_open();
                         $timeout(function () {
                             $("[name='barcode']").focus();
                         },500);
@@ -806,12 +812,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                         /// .sales
                         let side_bar_list_instance = Models.side_bar_list_init();
 
-                        // $("#page_content").on("change.uk.tab","#tabbed_sidebar",function (event,active) {
-                        //     let tab_name = active.find("a").attr('data-type');
-                        //     console.log(tab_name);
-                        //
-                        // });
-
                         side_bar_list_instance.init({
                             expandDependency: ".item-option",
                             onExpand:function (element) {
@@ -823,7 +823,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                     let document_id = element.attr("data-document-id");
                                     $scope.doc_type = "invoice";
-                                    $scope.document_sub_type = "sale";
+                                    $scope.document_sub_type = "sale_order";
                                     Models.get_document($http,$scope,document_id,function (document) {
                                         document.software_info = Models.software_info($rootScope);
                                         if (document.document_id !== undefined){

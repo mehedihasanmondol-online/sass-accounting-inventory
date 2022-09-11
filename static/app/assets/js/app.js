@@ -748,6 +748,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         "login-info-helper",
         "branch-error",
         "offline",
+        "user-settings",
     ];
 
     let public_pages = [

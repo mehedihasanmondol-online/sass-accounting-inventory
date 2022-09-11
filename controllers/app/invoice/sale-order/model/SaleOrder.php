@@ -196,8 +196,8 @@ class UndeliveredSaleOrderDocumentCustomPropertyView{
 
 
 class SaleOrderBasicView extends SaleOrder {
-    public $company_name = "customer_profile.name as receiver_name";
-    public $receiver_image = "customer_profile.image as receiver_image";
+    public $company_name = "stores.name as receiver_name";
+    public $receiver_image = "stores.logo as receiver_image";
     public $flag = "creator_profile.name as flag";
     public $member_id = "documents.member_id";
     public $time = "documents.time";

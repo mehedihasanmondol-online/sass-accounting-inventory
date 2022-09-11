@@ -482,6 +482,16 @@
                         $request_instance = new Sale();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip,$pos_items)->conclusion();
                     }
+                    elseif ($document_type == "invoice" and $document_type_option == "sale_order"){
+                        $request_instance = new SaleOrder();
+                        $result = $request_instance->get_list(
+                            array(
+                            "document_id"=>$document_id,
+                            "sale_representative_id"=>$query_data['sale_representative_id'] ?? '',
+                            "search_keyword" => $keyword
+                        ),$limit,$skip,$query_data['pos'] ?? 0)->conclusion();
+                    }
+
                     elseif ($document_type == "invoice" and $document_type_option == "challan"){
                         $request_instance = new DeliveryChallan();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
@@ -1023,6 +1033,11 @@
                 $request_instance = new DeliveryChallan();
                 $result = $request_instance->get_challan_document($document_id);
             }
+            elseif ($document_type_option == "sale_order" and $document_type == "invoice"){
+                $request_instance = new SaleOrder();
+                $result = $request_instance->get_sale_order_document($document_id);
+            }
+
 
             elseif ($document_type_option == "cancel" and $document_type == "invoice"){
                 $request_instance = new UndeliveredCancel();

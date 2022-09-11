@@ -252,6 +252,7 @@ class SaleOrder
     public function get_list($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
+        $sale_representative_id = $requirement['sale_representative_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
 
         $multiple_result = true;
@@ -261,8 +262,7 @@ class SaleOrder
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleOrder\Model\SaleOrderBasicView());
         $sql = "left join documents on documents.document_id = invoice_sale_orders.document_id 
-        
-        left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        left join stores on stores.store_id = documents.receiver_id 
         left join profiles as creator_profile on creator_profile.user_id = documents.creator_id ";
         $sql .= "where documents.active != :delete  ";
         $data = array(
@@ -272,10 +272,12 @@ class SaleOrder
             $sql .= ' and invoice_sale_orders.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
-        if (!$document_id){
-            $sql .= '  and documents.branch_id = :branch_id ';
-            $data[':branch_id'] = $this->assistant->client->logged_branch_id();
+
+        if ($sale_representative_id){
+            $sql .= ' and stores.sale_representative_id = :sale_representative_id ';
+            $data[':sale_representative_id'] = $sale_representative_id;
         }
+
 
         if ($search_keyword){
             $sql .= " and 

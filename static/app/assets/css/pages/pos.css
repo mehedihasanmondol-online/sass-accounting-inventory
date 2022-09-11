@@ -393,3 +393,9 @@
     padding-left: 0px;
     border: none;
 }
+
+.sales .pos-print {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+}

@@ -817,6 +817,12 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                             user_form.addClass("uk-hidden");
                         });
 
+                        /// document pos print
+                        $("#page_content").on("click",".pos-print",function () {
+                            Models.pos_print($http,$(this).attr("data-id"),$rootScope);
+
+                        });
+
                         //
 
                         $(document).pos({
