@@ -316,6 +316,20 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 207,
+                "menu_name" => "Requisition",
+                "parent_id" => 0,
+                "link" => "requisition",
+                "icon" => "<i class='material-icons'>add_to_queue</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "distributor" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 201,
                 "menu_name" => "Sale order",
                 "parent_id" => 0,
@@ -1579,6 +1593,19 @@ class Menu
                 "side_bar_view" => 0
 
             );
+            $list[] = array(
+                "id" => 208,
+                "menu_name" => "invoice/sale",
+                "parent_id" => 0,
+                "link" => "invoice/sale",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
 
 
 

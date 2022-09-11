@@ -2083,34 +2083,41 @@ Models.main_menu_right = function(menu_id,$rootScope){
 };
 Models.menu_permission = function(link,$rootScope){
     let permission = false;
-    if (Models.logged_user_type($rootScope) === "system_designer"){
+    let logged_user_type = Models.logged_user_type($rootScope);
+    if (logged_user_type === "system_designer"){
         permission = true;
-        return permission;
     }
-    let user_access_menus = Models.user_access_menus($rootScope);
-    let main_menus = $rootScope.main_menus;
-    if (main_menus !== undefined){
-        let menu_info = Models.filter_in_array(main_menus,{link:link});
-        if (menu_info){
-            let menu_id = menu_info.id;
-            let get_access_keys = [];
-            if ($rootScope.basic_info !== undefined && user_access_menus !== undefined) {
-                for (let x of user_access_menus) {
-                    get_access_keys.push(Number(x.value));
-                }
-                let exist = get_access_keys.indexOf(menu_id);
-                if (exist === -1){
-                    permission = false;
+    else{
+        let user_access_menus = Models.user_access_menus($rootScope);
+        let main_menus = $rootScope.main_menus;
+        if (main_menus !== undefined){
+            let menu_info = Models.filter_in_array(main_menus,{link:link});
+            if (menu_info){
+                if(logged_user_type !== 'admin'){
+                    permission = true;
                 }
                 else{
-                    permission = true;
+                    let menu_id = menu_info.id;
+                    let get_access_keys = [];
+                    if ($rootScope.basic_info !== undefined && user_access_menus !== undefined) {
+                        for (let x of user_access_menus) {
+                            get_access_keys.push(Number(x.value));
+                        }
+                        let exist = get_access_keys.indexOf(menu_id);
+                        if (exist === -1){
+                            permission = false;
+                        }
+                        else{
+                            permission = true;
+                        }
+                    }
                 }
             }
         }
+        else{
+            Models.notify("Main menus not defined");
+        }
 
-    }
-    else{
-        Models.notify("Main menus not defined");
     }
 
     return permission;

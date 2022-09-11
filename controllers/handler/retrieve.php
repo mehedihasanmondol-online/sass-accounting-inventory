@@ -480,7 +480,11 @@
                     if ($document_type == "invoice" and $document_type_option == "sale"){
                         $pos_items = $query_data['pos'] ?? 0;
                         $request_instance = new Sale();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip,$pos_items)->conclusion();
+                        $result = $request_instance->get_list(
+                            array("document_id"=>$document_id,
+                                "search_keyword" => $keyword,
+                                "receiver_id" => $query_data['receiver_id'] ?? '',
+                            ),$limit,$skip,$pos_items)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "sale_order"){
                         $request_instance = new SaleOrder();
@@ -870,6 +874,14 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+
+        function requisition_data($distributor_id){
+            $debugger = new Debugger();
+            $debugger->data['items'] = (new SaleOrderItem())->get_requisition_data($distributor_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
 
 

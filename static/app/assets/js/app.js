@@ -1194,9 +1194,12 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                    // }
 
                    Models.get_main_menus($http,$rootScope,function (menu_list) {
-                       menu_list.forEach(function (item) {
-                           $scope.public_pages.push(item.link.split('/')[0]);
-                       });
+                       if (Models.logged_user_type($rootScope) !== 'admin'){
+                           menu_list.forEach(function (item) {
+                               $scope.public_pages.push(item.link.split('/')[0]);
+                           });
+                       }
+
 
 
                        let page = Models.page_name($location);

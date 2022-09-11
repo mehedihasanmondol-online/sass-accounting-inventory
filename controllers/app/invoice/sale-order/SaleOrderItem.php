@@ -51,6 +51,49 @@ class SaleOrderItem
         return $result = $this->assistant->crud->retriever("invoice_sale_order_items",$columns,$sql,$data,true);
     }
 
+    public function get_requisition_data($distributor_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleOrderItem\Model\SaleOrderItemRequisitionView());
+        $sql = " left join documents on documents.document_id = invoice_sale_order_items.document_id 
+        left join branch_items on branch_items.branch_item_id = invoice_sale_order_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
+        where invoice_sale_order_items.delivered_quantity != invoice_sale_order_items.flat_quantity and documents.branch_id = :distributor_id 
+        and documents.active != :delete
+        
+         group by invoice_sale_order_items.branch_item_id,
+         invoice_sale_order_items.branch_item_size_id,
+         invoice_sale_order_items.branch_item_inventory_type_id";
+        $data = array(
+            ":distributor_id" => $distributor_id,
+            ":delete" => 2,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_sale_order_items",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['quantity'] = $this->assistant->number->amount($item['quantity']);
+            $result[$index]['rate'] = $this->assistant->number->amount($item['rate'],2);
+        }
+        return $result;
+    }
+
+    public function get_deliverable_items($distributor_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleOrderItem\Model\SaleOrderItemDeliverableView());
+        $sql = " left join documents on documents.document_id = invoice_sale_order_items.document_id 
+        where invoice_sale_order_items.delivered_quantity != invoice_sale_order_items.flat_quantity and documents.branch_id = :distributor_id 
+        and documents.active != :delete 
+        ";
+        $data = array(
+            ":distributor_id" => $distributor_id,
+            ":delete" => 2,
+        );
+
+        $result = $this->assistant->crud->retriever("invoice_sale_order_items",$columns,$sql,$data,true);
+        foreach ($result as $index => $item){
+            $result[$index]['flat_quantity'] = $this->assistant->number->amount($item['flat_quantity']);
+        }
+        return $result;
+    }
+
+
     public function get_sale_order_items($document_id){
         $unit_instance = new Unit($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
@@ -360,62 +403,14 @@ class SaleOrderItem
 
     }
 
-
-
-    public function item_delivered_increment($flat_quantity,$branch_item_id,$document_id){
-        return $this->assistant->crud->modifier("invoice_sale_order_items","delivered_quantity = delivered_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
-            ":flat_quantity" => $flat_quantity,
-            ":branch_item_id" => $branch_item_id,
-            ":document_id" => $document_id
+    public function item_delivered_update($id){
+        return $this->assistant->crud->modifier("invoice_sale_order_items","delivered_quantity = flat_quantity where id = :id ",array(
+            ":id" => $id
         ));
 
     }
 
-    public function item_bonus_delivered_increment($flat_quantity,$branch_item_id,$document_id){
-        return $this->assistant->crud->modifier("invoice_sale_order_items","delivered_bonus_quantity = delivered_bonus_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
-            ":flat_quantity" => $flat_quantity,
-            ":branch_item_id" => $branch_item_id,
-            ":document_id" => $document_id
-        ));
 
-    }
-
-    public function item_canceled_increment($flat_quantity,$branch_item_id,$document_id){
-
-        $this->update_properties($document_id);
-        (new Sale($this->assistant->crud->connection))->update_cancel_amount($flat_quantity * $this->flat_rate,$document_id);
-
-        return $this->assistant->crud->modifier("invoice_sale_order_items","canceled_quantity = canceled_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
-            ":flat_quantity" => $flat_quantity,
-            ":branch_item_id" => $branch_item_id,
-            ":document_id" => $document_id
-        ));
-
-    }
-
-    public function item_return_increment($flat_quantity,$branch_item_id,$document_id){
-        $this->update_properties($document_id);
-        (new Sale($this->assistant->crud->connection))->update_return_amount($flat_quantity * $this->flat_rate,$document_id);
-
-        return $this->assistant->crud->modifier("invoice_sale_order_items","return_quantity = return_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
-            ":flat_quantity" => $flat_quantity,
-            ":branch_item_id" => $branch_item_id,
-            ":document_id" => $document_id
-        ));
-
-    }
-
-    public function item_change_increment($flat_quantity,$branch_item_id,$document_id){
-        $this->update_properties($document_id);
-        (new Sale($this->assistant->crud->connection))->update_change_amount($flat_quantity * $this->flat_rate,$document_id);
-
-        return $this->assistant->crud->modifier("invoice_sale_order_items","changed_quantity = changed_quantity + :flat_quantity where document_id = :document_id and branch_item_id = :branch_item_id",array(
-            ":flat_quantity" => $flat_quantity,
-            ":branch_item_id" => $branch_item_id,
-            ":document_id" => $document_id
-        ));
-
-    }
 
 
 

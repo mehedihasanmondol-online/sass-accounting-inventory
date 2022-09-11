@@ -23,6 +23,10 @@ altair_documents  = {
         altair_documents.edit($http,$scope);
         altair_documents.cancel($http,$scope);
 
+        if ($scope.requisition_mode){
+            altair_documents.add_requisition($http,$scope);
+        }
+
         // open document
         let document_id = false;
         let with_delete = false;
@@ -240,8 +244,13 @@ altair_documents  = {
         });
     },
     add_new: function($http,$scope) {
+        /// add new off when distribution requisition mode 1
+        if ($scope.requisition_mode){
+            return false;
+        }
         $rootScope = $scope.root;
         let invoice_calculation = null;
+
         if($invoice_add_btn) {
 
             let insert_form = function() {
@@ -443,6 +452,7 @@ altair_documents  = {
                 },560); //2 x animation duration
             };
 
+
             // show invoice form on fab click event
             $invoice_add_btn.on('click', function (e) {
                 e.stopImmediatePropagation();
@@ -608,6 +618,214 @@ altair_documents  = {
             });
 
         }
+    },
+    add_requisition: function($http,$scope) {
+        $rootScope = $scope.root;
+        let invoice_calculation = null;
+        if($invoice_add_btn) {
+
+            let insert_form = function(document_data) {
+
+                let $document_form_template = $('#document_requisition_form_template'),
+                    card_height = $document_card.height(),
+                    content_height = $document_card.find('.md-card-content').innerHeight(),
+                    document_form_template_content = $document_form_template.html();
+                    let context = {
+                        distributor_id:$scope.distributor_id,
+                        currency:$scope.root.currency,
+                        current_date:$scope.current_date,
+                        logged_user_type:$scope.root.logged_user_type,
+                        software_info:Models.software_info($scope.root),
+                        document_type: $scope.doc_type,
+                        document_type_option: $scope.document_sub_type,
+                        document_type_option_name:$scope.document_type_option_name,
+                        manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                    };
+                    Object.assign(context,document_data);
+
+                    document_form_template_content = Handlebars.compile(document_form_template_content)(context);
+                // remove "uk-active" class form invoices list
+                $(document_list_class).find('.md-list-item-active').removeClass('md-list-item-active');
+                // set height for card-single
+                $document_card.height(card_height);
+
+                $document_form
+                    .hide()
+                    // add form to card
+                    .html(document_form_template_content)
+                    // set height for card content
+                    .find('.md-card-content').innerHeight(content_height);
+                altair_documents.requisition_form_requirement($scope,$http,true);
+                // invoice due-date radio boxes
+                altair_md.checkbox_radio();
+
+            };
+
+            // show invoice form on animation complete
+            let show_form = function(call_back=function () {}) {
+                $document_card.css({
+                    'height': ''
+                });
+                $document_form.show();
+                $document_preview.html('');
+                $document_edit_form.html('');
+                setTimeout(function() {
+                    // reinitialize uikit margin
+                    altair_uikit.reinitialize_grid_margin();
+                    call_back();
+                },560); //2 x animation duration
+            };
+
+            // show invoice form on fab click event
+            $invoice_add_btn.on('click', function (e) {
+                e.stopImmediatePropagation();
+                e.preventDefault();
+                Models.request_sender($http,'get','requisition_data',function (document_data) {
+
+                    altair_md.card_show_hide($document_card,insert_form,function () {
+                        show_form(function () {
+                            if ($scope.document_sub_type === "sale"){
+
+                                $("#invoice-form-content").on("scroll",function () {
+                                    let scrollTop=$(this).scrollTop();
+                                    if (scrollTop > 150){
+                                        $(".document-fixed-total-amount").removeClass("uk-hidden");
+                                    }
+                                    else{
+                                        $(".document-fixed-total-amount").addClass("uk-hidden");
+                                    }
+                                });
+                                Models.multiple_image_uploader().init();
+                                $("[name='row_number']").focus().select();
+
+                            }
+
+                        });
+                    },document_data.data);
+
+                    if ($scope.document_sub_type === "sale"){
+                        /// invoice/bill calculation
+                        invoice_calculation = Models.invoice_bill_calculation($scope);
+                    }
+                    $("[data-button-name='save_and_new']").addClass("uk-hidden");
+                    Models.init_requirement();
+                },["'"+$scope.distributor_id+"'"]);
+
+
+            });
+
+
+        }
+    },
+    requisition_form_requirement:function($scope,$http,edit=false){
+        invoice_calculation = Models.invoice_bill_calculation($scope);
+        let software_info = Models.software_info($scope.root);
+
+        Models.dropify({
+            messages: {
+                'default': 'Support document image',
+            }
+        });
+
+
+        let item_value_set = false;
+        // append services to invoice form
+        let append_service = function() {
+            let $invoice_services = $document_form.find('#form_document_services');
+            if (edit){
+                $invoice_services = $document_edit_form.find('#form_document_services');
+            }
+            let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
+
+            // $scope.$apply(function () {
+            //     $scope.invoice_service_id = service_id;
+            // });
+            let context = {
+                software_info:software_info,
+                manufacture_switch:Models.is_manufacture_switch_on($scope.root),
+                service_id:service_id,
+                invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
+                document_type_option:$scope.document_sub_type
+            };
+            let $document_form_template_services = $('#document_form_template_services');
+            let template = $document_form_template_services.html();
+            template = Handlebars.compile(template)(context);
+            let services = $invoice_services.append(template);
+            // invoice md inputs
+            if (!Models.fast_sale_mode()){
+                altair_md.inputs();
+                // invoice textarea autosize
+                altair_forms.textarea_autosize();
+                // reinitialize uikit margin
+                altair_uikit.reinitialize_grid_margin();
+
+            }
+
+            altair_documents.new_item_field_off($(".service-item:nth-last-of-type(1)"));
+
+
+            let key_name = "branch_item";
+            $scope.http = $http;
+
+            altair_documents.item_selectize_requirement(key_name,false,$http,$scope,false,false);
+
+
+            return services;
+        };
+
+
+        append_service();
+        if (edit){
+
+            let last_item = $(".service-item:nth-last-of-type(1)");
+            last_item.prev("hr").remove();
+            last_item.remove();
+        }
+
+        $('#document_form_append_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to invoice form
+            let service = append_service();
+            let new_service = service.find(".service-item:nth-last-of-type(1)");
+            let item_element = new_service.find(".document-service-name");
+            if (item_element.length){
+                /// item selectize
+                let item_selectize = item_element.get(0).selectize;
+                let previous_service_item = Models.previous_service_item_elem(new_service);
+                if (previous_service_item){
+                    Models.scroll_by_document_service(previous_service_item);
+                }
+                else{
+                    Models.scroll_by_document_service(item_selectize);
+                }
+            }
+            altair_documents.focus_last_item_field();
+
+
+        });
+
+        $('.calculate-button').on('click', function (e) {
+            e.stopImmediatePropagation();
+            invoice_calculation.calculation(true);
+        });
+
+        function requisition_all_deselect(){
+            $(".service-item [type='checkbox']").iCheck('uncheck');
+        }
+
+        $('#requisition_select_all').on('ifUnchecked', function(event){
+            requisition_all_deselect();
+        });
+        $('#requisition_select_all').on('ifChecked', function(event){
+            requisition_all_deselect();
+            $(".service-item").each(function () {
+                $(this).find("[type='checkbox']").iCheck('check');
+            });
+
+
+        });
+
     },
     items_loaded:false,
     item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false,inventory_type_tooltip=true,rate_field_update=true){
@@ -1024,7 +1242,6 @@ altair_documents  = {
     },
 
 
-
     invoice_bill_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
         let software_info = Models.software_info($scope.root);
@@ -1144,9 +1361,9 @@ altair_documents  = {
         // append services to invoice form
         let append_service = function() {
             let $invoice_services = $document_form.find('#form_document_services');
-                if (edit){
-                    $invoice_services = $document_edit_form.find('#form_document_services');
-                }
+            if (edit){
+                $invoice_services = $document_edit_form.find('#form_document_services');
+            }
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
             // $scope.$apply(function () {
@@ -1264,9 +1481,9 @@ altair_documents  = {
         };
         let append_additional_service = function() {
             let $invoice_services = $document_form.find('#form_additional_services');
-                if (edit){
-                    $invoice_services = $document_edit_form.find('#form_additional_services');
-                }
+            if (edit){
+                $invoice_services = $document_edit_form.find('#form_additional_services');
+            }
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
             let context = {
@@ -1401,6 +1618,7 @@ altair_documents  = {
 
 
     },
+
     manufacture_form_requirement:function($scope,$http,edit=false,dropDownOption=true){
         invoice_calculation = Models.invoice_bill_calculation($scope);
 
@@ -1577,58 +1795,6 @@ altair_documents  = {
 
     },
 
-    requisition_form_requirement:function($scope,$http,edit=false,options = {}){
-        let default_options = {
-            OnToBranchChange:function () {
-
-            }
-        };
-
-        Object.assign(default_options,options);
-
-        Models.branch_finder($http,$scope.root,{
-            element:".from-branch-chooser",
-            onInitialize:function (instance) {
-                Models.selectize_height_reinitialized(instance);
-            }
-        });
-        Models.branch_finder($http,$scope.root,{
-            element:".branch-chooser",
-            onInitialize:function (that) {
-                if ($scope.document_sub_type !== 'contra'){
-                    that.removeOption(Models.logged_branch_id($scope.root));
-                }
-
-            },
-            onChange:function (value,instance) {
-                default_options.OnToBranchChange(value,instance);
-            }
-        });
-
-        let $rootScope = $scope.root;
-        Models.controller_finder($http,$rootScope,{
-            element:".sales-person-selectize",
-            controller_type:'admin',
-            multiple:true
-        });
-
-
-        altair_documents.append_required_stock_service($http,$scope,edit);
-        if (edit){
-            let last_item = $(".service-item:nth-last-of-type(1)");
-            last_item.prev("hr").remove();
-            last_item.remove();
-        }
-
-        $('#document_form_append_service_btn').on('click', function (e) {
-            e.stopImmediatePropagation();
-            e.preventDefault();
-            // append service to transfer form
-            altair_documents.append_required_stock_service($http,$scope,edit);
-
-        });
-
-    },
     return_form_requirement:function($scope,$http){
         let return_calculation = Models.return_calculation($scope);
         let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
@@ -2968,11 +3134,20 @@ altair_documents  = {
             }
 
 
+
             Models.get_document($http,$scope,invoice_id,function (data) {
 
                 data.currency = $scope.root.currency;
                 data.manufacture_switch = Models.is_manufacture_switch_on($scope.root);
                 data.software_info = Models.software_info($scope.root);
+
+                if ($scope.requisition_mode){
+                    data.stock_customization = 0;
+                    data.payment_switch = 0;
+                    data.all_change_available = 0;
+                    data.check_status = 5;
+                    data.activities = [];
+                }
 
                 let $invoice_template = $('#document_template');
                 let template_ht = $invoice_template.html();
@@ -3861,7 +4036,8 @@ altair_documents  = {
 
         }
         else {
-            altair_documents.open_empty_document($http,$scope);
+            // altair_documents.open_empty_document($http,$scope);
+            $invoice_add_btn.click();
 
         }
 

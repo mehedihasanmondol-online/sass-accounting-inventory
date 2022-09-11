@@ -19,11 +19,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 let logged_user_type = Models.logged_user_type($rootScope);
                                 $scope.root = $rootScope;
                                 $scope.rootScope = $rootScope;
-                                // $rootScope.document_save_items = [];
                                 $scope.route_params = $routeParams;
                                 $scope.doc_type = 'invoice';
-                                let current_date = moment().format("YYYY-MM-DD");
-                                $scope.current_date = current_date;
+
+                                $scope.requisition_mode = 0;
+                                $scope.distributor_id = Models.logged_user_id($rootScope);
+
+                                $scope.current_date = moment().format("YYYY-MM-DD");
 
                                 // console.log(current_date);
                                 let page_name = Models.page_name($location);
@@ -39,9 +41,17 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.doc_type = "service";
                                     $scope.customer_payments = 1;
                                 }
+
                                 else if (page_name === "sms" && !$rootScope.basic_info.is_main_domain){
                                     $scope.from_main_db = 1;
                                 }
+
+                                if (page_name === "requisition"){
+                                    $scope.doc_type = "invoice";
+                                    $scope.requisition_mode = 1;
+                                }
+
+
 
                                 if ($routeParams.public_view !== undefined){
                                     if (Number($routeParams.public_view)){
@@ -288,7 +298,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 ];
                                 $scope.document_add_permission = 0;
 
-                                $scope.default_document_sub_type = "cash_sale";
+                                $scope.default_document_sub_type = "sale";
                                 if ($scope.doc_type === "bill"){
                                     $scope.default_document_sub_type = "purchase";
                                 }
@@ -304,11 +314,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 else if ($scope.doc_type === "manufacture"){
                                     $scope.default_document_sub_type = "raw_to_finish_goods";
                                 }
-                                else if ($scope.doc_type === "recognition"){
-                                    // $scope.default_document_sub_type = "sale_recognition";
-                                    $scope.default_document_sub_type = "stock_out_recognition";
-                                }
-
 
                                 if ($scope.customer_payments){
                                     $scope.default_document_sub_type = "one_time_service";
@@ -344,8 +349,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                             }
                                         }
-
-
                                     }
                                 }
 
@@ -412,6 +415,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                 }
+
                                 $scope.document_type_selector = function (mini_sidebar=null) {
                                     $scope.document_type_option_name = Models.document_type_option_name($scope.doc_type,$scope.default_document_sub_type,$rootScope);
                                     let basic_info = $rootScope.basic_info;
@@ -431,6 +435,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                     label:x.name,
                                                                     value:x.label
                                                                 };
+                                                                if ($scope.requisition_mode && x.label == 'sale'){
+                                                                    select_object.label = "Requisition";
+                                                                }
                                                                 if (Models.logged_user_type($rootScope) !== 'system_designer'){
                                                                     let type_link = doc_type_info.label+"/"+x.label;
                                                                     if (Models.menu_permission(type_link,$rootScope)){
@@ -511,16 +518,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         let that = this;
                                         let keyCode = e.keyCode || e.which;
                                         /// new service add by ctrl+enter
-                                        // if (e.type === "keyup"){
-                                        //     if (e.ctrlKey && e.keyCode === 13) {
-                                        //         // Ctrl-Enter pressed
-                                        //         let empty = Models.empty_service_item();
-                                        //         if(!empty){
-                                        //             $("#document_form_append_service_btn").click();
-                                        //         }
-                                        //
-                                        //     }
-                                        // }
                                         // enter button submit off
                                         if (keyCode === 13) {
                                             e.preventDefault();
@@ -745,6 +742,12 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 $scope.total = 0;
                                 $scope.next_load = 1;
 
+                                if (page_name === 'requisition'){
+                                    $scope.query_data.receiver_id = $scope.distributor_id;
+                                }
+
+
+
                                 // initiate common function
                                 $scope.load_data = function(call_back=function () {}){
                                     let keyword_input = $("#invoice-filtering");
@@ -815,197 +818,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     $timeout(function () {
                                         let labels = [];
-                                        if ($scope.document_sub_type === "cash_sale"){
-                                            labels = [
-                                                {
-                                                    label:"Contact person",
-                                                    value:"receiver_name"
-                                                },
-                                                {
-                                                    label:"Company name",
-                                                    value:"company_name"
-                                                },
-                                                {
-                                                    label:"Bangla company name",
-                                                    value:"bangla_company_name"
-                                                },
-                                                {
-                                                    label:"Sales person name",
-                                                    value:"sales_person_name"
-                                                },
-                                                {
-                                                    label:"Delivery id",
-                                                    value:"delivery_member_id"
-                                                },
-                                                {
-                                                    label:"Return id",
-                                                    value:"return_member_id"
-                                                },
-                                                {
-                                                    label:"Change id",
-                                                    value:"change_member_id"
-                                                },
-                                                {
-                                                    label:"Requisition id",
-                                                    value:"recognition_member_id"
-                                                },
-                                                {
-                                                    label:"Cancel id",
-                                                    value:"cancel_member_id"
-                                                },
-                                                {
-                                                    label:"Memo number",
-                                                    value:"memo_number"
-                                                },
-                                                {
-                                                    label:"Date",
-                                                    value:"date_search"
-                                                },
-                                                {
-                                                    label:"Issue date",
-                                                    value:"issue_date_search"
-                                                },
+                                        $(".search-label-helper").addClass("uk-hidden");
 
-                                                {
-                                                    label:"DocumentType id",
-                                                    value:"document_member_id"
-                                                },
-                                                {
-                                                    label:"Audit status",
-                                                    value:"audit_status"
-                                                },
-
-
-                                            ];
-                                            $(".search-label-helper").removeClass("uk-hidden");
-                                        }
-                                        else if ($scope.document_sub_type === "cash_bill"){
-                                            labels = [
-
-                                                {
-                                                    label:"Company name",
-                                                    value:"company_name"
-                                                },
-                                                {
-                                                    label:"Bangla company name",
-                                                    value:"bangla_company_name"
-                                                },
-
-                                                {
-                                                    label:"Return id",
-                                                    value:"return_member_id"
-                                                },
-
-                                                {
-                                                    label:"Memo number",
-                                                    value:"memo_number"
-                                                },
-                                                {
-                                                    label:"Date",
-                                                    value:"date_search"
-                                                },
-                                                {
-                                                    label:"Issue date",
-                                                    value:"issue_date_search"
-                                                },
-
-                                                {
-                                                    label:"DocumentType id",
-                                                    value:"document_member_id"
-                                                },
-                                                {
-                                                    label:"Audit status",
-                                                    value:"audit_status"
-                                                },
-
-
-                                            ];
-                                            $(".search-label-helper").removeClass("uk-hidden");
-                                        }
-
-                                        else if ($scope.document_sub_type === "sale_recognition" || $scope.document_sub_type === "stock_recognition"){
-                                            labels = [
-                                                {
-                                                    label:"Requisition slip",
-                                                    value:"memo_number"
-                                                },
-                                                {
-                                                    label:"Date",
-                                                    value:"date_search"
-                                                },
-                                                {
-                                                    label:"DocumentType id",
-                                                    value:"document_member_id"
-                                                },
-                                                {
-                                                    label:"Creator",
-                                                    value:"creator_name"
-                                                },
-                                                {
-                                                    label:"Issue date",
-                                                    value:"issue_date_search"
-                                                },
-
-
-                                            ];
-                                            $(".search-label-helper").removeClass("uk-hidden");
-                                        }
-
-                                        else{
-                                            $(".search-label-helper").addClass("uk-hidden");
-
-                                        }
-                                        let search_label_instance = Models.get_selectize_instance(".search-label");
-                                        if (!search_label_instance){
-                                            Models.tags_maker(".search-label",{
-                                                create: false,
-                                                placeholder: "Search key",
-                                                plugins: {
-                                                    'remove_button': {
-                                                        label: ''
-                                                    }
-                                                },
-                                                onChange:function () {
-                                                    Models.selectize_height_reinitialized(this);
-                                                    let other_input = $("input.search-label").not(this.$input);
-                                                    let other_selectize = Models.get_selectize_instance(other_input);
-                                                    let select_values = this.getValue().split(",");
-                                                    if (other_selectize){
-                                                        other_selectize.clear("silent");
-                                                        for (let value of select_values){
-                                                            other_selectize.addItem(value,"silent");
-                                                        }
-                                                    }
-                                                },
-                                                onInitialize:function () {
-                                                    let instance = this;
-                                                    instance.clearOptions();
-                                                    for (let option of labels){
-                                                        instance.addOption(option);
-                                                    }
-                                                    if ($scope.document_sub_type === "cash_sale" || $scope.document_sub_type === "cash_bill"){
-                                                        // instance.addItem("document_member_id","silent");
-                                                        instance.addItem("memo_number","silent");
-                                                        instance.addItem("company_name","silent");
-                                                    }
-                                                    else if ($scope.document_sub_type === "sale_recognition" || $scope.document_sub_type === "stock_recognition"){
-                                                        instance.addItem("document_member_id","silent");
-                                                        instance.addItem("issue_date_search","silent");
-                                                        instance.addItem("memo_number","silent");
-                                                    }
-
-
-                                                    $(instance.$input).closest(".uk-button-dropdown").on("show.uk.dropdown",function (e) {
-                                                        Models.selectize_height_reinitialized(instance);
-
-                                                    });
-                                                }
-                                            });
-                                        }
-                                        $("input.search-label").next(".selectize-control").find(".items").on("click", "a", function (e) {
-                                            e.preventDefault();
-                                            e.stopImmediatePropagation();
-                                        });
 
 
                                         if ($routeParams.document_id === undefined){
@@ -1048,22 +862,25 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved
-                                            let user_selectize = $(".user-selector").get(0).selectize;
-                                            let selected_value = user_selectize.getValue();
-                                            if (selected_value !== ""){
-                                                let user_options = Models.get_list_from_selectize(user_selectize);
-                                                let user_filter_keys = {
-                                                    value: selected_value
-                                                };
-                                                let filter_user = Models.filter_in_array(user_options,user_filter_keys);
-                                                if (filter_user){
-                                                    let user_label = filter_user.label;
-                                                    if (user_label === selected_value){
-                                                        Models.notify("Save new user data first");
-                                                        return ;
+                                            if (!$scope.requisition_mode){
+                                                let user_selectize = $(".user-selector").get(0).selectize;
+                                                let selected_value = user_selectize.getValue();
+                                                if (selected_value !== ""){
+                                                    let user_options = Models.get_list_from_selectize(user_selectize);
+                                                    let user_filter_keys = {
+                                                        value: selected_value
+                                                    };
+                                                    let filter_user = Models.filter_in_array(user_options,user_filter_keys);
+                                                    if (filter_user){
+                                                        let user_label = filter_user.label;
+                                                        if (user_label === selected_value){
+                                                            Models.notify("Save new user data first");
+                                                            return ;
+                                                        }
                                                     }
                                                 }
                                             }
+
 
                                             let discount_type = "flat";
                                             if ($(".discount-type").length){
@@ -1113,6 +930,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 if ($scope.document_sub_type === "draft"){
                                                     function_name = "add_invoice_draft";
                                                 }
+
+                                                if ($scope.requisition_mode){
+                                                    function_name = "add_requisition";
+                                                }
+
                                                 Models.request_sender($http,"post",function_name,function (data) {
                                                     document_save_process = 0;
                                                     if (data.status){
@@ -2438,8 +2260,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     Models.pos_print($http,$(this).attr("data-id"),$scope.root);
 
                                 });
-
-                                // Models.payment_form("",$http,$rootScope);
 
                                 $("#page_content").on("click",".user-save",function (e) {
                                     let user_type = "customer";

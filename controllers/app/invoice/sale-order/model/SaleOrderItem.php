@@ -60,9 +60,7 @@ class SaleOrderItemCopyView extends SaleOrderItem {
     public function __construct()
     {
         $this->quantity = "invoice_sale_order_items.quantity";
-        $this->bonus_quantity = "invoice_sale_order_items.bonus_quantity";
         $this->branch_item_id = "invoice_sale_order_items.branch_item_id";
-        $this->unit_id = "invoice_sale_order_items.unit_id";
         $this->branch_item_size_id = "invoice_sale_order_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_sale_order_items.branch_item_inventory_type_id";
         $this->combined_stock_id = "invoice_sale_order_items.combined_stock_id";
@@ -70,7 +68,33 @@ class SaleOrderItemCopyView extends SaleOrderItem {
         $this->flat_vat = "invoice_sale_order_items.flat_vat";
         $this->vat_type = "invoice_sale_order_items.vat_type";
     }
+
 }
+
+class SaleOrderItemRequisitionView extends SaleOrderItem {
+    public $ids = "GROUP_CONCAT(invoice_sale_order_items.id SEPARATOR ',') as ids";
+    public function __construct()
+    {
+        $this->quantity = "sum(invoice_sale_order_items.flat_quantity) as quantity";
+        $this->branch_item_id = "invoice_sale_order_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_sale_order_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_sale_order_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "invoice_sale_order_items.combined_stock_id";
+        $this->rate = "items.selling_price as rate";
+    }
+}
+
+class SaleOrderItemDeliverableView extends SaleOrderItem {
+    public function __construct()
+    {
+        $this->flat_quantity = "flat_quantity - delivered_quantity as flat_quantity";
+        $this->branch_item_id = "invoice_sale_order_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_sale_order_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_sale_order_items.branch_item_inventory_type_id";
+        $this->combined_stock_id = "invoice_sale_order_items.combined_stock_id";
+    }
+}
+
 
 class SaleOrderItemView extends SaleOrderItem {
     public function __construct()

@@ -390,6 +390,7 @@ class Sale
     public function get_list($requirement=array(),$limit=0,$skip=0,$pos=false){
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
 
         $multiple_result = true;
@@ -410,6 +411,11 @@ class Sale
             $sql .= ' and invoice_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
+
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
@@ -442,19 +448,23 @@ class Sale
         }
         $debugger->data = $this->assistant->crud->retriever("invoice_sales",$columns,$sql,$data,$multiple_result);
 
+        $document_check_switch = 1;
+        if ($this->assistant->client->logged_user_type() == 'distributor'){
+            $document_check_switch = 0;
+        }
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['delivery_status_switch'] = 1;
                 $debugger->data[$index]['payment_status_switch'] = 1;
-                $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['document_check_switch'] = $document_check_switch;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['delivery_status_switch'] = 1;
             $debugger->data['document_check_switch'] = 1;
-            $debugger->data['payment_status_switch'] = 1;
+            $debugger->data['payment_status_switch'] = $document_check_switch;
         }
 
         $debugger->status = 1;
