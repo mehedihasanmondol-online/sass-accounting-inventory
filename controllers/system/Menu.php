@@ -315,19 +315,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 207,
-                "menu_name" => "Requisition",
-                "parent_id" => 0,
-                "link" => "requisition",
-                "icon" => "<i class='material-icons'>add_to_queue</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "distributor" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+
 
             array(
                 "id" => 201,
@@ -457,15 +445,15 @@ class Menu
 //            ),
             array(
                 "id" => 200,
-                "menu_name" => "Sale order",
+                "menu_name" => "Requisition",
                 "parent_id" => 95,
-                "link" => "sale-order",
+                "link" => "invoice/requisition",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
                 "admin" => 1,
                 "promoter" => 0,
-                "worker" => 1,
+                "worker" => 0,
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
@@ -1532,6 +1520,20 @@ class Menu
         );
 
         if ($this->assistant->client->logged_user_type() == 'distributor'){
+            $list[] = array(
+                "id" => 207,
+                "menu_name" => "Requisition",
+                "parent_id" => 0,
+                "link" => "requisition",
+                "icon" => "<i class='material-icons'>add_to_queue</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "distributor" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            );
+
             $list[] = array(
                 "id" => 202,
                 "menu_name" => "distributor",

@@ -102,6 +102,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     },
                                     {
                                         type: "invoice",
+                                        option:"requisition",
+                                        resource_url:'templates/app/pages/parts/draft-sale-bill.html',
+                                        add_button:false,
+                                    },
+
+                                    {
+                                        type: "invoice",
                                         option:"return",
                                         resource_url:'templates/app/pages/parts/sale-bill-return.html',
                                         add_button:true,
@@ -323,6 +330,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 }
 
                                 let url_document_sub_type = $routeParams.document_sub_type || $scope.default_document_sub_type;
+
                                 if (logged_user_type !== "system_designer"){
                                     if (Models.menu_permission($scope.doc_type+"/"+url_document_sub_type,$rootScope)){
                                         $scope.default_document_sub_type = url_document_sub_type;
@@ -829,7 +837,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                     if ($scope.document_sub_type){
                                         /// add cash sales invoice
-                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft" ){
+                                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase"  || $scope.document_sub_type === "draft"  || $scope.document_sub_type === "requisition" ){
                                             let logged_user_type = Models.logged_user_type($rootScope);
                                             let worker_id = null;
                                             /// check then new customer / vendor data saved
@@ -898,7 +906,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                 if (button_name === "save_draft"){
                                                     function_name = "add_invoice_draft";
                                                 }
-                                                if ($scope.document_sub_type === "draft"){
+                                                if ($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
                                                     function_name = "add_invoice_draft";
                                                 }
 
@@ -1440,7 +1448,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         }
 
                                         /// edit cash sales draft
-                                        else if ($scope.document_sub_type === "draft" && $scope.doc_type === "invoice"){
+                                        else if (($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition") && $scope.doc_type === "invoice"){
                                             let edit_data = $('#document_edit_form').data();
                                             let document_id = edit_data.document_id;
                                             let logged_user_type = Models.logged_user_type($rootScope);

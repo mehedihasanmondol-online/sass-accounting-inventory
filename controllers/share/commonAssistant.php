@@ -6,7 +6,7 @@
  * Time: 6:15 PM
  */
 
-class CommonAssistant
+class CommonAssistant extends ExecutionPrintAssistant
 {
     public $crud;
     public $time;
@@ -19,14 +19,6 @@ class CommonAssistant
         $this->time = new Time();
         $this->client = new Client();
         $this->number = new NumberAction();
-    }
-    function print_line($value){
-        print_r("<br>".$value);
-    }
-    function print_array($value){
-        echo "<pre>";
-        print_r($value);
-        echo "</pre>";
     }
 
 

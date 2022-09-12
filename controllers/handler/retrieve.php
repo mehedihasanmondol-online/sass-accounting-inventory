@@ -508,13 +508,14 @@
                         $request_instance = new SaleUndelivered();
                         $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
                     }
-                    elseif ($document_type == "invoice" and $document_type_option == "draft"){
+                    elseif ($document_type == "invoice" and ($document_type_option == "draft" or $document_type_option == "requisition")){
                         $request_instance = new SaleDraft();
                         $result = $request_instance->get_list(
                             array("document_id"=>$document_id,
                                 "search_keyword" => $keyword,
                                 "receiver_id" => $query_data['receiver_id'] ?? '',
                                 "requisition_mode" => $query_data['requisition_mode'] ?? '',
+                                "document_type_option" => $document_type_option,
                             )
                             ,$limit,$skip)->conclusion();
                     }
@@ -1069,7 +1070,7 @@
                 $request_instance = new SaleRequisition();
                 $result = $request_instance->get_draft_document($document_id);
             }
-            elseif ($document_type_option == "draft" and $document_type == "invoice"){
+            elseif (($document_type_option == "draft" or $document_type_option == "requisition" )and $document_type == "invoice"){
                 $request_instance = new SaleDraft();
                 $result = $request_instance->get_draft_document($document_id);
             }

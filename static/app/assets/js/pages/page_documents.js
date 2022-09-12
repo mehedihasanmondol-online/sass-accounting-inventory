@@ -330,7 +330,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "draft" ||$scope.document_sub_type === "purchase"){
+                if ($scope.document_sub_type === "sale" ||$scope.document_sub_type === "draft"  ||$scope.document_sub_type === "requisition" ||$scope.document_sub_type === "purchase"){
                     // user selector
                     altair_documents.invoice_bill_form_requirement($scope,$http);
 
@@ -459,7 +459,7 @@ altair_documents  = {
                 e.preventDefault();
                 altair_md.card_show_hide($document_card,insert_form,function () {
                     show_form(function () {
-                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft"){
+                        if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
 
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -969,7 +969,7 @@ altair_documents  = {
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }
 
-                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft"){
+                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
                                                     setTimeout(function () {
                                                         invoice_calculation.calculation();
                                                     },500);
@@ -1061,7 +1061,7 @@ altair_documents  = {
                         data_list
                     };
 
-                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft'){
+                    if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'requisition'){
                         other.data.selling_price = this_service.find("[name='new_rate']").val();
                         other.data.purchase_price = 0;
                     }
@@ -2712,7 +2712,7 @@ altair_documents  = {
 
                             change_calculator.calculation();
                         }
-                        else if($scope.document_sub_type === "draft"){
+                        else if($scope.document_sub_type === "draft" || $scope.document_sub_type === "requisition"){
                             altair_documents.invoice_bill_form_requirement($scope,$http,true);
                             $("#invoice-form-content").on("scroll",function () {
                                 let scrollTop=$(this).scrollTop();
@@ -4036,8 +4036,14 @@ altair_documents  = {
 
         }
         else {
-            // altair_documents.open_empty_document($http,$scope);
-            $invoice_add_btn.click();
+            if ($scope.requisition_mode){
+                $invoice_add_btn.click();
+            }
+            else{
+                altair_documents.open_empty_document($http,$scope);
+            }
+
+
 
         }
 

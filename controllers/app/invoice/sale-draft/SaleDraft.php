@@ -37,6 +37,9 @@ class SaleDraft extends Sale
         $search_keyword = $requirement['search_keyword'] ?? '';
         $requisition_mode = $requirement['requisition_mode'] ?? '';
         $receiver_id = $requirement['receiver_id'] ?? '';
+        $document_type_option = $requirement['document_type_option'] ?? '';
+
+
 
         $multiple_result = true;
         if ($document_id){
@@ -59,6 +62,17 @@ class SaleDraft extends Sale
         if ($receiver_id){
             $sql .= ' and documents.receiver_id = :receiver_id ';
             $data[':receiver_id'] = $receiver_id;
+        }
+        if ($this->settings->distribution){
+            if ($document_type_option == 'requisition'){
+                $sql .= " and documents.creator_id like :creator_id ";
+                $data[':creator_id'] = (new IdInformation())->id_type('distributor')."%";
+            }
+            else{
+                $sql .= " and documents.creator_id not like :creator_id ";
+                $data[':creator_id'] = (new IdInformation())->id_type('distributor')."%";
+            }
+
         }
 
         if (!$document_id){
