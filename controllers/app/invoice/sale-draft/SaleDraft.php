@@ -63,10 +63,16 @@ class SaleDraft extends Sale
             $sql .= ' and documents.receiver_id = :receiver_id ';
             $data[':receiver_id'] = $receiver_id;
         }
-        if ($this->settings->distribution){
+
+        if ($this->settings->distribution and $multiple_result){
             if ($document_type_option == 'requisition'){
                 $sql .= " and documents.creator_id like :creator_id ";
                 $data[':creator_id'] = (new IdInformation())->id_type('distributor')."%";
+            }
+            elseif($this->assistant->client->logged_user_type() == 'distributor'){
+                $sql .= " and documents.creator_id = :creator_id ";
+                $data[':creator_id'] = $this->assistant->client->logged_user_id();
+
             }
             else{
                 $sql .= " and documents.creator_id not like :creator_id ";
@@ -304,7 +310,6 @@ class SaleDraft extends Sale
         }
 
         if ($debugger_instance->status){
-
             $debugger_instance->data = $this->get_basic($this->document_id);
         }
 

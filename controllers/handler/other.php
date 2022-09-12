@@ -789,7 +789,7 @@ class other{
 
     function document_deleter($document_id,$document_sub_type,$document_type){
         $result = array();
-        if ($document_sub_type == "draft" and $document_type == "invoice"){
+        if (($document_sub_type == "draft" or $document_sub_type == "requisition") and $document_type == "invoice"){
             $request_instance = new SaleDraft();
             $result = $request_instance->delete($document_id)->conclusion();
         }
