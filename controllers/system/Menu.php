@@ -1605,6 +1605,19 @@ class Menu
                 "side_bar_view" => 0
 
             );
+            $list[] = array(
+                "id" => 209,
+                "menu_name" => "invoice/draft",
+                "parent_id" => 0,
+                "link" => "invoice/draft",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
 
 
 

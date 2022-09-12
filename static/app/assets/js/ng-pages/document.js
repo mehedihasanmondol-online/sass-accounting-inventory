@@ -46,10 +46,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.from_main_db = 1;
                                 }
 
-                                if (page_name === "requisition"){
-                                    $scope.doc_type = "invoice";
-                                    $scope.requisition_mode = 1;
-                                }
+
 
 
 
@@ -318,39 +315,26 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if ($scope.customer_payments){
                                     $scope.default_document_sub_type = "one_time_service";
                                 }
-                                let url_document_sub_type = $routeParams.document_sub_type;
-                                if (url_document_sub_type !== undefined){
-                                    if (logged_user_type !== "system_designer"){
 
-                                        if (Models.menu_permission($scope.doc_type+"/"+url_document_sub_type,$rootScope)){
-                                            $scope.default_document_sub_type = url_document_sub_type;
-                                        }
-                                        else{
-                                            Models.notify("Your are not permitted this page");
-                                        }
-                                    }
-                                    else{
+                                if (page_name === "requisition"){
+                                    $scope.doc_type = "invoice";
+                                    $scope.default_document_sub_type = "draft";
+                                    $scope.requisition_mode = 1;
+                                }
+
+                                let url_document_sub_type = $routeParams.document_sub_type || $scope.default_document_sub_type;
+                                if (logged_user_type !== "system_designer"){
+                                    if (Models.menu_permission($scope.doc_type+"/"+url_document_sub_type,$rootScope)){
                                         $scope.default_document_sub_type = url_document_sub_type;
                                     }
-
-                                }
-                                else{
-
-                                    let main_menus = $rootScope.main_menus;
-                                    for(let menu of main_menus){
-                                        let link = menu.link;
-                                        if (Models.menu_permission(link,$rootScope)){
-                                            let split = link.split("/");
-                                            if (split.length >= 2){
-                                                if ($scope.doc_type === split[0]){
-                                                    $scope.default_document_sub_type = split[1];
-                                                    break;
-                                                }
-
-                                            }
-                                        }
+                                    else{
+                                        Models.notify("Your are not permitted this page");
                                     }
                                 }
+                                else{
+                                    $scope.default_document_sub_type = url_document_sub_type;
+                                }
+
 
                                 $scope.document_switch_on = function(type,option){
                                     let filter = Models.filter_in_array($scope.document_resource,{
@@ -365,27 +349,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     }
                                 };
 
-                                let without_add = [
-                                    "cash_memo",
-                                    "distributed_bill",
-                                    "return_cash_memo",
-                                    "bill_memo",
-                                    "return_bill_memo",
-                                    "transferred_bill",
-                                    "transferred_bill_memo",
-                                    "receipt_memo",
-                                    "sms_recharge",
-                                    "sms_memo",
-                                    "challan",
-                                    "sale_return",
-                                    "bill_return",
-                                    "sale_recognition",
-                                    "delivery_change",
-                                    "undelivered_cancel",
-                                    "stock_recognition_draft",
-                                    "cancel",
-                                    "undelivered",
-                                ];
                                 $scope.document_add_permission_checker = function(document_sub_type){
                                     let filter = Models.filter_in_array($scope.document_resource,{type:$scope.doc_type,option:document_sub_type});
                                     if (filter && filter.add_button){
@@ -435,7 +398,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                     label:x.name,
                                                                     value:x.label
                                                                 };
-                                                                if ($scope.requisition_mode && x.label == 'sale'){
+                                                                if ($scope.requisition_mode && x.label == 'draft'){
                                                                     select_object.label = "Requisition";
                                                                 }
                                                                 if (Models.logged_user_type($rootScope) !== 'system_designer'){
@@ -448,20 +411,24 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                     this.addOption(select_object);
                                                                 }
 
-                                                                let default_value = $scope.default_document_sub_type;
-                                                                if (mini_sidebar){
-                                                                    default_value = mini_sidebar;
-                                                                }
-                                                                if (x.label === default_value){
-                                                                    this.setValue(x.label,"silent");
-                                                                    $scope.document_sub_type = x.label;
-                                                                    $scope.document_type_option_name = x.name;
-                                                                    $(".md-list-outside-search").each(function () {
-                                                                        $(this).find("#invoice-filtering").attr("placeholder","Search...");
-                                                                    });
-                                                                }
                                                                 i++;
                                                             }
+
+                                                            let default_value = $scope.default_document_sub_type;
+                                                            if (mini_sidebar){
+                                                                default_value = mini_sidebar;
+                                                            }
+
+                                                            let default_option = Models.filter_in_array(doc_type_options,{label:default_value});
+                                                            if (default_option){
+                                                                this.setValue(default_value,"silent");
+                                                                $scope.document_sub_type = default_option.label;
+                                                                $scope.document_type_option_name = default_option.name;
+                                                                $(".md-list-outside-search").each(function () {
+                                                                    $(this).find("#invoice-filtering").attr("placeholder","Search...");
+                                                                });
+                                                            }
+
                                                             this.removeOption("sale_delete");
                                                             this.removeOption("cash_memo");
                                                             this.removeOption("bill_memo");
@@ -746,6 +713,11 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.query_data.receiver_id = $scope.distributor_id;
                                 }
 
+                                if ($scope.requisition_mode){
+                                    $scope.query_data.requisition_mode = $scope.requisition_mode;
+                                }
+
+
 
 
                                 // initiate common function
@@ -813,7 +785,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 $scope.autorization_flag = 0;
                                 let document_save_process = 0;
                                 $scope.templates_init = function () {
-                                    document_sub_type = $scope.document_sub_type;
                                     document_save_process = 0;
 
                                     $timeout(function () {
@@ -824,7 +795,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                         if ($routeParams.document_id === undefined){
                                             $scope.query_data.document_type = $scope.doc_type;
-                                            $scope.query_data.type_option = document_sub_type;
+                                            $scope.query_data.type_option = $scope.document_sub_type;
 
                                             $scope.document_list_maker(function (data) {
                                                 // console.log(data);
@@ -933,7 +904,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                                 if ($scope.requisition_mode){
                                                     function_name = "add_requisition";
+                                                    other.data.requisition_mode = 1;
                                                 }
+
 
                                                 Models.request_sender($http,"post",function_name,function (data) {
                                                     document_save_process = 0;

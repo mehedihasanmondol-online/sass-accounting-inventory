@@ -35,6 +35,8 @@ class SaleDraft extends Sale
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $requisition_mode = $requirement['requisition_mode'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -53,6 +55,12 @@ class SaleDraft extends Sale
             $sql .= ' and invoice_draft_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
+
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
@@ -84,10 +92,12 @@ class SaleDraft extends Sale
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
+                $debugger->data[$index]['type_option'] = $requisition_mode ? 45 : $item['type_option'];
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
+            $debugger->data['type_option'] = $requisition_mode ? 45 : $debugger->data['type_option'];
         }
 
         $debugger->status = 1;
@@ -95,7 +105,11 @@ class SaleDraft extends Sale
 
     }
     public function get_basic($document_id){
-        return $this->get_list(array("document_id" => $document_id),1)->data;
+        return $this->get_list(
+            array(
+                "document_id" => $document_id,
+                "requisition_mode" => $_REQUEST['requisition_mode'] ?? 0,
+            ),1)->data;
     }
     public function get_draft_document($document_id){
 
@@ -159,6 +173,7 @@ class SaleDraft extends Sale
 
 
     }
+
 
     public function save_draft_items(){
         $draft_item_instance = new SaleDraftItem($this->assistant->crud->connection);

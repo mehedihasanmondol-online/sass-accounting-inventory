@@ -2080,7 +2080,7 @@ Models.invoice_bill_calculation = function ($scope,pos=false,items=[],full_data=
             discount_type = $(".discount-type .uk-active").attr("data-type");
         }
         else{
-            discount = $("#document").find("[name='discount']").val();
+            discount = $("#document").find("[name='discount']").val() || 0;
             discount = Number(discount);
             discount_type = $(".discount-type .uk-active").attr("data-type");
         }

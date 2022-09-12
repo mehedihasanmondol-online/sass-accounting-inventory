@@ -54,6 +54,52 @@ class SaleDraftCopyItemView extends SaleDraftItem {
     }
 }
 
+class SaleDraftRequisitionItemView extends SaleDraftItem {
+    public $brand = "brand_tag.tag as brand";
+    public $unit_name = "item_units.unit_name";
+    public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
+    public $name = "items.name";
+    public $bangla_item_name = "items.bangla_item_name";
+    public $default_unit_id = "items.default_unit_id";
+    public $item_id = "items.item_id";
+    public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    
+    public function __construct()
+    {
+        $this->unit_id = "invoice_draft_sale_items.unit_id";
+        $this->branch_item_size_id = "invoice_draft_sale_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_draft_sale_items.branch_item_inventory_type_id";
+        $this->document_id = "invoice_draft_sale_items.document_id";
+        $this->quantity = "invoice_draft_sale_items.quantity";
+        $this->branch_item_id = "invoice_draft_sale_items.branch_item_id";
+        $this->flat_quantity = "invoice_draft_sale_items.flat_quantity";
+        $this->rate = "invoice_draft_sale_items.rate";
+        $this->line_total = "invoice_draft_sale_items.line_total";
+        $this->vat = "invoice_draft_sale_items.vat";
+        $this->flat_vat = "invoice_draft_sale_items.flat_vat";
+        $this->grand_line_total = "invoice_draft_sale_items.grand_line_total";
+        $this->bonus_quantity = "invoice_draft_sale_items.bonus_quantity";
+        $this->bonus_amount = "invoice_draft_sale_items.bonus_amount";
+        $this->return_quantity = "invoice_draft_sale_items.return_quantity";
+        $this->changed_quantity = "invoice_draft_sale_items.changed_quantity";
+        $this->canceled_quantity = "invoice_draft_sale_items.canceled_quantity";
+        $this->delivered_quantity = "invoice_draft_sale_items.delivered_quantity";
+        $this->delivered_bonus_quantity = "invoice_draft_sale_items.delivered_bonus_quantity";
+    }
+}
+
+class SaleItemDocumentRequisitionCustomPropertyView{
+    public $return_possibility = 0;
+    public $line_action = 0;
+    public $adjustable_quantity = 0;
+    public $undelivered_bonus_quantity = 0;
+    public $selected_unit_adjustable_quantity = 0;
+    public $selected_unit_bonus_quantity = 0;
+    public $rack = true;
+}
+
+
 class SaleItemDocumentView extends SaleDraftItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";

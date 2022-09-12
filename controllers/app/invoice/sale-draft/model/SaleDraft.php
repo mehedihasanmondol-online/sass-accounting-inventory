@@ -73,9 +73,23 @@ class SaleDraftDocumentView extends SaleDraftView {
     public $document_type = "documents.type as document_type";
     public $document_type_option = "documents.type as document_type_option";
     public $sale_person_id = "user_sales_records.user_id as sale_person_id";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+
+}
+
+class SaleDraftRequisitionDocumentView extends SaleDraftView {
+    public $receiver_id = "documents.receiver_id";
+    public $creator_id = "documents.creator_id";
+    public $branch_id = "documents.branch_id";
+    public $document_type = "documents.type as document_type";
+    public $document_type_option = "documents.type as document_type_option";
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
 
 
 }
+
 
 class SaleDocumentCustomPropertyView{
     public $document_type_option_name = "";
@@ -86,6 +100,26 @@ class SaleDocumentCustomPropertyView{
     public $support_image_available = 0;
     public $date_format_issue_date = "";
 }
+class SaleDocumentDraftRequisitionCustomPropertyView{
+    public $document_type_option_name = "";
+    public $coordinator_ids = "";
+    public $items = array();
+    public $services = array();
+    public $support_images = "";
+    public $support_image_available = 0;
+    public $date_format_issue_date = "";
+
+    public $print_date = "";
+    public $document_time = "";
+    public $different_date = "";
+    public $issue_date = "";
+    public $coordinator_names = "";
+    public $amount_as_words = "";
+    public $stock_customization = 0;
+    public $activities = array();
+
+}
+
 
 class SaleDraftBasicView extends SaleDraft {
     public $company_name = "customer_profile.name as receiver_name";

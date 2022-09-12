@@ -684,29 +684,22 @@ altair_documents  = {
 
                     altair_md.card_show_hide($document_card,insert_form,function () {
                         show_form(function () {
-                            if ($scope.document_sub_type === "sale"){
-
-                                $("#invoice-form-content").on("scroll",function () {
-                                    let scrollTop=$(this).scrollTop();
-                                    if (scrollTop > 150){
-                                        $(".document-fixed-total-amount").removeClass("uk-hidden");
-                                    }
-                                    else{
-                                        $(".document-fixed-total-amount").addClass("uk-hidden");
-                                    }
-                                });
-                                Models.multiple_image_uploader().init();
-                                $("[name='row_number']").focus().select();
-
-                            }
+                            $("#invoice-form-content").on("scroll",function () {
+                                let scrollTop=$(this).scrollTop();
+                                if (scrollTop > 20){
+                                    $(".document-fixed-total-amount").removeClass("uk-hidden");
+                                }
+                                else{
+                                    $(".document-fixed-total-amount").addClass("uk-hidden");
+                                }
+                            });
+                            Models.multiple_image_uploader().init();
+                            $("[name='row_number']").focus().select();
 
                         });
                     },document_data.data);
 
-                    if ($scope.document_sub_type === "sale"){
-                        /// invoice/bill calculation
-                        invoice_calculation = Models.invoice_bill_calculation($scope);
-                    }
+                    invoice_calculation = Models.invoice_bill_calculation($scope);
                     $("[data-button-name='save_and_new']").addClass("uk-hidden");
                     Models.init_requirement();
                 },["'"+$scope.distributor_id+"'"]);
@@ -976,12 +969,10 @@ altair_documents  = {
                                                     this_service.find("[name='quantity[]']").focus().select();
                                                 }
 
-                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                                    if (true){
-                                                        setTimeout(function () {
-                                                            invoice_calculation.calculation();
-                                                        },500);
-                                                    }
+                                                if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "purchase" || $scope.document_sub_type === "draft"){
+                                                    setTimeout(function () {
+                                                        invoice_calculation.calculation();
+                                                    },500);
 
                                                 }
 
@@ -3137,6 +3128,10 @@ altair_documents  = {
             if ($scope.from_main_db){
                 extra_data.from_main_db = true;
             }
+            if ($scope.requisition_mode){
+                extra_data.requisition_mode = true;
+            }
+
 
 
 

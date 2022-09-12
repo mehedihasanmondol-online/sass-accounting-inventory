@@ -409,6 +409,10 @@ class Document
             elseif ($id_type_name == "store"){
                 $data = array_merge($data,(new Store($this->assistant->crud->connection))->store_document_data($receiver_id));
             }
+            elseif ($id_type_name == "distributor"){
+                $data = array_merge($data,(new Distributor($this->assistant->crud->connection))->distributor_document_data($receiver_id));
+            }
+
 
             else{
                 $data = array_merge($data,(new Vendor($this->assistant->crud->connection))->vendor_document_data($receiver_id));

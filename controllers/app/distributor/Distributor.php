@@ -75,6 +75,16 @@ class Distributor extends Profile
         ));
     }
 
+    public function get_document_creator_distributor($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\SystemDesigner\Model\SystemDesignerDocumentCreatorView());
+        $sql = "left join profiles on customers.user_id = profiles.user_id 
+        where customers.user_id = :user_id ";
+        return $this->assistant->crud->retriever("customers",$columns,$sql,array(
+            ":user_id" => $user_id
+        ));
+
+    }
+
 
 
 

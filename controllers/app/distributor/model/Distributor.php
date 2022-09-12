@@ -184,3 +184,10 @@ class DistributorDocumentView extends Distributor {
     public $receiver_address_in_english = "customers.address_in_english as receiver_address_in_english";
 
 }
+class DistributorDocumentCreatorView {
+    public $creator_user_name = "profiles.name as creator_user_name";
+    public $creator_user_mobile = "profiles.mobile as creator_user_mobile";
+    public $creator_user_signature = "customers.signature as creator_user_signature";
+    public $creator_user_signature_switch = "customers.signature_switch as creator_user_signature_switch";
+
+}

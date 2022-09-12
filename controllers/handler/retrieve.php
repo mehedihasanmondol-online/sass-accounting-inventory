@@ -510,7 +510,13 @@
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "draft"){
                         $request_instance = new SaleDraft();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(
+                            array("document_id"=>$document_id,
+                                "search_keyword" => $keyword,
+                                "receiver_id" => $query_data['receiver_id'] ?? '',
+                                "requisition_mode" => $query_data['requisition_mode'] ?? '',
+                            )
+                            ,$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "return"){
                         $request_instance = new SaleReturn();
@@ -1059,10 +1065,15 @@
                 $request_instance = new SaleUndelivered();
                 $result = $request_instance->get_undelivered_sale_document($document_id);
             }
+            elseif ($document_type_option == "draft" and $document_type == "invoice" and isset($_REQUEST['requisition_mode'])){
+                $request_instance = new SaleRequisition();
+                $result = $request_instance->get_draft_document($document_id);
+            }
             elseif ($document_type_option == "draft" and $document_type == "invoice"){
                 $request_instance = new SaleDraft();
                 $result = $request_instance->get_draft_document($document_id);
             }
+
             elseif ($document_type_option == "return" and $document_type == "invoice"){
                 $request_instance = new SaleReturn();
                 $result = $request_instance->get_return_document($document_id);
