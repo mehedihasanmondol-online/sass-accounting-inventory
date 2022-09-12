@@ -1025,6 +1025,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'DamageOutOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/bill-types/switches/DamageOutOptionSwitch.php',
         'DashboardCardMeta' => __DIR__ . '/../..' . '/../interface/DashboardCardMeta.php',
         'DashboardCashFlow' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/DashboardCashFlow.php',
+        'DashboardDistributorSaleOrder' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/DashboardDistributorSaleOrder.php',
         'DashboardSalePurchaseFlow' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/DashboardSalePurchaseFlow.php',
         'DataTable' => __DIR__ . '/../..' . '/../share/DataTable.php',
         'DataValidator' => __DIR__ . '/../..' . '/../middleware/validator.php',

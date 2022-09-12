@@ -24,7 +24,13 @@ class ReportAction
         $dates = array();
         $total = 0;
         foreach ($rows_data as $item){
-            $dates[] = strtotime($item['date']);
+            if (!is_numeric($item['date'])){
+                $dates[] = strtotime($item['date']);
+            }
+            else{
+                $dates[] = $item['date'];
+            }
+
             $total += $item['amount'];
         }
 

@@ -2,21 +2,33 @@
     <h3 class="uk-text-center" ng-if="loading && !load_status">Loading...</h3>
     <div ng-if="!loading && load_status ">
         <h3 ng-if="page_permission">Dashboard</h3>
-        <div class="" ng-if="page_permission">
-            <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
-            </div>
-            <div class="uk-grid" data-uk-grid-margin="">
-                <div class="uk-width-medium-1-1 documents-flow-table">
-                    <div ng-include="'templates/app/pages/data-table.html?version=((AppVersion))'"></div>
+        <div ng-if="admin_home">
+            <div class="" ng-if="page_permission">
+                <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
                 </div>
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-1-1 documents-flow-table">
+                        <div ng-include="'templates/app/pages/data-table.html?version=((AppVersion))'"></div>
+                    </div>
 
+                </div>
             </div>
         </div>
-        <div class="" ng-if="!page_permission">
-            <p class="uk-text-center" ng-if="!customer_home">You are not permitted for this page!</p>
-            <div ng-if="customer_home">
-                <div ng-include="'templates/app/pages/customer-home.html?version=((AppVersion))'"></div>
+        <div ng-if="distributor_home">
+            <div class="" ng-if="page_permission">
+                <div class="uk-grid uk-grid-width-large-1-4 uk-grid-width-medium-1-4 uk-grid-medium uk-sortable sortable-handler hierarchical_show hidden-print top-cards">
+                </div>
             </div>
+        </div>
+
+
+        <div ng-if="customer_home">
+            <div ng-include="'templates/app/pages/customer-home.html?version=((AppVersion))'"></div>
+        </div>
+
+        <div class="" ng-if="!page_permission">
+            <p class="uk-text-center">You are not permitted for this page!</p>
+
         </div>
 
     </div>

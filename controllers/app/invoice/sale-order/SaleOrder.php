@@ -331,31 +331,46 @@ class SaleOrder
 
 
 
-    public function today_sale_orders(){
+    public function today_sale_orders($requirement=array(),$limit=0,$skip=0){
+        $sale_representative_id = $requirement['sale_representative_id'] ?? '';
+        $distributor_id = $requirement['distributor_id'] ?? '';
+
         $columns = $this->assistant->crud->columns_by_model(new App\SaleOrder\Model\SaleOrderDashboardView());
         $sql = "left join documents on documents.document_id = invoice_sale_orders.document_id 
+        left join stores on stores.store_id = documents.receiver_id 
         where documents.active != :delete and date(documents.time) = :date";
         $data = array(
             ":delete" => 2,
             ":date" => date("Y-m-d"),
         );
-        $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $branch_ids = (new Access($this->assistant->crud->connection))->my_permitted_branches();
-            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
-            $sql .= " and documents.branch_id in($join_branch_ids) ";
+
+        if ($distributor_id){
+            $sql .= " documents.branch_id = :branch_id ";
+            $data[':branch_id'] = $distributor_id;
         }
 
+        if ($sale_representative_id){
+            $sql .= ' and stores.sale_representative_id = :sale_representative_id ';
+            $data[':sale_representative_id'] = $sale_representative_id;
+        }
+
+
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
 
         return $this->assistant->crud->retriever("invoice_sale_orders",$columns,$sql,$data,true);
     }
 
 
-    public function dashboard_card(){
+    public function dashboard_card($requirement=array(),$limit=0,$skip=0){
         $report_instance = new ReportAction();
 
-        $report_data = $report_instance->make_peity_visitor_data($this->today_sale_orders());
-        return (new DashboardCardMeta("SaleOrder",$report_data->data,$report_data->total))->get_meta();
+        $sale_data = $this->today_sale_orders($requirement,$limit,$skip);
+        $report_data = $report_instance->make_peity_visitor_data($sale_data);
+        return (new DashboardCardMeta("Sale_order",$report_data->data,$report_data->total))->get_meta();
+
 
     }
 

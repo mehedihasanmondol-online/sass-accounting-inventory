@@ -1,0 +1,104 @@
+// Home page
+app.register.controller("distributor_home",['$scope','$http','$rootScope','service','$location','$route','$timeout',function ($scope,$http,$rootScope,service,$location,$route,$timeout) {
+    $scope.loading = true;
+    $scope.load_status = 0;
+    $scope.page_permission = 1;
+    $scope.customer_home = 0;
+    Models.handlebars_resource(function () {
+        $scope.$applyAsync(function () {
+            Models.get_basic_info($http,$rootScope,function () {
+                if (!Models.logged_user_id($rootScope)){
+                    window.location = "login";
+                }
+                else{
+                    $scope.dash_board_request_pending = 1;
+                    $scope.finish = 0;
+                    $scope.assign = 0;
+
+                    $scope.process_data = {};
+
+                    let peity_chart = Models.peity_charts_init();
+
+                    $scope.load_dashboard = function(other_data={},call_back=function () {}){
+                        Models.request_sender($http,"get","dashboard_data",function (response) {
+
+
+                            $scope.loading = false;
+                            $scope.dash_board_request_pending = 0;
+                            call_back(response);
+                            if (response.status){
+                                $scope.sale_purchase_offset = response.sale_purchase_offset;
+                                $scope.cash_flow_offset = response.cash_flow_offset;
+                                $scope.sale_purchase_finish = response.sale_purchase_finish;
+                                $scope.cash_flow_finish = response.cash_flow_finish;
+
+                                $scope.load_status = 1;
+
+                                response.data.forEach(function (item) {
+                                    $scope.process_data[item.name] = {
+                                        data:item.data,
+                                        total:item.total
+                                    };
+                                });
+
+                                $timeout(function () {
+
+                                    if (!$scope.assign){
+                                        let card_template = $(".info-card").html();
+                                        if (card_template !== undefined){
+                                            let template_output = Models.compiler(card_template,response.data);
+                                            $(".top-cards").html(template_output);
+                                            altair_helpers.hierarchical_show();
+                                            peity_chart.init();
+                                        }
+                                        $scope.assign = 1;
+                                    }
+                                    else{
+
+                                        for (let name in $scope.process_data){
+                                            $("#"+name).find(".peity_data").text($scope.process_data[name].data);
+                                            $("#"+name).find(".countUpMe").text($scope.process_data[name].total);
+                                        }
+
+                                        peity_chart.init();
+                                    }
+
+
+
+                                });
+
+
+                                if ($scope.sale_purchase_finish && $scope.cash_flow_finish){
+                                    $scope.finish = 1;
+                                }
+                                else{
+                                    $scope.load_dashboard({
+                                        sale_purchase_offset:response.sale_purchase_offset,
+                                        cash_flow_offset:response.cash_flow_offset,
+                                        sale_purchase_finish:response.sale_purchase_finish,
+                                        cash_flow_finish:response.cash_flow_finish,
+                                        before_data:JSON.stringify(response.data),
+                                    });
+                                }
+
+
+                            }
+                            else{
+                                $scope.load_status = 2;
+                            }
+                        },[],{
+                            data:other_data
+                        });
+                    };
+
+                    $scope.load_dashboard();
+
+
+                }
+            });
+        });
+    });
+
+
+
+}]);

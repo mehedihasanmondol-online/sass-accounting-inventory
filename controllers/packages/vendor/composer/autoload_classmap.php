@@ -744,6 +744,7 @@ return array(
     'DamageOutOptionSwitch' => $baseDir . '/../app/document/document-type-options/bill-types/switches/DamageOutOptionSwitch.php',
     'DashboardCardMeta' => $baseDir . '/../interface/DashboardCardMeta.php',
     'DashboardCashFlow' => $baseDir . '/../app/chart-of-accounts/report/DashboardCashFlow.php',
+    'DashboardDistributorSaleOrder' => $baseDir . '/../app/chart-of-accounts/report/DashboardDistributorSaleOrder.php',
     'DashboardSalePurchaseFlow' => $baseDir . '/../app/chart-of-accounts/report/DashboardSalePurchaseFlow.php',
     'DataTable' => $baseDir . '/../share/DataTable.php',
     'DataValidator' => $baseDir . '/../middleware/validator.php',
