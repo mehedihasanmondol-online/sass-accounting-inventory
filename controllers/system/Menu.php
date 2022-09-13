@@ -1529,11 +1529,33 @@ class Menu
                 "icon" => "<i class='material-icons'>add_to_queue</i>",
                 "active" => 1,
                 "menu_type" => "single",
-                "admin" => 1,
                 "distributor" => 1,
-                "system_designer" => 1,
                 "side_bar_view" => 1
             );
+            $list[] = array(
+                "id" => 212,
+                "menu_name" => "Store",
+                "parent_id" => 0,
+                "link" => "stores/".$this->assistant->client->logged_user_id(),
+                "icon" => "<i class='material-icons'>store</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 1
+            );
+            $list[] = array(
+                "id" => 212,
+                "menu_name" => "Sale representative",
+                "parent_id" => 0,
+                "link" => "handlers/sale_representative/".$this->assistant->client->logged_user_id(),
+                "icon" => "<i class='material-icons'>accessibility</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 1
+            );
+
+
 
             $list[] = array(
                 "id" => 202,
