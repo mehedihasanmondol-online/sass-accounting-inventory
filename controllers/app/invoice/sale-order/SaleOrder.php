@@ -337,7 +337,7 @@ class SaleOrder
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleOrder\Model\SaleOrderDashboardView());
         $sql = "left join documents on documents.document_id = invoice_sale_orders.document_id 
-        left join stores on stores.store_id = documents.receiver_id 
+        
         where documents.active != :delete and date(documents.time) = :date";
         $data = array(
             ":delete" => 2,
@@ -350,11 +350,9 @@ class SaleOrder
         }
 
         if ($sale_representative_id){
-            $sql .= ' and stores.sale_representative_id = :sale_representative_id ';
+            $sql .= ' and documents.creator_id = :sale_representative_id ';
             $data[':sale_representative_id'] = $sale_representative_id;
         }
-
-
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

@@ -193,12 +193,13 @@
             $debugger->data = array();
 
 
-            $sale_order_finish = $_REQUEST['sale_order_finish'] ?? 0;
+
             $before_data = $_REQUEST['before_data'] ?? '';
             if ($before_data){
                 $before_data = json_decode($before_data,true);
             }
 
+            $sale_order_finish = $_REQUEST['sale_order_finish'] ?? 0;
             $debugger->add_property('sale_order_offset',0);
 
 
@@ -223,6 +224,36 @@
                 $debugger->add_property('sale_order_offset',$sale_purchase_data->offset);
                 $debugger->add_property('sale_order_finish',$sale_purchase_data->finish);
             }
+
+
+            $order_item_variation_finish = $_REQUEST['order_item_variation_finish'] ?? 0;
+            $debugger->add_property('order_item_variation_offset',0);
+
+
+            $array_instance = new ArrayAction();
+
+            if (!$order_item_variation_finish){
+                $sale_purchase_data = (new DashboardDistributorSaleOrderItemVariation($assistant->crud->connection))->get_report($_REQUEST['order_item_variation_offset'] ?? 0);
+
+                if ($before_data){
+                    $before_sale_data = $array_instance->query_in_array($before_data,array(
+                        "name" => 'Order_item_variation'
+                    ));
+                    if ($before_sale_data){
+                        $sale_purchase_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['data'])))));
+                        $sale_purchase_data->data['total'] += $before_sale_data['total'];
+                    }
+
+                }
+
+
+                $debugger->data[] = $sale_purchase_data->data;
+                $debugger->add_property('order_item_variation_offset',$sale_purchase_data->offset);
+                $debugger->add_property('order_item_variation_finish',$sale_purchase_data->finish);
+            }
+
+
+            
 
 
             $debugger->status = 1;

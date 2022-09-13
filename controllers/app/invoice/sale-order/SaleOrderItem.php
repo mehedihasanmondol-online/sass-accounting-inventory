@@ -403,6 +403,50 @@ class SaleOrderItem
 
     }
 
+
+    public function today_sale_orders($requirement=array(),$limit=0,$skip=0){
+        $sale_representative_id = $requirement['sale_representative_id'] ?? '';
+        $distributor_id = $requirement['distributor_id'] ?? '';
+
+        $columns = $this->assistant->crud->columns_by_model(new \App\SaleOrderItem\Model\SaleOrderItemDashboardView());
+        $sql = "left join documents on documents.document_id = invoice_sale_order_items.document_id 
+        left join branch_items on branch_items.branch_item_id = invoice_sale_order_items.branch_item_id
+        left join items on items.item_id = branch_items.item_id 
+        where documents.active != :delete and date(documents.time) = :date";
+        $data = array(
+            ":delete" => 2,
+            ":date" => date("Y-m-d"),
+        );
+
+        if ($distributor_id){
+            $sql .= " documents.branch_id = :branch_id ";
+            $data[':branch_id'] = $distributor_id;
+        }
+
+        if ($sale_representative_id){
+            $sql .= ' and documents.creator_id = :sale_representative_id ';
+            $data[':sale_representative_id'] = $sale_representative_id;
+        }
+
+        if ($limit){
+            $sql .= " group by items.item_id  limit $skip,$limit ";
+        }
+
+        return $this->assistant->crud->retriever("invoice_sale_order_items",$columns,$sql,$data,true);
+    }
+
+
+    public function dashboard_card($requirement=array(),$limit=0,$skip=0){
+        $report_instance = new ReportAction();
+
+        $sale_data = $this->today_sale_orders($requirement,$limit,$skip);
+        $report_data = $report_instance->make_peity_visitor_data($sale_data);
+        return (new DashboardCardMeta("Order_item_variation",$report_data->data,$report_data->total))->get_meta();
+
+
+    }
+
+
     public function item_delivered_update($id){
         return $this->assistant->crud->modifier("invoice_sale_order_items","delivered_quantity = flat_quantity where id = :id ",array(
             ":id" => $id

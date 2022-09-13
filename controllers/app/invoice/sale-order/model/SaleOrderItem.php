@@ -181,3 +181,9 @@ class SaleActualReportView extends SaleOrderItem {
         $this->bonus_amount = "invoice_sale_order_items.flat_rate * invoice_sale_order_items.bonus_quantity as bonus_amount";
     }
 }
+
+class SaleOrderItemDashboardView extends SaleOrderItem {
+    public $date = "HOUR(documents.time) as date";
+    public $amount = "1 as amount";
+
+}

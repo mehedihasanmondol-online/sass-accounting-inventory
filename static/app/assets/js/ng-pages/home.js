@@ -42,6 +42,10 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                             if (response.status){
                                 $scope.sale_order_offset = response.sale_order_offset;
                                 $scope.sale_order_finish = response.sale_order_finish;
+                                
+                                $scope.order_item_variation_offset = response.order_item_variation_offset;
+                                $scope.order_item_variation_finish = response.order_item_variation_finish;
+                                
 
                                 $scope.load_status = 1;
 
@@ -86,6 +90,9 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                                     $scope.load_dashboard({
                                         sale_order_offset:response.sale_order_offset,
                                         sale_order_finish:response.sale_order_finish,
+                                        order_item_variation_offset:response.order_item_variation_offset,
+                                        order_item_variation_finish:response.order_item_variation_finish,
+                                        
                                         before_data:JSON.stringify(response.data),
                                     });
                                 }
