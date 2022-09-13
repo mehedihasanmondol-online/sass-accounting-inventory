@@ -5885,6 +5885,7 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
             skip:[]
         };
     }
+
     function search(that,keyword,call_back=function () {},default_store_id=null){
         let skip = 0;
         let key_data = $rootScope[default_options.key_name];
@@ -5936,6 +5937,18 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
     }
 
     let create = false;
+
+    if (default_options.create){
+        create = function(input) {
+            return {
+                value: input,
+                label: input,
+                name: input,
+                address: "",
+            }
+        }
+    }
+
     let plugins = {};
     if (default_options.multiple){
         plugins = {

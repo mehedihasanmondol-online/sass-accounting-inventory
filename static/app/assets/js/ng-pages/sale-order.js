@@ -39,38 +39,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 payment_switch:data.payment_switch,
                                 bank_reconciliation:0,
                             }));
-                            Models.payment_selectize($http,$scope,{
-                                onInitialize:function (instance) {
-                                    if ($scope.user_settings.payment_method === ""){
-                                        let options = Models.get_list_from_selectize(instance);
-                                        if (options.length){
-                                            instance.setValue(options[0].value);
-                                        }
-                                    }
-                                    else{
-                                        instance.setValue($scope.user_settings.payment_method);
-                                    }
-                                },
-                                onChange:function (value,instance) {
-                                    $('.payment-method-names').text('');
-
-                                    let payment_form = $(instance.$input).closest(".payment-form");
-                                    let methods = [];
-                                    payment_form.find("select.payment-method-selectize").each(function () {
-                                        let instance = Models.get_selectize_instance(this);
-                                        let options = Models.get_list_from_selectize(instance);
-                                        let option = Models.filter_in_array(options,{
-                                            value:instance.getValue()
-                                        });
-                                        if (option){
-                                            methods.push(option.name);
-                                        }
-                                    });
-
-                                    $('.payment-method-names').text(methods.join(", "));
-
-                                }
-                            });
 
                         }
 
@@ -78,11 +46,38 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                         Models.store_finder($http,$rootScope,{
                             element:".report-store-selectize",
+                            create:true,
                             sale_representative_id:Models.logged_user_id($rootScope),
                             onInitialize:function (instance) {
 
                             },
                             onChange:function(value,instance){
+
+                                let button_dropdown = $(instance.$input).closest('.uk-button-dropdown');
+                                let list = Models.get_list_from_selectize(instance);
+                                let store_info = Models.filter_in_array(list,{store_id:value});
+
+                                if(!store_info){
+                                    if (value !== ""){
+                                        let user_form = $(instance.$input).closest('.payment-form').find(".new-store-form");
+                                        user_form.removeClass("uk-hidden");
+                                        let name_field = user_form.find("[name='name']");
+                                        name_field.val(value);
+                                        Models.init_requirement();
+                                        name_field.focus();
+                                        UIkit.dropdown(button_dropdown).hide();
+                                        UIkit.dropdown(button_dropdown).show();
+                                        setTimeout(function () {
+                                            altair_uikit.reinitialize_grid_margin();
+                                        },200)
+
+                                    }
+
+                                }
+
+
+
+
                                 $('.payment-method-names').text('');
 
                                 let payment_form = $(instance.$input).closest(".payment-form");
@@ -709,82 +704,91 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             Models.cart_items_columns_manage();
                         });
 
-                        $("#page_content").on("click",".user-save",function (e) {
-                            let user_type = "customer";
-                            if ($scope.doc_type === "bill"){
-                                user_type = "vendor";
-                            }
+                        $("#page_content").on("click",".store-save",function (e) {
                             e.stopImmediatePropagation();
-                            let user_form = $(this).closest(".new-user-form");
-                            let name_field = user_form.find("[name='name']");
-                            let mobile_field = user_form.find("[name='mobile']");
-                            let address_line_1_field = user_form.find("[name='address_line_1']");
+                            let store_form = $(this).closest(".new-store-form");
+                            let name_field = store_form.find("[name='name']");
+                            let mobile_field = store_form.find("[name='mobile']");
+                            let address_line_1_field = store_form.find("[name='address_line_1']");
                             let name = name_field.val();
                             let mobile = mobile_field.val();
                             let address_line_1 = address_line_1_field.val();
                             let other = {
                                 data:{
                                     name:name,
-                                    email:'',
-                                    company_name:name,
-                                    mobile:mobile,
-                                    address_line_1:address_line_1,
-                                    contact_person:name,
+                                    contact_number:mobile,
+                                    address:address_line_1,
                                     active:1,
                                     from_pos:1
                                 }
                             };
 
+                            if (Models.logged_user_type($rootScope) === 'sale_representative'){
+                                other.data.sale_representative_id = Models.logged_user_id($rootScope);
+                            }
+
 
                             $scope.rootScope = $rootScope;
-                            Models.request_sender($http,"post","add_customer_vendor",function (data) {
+                            Models.request_sender($http,"post","add_store",function (data) {
                                 if (data.status){
                                     let member_id = data.member_id;
                                     let other = {
 
                                     };
-                                    Models.request_sender($http,"get","customer_vendor_info",function (data) {
-                                        if (data.user_id !== undefined) {
-                                            let user_selectize = user_form.closest('.payment-form').find(".user-selector").get(0).selectize;
-                                            let user_name = data.name;
-                                            data.label = user_name;
-                                            data.value = data.user_id;
-                                            user_selectize.removeOption(user_name);
-                                            user_selectize.addOption(data);
-                                            user_selectize.setValue(data.user_id);
+                                    Models.request_sender($http,"get","store_info",function (data) {
+                                        if (data.store_id !== undefined) {
+                                            let store_selectize = store_form.closest('.payment-form').find(".report-store-selectize").get(0).selectize;
+                                            data.label = data.name;
+                                            data.value = data.store_id;
+
+
+                                            $(".payment-form").each(function () {
+                                               if (!$(this).is(store_form.closest('.payment-form')))  {
+                                                   let store_selectize_2 = $(this).find(".report-store-selectize").get(0).selectize;
+                                                   store_selectize_2.addOption(data);
+                                                   store_selectize_2.setValue(data.store_id);
+
+                                               }
+                                            });
+
+
+                                            store_selectize.removeOption(data.name);
+                                            store_selectize.addOption(data);
+                                            store_selectize.setValue(data.store_id);
                                             name_field.val("");
                                             mobile_field.val("");
                                             address_line_1_field.val("");
-                                            user_form.addClass("uk-hidden");
-                                            let button_dropdown = $(user_selectize.$input).closest('.uk-button-dropdown');
+                                            store_form.addClass("uk-hidden");
+                                            let button_dropdown = $(store_selectize.$input).closest('.uk-button-dropdown');
                                             UIkit.dropdown(button_dropdown).hide();
                                             UIkit.dropdown(button_dropdown).show();
                                         }
                                         else{
-                                            Models.notify("user info not found");
+                                            Models.notify("store info not found");
                                         }
                                     },["'"+member_id+"'",true]);
                                 }
 
                                 // console.log(data);
-                            },["'"+user_type+"'"],other,$scope);
+                            },[],other,$scope);
                         });
 
-                        $("#page_content").on("click",".user-cancel",function () {
-                            let user_form = $(this).closest(".new-user-form");
-                            let user_selectize = user_form.closest('.payment-form').find(".user-selector").get(0).selectize;
-                            let options = Models.get_list_from_selectize(user_selectize);
-                            user_selectize.setValue($scope.default_customer_id);
-                            $(".user-info").html("");
+                        $("#page_content").on("click",".store-cancel",function () {
+                            let store_form = $(this).closest(".new-store-form");
+                            let store_selectize = store_form.closest('.payment-form').find(".report-store-selectize").get(0).selectize;
+                            let options = Models.get_list_from_selectize(store_selectize);
+                            store_selectize.setValue($scope.default_customer_id);
+                            $(".store-info").html("");
                             for (let item of options){
-                                let user_id = item.user_id;
+                                let store_id = item.store_id;
                                 let value = item.value;
-                                if (user_id === undefined){
-                                    user_selectize.removeOption(value);
+                                if (store_id === undefined){
+                                    store_selectize.removeOption(value);
                                 }
                             }
-                            user_form.addClass("uk-hidden");
+                            store_form.addClass("uk-hidden");
                         });
+
                         /// document pos print
                         $("#page_content").on("click",".pos-print",function () {
                             Models.pos_print($http,$(this).attr("data-id"),$rootScope,'get_pos_sale_order_print_data');

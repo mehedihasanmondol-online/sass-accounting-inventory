@@ -381,15 +381,14 @@
 <!---------------------------------------------------------Payment form------------------------------------------------>
 <script id="payment_form_template" type="document-template">
 
-    <div class="uk-grid uk-margin-bottom" data-uk-grid-margin="">
-
-        <div  class="uk-width-medium-1-1 uk-margin-large-bottom" data-uk-tooltip title="Store">
+    <div class="uk-grid" data-uk-grid-margin="">
+        <div  class="uk-width-medium-1-1 " data-uk-tooltip title="Store">
             <select class="report-store-selectize double-selectize-height" name="store_id">
                 <option value="">Store</option>
             </select>
         </div>
 
-        <div class="uk-width-medium-1-1 new-user-form uk-hidden">
+        <div class="uk-width-medium-1-1 new-store-form uk-hidden">
             <h4 class="heading_c uk-margin-bottom ">New store</h4>
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-1 parsley-row">
@@ -399,7 +398,7 @@
                             <input class="md-input" type="text" name="name">
                         </div>
                         <div class="uk-width-medium-1-1">
-                            <label for="mobile">Mobile</label>
+                            <label for="mobile">Contact number</label>
                             <input class="md-input" type="text" name="mobile" id="mobile" >
                         </div>
 
@@ -408,8 +407,8 @@
                             <input class="md-input" name="address_line_1">
                         </div>
                         <div class="uk-width-medium-1-1">
-                            <button type="button" class="md-btn md-btn-success user-save">Save</button>
-                            <button type="button" class="md-btn md-btn-info user-cancel">Cancel</button>
+                            <button type="button" class="md-btn md-btn-success store-save">Save</button>
+                            <button type="button" class="md-btn md-btn-info store-cancel">Cancel</button>
                         </div>
                     </div>
                 </div>

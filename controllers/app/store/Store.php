@@ -13,6 +13,8 @@ class Store
 
     use \App\Store\Model\StoreTrait;
 
+    public $sale_representative_name;
+
     public function __construct($connection = null)
     {
 
@@ -237,6 +239,7 @@ class Store
                 $this->save_activity("add");
 
                 $debugger_instance->data['member_id'] = $this->member_id;
+                $debugger_instance->add_property('member_id',$this->member_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
                     $transaction->status = 1;
