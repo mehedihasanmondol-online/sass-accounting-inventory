@@ -47,44 +47,56 @@
                                     </h3>
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
-                                            <label for="user_name">Name</label>
-                                            <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
-                                        </div>
-                                        <div class="uk-width-medium-1-2 ">
-                                            <label for="contact_number">Contact number</label>
-                                            <input class="md-input" type="text" id="contact_number" name="contact_number"/>
-                                        </div>
-                                        <div class="uk-width-medium-1-2 ">
-                                            <label for="address">Address</label>
-                                            <input class="md-input" type="text" id="address" name="address"/>
-                                        </div>
-                                        
-                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale representative" >
-                                            <select class="sale-representative-selectize" name="sale_representative_id" >
-                                                <option value="">Sale representative</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="uk-width-medium-1-2 "></div>
-                                        <div class="uk-width-medium-1-2 ">
-                                            <div class="uk-grid" data-uk-grid-margin="">
-                                                <div class="uk-width-medium-1-2">
-                                                    <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                                    <label for="user_edit_active" class="inline-label">Active</label>
+                                            <div class="uk-grid" data-uk-grid-margin>
+                                                <div class="uk-width-medium-1-1">
+                                                    <label for="user_name">Name</label>
+                                                    <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
+                                                </div>
+                                                <div class="uk-width-medium-1-1 ">
+                                                    <label for="contact_number">Contact number</label>
+                                                    <input class="md-input" type="text" id="contact_number" name="contact_number"/>
+                                                </div>
+                                                <div class="uk-width-medium-1-1 ">
+                                                    <label for="address">Address</label>
+                                                    <input class="md-input" type="text" id="address" name="address"/>
                                                 </div>
 
+                                                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale representative" >
+                                                    <select class="sale-representative-selectize" name="sale_representative_id" >
+                                                        <option value="">Sale representative</option>
+                                                    </select>
+                                                </div>
 
+                                                <div class="uk-width-medium-1-1 "></div>
+                                                <div class="uk-width-medium-1-1 ">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2">
+                                                            <input type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                            <label for="user_edit_active" class="inline-label">Active</label>
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                                <div class="uk-width-medium-1-1">
+                                                    <input type="hidden" value="((latitude))" name="latitude"/>
+                                                    <input type="hidden" value="((longitude))" name="longitude"/>
+                                                    <input type="hidden"  name="email"/>
+                                                    <input type="hidden" name="web_address">
+                                                    <input type="hidden" name="country">
+                                                    <input type="hidden"  name="post_code"/>
+                                                    <input type="hidden" name="since">
+                                                    <input type="hidden" name="number_of_employee">
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="uk-width-medium-1-2">
-                                            <input type="hidden"  name="email"/>
-                                            <input type="hidden" name="web_address">
-                                            <input type="hidden" name="country">
-                                            <input type="hidden"  name="post_code"/>
-                                            <input type="hidden" name="since">
-                                            <input type="hidden" name="number_of_employee">
+                                            <label><b>Address on map</b></label>
+                                            <div id="map" style="height: 100%;width: 100%"></div>
                                         </div>
+
                                     </div>
+
 
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">

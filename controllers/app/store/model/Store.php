@@ -25,6 +25,8 @@ trait StoreTrait{
     public $time = "";
     public $active = "";
     public $sale_representative_id = "";
+    public $latitude = "";
+    public $longitude = "";
 }
 
 class Store{
@@ -58,6 +60,8 @@ class StoreView extends Store {
        $this->logo = "stores.logo";
        $this->active = "stores.active";
        $this->sale_representative_id = "stores.sale_representative_id";
+       $this->latitude = "stores.latitude";
+       $this->longitude = "stores.longitude";
 
     }
 }

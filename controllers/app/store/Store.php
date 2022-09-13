@@ -389,6 +389,8 @@ class Store
         $this->address = $_REQUEST['address'] ?? $this->address;
         $this->contact_number = $_REQUEST['contact_number'] ?? $this->contact_number;
         $this->sale_representative_id = $_REQUEST['sale_representative_id'] ?? $this->sale_representative_id;
+        $this->latitude = $_REQUEST['latitude'] ?? $this->latitude;
+        $this->longitude = $_REQUEST['longitude'] ?? $this->longitude;
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;

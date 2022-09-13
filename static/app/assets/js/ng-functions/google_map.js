@@ -1,0 +1,67 @@
+Models.google_map = {
+    latitude:0,
+    longitude:0,
+    zoom: 19,
+    map:null,
+
+    api_key:'AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ',
+    get_current_position:function (call_back) {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+                Models.google_map.latitude = position.coords.latitude;
+                Models.google_map.longitude = position.coords.longitude;
+                call_back( position.coords.latitude,position.coords.longitude);
+
+            });
+        } else {
+            $("#map").html("Geolocation is not supported by this browser.");
+        }
+    },
+    add_marker:function(options){
+        let default_options = {
+            lat:0,
+            lng:0,
+            icon:'',
+            map_icon_label:null
+        };
+        Object.assign(default_options,options);
+
+
+        /// if icon found by icon list
+        let icon = Models.filter_in_array(this.icons,{name:default_options.icon});
+        if (icon){
+            Object.assign(default_options,icon);
+        }
+        return new mapIcons.Marker({
+            position: {lat: default_options.lat, lng: default_options.lng},
+            map: this.map,
+            icon: default_options.icon,
+            map_icon_label: default_options.map_icon_label
+
+        });
+
+    },
+    init:function (call_back) {
+        this.get_current_position(function (la,lo) {
+            Models.google_map.map = new google.maps.Map(document.getElementById("map"), {
+                zoom: Models.google_map.zoom,
+                center: { lat: Models.google_map.latitude, lng: Models.google_map.longitude },
+            });
+            call_back(Models.google_map.map);
+
+        })
+    },
+    icons:[
+        {
+            icon:{
+                path: mapIcons.shapes.SQUARE_PIN,
+                fillColor: '#1976d2',
+                fillOpacity: 1,
+                strokeColor: '',
+                strokeWeight: 0
+            },
+            map_icon_label: '<span class="map-icon map-icon-store"></span>',
+            name:'store'
+        }
+    ],
+};

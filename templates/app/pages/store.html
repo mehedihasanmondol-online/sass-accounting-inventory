@@ -40,38 +40,47 @@
                                         </h3>
                                         <div class="uk-grid" data-uk-grid-margin>
                                             <div class="uk-width-medium-1-2">
-                                                <label><b>Name</b></label>
-                                                <br>
-                                                ((store.name))
-                                            </div>
+                                                <div class="uk-grid" data-uk-grid-margin>
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Name</b></label>
+                                                        <br>
+                                                        ((store.name))
+                                                    </div>
 
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Address</b></label>
+                                                        <br>
+                                                        ((store.address))
+                                                    </div>
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Contact number</b></label>
+                                                        <br>
+                                                        ((store.contact_number))
+                                                    </div>
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Sale representative</b></label>
+                                                        <br>
+                                                        ((store.sale_representative_name))
+                                                    </div>
+
+
+                                                    <div class="uk-width-medium-1-2">
+                                                        <label><b>Status</b></label>
+                                                        <br>
+                                                        <span ng-if="store.active">Active</span>
+                                                        <span ng-if="!store.active">Inactive</span>
+
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
                                             <div class="uk-width-medium-1-2">
-                                                <label><b>Address</b></label>
-                                                <br>
-                                                ((store.address))
+                                                <label><b>Address on map</b></label>
+                                                <div id="map" style="height: 100%;width: 100%"></div>
                                             </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Contact number</b></label>
-                                                <br>
-                                                ((store.contact_number))
-                                            </div>
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Sale representative</b></label>
-                                                <br>
-                                                ((store.sale_representative_name))
-                                            </div>
-
-
-                                            <div class="uk-width-medium-1-2">
-                                                <label><b>Status</b></label>
-                                                <br>
-                                                <span ng-if="store.active">Active</span>
-                                                <span ng-if="!store.active">Inactive</span>
-
-                                            </div>
-
-
                                         </div>
+
 
                                     </div>
                                 </div>

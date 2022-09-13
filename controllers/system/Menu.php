@@ -1544,7 +1544,7 @@ class Menu
                 "side_bar_view" => 1
             );
             $list[] = array(
-                "id" => 212,
+                "id" => 213,
                 "menu_name" => "Sale representative",
                 "parent_id" => 0,
                 "link" => "handlers/sale_representative/".$this->assistant->client->logged_user_id(),
@@ -1666,6 +1666,19 @@ class Menu
                 "side_bar_view" => 0
 
             );
+            $list[] = array(
+                "id" => 214,
+                "menu_name" => "add-store",
+                "parent_id" => 0,
+                "link" => "add-store",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
 
 
 

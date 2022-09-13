@@ -3,40 +3,72 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
 
     $scope.page_title = "Add new store";
 
+
     Models.dropify_resource(function () {
-        $scope.$applyAsync(function () {
-            Models.get_basic_info($http,$rootScope,function () {
-                $timeout(function () {
-                    Models.init_requirement();
-                    Models.dropify({
-                        messages: {
-                            'default': 'Upload banner (1650 x 290)',
-                        }
-                    });
-                    Models.dropify({
-                        messages: {
-                            'default': 'Upload',
-                            'replace': '',
-                            'remove':  'x',
-                            'error':   'Ooops'
-                        }
-                    },".profile-dropify");
+        Models.google_map_resource(function () {
+            $scope.$applyAsync(function () {
+                Models.get_basic_info($http,$rootScope,function () {
+                    $scope.store = {};
 
-                    let tag_options = {
-                        class_name: ".country-tag-chooser",
-                        type: "country"
-                    };
+                    $timeout(function () {
+                        Models.init_requirement();
+                        Models.dropify({
+                            messages: {
+                                'default': 'Upload banner (1650 x 290)',
+                            }
+                        });
+                        Models.dropify({
+                            messages: {
+                                'default': 'Upload',
+                                'replace': '',
+                                'remove':  'x',
+                                'error':   'Ooops'
+                            }
+                        },".profile-dropify");
 
-                    Models.tag_chooser($http,$scope,function () {
+                        let tag_options = {
+                            class_name: ".country-tag-chooser",
+                            type: "country"
+                        };
 
-                    },tag_options);
-                    Models.controller_finder($http,$rootScope,{
-                        element:".sale-representative-selectize",
-                        controller_type:'sale_representative'
+                        Models.tag_chooser($http,$scope,function () {
+
+                        },tag_options);
+                        Models.controller_finder($http,$rootScope,{
+                            element:".sale-representative-selectize",
+                            controller_type:'sale_representative'
+                        });
+
+                        Models.google_map.init(function (map) {
+                            let instance = Models.google_map;
+                            let current_marker = null;
+
+                            map.addListener('click',function (event) {
+                                if (current_marker){
+                                    current_marker.setMap(null);
+                                }
+                                current_marker = instance.add_marker({
+                                    lat:event.latLng.lat(),
+                                    lng:event.latLng.lng(),
+                                    icon:'store'
+                                });
+
+                                $scope.$applyAsync(function () {
+                                    $scope.latitude = event.latLng.lat();
+                                    $scope.longitude = event.latLng.lng();
+                                });
+
+                            })
+
+
+
+                        })
+
                     });
                 });
             });
         });
+
     });
 
 

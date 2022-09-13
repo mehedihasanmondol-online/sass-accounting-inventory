@@ -6422,6 +6422,21 @@ Models.item_resource = function(call_back){
     });
 };
 
+Models.google_map_resource = function(call_back){
+    Models.multiple_script_loader([
+        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&v=weekly",
+        "static/app/assets/js/plugins/map-icons-master/dist/js/map-icons.js",
+        "static/app/assets/js/ng-functions/google_map.js",
+    ],function () {
+        Models.css_load("static/app/assets/js/plugins/map-icons-master/dist/css/map-icons.css",function () {
+            Models.css_load("static/app/assets/css/pages/google-map.css",function () {
+                call_back();
+            });
+        });
+
+    });
+};
+
 Models.offline_db_init = function($scope,$http,call_back){
     if (Models.offline_connection){
         call_back();
@@ -6447,6 +6462,7 @@ Models.clip_board_resource = function(call_back){
         call_back();
     });
 };
+
 Models.cookie_saver_resource = function(call_back){
     Models.multiple_script_loader([
         "static/app/assets/js/plugins/js-cookie-master/src/js.cookie.js",

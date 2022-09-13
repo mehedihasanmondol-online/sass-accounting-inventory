@@ -48,42 +48,54 @@
 
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2">
-                                            <label for="user_name">Center name</label>
-                                            <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
-                                        </div>
-                                        <div class="uk-width-medium-1-2 ">
-                                            <label for="address">Address</label>
-                                            <input class="md-input" type="text" id="address" name="address" value="((store.address))"/>
-                                        </div>
-                                        <div class="uk-width-medium-1-2 ">
-                                            <label for="contact_number">Contact number</label>
-                                            <input class="md-input" type="text" id="contact_number" name="contact_number" value="((store.contact_number))"/>
-                                        </div>
+                                            <div class="uk-grid" data-uk-grid-margin>
+                                                <div class="uk-width-medium-1-1">
+                                                    <label for="user_name">Store name</label>
+                                                    <input class="md-input" id="user_name" required type="text" name="name" ng-model="name">
+                                                </div>
+                                                <div class="uk-width-medium-1-1 ">
+                                                    <label for="address">Address</label>
+                                                    <input class="md-input" type="text" id="address" name="address" value="((store.address))"/>
+                                                </div>
+                                                <div class="uk-width-medium-1-1 ">
+                                                    <label for="contact_number">Contact number</label>
+                                                    <input class="md-input" type="text" id="contact_number" name="contact_number" value="((store.contact_number))"/>
+                                                </div>
 
-                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale representative" >
-                                            <select class="sale-representative-selectize" name="sale_representative_id" data-default-value="((store.sale_representative_id))">
-                                                <option value="">Sale representative</option>
-                                            </select>
-                                        </div>
-                                        <div class="uk-width-medium-1-2 ">
+                                                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale representative" >
+                                                    <select class="sale-representative-selectize" name="sale_representative_id" data-default-value="((store.sale_representative_id))">
+                                                        <option value="">Sale representative</option>
+                                                    </select>
+                                                </div>
+                                                <div class="uk-width-medium-1-1 ">
 
+                                                </div>
+                                                <div class="uk-width-medium-1-1">
+                                                    <input ng-if="store.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
+                                                    <input ng-if="!store.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
+                                                    <label for="user_edit_active" class="inline-label">Active</label>
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1">
+                                                    <input type="hidden" value="((store.latitude))" name="latitude"/>
+                                                    <input type="hidden" value="((store.longitude))" name="longitude"/>
+                                                    <input type="hidden" value="((store.email))" name="email"/>
+                                                    <input type="hidden" name="web_address" value="((store.web_address))">
+                                                    <input type="hidden" name="country" value="((store.country))">
+                                                    <input type="hidden" value="((store.post_code))" name="post_code"/>
+                                                    <input type="hidden" name="since" value="((store.since))">
+                                                    <input type="hidden" name="number_of_employee" value="((store.number_of_employee))">
+                                                </div>
+
+                                            </div>
                                         </div>
                                         <div class="uk-width-medium-1-2">
-                                            <input ng-if="store.active" type="checkbox" checked data-switchery id="user_edit_active" name="active" value="1">
-                                            <input ng-if="!store.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
-                                            <label for="user_edit_active" class="inline-label">Active</label>
-                                        </div>
-
-                                        <div class="uk-width-medium-1-2">
-                                            <input type="hidden" value="((store.email))" name="email"/>
-                                            <input type="hidden" name="web_address" value="((store.web_address))">
-                                            <input type="hidden" name="country" value="((store.country))">
-                                            <input type="hidden" value="((store.post_code))" name="post_code"/>
-                                            <input type="hidden" name="since" value="((store.since))">
-                                            <input type="hidden" name="number_of_employee" value="((store.number_of_employee))">
+                                            <label><b>Address on map</b></label>
+                                            <div id="map" style="height: 100%;width: 100%"></div>
                                         </div>
 
                                     </div>
+
 
                                     <div class="uk-grid" data-uk-grid-margin>
                                         <div class="uk-width-medium-1-2 uk-margin-bottom submit-button-action">
