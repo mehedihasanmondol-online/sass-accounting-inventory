@@ -890,6 +890,7 @@ class Menu
                 "promoter" => 0,
                 "worker" => 0,
                 "system_designer" => 1,
+                "distributor" => 1,
                 "side_bar_view" => 1
             ),
 
@@ -1619,6 +1620,32 @@ class Menu
                 "side_bar_view" => 0
 
             );
+            $list[] = array(
+                "id" => 210,
+                "menu_name" => "edit-store",
+                "parent_id" => 0,
+                "link" => "edit-store",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+            $list[] = array(
+                "id" => 211,
+                "menu_name" => "store",
+                "parent_id" => 0,
+                "link" => "store",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "distributor" => 1,
+                "side_bar_view" => 0
+
+            );
+
+
 
 
 

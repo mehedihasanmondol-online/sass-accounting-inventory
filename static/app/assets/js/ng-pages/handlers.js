@@ -58,10 +58,6 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     }
 
 
-
-
-
-
     Models.get_basic_info($http,$rootScope,function (data) {
 
         $scope.contact_list_init = function(){
@@ -91,16 +87,21 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
 
         $scope.search_value = "";
         let joining = 0;
-        $scope.search = function () {
-            if ($scope.search_value.length >= 0){
-                $scope.query_data.search_keyword = $scope.search_value;
-                $scope.rows = [];
-                $scope.skip = 0;
-                $scope.next_load = 1;
-                $scope.contact_list_load();
-            }
 
-        };
+        let search_field = Models.search_field_init("#contact_list_search");
+        search_field.init({
+            onAfter:function () {
+                if ($scope.search_value.length >= 0){
+                    $scope.query_data.search_keyword = $scope.search_value;
+                    $scope.rows = [];
+                    $scope.skip = 0;
+                    $scope.next_load = 1;
+                    $scope.contact_list_load();
+                }
+
+            },
+            delay:700
+        });
 
         $scope.delete = function (user_id) {
             Models.deleter($http,$rootScope,$scope.collection_name,user_id,function (data) {
