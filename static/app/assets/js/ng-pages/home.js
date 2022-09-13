@@ -35,7 +35,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                         }
 
                         Models.request_sender($http,"get","distributor_dashboard_data",function (response) {
-                            console.log(response);
+                  
                             $scope.loading = false;
                             $scope.dash_board_request_pending = 0;
                             call_back(response);

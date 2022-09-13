@@ -40,19 +40,19 @@ class DashboardDistributorSaleOrder
             }
             $offset += $this->limit;
             $debugger->data = $card_data;
-            if (($card_data['total'] ?? 0)){
-                $debugger->status = 1;
-            }
-
-            $debugger->add_property('offset',$offset);
-            $debugger->add_property('finish',$finish);
 
 
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
         }
 
-        $debugger->status = 1;
+        $debugger->add_property('offset',$offset);
+        $debugger->add_property('finish',$finish);
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
 
         return $debugger;
     }

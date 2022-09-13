@@ -93,6 +93,7 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 }
 
 
+
                 if ($rootScope.logged_user_type !== 'customer'){
                     $(".sidebar_actions").removeClass("uk-hidden");
                 }
@@ -100,6 +101,9 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                     $(".sidebar_actions").addClass("uk-hidden");
                 }
 
+                if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'sale_representative'){
+                    $rootScope.branch_selectize_hidden();
+                }
 
 
                 elements.removeClass("uk-hidden");

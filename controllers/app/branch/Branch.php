@@ -38,7 +38,7 @@ class Branch
 
     );
 
-    public $default_distribution_branch_name = "Delivery center";
+    public $default_branch_name = "Delivery center";
 
 
     public function __construct($connection = null)
@@ -108,6 +108,31 @@ class Branch
         ));
 
     }
+
+    public function default_branch(){
+        $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
+        $sql = "
+        where branches.name = :branch_name and branches.active != :delete ";
+        $branch_by_name = $this->assistant->crud->retriever("branches",$columns,$sql,array(
+            ":branch_name" => $this->default_branch_name,
+            ":delete" => 2,
+        ));
+
+        if (!$branch_by_name){
+            $columns = $this->assistant->crud->columns_by_model(new App\Branch\Model\BranchListView());
+            $sql = "
+            where active != :delete ";
+            return $this->assistant->crud->retriever("branches",$columns,$sql,array(
+                ":delete" => 2
+            ));
+
+        }
+        else{
+            return $branch_by_name;
+        }
+
+    }
+
 
     function branches($type="branch"){
         $debugger_instance = new Debugger();

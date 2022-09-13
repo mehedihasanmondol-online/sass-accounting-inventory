@@ -202,27 +202,29 @@
             $sale_order_finish = $_REQUEST['sale_order_finish'] ?? 0;
             $debugger->add_property('sale_order_offset',0);
 
-
             $array_instance = new ArrayAction();
 
             if (!$sale_order_finish){
-                $sale_purchase_data = (new DashboardDistributorSaleOrder($assistant->crud->connection))->get_report($_REQUEST['sale_order_offset'] ?? 0);
+                $sale_order_data = (new DashboardDistributorSaleOrder($assistant->crud->connection))->get_report($_REQUEST['sale_order_offset'] ?? 0);
 
+                if (!$sale_order_data->status){
+                    $debugger->merge_issues_from_other($sale_order_data);
+                    return $debugger->conclusion();
+                }
                 if ($before_data){
                     $before_sale_data = $array_instance->query_in_array($before_data,array(
                         "name" => 'Sale_order'
                     ));
                     if ($before_sale_data){
-                        $sale_purchase_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['data'])))));
-                        $sale_purchase_data->data['total'] += $before_sale_data['total'];
+                        $sale_order_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_order_data->data['data'])))));
+                        $sale_order_data->data['total'] += $before_sale_data['total'];
                     }
 
                 }
 
-
-                $debugger->data[] = $sale_purchase_data->data;
-                $debugger->add_property('sale_order_offset',$sale_purchase_data->offset);
-                $debugger->add_property('sale_order_finish',$sale_purchase_data->finish);
+                $debugger->data[] = $sale_order_data->data;
+                $debugger->add_property('sale_order_offset',$sale_order_data->offset);
+                $debugger->add_property('sale_order_finish',$sale_order_data->finish);
             }
 
 
@@ -233,23 +235,27 @@
             $array_instance = new ArrayAction();
 
             if (!$order_item_variation_finish){
-                $sale_purchase_data = (new DashboardDistributorSaleOrderItemVariation($assistant->crud->connection))->get_report($_REQUEST['order_item_variation_offset'] ?? 0);
+                $order_item_variation_data = (new DashboardDistributorSaleOrderItemVariation($assistant->crud->connection))->get_report($_REQUEST['order_item_variation_offset'] ?? 0);
 
+                if (!$order_item_variation_data->status){
+                    $debugger->merge_issues_from_other($order_item_variation_data);
+                    return $debugger->conclusion();
+                }
                 if ($before_data){
                     $before_sale_data = $array_instance->query_in_array($before_data,array(
                         "name" => 'Order_item_variation'
                     ));
                     if ($before_sale_data){
-                        $sale_purchase_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$sale_purchase_data->data['data'])))));
-                        $sale_purchase_data->data['total'] += $before_sale_data['total'];
+                        $order_item_variation_data->data['data'] = join(',',$array_instance->remove_empty_elements(array_unique(array_merge(explode(',',$before_sale_data['data']),explode(',',$order_item_variation_data->data['data'])))));
+                        $order_item_variation_data->data['total'] += $before_sale_data['total'];
                     }
 
                 }
 
 
-                $debugger->data[] = $sale_purchase_data->data;
-                $debugger->add_property('order_item_variation_offset',$sale_purchase_data->offset);
-                $debugger->add_property('order_item_variation_finish',$sale_purchase_data->finish);
+                $debugger->data[] = $order_item_variation_data->data;
+                $debugger->add_property('order_item_variation_offset',$order_item_variation_data->offset);
+                $debugger->add_property('order_item_variation_finish',$order_item_variation_data->finish);
             }
 
 

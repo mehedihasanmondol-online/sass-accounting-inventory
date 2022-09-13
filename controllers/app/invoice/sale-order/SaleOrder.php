@@ -345,7 +345,7 @@ class SaleOrder
         );
 
         if ($distributor_id){
-            $sql .= " documents.branch_id = :branch_id ";
+            $sql .= " and documents.branch_id = :branch_id ";
             $data[':branch_id'] = $distributor_id;
         }
 

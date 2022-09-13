@@ -97,11 +97,21 @@ class AppRenderRequirement
         $this->logged_user_id = $client_instance->logged_user_id();
         $this->user_settings = (new SettingsByProfile($this->assistant->crud->connection))->settings_by_controller()->data;
 
-        $this->branches = $branch_instance->all_type_branches()->data;
+
+
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
         $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
+
+        if ($this->assistant->client->logged_user_type() == 'distributor' or $this->assistant->client->logged_user_type() == 'sale_representative'){
+            /// last branch not need for distributor and sale representative
+            $this->branches = array($branch_instance->default_branch());
+            $last_update_instance->value = "";
+        }
+        else{
+            $this->branches = $branch_instance->all_type_branches()->data;
+        }
 
         if ($last_update_instance->value){
             $this->assistant->client->set_logged_branch($last_update_instance->value);

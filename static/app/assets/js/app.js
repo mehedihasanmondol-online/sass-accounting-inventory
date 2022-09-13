@@ -276,6 +276,14 @@ app.run(['$rootScope','$location',function ($rootScope,$location) {
        $(".cart").removeClass("cart-hidden");
    };
 
+    $rootScope.branch_selectize_hidden = function () {
+        $(".sidebar_actions").addClass("uk-hidden");
+    };
+
+    $rootScope.branch_selectize_visible = function () {
+        $(".sidebar_actions").removeClass("uk-hidden");
+    };
+
 
    $rootScope.registration_complete = 0;
    $rootScope.rows_load = function(){};
@@ -916,6 +924,8 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
 
 
+
+
                     let basic_info = data;
                     $rootScope.logged_user_type = Models.logged_user_type($rootScope);
 
@@ -923,13 +933,14 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                         return;
                     }
 
-                    let logged_user_id = basic_info.logged_user_id;
-                    if (logged_user_id !== undefined){
-                        if ($rootScope.logged_user_type !== 'customer'){
-                            $(".sidebar_actions").removeClass("uk-hidden");
-                        }
-
+                    if ($rootScope.logged_user_type !== 'customer'){
+                        $rootScope.branch_selectize_visible();
                     }
+
+                    if ($rootScope.logged_user_type === 'distributor' || $rootScope.logged_user_type === 'sale_representative'){
+                        $rootScope.branch_selectize_hidden();
+                    }
+
                     if ($rootScope.logged_user_type === 'customer'){
                         Models.script_load("static/app/assets/js/ng-functions/push_pull_notification.js",function () {
                             PushPullNotification.init($http);
