@@ -19,6 +19,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
     $scope.doc_type = 'invoice';
     $scope.document_sub_type = 'sale';
     $scope.default_customer_id = "";
+    $scope.map_loaded = false;
 
 
     Models.google_map_resource(function () {
@@ -76,6 +77,36 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                         if(!store_info){
                                             if (value !== ""){
+
+                                                if (!$scope.map_loaded){
+                                                    $(".map").each(function () {
+                                                        Models.google_map.init(function (container) {
+                                                            let current_marker = null;
+                                                            container.map.addListener('click',function (event) {
+                                                                if (current_marker){
+                                                                    current_marker.setMap(null);
+                                                                }
+                                                                current_marker = container.add_marker({
+                                                                    lat:event.latLng.lat(),
+                                                                    lng:event.latLng.lng(),
+                                                                    icon:'store'
+                                                                });
+
+                                                                $("[name='latitude']").val(event.latLng.lat());
+                                                                $("[name='longitude']").val(event.latLng.lng());
+
+                                                            })
+
+                                                        },this);
+                                                    });
+                                                    $scope.$applyAsync(function () {
+                                                        $scope.map_loaded = true;
+                                                    })
+                                                    
+                                                }
+
+
+
                                                 let user_form = $(instance.$input).closest('.payment-form').find(".new-store-form");
                                                 user_form.removeClass("uk-hidden");
                                                 let name_field = user_form.find("[name='name']");
@@ -114,28 +145,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     },
                                     set_first:true
                                 });
-                            });
-
-
-                            $(".map").each(function () {
-                                Models.google_map.init(function (container) {
-                                    let current_marker = null;
-                                    container.map.addListener('click',function (event) {
-                                        if (current_marker){
-                                            current_marker.setMap(null);
-                                        }
-                                        current_marker = container.add_marker({
-                                            lat:event.latLng.lat(),
-                                            lng:event.latLng.lng(),
-                                            icon:'store'
-                                        });
-
-                                        $("[name='latitude']").val(event.latLng.lat());
-                                        $("[name='longitude']").val(event.latLng.lng());
-
-                                    })
-
-                                },this);
                             });
 
 
