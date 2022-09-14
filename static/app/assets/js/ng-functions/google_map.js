@@ -9,8 +9,6 @@ Models.google_map = {
         let instance = this;
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function (position) {
-                instance.map_container.latitude = position.coords.latitude;
-                instance.map_container.longitude = position.coords.longitude;
                 call_back( position.coords.latitude,position.coords.longitude);
 
             });
@@ -55,6 +53,8 @@ Models.google_map = {
 
 
         this.get_current_position(function (la,lo) {
+            container.latitude = la;
+            container.longitude = lo;
             container.map = new google.maps.Map(container, {
                 zoom: container.zoom,
                 center: { lat: la, lng: lo },

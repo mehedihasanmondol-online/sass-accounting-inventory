@@ -139,7 +139,7 @@ class Store
         }
 
         if ($map_radius_view){
-            $expected_kilometer = 1;
+            $expected_kilometer = .5;
             $radius_100_meter = 0.0253;
             $total_meter = $expected_kilometer * 1000;
 

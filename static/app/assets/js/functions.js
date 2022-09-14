@@ -5847,6 +5847,7 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
         multiple:false,
         initial_load:true,
         address_view:true,
+        map_radius:null,
         onChange:function () {
 
         },
@@ -5902,9 +5903,16 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
             other.data.store_ids = default_store_id;
         }
 
+
         if (default_options.sale_representative_id){
             other.data.sale_representative_id = default_options.sale_representative_id;
         }
+        if (default_options.map_radius){
+            other.data.map_radius_view = true;
+            other.data.latitude = default_options.map_radius.latitude;
+            other.data.longitude = default_options.map_radius.longitude;
+        }
+
 
 
         Models.request_sender($http,"get","estimate_stores",function (response) {

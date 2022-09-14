@@ -48,70 +48,73 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             }
 
 
-                            Models.store_finder($http,$rootScope,{
-                                element:".report-store-selectize",
-                                create:true,
-                                sale_representative_id:Models.logged_user_id($rootScope),
-                                onInitialize:function (instance) {
 
-                                    $(instance.$input).closest(".uk-button-dropdown").on("show.uk.dropdown",function (e) {
-                                        setTimeout(function () {
-                                            altair_uikit.reinitialize_grid_margin();
-                                        },200)
 
-                                    });
-                                },
-                                onChange:function(value,instance){
+                            Models.google_map.get_current_position(function (la,lo) {
+                                Models.store_finder($http,$rootScope,{
+                                    element:".report-store-selectize",
+                                    create:true,
+                                    map_radius:{
+                                        latitude:la,
+                                        longitude:lo
+                                    },
+                                    sale_representative_id:Models.logged_user_id($rootScope),
+                                    onInitialize:function (instance) {
 
-                                    let button_dropdown = $(instance.$input).closest('.uk-button-dropdown');
-                                    let list = Models.get_list_from_selectize(instance);
-                                    let store_info = Models.filter_in_array(list,{store_id:value});
-
-                                    if(!store_info){
-                                        if (value !== ""){
-                                            let user_form = $(instance.$input).closest('.payment-form').find(".new-store-form");
-                                            user_form.removeClass("uk-hidden");
-                                            let name_field = user_form.find("[name='name']");
-                                            name_field.val(value);
-                                            Models.init_requirement();
-                                            name_field.focus();
-                                            UIkit.dropdown(button_dropdown).hide();
-                                            UIkit.dropdown(button_dropdown).show();
+                                        $(instance.$input).closest(".uk-button-dropdown").on("show.uk.dropdown",function (e) {
                                             setTimeout(function () {
                                                 altair_uikit.reinitialize_grid_margin();
                                             },200)
 
-                                        }
-
-                                    }
-
-
-
-
-                                    $('.payment-method-names').text('');
-
-                                    let payment_form = $(instance.$input).closest(".payment-form");
-                                    let methods = [];
-                                    payment_form.find("select.report-store-selectize").each(function () {
-                                        let instance = Models.get_selectize_instance(this);
-                                        let options = Models.get_list_from_selectize(instance);
-                                        let option = Models.filter_in_array(options,{
-                                            value:instance.getValue()
                                         });
-                                        if (option){
-                                            methods.push(option.name);
+                                    },
+                                    onChange:function(value,instance){
+
+                                        let button_dropdown = $(instance.$input).closest('.uk-button-dropdown');
+                                        let list = Models.get_list_from_selectize(instance);
+                                        let store_info = Models.filter_in_array(list,{store_id:value});
+
+                                        if(!store_info){
+                                            if (value !== ""){
+                                                let user_form = $(instance.$input).closest('.payment-form').find(".new-store-form");
+                                                user_form.removeClass("uk-hidden");
+                                                let name_field = user_form.find("[name='name']");
+                                                name_field.val(value);
+                                                Models.init_requirement();
+                                                name_field.focus();
+                                                UIkit.dropdown(button_dropdown).hide();
+                                                UIkit.dropdown(button_dropdown).show();
+                                                setTimeout(function () {
+                                                    altair_uikit.reinitialize_grid_margin();
+                                                },200)
+
+                                            }
+
                                         }
-                                    });
 
-                                    $('.payment-method-names').text(methods.join(", "));
-                                },
-                                set_first:true
+
+
+
+                                        $('.payment-method-names').text('');
+
+                                        let payment_form = $(instance.$input).closest(".payment-form");
+                                        let methods = [];
+                                        payment_form.find("select.report-store-selectize").each(function () {
+                                            let instance = Models.get_selectize_instance(this);
+                                            let options = Models.get_list_from_selectize(instance);
+                                            let option = Models.filter_in_array(options,{
+                                                value:instance.getValue()
+                                            });
+                                            if (option){
+                                                methods.push(option.name);
+                                            }
+                                        });
+
+                                        $('.payment-method-names').text(methods.join(", "));
+                                    },
+                                    set_first:true
+                                });
                             });
-
-
-                            // Models.google_map.get_current_position(function () {
-                            //
-                            // });
 
 
                             $(".map").each(function () {

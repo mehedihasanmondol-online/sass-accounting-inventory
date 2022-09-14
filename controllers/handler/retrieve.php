@@ -987,7 +987,8 @@
             return $request_instance->get_stores(array(
                 "search_keyword" => $keyword,
                 "store_ids" => $_REQUEST['store_ids'] ?? '',
-                "sale_representative_id" => $_REQUEST['sale_representative_id'] ?? ''
+                "sale_representative_id" => $_REQUEST['sale_representative_id'] ?? '',
+                "map_radius_view" => $_REQUEST['map_radius_view'] ?? ''
             ),100,$skip)->conclusion();
 
         }
