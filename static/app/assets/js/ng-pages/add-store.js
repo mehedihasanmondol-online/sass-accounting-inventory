@@ -39,30 +39,28 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
                             controller_type:'sale_representative'
                         });
 
-                        Models.google_map.init(function (map) {
-                            let instance = Models.google_map;
+                        Models.google_map.init(function (container) {
                             let current_marker = null;
-
-                            map.addListener('click',function (event) {
+                            container.map.addListener('click',function (event) {
                                 if (current_marker){
                                     current_marker.setMap(null);
                                 }
-                                current_marker = instance.add_marker({
+                                current_marker = container.add_marker({
                                     lat:event.latLng.lat(),
                                     lng:event.latLng.lng(),
                                     icon:'store'
                                 });
 
                                 $scope.$applyAsync(function () {
-                                    $scope.latitude = event.latLng.lat();
-                                    $scope.longitude = event.latLng.lng();
+                                    $scope.store.latitude = event.latLng.lat();
+                                    $scope.store.longitude = event.latLng.lng();
                                 });
 
                             })
 
 
 
-                        })
+                        },document.getElementById("map"))
 
                     });
                 });

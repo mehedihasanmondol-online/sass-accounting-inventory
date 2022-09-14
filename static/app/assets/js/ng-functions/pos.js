@@ -492,6 +492,7 @@ Models.pos_print = function ($http,document_id,$rootScope,function_name='get_pos
         else{
             var myWindow = window.open("default-pos-print.php?document_id="+document_id+"&sale_order_print=1", "_blank", "width=400");
         }
+
         myWindow.print();
         myWindow.addEventListener('afterprint',function () {
             myWindow.close();

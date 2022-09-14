@@ -116,26 +116,6 @@ section.stickyHeaderBag:hover {
 .material-icons.item-plus.md-icon {
   border: 1px solid;
 }
-.item-quantity {
-	font-size: 25px;
-	min-width: 50px;
-	display: inline-block;
-	text-align: center;
-}
-.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-date {
-	display: inherit !important;
-	border: 1px solid gray;
-	padding-top: 4px;
-}
-.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-avatar-wrapper .md-card-list-item-avatar {
-	width: 52px;
-}
-.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-sender > span {
-	font-size: 18px;
-}
-.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-subject .md-card-list-item-sender-small > span {
-	font-size: 18px;
-}
 
 .invoice_header img {
 	width: 650px;
@@ -1206,10 +1186,7 @@ body > .content-preloader {
 
 
 }
-.cart-footer {
-	padding-bottom: 20px;
-	min-height: 75px;
-}
+
 .md-card-list-wrapper .md-card-list .md-card-list-item-avatar-wrapper .md-card-list-item-avatar {
 	height: 34px;
 }
@@ -1221,49 +1198,10 @@ body > .content-preloader {
 .reverse_rotation{
 	transform:rotate(180deg)
 }
-
-.pos-heading {
-	margin-top: 8px;
-	margin-bottom: 0px;
-}
-#top_bar.pos-bar + div {
-	margin-top: 50px;
-}
-#top_bar.pos-bar {
-	height: 50px;
-}
-.pos-bar img {
-	height: 25px;
-	width: 25px;
-	border-radius: 100px;
-	cursor: pointer;
-	vertical-align: top;
-}
-.pos-bar .selectize-dropdown.single.cart-user-search {
-	top: initial !important;
-	bottom: initial !important;
-}
-.pos-bar .checkout-form .selectize-dropdown.single.payment-method-selectize {
-	top: initial !important;
-	bottom: initial !important;
-}
-#top_bar.pos-bar {
-	padding: 0;
-}
-.pos-bar .procceed-buttons, .pos-bar .add-cart-user {
-	vertical-align: top;
-}
-
-.list-pos.md-card-list-wrapper .md-card-list .md-card-list-item-subject > span {
-	width: auto !important;
-}
 .md-card-list-wrapper .md-card-list .md-card-list-item-avatar-wrapper .md-card-list-item-avatar {
 	background: none;
 }
 
-.list-pos.md-card-list-wrapper .md-card-list .md-card-list-item-date {
-	display: block;
-}
 
 
 .initial{

@@ -1,9 +1,9 @@
 Models.google_map = {
     latitude:0,
     longitude:0,
-    zoom: 19,
+    zoom: 17,
     map:null,
-
+    map_container:document.getElementById("map"),
     api_key:'AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ',
     get_current_position:function (call_back) {
         if (navigator.geolocation) {
@@ -18,11 +18,13 @@ Models.google_map = {
         }
     },
     add_marker:function(options){
+
         let default_options = {
             lat:0,
             lng:0,
             icon:'',
-            map_icon_label:null
+            map_icon_label:null,
+            set_center:false
         };
         Object.assign(default_options,options);
 
@@ -32,6 +34,10 @@ Models.google_map = {
         if (icon){
             Object.assign(default_options,icon);
         }
+        if (default_options.set_center){
+            this.map.setCenter(default_options);
+        }
+
         return new mapIcons.Marker({
             position: {lat: default_options.lat, lng: default_options.lng},
             map: this.map,
@@ -41,13 +47,17 @@ Models.google_map = {
         });
 
     },
-    init:function (call_back) {
+    init:function (call_back,element=null) {
+        let container = element || Models.google_map.map_container;
+        $.extend(container,this);
+
+
         this.get_current_position(function (la,lo) {
-            Models.google_map.map = new google.maps.Map(document.getElementById("map"), {
-                zoom: Models.google_map.zoom,
-                center: { lat: Models.google_map.latitude, lng: Models.google_map.longitude },
+            container.map = new google.maps.Map(container, {
+                zoom: container.zoom,
+                center: { lat: la, lng: lo },
             });
-            call_back(Models.google_map.map);
+            call_back(container);
 
         })
     },

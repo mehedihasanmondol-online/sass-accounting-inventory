@@ -2,6 +2,65 @@
 /* cart css*/
 
 
+.cart-footer {
+    padding-bottom: 20px;
+    min-height: 75px;
+}
+.pos-heading {
+    margin-top: 8px;
+    margin-bottom: 0px;
+}
+#top_bar.pos-bar + div {
+    margin-top: 50px;
+}
+#top_bar.pos-bar {
+    height: 50px;
+}
+
+.pos-bar .selectize-dropdown.single.cart-user-search {
+    top: initial !important;
+    bottom: initial !important;
+}
+.pos-bar .checkout-form .selectize-dropdown.single.payment-method-selectize {
+    top: initial !important;
+    bottom: initial !important;
+}
+#top_bar.pos-bar {
+    padding: 0;
+}
+.pos-bar .procceed-buttons, .pos-bar .add-cart-user {
+    vertical-align: top;
+}
+
+.list-pos.md-card-list-wrapper .md-card-list .md-card-list-item-subject > span {
+    width: auto !important;
+}
+
+.list-pos.md-card-list-wrapper .md-card-list .md-card-list-item-date {
+    display: block;
+}
+.item-quantity {
+    font-size: 25px;
+    min-width: 50px;
+    display: inline-block;
+    text-align: center;
+}
+.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-date {
+    display: inherit !important;
+    border: 1px solid gray;
+    padding-top: 4px;
+}
+.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-avatar-wrapper .md-card-list-item-avatar {
+    width: 52px;
+}
+.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-sender > span {
+    font-size: 18px;
+}
+.mini-pos .md-card-list-wrapper .md-card-list .md-card-list-item-subject .md-card-list-item-sender-small > span {
+    font-size: 18px;
+}
+
+
 .cart-item-overlay-info {
     position: absolute;
     left: 0;
@@ -166,7 +225,7 @@
 .cart .pos-content .uk-overflow-container {
     height: 350px;
 }
-.pos-content img {
+.pos-content .cart-item img {
     height: 25px;
     width: 25px;
     border-radius: 100px;
@@ -398,4 +457,8 @@
     position: absolute;
     right: 5px;
     top: 5px;
+}
+
+.cart-actions .procceed-buttons .uk-button-dropdown ul li {
+    overflow: auto;
 }

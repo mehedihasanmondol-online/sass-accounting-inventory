@@ -49,22 +49,22 @@ app.register.controller("edit_store",['$scope','$http','$rootScope','service','$
                             });
 
 
-                            Models.google_map.init(function (map) {
-                                let instance = Models.google_map;
+                            Models.google_map.init(function (container,) {
                                 let current_marker = null;
                                 if ($scope.store.latitude != 0){
-                                    current_marker = instance.add_marker({
+                                    current_marker = container.add_marker({
                                         lat:Number($scope.store.latitude),
                                         lng:Number($scope.store.longitude),
-                                        icon:'store'
+                                        icon:'store',
+                                        set_center:true
                                     });
                                 }
 
-                                map.addListener('click',function (event) {
+                                container.map.addListener('click',function (event) {
                                     if (current_marker){
                                         current_marker.setMap(null);
                                     }
-                                    current_marker = instance.add_marker({
+                                    current_marker = container.add_marker({
                                         lat:event.latLng.lat(),
                                         lng:event.latLng.lng(),
                                         icon:'store'
@@ -79,7 +79,7 @@ app.register.controller("edit_store",['$scope','$http','$rootScope','service','$
 
 
 
-                            })
+                            },document.getElementById("map"))
 
                         });
 

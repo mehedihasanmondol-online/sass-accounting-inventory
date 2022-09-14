@@ -9,18 +9,18 @@ app.register.controller("store",['$scope','$http','$rootScope','service','$locat
                 Models.request_sender($http,"get","store_info",function (data) {
                     $scope.store = data;
                     $timeout(function () {
-                        Models.google_map.init(function (map) {
-                            let instance = Models.google_map;
+                        Models.google_map.init(function (container) {
                             let current_marker = null;
                             if ($scope.store.latitude != 0){
-                                current_marker = instance.add_marker({
+                                current_marker = container.add_marker({
                                     lat:Number($scope.store.latitude),
                                     lng:Number($scope.store.longitude),
-                                    icon:'store'
+                                    icon:'store',
+                                    set_center:true
                                 });
                             }
 
-                        })
+                        },document.getElementById("map"))
                     });
 
                     // console.log(data);

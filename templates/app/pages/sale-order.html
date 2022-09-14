@@ -5,8 +5,9 @@
                 <div class="uk-clearfix uk-margin-small-top" >
                     <div class="md-top-bar-actions-left cart-actions">
                         <div class="procceed-buttons  uk-display-inline-block ((cart.length | if : '' : '' : 'uk-hidden')) ">
-                            <button type="button" class="md-btn md-btn-success pos-payment-button" data-ng-click="submit($event)">Order</button>
-                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'right-top'}">
+                            <button type="button" class="md-btn md-btn-success pos-payment-button uk-hidden-small" data-ng-click="submit($event)">Order</button>
+
+                            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
                                 <i class="material-icons md-icon" data-uk-tooltip="" title="store">more_vert</i>
                                 <div class="uk-dropdown" >
                                     <ul class="uk-nav uk-nav-dropdown">
@@ -20,6 +21,8 @@
                                     </ul>
                                 </div>
                             </div>
+                            <button type="button" class="md-btn md-btn-success pos-payment-button uk-visible-small" data-ng-click="submit($event)">Order</button>
+
                         </div>
 
                         <div class="procceed-buttons uk-margin-left uk-display-inline-block " ng-if="cart.length">
@@ -402,11 +405,19 @@
                             <input class="md-input" type="text" name="mobile" id="mobile" >
                         </div>
 
-                        <div class="uk-width-medium-1-1">
+                        <div class="uk-width-medium-1-1 parsley-row">
                             <label>Address</label>
                             <input class="md-input" name="address_line_1">
                         </div>
+                        <div class="uk-width-medium-1-1 parsley-row uk-margin-large-bottom">
+                            <label><b>Address on map</b></label>
+                            <div class="map " style="height: 100%;width: 100%"></div>
+                        </div>
+
                         <div class="uk-width-medium-1-1">
+                            <input type="hidden" name="latitude"/>
+                            <input type="hidden" name="longitude"/>
+
                             <button type="button" class="md-btn md-btn-success store-save">Save</button>
                             <button type="button" class="md-btn md-btn-info store-cancel">Cancel</button>
                         </div>
