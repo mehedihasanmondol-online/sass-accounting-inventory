@@ -97,6 +97,7 @@ class Store
         $distributor_id = $requirement['distributor_id'] ?? '';
         $sale_representative_id = $requirement['sale_representative_id'] ?? '';
         $store_ids = $requirement['store_ids'] ?? '';
+        $map_radius_view = $requirement['map_radius_view'] ?? '';
         if (gettype($store_ids) != 'array'){
             $store_ids = explode(",",$store_ids);
         }
@@ -104,6 +105,10 @@ class Store
         $store_ids = $array_instance->remove_empty_elements($store_ids);
 
         $columns = $this->assistant->crud->columns_by_model(new App\Store\Model\StoreListView());
+        if ($map_radius_view){
+            $columns = $this->assistant->crud->columns_by_model(new App\Store\Model\StoreListMapRadiusView());
+        }
+
         $sql = "
         left join profiles as sale_representative_profile on sale_representative_profile.user_id = stores.sale_representative_id  
         left join sale_representative_distributors on sale_representative_distributors.user_id = stores.sale_representative_id 
@@ -133,19 +138,16 @@ class Store
             $sql .= " and stores.store_id in($join_store_ids) ";
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($map_radius_view){
+            $expected_kilometer = 1;
+            $radius_100_meter = 0.0253;
+            $total_meter = $expected_kilometer * 1000;
 
-        if ($logged_user_type and $logged_user_type == "admin"){
-            $access_instance = new Access($this->assistant->crud->connection);
-            $user_id = $this->assistant->client->logged_user_id();
+            $sql .= "  HAVING distance < :radius ORDER BY distance ";
 
-            $permission_stores = $access_instance->get_accesses($user_id,"permission_store","admin");
-            $store_ids = array();
-            foreach ($permission_stores as $store){
-                $store_ids[] = $store['value'];
-            }
-            $join_store_ids = $this->assistant->crud->sql_in_maker($store_ids);
-            $sql .= " and stores.store_id in($join_store_ids) ";
+            $data[':radius'] = $total_meter / 100 * $radius_100_meter;
+            $data[':startlat'] = $_REQUEST['latitude'];
+            $data[':startlng'] = $_REQUEST['longitude'];
         }
 
         if ($limit){

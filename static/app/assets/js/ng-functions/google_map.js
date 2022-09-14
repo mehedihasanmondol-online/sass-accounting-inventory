@@ -1,15 +1,16 @@
 Models.google_map = {
     latitude:0,
     longitude:0,
-    zoom: 17,
+    zoom: 18,
     map:null,
     map_container:document.getElementById("map"),
     api_key:'AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ',
     get_current_position:function (call_back) {
+        let instance = this;
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function (position) {
-                Models.google_map.latitude = position.coords.latitude;
-                Models.google_map.longitude = position.coords.longitude;
+                instance.map_container.latitude = position.coords.latitude;
+                instance.map_container.longitude = position.coords.longitude;
                 call_back( position.coords.latitude,position.coords.longitude);
 
             });
@@ -50,6 +51,7 @@ Models.google_map = {
     init:function (call_back,element=null) {
         let container = element || Models.google_map.map_container;
         $.extend(container,this);
+        container.current_location = null;
 
 
         this.get_current_position(function (la,lo) {
@@ -58,6 +60,34 @@ Models.google_map = {
                 center: { lat: la, lng: lo },
             });
             call_back(container);
+
+
+            const locationButton = document.createElement("button");
+
+            locationButton.setAttribute('type',"button");
+            locationButton.setAttribute('title',"My area");
+            locationButton.setAttribute('data-uk-tooltip',"");
+
+            locationButton.innerHTML = "<i class='material-icons'>my_location</i>";
+            locationButton.classList.add("custom-map-control-button");
+            locationButton.classList.add("my-location");
+            container.map.controls[google.maps.ControlPosition.RIGHT_BOTTOM].push(locationButton);
+            locationButton.addEventListener("click", (e) => {
+
+                // if (container.current_location){
+                //     container.current_location.setMap(null);
+                // }
+                //
+                // container.current_location = container.add_marker({
+                //     lat:container.latitude,
+                //     lng:container.longitude,
+                //     icon:'current_location',
+                //     set_center:true
+                // });
+                container.map.setCenter({lat:container.latitude,lng:container.longitude})
+            });
+
+
 
         })
     },
@@ -72,6 +102,19 @@ Models.google_map = {
             },
             map_icon_label: '<span class="map-icon map-icon-store"></span>',
             name:'store'
-        }
+        },
+        {
+            icon:{
+                path: null,
+                fillColor: '#1976d2',
+                fillOpacity: 1,
+                strokeColor: '',
+                strokeWeight: 0
+            },
+            map_icon_label: '<span class="map-icon map-icon-circle"></span>',
+            name:'current_location'
+        },
+
+
     ],
 };

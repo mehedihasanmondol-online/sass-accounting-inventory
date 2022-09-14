@@ -48,7 +48,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             }
 
 
-
                             Models.store_finder($http,$rootScope,{
                                 element:".report-store-selectize",
                                 create:true,
@@ -108,6 +107,12 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 },
                                 set_first:true
                             });
+
+
+                            // Models.google_map.get_current_position(function () {
+                            //
+                            // });
+
 
                             $(".map").each(function () {
                                 Models.google_map.init(function (container) {

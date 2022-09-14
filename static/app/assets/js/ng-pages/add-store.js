@@ -52,8 +52,8 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
                                 });
 
                                 $scope.$applyAsync(function () {
-                                    $scope.store.latitude = event.latLng.lat();
-                                    $scope.store.longitude = event.latLng.lng();
+                                    $scope.latitude = event.latLng.lat();
+                                    $scope.longitude = event.latLng.lng();
                                 });
 
                             })

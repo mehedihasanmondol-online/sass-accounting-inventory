@@ -80,6 +80,24 @@ class StoreListView extends Store {
     }
 }
 
+class StoreListMapRadiusView extends Store {
+    public $sale_representative_name = "sale_representative_profile.name as sale_representative_name";
+    public $distance = "SQRT(
+    POW(69.1 * (latitude - :startlat), 2) +
+    POW(69.1 * (:startlng - longitude) * COS(latitude / 57.3), 2)) AS distance";
+
+    public function __construct()
+    {
+       $this->store_id = "stores.store_id";
+       $this->member_id = "stores.member_id";
+       $this->name = "stores.name";
+       $this->logo = "stores.logo";
+       $this->active = "stores.active";
+       $this->address = "stores.address";
+
+    }
+}
+
 class StoreDocumentView extends Store {
     public $banner_image = "stores.banner as banner_image";
     public $receiver_company_name = "stores.name as receiver_company_name";
