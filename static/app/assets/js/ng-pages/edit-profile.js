@@ -9,6 +9,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                     let member_id = "";
                     $scope.controller_type = Models.id_type_name(user_id,$rootScope);
                     $scope.mpo_switch = 0;
+                    $scope.distributor_switch = 0;
                     $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
 
 
@@ -17,6 +18,11 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                         if ($scope.user.login_schedule === ""){
                             $scope.user.login_schedule = null;
                         }
+
+                        if (Models.id_type_name(data.user_id,$rootScope) === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')){
+                            $scope.distributor_switch = 1;
+                        }
+
                         $scope.name = data.name;
                         $scope.member_id = data.member_id;
                         member_id = data.member_id;
@@ -104,9 +110,13 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             },options);
 
-                            // if (data.designation === "MPO"){
-                            //     $scope.mpo_switch = 1;
-                            // }
+                            if ($scope.distributor_switch){
+                                Models.customer_vendor_finder($http,$rootScope,{
+                                    key_name:'distributor',
+                                    user_type:'distributor',
+                                    element:".distributor-selectize",
+                                });
+                            }
                             // console.log($scope.user);
                             let weekly_calender = null;
                             let weekly_calender_init = null;
@@ -146,6 +156,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             });
 
                             altair_uikit.reinitialize_grid_margin();
+
+
 
                         });
                         if ($rootScope.basic_info.logged_user_id !== $scope.user.user_id){

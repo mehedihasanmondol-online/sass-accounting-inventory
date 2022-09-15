@@ -89,7 +89,7 @@ class SaleRepresentativeListView extends SaleRepresentative {
 }
 
 class SaleRepresentativePropertyView extends SaleRepresentativeView {
-
+    public $distributor_id = true;
 }
 
 

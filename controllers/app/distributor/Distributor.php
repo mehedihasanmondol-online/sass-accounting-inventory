@@ -177,7 +177,8 @@ class Distributor extends Profile
             sale_person_info.name like :sale_person_name_keyword or 
             profiles.mobile like :mobile_keyword or 
             profiles.member_id like :member_keyword 
-        ) 
+        )  
+        and customers.user_id like :user_id_type 
         ";
 
 
@@ -188,12 +189,14 @@ class Distributor extends Profile
             ":name_keyword" => "%".$search_keyword."%",
             ":mobile_keyword" => "%".$search_keyword."%",
             ":member_keyword" => "%".$search_keyword."%",
+            ":user_id_type" => (new IdInformation())->id_type('distributor')."%",
         );
 
         if ($user_ids){
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
             $sql .= " and customers.user_id in($join_user_ids) ";
         }
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";

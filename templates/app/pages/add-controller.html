@@ -181,6 +181,12 @@
                             <label for="user_edit_active" class="inline-label">Active</label>
                         </div>
 
+                        <div class="uk-margin-top" ng-if="distributor_switch" data-uk-tooltip="" title="Distributor">
+                            <select class="distributor-selectize" name="reference_id">
+                                <option value="">Distributor</option>
+                            </select>
+                        </div>
+
                         <div class="uk-margin-top" ng-if="device_permission">
                             <label>Permission to device number</label>
                             <input type="tel" name="maximum_device_allow" class="md-input" value="1">

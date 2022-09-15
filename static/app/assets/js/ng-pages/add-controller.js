@@ -6,6 +6,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     $scope.permission_parts_branches = 0;
     $scope.device_permission = 0;
     $scope.mpo_switch = 0;
+    $scope.distributor_switch = 0;
     $scope.reference_id = $routeParams.reference_id || null;
     $scope.mpo_switch_on = function(){
         // assign territory selector
@@ -33,6 +34,12 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
         Models.fancy_tree_resource(function () {
             $scope.$applyAsync(function () {
                 Models.get_basic_info($http,$rootScope,function () {
+                    if ($scope.controller_type === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')){
+                        $scope.distributor_switch = 1;
+                    }
+
+
+
                     $scope.admin_tag_recommend = Models.admin_tag_recommend($rootScope);
                     if ($scope.controller_type){
 
@@ -167,6 +174,14 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+
+                            if ($scope.distributor_switch){
+                                Models.customer_vendor_finder($http,$rootScope,{
+                                    key_name:'distributor',
+                                    user_type:'distributor',
+                                    element:".distributor-selectize",
+                                });
+                            }
 
                             let weekly_calender = null;
                             let weekly_calender_init = null;

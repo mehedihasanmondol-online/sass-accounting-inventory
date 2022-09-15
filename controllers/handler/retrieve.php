@@ -919,6 +919,15 @@
                     "vendor_type" => $_REQUEST['vendor_type'] ?? ''
                 ),100,$skip)->conclusion();
             }
+            elseif ($user_type == "distributor"){
+                $request_instance = new Distributor();
+                $result = $request_instance->estimate_distributors(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['user_ids'] ?? '',
+                    "vendor_type" => $_REQUEST['vendor_type'] ?? ''
+                ),100,$skip)->conclusion();
+            }
+
 
             return $result;
         }

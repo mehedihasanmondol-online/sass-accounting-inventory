@@ -189,18 +189,10 @@
                                 <input ng-if="!user.active" type="checkbox" data-switchery id="user_edit_active" name="active" value="1">
                                 <label for="user_edit_active" class="inline-label">Active</label>
                             </div>
-                            <div class="" ng-if="mpo_switch" ng-init="mpo_switch_on()">
-                                <hr class="md-hr">
-                                <h5>Territory</h5>
-                                <div class="uk-input-group territory-chooser" data-uk-tooltip="" title="Territory">
-                                    <select name="territory[]" required multiple>
-                                        <option value="">Select territory</option>
-                                    </select>
-                                    <span class="uk-input-group-addon">
-                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                </span>
-                                </div>
+                            <div class="uk-margin-top" ng-if="distributor_switch" data-uk-tooltip="" title="Distributor">
+                                <select class="distributor-selectize" name="reference_id" data-default-value="((user.distributor_id))">
+                                    <option value="">Distributor</option>
+                                </select>
                             </div>
 
                             <div class="uk-input-group uk-margin-top" ng-if="device_permission">
