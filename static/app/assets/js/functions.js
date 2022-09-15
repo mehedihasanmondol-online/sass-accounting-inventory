@@ -4418,18 +4418,21 @@ Models.peity_charts_init = function () {
                 width: 24,
                 fill: ["#8bc34a", "#eee"]
             });
-            $('.countUpMe').each(function () {
-                var target = this,
-                    countTo = $(target).text();
-                theAnimation = new CountUp(target, 0, countTo, 0, 2);
-                theAnimation.start();
-            });
+
             $(".peity_visitors").peity("bar", {
                 height: 28,
                 width: 48,
                 fill: ["#d84315"],
                 padding: 0.2
             });
+            if (typeof CountUp === 'function'){
+                $('.countUpMe').each(function () {
+                    var target = this,
+                        countTo = $(target).text();
+                    theAnimation = new CountUp(target, 0, countTo, 0, 2);
+                    theAnimation.start();
+                });
+            }
 
 
         },
