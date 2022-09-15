@@ -1072,17 +1072,11 @@
                     if ( $body.hasClass('sidebar_secondary_active') ) {
                         altair_secondary_sidebar.hide_sidebar();
                     }
-                    if (scroll_bar){
-                        // custom scroller
-                        altair_helpers.custom_scrollbar($sidebar_secondary,function () {
-                            scroll_finish();
-                        });
-                    }
-
-
-                    // chat section
-                    // altair_secondary_sidebar.chat_sidebar();
                 }
+                Models.scroll_finish($sidebar_secondary,function () {
+                    scroll_finish();
+                },false);
+
 
 
             }

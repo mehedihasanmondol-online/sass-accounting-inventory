@@ -849,14 +849,15 @@ app.register.controller("pos",['$scope','$http','$rootScope','service','$locatio
                         },500);
                         //
                         //
+
+                        $scope.sale_list_load();
+
                         altair_secondary_sidebar.init(true,function () {
                             let active_tab_type = $("#tabbed_sidebar").children("li.uk-active").find("a").attr("data-type");
                             let sale_item_shown = $(".sales ul li.item-shown").length;
                             if (active_tab_type === "sales" && !sale_item_shown){
                                 $scope.sale_list_load();
                             }
-                        },function () {
-                            $scope.sale_list_load();
                         });
 
                         /// .sales

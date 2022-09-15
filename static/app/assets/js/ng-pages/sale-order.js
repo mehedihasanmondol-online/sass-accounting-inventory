@@ -161,7 +161,10 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 let selectize = Models.get_selectize_instance(this);
                                 if (selectize){
                                     selectize.custom_options.search(selectize,'',function (data) {
-                                        selectize.setValue(data[0].store_id);
+                                        if (data.length){
+                                            selectize.setValue(data[0].store_id);
+                                        }
+
                                     })
                                 }
                             })
@@ -764,38 +767,39 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                             //
 
-                            $(document).pos({
-                                scan_dependencies: ".cart"
-                            });
-                            $(document).on('scan.pos.barcode', function(event){
-                                let barcode = event.code;
-                                $("[name='barcode']").val(event.code);
-                                Models.request_sender($http,"get","get_pos_scan_item",function (response) {
-                                    if (response.status){
-                                        let item_info = response.data;
-                                        let branch_item_id = item_info.branch_item_id;
-                                        if (branch_item_id !== undefined){
-                                            Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
-                                            $("[name='barcode']").val("");
-                                        }
-                                    }
+                            // $(document).pos({
+                            //     scan_dependencies: ".cart"
+                            // });
+                            // $(document).on('scan.pos.barcode', function(event){
+                            //     let barcode = event.code;
+                            //     $("[name='barcode']").val(event.code);
+                            //     Models.request_sender($http,"get","get_pos_scan_item",function (response) {
+                            //         if (response.status){
+                            //             let item_info = response.data;
+                            //             let branch_item_id = item_info.branch_item_id;
+                            //             if (branch_item_id !== undefined){
+                            //                 Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
+                            //                 $("[name='barcode']").val("");
+                            //             }
+                            //         }
+                            //
+                            //     },["'"+barcode+"'"]);
+                            // });
+                            // // $rootScope.bag_open();
+                            // $timeout(function () {
+                            //     $("[name='barcode']").focus();
+                            // },500);
+                            //
+                            //
 
-                                },["'"+barcode+"'"]);
-                            });
-                            // $rootScope.bag_open();
-                            $timeout(function () {
-                                $("[name='barcode']").focus();
-                            },500);
-                            //
-                            //
+                            $scope.sale_list_load();
+
                             altair_secondary_sidebar.init(true,function () {
                                 let active_tab_type = $("#tabbed_sidebar").children("li.uk-active").find("a").attr("data-type");
                                 let sale_item_shown = $(".sales ul li.item-shown").length;
                                 if (active_tab_type === "sales" && !sale_item_shown){
                                     $scope.sale_list_load();
                                 }
-                            },function () {
-                                $scope.sale_list_load();
                             });
 
                             /// .sales
