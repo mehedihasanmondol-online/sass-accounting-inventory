@@ -267,14 +267,13 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
 
                             Models.request_sender($http,'post',"add_controller",function (data) {
-                                console.log(data);
                                 if (data.status){
                                     if ($scope.controller_type === "system_designer"){
                                         $location.path("/login-info-helper");
                                         Models.add_action(data,$location);
                                     }
                                     else{
-                                        let url = "/handlers/"+controller_type;
+                                        let url = "/handlers/"+controller_type + ($scope.reference_id ? '/'+$scope.reference_id : '');
                                         Models.add_action(data,$location,url);
                                     }
 
