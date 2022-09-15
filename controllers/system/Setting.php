@@ -49,6 +49,7 @@ class Setting
 
     public $service = array();
     public $pos_print_view = array();
+    public $store_locator = array();
 
 
     public $file = "";
@@ -147,7 +148,15 @@ class Setting
         return $this->property_updater($default_setting);
     }
 
+    function update_store_locator_property(){
+        $this->store_locator = array(
+            "active" => 1,
+            "scan_range" => 1,
+        );
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StoreLocatorSettingPropertyView(),$this);
 
+        return $this->property_updater($default_setting);
+    }
 
 
 
@@ -229,6 +238,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosPrintViewSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StoreLocatorSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }

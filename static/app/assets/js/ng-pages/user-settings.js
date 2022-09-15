@@ -55,7 +55,7 @@ app.register.controller("user_settings",['$scope','$http','$rootScope','service'
             let function_name = "user_setting_update";
             let other = {};
             Models.small_loading(target_elem);
-            let common_types = ["title","currency","time_zone","email","company_name","company_db_prefix"];
+            let common_types = ["store_locator_scan_range"];
             let common_index = common_types.indexOf(form_type);
             let current_data;
             if(common_index === -1){

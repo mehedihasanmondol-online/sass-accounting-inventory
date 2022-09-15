@@ -85,6 +85,11 @@ class PosPrintSettingPropertyView{
     public $pos_print = true;
 }
 
+class StoreLocatorScanRangeSettingPropertyView{
+    public $store_locator_scan_range = true;
+}
+
+
 class EngagementSettingPropertyView{
     public $engagement = true;
 }
@@ -95,6 +100,9 @@ class InvoiceInputSettingPropertyView{
 
 class ItemAdditionalFieldsSettingPropertyView{
     public $item_additional_fields = true;
+}
+class StoreLocatorSettingPropertyView{
+    public $store_locator = true;
 }
 
 class DoctorAndPatientSettingPropertyView{

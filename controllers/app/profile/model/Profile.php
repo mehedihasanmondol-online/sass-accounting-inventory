@@ -86,4 +86,5 @@ class ControllerSettingPropertyView{
     public $pos_layout_type = true;
     public $payment_method = true;
     public $pos_print = true;
+    public $store_locator_scan_range = true;
 }

@@ -57,6 +57,7 @@
             $setting_instance->update_pos_property();
             $setting_instance->update_item_additional_fields_property();
             $setting_instance->update_pos_print_view_property();
+            $setting_instance->update_store_locator_property();
             $setting_instance->set_manufacture_item_additional_field();
             $setting_instance->update_engagement_property();
             return $setting_instance->get_all_setting();

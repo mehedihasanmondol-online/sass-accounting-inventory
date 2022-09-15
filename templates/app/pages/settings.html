@@ -1071,6 +1071,48 @@
                 </div>
             </div>
         </div>
+        
+        <!--- Store_locator settings -->
+        <div ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Store locator feature. Its work when distribution setting on.
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Store locator
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-construction-mode" data-type="store_locator">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.store_locator.active" checked data-switchery id="store_locator_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.store_locator.active" data-switchery id="store_locator_active" name="active" value="1">
+                                        <label for="store_locator_active" class="inline-label">Active</label>
+                                    </div>
+                                </div>
+
+                                <div class="uk-width-medium-1-1">
+                                    <label>Scan range by kilometer</label>
+                                    <input class="md-input" type="text" name="scan_range" value="((software.store_locator.scan_range))" >
+                                </div>
+
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
 
 
     </div>

@@ -24,6 +24,7 @@ class TableDataDecoder
             "doctor_and_patient",
             "app_active_status",
             "distribution",
+            "store_locator_scan_range",
         );
         $this->json_params = array(
             "construction_mode",
@@ -59,6 +60,7 @@ class TableDataDecoder
             "about_page_contact",
             "about_page_copyright_section",
             "service",
+            "store_locator",
         );
 
     }

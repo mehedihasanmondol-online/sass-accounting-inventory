@@ -102,7 +102,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                                     $scope.$applyAsync(function () {
                                                         $scope.map_loaded = true;
                                                     })
-                                                    
+
                                                 }
 
 

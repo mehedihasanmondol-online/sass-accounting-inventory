@@ -14,6 +14,7 @@ class SettingsByProfile extends Setting
 
     public $pos_layout_type = "grid";
     public $payment_method = "";
+    public $store_locator_scan_range = 0;
     public $pos_print = array();
 
     function property_updater($default_setting){
@@ -72,7 +73,10 @@ class SettingsByProfile extends Setting
     }
 
 
+
     function update_property(){
+
+        $this->store_locator_scan_range = $this->default_store_locator_range();;
         $this->pos_print = array(
             "printer_type" => "",
             "printer_value" => "",
@@ -101,9 +105,19 @@ class SettingsByProfile extends Setting
         return $this->property_updater($default_setting);
     }
 
+    function default_store_locator_range(){
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_store_locator_property();
+        return $settings->store_locator['scan_range'];
+    }
 
+    function update_store_locator_scan_range_property(){
+        $this->store_locator_scan_range = $this->default_store_locator_range();
+        $default_setting = $this->assistant->crud->object_vars_by_model(new \System\Setting\Model\StoreLocatorScanRangeSettingPropertyView(),$this);
 
-
+        return $this->property_updater($default_setting);
+    }
+    
     public function update_from_request($by_user=true){
         return parent::update_from_request(true);
     }
