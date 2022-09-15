@@ -316,20 +316,6 @@ class Menu
                 "side_bar_view" => 1
             ),
 
-
-            array(
-                "id" => 201,
-                "menu_name" => "Sale order",
-                "parent_id" => 0,
-                "link" => "sale-order",
-                "icon" => "<i class='material-icons'>shopping_basket</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "sale_representative" => 1,
-                "side_bar_view" => 1
-            ),
-
-
             array(
                 "id" => 96,
                 "menu_name" => "Invoice",
@@ -1681,6 +1667,23 @@ class Menu
 
 
         }
+
+        if ($this->assistant->client->logged_user_type() == 'sale_representative'){
+            $list[] = array(
+                "id" => 201,
+                "menu_name" => "Sale order",
+                "parent_id" => 0,
+                "link" => "sale-order",
+                "icon" => "<i class='material-icons'>shopping_basket</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "sale_representative" => 1,
+                "side_bar_view" => 1
+            );
+
+
+        }
+
 
 
 
