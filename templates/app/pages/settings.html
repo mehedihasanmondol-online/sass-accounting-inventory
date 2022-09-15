@@ -414,248 +414,8 @@
             </div>
         </div>
 
-        <!--- doctor and patient feature -->
-        <div ng-if="is_main_domain">
-            <div class="md-card md-card-hover md-card-overlay">
-                <div class="md-card-content truncate-text">
-                    When distribution system on, Then customer feature will be disable.
-                </div>
-                <div class="md-card-overlay-content">
-                    <div class="uk-clearfix md-card-overlay-header">
-                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
-                        <h3>
-                            Distribution
-                        </h3>
-                    </div>
-                    <div class="truncate-text">
-                        <form class="software-company-name" data-type="distribution">
-                            <div class="uk-grid" data-uk-grid-margin>
-                                <div class="uk-width-medium-10-10 parsley-row">
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="software.distribution" checked data-switchery id="distribution_active" name="active" value="1">
-                                        <input type="checkbox" ng-if="!software.distribution" data-switchery id="distribution_active" name="active" value="1">
-                                        <label for="distribution_active" class="inline-label">Active</label>
-                                    </div>
-                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
 
 
-        <!--- Customer / company database prefix -->
-        <!--<div ng-if="software.is_main_domain">-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Company database prefix-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Set prefix-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="software-company-name" data-type="company_db_prefix">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>Enter prefix</label>-->
-                                <!--<input class="md-input" type="text" name="company_db_prefix" required value="((software.company_db_prefix))">-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-
-        <!--- recurring service switch -->
-        <!--<div ng-if="logged_user_type == 'system_designer'">-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Recurring service-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Recurring service-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="recurring-service" data-type="recurring_service">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<div class="uk-form-row">-->
-                                    <!--<input type="checkbox" ng-if="software.recurring_service" checked data-switchery id="recurring_service" name="active" value="1">-->
-                                    <!--<input type="checkbox" ng-if="!software.recurring_service" data-switchery id="recurring_service" name="active" value="1">-->
-                                    <!--<label for="recurring_service" class="inline-label">Active</label>-->
-                                <!--</div>-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-        <!--- service notification -->
-        <!--<div ng-if="logged_user_type == 'system_designer'">-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Service notification-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Service notification-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="recurring-service" data-type="service_notification">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<div class="uk-form-row">-->
-                                    <!--<input type="checkbox" ng-if="software.service_notification" checked data-switchery id="service_notification" name="active" value="1">-->
-                                    <!--<input type="checkbox" ng-if="!software.service_notification" data-switchery id="service_notification" name="active" value="1">-->
-                                    <!--<label for="service_notification" class="inline-label">Active</label>-->
-                                <!--</div>-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-        <!--- due notification switch -->
-        <!--<div ng-if="logged_user_type == 'system_designer'">-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Due notification-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Due notification-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="recurring-service" data-type="due_notification">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<div class="uk-form-row">-->
-                                    <!--<input type="checkbox" ng-if="software.due_notification" checked data-switchery id="due_notification" name="active" value="1">-->
-                                    <!--<input type="checkbox" ng-if="!software.due_notification" data-switchery id="due_notification" name="active" value="1">-->
-                                    <!--<label for="due_notification" class="inline-label">Active</label>-->
-                                <!--</div>-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-        <!--- Customer / company referral bonus values -->
-        <!--<div>-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Referral bonus values-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Referral bonus-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="software-company-name" data-type="referral_bonus">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>1 Referral bonus amount</label>-->
-                                <!--<input class="md-input" type="text" name="1_referral_bonus" required value="((software.referral_bonus['1_referral_bonus']))">-->
-                            <!--</div>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>2 Referral bonus amount</label>-->
-                                <!--<input class="md-input" type="text" name="2_referral_bonus" required value="((software.referral_bonus['2_referral_bonus']))">-->
-                            <!--</div>-->
-
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>3 Referral bonus amount</label>-->
-                                <!--<input class="md-input" type="text" name="3_referral_bonus" required value="((software.referral_bonus['3_referral_bonus']))">-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
-        <!--- Customer / company sms settings -->
-        <!--<div>-->
-            <!--<div class="md-card md-card-hover md-card-overlay">-->
-                <!--<div class="md-card-content truncate-text">-->
-                    <!--Sms settings-->
-                <!--</div>-->
-                <!--<div class="md-card-overlay-content">-->
-                    <!--<div class="uk-clearfix md-card-overlay-header">-->
-                        <!--<i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>-->
-                        <!--<h3>-->
-                            <!--Sms settings-->
-                        <!--</h3>-->
-                    <!--</div>-->
-                    <!--<div class="truncate-text">-->
-                    <!--<form class="software-company-name" data-type="sms">-->
-                        <!--<div class="uk-grid" data-uk-grid-margin>-->
-                            <!--<div class="uk-width-medium-5-10 parsley-row">-->
-                                <!--<input type="checkbox" ng-if="software.sms.handler == 1" checked data-switchery id="handler" name="handler" value="1">-->
-                                <!--<input type="checkbox" ng-if="software.sms.handler == 0" data-switchery id="handler" name="handler" value="1">-->
-                                <!--<label for="handler" class="inline-label">Switch</label>-->
-                            <!--</div>-->
-                            <!--<div class="uk-width-medium-5-10 parsley-row">-->
-                                <!--<label>Rate</label>-->
-                                <!--<input class="md-input" type="text" name="rate" required value="((software.sms.rate))">-->
-                            <!--</div>-->
-
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<input type="checkbox" ng-if="software.sms.invoice == 1" checked data-switchery id="invoice" name="invoice" value="1">-->
-                                <!--<input type="checkbox" ng-if="software.sms.invoice == 0" data-switchery id="invoice" name="invoice" value="1">-->
-                                <!--<label for="invoice" class="inline-label">Invoice</label>-->
-                            <!--</div>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>Invoice minimum amount</label>-->
-                                <!--<input class="md-input" type="text" name="invoice_minimum_amount" required value="((software.sms.invoice_minimum_amount))">-->
-                            <!--</div>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<input type="checkbox" ng-if="software.sms.service == 1" checked data-switchery id="service" name="service" value="1">-->
-                                <!--<input type="checkbox" ng-if="software.sms.service == 0" data-switchery id="service" name="service" value="1">-->
-                                <!--<label for="service" class="inline-label">Service</label>-->
-                            <!--</div>-->
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<label>Service minimum amount</label>-->
-                                <!--<input class="md-input" type="text" name="service_minimum_amount" required value="((software.sms.service_minimum_amount))">-->
-                            <!--</div>-->
-
-                            <!--<div class="uk-width-medium-10-10 parsley-row">-->
-                                <!--<button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>-->
-                            <!--</div>-->
-
-                        <!--</div>-->
-                    <!--</form>-->
-                    <!--</div>-->
-                <!--</div>-->
-            <!--</div>-->
-        <!--</div>-->
         <!--- multiple branch -->
         <div>
             <div class="md-card md-card-hover md-card-overlay">
@@ -1071,7 +831,38 @@
                 </div>
             </div>
         </div>
-        
+
+        <!--- distribution -->
+        <div ng-if="is_main_domain">
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    When distribution system on, Then customer feature will be disable.
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Distribution
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="distribution">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.distribution" checked data-switchery id="distribution_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.distribution" data-switchery id="distribution_active" name="active" value="1">
+                                        <label for="distribution_active" class="inline-label">Active</label>
+                                    </div>
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--- Store_locator settings -->
         <div ng-if="is_main_domain">
             <div class="md-card md-card-hover md-card-overlay">

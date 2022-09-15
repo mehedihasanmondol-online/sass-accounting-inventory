@@ -1680,12 +1680,6 @@ class Menu
             );
 
 
-
-
-
-
-
-
         }
 
 
@@ -1760,6 +1754,11 @@ class Menu
             if (strlen($index)){
                 $remove_list[] = $index;
             }
+            $index = $array_instance->index_number_in_array($list,"link","invoice/requisition");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+
 
 
 
