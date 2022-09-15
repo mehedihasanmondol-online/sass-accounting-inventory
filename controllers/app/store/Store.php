@@ -139,15 +139,14 @@ class Store
         }
 
         if ($map_radius_view){
-            $expected_kilometer = .5;
-            $radius_100_meter = 0.0253;
-            $total_meter = $expected_kilometer * 1000;
-
-            $sql .= "  HAVING distance < :radius ORDER BY distance ";
-
-            $data[':radius'] = $total_meter / 100 * $radius_100_meter;
+            $expected_kilometer = (new SettingsByProfile($this->assistant->crud->connection))->get_store_locator_scan_range();
+            $sql .= "  HAVING distance < :mile ORDER BY distance ";
+            $data[':mile'] = $expected_kilometer / 1.609;
             $data[':startlat'] = $_REQUEST['latitude'];
             $data[':startlng'] = $_REQUEST['longitude'];
+            $skip = 0;
+            $limit = 5;
+
         }
 
         if ($limit){

@@ -20,6 +20,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
     $scope.document_sub_type = 'sale';
     $scope.default_customer_id = "";
     $scope.map_loaded = false;
+    $scope.store_loaded = 0;
 
 
     Models.google_map_resource(function () {
@@ -55,6 +56,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 Models.store_finder($http,$rootScope,{
                                     element:".report-store-selectize",
                                     create:true,
+                                    initial_load:false,
                                     map_radius:{
                                         latitude:la,
                                         longitude:lo
@@ -151,6 +153,30 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             $scope.set_payment_form_height();
 
 
+
+                        };
+
+                        $scope.load_store = function(){
+                            $('select.report-store-selectize').each(function () {
+                                let selectize = Models.get_selectize_instance(this);
+                                if (selectize){
+                                    selectize.custom_options.search(selectize,'',function (data) {
+                                        selectize.setValue(data[0].store_id);
+                                    })
+                                }
+                            })
+                        };
+                        $scope.clear_store = function(){
+
+
+                            $('select.report-store-selectize').each(function () {
+                                let selectize = Models.get_selectize_instance(this);
+                                if (selectize){
+                                    $rootScope[selectize.custom_options.key_name].items = [];
+                                    selectize.clearOptions();
+                                    selectize.refreshOptions();
+                                }
+                            })
                         };
 
                         $scope.items_load = function(){
@@ -395,6 +421,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             $scope.total_amount = 0;
                             $scope.total_item = 0;
                             $scope.change_amount = 0;
+
                             $scope.calculate = function(){
                                 let calculation = Models.invoice_bill_calculation($scope,true,$scope.cart);
                                 let calculate_data = calculation.calculation();
@@ -412,6 +439,15 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                 if ($scope.cart.length){
                                     $scope.change_calculation();
+                                }
+
+                                if (!$scope.store_loaded && $scope.cart.length == 1){
+                                    $scope.load_store();
+                                    $scope.store_loaded = 1;
+                                }
+                                else if($scope.store_loaded && $scope.cart.length == 0){
+                                    $scope.clear_store();
+                                    $scope.store_loaded = 0;
                                 }
 
                                 Models.init_requirement();

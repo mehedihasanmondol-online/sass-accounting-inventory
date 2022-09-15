@@ -117,7 +117,12 @@ class SettingsByProfile extends Setting
 
         return $this->property_updater($default_setting);
     }
-    
+
+    function get_store_locator_scan_range(){
+        $this->update_store_locator_scan_range_property();
+        return $this->store_locator_scan_range;
+    }
+
     public function update_from_request($by_user=true){
         return parent::update_from_request(true);
     }

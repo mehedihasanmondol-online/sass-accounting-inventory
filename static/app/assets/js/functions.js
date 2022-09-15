@@ -5877,6 +5877,9 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
                 instance.addOption(item);
             }
             
+        },
+        search:function (instance,keyword,call_back=function () {}) {
+            search(instance,keyword,call_back)
         }
     };
     Object.assign(default_options,options);
@@ -5976,6 +5979,7 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
             Models.selectize_height_reinitialized(this);
         },
         onInitialize:function () {
+            this.custom_options = default_options;
             let that = this;
             if (default_options.initial_load){
                 let default_value = $(that.$input).attr("data-default-value");
@@ -6088,6 +6092,7 @@ Models.store_finder = function ($http,$rootScope,options = {}) {
             }
         },
     });
+
 };
 
 Models.tag_finder = function ($http,$rootScope,options = {}) {
