@@ -1,11 +1,7 @@
 .submit-button-action{
     margin-left: 1px;
 }
-@font-face {
-    font-family: 'Roboto';
-    font-display: swap;
-    src: local('Roboto'), url(fonts/Roboto-Regular.ttf) format('truetype');
-}
+
 .md-top-bar-actions-left.mailbox .md-btn-group {
 	margin-left: 3px;
 }
