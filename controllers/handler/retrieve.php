@@ -1048,6 +1048,7 @@
 
 
 
+
         function cart_items($branch_item_ids,$stock_required=1){
             $request_instance = new BranchItem();
             return $request_instance->estimate_branch_items(array(
@@ -1056,6 +1057,15 @@
             ),0,0,true)->conclusion();
 
         }
+
+        function online_sale_representatives(){
+            $request_instance = new SaleRepresentative();
+            return $request_instance->online_sale_representatives(array(
+                "distributor_id" => $_REQUEST['distributor_id'] ?? '',
+            ))->conclusion();
+
+        }
+
 
 
 

@@ -81,6 +81,33 @@ class SaleRepresentative extends Profile
         return $debugger;
 
     }
+    public function online_sale_representatives($requirement=array()){
+        $debugger = new Debugger();
+        $distributor_id = $requirement['distributor_id'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\SaleRepresentative\Model\SaleRepresentativeOnlineView());
+        $sql = " left join profiles on profiles.user_id = sale_representatives.user_id 
+        left join sale_representative_distributors on sale_representative_distributors.user_id = sale_representatives.user_id 
+        left join profiles as distributor_profile on distributor_profile.user_id = sale_representative_distributors.distributor_id 
+         where sale_representatives.active != :delete 
+         and sale_representatives.last_active_time > :current_time
+         and sale_representatives.last_longitude != :empty
+         ";
+        $data = array(
+            ":delete" => 2,
+            ":empty" => 0,
+            ":current_time" => $this->assistant->time->current_time_stamp(),
+        );
+        if ($distributor_id){
+            $sql .= " and sale_representative_distributors.distributor_id = :distributor_id ";
+            $data[':distributor_id'] = $distributor_id;
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("sale_representatives",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
 
     public function estimate_sale_representatives($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -432,6 +459,28 @@ class SaleRepresentative extends Profile
         if (!$debugger->issue_found()){
             $debugger->status = 1;
             $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
+    public function set_sale_representative_online(){
+        $debugger = new Debugger();
+
+        try{
+            $this->assistant->crud->modifier("sale_representatives","where user_id = :user_id",array(
+                "updates" => array(
+                    "last_active_time" => $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60000),
+                    "last_latitude" => $_REQUEST['latitude'],
+                    "last_longitude" => $_REQUEST['longitude'],
+                ),
+                "condition_data" => array(
+                    ":user_id" => $this->assistant->client->logged_user_id()
+                )
+            ));
+
+            $debugger->status = 1;
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
         }
         return $debugger;
     }

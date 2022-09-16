@@ -1,0 +1,27 @@
+    <div id="page_content_inner" data-ng-controller="sale_representative_location">
+        <h3 class="heading_b uk-margin-bottom">((page_title))</h3>
+        <div class="md-card">
+            <div class="md-card-content">
+                <form class="filter-form" data-ng-submit="filter()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-4-10">
+                            <div data-uk-tooltip="" title="Distributor">
+                                <select class="distributor-selectize" name="distributor_id">
+                                    <option value="">Distributor</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-4-10">
+                            <button class="md-btn md-btn-primary">Filter</button>
+                        </div>
+                    </div>
+                </form>
+
+
+                <hr class="md-hr">
+                <div id="map" style="height: 100%;width: 100%"></div>
+            </div>
+
+        </div>
+
+    </div>

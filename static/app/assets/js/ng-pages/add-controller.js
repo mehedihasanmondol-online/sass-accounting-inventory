@@ -37,6 +37,9 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                     if ($scope.controller_type === 'sale_representative' && (Models.logged_user_type($rootScope) === 'admin' || Models.logged_user_type($rootScope) === 'system_designer')){
                         $scope.distributor_switch = 1;
                     }
+                    if ($scope.reference_id){
+                        $scope.distributor_switch = 0;
+                    }
 
 
 

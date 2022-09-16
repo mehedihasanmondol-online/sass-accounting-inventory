@@ -106,7 +106,7 @@ Models.google_map = {
             },
             {
                 icon:{
-                    path: null,
+                    path: mapIcons.shapes.SQUARE_PIN,
                     fillColor: '#1976d2',
                     fillOpacity: 1,
                     strokeColor: '',
@@ -115,6 +115,18 @@ Models.google_map = {
                 map_icon_label: '<span class="map-icon map-icon-circle"></span>',
                 name:'current_location'
             },
+            {
+                icon:{
+                    path: mapIcons.shapes.SQUARE_PIN,
+                    fillColor: '#1976d2',
+                    fillOpacity: 1,
+                    strokeColor: '',
+                    strokeWeight: 0
+                },
+                map_icon_label: '<span class="map-icon map-icon-male"></span>',
+                name:'user'
+            },
+
         ];
     },
 };

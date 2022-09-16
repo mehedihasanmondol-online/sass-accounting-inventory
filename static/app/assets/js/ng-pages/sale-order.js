@@ -945,6 +945,29 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             });
                         });
 
+                        $scope.online_request_sending = 0;
+                        $scope.set_online = function () {
+                            if (!$scope.online_request_sending){
+                                $scope.online_request_sending = 1;
+                                Models.google_map.get_current_position(function (la,lo) {
+                                    Models.request_sender($http,"update",'set_sale_representative_online',function () {
+                                        $scope.online_request_sending = 0;
+                                    },[],{
+                                        data:{
+                                            latitude:la,
+                                            longitude:lo
+                                        }
+                                    },null,false);
+                                });
+                            }
+                        };
+
+                        $scope.set_online();
+
+                        setInterval(function () {
+                            $scope.set_online();
+                        },60000);
+
 
 
                     });

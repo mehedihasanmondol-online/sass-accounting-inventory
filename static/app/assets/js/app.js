@@ -34,6 +34,7 @@ var urls = {
     login_info_helper:{"url":"/login-info-helper","page":"login-info-helper"},
     controllers:{"url":"/handlers/:controller_type?/:reference_id?","page":"handlers"},
     add_item:{"url":"/add-item","page":"add-item"},
+    sale_representative_location:{"url":"/sale-representative-location","page":"sale-representative-location"},
 
     item:{"url":"/item/:item_id","page":"item"},
     edit_item:{"url":"/edit-item/:item_id","page":"edit-item"},

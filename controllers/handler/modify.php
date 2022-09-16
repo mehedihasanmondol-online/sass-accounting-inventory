@@ -32,6 +32,10 @@
         function software_info_update(){
             return (new Setting())->update_from_request()->conclusion();
         }
+        function set_sale_representative_online(){
+            return (new SaleRepresentative())->set_sale_representative_online()->conclusion();
+        }
+
 
 
         function advance_payment_adjustment($document_id){

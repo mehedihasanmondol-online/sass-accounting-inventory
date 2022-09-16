@@ -24,6 +24,8 @@ trait SaleRepresentativeTrait{
     public $signature_switch = "";
     public $time = "";
     public $login_schedule = "";
+    public $last_latitude = "";
+    public $last_longitude = "";
 }
 class SaleRepresentative{
     use SaleRepresentativeTrait;
@@ -85,6 +87,20 @@ class SaleRepresentativeListView extends SaleRepresentative {
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
+    }
+}
+
+class SaleRepresentativeOnlineView extends SaleRepresentative {
+    public $mobile = "profiles.mobile";
+    public $name = "profiles.name";
+    public $image = "profiles.image";
+    public $distributor_name = "distributor_profile.name as distributor_name";
+    public function __construct()
+    {
+        $this->user_id = "sale_representatives.user_id";
+        $this->address = "sale_representatives.address";
+        $this->last_longitude = "sale_representatives.last_longitude";
+        $this->last_latitude = "sale_representatives.last_latitude";
     }
 }
 
