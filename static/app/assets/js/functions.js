@@ -13,7 +13,13 @@ Models.intervals = [];
 
 var ResouceInitializer = {
     script_load: function (url,call_back=function () {}) {
-        url += "?version="+AppVersion;
+        if ((new URL(url,'http://localhost')).search === ''){
+            url += "?version="+AppVersion;
+        }
+        else{
+            url += "&version="+AppVersion;
+        }
+
         if ($("script[src='"+url+"']").length){
             let fns = {
                 total_loop:0,
@@ -88,7 +94,12 @@ var ResouceInitializer = {
         return fns;
     },
     css_load:function (url,call_back=function () {}) {
-        url += "?version="+AppVersion;
+        if ((new URL(url,'http://localhost')).search === ''){
+            url += "?version="+AppVersion;
+        }
+        else{
+            url += "&version="+AppVersion;
+        }
         if ($("link[href='"+url+"']").length){
             let fns = {
                 total_loop:0,
@@ -6440,7 +6451,7 @@ Models.item_resource = function(call_back){
 
 Models.google_map_resource = function(call_back){
     Models.multiple_script_loader([
-        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&v=quarterly",
+        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&v=weekly",
         "static/app/assets/js/plugins/map-icons-master/dist/js/map-icons.js",
         "static/app/assets/js/ng-functions/google_map.js",
     ],function () {
@@ -6449,6 +6460,7 @@ Models.google_map_resource = function(call_back){
                 call_back();
             });
         });
+
 
     });
 };

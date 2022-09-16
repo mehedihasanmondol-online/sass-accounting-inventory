@@ -61,7 +61,6 @@ app.register.controller("pwa_configuration",['$scope','$http','$rootScope','serv
             if (data.status){
                 Models.notify("Configuration saved");
             }
-            console.log(data);
         },[],other,$scope);
     };
 }]);
