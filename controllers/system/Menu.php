@@ -1429,32 +1429,6 @@ class Menu
             ),
 
 
-//            array(
-//                "id" => 93,
-//                "menu_name" => "Requisition",
-//                "parent_id" => 0,
-//                "link" => "recognition",
-//                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-//                "active" => 1,
-//                "menu_type" => "multiple",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
-//            array(
-//                "id" => 110,
-//                "menu_name" => "Requisition voucher",
-//                "parent_id" => 93,
-//                "link" => "recognition/sale_recognition",
-//                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1
-//            ),
             array(
                 "id" => 111,
                 "menu_name" => "Stock in voucher",
@@ -1756,29 +1730,13 @@ class Menu
 
         }
         else{
-            $index = $array_instance->index_number_in_array($list,"link","distributors");
-            if (strlen($index)){
-                $remove_list[] = $index;
+            $exclude_links = ["distributors","handlers/sale_representative","stores","sale-order","invoice/requisition","sale-representative-location"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
             }
-            $index = $array_instance->index_number_in_array($list,"link","handlers/sale_representative");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
-            $index = $array_instance->index_number_in_array($list,"link","stores");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
-            $index = $array_instance->index_number_in_array($list,"link","sale-order");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
-            $index = $array_instance->index_number_in_array($list,"link","invoice/requisition");
-            if (strlen($index)){
-                $remove_list[] = $index;
-            }
-
-
-
 
         }
 
