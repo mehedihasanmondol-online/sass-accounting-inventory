@@ -74,7 +74,9 @@ app.register.controller("sale_representative_location",['$scope','$http','$rootS
                         });
 
 
-                    },document.getElementById("map"))
+                    },document.getElementById("map"),{
+                        zoom:7
+                    })
                 })
             });
         });

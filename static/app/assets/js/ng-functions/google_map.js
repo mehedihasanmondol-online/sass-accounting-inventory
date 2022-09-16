@@ -67,7 +67,9 @@ Models.google_map = {
         return marker;
 
     },
-    init:function (call_back,element=null) {
+    init:function (call_back,element=null,options={}) {
+        Object.assign(this,options);
+
         let container = element || Models.google_map.map_container;
         $.extend(container,this);
         container.current_location = null;
