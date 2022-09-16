@@ -29,7 +29,7 @@ Models.google_map = {
 
 
         /// if icon found by icon list
-        let icon = Models.filter_in_array(this.icons,{name:default_options.icon});
+        let icon = Models.filter_in_array(this.icons(),{name:default_options.icon});
         if (icon){
             Object.assign(default_options,icon);
         }
@@ -91,30 +91,30 @@ Models.google_map = {
 
         })
     },
-    icons:[
-        {
-            icon:{
-                path: mapIcons.shapes.SQUARE_PIN,
-                fillColor: '#1976d2',
-                fillOpacity: 1,
-                strokeColor: '',
-                strokeWeight: 0
+    icons:function () {
+        return [
+            {
+                icon:{
+                    path: mapIcons.shapes.SQUARE_PIN,
+                    fillColor: '#1976d2',
+                    fillOpacity: 1,
+                    strokeColor: '',
+                    strokeWeight: 0
+                },
+                map_icon_label: '<span class="map-icon map-icon-store"></span>',
+                name:'store'
             },
-            map_icon_label: '<span class="map-icon map-icon-store"></span>',
-            name:'store'
-        },
-        {
-            icon:{
-                path: null,
-                fillColor: '#1976d2',
-                fillOpacity: 1,
-                strokeColor: '',
-                strokeWeight: 0
+            {
+                icon:{
+                    path: null,
+                    fillColor: '#1976d2',
+                    fillOpacity: 1,
+                    strokeColor: '',
+                    strokeWeight: 0
+                },
+                map_icon_label: '<span class="map-icon map-icon-circle"></span>',
+                name:'current_location'
             },
-            map_icon_label: '<span class="map-icon map-icon-circle"></span>',
-            name:'current_location'
-        },
-
-
-    ],
+        ];
+    },
 };

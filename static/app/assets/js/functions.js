@@ -6442,7 +6442,7 @@ Models.google_map_resource = function(call_back){
     Models.multiple_script_loader([
         "https://maps.googleapis.com/maps/api/js?key=AIzaSyDJGk-cEqo7XnoxCd89S4wsY81LgCzYFEQ&v=quarterly",
         "static/app/assets/js/plugins/map-icons-master/dist/js/map-icons.js",
-        "static/app/assets/js/ng-functions/google_map.js",
+        // "static/app/assets/js/ng-functions/google_map.js",
     ],function () {
         Models.css_load("static/app/assets/js/plugins/map-icons-master/dist/css/map-icons.css",function () {
             Models.css_load("static/app/assets/css/pages/google-map.css",function () {

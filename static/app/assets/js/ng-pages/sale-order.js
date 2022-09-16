@@ -22,8 +22,24 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
     $scope.map_loaded = false;
     $scope.store_loaded = 0;
 
+    $scope.map_resource_loaded = 0;
 
-    Models.google_map_resource(function () {
+    $scope.load_map_resource = function(call_back){
+        if (!$scope.map_resource_loaded){
+            Models.google_map_resource(function () {
+                $scope.$applyAsync(function () {
+                    $scope.map_resource_loaded = 1;
+                    call_back();
+                })
+            });
+        }
+        else {
+            call_back();
+        }
+
+    };
+
+    Models.script_load('static/app/assets/js/ng-functions/google_map.js',function () {
         Models.sale_order_resource(function () {
             $scope.$applyAsync(function () {
                 $rootScope.search_bar_init = function(){
@@ -82,24 +98,28 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                                                 if (!$scope.map_loaded){
                                                     $(".map").each(function () {
-                                                        Models.google_map.init(function (container) {
-                                                            let current_marker = null;
-                                                            container.map.addListener('click',function (event) {
-                                                                if (current_marker){
-                                                                    current_marker.setMap(null);
-                                                                }
-                                                                current_marker = container.add_marker({
-                                                                    lat:event.latLng.lat(),
-                                                                    lng:event.latLng.lng(),
-                                                                    icon:'store'
-                                                                });
+                                                        let that = this;
+                                                        $scope.load_map_resource(function () {
+                                                            Models.google_map.init(function (container) {
+                                                                let current_marker = null;
+                                                                container.map.addListener('click',function (event) {
+                                                                    if (current_marker){
+                                                                        current_marker.setMap(null);
+                                                                    }
+                                                                    current_marker = container.add_marker({
+                                                                        lat:event.latLng.lat(),
+                                                                        lng:event.latLng.lng(),
+                                                                        icon:'store'
+                                                                    });
 
-                                                                $("[name='latitude']").val(event.latLng.lat());
-                                                                $("[name='longitude']").val(event.latLng.lng());
+                                                                    $("[name='latitude']").val(event.latLng.lat());
+                                                                    $("[name='longitude']").val(event.latLng.lng());
 
-                                                            })
+                                                                })
 
-                                                        },this);
+                                                            },that);
+                                                        });
+
                                                     });
                                                     $scope.$applyAsync(function () {
                                                         $scope.map_loaded = true;
@@ -160,12 +180,17 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             $('select.report-store-selectize').each(function () {
                                 let selectize = Models.get_selectize_instance(this);
                                 if (selectize){
-                                    selectize.custom_options.search(selectize,'',function (data) {
-                                        if (data.length){
-                                            selectize.setValue(data[0].store_id);
-                                        }
+                                    Models.google_map.get_current_position(function (la,lo) {
+                                        selectize.custom_options.map_radius = {latitude:la, longitude:lo};
+                                        selectize.custom_options.search(selectize,'',function (data) {
+                                            if (data.length){
+                                                selectize.setValue(data[0].store_id);
+                                            }
 
-                                    })
+                                        })
+
+                                    });
+
                                 }
                             })
                         };
