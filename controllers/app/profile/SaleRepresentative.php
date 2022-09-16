@@ -469,7 +469,7 @@ class SaleRepresentative extends Profile
         try{
             $this->assistant->crud->modifier("sale_representatives","where user_id = :user_id",array(
                 "updates" => array(
-                    "last_active_time" => $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60000),
+                    "last_active_time" => $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60),
                     "last_latitude" => $_REQUEST['latitude'],
                     "last_longitude" => $_REQUEST['longitude'],
                 ),

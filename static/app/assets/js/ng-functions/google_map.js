@@ -22,10 +22,13 @@ Models.google_map = {
             lat:0,
             lng:0,
             icon:'',
+            title:'',
             map_icon_label:null,
-            set_center:false
+            set_center:false,
+            window:null
         };
         Object.assign(default_options,options);
+
 
 
         /// if icon found by icon list
@@ -37,13 +40,31 @@ Models.google_map = {
             this.map.setCenter(default_options);
         }
 
-        return new mapIcons.Marker({
+        let marker =  new mapIcons.Marker({
             position: {lat: default_options.lat, lng: default_options.lng},
             map: this.map,
             icon: default_options.icon,
-            map_icon_label: default_options.map_icon_label
+            map_icon_label: default_options.map_icon_label,
+            title: default_options.title,
 
         });
+
+        if (default_options.window){
+            let map = this.map;
+            let infowindow = new google.maps.InfoWindow({
+                content: default_options.window,
+            });
+            marker.addListener("click", () => {
+                infowindow.open({
+                    anchor: marker,
+                    map,
+                    shouldFocus: false,
+                });
+            });
+
+
+        }
+        return marker;
 
     },
     init:function (call_back,element=null) {

@@ -19,9 +19,51 @@
 
 
                 <hr class="md-hr">
-                <div id="map" style="height: 100%;width: 100%"></div>
+                <div id="map" style="height: 400px;width: 100%"></div>
             </div>
 
         </div>
 
     </div>
+
+    <script class="marker-window-template" type="marker-window-template" >
+        <table>
+            <tr>
+                <td colspan="3" style="text-align: center">
+                    <img src="{{image}}" alt="{{name}}" style="height:70px"/>
+                </td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td>:</td>
+                <td>
+                    {{name}}
+                </td>
+            </tr>
+            <tr>
+                <td>Mobile</td>
+                <td>:</td>
+                <td>
+                    {{mobile}}
+                </td>
+            </tr>
+            <tr>
+                <td>Distributor name</td>
+                <td>:</td>
+                <td>
+                    {{distributor_name}}
+                </td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>:</td>
+                <td>
+                    {{address}}
+                </td>
+            </tr>
+
+
+
+
+        </table>
+    </script>
