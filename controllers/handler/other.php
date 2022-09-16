@@ -549,21 +549,34 @@ class other{
         $common = $this->common;
         $crud = new Crud($common->connection);
         $truncate_tables = array();
-        $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities",
+        $clear_tables = array("accounts","accounts_ending_balances","accounts_last_updates","activities","advance_payment_adjustments","auto_payments",
+            "bank_cash_increments",
             "bill_damage_outs","bill_damage_out_items","bill_purchases","bill_purchase_items","bill_purchase_returns","bill_purchase_return_items","bill_transfers","bill_transfer_items",
             "bill_draft_purchases","bill_draft_purchase_items",
-            "branch_item_increments","doctor_sale_records","checked_documents","documents","document_base_stocks","document_coordinators","document_element_transactions","document_helpers",
+            "branch_item_increments","doctor_sale_records",
+            "checked_documents","cron_reports","customer_conversation","customer_conversation_bulk","customer_conversation_pairs",
+
+            "doctor_sale_records",
+            "documents","document_base_stocks","document_coordinators","document_element_transactions","document_helpers",
+
+            "file_execution_status",
 
             "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
-            "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
+            "invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items",
+            "invoice_sale_orders","invoice_sale_order_items","invoice_sale_services","invoice_sale_service_process_status",
+            "invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records",
 
             "manufacture_pipeline_to_finish_goods","manufacture_pipeline_to_finish_goods_items","manufacture_pipeline_to_finish_goods_material_items","manufacture_raw_to_finish_goods","manufacture_raw_to_finish_goods_items",
             "manufacture_raw_to_finish_goods_material_items","manufacture_raw_to_pipelines","manufacture_raw_to_pipeline_items","manufacture_raw_to_pipeline_material_items",
 
             "manufacture_refurbished_to_finish_goods","manufacture_refurbished_to_finish_goods_items","manufacture_refurbished_to_finish_goods_material_items",
 
-            "payments","receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
-            "sms_recharges","sms_reports","transfer_earnings","user_sales_records"
+            "notifications",
+            "payments","push_pull_notifications","push_pull_subscriptions",
+            "receipts","receipts_contra","receipt_items","requisitions","requisition_drafts","requisition_draft_items","requisition_items","services","service_items",
+            "sms_recharges","sms_reports","transfer_earnings","user_sales_records",
+
+
         );
         foreach ($clear_tables as $table_name){
             $truncate_tables[] = "TRUNCATE `".$table_name."`";

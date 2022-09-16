@@ -38,7 +38,7 @@ class Branch
 
     );
 
-    public $default_branch_name = "Delivery center";
+    public $default_branch_name = "Store delivery";
 
 
     public function __construct($connection = null)
