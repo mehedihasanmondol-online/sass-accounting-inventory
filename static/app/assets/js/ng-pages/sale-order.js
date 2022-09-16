@@ -964,9 +964,14 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                         $scope.set_online();
 
-                        setInterval(function () {
+                        let online_interval = setInterval(function () {
                             $scope.set_online();
                         },60000);
+
+                        Models.intervals.push({
+                            key:"set_online_sr",
+                            id:online_interval
+                        });
 
 
 
