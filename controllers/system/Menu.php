@@ -415,20 +415,20 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-//            array(
-//                "id" => 168,
-//                "menu_name" => "POS",
-//                "parent_id" => 95,
-//                "link" => "pos",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 1,
-//                "system_designer" => 1,
-//                "side_bar_view" => 1
-//            ),
+            array(
+                "id" => 168,
+                "menu_name" => "POS",
+                "parent_id" => 95,
+                "link" => "pos",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
             array(
                 "id" => 200,
                 "menu_name" => "Requisition",
@@ -707,7 +707,7 @@ class Menu
                 "id" => 179,
                 "menu_name" => "Manufacture",
                 "parent_id" => 0,
-                "link" => "#",
+                "link" => "manufacture",
                 "icon" => "<i class='material-icons'>storefront</i>",
                 "active" => 1,
                 "menu_type" => "multiple",
@@ -1413,67 +1413,6 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
-            array(
-                "id" => 156,
-                "menu_name" => "Request",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>edit_attributes</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
-
-            array(
-                "id" => 111,
-                "menu_name" => "Stock in voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-in",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-            array(
-                "id" => 143,
-                "menu_name" => "Draft stock in voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-in-draft",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
-
-            array(
-                "id" => 112,
-                "menu_name" => "Stock out voucher",
-                "parent_id" => 93,
-                "link" => "requisition/stock-out",
-                "icon" => "<i class='material-icons'>playlist_add_check</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
 
 
             array(
@@ -1710,10 +1649,15 @@ class Menu
 
         /// manufacture template remove if documents off
         if (!$setting_instance->is_manufacture_switch_on()){
-            $index = $array_instance->index_number_in_array($list,"link","manufacture-templates");
-            if (strlen($index)){
-                $remove_list[] = $index;
+
+            $exclude_links = ["manufacture-templates","manufacture","manufacture/raw_to_finish_goods","manufacture/raw_to_pipeline","manufacture/pipeline_to_finish_goods"."manufacture/refurbished_to_finish_goods"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
             }
+
         }
         if (!$setting_instance->doctor_and_patient){
             $index = $array_instance->index_number_in_array($list,"link","patient-report/statement");
@@ -1723,11 +1667,14 @@ class Menu
         }
 
         if ($setting_instance->distribution){
-            $index = $array_instance->index_number_in_array($list,"link","customers");
-            if (strlen($index)){
-                $remove_list[] = $index;
+            $exclude_links = ["customers","pos"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
             }
-
+            
         }
         else{
             $exclude_links = ["distributors","handlers/sale_representative","stores","sale-order","invoice/requisition","sale-representative-location"];
