@@ -1135,7 +1135,10 @@ Models.tags_maker = function(element,options = {}){
     });
 };
 
+
 Models.custom_selectize = function(element,options = {},element_type=false /* just name or html object*/){
+
+
     if(element_type){
         var available=Models.have(element,true);
     }
@@ -1149,13 +1152,13 @@ Models.custom_selectize = function(element,options = {},element_type=false /* ju
         else{
             var this_elem=$(element);
         }
-        // console.log(this_elem.)
+
         this_elem.not("select.selectized,.plugin-remove_button,.selectize-dropdown,.selectize-control").each(function () {
             let default_options = {
-                plugins: {
-                    // 'remove_button': {
-                    //     label: ''
-                    // }
+                plugins:{
+                    'remove_button': {
+                        label: ''
+                    }
                 },
                 valueField: 'value',
                 labelField: 'label',
@@ -1171,29 +1174,7 @@ Models.custom_selectize = function(element,options = {},element_type=false /* ju
                         direction: 'asc'
                     },
                 ],
-                // score: function(search) {
-                //     let instance = this;
-                //     return function(item) {
-                //         let score = 0;
-                //         for (let search_field of instance.settings.searchField){
-                //             if (item[search_field] !== undefined){
-                //                 try {
-                //                     let match = item[search_field].toString().toLowerCase().search(search.toLowerCase());
-                //                     if (match !== -1){
-                //                         score = 1;
-                //                         break;
-                //                     }
-                //                 }catch (e) {
-                //
-                //                 }
-                //
-                //             }
-                //
-                //         }
-                //
-                //         return score;
-                //     };
-                // },
+
                 heightAdjust:function (instance) {
                     setTimeout(function () {
                         let height_of_items = $(instance.$control).outerHeight();
@@ -1234,9 +1215,12 @@ Models.custom_selectize = function(element,options = {},element_type=false /* ju
                 },
             };
 
-
+            if (options.plugins !== undefined){
+                Object.assign(options.plugins,default_options.plugins);
+            }
 
             $.extend(default_options,options);
+
             if (default_options.dropDownAnimation){
                 $.extend(default_options,dropdownevents);
             }
