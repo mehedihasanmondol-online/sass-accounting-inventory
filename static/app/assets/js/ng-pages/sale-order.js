@@ -96,36 +96,44 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                         if(!store_info){
                                             if (value !== ""){
 
-                                                if (!$scope.map_loaded){
-                                                    $(".map").each(function () {
-                                                        let that = this;
-                                                        $scope.load_map_resource(function () {
-                                                            Models.google_map.init(function (container) {
-                                                                let current_marker = null;
-                                                                container.map.addListener('click',function (event) {
-                                                                    if (current_marker){
-                                                                        current_marker.setMap(null);
-                                                                    }
-                                                                    current_marker = container.add_marker({
-                                                                        lat:event.latLng.lat(),
-                                                                        lng:event.latLng.lng(),
-                                                                        icon:'store'
-                                                                    });
+                                                $(".map").each(function () {
+                                                    let that = this;
+                                                    $scope.load_map_resource(function () {
+                                                        Models.google_map.init(function (container) {
 
-                                                                    $("[name='latitude']").val(event.latLng.lat());
-                                                                    $("[name='longitude']").val(event.latLng.lng());
+                                                            let current_marker = null;
 
-                                                                })
+                                                            container.get_current_position(function (la,lo) {
+                                                                current_marker = container.add_marker({
+                                                                    lat:la,
+                                                                    lng:lo,
+                                                                    icon:'store'
+                                                                });
 
-                                                            },that);
-                                                        });
+                                                                $("[name='latitude']").val(la);
+                                                                $("[name='longitude']").val(lo);
 
+                                                            });
+
+                                                            container.map.addListener('click',function (event) {
+                                                                if (current_marker){
+                                                                    current_marker.setMap(null);
+                                                                }
+                                                                current_marker = container.add_marker({
+                                                                    lat:event.latLng.lat(),
+                                                                    lng:event.latLng.lng(),
+                                                                    icon:'store'
+                                                                });
+
+                                                                $("[name='latitude']").val(event.latLng.lat());
+                                                                $("[name='longitude']").val(event.latLng.lng());
+
+                                                            })
+
+                                                        },that);
                                                     });
-                                                    $scope.$applyAsync(function () {
-                                                        $scope.map_loaded = true;
-                                                    })
 
-                                                }
+                                                });
 
 
 
@@ -144,8 +152,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                             }
 
                                         }
-
-
 
 
                                         $('.payment-method-names').text('');
@@ -790,32 +796,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
 
                             });
 
-                            //
-
-                            // $(document).pos({
-                            //     scan_dependencies: ".cart"
-                            // });
-                            // $(document).on('scan.pos.barcode', function(event){
-                            //     let barcode = event.code;
-                            //     $("[name='barcode']").val(event.code);
-                            //     Models.request_sender($http,"get","get_pos_scan_item",function (response) {
-                            //         if (response.status){
-                            //             let item_info = response.data;
-                            //             let branch_item_id = item_info.branch_item_id;
-                            //             if (branch_item_id !== undefined){
-                            //                 Models.add_to_cart($rootScope,$scope,branch_item_id,1,replace=false,item_info);
-                            //                 $("[name='barcode']").val("");
-                            //             }
-                            //         }
-                            //
-                            //     },["'"+barcode+"'"]);
-                            // });
-                            // // $rootScope.bag_open();
-                            // $timeout(function () {
-                            //     $("[name='barcode']").focus();
-                            // },500);
-                            //
-                            //
 
                             $scope.sale_list_load();
 

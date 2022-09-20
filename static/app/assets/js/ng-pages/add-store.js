@@ -41,6 +41,19 @@ app.register.controller("add_store",['$scope','$http','$rootScope','service','$l
 
                         Models.google_map.init(function (container) {
                             let current_marker = null;
+
+                            container.get_current_position(function (la,lo) {
+                                current_marker = container.add_marker({
+                                    lat:la,
+                                    lng:lo,
+                                    icon:'store'
+                                });
+                                $scope.$applyAsync(function () {
+                                    $scope.latitude = la;
+                                    $scope.longitude = lo;
+                                });
+
+                            });
                             container.map.addListener('click',function (event) {
                                 if (current_marker){
                                     current_marker.setMap(null);
