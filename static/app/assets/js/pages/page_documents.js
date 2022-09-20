@@ -360,8 +360,13 @@ altair_documents  = {
                     altair_documents.change_form_requirement($scope,$http);
 
                 }
-                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.doc_type === "requisition" || $scope.document_sub_type === "contra"){
+                else if ($scope.doc_type === "requisition"){
+                    altair_documents.distribution_requisition_form_requirement($scope,$http,true);
+
+                }
+                else if ($scope.document_sub_type === "transfer" || $scope.document_sub_type === "damage" || $scope.document_sub_type === "contra"){
                     //
+
                     altair_documents.requisition_form_requirement($scope,$http,false,{
                         OnToBranchChange:function (value,instance) {
                             if ($scope.document_sub_type === 'contra'){
@@ -655,7 +660,7 @@ altair_documents  = {
                     .html(document_form_template_content)
                     // set height for card content
                     .find('.md-card-content').innerHeight(content_height);
-                altair_documents.requisition_form_requirement($scope,$http,true);
+                altair_documents.distribution_requisition_form_requirement($scope,$http,true);
                 // invoice due-date radio boxes
                 altair_md.checkbox_radio();
 
@@ -710,7 +715,60 @@ altair_documents  = {
 
         }
     },
-    requisition_form_requirement:function($scope,$http,edit=false){
+    requisition_form_requirement:function($scope,$http,edit=false,options = {}){
+        let default_options = {
+            OnToBranchChange:function () {
+
+            }
+        };
+
+        Object.assign(default_options,options);
+
+        Models.branch_finder($http,$scope.root,{
+            element:".from-branch-chooser",
+            onInitialize:function (instance) {
+                Models.selectize_height_reinitialized(instance);
+            }
+        });
+        Models.branch_finder($http,$scope.root,{
+            element:".branch-chooser",
+            onInitialize:function (that) {
+                if ($scope.document_sub_type !== 'contra'){
+                    that.removeOption(Models.logged_branch_id($scope.root));
+                }
+
+            },
+            onChange:function (value,instance) {
+                default_options.OnToBranchChange(value,instance);
+            }
+        });
+
+        let $rootScope = $scope.root;
+        Models.controller_finder($http,$rootScope,{
+            element:".sales-person-selectize",
+            controller_type:'admin',
+            multiple:true
+        });
+
+
+        altair_documents.append_required_stock_service($http,$scope,edit);
+        if (edit){
+            let last_item = $(".service-item:nth-last-of-type(1)");
+            last_item.prev("hr").remove();
+            last_item.remove();
+        }
+
+        $('#document_form_append_service_btn').on('click', function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            // append service to transfer form
+            altair_documents.append_required_stock_service($http,$scope,edit);
+
+        });
+
+    },
+
+    distribution_requisition_form_requirement:function($scope,$http,edit=false){
         invoice_calculation = Models.invoice_bill_calculation($scope);
         let software_info = Models.software_info($scope.root);
 
