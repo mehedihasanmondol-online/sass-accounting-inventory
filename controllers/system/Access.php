@@ -37,17 +37,18 @@ class Access
         }
         if ($result){
             $this->assigned = 1;
+            if ($active){
+                $this->active = $active;
+            }
         }
         else{
-            $time_instance = new Time();
-
             $this->assigned = 0;
             $this->type = $type;
             $this->type_option = $type_option;
             $this->user_id = $user_id;
             $this->value = $value;
             $this->active = $active;
-            $this->time = $time_instance->current_time_stamp();
+            $this->time = $this->assistant->time->current_time_stamp();
         }
         return true;
 
@@ -114,7 +115,7 @@ class Access
         $sql = "where type=:type and type_option=:type_option and user_id=:user_id and value=:value";
         return $this->assistant->crud->modifier("accesses",$sql,array(
             'updates' => array(
-                "active" => $this->value
+                "active" => $this->active
             ),
             "condition_data" => array(
                 ":type" => $this->type,

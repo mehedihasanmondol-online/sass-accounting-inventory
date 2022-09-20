@@ -377,7 +377,9 @@ class Admin extends Profile
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $access_instance->add();
+
+            $access_instance->update_properties($access_instance->user_id,$access_instance->type,$access_instance->type_option,$access_instance->value,$access_instance->active);
+            $access_instance->assign();
 
         }
         return true;
@@ -391,7 +393,8 @@ class Admin extends Profile
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $access_instance->add();
+            $access_instance->update_properties($access_instance->user_id,$access_instance->type,$access_instance->type_option,$access_instance->value,$access_instance->active);
+            $access_instance->assign();
 
         }
         return true;
@@ -405,7 +408,8 @@ class Admin extends Profile
             $access_instance->type_option = "admin";
             $access_instance->active = $menu['active'];
             $access_instance->value = $menu['id'];
-            $access_instance->add();
+            $access_instance->update_properties($access_instance->user_id,$access_instance->type,$access_instance->type_option,$access_instance->value,$access_instance->active);
+            $access_instance->assign();
         }
         return true;
     }
