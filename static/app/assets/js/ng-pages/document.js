@@ -772,7 +772,6 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 });
 
-                                let document_sub_type = null;
                                 $scope.keyword = "";
                                 $scope.search = function(){
                                 };
@@ -780,7 +779,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 let search_field = Models.search_field_init(".invoice-filtering");
                                 search_field.init({
                                     onAfter:function () {
-                                        if (document_sub_type){
+                                        if ($scope.document_sub_type){
                                             $scope.document_list_maker(function () {
 
                                             });
