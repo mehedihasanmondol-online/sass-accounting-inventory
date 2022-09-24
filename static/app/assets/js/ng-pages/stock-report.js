@@ -6,6 +6,69 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
     let visible_columns = [];
 
     let loaded = 0;
+
+    $scope.default_sort = function () {
+        $scope.stock_sort_deactivate = 1;
+        $scope.stock_sort_asc = 0;
+        $scope.stock_sort_desc = 0;
+        
+        $scope.rate_sort_deactivate = 1;
+        $scope.rate_sort_asc = 0;
+        $scope.rate_sort_desc = 0;
+        
+        
+        
+        
+    };
+
+    $scope.default_sort();
+
+    $scope.stock_sort_order = null;
+    $scope.rate_sort_order = null;
+
+    if ($routeParams.stock_sort !== undefined && $routeParams.stock_sort_order !== 'none' ){
+        $scope.default_sort();
+
+        $scope.stock_sort_asc = 1;
+        $scope.stock_sort_deactivate = 0;
+        $scope.stock_sort_order = 'asc';
+
+    }
+
+    if ($routeParams.stock_sort_order === 'asc' ){
+        $scope.default_sort();
+        $scope.stock_sort_asc = 1;
+        $scope.stock_sort_deactivate = 0;
+        $scope.stock_sort_order = 'asc';
+    }
+    else if ($routeParams.stock_sort_order === 'desc' ){
+        $scope.default_sort();
+        $scope.stock_sort_desc = 1;
+        $scope.stock_sort_deactivate = 0;
+        $scope.stock_sort_order = 'desc';
+    }
+    
+    
+    
+    if ($routeParams.rate_sort_order === 'asc' ){
+        $scope.default_sort();
+        $scope.rate_sort_asc = 1;
+        $scope.rate_sort_deactivate = 0;
+        $scope.rate_sort_order = 'asc';
+    }
+    else if ($routeParams.rate_sort_order === 'desc' ){
+        $scope.default_sort();
+        $scope.rate_sort_desc = 1;
+        $scope.rate_sort_deactivate = 0;
+        $scope.rate_sort_order = 'desc';
+    }
+    
+
+
+
+
+
+
     Models.handlebars_resource(function () {
         Models.item_resource(function () {
             $scope.$applyAsync(function () {
@@ -15,8 +78,19 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
-                            form_name:".report-form"
+                            form_name:".report-form",
+                            data:{
+
+                            }
                         };
+
+                        if ($scope.stock_sort_order){
+                            other.data.stock_sort_order = $scope.stock_sort_order;
+                        }
+                        if ($scope.rate_sort_order){
+                            other.data.rate_sort_order = $scope.rate_sort_order;
+                        }
+                        
                         Models.request_sender($http,"get","stock_report",function (response) {
                             // console.log(response);
                             if (response.status){

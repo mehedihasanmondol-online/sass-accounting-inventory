@@ -583,6 +583,7 @@ class Item
         $size = $requirement['size'] ?? '';
         $inventory_type = $requirement['inventory_type'] ?? '';
         $active_status = $requirement['active_status'] ?? 1;
+        $stock_sort_order = $requirement['stock_sort_order'] ?? "";
         if (gettype($item_ids) != 'array'){
             $item_ids = explode(",",$item_ids);
         }

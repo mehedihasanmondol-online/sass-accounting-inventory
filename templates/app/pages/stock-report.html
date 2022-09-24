@@ -147,8 +147,19 @@
                                 <th>Category</th>
 
                                 <th class="">Group</th>
-                                <th class="">Inventory</th>
-                                <th class="">Unit</th>
+                                <th class="">Inventory
+                                    <a href="stock-report/stock_sort/asc"> <i class="material-icons" ng-if="stock_sort_deactivate">filter_list</i></a>
+                                    <a href="stock-report/stock_sort/desc"> <i class="material-icons" ng-if="stock_sort_asc">keyboard_arrow_down</i></a>
+                                    <a href="stock-report/stock_sort/asc"> <i class="material-icons" ng-if="stock_sort_desc">keyboard_arrow_up</i></a>
+                                </th>
+
+                                <th class="">Unit
+                                    <a href="stock-report/stock_sort/none/rate_sort/asc"> <i class="material-icons" ng-if="rate_sort_deactivate">filter_list</i></a>
+                                    <a href="stock-report/stock_sort/none/rate_sort/desc"> <i class="material-icons" ng-if="rate_sort_asc">keyboard_arrow_down</i></a>
+                                    <a href="stock-report/stock_sort/none/rate_sort/asc"> <i class="material-icons" ng-if="rate_sort_desc">keyboard_arrow_up</i></a>
+
+
+                                </th>
                                 <th class="uk-text-right">Value</th>
 
                             </tr>

@@ -191,7 +191,7 @@ var urls = {
     delivered_delete_report:{"url":"/delivered-delete-report","page":"delivered-delete-report"},
     stock_out_report:{"url":"/stock-out-report","page":"stock-out-report"},
     sale_recognition_report:{"url":"/sales-recognition-report","page":"sales-recognition-report"},
-    stock_report:{"url":"/stock-report","page":"stock-report"},
+    stock_report:{"url":"/stock-report/:stock_sort?/:stock_sort_order?/:rate_sort?/:rate_sort_order?","page":"stock-report"},
     item_report:{"url":"/item-report","page":"item-report"},
     local_purchase_report:{"url":"/local-purchase-report","page":"local-purchase-report"},
     document_elements_in_accounts:{"url":"/document-elements-in-accounts/:business_type_id","page":"document-elements-in-accounts"},

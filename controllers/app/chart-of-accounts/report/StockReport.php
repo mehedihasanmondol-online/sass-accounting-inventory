@@ -19,6 +19,8 @@ class StockReport
     public $inventory_type = '';
     public $size = '';
     public $active_status = 1;
+    public $stock_sort_order = "";
+    public $rate_sort_order = "";
 
     public function __construct($connection = null)
     {
@@ -57,6 +59,8 @@ class StockReport
         $this->size = $_REQUEST['size'] ?? $this->size;
         $this->inventory_type = $_REQUEST['inventory_type'] ?? $this->inventory_type;
         $this->active_status = $_REQUEST['active_status'] ?? $this->active_status;
+        $this->stock_sort_order = $_REQUEST['stock_sort_order'] ?? $this->stock_sort_order;
+        $this->rate_sort_order = $_REQUEST['rate_sort_order'] ?? $this->rate_sort_order;
 
         if ($this->branch_id == 'all'){
             $this->branch_id = '';
@@ -129,6 +133,7 @@ class StockReport
                 "size" => $this->size,
                 "inventory_type" => $this->inventory_type,
                 "active_status" => $this->active_status,
+                "stock_sort_order" => $this->stock_sort_order,
             ))->data;
             $total_stock_value = 0;
 
@@ -137,6 +142,26 @@ class StockReport
                 $debugger->data[$index]['unit_price'] = $this->assistant->number->amount($this->assistant->number->is_divisional($item['total_stock_value'],$item['total_stock']) ? $item['total_stock_value'] / $item['total_stock'] : 0);
             }
             $debugger->add_property('total_stock_value',$total_stock_value);
+
+            if ($this->stock_sort_order){
+                $sort_flag = SORT_ASC;
+                if ($this->stock_sort_order == "desc"){
+                    $sort_flag = SORT_DESC;
+                }
+
+                array_multisort(array_column($debugger->data, 'total_stock'), $sort_flag, $debugger->data);
+
+            }
+
+            if ($this->rate_sort_order){
+                $sort_flag = SORT_ASC;
+                if ($this->rate_sort_order == "desc"){
+                    $sort_flag = SORT_DESC;
+                }
+
+                array_multisort(array_column($debugger->data, 'unit_price'), $sort_flag, $debugger->data);
+
+            }
 
 
             if ($export){
