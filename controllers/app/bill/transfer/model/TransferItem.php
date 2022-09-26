@@ -21,6 +21,7 @@ trait TransferItemTrait{
     public $rate = "";
     public $line_total = "";
     public $grand_line_total = "";
+    public $delivered_quantity = "";
 }
 
 class TransferItem
@@ -48,6 +49,7 @@ class TransferItemView extends TransferItem {
         $this->rate = "bill_transfer_items.rate";
         $this->line_total = "bill_transfer_items.line_total";
         $this->grand_line_total = "bill_transfer_items.grand_line_total";
+        $this->delivered_quantity = "bill_transfer_items.delivered_quantity";
     }
 }
 
@@ -72,6 +74,7 @@ class TransferItemDocumentView extends TransferItem {
         $this->rate = "bill_transfer_items.rate";
         $this->line_total = "bill_transfer_items.line_total";
         $this->grand_line_total = "bill_transfer_items.grand_line_total";
+        $this->delivered_quantity = "bill_transfer_items.delivered_quantity";
     }
 }
 

@@ -1219,7 +1219,7 @@
             elseif ($document_type_option == "receive" and $document_type == "bill"){
 
                 $request_instance = new Receive();
-                $result = $request_instance->get_transfer_document($document_id);
+                $result = $request_instance->get_receive_document($document_id);
             }
             elseif ($document_type_option == "damage" and $document_type == "bill"){
 

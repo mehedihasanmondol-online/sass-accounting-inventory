@@ -213,8 +213,10 @@
             return $request_instance->edit()->conclusion();
         }
 
-
-
+        function transfer_confirmation(){
+            $request_instance = new Receive();
+            return $request_instance->transfer_confirmation()->conclusion();
+        }
 
         function edit_branch(){
             $request_instance = new Branch();

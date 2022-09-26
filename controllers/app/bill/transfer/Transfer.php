@@ -51,7 +51,7 @@ class Transfer
 
     public function update_properties($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Transfer\Model\TransferView());
-        $sql = "
+        $sql = "left join documents on documents.document_id = bill_transfers.document_id 
         where bill_transfers.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -65,6 +65,24 @@ class Transfer
         return true;
 
     }
+
+    public function update_properties_by_receive_id($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Transfer\Model\TransferView());
+        $sql = "left join documents on documents.document_id = bill_transfers.document_id 
+        where bill_transfers.receive_document_id = :document_id";
+        $data = array(
+            ":document_id" => $document_id,
+        );
+
+        $result = $this->assistant->crud->retriever("bill_transfers",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
 
     public function get_transfer(){
         return $this->assistant->crud->object_vars_by_model(new App\Transfer\Model\TransferView(),$this);
@@ -121,7 +139,7 @@ class Transfer
         $transfer_item_instance = new TransferItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
         $filter = $array_instance->query_in_array($bill_instance->options,array(
-            "id" => $this->document_type_option_id /// 9 = transfer
+            "id" => $this->document_type_option_id /// 8 = transfer
         ));
 
         if ($filter){
@@ -245,11 +263,13 @@ class Transfer
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
                 $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['transfer_delivery_status_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
             $debugger->data['document_check_switch'] = 1;
+            $debugger->data['transfer_delivery_status_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -264,6 +284,15 @@ class Transfer
     public function create(){
         //save bill transfer
         $this->assistant->crud->creator("bill_transfers",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+        $this->transfer_document_id = $this->document_id;
+        //save bill receive
+        $this->assistant->crud->creator("bill_receives",$this->assistant->crud->prepare_insert_data(new App\Receive\Model\Receive(),$this,array(
+            "receive_date"
+        ),
+            array(
+                "document_id" => $this->receive_document_id,
+            )));
 
     }
 
@@ -478,6 +507,10 @@ class Transfer
 
         $receive_branch_item_ids = array();
         foreach ($this->items as $index => $item){
+            $item['transfer_branch_item_id'] = $item['branch_item_id'];
+            $item['transfer_branch_item_size_id'] = $item['branch_item_size_id'];
+            $item['transfer_branch_item_inventory_type_id'] = $item['branch_item_inventory_type_id'];
+            $item['transfer_combined_stock_id'] = $item['combined_stock_id'];
             $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
                 "item_id" => $item['item_id'],
             ));
@@ -544,7 +577,7 @@ class Transfer
                     $type['column_name'] => $stock_ids[$type['column_name']]
                 ));
 
-                $this->receive_items[$index]['branch_item_'.$type['additional_field_key'].'_id'] = 0;
+                $this->receive_items[$index]['branch_item_'.$type['additional_field_key'].'_id'] = "";
 
                 if ($stock_wise_data[$type['additional_field_key'].'s']){
                     $receive_branch_item_tag = $array_instance->query_in_array($stock_wise_data[$type['additional_field_key'].'s'],array(
@@ -674,37 +707,6 @@ class Transfer
 
         return $accounts_manager_instance->execute();
     }
-    public function generate_receive_financial_accounts(){
-        $setting_instance = $this->settings;
-        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        foreach ($this->receive_items as $item){
-            $advance_sources = array();
-            // item account entry
-            $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
-                $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
-            }
-            elseif ($this->settings->item_additional_fields['size']){
-                $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
-            }
-
-            elseif ($this->manufacture){
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
-            }
-
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,'',$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
-
-        }
-
-
-        return $accounts_manager_instance->execute();
-    }
-
-
 
     public function generate_stock_accounts(){
         $setting_instance = $this->settings;
@@ -735,54 +737,52 @@ class Transfer
         return $accounts_manager_instance->execute();
     }
 
-    public function generate_receive_stock_accounts(){
-        $setting_instance = $this->settings;
-        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->receive_document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->receive_document_type_option_id);
-        foreach ($this->receive_items as $item){
-            $advance_sources = array();
-            // item stock account entry
-            $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
-                $advance_sources[] = $item['combined_stock_id'];
-                $description .= ' - '.$item['size'];
-                $description .= " - ".$item['inventory_type'];
-            }
-            elseif ($this->settings->item_additional_fields['size']){
-                $advance_sources[] = $item['branch_item_size_id'];
-                $description .= ' - '.$item['size'];
-            }
-
-            elseif ($this->manufacture){
-                $advance_sources[] = $item['branch_item_inventory_type_id'];
-                $description .= " - ".$item['inventory_type'];
-            }
-
-            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
-        }
-
-        return $accounts_manager_instance->execute();
-    }
-
-
     public function save_transfer_items(){
-        $purchase_item_instance = new TransferItem($this->assistant->crud->connection);
-        $purchase_item_instance->document_id = $this->document_id;
+        $transfer_item_instance = new TransferItem($this->assistant->crud->connection);
+        $transfer_item_instance->document_id = $this->document_id;
         foreach ($this->items as $item){
-            $purchase_item_instance->branch_item_id = $item['branch_item_id'];
-            $purchase_item_instance->branch_item_size_id = $item['branch_item_size_id'];
-            $purchase_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
-            $purchase_item_instance->combined_stock_id = $item['combined_stock_id'];
-            $purchase_item_instance->quantity = $item['quantity'];
-            $purchase_item_instance->flat_quantity = $item['flat_quantity'];
-            $purchase_item_instance->rate = $item['rate'];
-            $purchase_item_instance->line_total = $item['line_total'];
-            $purchase_item_instance->grand_line_total = $item['grand_total'];
-            $purchase_item_instance->unit_id = $item['unit_id'];
+            $transfer_item_instance->branch_item_id = $item['branch_item_id'];
+            $transfer_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $transfer_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $transfer_item_instance->combined_stock_id = $item['combined_stock_id'];
+            $transfer_item_instance->quantity = $item['quantity'];
+            $transfer_item_instance->flat_quantity = $item['flat_quantity'];
+            $transfer_item_instance->rate = $item['rate'];
+            $transfer_item_instance->line_total = $item['line_total'];
+            $transfer_item_instance->grand_line_total = $item['grand_total'];
+            $transfer_item_instance->unit_id = $item['unit_id'];
 
-            $purchase_item_instance->create();
+            $transfer_item_instance->create();
         }
         return true;
     }
+
+    public function save_receive_items(){
+        $receive_item_instance = new ReceiveItem($this->assistant->crud->connection);
+        $receive_item_instance->document_id = $this->receive_document_id;
+        foreach ($this->receive_items as $item){
+            $receive_item_instance->branch_item_id = $item['branch_item_id'];
+            $receive_item_instance->branch_item_size_id = $item['branch_item_size_id'];
+            $receive_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
+            $receive_item_instance->combined_stock_id = $item['combined_stock_id'];
+
+            $receive_item_instance->transfer_branch_item_id = $item['transfer_branch_item_id'];
+            $receive_item_instance->transfer_branch_item_size_id = $item['transfer_branch_item_size_id'];
+            $receive_item_instance->transfer_branch_item_inventory_type_id = $item['transfer_branch_item_inventory_type_id'];
+            $receive_item_instance->transfer_combined_stock_id = $item['transfer_combined_stock_id'];
+
+            $receive_item_instance->quantity = $item['quantity'];
+            $receive_item_instance->flat_quantity = $item['flat_quantity'];
+            $receive_item_instance->rate = $item['rate'];
+            $receive_item_instance->line_total = $item['line_total'];
+            $receive_item_instance->grand_line_total = $item['grand_total'];
+            $receive_item_instance->unit_id = $item['unit_id'];
+
+            $receive_item_instance->create();
+        }
+        return true;
+    }
+
 
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
@@ -829,6 +829,9 @@ class Transfer
 
                 //save transfer items information
                 $this->save_transfer_items();
+                //save receive items information
+                $this->save_receive_items();
+
 
                 // save document profs
                 $image_upload = $this->save_images();
@@ -852,17 +855,6 @@ class Transfer
                     $debugger_instance->merge_issues_from_other($generate_accounts);
                 }
 
-                /// save receive financial accounts entries
-                $generate_accounts = $this->generate_receive_financial_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
-
-                /// save receive stock accounts entries
-                $generate_accounts = $this->generate_receive_stock_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
 
                 $this->save_activity($this->document_id,"add");
 
@@ -929,74 +921,10 @@ class Transfer
         return true;
     }
 
-    public function edit_calculation(){
-        /// purchase instance নতুন করে নিতে হবে। কারন update properties করলে form থেকে যে ডাটা পেয়েছি তা হারিয়ে যাবে।
-//        $purchase_instance = new Purchase($this->assistant->crud->connection);
-//        $purchase_instance->update_properties($this->document_id);
-//        $this->edit_purchase_info = $purchase_instance->get_purchase();
-//        if ($this->document_id){
-//            $this->grand_total = $purchase_instance->grand_total - ($purchase_instance->total_labor_cost + $purchase_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
-//            $this->net_payable_amount = $this->grand_total - $purchase_instance->flat_discount;
-//
-//            $round_figure = $this->assistant->number->round($this->net_payable_amount);
-//            $this->round_amount = $round_figure['round_amount'];
-//            $this->net_payable_amount = $round_figure['amount'];
-//
-//        }
-//        else{
-//            throw new Exception("Document information not found");
-//        }
-
-
-    }
-    public function generate_edit_accounts(){
-//        $number_instance = new NumberAction();
-//        $setting_instance = new Setting($this->assistant->crud->connection);
-//        $setting_instance->update_property();
-//        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->business_type_id,$this->assistant->client->logged_branch_id(),$this->document_type_option_id);
-//        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
-//        $elements_map = $element_map_instance->get_element_maps($setting_instance->business_type_id,$this->document_type_option_id);
-//
-//        $labor_cost_account_id = $element_map_instance->get_element_account_id(64,$elements_map);
-//        $transport_cost_account_id = $element_map_instance->get_element_account_id(23,$elements_map);
-//        $round_amount_account_id = $element_map_instance->get_element_account_id(29,$elements_map);
-//
-//        $document_instance = new Document($this->assistant->crud->connection);
-//        $document_instance->update_properties($this->document_id);
-//
-//        if ($this->edit_purchase_info['total_labor_cost']){
-//            //reverse accounts entry for labor cost
-//            $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_labor_cost']),"Labor cost reverse");
-//        }
-//        if ($this->edit_purchase_info['total_transport_cost']){
-//            //reverse accounts entry for transport cost
-//            $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['total_transport_cost']),"Transport cost reverse");
-//        }
-//
-//        if ($this->edit_purchase_info['round_amount']){
-//            //reverse accounts entry for round amount
-//            $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$number_instance->negative_number($this->edit_purchase_info['round_amount']),"Purchase Round amount reverse");
-//        }
-//
-//        // new account entry for labor cost
-//        $accounts_manager_instance->add_registry($labor_cost_account_id,64,$document_instance->receiver_id,$this->total_labor_cost,"Labor cost ");
-//        // new account entry for transport cost
-//        $accounts_manager_instance->add_registry($transport_cost_account_id,23,$document_instance->receiver_id,$this->total_transport_cost,"Transport cost ");
-//        // new account entry for round amount
-//        $accounts_manager_instance->add_registry($round_amount_account_id,29,$document_instance->receiver_id,$this->round_amount,"Purchase Round amount ");
-//
-//
-//        return $accounts_manager_instance->execute();
-    }
 
     public function edit_basic(){
         return $this->assistant->crud->modifier("bill_transfers","where document_id = :document_id",array(
             "updates" => array(
-//                "grand_total" => $this->grand_total,
-//                "net_payable_amount" => $this->net_payable_amount,
-//                "round_amount" => $this->round_amount,
-//                "total_labor_cost" => $this->total_labor_cost,
-//                "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
                 "memo_number" => $this->memo_number
             ),
@@ -1022,7 +950,6 @@ class Transfer
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->edit_form_data_collection();
 
-            $this->edit_calculation();
 
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
@@ -1048,11 +975,7 @@ class Transfer
                 // save coordinators record
                 $this->save_coordinators();
 
-                /// save accounts entries
-//                $generate_accounts = $this->generate_edit_accounts();
-//                if (!$generate_accounts->status){
-//                    $debugger_instance->merge_issues_from_other($generate_accounts);
-//                }
+
                 $this->save_activity($this->document_id,"edit");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
@@ -1126,5 +1049,34 @@ class Transfer
         return $debugger;
     }
 
+    public function transfer_confirm_status_update($document_id){
+
+        return $this->assistant->crud->modifier("bill_transfers","where 
+        document_id = :document_id 
+         
+         ",array(
+            "updates" => array(
+                "confirmation" => 1
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id,
+            )
+
+        ));
+    }
+
+    public function update_fields($document_id,$updates){
+
+        return $this->assistant->crud->modifier("bill_transfers","where 
+        document_id = :document_id 
+        
+         ",array(
+            "updates" => $updates,
+            "condition_data" => array(
+                ":document_id" => $document_id,
+            )
+
+        ));
+    }
 
 }

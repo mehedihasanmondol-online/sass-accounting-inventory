@@ -16,6 +16,7 @@ trait ActivityActionTrait
             "delete" => "deleted",
             "edit" => "edited",
             "check" => "checked",
+            "receive" => "received",
             "process_status" => "process status added",
         );
         $activity_instance = new Activity($this->assistant->crud->connection);

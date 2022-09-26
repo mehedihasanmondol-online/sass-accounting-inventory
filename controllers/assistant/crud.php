@@ -318,15 +318,20 @@ class Crud
         return join(", ",$columns);
     }
 
-    public function prepare_insert_data($model,$object,$exclude_fields = array()){
+    public function prepare_insert_data($model,$object,$exclude_fields = array(),$update_fields=array()){
         $data = get_object_vars($model);
         unset($data['id']);
 
         foreach ($exclude_fields as $field){
             unset($data[$field]);
         }
+
         foreach ($data as $key => $value){
             $data[$key] = $object->$key;
+        }
+
+        foreach ($update_fields as $key => $value){
+            $data[$key] = $value;
         }
         return $data;
     }

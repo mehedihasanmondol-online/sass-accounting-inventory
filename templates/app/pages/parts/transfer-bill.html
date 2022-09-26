@@ -81,28 +81,29 @@
                 </div>
                 {{/if}}
 
+
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">{{document_type_option_name}}:</span> {{member_id}}
                 </div>
+
+                {{#ifCond document_type_option '==' 8}}
                 <div class="uk-text-bold">
                     <span class="uk-text-muted ">Receive voucher:</span> {{receive_member_id}}
                 </div>
+                {{/ifCond}}
+
+                {{#ifCond document_type_option '==' 9}}
+                <div class="uk-text-bold">
+                    <span class="uk-text-muted ">Transfer voucher:</span> {{transfer_member_id}}
+                </div>
+                {{/ifCond}}
+
                 {{#ifCond coordinator_names '!==' ''}}
                 <div>
                     <span class="uk-text-muted  uk-text-bold">Coordinator: </span> {{coordinator_names}}
                 </div>
                 {{/ifCond}}
 
-
-<!--                <div>-->
-<!--                    <span class="uk-text-muted  uk-text-bold">Created by: </span> {{sender_name}}-->
-<!--                </div>-->
-
-
-
-                <!--<div class="" ng-if="document_sub_type == 'due_sale'">-->
-                    <!--<span  class="uk-text-muted uk-text-small uk-text-italic">Due Date:</span> <span class=" ((invoice.overdue | if : 'uk-text-danger uk-text-bold' ))">((invoice.invoice_due_date))</span>-->
-                <!--</div>-->
             </div>
             <div class="uk-width-medium-1-1 hidden-print uk-margin-top-remove uk-text-center">
                 <!--Check status here-->
@@ -110,10 +111,55 @@
 
                 </div>
 
+                {{#ifCond document_type_option '==' 8}}
+                <!--delivery status here-->
+                <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
+                    {{#ifCond delivery_status '==' 0}}
+                    <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
+                    {{/ifCond}}
+
+                    {{#ifCond delivery_status '==' 1}}
+                    <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
+                    {{/ifCond}}
+
+                    {{#ifCond delivery_status '==' 2}}
+                    <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
+                    {{/ifCond}}
+                    {{#ifCond delivery_status '==' 3}}
+                    <span class="uk-badge uk-badge-warning uk-margin-top">Canceled</span>
+                    {{/ifCond}}
+                </p>
+
+                {{/ifCond}}
+
+
             </div>
         </div>
+
+        {{#if customization}}
+        <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print" data-uk-grid-margin="">
+            <div class="uk-width-medium-4-10 hr-line">
+                <hr class="uk-grid-divider">
+            </div>
+            <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
+                    <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
+                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
+
+
+                </div>
+            </div>
+            <div class="uk-width-medium-4-10 hr-line">
+                <hr class="uk-grid-divider">
+            </div>
+
+
+        </div>
+        {{/if}}
+
         <div class="uk-grid uk-margin-large-bottom">
             <div class="uk-width-medium-1-1">
+                <form class="save-all-form">
                 <table class="uk-table">
                     <thead>
                         <tr class="uk-text-upper uk-text-bold">
@@ -127,8 +173,13 @@
                             {{/if}}
                             <th>Brand</th>
                             <th class="">Quantity</th>
-<!--                            <th class="">Rate</th>-->
-<!--                            <th class="uk-text-center">Total</th>-->
+                            {{#ifCond document_type_option '==' 8}}
+                            <th class="">Delivered quantity</th>
+                            {{/ifCond}}
+                            {{#ifCond document_type_option '==' 9}}
+                            <th class="">Receive quantity</th>
+                            {{/ifCond}}
+
                         </tr>
                     </thead>
                     <tbody>
@@ -147,12 +198,51 @@
 
                         <td>{{brand}}</td>
                         <td>{{quantity}} {{unit_name}}</td>
-<!--                        <td>{{rate}} </td>-->
-<!--                        <td class="uk-text-center">{{line_total}} </td>-->
+                        <td>{{delivered_quantity}} {{default_unit_name}}</td>
+
                     </tr>
+                    {{#if ../customization}}
+                    <tr class="uk-table-middle details-view-line uk-hidden">
+                        <td colspan="6" class="form-area">
+                            <div class="line-form" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
+                                <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
+                                    <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
+                                    <input type="hidden" name="branch_item_size_id[]" value="{{branch_item_size_id}}">
+                                    <input type="hidden" name="branch_item_inventory_type_id[]" value="{{branch_item_inventory_type_id}}">
+
+                                    <tr class="">
+                                        <td class="quantity-selector-area">
+                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                <div class="uk-margin-top uk-width-medium-3-10">
+                                                    <label>Enter receive quantity</label>
+                                                    <input name="quantity[]" type="tel" class="md-input">
+                                                </div>
+                                            </div>
+
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </td>
+
+                    </tr>
+                    {{/if}}
+
+
                     {{/each}}
                     </tbody>
                 </table>
+                {{#if customization}}
+                <div class="uk-width-medium-1-1 return-save-button uk-text-right uk-margin-top all-save-buttons uk-hidden ">
+                    <button class="md-btn md-btn-primary md-btn-small save-all-button">Save</button>
+                    <button class="md-btn md-btn-flat md-btn-small cancel-button">Cancel</button>
+                </div>
+                {{/if}}
+
+                </form>
+
             </div>
             {{#if transports_available}}
             <div class="uk-width-medium-1-1">

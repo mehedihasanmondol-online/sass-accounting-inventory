@@ -3985,6 +3985,63 @@ altair_documents  = {
                     })
 
                 }
+                else if ($scope.document_sub_type === 'receive' ){
+                    $(".report-view-type button").click(function (e) {
+                        let type = $(this).attr("data-type");
+                        if (type === "summary"){
+                            $(".details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view").addClass("uk-hidden");
+                        }
+                        else{
+                            $(".details-view-line,.stock-adjustment-helper-style,.all-save-buttons,.details-view").removeClass("uk-hidden");
+                        }
+                    });
+
+                    Models.init_requirement();
+
+                    $("#page_content").on("click",".save-all-button,.cancel-button",function (e) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        let document_info = $document_preview.data();
+                        let status = 0;
+                        if ($(this).hasClass("save-all-button")){
+                            status = 1;
+                        }
+                        let other = {
+                            form_name:".save-all-form",
+                            data:{
+                                status:status,
+                                document_type:$scope.doc_type,
+                                type_option:$scope.document_sub_type,
+                                document_id:document_info.document_id
+                            }
+
+                        };
+
+
+                        Models.request_sender($http,"update","transfer_confirmation",function (response) {
+                            // console.log(response);
+                            if (response.status){
+                                let document_id = document_info.document_id;
+                                altair_documents.open_document($http,$scope,document_id);
+                                if (response.transfer_receive_status !== undefined){
+                                    let transfer_receive_status = data.transfer_receive_status;
+                                    let color_class = Models.transfer_receive_status_class(transfer_receive_status);
+                                    let status_name = Models.get_transfer_receive_status($scope.root,transfer_receive_status);
+                                    let status_element = $("[data-document-id="+document_id+"]").find(".transfer_receive-status");
+                                    Models.remove_badge_class(status_element);
+                                    status_element.addClass(color_class).text(status_name);
+
+
+                                }
+                                /// update stock by last stock updates from response data
+                                Models.update_stocks($scope.root,response.stock_updates);
+
+                            }
+                        },[],other);
+                    })
+
+                }
+
 
                 /// payments record view
                 let payment_records = data.payments || [];

@@ -13,6 +13,8 @@ class TransferItem
 
     use \App\TransferItem\Model\TransferItemTrait;
 
+    public $table_name = "bill_transfer_items";
+
     public function __construct($connection = null)
     {
         $this->model = new App\TransferItem\Model\TransferItem();
@@ -61,6 +63,7 @@ class TransferItem
             }
             $transfer_document_item->flat_quantity = $this->assistant->number->amount($transfer_document_item->flat_quantity);
             $transfer_document_item->quantity = $this->assistant->number->amount($transfer_document_item->quantity);
+            $transfer_document_item->delivered_quantity = $this->assistant->number->amount($transfer_document_item->delivered_quantity);
 
             $transfer_document_item->rate = $this->assistant->number->amount($transfer_document_item->rate,2);
             $transfer_document_item->line_total = $this->assistant->number->amount($transfer_document_item->line_total,2);
@@ -72,6 +75,27 @@ class TransferItem
         }
         return $result;
 
+    }
+
+    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id){
+
+        return $this->assistant->crud->modifier("bill_transfer_items","where 
+        document_id = :document_id 
+         and branch_item_id = :branch_item_id 
+         and branch_item_size_id = :branch_item_size_id 
+         and branch_item_inventory_type_id = :branch_item_inventory_type_id 
+         ",array(
+            "updates" => array(
+                "delivered_quantity" => $quantity
+            ),
+            "condition_data" => array(
+                ":document_id" => $document_id,
+                ":branch_item_id" => $branch_item_id,
+                ":branch_item_size_id" => $branch_item_size_id,
+                ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            )
+
+        ));
     }
 
 }

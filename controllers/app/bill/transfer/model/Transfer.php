@@ -20,6 +20,8 @@ trait TransferTrait{
     public $note = "";
     public $memo_number = "";
     public $receive_document_id = "";
+    public $confirmation = "";
+    public $delivery_status = "";
 }
 
 class Transfer
@@ -42,6 +44,7 @@ class TransferSchema implements \ModelInterface {
 }
 
 class TransferView extends Transfer {
+    public $branch_id = "documents.branch_id";
     public function __construct()
     {
         $this->document_id = "bill_transfers.document_id";
@@ -56,6 +59,8 @@ class TransferView extends Transfer {
 
         $this->total_labor_cost = "bill_transfers.total_labor_cost";
         $this->total_transport_cost = "bill_transfers.total_transport_cost";
+        $this->confirmation = "bill_transfers.confirmation";
+        $this->delivery_status = "bill_transfers.delivery_status";
 
     }
 }
@@ -120,6 +125,7 @@ class TransferBasicView extends Transfer {
     {
         $this->document_id = "bill_transfers.document_id";
         $this->memo_number = "bill_transfers.memo_number";
+        $this->delivery_status = "bill_transfers.delivery_status";
     }
 }
 class ReceiveBasicView extends TransferBasicView {

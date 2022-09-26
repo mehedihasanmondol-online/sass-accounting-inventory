@@ -35,6 +35,7 @@ class Activity
             "payment" => "credit_card",
             "check" => "check",
             "process_status" => "playlist_add_check",
+            "receive" => "assignment_turned_in",
         );
 
         return $icon_list[$action] ?? 'info';
