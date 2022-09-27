@@ -1566,6 +1566,17 @@ class Item
         $this->unit_name = $_REQUEST['item_unit'] ?? $this->unit_name;
         $this->code = $_REQUEST['code'] ?? $this->code;
         $this->barcode = $_REQUEST['barcode'] ?? $this->barcode;
+
+        if (!$this->item_id){
+            if (!$this->barcode and $this->code){
+                $this->barcode = $this->code;
+            }
+            elseif (!$this->barcode and !$this->code){
+                $this->barcode = $this->generate_barcode();
+            }
+
+        }
+
         $this->notification_switch = 0;
         $this->notification_switch = $_REQUEST['notification_switch'] ?? $this->notification_switch;
         $this->notification_amount = $_REQUEST['notification_amount'] ?? $this->notification_amount;
@@ -1587,6 +1598,26 @@ class Item
         $this->time = $this->assistant->time->current_time_stamp();
 
         return true;
+    }
+
+    public function generate_barcode(){
+        $barcode = "";
+        $string_instance = new StringAction();
+        while (true){
+            $barcode = $string_instance->generateRandomString();
+            $sql = " where barcode = :barcode and active != :active ";
+            $sql_data = array(
+                ":barcode" => $barcode,
+                ":active" => 2,
+            );
+            $query_result = $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+            if (!$query_result){
+                break;
+            }
+        }
+
+        return $barcode;
     }
     public function save_images(){
         $debugger = new Debugger();
