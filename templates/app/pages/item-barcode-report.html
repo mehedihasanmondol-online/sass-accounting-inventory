@@ -141,13 +141,13 @@
                             </thead>
                             <tbody>
                             <tr ng-repeat="row in rows">
+                                <td>((row.name))</td>
                                 <td class="">
                                     <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode" style="width: 200px">
 
-
-                                    <span class="uk-display-block">((row.name))</span>
+                                    <span class="uk-display-block">((row.barcode))</span>
                                 </td>
-                                <td>((row.name))</td>
+
                                 <td ng-if="item_additional_fields.size">((row.size))</td>
                                 <td ng-if="manufacture_switch">((row.inventory_type))</td>
                                 <td>((row.brand_name))</td>
