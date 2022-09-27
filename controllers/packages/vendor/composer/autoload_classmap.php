@@ -922,6 +922,7 @@ return array(
     'Receive' => $baseDir . '/../app/bill/receive/Receive.php',
     'ReceiveBillOption' => $baseDir . '/../app/document/document-type-options/bill-types/ReceiveBillOption.php',
     'ReceiveBillOptionSwitch' => $baseDir . '/../app/document/document-type-options/bill-types/switches/ReceiveBillOptionSwitch.php',
+    'ReceiveGenerateFromTransfer' => $baseDir . '/../app/chart-of-accounts/migration/document/ReceiveGenerateFromTransfer.php',
     'ReceiveItem' => $baseDir . '/../app/bill/receive/ReceiveItem.php',
     'Record\\Activity\\Model\\Activity' => $baseDir . '/../record/model/Activity.php',
     'Record\\Activity\\Model\\ActivitySchema' => $baseDir . '/../record/model/Activity.php',
