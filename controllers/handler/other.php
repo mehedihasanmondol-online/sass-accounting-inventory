@@ -330,7 +330,7 @@ class other{
 
                 if ((new Server())->is_online_host()){
                     $folder = 'uploads/export/database';
-                    $file_url = $file_instance->folder_maker($folder).'production.sql';
+                    $file_url = $file_instance->folder_maker($folder).(new Client())->main_domain().'_production.sql';
                 }
                 else{
                     $folder = 'initializer/export/database';
