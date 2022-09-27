@@ -2661,6 +2661,7 @@ Models.recognition_status_name = function(status_label){
 };
 
 
+
 Models.delivery_status_name = function(status_label){
     let result = "Undelivered";
     if (status_label === "delivered"){
@@ -2714,6 +2715,16 @@ Models.delivery_status_class = function(status_code){
 
     return result;
 };
+
+Models.receive_status_class = function(status_code){
+    let result = "uk-badge-danger";
+    if (status_code == 1){
+        result = "uk-badge-success";
+    }
+
+    return result;
+};
+
 Models.get_document_status_list = function ($rootScope) {
     let result = {};
     if ($rootScope.basic_info !== undefined){
@@ -2738,6 +2749,11 @@ Models.get_requisition_status = function($rootScope,status_code){
 Models.get_delivery_status = function($rootScope,status_code){
     let list = Models.get_document_status_list($rootScope);
     list = list.delivery || [];
+    return list[status_code] || '';
+};
+Models.get_receive_status = function($rootScope,status_code){
+    let list = Models.get_document_status_list($rootScope);
+    list = list.receive || [];
     return list[status_code] || '';
 };
 

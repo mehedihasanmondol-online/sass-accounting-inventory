@@ -3929,6 +3929,9 @@ altair_documents  = {
 
                 }
                 else if ($scope.doc_type === 'requisition' ){
+                    $(window).resize(function () {
+                        info_helper_width();
+                    });
                     $(".report-view-type button").click(function (e) {
                         let type = $(this).attr("data-type");
                         if (type === "summary"){
@@ -3986,6 +3989,9 @@ altair_documents  = {
 
                 }
                 else if ($scope.document_sub_type === 'receive' ){
+                    $(window).resize(function () {
+                        info_helper_width();
+                    });
                     $(".report-view-type button").click(function (e) {
                         let type = $(this).attr("data-type");
                         if (type === "summary"){
@@ -4023,11 +4029,10 @@ altair_documents  = {
                             if (response.status){
                                 let document_id = document_info.document_id;
                                 altair_documents.open_document($http,$scope,document_id);
-                                if (response.transfer_receive_status !== undefined){
-                                    let transfer_receive_status = data.transfer_receive_status;
-                                    let color_class = Models.transfer_receive_status_class(transfer_receive_status);
-                                    let status_name = Models.get_transfer_receive_status($scope.root,transfer_receive_status);
-                                    let status_element = $("[data-document-id="+document_id+"]").find(".transfer_receive-status");
+                                if (response.receive_status !== undefined){
+                                    let color_class = Models.receive_status_class(response.receive_status);
+                                    let status_name = Models.get_receive_status($scope.root,response.receive_status);
+                                    let status_element = $("[data-document-id="+document_id+"]").find(".receive-status");
                                     Models.remove_badge_class(status_element);
                                     status_element.addClass(color_class).text(status_name);
 

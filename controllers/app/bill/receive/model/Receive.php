@@ -123,6 +123,7 @@ class ReceiveBasicView extends Receive {
     {
         $this->document_id = "bill_receives.document_id";
         $this->memo_number = "bill_receives.memo_number";
+        $this->receive_date = "bill_receives.receive_date";
     }
 }
 

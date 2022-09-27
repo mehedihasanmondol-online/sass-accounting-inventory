@@ -106,12 +106,13 @@
 
             </div>
             <div class="uk-width-medium-1-1 hidden-print uk-margin-top-remove uk-text-center">
+                {{#ifCond document_type_option '==' 8}}
                 <!--Check status here-->
                 <div class="check-status-content uk-display-inline-block">
 
                 </div>
 
-                {{#ifCond document_type_option '==' 8}}
+
                 <!--delivery status here-->
                 <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
                     {{#ifCond delivery_status '==' 0}}
@@ -237,7 +238,6 @@
                 {{#if customization}}
                 <div class="uk-width-medium-1-1 return-save-button uk-text-right uk-margin-top all-save-buttons uk-hidden ">
                     <button class="md-btn md-btn-primary md-btn-small save-all-button">Save</button>
-                    <button class="md-btn md-btn-flat md-btn-small cancel-button">Cancel</button>
                 </div>
                 {{/if}}
 

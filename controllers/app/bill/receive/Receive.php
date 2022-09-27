@@ -99,12 +99,15 @@ class Receive
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
-                $debugger->data[$index]['document_check_switch'] = 1;
+                $debugger->data[$index]['confirmation'] = $item['receive_date'] == '0000-00-00' ? 0 : 1;
+                $debugger->data[$index]['receive_confirmation_switch'] = 1;
+
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
-            $debugger->data['document_check_switch'] = 1;
+            $debugger->data['confirmation'] = $debugger->data['receive_date'] == '0000-00-00' ? 0 : 1;
+            $debugger->data['receive_confirmation_switch'] = 1;
         }
 
         $debugger->status = 1;
@@ -554,6 +557,7 @@ class Receive
                 $this->save_activity($this->document_id,"receive");
 
                 $debugger_instance->add_property("document_id",$this->document_id);
+                $debugger_instance->add_property("receive_status",1);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
 

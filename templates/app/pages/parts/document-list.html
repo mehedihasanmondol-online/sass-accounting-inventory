@@ -63,6 +63,12 @@
                         <span ng-if="document.delivery_status == '3'" class="uk-badge uk-badge-info delivery-status">Canceled</span>
                     </div>
 
+                    <div class="uk-display-inline" ng-if="document.receive_confirmation_switch">
+                        <span ng-if="document.confirmation == '0'" class="uk-badge uk-badge-danger receive-status">Pending</span>
+                        <span ng-if="document.confirmation == '1'" class="uk-badge uk-badge-success receive-status">Confirmed</span>
+                    </div>
+
+
 
                     <div class="uk-display-inline" ng-if="document.document_requisition_switch">
                         <span ng-if="document.requisition_status == '0'" class="uk-badge uk-badge-danger requisition-status">Pending</span>

@@ -17,13 +17,18 @@ class DocumentStatusDefinition
     public $requisition_status = array(
         "Pending","Done","Canceled"
     );
+    public $receive_status = array(
+        "Pending","Confirmed"
+    );
+
 
 
     function get_status_list(){
         return array(
             "payment" => $this->payment_status,
             "requisition" => $this->requisition_status,
-            "delivery" => $this->delivery_status
+            "delivery" => $this->delivery_status,
+            "receive" => $this->receive_status
         );
     }
 
@@ -37,6 +42,10 @@ class DocumentStatusDefinition
     public function get_requisition_status($status_code){
         return $this->requisition_status[$status_code] ?? '';
     }
+    public function get_receive_status($status_code){
+        return $this->receive_status[$status_code] ?? '';
+    }
+
 
 
 }
