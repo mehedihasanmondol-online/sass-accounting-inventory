@@ -1102,6 +1102,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'InitialAccountHead' => __DIR__ . '/../..' . '/../app/chart-of-accounts/InitialAccountHead.php',
         'InvoiceType' => __DIR__ . '/../..' . '/../app/document/InvoiceType.php',
         'Item' => __DIR__ . '/../..' . '/../app/item/Item.php',
+        'ItemBarcodeReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/ItemBarcodeReport.php',
         'ItemEnrollment' => __DIR__ . '/../..' . '/../app/item/ItemEnrollment.php',
         'ItemInventoryType' => __DIR__ . '/../..' . '/../app/item/inventory-type/ItemInventoryType.php',
         'ItemSize' => __DIR__ . '/../..' . '/../app/item/size/ItemSize.php',

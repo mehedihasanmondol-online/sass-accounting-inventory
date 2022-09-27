@@ -1398,6 +1398,11 @@
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();
         }
+        function item_barcode_report($export=false){
+            return (new ItemBarcodeReport())->get_report($export)->conclusion();
+        }
+
+
 
         function route_history_report($export=false){
             return (new RouteHistoryReport())->get_report($export)->conclusion();

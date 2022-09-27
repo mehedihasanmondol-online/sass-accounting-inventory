@@ -1,0 +1,193 @@
+<div id="page_content_inner" ng-controller="item_barcode_report">
+    <h3 class="uk-margin-bottom"> ((page_title))
+        <div class="uk-button-dropdown uk-float-right hidden-print" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+            <button class="md-btn"><i class="material-icons">get_app</i></button>
+            <div class="uk-dropdown uk-dropdown-small">
+                <ul class="uk-nav uk-nav-dropdown">
+                    <li><a href="#" onclick="print()"><i class="material-icons">print</i> Print</a></li>
+                    <li><a href="#" data-ng-click="export_as_excel()"><i class="material-icons">get_app</i>Excel Export</a></li>
+                    <li><a href="#" class="copy-report-content"><i class="material-icons">file_copy</i> Copy</a></li>
+                </ul>
+            </div>
+        </div>
+    </h3>
+
+    <div class="md-card">
+        <div class="md-card-content print-padding-remove">
+            <div class="customize-section hidden-print">
+                <form class="report-form" data-ng-submit="update_report()">
+                    <div class="uk-grid" data-uk-grid-margin="">
+
+                        <div class="uk-width-medium-1-4">
+                            <select type="text" class="item-finder" name="item_id" >
+                                <option value="">Item</option>
+
+                            </select>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
+                            <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
+                                <select name="size">
+                                    <option value="">Size</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="manufacture_switch">
+                            <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
+                                <select name="inventory_type">
+                                    <option value="">Inventory type</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group name">
+                                <select name="group">
+                                    <option value="">Group</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category name">
+                                <select name="category">
+                                    <option value="">Category</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row">
+                            <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
+                                <select name="brand">
+                                    <option value="">Brand</option>
+                                </select>
+                                <span class="uk-input-group-addon">
+                                    <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                                    <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="uk-width-medium-1-4 parsley-row" data-uk-tooltip="" title="Status">
+                            <select class="active_status" name="active_status">
+                                <option value="">Active</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-1 uk-text-right">
+                            <button class="md-btn md-btn-primary">Update report</button>
+                        </div>
+
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="uk-margin-large-top" id="report_content" ng-if="report_switch">
+                <div class="details report-view-table">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-2">
+                            <div class="report-info uk-margin-bottom" ng-bind-html="((report_info))">
+
+                            </div>
+                        </div>
+
+                        <div class="uk-width-medium-1-2">
+                            <div class="uk-button-dropdown hidden-print" data-uk-dropdown="{mode:'click',pos:'bottom-left'}">
+                                <button class="md-btn md-btn-small" data-uk-tooltip="" title="Column selector"><i class="material-icons">view_module</i> </button>
+                                <div class="uk-dropdown uk-dropdown-small">
+                                    <div class="md-card-content">
+                                        <ul class="uk-nav uk-nav-dropdown column-selector-parent">
+
+                                        </ul>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uk-overflow-container">
+                        <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
+                            <thead>
+                            <tr>
+                                <th>Item name</th>
+                                <th>Barcode</th>
+
+                                <th class="" ng-if="item_additional_fields.size">Size</th>
+                                <th class="" ng-if="manufacture_switch">Inventory type</th>
+                                <th class="">Brand</th>
+                                <th ng-if="item_additional_fields.model_number">Model</th>
+                                <th ng-if="item_additional_fields.style">Style</th>
+                                <th ng-if="item_additional_fields.parts_number">Parts No.</th>
+                                <th>Category</th>
+
+                                <th class="">Group</th>
+
+
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr ng-repeat="row in rows">
+                                <td class="">
+                                    <img class="barcode-img" ng-src="data:image/png;base64,((row.barcode_blob))" alt="((item.name)) barcode" style="width: 200px">
+
+
+                                    <span class="uk-display-block">((row.name))</span>
+                                </td>
+                                <td>((row.name))</td>
+                                <td ng-if="item_additional_fields.size">((row.size))</td>
+                                <td ng-if="manufacture_switch">((row.inventory_type))</td>
+                                <td>((row.brand_name))</td>
+                                <td ng-if="item_additional_fields.model_number">((row.model_number))</td>
+                                <td ng-if="item_additional_fields.style">((row.style))</td>
+                                <td ng-if="item_additional_fields.parts_number">((row.parts_number))</td>
+                                <td>((row.category_name))</td>
+
+                                <td>((row.group_name))</td>
+
+                            </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="report-footer-info uk-text-right uk-margin-top uk-text-small uk-text-muted ng-binding" ng-bind-html="((print_time))"></div>
+                </div>
+            </div>
+            <div ng-if="!report_switch">
+                <h3 class="uk-text-center">Loading...</h3>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="scroll-shortcut">
+    <a class="scroll-top md-fab md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_up</i></a>
+    <a class="scroll-bottom md-fab  md-fab-wave uk-hidden"><i class="material-icons">keyboard_arrow_down</i></a>
+</div>
+<script type="column-selector-template" class="columns-template">
+    {{#each this}}
+    <li style="margin-top: 5px">
+        <input type="checkbox" {{#if status}}checked{{/if}} data-number="{{id}}" id="col_{{id}}" data-md-icheck />
+        <label for="col_{{id}}" class="inline-label">{{name}}</label>
+    </li>
+    {{/each}}
+</script>
+
+
+
+
+

@@ -163,6 +163,7 @@ var urls = {
     voucher_accounts_mask:{"url":"/voucher-accounts-mask/:business_type_id","page":"voucher-accounts-mask"},
     account_balances_report:{"url":"/account-balances-report","page":"account-balances-report"},
     cash_book_report:{"url":"/cash-book-report","page":"cash-book-report"},
+    item_barcode_report:{"url":"/item-barcode-report","page":"item-barcode-report"},
     add_new_dynamic_page:{"url":"/add-new-dynamic-page","page":"add-new-dynamic-page"},
     edit_dynamic_page:{"url":"/edit-dynamic-page/:id","page":"edit-dynamic-page"},
     add_new_video:{"url":"/add-new-video","page":"add-new-video"},

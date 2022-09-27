@@ -821,6 +821,7 @@ return array(
     'InitialAccountHead' => $baseDir . '/../app/chart-of-accounts/InitialAccountHead.php',
     'InvoiceType' => $baseDir . '/../app/document/InvoiceType.php',
     'Item' => $baseDir . '/../app/item/Item.php',
+    'ItemBarcodeReport' => $baseDir . '/../app/chart-of-accounts/report/ItemBarcodeReport.php',
     'ItemEnrollment' => $baseDir . '/../app/item/ItemEnrollment.php',
     'ItemInventoryType' => $baseDir . '/../app/item/inventory-type/ItemInventoryType.php',
     'ItemSize' => $baseDir . '/../app/item/size/ItemSize.php',

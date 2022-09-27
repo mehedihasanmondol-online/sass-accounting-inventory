@@ -177,7 +177,6 @@ class Item
     }
 
 
-
     public function default_unit_id($item_id){
 
         $result = $this->assistant->crud->retriever("items","default_unit_id","where item_id = :item_id",array(
@@ -287,9 +286,122 @@ class Item
         $this->selling_price = $this->assistant->number->amount($this->selling_price,2);
         $this->purchase_price = $this->assistant->number->amount($this->purchase_price,2);
         $this->vat_amount = $this->assistant->number->amount($this->vat_amount,2);
+        $this->barcode_blob = (new EncryptAction())->barcode_generator($this->barcode);
         return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
 
     }
+    public function barcode_report_data($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+
+
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $item_ids = $requirement['item_ids'] ?? '';
+        $category = $requirement['category'] ?? '';
+        $group = $requirement['group'] ?? '';
+        $brand = $requirement['brand'] ?? '';
+        $active_status = $requirement['active_status'] ?? 1;
+        if (gettype($item_ids) != 'array'){
+            $item_ids = explode(",",$item_ids);
+        }
+
+        $item_ids = $array_instance->remove_empty_elements($item_ids);
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemBarcodeView());
+
+        $sql = " 
+        
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
+        
+        
+        
+         where items.id > :initial
+        ";
+
+
+        $sql_data = array(
+            ":initial" => 0
+        );
+
+
+
+        if ($item_ids){
+            $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+            $sql .= " and items.item_id in($join_item_ids) ";
+        }
+
+        if ($brand){
+            $sql .= " and items.brand_id = :brand_id ";
+            $sql_data[':brand_id'] = $brand;
+        }
+        if ($category){
+            $sql .= " and items.category_id = :category_id ";
+            $sql_data[':category_id'] = $category;
+        }
+        if ($group){
+            $sql .= " and items.group_id = :group_id ";
+            $sql_data[':group_id'] = $group;
+        }
+
+
+
+        if ($active_status == 2){
+            $sql .= " and items.active != :active";
+            $sql_data[':active'] = 2;
+        }
+        else{
+            $sql .= " and items.active = :active";
+            $sql_data[':active'] = $active_status;
+        }
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("items",$columns,$sql,$sql_data,true);
+
+        $item_ids = array();
+        $barcode_generator = new EncryptAction();
+        foreach ($debugger->data as $index => $item){
+
+            $debugger->data[$index]['barcode_blob'] = "";
+            if ($item['barcode']){
+                $debugger->data[$index]['barcode_blob'] = $barcode_generator->barcode_generator($item['barcode']);
+
+            }
+            $item_ids[] = $item['item_id'];
+        }
+        if ($this->item_additional_fields['parts_number']) {
+            $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
+            foreach ($debugger->data as $index => $item) {
+
+                $part_number_names = array();
+                $filter = $array_instance->query_in_array($part_numbers, array(
+                    "item_id" => $item['item_id']
+                ), true);
+                foreach ($filter as $part_number) {
+                    $part_number_names[] = $part_number['part_number'];
+                }
+                if (!$part_number_names) {
+                    $part_number_names[] = "";
+                }
+                $part_number = join(", ", $part_number_names);
+                $debugger->data[$index]['parts_number'] = $part_number;
+
+            }
+        }
+
+
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $item_ids ? 0 : 1);
+
+        return $debugger;
+    }
+
 
     public function data_table_format_list($requirement=array()){
         $debugger = new Debugger();

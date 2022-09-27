@@ -150,6 +150,23 @@ class ItemStockValueView extends Item{
     }
 }
 
+class ItemBarcodeView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+        $this->barcode = "items.barcode";
+    }
+}
+
 class ItemSizeStockValueView extends Item{
     public $unit_name = "default_unit_info.unit_name";
     public $brand = "brand_tag.tag as brand_name";
