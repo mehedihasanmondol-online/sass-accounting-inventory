@@ -732,28 +732,15 @@
                     <div class="truncate-text">
                         <form class="software-company-name" data-type="item_additional_fields">
                             <div class="uk-grid uk-grid-divider" data-uk-grid-margin=""  ng-repeat="(key,option) in software.item_additional_fields">
-                                <div class="uk-width-medium-5-10">
+                                <div class="uk-width-medium-4-10">
                                     ((key | readable_text))
                                 </div>
-                                <div class="uk-width-medium-5-10">
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="option.active == 1" checked data-switchery id="((key))_active" name="((key))_active" value="1">
-                                        <input type="checkbox" ng-if="option.active == 0" data-switchery id="((key))_active" name="((key))_active" value="1">
-                                        <label for="((key))_active" class="inline-label">Active</label>
+                                <div class="uk-width-medium-6-10">
+                                    <div class="uk-form-row" ng-repeat="(option_key,value) in option">
+                                        <input type="checkbox" ng-if="option[option_key] == 1" checked data-switchery id="((key))_((option_key))" name="((key))_((option_key))" value="1">
+                                        <input type="checkbox" ng-if="option[option_key] == 0" data-switchery id="((key))_((option_key))" name="((key))_((option_key))" value="1">
+                                        <label for="((key))_((option_key))" class="inline-label">((option_key | readable_text))</label>
                                     </div>
-
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="option.required == 1" checked data-switchery id="((key))_required" name="((key))" value="1">
-                                        <input type="checkbox" ng-if="option.required == 0" data-switchery id="((key))_required" name="((key))_required" value="1">
-                                        <label for="((key))_required" class="inline-label">Required</label>
-                                    </div>
-                                    <div class="uk-form-row">
-                                        <input type="checkbox" ng-if="option.unique == 1" checked data-switchery id="((key))_unique" name="((key))" value="1">
-                                        <input type="checkbox" ng-if="option.unique == 0" data-switchery id="((key))_unique" name="((key))_unique" value="1">
-                                        <label for="((key))_unique" class="inline-label">unique</label>
-                                    </div>
-                                    
-
                                 </div>
                                 <div class="uk-width-medium-10-10">
                                     <hr class="md-hr uk-grid-divider">

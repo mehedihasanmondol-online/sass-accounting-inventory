@@ -252,7 +252,7 @@ class ItemDataTableEnrolmentView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";
     public $stock = "branch_items.stock";
-    
+
     public function __construct()
     {
         $this->item_id = "items.item_id";

@@ -1990,7 +1990,7 @@ Models.stock_additional_filed_switch = function($rootScope){
     let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
 
     Models.basic_info_by_key('stock_types',$rootScope).forEach(function (item,index) {
-        if (item_additional_fields[item['additional_field_key']]) {
+        if (item_additional_fields[item['additional_field_key']]['active']) {
             result = true;
         }
     });
@@ -2006,7 +2006,7 @@ Models.is_all_additional_stock_active = function($rootScope){
     let stock_types = Models.basic_info_by_key('stock_types',$rootScope);
 
     stock_types.forEach(function (item,index) {
-        if (item_additional_fields[item['additional_field_key']]) {
+        if (item_additional_fields[item['additional_field_key']]['active']) {
             total_active++;
         }
     });

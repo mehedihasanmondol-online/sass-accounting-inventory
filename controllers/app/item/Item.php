@@ -755,7 +755,7 @@ class Item
 
 
 
-        if ($this->item_additional_fields['size']){
+        if ($this->item_additional_fields['size']['active']){
             $join_sql .= $size_join_sql;
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeStockValueView());
         }
@@ -766,7 +766,7 @@ class Item
 
         }
 
-        if ($this->item_additional_fields['size'] and $this->manufacture){
+        if ($this->item_additional_fields['size']['active'] and $this->manufacture){
             $join_sql .= $combined_stock_join_sql;
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemSizeAndInventoryTypeStockValueView());
 
@@ -774,7 +774,7 @@ class Item
 
 
 
-        if ($this->item_additional_fields['size'] and $this->manufacture){
+        if ($this->item_additional_fields['size']['active'] and $this->manufacture){
             $join_sql .= "
              
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
@@ -788,7 +788,7 @@ class Item
             ";
         }
 
-        elseif ($this->item_additional_fields['size']){
+        elseif ($this->item_additional_fields['size']['active']){
             $join_sql .= "
             
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
@@ -816,7 +816,7 @@ class Item
             ";
         }
 
-        else if (!$this->item_additional_fields['size'] and !$this->manufacture){
+        else if (!$this->item_additional_fields['size']['active'] and !$this->manufacture){
             $join_sql .= "
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
             stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
@@ -897,7 +897,7 @@ class Item
             $sql_data[':active'] = $active_status;
         }
 
-        if ($this->item_additional_fields['size']){
+        if ($this->item_additional_fields['size']['active']){
             $sql .= " and item_sizes.active = :size_active";
             $sql_data[':size_active'] = 1;
         }
@@ -911,11 +911,11 @@ class Item
 
 
 
-        if ($this->manufacture and $this->item_additional_fields['size']) {
+        if ($this->manufacture and $this->item_additional_fields['size']['active']) {
             $sql .= "  group by items.item_id,item_inventory_types.id,item_sizes.id having total_assigned > 0";
         }
         else{
-            if ($this->item_additional_fields['size']) {
+            if ($this->item_additional_fields['size']['active']) {
                 $sql .= "  group by items.item_id,item_sizes.id having total_assigned > 0";
             }
             elseif ($this->manufacture) {
@@ -941,7 +941,7 @@ class Item
 
             $item_ids[] = $item['item_id'];
         }
-        if ($this->item_additional_fields['parts_number']) {
+        if ($this->item_additional_fields['parts_number']['active']) {
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
             foreach ($debugger->data as $index => $item) {
 

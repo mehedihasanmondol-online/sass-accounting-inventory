@@ -75,6 +75,7 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
                 Models.get_basic_info($http,$rootScope,function () {
                     $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
                     $scope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
+
                     $scope.update_report = function(){
                         $scope.report_switch = 0;
                         let other = {
@@ -191,69 +192,72 @@ app.register.controller("stock_report",['$scope','$http','$rootScope','service',
 
                     };
 
-                    Models.custom_selectize(".active_status",{
-                        options:[
-                            {
-                                label:"Active",
-                                value:"1"
-                            },
-                            {
-                                label:"All",
-                                value:"2"
-                            },
-                            {
-                                label:"Inactive",
-                                value:"0"
-                            },
 
-
-                        ],
-                        onInitialize:function () {
-                            this.setValue(1)
-                        }
-                    });
-                    Models.branch_finder($http,$rootScope,{
-                        element:".report-branch-selectize",
-                        onInitialize:function (instance) {
-                            instance.addOption({
-                                label:"All branch",
-                                name:"All branch",
-                                address:"",
-                                value:"all",
-                            });
-
-                            instance.setValue(Models.logged_branch_id($rootScope));
-                            $scope.update_report();
-                        }
-                    });
-
-                    let options = {
-                        type:"item_brand",
-                        editable:false,
-                        class_name:".brand-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
-                    options = {
-                        type:"item_group",
-                        editable:false,
-                        class_name:".group-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
-
-                    options = {
-                        type:"item_category",
-                        editable:false,
-                        class_name:".category-chooser"
-                    };
-                    Models.tag_chooser($http,$scope,function (element) {
-
-                    },options);
 
                     $timeout(function () {
+
+                        Models.custom_selectize(".active_status",{
+                            options:[
+                                {
+                                    label:"Active",
+                                    value:"1"
+                                },
+                                {
+                                    label:"All",
+                                    value:"2"
+                                },
+                                {
+                                    label:"Inactive",
+                                    value:"0"
+                                },
+
+
+                            ],
+                            onInitialize:function () {
+                                this.setValue(1)
+                            }
+                        });
+                        Models.branch_finder($http,$rootScope,{
+                            element:".report-branch-selectize",
+                            onInitialize:function (instance) {
+                                instance.addOption({
+                                    label:"All branch",
+                                    name:"All branch",
+                                    address:"",
+                                    value:"all",
+                                });
+
+                                instance.setValue(Models.logged_branch_id($rootScope));
+                                $scope.update_report();
+                            }
+                        });
+
+                        let options = {
+                            type:"item_brand",
+                            editable:false,
+                            class_name:".brand-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+                        options = {
+                            type:"item_group",
+                            editable:false,
+                            class_name:".group-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
+                        options = {
+                            type:"item_category",
+                            editable:false,
+                            class_name:".category-chooser"
+                        };
+                        Models.tag_chooser($http,$scope,function (element) {
+
+                        },options);
+
                         options = {
                             type:"item_size",
                             class_name:".size-chooser"

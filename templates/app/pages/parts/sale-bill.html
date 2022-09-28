@@ -1922,7 +1922,7 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
@@ -1930,7 +1930,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
@@ -1950,8 +1950,8 @@
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
-                <div class="uk-width-medium-2-10 new-item-field">
+                {{#if software_info.item_additional_fields.size.active}}
+                <div class="uk-width-medium-3-10 new-item-field">
                     <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                         <select name="sizes[]" multiple>
                             <option value="">Size</option>
@@ -1964,17 +1964,12 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} new-item-field {{/if}}">
+                <div class="uk-width-medium-3-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} new-item-field {{/if}}">
                     <label>Unit</label>
                     <input type="text" class="md-input" name="new_unit" value="Pcs" />
                 </div>
 
-
-
-
-
-
-                {{#if software_info.item_additional_fields.rack}}
+                {{#if software_info.item_additional_fields.rack.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
                         <select name="rack_id[]" multiple>
@@ -1988,7 +1983,7 @@
                 </div>
                 {{/if}}
 
-                {{#if software_info.item_additional_fields.parts_number}}
+                {{#if software_info.item_additional_fields.parts_number.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
                         <select name="part_number_id[]" multiple>
@@ -2000,29 +1995,22 @@
                         </span>
                     </div>
                 </div>
-                {{else}}
+                {{/if}}
 
-
+                {{#if software_info.item_additional_fields.model_number.active}}
                 <div class="uk-width-large-3-10 new-item-field parsley-row">
-                    {{#if software_info.item_additional_fields.model_number}}
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
-                    {{/if}}
-                    {{#if software_info.item_additional_fields.style}}
+                </div>
+                {{/if}}
+                {{#if software_info.item_additional_fields.style.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
                     <label>Style</label>
                     <input class="md-input" type="text" name="style" value="">
-                    {{/if}}
-
                 </div>
                 {{/if}}
 
-
-
-
-
-
-
-
+                {{#if software_info.item_additional_fields.brand.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                         <select name="brand">
@@ -2034,6 +2022,9 @@
                         </span>
                     </div>
                 </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.category.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
                         <select name="category_id">
@@ -2045,9 +2036,9 @@
                         </span>
                     </div>
                 </div>
-                {{#if software_info.item_additional_fields.rack}}
+                {{/if}}
 
-                {{else}}
+                {{#if software_info.item_additional_fields.group.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                         <select name="group_id">
@@ -2061,7 +2052,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
+                <div class="uk-width-medium-1-10 new-item-field uk-text-right uk-float-right ">
                     <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>
                 </div>
 

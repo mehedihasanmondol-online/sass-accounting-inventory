@@ -1,5 +1,21 @@
 Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null) {
     let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
+    let selectize_fields = [];
+    let search_fields = ['label'];
+    let additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+    for (let key in additional_fields) {
+        if (additional_fields[key].selectize_view && additional_fields[key].active){
+            selectize_fields.push(key);
+        }
+        if (additional_fields[key].active){
+            search_fields.push(key);
+        }
+
+    }
+
+
+
+
     let manufacture_switch = Models.is_manufacture_switch_on($rootScope);
     let default_options = {
         key_name:null,
@@ -13,8 +29,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
-        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','model_number','style'],
-        defaultSearchField:['label','group_name','category_name','model_number','style'],
+        searchField: search_fields,
+        defaultSearchField:search_fields,
         onChange:function () {
 
         },
@@ -293,51 +309,29 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             },
             render: {
                 option: function(data, escape) {
-                    let model_number_string = "";
-                    if (item_additional_fields.model_number){
-                        if (data.model_number !== ""){
-                            model_number_string = " - ("+escape(data.model_number)+")";
-                        }
-                    }
 
-                    if (item_additional_fields.style){
-                        if (data.style !== ""){
-                            model_number_string = " - ("+escape(data.style)+")";
+                    let text_content_list = [];
+                    selectize_fields.forEach(function (key) {
+                        if (data[key] !== undefined){
+                           text_content_list.push("("+escape(data.model_number)+")");
                         }
-                    }
-
-                    if (item_additional_fields.parts_number) {
-                        if (data.parts_number !== "") {
-                            model_number_string = " - (" + escape(data.parts_number) + ")";
-                        }
-                    }
+                    });
 
                     return  '<div class="option">' +
                         '' + escape(data.name) +
-                        '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         '</div>';
                 },
                 item: function(data, escape) {
-                    let model_number_string = "";
-                    if (item_additional_fields.model_number){
-                        if (data.model_number !== ""){
-                            model_number_string = " - ("+escape(data.model_number)+")";
+                    let text_content_list = [];
+                    selectize_fields.forEach(function (key) {
+                        if (data[key] !== undefined){
+                            text_content_list.push("("+escape(data.model_number)+")");
                         }
-                    }
-                    if (item_additional_fields.style){
-                        if (data.style !== ""){
-                            model_number_string = " - ("+escape(data.style)+")";
-                        }
-                    }
-
-                    if (item_additional_fields.parts_number) {
-                        if (data.parts_number !== "") {
-                            model_number_string = " - (" + escape(data.parts_number) + ")";
-                        }
-                    }
+                    });
                     return '<div class="item">' +
                         '' + escape(data.name) +
-                        '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                         '</div>';
                 }
             },
@@ -1914,10 +1908,7 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
 
             stock_types.forEach(function (item,index) {
                 if (item_additional_fields[item['additional_field_key']]) {
-                    let stocks = item_info[item['data_list_key']];
-                    console.log(stocks);
-                    console.log(item);
-
+                    let stocks = item_info[item['data_list_key']] || [];
                     let filter_obj = {};
                     filter_obj[item['column_name']] = stock_ids[item['column_name']];
                     let expected_stock = Models.filter_in_array(stocks,filter_obj);
