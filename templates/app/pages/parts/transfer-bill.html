@@ -166,13 +166,22 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th class="">Quantity</th>
                             {{#ifCond document_type_option '==' 8}}
                             <th class="">Delivered quantity</th>
@@ -190,14 +199,22 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
-                        {{#if ../software_info.item_additional_fields.size}}
+                        {{#if ../software_info.item_additional_fields.size.document_view}}
                         <td>{{size}}</td>
                         {{/if}}
                         {{#if ../manufacture_switch}}
                         <td>{{inventory_type}} </td>
                         {{/if}}
 
+                        {{#if ../software_info.item_additional_fields.brand.document_view}}
                         <td>{{brand}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                        <td>{{model_number}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>{{quantity}} {{unit_name}}</td>
                         <td>{{delivered_quantity}} {{default_unit_name}}</td>
 
@@ -541,7 +558,7 @@
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
@@ -549,7 +566,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>

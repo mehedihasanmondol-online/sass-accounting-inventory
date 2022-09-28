@@ -619,69 +619,72 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
 
     if (switches['size'] && switches['inventory_type']){
 
-        let i = 0;
-        for (let size_stock of size_stocks) {
-            for (let inventory_type_stock of inventory_type_stocks) {
+        if (additional_instances['size'] && additional_instances['inventory_type']) {
+            let i = 0;
+            for (let size_stock of size_stocks) {
+                for (let inventory_type_stock of inventory_type_stocks) {
 
-                size_stock.label = size_stock.size;
-                size_stock.value = size_stock.branch_item_size_id;
-                
-                inventory_type_stock.label = inventory_type_stock.inventory_type;
-                inventory_type_stock.value = inventory_type_stock.branch_item_inventory_type_id;
-                
-                let combined_stock = Models.filter_in_array(additional_stocks['combined'],{
-                    size_id:size_stock.item_size_id,
-                    inventory_type_id:inventory_type_stock.item_inventory_type_id,
+                    size_stock.label = size_stock.size;
+                    size_stock.value = size_stock.branch_item_size_id;
+
+                    inventory_type_stock.label = inventory_type_stock.inventory_type;
+                    inventory_type_stock.value = inventory_type_stock.branch_item_inventory_type_id;
+
+                    let combined_stock = Models.filter_in_array(additional_stocks['combined'],{
+                        size_id:size_stock.item_size_id,
+                        inventory_type_id:inventory_type_stock.item_inventory_type_id,
+                    });
+                    let net_stock = combined_stock.stock || 0;
+
+                    if (!stock_required){
+                        net_stock = 1;
+                    }
+
+                    if (net_stock > 0){
+                        additional_instances['size'].addOption(size_stock);
+                        additional_instances['inventory_type'].addOption(inventory_type_stock);
+
+                        result = 1;
+                        i++;
+                    }
+
+                    if (i === 1 && net_stock > 0){
+                        additional_instances['size'].setValue(size_stock.branch_item_size_id);
+                        additional_instances['inventory_type'].setValue(inventory_type_stock.branch_item_inventory_type_id);
+                    }
+
+
+                }
+            }
+
+            let default_size_id = $(additional_instances['size'].$input).attr("data-default-value");
+            if (default_size_id !== undefined) {
+                additional_instances['size'].setValue(default_size_id);
+            }
+
+            let default_inventory_type_id = $(additional_instances['inventory_type'].$input).attr("data-default-value");
+            if (default_inventory_type_id !== undefined) {
+                additional_instances['inventory_type'].setValue(default_inventory_type_id);
+            }
+            else{
+                let data_type = $(item_instance.$input).attr('data-type');
+                let default_inventory_type = data_type || 'finish_goods';
+
+                let default_option = Models.filter_in_array(Models.get_list_from_selectize(additional_instances['inventory_type']),{
+                    inventory_type:recomended_inventory_types[default_inventory_type]
                 });
-                let net_stock = combined_stock.stock || 0;
 
-                if (!stock_required){
-                    net_stock = 1;
+                if (default_option){
+                    additional_instances['inventory_type'].setValue(default_option.branch_item_inventory_type_id);
+
                 }
-
-                if (net_stock > 0){
-                    additional_instances['size'].addOption(size_stock);
-                    additional_instances['inventory_type'].addOption(inventory_type_stock);
-
-                    result = 1;
-                    i++;
-                }
-
-                if (i === 1 && net_stock > 0){
-                    additional_instances['size'].setValue(size_stock.branch_item_size_id);
-                    additional_instances['inventory_type'].setValue(inventory_type_stock.branch_item_inventory_type_id);
-                }
-
-
             }
         }
 
-        let default_size_id = $(additional_instances['size'].$input).attr("data-default-value");
-        if (default_size_id !== undefined) {
-            additional_instances['size'].setValue(default_size_id);
-        }
-
-        let default_inventory_type_id = $(additional_instances['inventory_type'].$input).attr("data-default-value");
-        if (default_inventory_type_id !== undefined) {
-            additional_instances['inventory_type'].setValue(default_inventory_type_id);
-        }
-        else{
-            let data_type = $(item_instance.$input).attr('data-type');
-            let default_inventory_type = data_type || 'finish_goods';
-
-            let default_option = Models.filter_in_array(Models.get_list_from_selectize(additional_instances['inventory_type']),{
-                inventory_type:recomended_inventory_types[default_inventory_type]
-            });
-
-            if (default_option){
-                additional_instances['inventory_type'].setValue(default_option.branch_item_inventory_type_id);
-
-            }
-        }
 
 
     }
-    else if (switches['size']){
+    else if (switches['size'] && additional_instances['size']){
         let i = 0;
         for (let size_stock of size_stocks) {
             size_stock.label = size_stock.size;
@@ -711,7 +714,7 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
         }
         
     }
-    else if (switches['inventory_type']){
+    else if (switches['inventory_type'] && additional_instances['inventory_type']){
         let i = 0;
 
         for (let inventory_type_stock of inventory_type_stocks) {
