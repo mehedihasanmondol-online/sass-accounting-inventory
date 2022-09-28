@@ -79,7 +79,7 @@ class PurchaseDraftEdit
             
         ];
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }

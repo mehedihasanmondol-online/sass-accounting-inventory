@@ -114,7 +114,7 @@ class Item
             $this->part_number = join(",", $part_names);
         }
 
-        if ($this->item_additional_fields['size']) {
+        if ($this->item_additional_fields['size']['active']) {
 
             $item_sizes = (new ItemSize($this->assistant->crud->connection))->get_item_sizes($this->item_id);
             $size_names = array();
@@ -663,7 +663,7 @@ class Item
         }
 
         $items_sizes = array();
-        if ($this->item_additional_fields['size']) {
+        if ($this->item_additional_fields['size']['active']) {
             $size_instance = new ItemSize($this->assistant->crud->connection);
             $items_sizes = $size_instance->get_multiple_item_sizes($search_item_ids);
         }
@@ -674,7 +674,7 @@ class Item
             $items_inventory_types = $inventory_type_instance->get_multiple_item_inventory_types($search_item_ids);
         }
 
-        if ($this->item_additional_fields['size']) {
+        if ($this->item_additional_fields['size']['active']) {
             foreach ($search_item_ids as $index => $item_id) {
                 $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
                     "item_id" => $item_id
@@ -1040,7 +1040,7 @@ class Item
                 //save branch item
                 $this->add_to_branch();
 
-                if ($this->item_additional_fields['size']) {
+                if ($this->item_additional_fields['size']['active']) {
                     //save size
                     $this->save_item_size();
                     //save branch item size
@@ -1053,7 +1053,7 @@ class Item
                     $this->assign_branch_item_inventory_type();
                 }
 
-                if ($this->manufacture and $this->item_additional_fields['size']){
+                if ($this->manufacture and $this->item_additional_fields['size']['active']){
                     $this->assign_combined_additional_stock();
                 }
 
@@ -1150,7 +1150,7 @@ class Item
                 // assign branch item
                 $this->assign_to_branch();
 
-                if ($this->item_additional_fields['size']) {
+                if ($this->item_additional_fields['size']['active']) {
                     //save size
                     $this->save_item_size();
                     //save branch item size
@@ -1165,7 +1165,7 @@ class Item
                     $this->assign_branch_item_inventory_type();
                 }
 
-                if ($this->manufacture and $this->item_additional_fields['size']){
+                if ($this->manufacture and $this->item_additional_fields['size']['active']){
                     $this->assign_combined_additional_stock();
                 }
 

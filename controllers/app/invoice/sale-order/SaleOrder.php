@@ -491,7 +491,7 @@ class SaleOrder
             ));
         }
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
@@ -549,7 +549,7 @@ class SaleOrder
 
         $branch_item_sizes = array();
 
-        if ($this->settings->item_additional_fields['size']) {
+        if ($this->settings->item_additional_fields['size']['active']) {
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
         }
         
@@ -559,7 +559,7 @@ class SaleOrder
         }
 
         $combined_stocks = array();
-        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
         }
 

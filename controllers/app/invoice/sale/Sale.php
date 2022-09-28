@@ -789,7 +789,7 @@ class Sale
             ));
         }
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
@@ -847,7 +847,7 @@ class Sale
 
         $branch_item_sizes = array();
 
-        if ($this->settings->item_additional_fields['size']) {
+        if ($this->settings->item_additional_fields['size']['active']) {
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_branch_item_size_details($item_sizes);
         }
         
@@ -857,7 +857,7 @@ class Sale
         }
 
         $combined_stocks = array();
-        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
         }
 
@@ -1150,12 +1150,12 @@ class Sale
         foreach ($this->items as $item){
             $advance_sources = array();
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }

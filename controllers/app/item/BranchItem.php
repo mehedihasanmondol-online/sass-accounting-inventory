@@ -203,7 +203,7 @@ class BranchItem
             $branch_item_ids[] = $item['branch_item_id'];
         }
         $items_sizes = array();
-        if ($setting_instance->item_additional_fields['size']) {
+        if ($setting_instance->item_additional_fields['size']['active']) {
             $size_instance = new BranchItemSize($this->assistant->crud->connection);
             $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
         }
@@ -215,7 +215,7 @@ class BranchItem
         }
 
         $items_combined_stocks = array();
-        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']['active']) {
             $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
             $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($branch_item_ids);
         }
@@ -242,11 +242,11 @@ class BranchItem
 
     public function get_export_branch_items($branch_id){
 
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture) {
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture) {
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeAndInventoryTypeExportView());
 
         }
-        elseif ($this->settings->item_additional_fields['size']) {
+        elseif ($this->settings->item_additional_fields['size']['active']) {
             $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSizeExportView());
         }
 
@@ -273,7 +273,7 @@ class BranchItem
         
         where branch_items.branch_id = :branch_id and branch_items.active = :assign and items.active = :active ";
 
-        if ($this->manufacture and $this->settings->item_additional_fields['size']){
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']){
             $sql .= " and item_inventory_types.active = '1' and item_sizes.active = '1' 
              group by branch_item_inventory_types.branch_item_inventory_type_id,branch_item_sizes.branch_item_size_id ";
         }
@@ -282,7 +282,7 @@ class BranchItem
              group by branch_item_inventory_types.branch_item_inventory_type_id ";
         }
 
-        elseif ($this->settings->item_additional_fields['size']){
+        elseif ($this->settings->item_additional_fields['size']['active']){
             $sql .= " and item_sizes.active = '1' 
              group by branch_item_sizes.branch_item_size_id ";
         }
@@ -420,7 +420,7 @@ class BranchItem
         }
 
         $items_sizes = array();
-        if ($setting_instance->item_additional_fields['size']) {
+        if ($setting_instance->item_additional_fields['size']['active']) {
             $size_instance = new BranchItemSize($this->assistant->crud->connection);
             $items_sizes = $size_instance->get_multiple_branch_item_sizes($branch_item_ids);
         }
@@ -432,7 +432,7 @@ class BranchItem
         }
 
         $items_combined_stocks = array();
-        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']['active']) {
             $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
             $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($branch_item_ids);
         }
@@ -852,7 +852,7 @@ class BranchItem
         ];
         $rules = array_merge($rules,$update_rules);
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
         }
         if (!$this->manufacture){
@@ -891,7 +891,7 @@ class BranchItem
         $this->item_name = $item_instance->name;
 
 
-        if ($this->settings->item_additional_fields['size']){
+        if ($this->settings->item_additional_fields['size']['active']){
             $branch_item_size_instance = new BranchItemSize($this->assistant->crud->connection);
             $branch_item_size_instance->update_properties($this->item_id,$this->branch_id,$this->size_id);
             $this->branch_item_size_id = $branch_item_size_instance->branch_item_size_id;
@@ -912,7 +912,7 @@ class BranchItem
             }
         }
 
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture) {
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture) {
             $combined_additional_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
             $combined_additional_stock_instance->update_properties($this->item_id,$this->branch_id, $this->size_id, $this->inventory_type_id);
             $this->combined_stock_id = $combined_additional_stock_instance->combined_stock_id;
@@ -950,12 +950,12 @@ class BranchItem
         $description = "Stock increment ".$this->item_name;
         $advance_sources = array();
 
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
             $advance_sources[] = $this->combined_stock_id;
             $description .= ' - '.$this->item_size_name;
             $description .= " - ".$this->item_inventory_type_name;
         }
-        elseif ($this->settings->item_additional_fields['size']){
+        elseif ($this->settings->item_additional_fields['size']['active']){
             $advance_sources[] = $this->branch_item_size_id;
             $description .= ' - '.$this->item_size_name;
         }
@@ -973,17 +973,17 @@ class BranchItem
     public function generate_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size'] ?? 0;
+        $item_size_field_switch = $setting_instance->item_additional_fields['size']['active'] ?? 0;
 
         /// stock
         $description = "Stock increment ".$this->item_name;
         $advance_sources = array();
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
             $advance_sources[] = $this->combined_stock_id;
             $description .= ' - '.$this->item_size_name;
             $description .= " - ".$this->item_inventory_type_name;
         }
-        elseif ($this->settings->item_additional_fields['size']){
+        elseif ($this->settings->item_additional_fields['size']['active']){
             $advance_sources[] = $this->branch_item_size_id;
             $description .= ' - '.$this->item_size_name;
         }

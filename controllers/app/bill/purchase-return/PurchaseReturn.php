@@ -412,12 +412,12 @@ class PurchaseReturn
 
             //item amount account entry
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }
@@ -452,12 +452,12 @@ class PurchaseReturn
             $advance_sources = array();
             /// stock item account entry
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }

@@ -381,12 +381,12 @@ class Receive
                 $advance_sources = array();
                 // item account entry
                 $description = $item['name'];
-                if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                     $advance_sources[] = $item['transfer_combined_stock_id'];
                     $description .= ' - '.$item['size'];
                     $description .= " - ".$item['inventory_type'];
                 }
-                elseif ($this->settings->item_additional_fields['size']){
+                elseif ($this->settings->item_additional_fields['size']['active']){
                     $advance_sources[] = $item['transfer_branch_item_size_id'];
                     $description .= ' - '.$item['size'];
                 }
@@ -411,12 +411,12 @@ class Receive
             $advance_sources = array();
             // item account entry
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }
@@ -444,12 +444,12 @@ class Receive
                 $advance_sources = array();
                 // item stock account entry
                 $description = $item['name'];
-                if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+                if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                     $advance_sources[] = $item['transfer_combined_stock_id'];
                     $description .= ' - '.$item['size'];
                     $description .= " - ".$item['inventory_type'];
                 }
-                elseif ($this->settings->item_additional_fields['size']){
+                elseif ($this->settings->item_additional_fields['size']['active']){
                     $advance_sources[] = $item['transfer_branch_item_size_id'];
                     $description .= ' - '.$item['size'];
                 }
@@ -475,12 +475,12 @@ class Receive
             $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }

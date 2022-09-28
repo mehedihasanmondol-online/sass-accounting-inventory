@@ -320,7 +320,7 @@ class SaleChange
             
 
         ];
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['change_in_item_size']);
             unset($rules['change_in_item_size.*']);
             unset($rules['change_out_item_size']);
@@ -387,7 +387,7 @@ class SaleChange
         $this->branch_items = $branch_item_instance->get_stocks(array_unique(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids)));
 
         $branch_item_sizes = array();
-        if ($setting_instance->item_additional_fields['size']){
+        if ($setting_instance->item_additional_fields['size']['active']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids));
         }
         $branch_item_inventory_types = array();
@@ -396,7 +396,7 @@ class SaleChange
         }
 
         $combined_stocks = array();
-        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks(array_merge($this->change_in_branch_item_ids,$this->change_out_branch_item_ids));
         }
 
@@ -699,12 +699,12 @@ class SaleChange
             $change_in_advance_sources = array();
             $change_in_description = $item['change_in_name'];
 
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_in_advance_sources[] = $item['change_in_combined_stock_id'];
                 $change_in_description .= ' - '.$item['change_in_size'];
                 $change_in_description .= " - ".$item['change_in_inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_in_advance_sources[] = $item['change_in_branch_item_size_id'];
                 $change_in_description .= ' - '.$item['change_in_size'];
             }
@@ -716,12 +716,12 @@ class SaleChange
             
             $change_out_advance_sources = array();
             $change_out_description = $item['change_out_name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_out_advance_sources[] = $item['change_out_combined_stock_id'];
                 $change_out_description .= ' - '.$item['change_out_size'];
                 $change_out_description .= " - ".$item['change_out_inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_out_advance_sources[] = $item['change_out_branch_item_size_id'];
                 $change_out_description .= ' - '.$item['change_out_size'];
             }
@@ -769,12 +769,12 @@ class SaleChange
             $change_in_advance_sources = array();
             $change_in_description = $item['change_in_name'];
 
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_in_advance_sources[] = $item['change_in_combined_stock_id'];
                 $change_in_description .= ' - '.$item['change_in_size'];
                 $change_in_description .= " - ".$item['change_in_inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_in_advance_sources[] = $item['change_in_branch_item_size_id'];
                 $change_in_description .= ' - '.$item['change_in_size'];
             }
@@ -786,12 +786,12 @@ class SaleChange
 
             $change_out_advance_sources = array();
             $change_out_description = $item['change_out_name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $change_out_advance_sources[] = $item['change_out_combined_stock_id'];
                 $change_out_description .= ' - '.$item['change_out_size'];
                 $change_out_description .= " - ".$item['change_out_inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $change_out_advance_sources[] = $item['change_out_branch_item_size_id'];
                 $change_out_description .= ' - '.$item['change_out_size'];
             }

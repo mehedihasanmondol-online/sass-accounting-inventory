@@ -208,7 +208,7 @@ class SaleCustomization
         $stock_type_instance = new ItemStockType();
 
         $branch_item_sizes = array();
-        if ($setting_instance->item_additional_fields['size']){
+        if ($setting_instance->item_additional_fields['size']['active']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
         
@@ -218,7 +218,7 @@ class SaleCustomization
         }
 
         $combined_stocks = array();
-        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']['active']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
         }
 

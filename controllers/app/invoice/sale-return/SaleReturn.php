@@ -284,7 +284,7 @@ class SaleReturn
 
         ];
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
@@ -385,7 +385,7 @@ class SaleReturn
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
 
         $branch_item_sizes = array();
-        if ($setting_instance->item_additional_fields['size']){
+        if ($setting_instance->item_additional_fields['size']['active']){
             $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
         }
 
@@ -395,7 +395,7 @@ class SaleReturn
         }
 
         $combined_stocks = array();
-        if ($this->manufacture and $this->settings->item_additional_fields['size']) {
+        if ($this->manufacture and $this->settings->item_additional_fields['size']['active']) {
             $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
         }
 
@@ -562,12 +562,12 @@ class SaleReturn
             $sale_connector_ids = $this->sale_connector_data[$item['sale_document_id']];
             $advance_sources = array();
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }
@@ -601,12 +601,12 @@ class SaleReturn
 
             $advance_sources = array();
             $description = $item['name'];
-            if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+            if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($this->settings->item_additional_fields['size']){
+            elseif ($this->settings->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }

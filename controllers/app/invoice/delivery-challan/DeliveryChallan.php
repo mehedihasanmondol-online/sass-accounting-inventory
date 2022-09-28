@@ -359,12 +359,12 @@ class DeliveryChallan
             $advance_sources = array();
             // item stock account entry
             $description = $item['name'];
-            if ($setting_instance->item_additional_fields['size'] and $this->manufacture){
+            if ($setting_instance->item_additional_fields['size']['active'] and $this->manufacture){
                 $advance_sources[] = $item['combined_stock_id'];
                 $description .= ' - '.$item['size'];
                 $description .= " - ".$item['inventory_type'];
             }
-            elseif ($setting_instance->item_additional_fields['size']){
+            elseif ($setting_instance->item_additional_fields['size']['active']){
                 $advance_sources[] = $item['branch_item_size_id'];
                 $description .= ' - '.$item['size'];
             }

@@ -190,7 +190,7 @@ class ManufactureTemplate
             
         ];
 
-        if (!$this->settings->item_additional_fields['size']){
+        if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['raw_material_item_size']);
             unset($rules['raw_material_item_size.*']);
             unset($rules['finish_goods_item_size']);
