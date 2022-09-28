@@ -13,20 +13,20 @@
                                             <input class="md-input item-name-field" type="text" name="item_name" required  value="">
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row ((item_additional_fields.size | if : 'uk-hidden'))">
+                                        <div class="uk-width-large-1-1 parsley-row ((item_additional_fields.size.active | if : 'uk-hidden'))">
                                             <label>Unit</label>
                                             <input class="md-input" type="text" name="item_unit" required value="Pcs">
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.model_number">
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.model_number.active">
                                             <label>Model number</label>
                                             <input class="md-input" type="text" name="model_number" value="">
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.style">
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.style.active">
                                             <label>Style</label>
                                             <input class="md-input" type="text" name="style" value="">
                                         </div>
 
-                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.size.active">
                                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                                                 <select name="sizes[]" multiple>
                                                     <option value="">Size</option>
@@ -86,7 +86,7 @@
                                         </div>
 
 
-                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.rack">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.rack.active">
                                             <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
                                                 <select name="rack_id[]" multiple>
                                                     <option value="">Rack</option>
@@ -97,7 +97,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.parts_number">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.parts_number.active">
                                             <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
                                                 <select name="part_number_id[]" multiple>
                                                     <option value="">Parts No</option>
@@ -108,7 +108,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-1 parsley-row">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.group.active">
                                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                                                 <select name="group_id">
                                                     <option value="">Select group</option>
@@ -123,7 +123,7 @@
 
 
 
-                                        <div class="uk-width-medium-1-1 parsley-row">
+                                        <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.brand.active">
                                             <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                                                 <select name="brand">
                                                     <option value="">Select brand name</option>
@@ -134,7 +134,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="uk-width-medium-1-1 parsley-row">
+                                        <div class="uk-width-medium-1-1 parsley-row"  ng-if="item_additional_fields.category.active">
                                             <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
                                                 <select name="category_id">
                                                     <option value="">Select category</option>
@@ -146,11 +146,11 @@
                                             </div>
                                         </div>
 
-                                        <div class="uk-width-large-1-1 parsley-row">
+                                        <div class="uk-width-large-1-1 parsley-row"  ng-if="item_additional_fields.code.active">
                                             <label>Item code</label>
                                             <input class="md-input " type="text" name="code"  value="" required>
                                         </div>
-                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.country_of_origin">
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.country_of_origin.active">
                                             <label>Country of origin</label>
                                             <input class="md-input" type="text" name="country_of_origin" value="">
                                         </div>

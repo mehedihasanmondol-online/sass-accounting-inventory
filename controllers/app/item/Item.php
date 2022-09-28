@@ -410,15 +410,25 @@ class Item
 
         $data_table = new DataTable("items");
         try{
-            $data_table->column_update("brand","brand_tag.tag");
-            if ($this->item_additional_fields['rack'] and $data_table->is_column_exist('rack')){
+            if ($this->item_additional_fields['brand']['active'] and $data_table->is_column_exist('brand')){
+                $data_table->column_update("brand","brand_tag.tag");
+            }
+            if ($this->item_additional_fields['category']['active'] and $data_table->is_column_exist('category')){
+                $data_table->column_update("category","category_tag.tag");
+            }
+            if ($this->item_additional_fields['group']['active'] and $data_table->is_column_exist('group_name')){
+                $data_table->column_update("group_name","group_tag.tag");
+            }
+            
+
+            if ($this->item_additional_fields['rack']['active'] and $data_table->is_column_exist('rack')){
                 $data_table->column_update("rack","rack_tag.tag");
             }
-            if ($this->item_additional_fields['parts_number'] and $data_table->is_column_exist('parts_number')) {
+            if ($this->item_additional_fields['parts_number']['active'] and $data_table->is_column_exist('parts_number')) {
                 $data_table->column_update("parts_number", "part_number_tag.tag");
             }
             
-            if ($this->item_additional_fields['size'] and $data_table->is_column_exist('size')) {
+            if ($this->item_additional_fields['size']['active'] and $data_table->is_column_exist('size')) {
                 $data_table->column_update("size", "size_tag.tag");
             }
             
@@ -426,6 +436,7 @@ class Item
 
         }catch (Exception $exception){
             $debugger->add_error($exception->getMessage());
+
         }
 
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableView());
@@ -433,19 +444,28 @@ class Item
             $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableEnrolmentView());
         }
 
+        $join = "";
+
+        $join .= "
+            left join item_racks on item_racks.item_id = items.item_id 
+            left join tags as rack_tag on rack_tag.id = item_racks.rack_id 
+            ";
+        $join .= "
+            left join item_part_numbers on item_part_numbers.item_id = items.item_id 
+            left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
+            ";
+        $join .= "
+            left join item_sizes on item_sizes.item_id = items.item_id 
+            left join tags as size_tag on size_tag.id = item_sizes.size_id 
+            ";
+
         $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.category_id 
         
-        left join item_racks on item_racks.item_id = items.item_id 
-        left join tags as rack_tag on rack_tag.id = item_racks.rack_id 
-        
-        left join item_part_numbers on item_part_numbers.item_id = items.item_id 
-        left join tags as part_number_tag on part_number_tag.id = item_part_numbers.part_number_id 
-        
-        left join item_sizes on item_sizes.item_id = items.item_id 
-        left join tags as size_tag on size_tag.id = item_sizes.size_id 
-        
-        
+        $join
         ";
+
         if ($enrolment_data){
             $sql .= " left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id ='".$this->assistant->client->logged_branch_id()."' ";
         }
@@ -453,6 +473,7 @@ class Item
         if ($data_table->like_sql){
             $sql .= " and $data_table->like_sql";
         }
+
         $sql .= " group by items.item_id $data_table->order_sql ";
         $data = array(
             ":delete" => 2,
@@ -468,23 +489,23 @@ class Item
         $racks = array();
         $part_numbers = array();
         $sizes = array();
-        if ($this->item_additional_fields['rack']){
+        if ($this->item_additional_fields['rack']['active']){
             $racks = (new Rack($this->assistant->crud->connection))->get_multiple_item_racks($item_ids);
         }
-        if ($this->item_additional_fields['parts_number']){
+        if ($this->item_additional_fields['parts_number']['active']){
             $part_numbers = (new PartNumber($this->assistant->crud->connection))->get_multiple_item_part_numbers($item_ids);
         }
-        if ($this->item_additional_fields['size']){
+        if ($this->item_additional_fields['size']['active']){
             $sizes = (new ItemSize($this->assistant->crud->connection))->get_multiple_item_sizes($item_ids);
         }
 
 
-        if ($this->item_additional_fields['rack'] or $this->item_additional_fields['size'] or $this->item_additional_fields['parts_number'] ){
+        if ($this->item_additional_fields['rack']['active'] or $this->item_additional_fields['size']['active'] or $this->item_additional_fields['parts_number']['active'] ){
 
 
             foreach ($debugger->data['data'] as $index => $item){
 
-                if ($this->item_additional_fields['rack']) {
+                if ($this->item_additional_fields['rack']['active']) {
                     $rack_names = array();
                     $filter = $array_instance->query_in_array($racks, array(
                         "item_id" => $item['item_id']
@@ -499,7 +520,7 @@ class Item
                     $debugger->data['data'][$index]['rack'] = $rack;
                 }
 
-                if ($this->item_additional_fields['parts_number']) {
+                if ($this->item_additional_fields['parts_number']['active']) {
                     $part_number_names = array();
                     $filter = $array_instance->query_in_array($part_numbers, array(
                         "item_id" => $item['item_id']
@@ -514,7 +535,7 @@ class Item
                     $debugger->data['data'][$index]['parts_number'] = $part_number;
                 }
                 
-                if ($this->item_additional_fields['size']) {
+                if ($this->item_additional_fields['size']['active']) {
                     $size_names = array();
                     $filter = $array_instance->query_in_array($sizes, array(
                         "item_id" => $item['item_id']
@@ -959,19 +980,26 @@ class Item
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-
-            if ($this->is_barcode_exist()){
-                $debugger_instance->add_message("Barcode exist");
-            }
-            if ($this->is_style_exist()){
-                $debugger_instance->add_message("Style exist");
+            if ($this->item_additional_fields['barcode']['unique']){
+                if ($this->is_barcode_exist()){
+                    $debugger_instance->add_message("Barcode exist");
+                }
             }
 
-            if ($this->is_code_exist()){
-                $debugger_instance->add_message("Item Code exist");
+            if ($this->item_additional_fields['style']['unique']) {
+                if ($this->is_style_exist()) {
+                    $debugger_instance->add_message("Style exist");
+                }
             }
-            if ($this->is_model_number_exist()){
-                $debugger_instance->add_message("Model number exist");
+            if ($this->item_additional_fields['code']['unique']) {
+                if ($this->is_code_exist()) {
+                    $debugger_instance->add_message("Item Code exist");
+                }
+            }
+            if ($this->item_additional_fields['model_number']['unique']) {
+                if ($this->is_model_number_exist()) {
+                    $debugger_instance->add_message("Model number exist");
+                }
             }
             $image_upload = $this->save_images();
             if (!$image_upload->status){
@@ -1068,17 +1096,25 @@ class Item
             /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
             $this->form_data_collection();
 
-            if ($this->is_barcode_exist()){
-                $debugger_instance->add_message("Barcode exist");
+            if ($this->item_additional_fields['barcode']['unique']) {
+                if ($this->is_barcode_exist()) {
+                    $debugger_instance->add_message("Barcode exist");
+                }
             }
-            if ($this->is_code_exist()){
-                $debugger_instance->add_message("Item Code exist");
+            if ($this->item_additional_fields['code']['unique']) {
+                if ($this->is_code_exist()) {
+                    $debugger_instance->add_message("Item Code exist");
+                }
             }
-            if ($this->is_model_number_exist()){
-                $debugger_instance->add_message("Model number exist");
+            if ($this->item_additional_fields['model_number']['unique']) {
+                if ($this->is_model_number_exist()) {
+                    $debugger_instance->add_message("Model number exist");
+                }
             }
-            if ($this->is_style_exist()){
-                $debugger_instance->add_message("Style exist");
+            if ($this->item_additional_fields['style']['unique']) {
+                if ($this->is_style_exist()) {
+                    $debugger_instance->add_message("Style exist");
+                }
             }
 
             $image_upload = $this->save_images();
@@ -1409,6 +1445,8 @@ class Item
             'notification_amount' => 'numeric|positive_number',
             'purchase_price' => 'numeric|positive_number',
             'offer_price' => 'numeric|positive_number',
+
+
             'group_id' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
@@ -1421,25 +1459,28 @@ class Item
         if (isset($_REQUEST['from_document'])){
             unset($rules['group_id']);
         }
-        if (!$this->item_additional_fields['rack']) {
+        if (!$this->item_additional_fields['rack']['required']) {
             unset($rules['rack_id']);
         }
-        if (!$this->item_additional_fields['model_number']) {
+        if (!$this->item_additional_fields['model_number']['required']) {
             unset($rules['model_number']);
         }
-        if (!$this->item_additional_fields['size']) {
+        if (!$this->item_additional_fields['size']['required']) {
             unset($rules['sizes']);
         }
-        if (!$this->item_additional_fields['style']) {
+        if (!$this->item_additional_fields['style']['required']) {
             unset($rules['style']);
+        }
+        if (!$this->item_additional_fields['group']['required']) {
+            unset($rules['group_id']);
+        }
+        if (!$this->item_additional_fields['brand']['required']) {
+            unset($rules['brand']);
         }
 
         if (!$this->manufacture) {
             unset($rules['inventory_types']);
         }
-
-
-
 
 
         $validation = $validation_instance->validate($rules,array(
@@ -1515,6 +1556,7 @@ class Item
         return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
 
     }
+
     public function is_barcode_exist(){
         if (!$this->barcode){
             return false;

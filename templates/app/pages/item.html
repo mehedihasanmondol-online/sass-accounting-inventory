@@ -22,20 +22,20 @@
                                                         <span class="uk-text-small uk-text-muted">((item.default_unit_name)) </span>
                                                     </div>
                                                 </li>
-                                                <li ng-if="item_additional_fields.model_number">
+                                                <li ng-if="item_additional_fields.model_number.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Model number</span>
                                                         <span class="uk-text-small uk-text-muted">((item.model_number)) </span>
                                                     </div>
                                                 </li>
-                                                <li ng-if="item_additional_fields.style">
+                                                <li ng-if="item_additional_fields.style.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Style</span>
                                                         <span class="uk-text-small uk-text-muted">((item.style)) </span>
                                                     </div>
                                                 </li>
 
-                                                <li ng-if="item_additional_fields.size">
+                                                <li ng-if="item_additional_fields.size.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Sizes</span>
                                                         <span class="uk-text-small uk-text-muted">((item.size)) </span>
@@ -72,32 +72,32 @@
                                                 </li>
 
 
-                                                <li ng-if="item_additional_fields.rack">
+                                                <li ng-if="item_additional_fields.rack.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Rack</span>
                                                         <span class="uk-text-small uk-text-muted">((item.rack)) </span>
                                                     </div>
                                                 </li>
-                                                <li ng-if="item_additional_fields.parts_number">
+                                                <li ng-if="item_additional_fields.parts_number.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Part No</span>
                                                         <span class="uk-text-small uk-text-muted">((item.part_number)) </span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li ng-if="item_additional_fields.group.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Group</span>
                                                         <span class="uk-text-small uk-text-muted">((item.group_name)) </span>
                                                     </div>
                                                 </li>
 
-                                                <li>
+                                                <li ng-if="item_additional_fields.category.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Category</span>
                                                         <span class="uk-text-small uk-text-muted">((item.category))</span>
                                                     </div>
                                                 </li>
-                                                <li>
+                                                <li ng-if="item_additional_fields.brand.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Brand</span>
                                                         <span class="uk-text-small uk-text-muted">((item.brand)) </span>
@@ -105,21 +105,18 @@
                                                 </li>
 
 
-                                                <li>
+                                                <li ng-if="item_additional_fields.code.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Item code</span>
                                                         <span class="uk-text-small uk-text-muted">((item.code)) </span>
                                                     </div>
                                                 </li>
-                                                <li ng-if="item_additional_fields.country_of_origin">
+                                                <li ng-if="item_additional_fields.country_of_origin.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Country of origin</span>
                                                         <span class="uk-text-small uk-text-muted">((item.country_of_origin)) </span>
                                                     </div>
                                                 </li>
-
-
-
 
                                             </ul>
                                         </div>
@@ -142,7 +139,9 @@
                                     </div>
 
 
-                                    <div ng-if="item.barcode !== ''">
+
+                                    <div class="uk-margin-top" ng-if="item.barcode !== '' && item_additional_fields.barcode.active">
+                                        <hr class="md-hr uk-grid-divider">
                                         <h3 class="heading_a uk-margin-bottom">Barcode</h3>
                                         <img class="barcode-img" ng-src="data:image/png;base64,((item.barcode_blob))" alt="((item.name)) barcode">
                                         <span class="uk-display-block">((item.barcode))</span>

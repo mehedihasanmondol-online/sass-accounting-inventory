@@ -19,11 +19,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                 name:"Add item",
                 label:"branch-items"
             },
-            // {
-            //     link:"add-bank-cash",
-            //     name:"Add bank cash",
-            //     label:"bank-cashes"
-            // },
+
             {
                 link:"add-customer",
                 name:"Add customer",
@@ -135,30 +131,40 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item name"
                                 },
                                 {
-                                    label:"rack",
-                                    name:"Rack"
-                                },
-
-                                {
-                                    label:"brand",
-                                    name:"Brand name"
-                                },
-                                {
-                                    label:"parts_number",
-                                    name:"Parts No"
-                                },
-                                {
                                     label:"model_number",
                                     name:"Model number"
-                                },
-                                {
-                                    label:"style",
-                                    name:"Style"
                                 },
                                 {
                                     label:"size",
                                     name:"Size"
                                 },
+                                {
+                                    label:"brand",
+                                    name:"Brand"
+                                },
+                                {
+                                    label:"group_name",
+                                    name:"Group"
+                                },
+                                {
+                                    label:"category",
+                                    name:"Category"
+                                },
+                                {
+                                    label:"rack",
+                                    name:"Rack"
+                                },
+
+                                {
+                                    label:"parts_number",
+                                    name:"Parts No"
+                                },
+
+                                {
+                                    label:"style",
+                                    name:"Style"
+                                },
+
 
                                 {
                                     label:"time",
@@ -173,38 +179,59 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
 
                             let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
-                            if (!item_additional_fields.model_number){
+                            if (!item_additional_fields.model_number.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','model_number');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
-                            if (!item_additional_fields.style){
+                            if (!item_additional_fields.style.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','style');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
 
-                            if (!item_additional_fields.rack){
+                            if (!item_additional_fields.rack.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','rack');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
-                            if (!item_additional_fields.parts_number){
+                            if (!item_additional_fields.parts_number.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','parts_number');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
 
-                            if (!item_additional_fields.size){
+                            if (!item_additional_fields.size.active){
                                 let index_number = Models.index_number($scope.table_columns_format,'label','size');
                                 if (index_number !== -1){
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.group.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','group_name');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.brand.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','brand');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.category.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','category');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
+
+
 
 
 

@@ -104,14 +104,25 @@ class Setting
 
         /// task for backdated setting
         //service
-        $service_index = (new ArrayAction())->index_number_in_array($find,"type","software_service");
-        if (strlen($service_index)){
-            if ($find[$service_index]['time'] < '2022-08-24 00:00:01'){
-                unset($find[$service_index]);
+        $task_index = (new ArrayAction())->index_number_in_array($find,"type","software_service");
+        if (strlen($task_index)){
+            if ($find[$task_index]['time'] < '2022-08-24 00:00:01'){
+                unset($find[$task_index]);
                 $find = array_values($find);
             }
 
         }
+
+        //item additional fields
+        $task_index = (new ArrayAction())->index_number_in_array($find,"type","software_item_additional_fields");
+        if (strlen($task_index)){
+            if ($find[$task_index]['time'] < '2022-09-28 00:00:01'){
+                unset($find[$task_index]);
+                $find = array_values($find);
+            }
+
+        }
+
 
 
 
@@ -136,12 +147,64 @@ class Setting
 
     function update_item_additional_fields_property(){
         $this->item_additional_fields = array(
-            "model_number" => 1,
-            "size" => 1,
-            "style" => 1,
-            "rack" => 1,
-            "parts_number" => 1,
-            "country_of_origin" => 1
+            "model_number" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "size" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "style" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "rack" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "parts_number" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "country_of_origin" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "group" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "brand" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "category" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "code" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+            "barcode" => array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            ),
+
+
+
         );
         $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this);
 
@@ -465,7 +528,7 @@ class Setting
     public function stock_additional_filed_switch($item_additional_fields_setting_data,$stock_type_data){
         $result = false;
         foreach ($stock_type_data as $item){
-            if (($item_additional_fields_setting_data[$item['additional_field_key']] ?? '')){
+            if (($item_additional_fields_setting_data[$item['additional_field_key']]['active'] ?? '')){
                 $result = true;
                 break;
             }
@@ -490,7 +553,7 @@ class Setting
         $stock_type_data = (new ItemStockType())->types;
         $total_active = 0;
         foreach ($stock_type_data as $stock_type){
-            if (($this->item_additional_fields[$stock_type['additional_field_key']] ?? '')){
+            if (($this->item_additional_fields[$stock_type['additional_field_key']]['active'] ?? '')){
                 $total_active++;
             }
         }
@@ -504,10 +567,18 @@ class Setting
 
     public function set_manufacture_item_additional_field(){
         if ($this->is_manufacture_switch_on()){
-            $this->item_additional_fields['inventory_type'] = 1;
+            $this->item_additional_fields['inventory_type'] = array(
+                "active" => 1,
+                "required" => 0,
+                "unique" => 0,
+            );
         }
         else{
-            $this->item_additional_fields['inventory_type'] = 0;
+            $this->item_additional_fields['inventory_type'] = array(
+                "active" => 0,
+                "required" => 0,
+                "unique" => 0,
+            );
         }
         return true;
     }

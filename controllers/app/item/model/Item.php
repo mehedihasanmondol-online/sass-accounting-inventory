@@ -234,6 +234,8 @@ class ItemSizeAndInventoryTypeStockValueView extends Item{
 class ItemDataTableView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";
+    public $group_name = "group_tag.tag as group_name";
+    public $category = "category_tag.tag as category";
     public $rack = "case when rack_tag.id is null then 'Uncategorized' else rack_tag.tag end as rack";
     public function __construct()
     {
@@ -250,6 +252,7 @@ class ItemDataTableEnrolmentView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";
     public $stock = "branch_items.stock";
+    
     public function __construct()
     {
         $this->item_id = "items.item_id";

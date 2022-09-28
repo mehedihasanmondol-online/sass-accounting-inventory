@@ -11,8 +11,8 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                 }
 
                 Models.request_sender($http,"get","software_info",function (data) {
+                    delete data.item_additional_fields.inventory_type;
                     $scope.software = data;
-                    // console.log(data);
                     $timeout(function () {
                         Models.init_requirement();
                         let overlay = altair_md.card_overlay();
@@ -408,12 +408,16 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                             };
                             for(let key in $scope.software.item_additional_fields){
-                                if (this_form.find("input#"+key).prop("checked")){
-                                    value_data[key] = 1;
+                                value_data[key] = {};
+                                for(let option_key in $scope.software.item_additional_fields[key]){
+                                    if (this_form.find("input#"+key+"_"+option_key).prop("checked")){
+                                        value_data[key][option_key] = 1;
+                                    }
+                                    else{
+                                        value_data[key][option_key] = 0;
+                                    }
                                 }
-                                else{
-                                    value_data[key] = 0;
-                                }
+
                             }
 
                             let data = {
