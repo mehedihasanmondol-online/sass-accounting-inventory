@@ -98,13 +98,22 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th class="">Return Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
@@ -122,15 +131,23 @@
                             </div>
                             {{/ifCond}}
                         </td>
-                        {{#if ../software_info.item_additional_fields.size}}
+                        {{#if ../software_info.item_additional_fields.size.document_view}}
                         <td>{{size}}</td>
                         {{/if}}
                         {{#if ../manufacture_switch}}
                         <td>{{inventory_type}} </td>
                         {{/if}}
+                        {{#if ../software_info.item_additional_fields.brand.document_view}}
                         <td>{{brand}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                        <td>{{model_number}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>{{quantity}}
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             {{else}}
                             {{unit_name}}
                             {{/if}}
