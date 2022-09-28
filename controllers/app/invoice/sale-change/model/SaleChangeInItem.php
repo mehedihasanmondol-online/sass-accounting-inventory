@@ -58,6 +58,8 @@ class SaleChangeInItemDocumentView extends SaleChangeInItem {
     public $brand = "brand_tag.tag as brand";
     public $unit_name = "item_units.unit_name";
     public $name = "items.name";
+    public $model_number = "items.model_number";
+    public $code = "items.code";
     public $item_id = "items.item_id";
     public $default_unit_id = "items.default_unit_id";
     public $bangla_item_name = "items.bangla_item_name";

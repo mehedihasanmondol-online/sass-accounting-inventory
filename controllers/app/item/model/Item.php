@@ -241,6 +241,7 @@ class ItemDataTableView {
     {
         $this->item_id = "items.item_id";
         $this->name = "items.name";
+        $this->code = "items.code";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
         $this->style = "items.style";

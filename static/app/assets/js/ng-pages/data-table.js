@@ -135,6 +135,11 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Model number"
                                 },
                                 {
+                                    label:"code",
+                                    name:"Code"
+                                },
+
+                                {
                                     label:"size",
                                     name:"Size"
                                 },

@@ -160,6 +160,8 @@ class SaleUndelivered
                 $new_item = array(
                     "undelivered_quantity" => $number_instance->amount($item['adjustable_quantity'] - ($item['bonus_quantity'] - $item['delivered_bonus_quantity'])),
                     "name" => $item['name'],
+                    "code" => $item['code'],
+                    "model_number" => $item['model_number'],
                     "bangla_item_name" => $item['bangla_item_name'],
                     "size" => $item['size'],
                     "inventory_type" => $item['inventory_type'],

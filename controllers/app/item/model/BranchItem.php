@@ -244,6 +244,7 @@ class BranchItemSelectizeView {
     public $default_unit_id = "items.default_unit_id";
     public $model_number = "items.model_number";
     public $style = "items.style";
+    public $code = "items.code";
     public $brand = "brand_tag.tag as brand";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
@@ -269,6 +270,7 @@ class BranchItemPosView {
     public $style = "items.style";
     public $brand = "brand_tag.tag as brand";
     public $image = "items.image";
+    public $code = "items.code";
     public $promotion_status = "items.promotion_status";
     public $promotion_category = "items.promotion_category";
     public $promotion_start_time = "items.promotion_start_time";

@@ -313,7 +313,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                     let text_content_list = [];
                     selectize_fields.forEach(function (key) {
                         if (data[key] !== undefined){
-                           text_content_list.push("("+escape(data.model_number)+")");
+                           text_content_list.push("("+escape(data[key])+")");
                         }
                     });
 
@@ -326,7 +326,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                     let text_content_list = [];
                     selectize_fields.forEach(function (key) {
                         if (data[key] !== undefined){
-                            text_content_list.push("("+escape(data.model_number)+")");
+                            text_content_list.push("("+escape(data[key])+")");
                         }
                     });
                     return '<div class="item">' +

@@ -497,7 +497,7 @@ class BranchItem
         combined_additional_stocks.inventory_type_id = branch_item_inventory_types.item_inventory_type_id 
         ";
 
-        if ($this->settings->item_additional_fields['size']){
+        if ($this->settings->item_additional_fields['size']['active']){
             $join_sql .= $size_join_sql;
         }
 
@@ -505,12 +505,12 @@ class BranchItem
             $join_sql .= $inventory_type_join_sql;
         }
 
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
             $join_sql .= $combined_stock_join_sql;
         }
 
 
-        if ($this->settings->item_additional_fields['size'] and $this->manufacture){
+        if ($this->settings->item_additional_fields['size']['active'] and $this->manufacture){
             $join_sql .= "
              
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
@@ -520,7 +520,7 @@ class BranchItem
             ";
         }
 
-        elseif ($this->settings->item_additional_fields['size']){
+        elseif ($this->settings->item_additional_fields['size']['active']){
             $join_sql .= "
             
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
@@ -538,7 +538,7 @@ class BranchItem
        
             ";
         }
-        else if (!$this->settings->item_additional_fields['size'] and !$this->manufacture){
+        else if (!$this->settings->item_additional_fields['size']['active'] and !$this->manufacture){
             $join_sql .= "
             left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
             stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
@@ -641,7 +641,7 @@ class BranchItem
 
         
         $items_sizes = array();
-        if ($setting_instance->item_additional_fields['size']) {
+        if ($setting_instance->item_additional_fields['size']['active']) {
             $size_instance = new BranchItemSize($this->assistant->crud->connection);
             $items_sizes = $size_instance->get_multiple_branch_item_sizes($query_branch_item_ids,1);
         }
@@ -653,7 +653,7 @@ class BranchItem
         }
         
         $items_combined_stocks = array();
-        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']['active']) {
             $combined_stock_instance = new CombinedAdditionalStock($this->assistant->crud->connection);
             $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($query_branch_item_ids);
         }
@@ -707,7 +707,7 @@ class BranchItem
 
         }
 
-        if ($setting_instance->item_additional_fields['size']) {
+        if ($setting_instance->item_additional_fields['size']['active']) {
             foreach ($query_branch_item_ids as $index => $branch_item_id) {
                 $debugger->data[$index]['sizes'] = $array_instance->query_in_array($items_sizes, array(
                     "branch_item_id" => $branch_item_id
@@ -723,7 +723,7 @@ class BranchItem
             }
         }
 
-        if ($this->manufacture and $setting_instance->item_additional_fields['size']) {
+        if ($this->manufacture and $setting_instance->item_additional_fields['size']['active']) {
             foreach ($query_branch_item_ids as $index => $branch_item_id) {
                 $debugger->data[$index]['combined_stocks'] = $array_instance->query_in_array($items_combined_stocks, array(
                     "branch_item_id" => $branch_item_id
@@ -733,7 +733,7 @@ class BranchItem
 
         
 
-        if ($setting_instance->item_additional_fields['parts_number']) {
+        if ($setting_instance->item_additional_fields['parts_number']['active']) {
             $item_ids = array();
             foreach ($debugger->data as $item) {
                 $item_ids[] = $item['item_id'];

@@ -337,14 +337,31 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
-                            <th>Size</th>
-                            {{/if}}
+
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
 
+                            {{#each software_info.item_additional_fields}}
+                                {{#if software_info.item_additional_fields.size.document_view}}
+                                <th>Size</th>
+                                {{/if}}
+                            {{/each}}
+
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
+
+
                             <th class="">Rate</th>
                             {{#ifCond document_type '==' '1'}}
                             <th class="">QTY
@@ -378,11 +395,11 @@
                             <td>
                                 <span class="uk-text-bold">{{name}}</span>
                                 <span class="uk-display-block hidden-print">
-                                    {{#if ../software_info.item_additional_fields.rack}} Rack: {{rack}} {{/if}}
+                                    {{#if ../software_info.item_additional_fields.rack.document_view}} Rack: {{rack}} {{/if}}
                                 </span>
                             </td>
 
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{size}} </td>
                             {{/if}}
                             {{#if ../manufacture_switch}}
@@ -390,7 +407,17 @@
                             {{/if}}
 
 
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{brand}} </td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}} </td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}} </td>
+                            {{/if}}
+
+
                             <td>{{readable_number rate 1}} </td>
                             {{#ifCond ../document_type '==' '1'}}
                             <td>{{quantity}}
@@ -2154,7 +2181,11 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Item name</th>
+
+                            {{#if software_info.item_additional_fields.brand.active}}
                             <th>Brand</th>
+                            {{/if}}
+
                             <th>rate</th>
                             <th>Quantity</th>
                             <th>Total</th>
@@ -2175,9 +2206,11 @@
                                 <span class="uk-text-bold">{{name}}</span>
                             </td>
 
+                            {{#if ../software_info.item_additional_fields.brand.active}}
                             <td>
                                 {{brand}}
                             </td>
+                            {{/if}}
                             <td>
                                 {{rate}}
                             </td>
@@ -2234,10 +2267,7 @@
                 <input type="hidden" name="policy_reduce" class="md-input" value="0">
                 <div class="uk-grid" data-uk-grid-margin>
 
-                    <!--<div class="uk-width-medium-1-2 ">-->
-                        <!--<label>Policy reduce (%)</label>-->
-                        <!--<input name="policy_reduce" class="md-input" value="0">-->
-                    <!--</div>-->
+
 
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
@@ -2246,14 +2276,6 @@
                         <label>Note</label>
                         <input name="note" class="md-input">
                     </div>
-                    <!--<div class="uk-width-medium-1-2 uk-margin-top uk-margin-large-bottom" data-uk-tooltip="" title="Coordinator">-->
-                        <!--<select class="sales-person-selectize" name="coordinator[]" multiple>-->
-                            <!--<option value="">Coordinator</option>-->
-                        <!--</select>-->
-                    <!--</div>-->
-
-
-
 
                 </div>
                 <div class="uk-grid" data-uk-grid-margin>

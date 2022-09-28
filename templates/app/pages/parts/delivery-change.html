@@ -100,13 +100,22 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.active}}
                             <th>Size</th>
                             {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th class="">Challan</th>
                             <th class="">Quantity</th>
                             <th class="">Rate</th>
@@ -120,16 +129,24 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
-                        {{#if ../software_info.item_additional_fields.size}}
+                        {{#if ../software_info.item_additional_fields.size.active}}
                         <td>{{size}}</td>
                         {{/if}}
                         {{#if ../manufacture_switch}}
                         <td>{{inventory_type}} </td>
                         {{/if}}
+                        {{#if ../software_info.item_additional_fields.brand.document_view}}
                         <td>{{brand}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                        <td>{{model_number}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>{{challan_member_id}}</td>
                         <td>{{quantity}}
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.active}}
                             {{else}}
                             {{unit_name}}
                             {{/if}}
@@ -147,13 +164,22 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.active}}
                             <th>Size</th>
                             {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th class="">Quantity</th>
                             <th class="">Rate</th>
                             <th class="uk-text-right">Total</th>
@@ -166,15 +192,23 @@
                         <td>
                             <span class="uk-text-bold">{{name}}</span>
                         </td>
-                        {{#if ../software_info.item_additional_fields.size}}
+                        {{#if ../software_info.item_additional_fields.size.active}}
                         <td>{{size}}</td>
                         {{/if}}
                         {{#if ../manufacture_switch}}
                         <td>{{inventory_type}} </td>
                         {{/if}}
+                        {{#if ../software_info.item_additional_fields.brand.document_view}}
                         <td>{{brand}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                        <td>{{model_number}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.code.document_view}}
+                        <td>{{code}}</td>
+                        {{/if}}
                         <td>{{quantity}}
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.active}}
                             {{else}}
                             {{unit_name}}
                             {{/if}}
@@ -189,17 +223,6 @@
 
             </div>
             <div class="uk-width-medium-1-2 uk-margin-top">
-                {{#ifCond payment_modes '!==' ''}}
-                <!--<span class="uk-text-muted uk-text-small">Mode of payment: {{payment_modes}}</span>-->
-                {{/ifCond}}
-
-                {{#ifCond payment_amount '>' 0}}
-<!--                <p>Due amount: {{due}} {{currency}}</p>-->
-                {{/ifCond}}
-
-<!--                <p>-->
-<!--                    <span class="uk-display-block uk-text-bold amount-as-words">Amount as words: {{amount_as_words}}</span>-->
-<!--                </p>-->
 
                 {{#if payment_switch}}
                 <button class="md-btn md-btn-primary md-btn-mini hidden-print payment-button">{{payment_button_text}}</button>
@@ -526,7 +549,7 @@
                 </div>
 
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="change-in-document-service-size disabled" name="change_in_item_size[]" >
                         <option value="">Size</option>
@@ -534,7 +557,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="change-in-document-service-unit disabled" name="change_in_item_unit[]" >
                         <option value="">Unit</option>
                     </select>
@@ -638,7 +661,7 @@
                 </div>
 
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="change-out-document-service-size" name="change_out_item_size[]" >
                         <option value="">Size</option>
@@ -646,7 +669,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="change-out-document-service-unit disabled" name="change_out_item_unit[]" >
                         <option value="">Unit</option>
                     </select>

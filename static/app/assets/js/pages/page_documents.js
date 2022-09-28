@@ -2334,11 +2334,11 @@ altair_documents  = {
                                             //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                             this_unit_selecter.clearOptions();
                                             this_unit_selecter.clearOptions();
-                                            if (size_switch){
+                                            if (size_switch && this_size_selecter){
                                                 this_size_selecter.clearOptions();
                                                 this_size_selecter.clearOptions();
                                             }
-                                            if (manufacture_switch){
+                                            if (manufacture_switch && this_inventory_type_selecter){
                                                 this_inventory_type_selecter.clearOptions();
                                                 this_inventory_type_selecter.clearOptions();
                                             }
@@ -2355,27 +2355,27 @@ altair_documents  = {
                                                 }
                                                 i++;
                                             }
-
-                                            Models.recommended_additional_stock_default_set(
-                                                {
-                                                    size:sizes,
-                                                    inventory_type:inventory_types,
-                                                    combined:item_info.combined_stocks,
-                                                }
-                                                ,
-                                                {
-                                                    size:this_size_selecter,
-                                                    inventory_type:this_inventory_type_selecter
-                                                },
-                                                {
-                                                    size:size_switch,
-                                                    inventory_type:manufacture_switch
-                                                },
-                                                instance,
-                                                true,
-                                                Models.basic_info_by_key('inventory_types',$scope.root)
-
-                                            );
+                                            if (this_inventory_type_selecter && this_size_selecter) {
+                                                Models.recommended_additional_stock_default_set(
+                                                    {
+                                                        size: sizes,
+                                                        inventory_type: inventory_types,
+                                                        combined: item_info.combined_stocks,
+                                                    }
+                                                    ,
+                                                    {
+                                                        size: this_size_selecter,
+                                                        inventory_type: this_inventory_type_selecter
+                                                    },
+                                                    {
+                                                        size: size_switch,
+                                                        inventory_type: manufacture_switch
+                                                    },
+                                                    instance,
+                                                    true,
+                                                    Models.basic_info_by_key('inventory_types', $scope.root)
+                                                );
+                                            }
 
                                             /// if default value available
                                             if (instance.getValue() === $(instance.$input).attr("data-default-value")){
@@ -3041,6 +3041,7 @@ altair_documents  = {
             e.stopImmediatePropagation();
             let document_id = $(this).attr('data-id');
             Models.get_document($http,$scope,document_id,function (document_data) {
+                document_data.software_info = Models.software_info($scope.root);
                 /// line total customize
                 let j = 0;
                 if (document_data.items !== undefined && document_data.items.length){
