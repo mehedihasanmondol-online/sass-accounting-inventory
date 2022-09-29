@@ -1354,6 +1354,8 @@ class Menu
                 "side_bar_view" => 1
             ),
 
+
+
             array(
                 "id" => 144,
                 "menu_name" => "Inventory Flow",
@@ -1374,6 +1376,20 @@ class Menu
                 "menu_name" => "Audit report",
                 "parent_id" => 190,
                 "link" => "audit-report",
+                "icon" => "<i class='material-icons'>timeline</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 218,
+                "menu_name" => "Logged device",
+                "parent_id" => 190,
+                "link" => "logged-device-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
                 "menu_type" => "single",

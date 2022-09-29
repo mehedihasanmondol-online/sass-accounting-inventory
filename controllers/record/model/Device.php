@@ -50,3 +50,23 @@ class DeviceView extends Device {
 
     }
 }
+
+class LoggedDeviceReportView extends Device {
+    public $user_name = "profiles.name as user_name";
+    public $designation = "designation_tag.tag as designation";
+    public function __construct()
+    {
+        $this->ip = "devices.ip";
+        $this->time = "devices.time";
+        $this->name = "devices.name";
+        $this->brand_name = "devices.brand_name";
+        $this->model_number = "devices.model_number";
+        $this->type = "devices.type";
+        $this->type = "devices.type";
+        $this->version = "devices.version";
+        $this->platform = "devices.platform";
+        $this->client_type = "devices.client_type";
+        $this->client_name = "devices.client_name";
+
+    }
+}

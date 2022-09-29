@@ -1407,6 +1407,10 @@
         function route_history_report($export=false){
             return (new RouteHistoryReport())->get_report($export)->conclusion();
         }
+        function logged_device_report($export=false){
+            return (new LoggedDeviceReport())->get_report($export)->conclusion();
+        }
+
 
         function delete_reason_report($export=false){
             return (new DeleteReasonReport())->get_report($export)->conclusion();

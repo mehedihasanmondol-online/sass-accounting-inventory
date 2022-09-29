@@ -183,6 +183,7 @@ var urls = {
     average_sale_report:{"url":"/average-sales-report","page":"average-sales-report"},
     delete_report:{"url":"/delete-report","page":"delete-report"},
     route_history_report:{"url":"/route-history-report","page":"route-history-report"},
+    logged_device_report:{"url":"/logged-device-report","page":"logged-device-report"},
     delivered_report:{"url":"/delivered-report","page":"delivered-report"},
     promotion_delivered_report:{"url":"/promotion-delivered-report","page":"promotion-delivered-report"},
     promotion_item_report:{"url":"/promotion-item-report","page":"promotion-item-report"},

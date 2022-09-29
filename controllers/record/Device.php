@@ -102,6 +102,64 @@ class Device
         return $this->assistant->crud->retriever("devices",$columns,$sql,$data,true);
     }
 
+    public function get_history($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $start_date = $requirement['start_date'] ?? '';
+        $end_date = $requirement['end_date'] ?? '';
+        $user_id = $requirement['user_id'] ?? '';
+
+
+        $columns = $this->assistant->crud->columns_by_model(new \Record\Device\Model\LoggedDeviceReportView());
+        $sql = " left join profiles on profiles.user_id = devices.user_id 
+        left join admins on admins.user_id = devices.user_id 
+        left join tags as designation_tag on designation_tag.id = admins.designation  
+        where  devices.active != :delete ";
+        $data = array(
+            ":delete" => 2,
+        );
+
+        if ($start_date){
+            $sql .= " and DATE(devices.time)>=:start_date ";
+            $data[':start_date'] = $start_date;
+
+        }
+
+        if ($end_date){
+            $sql .= " and DATE(devices.time)<=:end_date ";
+            $data[':end_date'] = $end_date;
+
+        }
+
+        if ($user_id){
+            $sql .= " and devices.user_id = :user_id ";
+            $data[':user_id'] = $user_id;
+
+        }
+
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type !== "system_designer"){
+            $sql .= "  and devices.user_id not like :system_user   ";
+            $data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
+        }
+
+        $sql .= " order by devices.time desc ";
+
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $debugger->data = $this->assistant->crud->retriever("devices",$columns,$sql,$data,true);
+        foreach ($debugger->data as $index => $item){
+            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
+        }
+        $debugger->status = 1;
+
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $user_id ? 0 : 1);
+        return $debugger;
+
+    }
+
     public function add(){
         return $this->assistant->crud->creator("devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
@@ -127,5 +185,7 @@ class Device
         }
         return $result;
     }
+    
+    
 
 }
