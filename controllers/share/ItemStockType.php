@@ -46,7 +46,7 @@ class ItemStockType
         $data = array();
 
         if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$this->types)){
-            if ($setting_instance->item_additional_fields['size'] and $setting_instance->is_manufacture_switch_on()){
+            if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
                 $size_info = $array_instance->query_in_array($stock_wise_data['sizes'],array(
                     "branch_item_size_id" => $stock_ids['branch_item_size_id']
                 ));
@@ -84,7 +84,7 @@ class ItemStockType
             }
             else{
                 foreach ($this->types as $stock_type_item){
-                    if ($setting_instance->item_additional_fields[$stock_type_item['additional_field_key']]){
+                    if ($setting_instance->item_additional_fields[$stock_type_item['additional_field_key']]['active']){
                         $stocks = $stock_wise_data[$stock_type_item['data_list_key']];
 
                         $filter_array = array(

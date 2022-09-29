@@ -139,7 +139,7 @@
                                 {{#ifCond selected_unit_bonus_quantity '>' '0'}}
                                 + {{selected_unit_bonus_quantity}}
                                 {{/ifCond}}
-                                {{#if ../software_info.item_additional_fields.size}} {{else}}{{unit_name}}{{/if}}
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
                             </td>
                             {{/ifCond}}
 

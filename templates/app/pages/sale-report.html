@@ -32,7 +32,7 @@
                             </select>
                         </div>
 
-                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.size.active">
                             <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                                 <select name="size" class="double-selectize-height">
                                     <option value="">Size</option>
@@ -54,7 +54,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.group.active">
                             <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                                 <select name="group_id">
                                     <option value="">Group</option>
@@ -65,7 +65,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.category.active">
                             <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
                                 <select name="category_id">
                                     <option value="">Category</option>
@@ -76,7 +76,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="uk-width-medium-1-4 parsley-row">
+                        <div class="uk-width-medium-1-4 parsley-row" ng-if="item_additional_fields.brand.active">
                             <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                                 <select name="brand">
                                     <option value="">Brand</option>

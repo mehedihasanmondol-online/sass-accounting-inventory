@@ -1,5 +1,5 @@
 Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null) {
-    let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size;
+    let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size.active;
     let selectize_fields = [];
     let search_fields = ['label'];
     let additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
@@ -1881,7 +1881,7 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
         if (!item_additional_fields){
             item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
         }
-        if (item_additional_fields['size'] && Models.is_manufacture_switch_on($rootScope)){
+        if (item_additional_fields['size']['active'] && Models.is_manufacture_switch_on($rootScope)){
 
             let size_info = Models.filter_in_array(item_info.sizes,{
                 branch_item_size_id:stock_ids.branch_item_size_id
@@ -1910,7 +1910,7 @@ Models.stock_checker = function($rootScope,item_info,stock_ids,item_additional_f
         else{
 
             stock_types.forEach(function (item,index) {
-                if (item_additional_fields[item['additional_field_key']]) {
+                if (item_additional_fields[item['additional_field_key']]['active']) {
                     let stocks = item_info[item['data_list_key']] || [];
                     let filter_obj = {};
                     filter_obj[item['column_name']] = stock_ids[item['column_name']];

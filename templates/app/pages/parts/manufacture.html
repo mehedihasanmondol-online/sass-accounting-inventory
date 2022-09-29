@@ -173,7 +173,7 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
                             <th>Brand</th>
@@ -196,7 +196,7 @@
 
                             </td>
 
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{size}} </td>
                             {{/if}}
 
@@ -225,7 +225,7 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
+                            {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
                             <th>Brand</th>
@@ -246,7 +246,7 @@
 
                             </td>
 
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{size}} </td>
                             {{/if}}
 
@@ -753,7 +753,7 @@
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
 
-                {{#if ../software_info.item_additional_fields.size}}
+                {{#if ../software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
                         <option value="">Size</option>
@@ -761,7 +761,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                         <option value="">Unit</option>
                     </select>
@@ -826,7 +826,7 @@
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
 
-                {{#if ../software_info.item_additional_fields.size}}
+                {{#if ../software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
                         <option value="">Size</option>
@@ -834,7 +834,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                         <option value="">Unit</option>
                     </select>
@@ -899,7 +899,7 @@
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
 
-                {{#if ../software_info.item_additional_fields.size}}
+                {{#if ../software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
                         <option value="">Size</option>
@@ -907,7 +907,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'pipeline'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                         <option value="">Unit</option>
                     </select>
@@ -972,7 +972,7 @@
                     <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                 </div>
 
-                {{#if ../software_info.item_additional_fields.size}}
+                {{#if ../software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}}" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size " name="item_size[]" data-default-value="{{branch_item_size_id}}">
                         <option value="">Size</option>
@@ -980,7 +980,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-2-10 {{#ifCond ../document_type_option '==' 'refurbished'}}disabled{{/ifCond}} {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                         <option value="">Unit</option>
                     </select>
@@ -1064,7 +1064,7 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 " data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
@@ -1072,7 +1072,7 @@
                 </div>
                 {{/if}}
 
-                <div class="{{#if rate_field}}uk-width-medium-1-10 {{else}} uk-width-medium-2-10 {{/if}} {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="{{#if rate_field}}uk-width-medium-1-10 {{else}} uk-width-medium-2-10 {{/if}} {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>

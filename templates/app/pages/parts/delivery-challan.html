@@ -160,7 +160,7 @@
 
 
                         <td class="uk-text-bold">{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.active}}
                             {{else}}
                             {{unit_name}}
                             {{/if}}

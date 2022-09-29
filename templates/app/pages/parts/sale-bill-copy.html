@@ -140,19 +140,24 @@
                         <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
                     </div>
                     {{/ifCond}}
-                {{/ifCond}}
-
-                {{#if lc_available}}
-
-                {{#ifCond document_type '==' '2'}}
                     {{#ifCond lc_date '!==' ''}}
                     <div>
                         <span class="uk-text-muted  uk-text-bold">LC date:</span> {{lc_date}}
                     </div>
                     {{/ifCond}}
-                {{/ifCond}}
 
-                {{/if}}
+                    {{#ifCond ind_number '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">IND number:</span> {{ind_number}}
+                    </div>
+                    {{/ifCond}}
+                    {{#ifCond ind_date '!==' ''}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">IND date:</span> {{ind_date}}
+                    </div>
+                    {{/ifCond}}
+
+                {{/ifCond}}
 
 
 
@@ -183,6 +188,24 @@
                 </div>
                 {{/ifCond}}
 
+                {{#ifCond document_type '==' '1'}}
+                {{#if software_info.doctor_and_patient}}
+                    {{#ifCond doctor_name '!==' ''}}
+                    <div class="hidden-print">
+                        <span class="uk-text-muted  uk-text-bold">Doctor: </span> {{doctor_name}}
+                    </div>
+                    {{/ifCond}}
+
+                    {{#ifCond doctor_institute_name '!==' ''}}
+                    <div class="hidden-print">
+                        <span class="uk-text-muted  uk-text-bold">Hospital: </span> {{doctor_institute_name}}
+                    </div>
+                    {{/ifCond}}
+
+                {{/if}}
+                {{/ifCond}}
+
+
             </div>
 
             <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
@@ -197,31 +220,33 @@
 
 
 
+
                 {{#ifCond document_type '==' '1'}}
+                {{#if items.length}}
                 <p class="uk-margin-top-remove uk-text-center uk-display-inline-block">
                     {{#ifCond delivery_status '==' 0}}
                     <span class="uk-badge uk-badge-danger uk-margin-top">Undelivered</span>
-                    {{/ifCond}}
-                    {{#ifCond delivery_status '==' 2}}
-                    <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
 
                     {{#ifCond delivery_status '==' 1}}
                     <span class="uk-badge uk-badge-success uk-margin-top">Delivered</span>
                     {{/ifCond}}
-                    {{#ifCond delivery_status '==' 3}}
-                    <span class="uk-badge uk-badge-info uk-margin-top">Canceled</span>
+
+                    {{#ifCond delivery_status '==' 2}}
+                    <span class="uk-badge uk-badge-warning uk-margin-top">Partial delivered</span>
                     {{/ifCond}}
 
 
+
                 </p>
-                {{#if delivery_change_new_items.length }}
+                {{/if}}
+                {{#if change_in_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info change-status uk-margin-top">Changed</span>
                 </p>
                 {{/if}}
 
-                {{#if undelivered_cancel_items.length }}
+                {{#if cancel_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info undelivered-cancel-status uk-margin-top">Canceled</span>
                 </p>
@@ -229,7 +254,7 @@
 
 
                 {{/ifCond}}
-                {{#if returns.length }}
+                {{#if return_items.length }}
                 <p class="uk-text-center uk-display-inline-block">
                     <span class="uk-badge uk-badge-info return-status uk-margin-top">Returned</span>
                 </p>
@@ -301,21 +326,42 @@
         {{/if}}
 
         <div class="uk-grid uk-margin-large-bottom">
+            {{#if items.length}}
             <div class="uk-width-medium-1-1">
                 <form class="save-all-form">
+
+
                     <table class="uk-table">
+
                         <thead>
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Item name</th>
-                            {{#if software_info.item_additional_fields.size}}
-                            <th>Size</th>
-                            {{/if}}
+
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
 
+                            {{#each software_info.item_additional_fields}}
+                                {{#if software_info.item_additional_fields.size.document_view}}
+                                <th>Size</th>
+                                {{/if}}
+                            {{/each}}
+
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
+
+
                             <th class="">Rate</th>
                             {{#ifCond document_type '==' '1'}}
                             <th class="">QTY
@@ -328,10 +374,12 @@
                             <th class="">QTY</th>
                             {{/ifCond}}
 
-                            {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
-                            {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                            <th class="">Vat</th>
-                            {{/ifCond}}
+                            {{#ifCond document_type '==' '1'}}
+                                {{#ifCond software_info.invoice_optional_inputs.vat '==' 1}}
+                                {{#ifCond software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                                <th class="">Vat</th>
+                                {{/ifCond}}
+                                {{/ifCond}}
                             {{/ifCond}}
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <th class="">Commission</th>
@@ -347,11 +395,11 @@
                             <td>
                                 <span class="uk-text-bold">{{name}}</span>
                                 <span class="uk-display-block hidden-print">
-                                    {{#if ../software_info.item_additional_fields.rack}} Rack: {{rack}} {{/if}}
+                                    {{#if ../software_info.item_additional_fields.rack.document_view}} Rack: {{rack}} {{/if}}
                                 </span>
                             </td>
 
-                            {{#if ../software_info.item_additional_fields.size}}
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{size}} </td>
                             {{/if}}
                             {{#if ../manufacture_switch}}
@@ -359,14 +407,24 @@
                             {{/if}}
 
 
+                            {{#if ../software_info.item_additional_fields.size.document_view}}
                             <td>{{brand}} </td>
-                            <td>{{rate}} </td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}} </td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}} </td>
+                            {{/if}}
+
+
+                            <td>{{readable_number rate 1}} </td>
                             {{#ifCond ../document_type '==' '1'}}
                             <td>{{quantity}}
                                 {{#ifCond selected_unit_bonus_quantity '>' '0'}}
                                 + {{selected_unit_bonus_quantity}}
                                 {{/ifCond}}
-                                {{#if ../software_info.item_additional_fields.size}} {{else}}{{unit_name}}{{/if}}
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
                             </td>
                             {{/ifCond}}
 
@@ -374,10 +432,12 @@
                             <td>{{quantity}} {{unit_name}}</td>
                             {{/ifCond}}
 
-                            {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
-                            {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
-                            <td>{{flat_vat}}</td>
-                            {{/ifCond}}
+                            {{#ifCond ../document_type '==' '1'}}
+                                {{#ifCond ../software_info.invoice_optional_inputs.vat '==' 1}}
+                                {{#ifCond ../software_info.invoice_optional_inputs.vat_type '==' 'item'}}
+                                <td>{{readable_number flat_vat 1}}</td>
+                                {{/ifCond}}
+                                {{/ifCond}}
                             {{/ifCond}}
 
                             {{#ifCond ../software_info.invoice_bill_options.commission '==' 1}}
@@ -386,10 +446,10 @@
                             <td class="uk-text-right">
                                 {{#ifCond bonus_quantity '===' '0'}}
                                     {{#ifCond bonus_amount '>' 0}}
-                                            ({{bonus_amount}})
+                                            ({{readable_number bonus_amount 1}})
                                     {{/ifCond}}
                                 {{/ifCond}}
-                                {{grand_line_total}}
+                                {{readable_number grand_line_total 1}}
                             </td>
                         </tr>
                         {{#if ../customization}}
@@ -519,6 +579,92 @@
                 </form>
 
             </div>
+            {{/if}}
+
+            {{#ifCond software_info.service.active '==' 1}}
+            {{#if items.length}}
+            {{#if services.length}}
+            <div class="uk-width-medium-1-1"><hr class="md-hr" style="margin-bottom: 32px !important;"/></div>
+            {{/if}}
+            {{/if}}
+
+            {{#if services.length}}
+
+            <div class="uk-width-1-1 hidden-print">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-4-10 hr-line">
+                        <hr class="uk-grid-divider">
+                    </div>
+                    <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                        <div class="md-btn-group uk-margin-small-top service-report-view-type" data-uk-button-radio="{target:'.service-btn'}">
+                            <button class="md-btn service-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">Service</button>
+                            <button class="md-btn service-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process">Process</button>
+
+
+                        </div>
+                    </div>
+                    <div class="uk-width-medium-4-10 hr-line">
+                        <hr class="uk-grid-divider">
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="uk-width-medium-1-1">
+
+                <table class="uk-table">
+                    <thead>
+                    <tr class="uk-text-upper uk-text-bold">
+                        <th>Sl</th>
+                        <th>Service name</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#each services}}
+                    <tr class="">
+                        <td>{{calc @index '+' 1}}. </td>
+                        <td>{{name}}</td>
+                        <td>{{cost}}</td>
+                        <td>{{last_status}}</td>
+                    </tr>
+
+                    <tr class="uk-table-middle service-details-view-line uk-hidden">
+                        <td colspan="4" class="form-area">
+                            <div class="line-form" data-service-id="{{service_id}}" data-sale-service-id="{{id}}">
+                                <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
+                                    <tr class="">
+                                        <td data-uk-tooltip="" title="Processor" style="width:50%">
+                                            <select name="processor" class="processor-selectize" data-default-value="{{last_processor_id}}">
+                                                <option value="">Processor</option>
+                                            </select>
+                                        </td>
+                                        <td class="quantity-selector-area" data-uk-tooltip="" title="Status">
+                                            <select name="status" class="status-selectize" data-default-value="{{last_status_id}}">
+                                                <option value="">Status</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <i class="material-icons md-icon process-status-update">save</i>
+                                        </td>
+
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </td>
+
+                    </tr>
+                    {{/each}}
+                    </tbody>
+
+                </table>
+            </div>
+            {{/if}}
+            {{/ifCond}}
             <div class="uk-width-medium-1-1 details-view-content">
                 <div class="uk-grid" data-uk-grid-margin="">
                     {{#if transports_available}}
@@ -593,37 +739,49 @@
                     </div>
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <table class="uk-table">
+                            {{#ifCond actual_total_price '>' 0}}
                             <tr>
                                 <td>Item value:</td>
-                                <td class="uk-text-right">{{actual_total_price}}
+                                <td class="uk-text-right">{{readable_number actual_total_price 1}}
                                     {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}
                                 </td>
                             </tr>
+                            {{/ifCond}}
+                            {{#ifCond software_info.service.active '==' 1}}
+                            {{#ifCond service_total '>' 0}}
+                            <tr>
+                                <td>Service value:</td>
+                                <td class="uk-text-right">{{readable_number service_total 1}} {{currency}}
+                                </td>
+                            </tr>
+                            {{/ifCond}}
+                            {{/ifCond}}
+
                             {{#ifCond total_vat '>' 0}}
                             <tr>
                                 <td>Total vat:</td>
-                                <td class="uk-text-right">{{total_vat}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_vat 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond total_labor_cost '>' 0}}
                             <tr>
                                 <td>Labor cost:</td>
-                                <td class="uk-text-right">{{total_labor_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_labor_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond  total_transport_cost '>' 0}}
                             <tr>
                                 <td>Transport cost:</td>
-                                <td class="uk-text-right">{{total_transport_cost}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_transport_cost 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond software_info.invoice_bill_options.commission '==' 1}}
                             <tr>
                                 <td>Commission:</td>
-                                <td class="uk-text-right">{{total_commission}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number total_commission 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -632,31 +790,36 @@
                             {{#ifCond bonus_total '>' 0}}
                             <tr>
                                 <td>Promotional discount:</td>
-                                <td class="uk-text-right">{{bonus_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number bonus_total 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             <tr>
                                 <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number grand_total 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{#ifCond flat_discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{flat_discount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number flat_discount 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
                                 <td>Rounding:</td>
-                                <td class="uk-text-right">{{round_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right">{{readable_number round_amount 1}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
                             {{/ifCond}}
                             <tr>
                                 <th>Net payable amount</th>
-                                <td class="uk-text-right uk-text-bold">{{net_payable_amount}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
+                                <td class="uk-text-right uk-text-bold">{{readable_number net_payable_amount 0}} {{#if lc_view}} {{exchange_currency}} {{else}} {{currency}} {{/if}}</td>
                             </tr>
+                            <tr>
+                                <td>Balance due</td>
+                                <td class="uk-text-right ">{{readable_number payment_amount 0}} {{currency}}</td>
+                            </tr>
+
                         </table>
 
 
@@ -819,6 +982,13 @@
                                     <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="undelivered_cancel">Canceled</button>
                                     {{/if}}
 
+                                    {{#ifCond software_info.service.active '==' 1}}
+                                        {{#if process_status_list.length}}
+                                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="process_status">Process status</button>
+                                        {{/if}}
+                                    {{/ifCond}}
+
+
 
 
                                 </div>
@@ -836,11 +1006,24 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
 
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
+
+
                                             <th>QTY+Bonus</th>
                                         </tr>
 
@@ -852,13 +1035,27 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/challan/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
-                                            <td>{{brand}}</td>
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
 
-                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '!==' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
-                                                {{#if ../software_info.item_additional_fields.size}} {{else}} {{unit_name}} {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                                            <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
+
+
+
+                                            <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '>' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
+                                                {{#if ../software_info.item_additional_fields.size.active}} {{else}} {{unit_name}} {{/if}}
                                             </td>
                                         </tr>
                                         {{/each}}
@@ -876,8 +1073,14 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
+                                            {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
@@ -892,12 +1095,15 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -913,12 +1119,15 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/bill_return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{item_name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand_name}}</td>
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -940,8 +1149,11 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
+                                            {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
                                             {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
@@ -955,12 +1167,15 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -981,8 +1196,11 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
+                                            {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
                                             {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
@@ -996,11 +1214,19 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
+                                            {{/if}}
                                             <td>{{brand}}</td>
-                                            <td>{{quantity}} {{unit_name}}</td>
+                                            <td>{{quantity}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
+                                                {{else}}
+                                                {{unit_name}}
+                                                {{/if}}
+                                            </td>
                                         </tr>
                                         {{/each}}
                                         </tbody>
@@ -1018,8 +1244,11 @@
                                                 <th>Date</th>
                                                 <th>Doc ID</th>
                                                 <th>Item</th>
-                                                {{#if software_info.item_additional_fields.size}}
+                                                {{#if software_info.item_additional_fields.size.document_view}}
                                                 <th>Size</th>
+                                                {{/if}}
+                                                {{#if manufacture_switch}}
+                                                <th>Inventory type</th>
                                                 {{/if}}
                                                 <th>Brand</th>
                                                 <th>QTY+Bonus</th>
@@ -1034,12 +1263,15 @@
                                                 <td>{{time}}</td>
                                                 <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered/{{document_id}}">{{document_member_id}}</a></td>
                                                 <td>{{name}}</td>
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.document_view}}
                                                 <td>{{size}}</td>
                                                 {{/if}}
+                                                {{#if ../manufacture_switch}}
+                                                <td>{{inventory_type}} </td>
+                                                {{/if}}
                                                 <td>{{brand}}</td>
-                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '!==' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
-                                                    {{#if ../software_info.item_additional_fields.size}}
+                                                <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '>' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
+                                                    {{#if ../software_info.item_additional_fields.size.active}}
                                                     {{else}}
                                                     {{unit_name}}
                                                     {{/if}}
@@ -1063,8 +1295,11 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
+                                            {{/if}}
+                                            {{#if manufacture_switch}}
+                                            <th>Inventory type</th>
                                             {{/if}}
                                             <th>Brand</th>
                                             <th>Qnt</th>
@@ -1078,12 +1313,15 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/cancel/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
+                                            {{/if}}
+                                            {{#if ../manufacture_switch}}
+                                            <td>{{inventory_type}} </td>
                                             {{/if}}
                                             <td>{{brand}}</td>
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -1096,6 +1334,40 @@
                                     </table>
                                 </div>
                                 {{/ifCond}}
+
+                                <!--sale service process status items-->
+                                {{#ifCond document_type '==' '1'}}
+                                    {{#ifCond software_info.service.active '==' 1}}
+                                    <div class="sale-service-process-status-table uk-hidden">
+                                        <table class="uk-table">
+                                            <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Service</th>
+                                                <th>Status</th>
+                                                <th>Processor</th>
+
+                                            </tr>
+
+                                            </thead>
+                                            <tbody>
+
+                                            {{#each process_status_list}}
+                                            <tr>
+                                                <td>{{time}}</td>
+                                                <td>{{service_name}}</td>
+                                                <td>{{process_status}}</td>
+                                                <td>{{processor_name}}</td>
+
+                                            </tr>
+                                            {{/each}}
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {{/ifCond}}
+                                {{/ifCond}}
+
 
                             </div>
 
@@ -1164,7 +1436,7 @@
                 <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Supplier/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
                 {{/ifCond}}
 
-                <button data-uk-tooltip="" title="Cancel" type="button" class="transparent-button cancel-button"><i class="md-icon material-icons">cancel_presentation</i></button>
+                <button data-uk-tooltip="" title="Cancel" type="button" class="transparent-button cancel-button"><i class="md-icon material-icons">delete_forever</i></button>
 
                 <button data-uk-tooltip="" title="Save invoice" type="button" class="transparent-button" data-button-name="save"><i class="md-icon material-icons">&#xE161;</i></button>
             </div>
@@ -1225,7 +1497,7 @@
                             {{/ifCond}}
                             :</span>
                         <div>
-                            <select class="user-selector" name="receiver_id">
+                            <select class="user-selector double-selectize-height" name="receiver_id">
                                 {{#ifCond document_type '==' 'invoice'}}
                                 <option value="">Customer</option>
                                 {{/ifCond}}
@@ -1267,6 +1539,47 @@
                                                     <input type="text" class="md-input" name="address_line_1">
                                                 </div>
 
+                                                {{#ifCond user_type '==' 'customer'}}
+                                                {{#if doctor_and_patient}}
+
+                                                <div class="uk-width-medium-1-2" >
+                                                    <div class="uk-form-row">
+                                                        <input type="checkbox" data-switchery id="user_edit_patient" name="patient" value="1">
+                                                        <label for="user_edit_patient" class="inline-label">Patient</label>
+                                                    </div>
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1 uk-margin-large-bottom patient-requirement">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Age">
+                                                            <select class="age-selectize" name="birth_date" >
+                                                                <option value="">Age</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Gender" >
+                                                            <select class="gender-selectize" name="gender" >
+                                                                <option value="">Gender</option>
+                                                                <option>Male</option>
+                                                                <option>Female</option>
+                                                                <option>Other</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Doctor" >
+                                                            <select class="doctor-selectize" name="doctor" >
+                                                                <option value="">Doctor</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Hospital">
+                                                            <select class="doctor-institute-selectize" name="doctor_institute" >
+                                                                <option value="">Hospital</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {{/if}}
+                                                {{/ifCond}}
+
+
                                             </div>
                                         </div>
                                     </div>
@@ -1307,22 +1620,24 @@
 
                     </div>
                     <hr class="hr">
-                    <div id="form_transport_services"></div>
+                    <div id="form_additional_services"></div>
                     <div class="uk-text-center uk-margin-medium-top uk-margin-bottom">
-                        {{#ifCond software_info.invoice_bill_options.special_item '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_special_service_btn" data-uk-tooltip="" title="Add special item"><i class="material-icons md-24">add</i> </a>
-                        {{/ifCond}}
 
                         <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_service_btn" data-uk-tooltip="" title="Add item (Ctrl+Enter)"><i class="material-icons md-24">add_circle_outline</i> </a>
-                        {{#ifCond software_info.invoice_bill_options.transport '==' 1}}
-                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_transport_btn" data-uk-tooltip="" title="Add transport"><i class="material-icons md-24">local_shipping</i></a>
+
+                        {{#ifCond document_type '==' 'invoice'}}
+                        {{#ifCond software_info.service.active '==' 1}}
+                        <a href="#" class="md-btn md-btn-flat md-btn-flat-primary" id="document_form_append_additional_service_btn" data-uk-tooltip="" title="Add service (Ctrl+Alt+Enter)"><i class="material-icons md-24">add</i></a>
+                        {{/ifCond}}
                         {{/ifCond}}
                     </div>
                 </div>
             </div>
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
-                <div class="uk-width-medium-1-3">
+
+
+                <div class="uk-width-medium-2-10">
                     <label>
                         {{#ifCond document_type '==' 'invoice'}}
                         Invoice
@@ -1334,32 +1649,49 @@
                         number</label>
                     <input name="memo_number" class="md-input">
                 </div>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-3-10">
                     <label>Transport cost</label>
                     <input name="transport_cost" class="md-input">
                 </div>
-                <div class="uk-width-medium-1-3">
+                <div class="uk-width-medium-3-10">
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input">
                 </div>
 
                 {{#ifCond document_type '==' 'bill'}}
+                <div class="uk-width-medium-2-10">
+                    <p>
+                        <input type="checkbox" name="lc" id="lc" data-md-icheck />
+                        <label for="lc" class="inline-label">LC</label>
+                    </p>
+                </div>
 
-                <div class="uk-width-medium-3-10">
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>LC number</label>
                     <input name="lc_number" class="md-input" >
                 </div>
-                <div class="uk-width-medium-3-10">
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>LC date</label>
                     <input name="lc_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
-                <div class="uk-width-medium-2-10">
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>Exchange rate</label>
                     <input name="exchange_rate" class="md-input" >
                 </div>
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
                     <label>Currency</label>
                     <input name="exchange_currency" class="md-input">
+                </div>
+
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>IND number</label>
+                    <input name="ind_number" class="md-input" >
+                </div>
+                <div class="uk-width-medium-1-4 lc-field uk-hidden">
+                    <label>IND date</label>
+                    <input name="ind_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
 
 
@@ -1432,7 +1764,7 @@
                     {{/ifCond}}
 
                     <button type="button" class="md-btn md-btn-info calculate-button uk-hidden" data-uk-tooltip="" title="Ctrl+Shift+C">Calculate</button>
-
+                    <button type="reset" class="md-btn md-btn-flat add-cancel-button">Cancel</button>
                 </div>
             </div>
         </div>
@@ -1479,8 +1811,9 @@
                 </div>
                 <div class="uk-width-medium-3-10">
                     <label>LC date</label>
-                    <input name="lc_date" class="md-input" value="{{lc_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                    <input name="lc_date" class="md-input" value="{{lc_raw_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                 </div>
+
                 <div class="uk-width-medium-2-10">
                     <label>Exchange rate</label>
                     <input name="exchange_rate" class="md-input" value="{{exchange_rate}}">
@@ -1490,14 +1823,25 @@
                     <input name="exchange_currency" class="md-input" value="{{exchange_currency}}">
                 </div>
 
+                <div class="uk-width-medium-3-10">
+                    <label>IND number</label>
+                    <input name="ind_number" class="md-input" value="{{ind_number}}">
+                </div>
+                <div class="uk-width-medium-3-10">
+                    <label>IND date</label>
+                    <input name="ind_date" class="md-input" value="{{ind_raw_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
+                </div>
+
 
                 {{/ifCond}}
 
+                {{#ifCond document_type_option '==' 1}}
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Sale reference">
                     <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
                         <option value="">Sale reference</option>
                     </select>
                 </div>
+                {{/ifCond}}
                 <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
                     <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                         <option value="">Coordinator</option>
@@ -1544,6 +1888,7 @@
         </div>
     </form>
 </script>
+<!---------------------------------------------------------Distribution requisition form------------------------------------------------>
 
 
 <script type="user-template" class="user-template">
@@ -1553,6 +1898,13 @@
 
             <div class="uk-text-small">{{address}}</div>
             <div class="uk-text-small">{{contact_person}}</div>
+
+            {{#ifCond patient '==' '1'}}
+            <div class="uk-text-small">Age: {{age}} |  Gender: {{gender}}</div>
+
+            <div class="uk-text-small">Doctor: {{doctor_name}} | Hospital: {{chamber}}</div>
+
+            {{/ifCond}}
 
         </div>
     </div>
@@ -1575,7 +1927,7 @@
 
                     {{#if manufacture_switch}}
 
-                    <div class="uk-input-group" >
+                    <div class="uk-input-group" data-uk-tooltip="" title="Item">
                         <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
                             <option value="">Item</option>
                         </select>
@@ -1599,9 +1951,12 @@
 
                     {{else}}
 
-                    <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
-                        <option value="">Item</option>
-                    </select>
+                    <div data-uk-tooltip="" title="Item">
+                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                            <option value="">Item</option>
+                        </select>
+                    </div>
+
                     {{/if}}
                 </div>
 
@@ -1614,7 +1969,7 @@
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
+                {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
                     <select type="text" class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
@@ -1622,7 +1977,7 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
+                <div class="uk-width-medium-1-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
@@ -1642,8 +1997,8 @@
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
 
-                {{#if software_info.item_additional_fields.size}}
-                <div class="uk-width-medium-2-10 new-item-field">
+                {{#if software_info.item_additional_fields.size.active}}
+                <div class="uk-width-medium-3-10 new-item-field">
                     <div class="uk-input-group size-chooser" data-uk-tooltip="" title="Size">
                         <select name="sizes[]" multiple>
                             <option value="">Size</option>
@@ -1656,17 +2011,12 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size}} uk-hidden {{else}} new-item-field {{/if}}">
+                <div class="uk-width-medium-3-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} new-item-field {{/if}}">
                     <label>Unit</label>
                     <input type="text" class="md-input" name="new_unit" value="Pcs" />
                 </div>
 
-
-
-
-
-
-                {{#if software_info.item_additional_fields.rack}}
+                {{#if software_info.item_additional_fields.rack.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
                         <select name="rack_id[]" multiple>
@@ -1680,7 +2030,7 @@
                 </div>
                 {{/if}}
 
-                {{#if software_info.item_additional_fields.parts_number}}
+                {{#if software_info.item_additional_fields.parts_number.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group part-number-chooser" data-uk-tooltip="" title="Parts No">
                         <select name="part_number_id[]" multiple>
@@ -1692,29 +2042,22 @@
                         </span>
                     </div>
                 </div>
-                {{else}}
+                {{/if}}
 
-
+                {{#if software_info.item_additional_fields.model_number.active}}
                 <div class="uk-width-large-3-10 new-item-field parsley-row">
-                    {{#if software_info.item_additional_fields.model_number}}
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
-                    {{/if}}
-                    {{#if software_info.item_additional_fields.style}}
+                </div>
+                {{/if}}
+                {{#if software_info.item_additional_fields.style.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
                     <label>Style</label>
                     <input class="md-input" type="text" name="style" value="">
-                    {{/if}}
-
                 </div>
                 {{/if}}
 
-
-
-
-
-
-
-
+                {{#if software_info.item_additional_fields.brand.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
                         <select name="brand">
@@ -1726,6 +2069,9 @@
                         </span>
                     </div>
                 </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.category.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
                         <select name="category_id">
@@ -1737,9 +2083,9 @@
                         </span>
                     </div>
                 </div>
-                {{#if software_info.item_additional_fields.rack}}
+                {{/if}}
 
-                {{else}}
+                {{#if software_info.item_additional_fields.group.active}}
                 <div class="uk-width-medium-3-10 parsley-row new-item-field">
                     <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
                         <select name="group_id">
@@ -1753,8 +2099,8 @@
                 </div>
                 {{/if}}
 
-                <div class="uk-width-medium-1-10 new-item-field uk-text-right ">
-                    <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button">Save</button>
+                <div class="uk-width-medium-1-10 new-item-field uk-text-right uk-float-right ">
+                    <button type="button" class="md-btn md-btn-small md-btn-success new-item-save-button uk-margin-top">Save</button>
                 </div>
 
 
@@ -1762,6 +2108,57 @@
 
 
 
+
+            </div>
+        </div>
+    </div>
+</script>
+
+<!-----------------------------------------New additional service---------------------------------------------------------->
+<script id="document_form_template_additional_services" type="document-template">
+    {{#ifCond service_id '!==' 1}}<hr class="md-hr"> {{/ifCond}}
+    <div class="uk-grid additional-service-item" data-uk-grid-margin data-service-number="{{service_id}}">
+        <div class="uk-width-medium-1-10 uk-text-center">
+            <span class="block-delete-button"><i class="material-icons">delete_forever</i></span>
+            <p class="uk-text-large">{{service_id}}.</p>
+        </div>
+        <div class="uk-width-medium-9-10">
+            <div class="uk-grid uk-grid-small" data-uk-grid-margin>
+                <div class="uk-width-medium-7-10" data-uk-tooltip="" title="Service">
+
+                    <select type="text" class="document-additional-service-name additional-service-finder" name="service_id[]" >
+                        <option value="">Service</option>
+                    </select>
+
+                </div>
+
+                <div class="uk-width-medium-2-10 old-service-field">
+                    <label>Cost</label>
+                    <input type="tel" class="md-input" name="cost[]" >
+                </div>
+                <div class="uk-width-medium-1-1"></div>
+
+                <div class="uk-width-medium-7-10 parsley-row new-service-field">
+                    <div class="uk-input-group service-default-status-tag-chooser" data-uk-tooltip="" title="Process status">
+                        <select name="process_status[]" multiple>
+                            <option value="">Process status</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="uk-width-large-2-10 new-service-field parsley-row">
+                    <label>Cost</label>
+                    <input class="md-input" type="text" name="new_cost" value="0">
+
+                </div>
+
+                <div class="uk-width-medium-1-10 new-service-field uk-text-right ">
+                    <button type="button" class="md-btn md-btn-small md-btn-success new-service-save-button uk-margin-top">Save</button>
+                </div>
 
             </div>
         </div>
@@ -1804,7 +2201,11 @@
                         <tr class="uk-text-upper">
                             <th>Sl</th>
                             <th>Item name</th>
+
+                            {{#if software_info.item_additional_fields.brand.active}}
                             <th>Brand</th>
+                            {{/if}}
+
                             <th>rate</th>
                             <th>Quantity</th>
                             <th>Total</th>
@@ -1825,9 +2226,11 @@
                                 <span class="uk-text-bold">{{name}}</span>
                             </td>
 
+                            {{#if ../software_info.item_additional_fields.brand.active}}
                             <td>
                                 {{brand}}
                             </td>
+                            {{/if}}
                             <td>
                                 {{rate}}
                             </td>
@@ -1884,10 +2287,7 @@
                 <input type="hidden" name="policy_reduce" class="md-input" value="0">
                 <div class="uk-grid" data-uk-grid-margin>
 
-                    <!--<div class="uk-width-medium-1-2 ">-->
-                        <!--<label>Policy reduce (%)</label>-->
-                        <!--<input name="policy_reduce" class="md-input" value="0">-->
-                    <!--</div>-->
+
 
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
@@ -1896,14 +2296,6 @@
                         <label>Note</label>
                         <input name="note" class="md-input">
                     </div>
-                    <!--<div class="uk-width-medium-1-2 uk-margin-top uk-margin-large-bottom" data-uk-tooltip="" title="Coordinator">-->
-                        <!--<select class="sales-person-selectize" name="coordinator[]" multiple>-->
-                            <!--<option value="">Coordinator</option>-->
-                        <!--</select>-->
-                    <!--</div>-->
-
-
-
 
                 </div>
                 <div class="uk-grid" data-uk-grid-margin>

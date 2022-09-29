@@ -424,7 +424,7 @@
                                 {{#ifCond selected_unit_bonus_quantity '>' '0'}}
                                 + {{selected_unit_bonus_quantity}}
                                 {{/ifCond}}
-                                {{#if ../software_info.item_additional_fields.size}} {{else}}{{unit_name}}{{/if}}
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}
                             </td>
                             {{/ifCond}}
 
@@ -1006,15 +1006,24 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
 
-
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
+
+
                                             <th>QTY+Bonus</th>
                                         </tr>
 
@@ -1026,16 +1035,27 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/challan/{{document_id}}">{{document_member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
+
+
 
                                             <td>{{quantity}} {{#ifCond selected_unit_bonus_quantity '>' '0'}} + {{selected_unit_bonus_quantity}} {{/ifCond}}
-                                                {{#if ../software_info.item_additional_fields.size}} {{else}} {{unit_name}} {{/if}}
+                                                {{#if ../software_info.item_additional_fields.size.active}} {{else}} {{unit_name}} {{/if}}
                                             </td>
                                         </tr>
                                         {{/each}}
@@ -1053,7 +1073,7 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
                                             {{#if manufacture_switch}}
@@ -1062,7 +1082,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                             <!--<th>Remarks</th>-->
                                         </tr>
@@ -1075,15 +1103,23 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -1099,15 +1135,23 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/bill_return/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{item_name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
-                                            <td>{{brand_name}}</td>
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                                            <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -1129,13 +1173,21 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1147,15 +1199,23 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -1176,13 +1236,21 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1194,15 +1262,23 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/change/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}
@@ -1224,13 +1300,21 @@
                                                 <th>Date</th>
                                                 <th>Doc ID</th>
                                                 <th>Item</th>
-                                                {{#if software_info.item_additional_fields.size}}
+                                                {{#if software_info.item_additional_fields.size.document_view}}
                                                 <th>Size</th>
                                                 {{/if}}
                                                 {{#if manufacture_switch}}
                                                 <th>Inventory type</th>
                                                 {{/if}}
+                                                {{#if software_info.item_additional_fields.brand.document_view}}
                                                 <th>Brand</th>
+                                                {{/if}}
+                                                {{#if software_info.item_additional_fields.model_number.document_view}}
+                                                <th>Model number</th>
+                                                {{/if}}
+                                                {{#if software_info.item_additional_fields.code.document_view}}
+                                                <th>Code</th>
+                                                {{/if}}
                                                 <th>QTY+Bonus</th>
                                             </tr>
 
@@ -1243,15 +1327,23 @@
                                                 <td>{{time}}</td>
                                                 <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/undelivered/{{document_id}}">{{document_member_id}}</a></td>
                                                 <td>{{name}}</td>
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.document_view}}
                                                 <td>{{size}}</td>
                                                 {{/if}}
                                                 {{#if ../manufacture_switch}}
                                                 <td>{{inventory_type}} </td>
                                                 {{/if}}
+                                                {{#if ../software_info.item_additional_fields.brand.document_view}}
                                                 <td>{{brand}}</td>
+                                                {{/if}}
+                                                {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                                <td>{{model_number}}</td>
+                                                {{/if}}
+                                                {{#if ../software_info.item_additional_fields.code.document_view}}
+                                                <td>{{code}}</td>
+                                                {{/if}}
                                                 <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '>' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
-                                                    {{#if ../software_info.item_additional_fields.size}}
+                                                    {{#if ../software_info.item_additional_fields.size.active}}
                                                     {{else}}
                                                     {{unit_name}}
                                                     {{/if}}
@@ -1275,13 +1367,21 @@
                                             <th>Date</th>
                                             <th>Doc ID</th>
                                             <th>Item</th>
-                                            {{#if software_info.item_additional_fields.size}}
+                                            {{#if software_info.item_additional_fields.size.document_view}}
                                             <th>Size</th>
                                             {{/if}}
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1293,15 +1393,23 @@
                                             <td>{{time}}</td>
                                             <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="invoice/cancel/{{document_id}}">{{member_id}}</a></td>
                                             <td>{{name}}</td>
-                                            {{#if ../software_info.item_additional_fields.size}}
+                                            {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
-                                                {{#if ../software_info.item_additional_fields.size}}
+                                                {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
                                                 {{unit_name}}
                                                 {{/if}}

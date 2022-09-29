@@ -84,7 +84,7 @@ class Item
         $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
         $this->promotion_rules_property_update();
 
-        if ($this->item_additional_fields['rack']){
+        if ($this->item_additional_fields['rack']['active']){
             $racks = (new Rack($this->assistant->crud->connection))->get_racks($this->item_id);
             $rack_names = array();
             foreach ($racks as $rack){
@@ -1026,7 +1026,7 @@ class Item
                 //save unit
                 $this->save_unit();
 
-                if ($this->item_additional_fields['rack']) {
+                if ($this->item_additional_fields['rack']['active']) {
                     //save rack
                     $this->save_rack();
                 }
@@ -1131,7 +1131,7 @@ class Item
                 /// update default unit name
                 $this->update_default_unit();
 
-                if ($this->item_additional_fields['rack']) {
+                if ($this->item_additional_fields['rack']['active']) {
                     //delete before racks
                     (new Rack($this->assistant->crud->connection))->delete_racks($this->item_id);
                     //save rack

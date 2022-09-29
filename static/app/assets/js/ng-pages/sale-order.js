@@ -46,7 +46,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                     $scope.pos_switch = false;
                     Models.get_basic_info($http,$rootScope,function (data) {
                         $scope.software_info = Models.software_info($rootScope);
-                        $rootScope.size_switch = $scope.software_info.item_additional_fields.size;
+                        $rootScope.size_switch = $scope.software_info.item_additional_fields.size.active;
                         $rootScope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
 
                         $scope.set_payment_form_height = function(){

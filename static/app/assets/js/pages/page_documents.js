@@ -882,7 +882,7 @@ altair_documents  = {
     },
     items_loaded:false,
     item_selectize_requirement:function(key_name,dropDownAnimation,$http,$scope,stock_required,create=false,inventory_type=false,inventory_type_tooltip=true,rate_field_update=true){
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         Models.custom_selectize("#form_document_services .document-service-unit",{
             dropDownAnimation:dropDownAnimation,
@@ -1853,7 +1853,7 @@ altair_documents  = {
 
     return_form_requirement:function($scope,$http){
         let return_calculation = Models.return_calculation($scope);
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
 
         altair_documents.user_selectize($http,$scope);
@@ -2070,7 +2070,7 @@ altair_documents  = {
     },
     change_form_requirement:function($scope,$http){
         let change_calculation = Models.change_calculation($scope);
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         altair_documents.user_selectize($http,$scope);
 
@@ -2421,7 +2421,7 @@ altair_documents  = {
 
     append_required_stock_service: function($http,$scope,edit=false) {
         $rootScope = $scope.root;
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size;
+        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         let $invoice_services = $document_form.find('#form_document_services');
         if (edit){

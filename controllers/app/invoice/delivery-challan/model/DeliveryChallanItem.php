@@ -100,6 +100,8 @@ class DeliveryChallanItemDocumentChangeView extends DeliveryChallanItem {
     public $unit_name = "item_units.unit_name";
     public $default_unit_id = "items.default_unit_id";
     public $name = "items.name";
+    public $code = "items.code";
+    public $model_number = "items.model_number";
     public $bangla_item_name = "items.bangla_item_name";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";
