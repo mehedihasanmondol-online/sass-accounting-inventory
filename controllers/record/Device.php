@@ -136,11 +136,8 @@ class Device
 
         }
 
-        $logged_user_type = $this->assistant->client->logged_user_type();
-        if ($logged_user_type !== "system_designer"){
-            $sql .= "  and devices.user_id not like :system_user   ";
-            $data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
-        }
+        $sql .= "  and devices.user_id like :admin_user   ";
+        $data[':admin_user'] = (new IdInformation())->id_type('admin')."%";
 
         $sql .= " order by devices.time desc ";
 

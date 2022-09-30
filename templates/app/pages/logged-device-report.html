@@ -23,26 +23,7 @@
                                 <option value="">Admin</option>
                             </select>
                         </div>
-                        <!--<div class="uk-width-medium-1-1"></div>-->
-                        <!--<div class="uk-width-medium-2-10" data-uk-tooltip="" title="Shortcut range">-->
-                            <!--<select class="date-shortcut-selectize">-->
-                                <!--<option value="">Shortcut</option>-->
-                            <!--</select>-->
-                        <!--</div>-->
-                        <!--<div class="uk-width-medium-2-10">-->
-                            <!--<div class="uk-input-group" data-uk-tooltip="" title="To">-->
-                                <!--<label>From</label>-->
-                                <!--<input name="start_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>-->
 
-                            <!--</div>-->
-                        <!--</div>-->
-                        <!--<div class="uk-width-medium-2-10">-->
-                            <!--<div class="uk-input-group" data-uk-tooltip="" title="To">-->
-                                <!--<label>To</label>-->
-                                <!--<input name="end_date" class="md-input" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="" required>-->
-
-                            <!--</div>-->
-                        <!--</div>-->
 
                         <div class="uk-width-medium-2-10">
                         </div>
@@ -85,13 +66,16 @@
                         <table class="uk-table uk-table-hover uk-text-nowrap uk-table-striped">
                             <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Type</th>
-                                <th>App</th>
-                                <th>Brand</th>
-                                <th>Model number</th>
                                 <th>User name</th>
+                                <th>Designation</th>
                                 <th>Reg. Time</th>
+                                <th>Ip</th>
+                                <th>OS</th>
+                                <th>Type</th>
+                                <th>Browser</th>
+                                <th>Brand</th>
+                                <th>Model</th>
+
 
                             </tr>
                             </thead>
@@ -145,6 +129,10 @@
 <script class="row-template" type="row-template">
     {{#each this}}
     <tr ng-repeat="row in rows">
+        <td>{{user_name}}</td>
+        <td>{{designation}}</td>
+        <td>{{time}}</td>
+        <td>{{ip}}</td>
         <td>
             {{name}} {{version}}
             {{#ifCond platform '!=' ''}}
@@ -155,8 +143,7 @@
         <td>{{client_name}} {{client_type}}</td>
         <td>{{brand_name}}</td>
         <td>{{model_number}}</td>
-        <td>{{user_name}}</td>
-        <td>{{time}}</td>
+
 
     </tr>
     {{/each}}
