@@ -564,7 +564,6 @@ class Damage
         return true;
     }
 
-
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -595,6 +594,7 @@ class Damage
 
                 /// save bill damage information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save damage items information
                 $this->save_damage_items();
@@ -711,6 +711,7 @@ class Damage
                 /// update invoice sale information
                 $this->edit_basic();
 
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
                 // save document profs
                 $image_upload = $this->save_images();
                 if (!$image_upload->status){

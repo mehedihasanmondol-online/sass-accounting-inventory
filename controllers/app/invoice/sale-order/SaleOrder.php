@@ -863,6 +863,7 @@ class SaleOrder
 
                 /// save invoice saleOrder information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save invoice items information
                 $this->save_sale_order_items();

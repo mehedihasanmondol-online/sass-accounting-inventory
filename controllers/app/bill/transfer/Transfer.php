@@ -826,6 +826,7 @@ class Transfer
 
                 /// save bill transfer information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save transfer items information
                 $this->save_transfer_items();
@@ -962,6 +963,7 @@ class Transfer
 
                 /// update invoice sale information
                 $this->edit_basic();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs
                 $image_upload = $this->save_images();

@@ -494,6 +494,7 @@ class PurchaseReturn
 
                 /// save return information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save return items information
                 $this->save_return_items();
@@ -596,6 +597,7 @@ class PurchaseReturn
 
                 /// update bill purchase information
                 $this->edit_basic();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs
                 $image_upload = $this->save_images();

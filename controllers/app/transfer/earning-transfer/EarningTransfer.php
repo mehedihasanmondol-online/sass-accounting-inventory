@@ -332,6 +332,7 @@ class EarningTransfer
 
                 /// save  information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
 
                 // save document profs

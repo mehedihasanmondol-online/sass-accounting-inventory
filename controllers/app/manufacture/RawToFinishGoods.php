@@ -726,6 +726,7 @@ class RawToFinishGoods
 
                 /// save manufacture finish_goods information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save finish_goods items information
                 $this->save_items();
@@ -842,6 +843,7 @@ class RawToFinishGoods
 
                 /// update invoice sale information
                 $this->edit_basic();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs
                 $image_upload = $this->save_images();

@@ -459,6 +459,7 @@ class ReceiptCollection
 
                 /// save bill Voucher information
                 $this->create();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 //save Voucher items information
                 $this->save_receipt_items();
@@ -568,6 +569,7 @@ class ReceiptCollection
 
                 /// update invoice sale information
                 $this->edit_basic();
+                (new DocumentNote($this->assistant->crud->connection))->save_note($this->document_id,$this->issue_date,$this->note);
 
                 // save document profs
                 $image_upload = $this->save_images();
