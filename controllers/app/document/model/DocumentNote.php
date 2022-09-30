@@ -38,3 +38,15 @@ class DocumentNoteView extends DocumentNote {
         $this->note = "document_notes.note";
     }
 }
+
+class DocumentNoteReportView extends DocumentNote {
+    public $member_id = "documents.member_id";
+    public $time = "documents.time";
+    public $document_type = "documents.type";
+    public $type_option = "documents.type_option";
+    public function __construct()
+    {
+        $this->note = "document_notes.note";
+        $this->document_id = "document_notes.document_id";
+    }
+}

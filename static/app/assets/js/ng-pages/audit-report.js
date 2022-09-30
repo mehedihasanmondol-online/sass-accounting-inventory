@@ -125,7 +125,7 @@ app.register.controller("audit_report",['$scope','$http','$rootScope','service',
                         let document_type_selectize = Models.get_selectize_instance(".document-type-selectize");
                         if (document_type_selectize){
                             let value = document_type_selectize.getValue();
-                            let document_info = Models.filter_in_array(document_types,{label:value});
+                            let document_info = Models.filter_in_array(all_document_types,{label:value});
                             if (document_info){
                                 other.data.document_type = document_info.value;
                             }

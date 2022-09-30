@@ -460,6 +460,8 @@
 
 
 
+
+
         function get_earning_transfer_data(){
             $request_instance = new ProfitLossReport();
             $end_date = (new AccountsEndingBalance($request_instance->assistant->crud->connection))->get_last_entry_date();
@@ -1447,6 +1449,11 @@
         function audit_report($export=false){
             return (new AuditReport())->get_report($export)->conclusion();
         }
+
+        function document_note_report($export=false){
+            return (new DocumentNoteReport())->get_report($export)->conclusion();
+        }
+
 
         function get_lc_last_update(){
             return (new LastUpdate())->lc_update()->conclusion();

@@ -189,6 +189,7 @@ var urls = {
     promotion_item_report:{"url":"/promotion-item-report","page":"promotion-item-report"},
     stock_in_report:{"url":"/stock-in-report","page":"stock-in-report"},
     audit_report:{"url":"/audit-report","page":"audit-report"},
+    document_note_report:{"url":"/document-note-report","page":"document-note-report"},
     stock_in_delete_report:{"url":"/stock-in-delete-report","page":"stock-in-delete-report"},
     delivered_delete_report:{"url":"/delivered-delete-report","page":"delivered-delete-report"},
     stock_out_report:{"url":"/stock-out-report","page":"stock-out-report"},
