@@ -213,8 +213,11 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
 
                             if (Models.logged_user_type($rootScope) === 'customer'){
                                 $location.path("/invoice/sale")
-
                             }
+                            else if (Models.logged_user_type($rootScope) === 'vendor'){
+                                $location.path("/bill/purchase")
+                            }
+
                         }
 
 

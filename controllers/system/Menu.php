@@ -1726,10 +1726,30 @@ class Menu
                 "side_bar_view" => 0
             );
 
-
-
-
-
+        }
+        elseif ($this->assistant->client->logged_user_type() == 'vendor'){
+            $list[] = array(
+                "id" => 226,
+                "menu_name" => "Bill",
+                "parent_id" => 0,
+                "link" => "bill/purchase",
+                "icon" => "<i class='material-icons'>library_books</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "vendor" => 1,
+                "side_bar_view" => 1
+            );
+            $list[] = array(
+                "id" => 221,
+                "menu_name" => "return",
+                "parent_id" => 0,
+                "link" => "bill/return",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "vendor" => 1,
+                "side_bar_view" => 0
+            );
 
 
         }

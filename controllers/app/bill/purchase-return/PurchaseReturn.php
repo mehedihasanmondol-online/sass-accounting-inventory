@@ -250,7 +250,13 @@ class PurchaseReturn
             if ($return_document_custom_property_view->payment_amount <= 0){
                 $return_document_custom_property_view->payment_switch = 0;
             }
-            $return_document_custom_property_view->activities = $this->get_activities($document_id);
+            if ($this->assistant->client->logged_user_type() == "vendor"){
+                $return_document_custom_property_view->payment_switch = 0;
+            }
+
+            if ($this->assistant->client->logged_user_type() != "vendor"){
+                $return_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
 
             $return_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
 

@@ -236,7 +236,9 @@ class Purchase
 
             $purchase_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($document_id);
 
-            $purchase_document_custom_property_view->activities = $this->get_activities($document_id);
+            if ($this->assistant->client->logged_user_type() != "vendor"){
+                $purchase_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
 
             $document_action_permissions = (new PageComponent($this->assistant->crud->connection))->document_action_permissions($this->document_type_id,$this->document_type_option_id);
 
@@ -279,6 +281,10 @@ class Purchase
             $purchase_document_custom_property_view->payments = array();
         }
 
+        if ($this->assistant->client->logged_user_type() == "vendor"){
+            $purchase_document_custom_property_view->payment_switch = 0;
+        }
+
 
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
         আর dropdown available calculation এর জন্য document action switch ব্যবহার করব, যেহেতু pagecomponent permission দিয়ে
@@ -298,6 +304,7 @@ class Purchase
                 $purchase_document),
                 get_object_vars($purchase_document_custom_property_view),
                 $maintainer_info,
+                $this->document_change_view_data($document_id),
                 $document_action_instance->get_action_data(),
                 $document_action_permissions);
         }
@@ -309,6 +316,7 @@ class Purchase
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -323,10 +331,15 @@ class Purchase
         $data = array(
             ":delete" => 2,
         );
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
         if ($document_id){
             $sql .= ' and bill_purchases.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
@@ -383,6 +396,18 @@ class Purchase
         return $this->get_list(array("document_id" => $document_id),1)->data;
     }
 
+    public function document_change_view_data($document_id){
+
+        $change_view = new PurchaseChangeViewMeta();
+        $return_item_instance = new PurchaseReturnItem($this->assistant->crud->connection);
+        $change_view->return_items = $return_item_instance->get_purchase_return_items($document_id);
+
+        if ($change_view->return_items){
+            $change_view->all_change_available = 1;
+        }
+
+        return get_object_vars($change_view);
+    }
     public function today_purchases(){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDashboardView());
         $sql = "left join documents on documents.document_id = bill_purchases.document_id 

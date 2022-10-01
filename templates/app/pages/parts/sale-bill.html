@@ -1129,12 +1129,12 @@
                                         {{/each}}
                                         {{/ifCond}}
 
-                                        {{#ifCond document_type '==' 'bill'}}
+                                        {{#ifCond document_type '==' '2'}}
                                         {{#each return_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/bill_return/{{document_id}}">{{member_id}}</a></td>
-                                            <td>{{item_name}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/return/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
