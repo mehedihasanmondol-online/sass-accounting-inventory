@@ -10,6 +10,14 @@ app.register.controller("profile",['$scope','$http','$rootScope','service','$loc
             if (Models.logged_user_type($rootScope) === 'distributor' && Models.logged_user_id($rootScope) === data.user_id){
                 $location.path('/distributor/'+ $routeParams.member_id);
             }
+            else if (Models.logged_user_type($rootScope) === 'customer' && Models.logged_user_id($rootScope) === data.user_id){
+                $location.path('/customer/'+ $routeParams.member_id);
+            }
+            else if (Models.logged_user_type($rootScope) === 'vendor' && Models.logged_user_id($rootScope) === data.user_id){
+                $location.path('/vendor/'+ $routeParams.member_id);
+            }
+
+
 
             // reformat joining date for date picker
             let joining_date = $scope.user.joining_date;

@@ -53,13 +53,22 @@
                                             <label>Address</label>
                                             <input class="md-input" name="address_line_1" value="((user.address))">
                                         </div>
-                                        <div class="uk-width-medium-1-2">
-                                            <label for="user_name">Contact person</label>
-                                            <input class="md-input" id="user_name" type="text" name="contact_person"  required value="((user.contact_person))">
-                                        </div>
+
                                         <div class="uk-width-medium-1-2">
                                             <label for="mobile">Mobile</label>
                                             <input class="md-input" type="tel" name="mobile" required id="mobile" value="((user.mobile))">
+                                        </div>
+                                        <div class="uk-width-medium-1-2 password-relative">
+                                            <div >
+                                                <input type="text" style="display:none;">
+                                            </div>
+                                            <label for="password">Password</label>
+                                            <input class="md-input" type="password"  id="password" name="password" autocomplete="new-password">
+                                            <span class="password-show-button"><i class="material-icons md-icon">remove_red_eye</i> </span>
+                                        </div>
+                                        <div class="uk-width-medium-1-2">
+                                            <label for="user_name">Contact person</label>
+                                            <input class="md-input" id="user_name" type="text" name="contact_person"  required value="((user.contact_person))">
                                         </div>
                                         <div class="uk-width-medium-1-2">
                                             <label>2nd contact</label>
@@ -133,7 +142,7 @@
                     </div>
                 </div>
             </div>
-            <div class="uk-width-medium-3-10">
+            <div class="uk-width-medium-3-10"   ng-if="additional_update">
                 <div class="md-card">
                     <div class="md-card-content">
                         <h3 class="heading_c uk-margin-medium-bottom">Other settings</h3>
@@ -182,7 +191,7 @@
                                 Balance
                                 <span class="uk-display-block uk-text-large user-balance">((user.balance | readable_number))</span>
                             </div>
-                            <div class="md-card-overlay-content">
+                            <div class="md-card-overlay-content"  ng-if="basic_info.logged_user_id !== user.user_id">
                                 <div class="uk-clearfix md-card-overlay-header">
                                     <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
                                     <h3>

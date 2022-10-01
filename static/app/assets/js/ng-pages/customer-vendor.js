@@ -18,10 +18,14 @@ app.register.controller("customer_vendor",['$scope','$http','$rootScope','servic
     if (page_name === "company"){
         $scope.business_category_switch = 1;
     }
-    Models.get_basic_info($http,$rootScope,function () {
+    $scope.my_profile = 1;
+    Models.get_basic_info($http,$rootScope,function (basic_info) {
         let member_id = $routeParams.member_id;
         Models.request_sender($http,"get","customer_vendor_info",function (data) {
             // console.log(data);
+            if (basic_info.logged_user_id !== data.user_id){
+                $scope.my_profile = 0;
+            }
             if (user_type === "company"){
                 if (Models.is_main_domain($rootScope)){
                     $scope.main_domain = true;
@@ -30,6 +34,10 @@ app.register.controller("customer_vendor",['$scope','$http','$rootScope','servic
                         clipboard.init();
                     });
                 }
+            }
+
+            if ($scope.my_profile){
+                $scope.page_title = "Profile";
             }
 
             $scope.user = data;

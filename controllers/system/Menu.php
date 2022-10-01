@@ -1725,6 +1725,19 @@ class Menu
                 "customer" => 1,
                 "side_bar_view" => 0
             );
+            $list[] = array(
+                "id" => 229,
+                "menu_name" => "edit-customer",
+                "parent_id" => 0,
+                "link" => "edit-customer",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+
+
 
         }
         elseif ($this->assistant->client->logged_user_type() == 'vendor'){
@@ -1740,7 +1753,7 @@ class Menu
                 "side_bar_view" => 1
             );
             $list[] = array(
-                "id" => 221,
+                "id" => 227,
                 "menu_name" => "return",
                 "parent_id" => 0,
                 "link" => "bill/return",
@@ -1750,6 +1763,31 @@ class Menu
                 "vendor" => 1,
                 "side_bar_view" => 0
             );
+
+            $list[] = array(
+                "id" => 230,
+                "menu_name" => "vendor",
+                "parent_id" => 0,
+                "link" => "vendor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "vendor" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 231,
+                "menu_name" => "edit vendor",
+                "parent_id" => 0,
+                "link" => "edit-vendor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "vendor" => 1,
+                "side_bar_view" => 0
+            );
+
+
 
 
         }

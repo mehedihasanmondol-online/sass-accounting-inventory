@@ -9,13 +9,21 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
         $scope.business_category_switch = 1;
     }
     $scope.rootScope = $rootScope;
+    $scope.additional_update = 0;
+    $scope.my_profile = 1;
+
     Models.handlebars_resource(function () {
         Models.dropify_resource(function () {
-            Models.get_basic_info($http,$rootScope,function () {
+            Models.get_basic_info($http,$rootScope,function (basic_info) {
+
                 let user_id = $routeParams.user_id;
                 $scope.is_main_domain = Models.is_main_domain($rootScope);
                 $scope.doctor_and_patient = Models.software_setting_by_key('doctor_and_patient',$rootScope);
                 Models.request_sender($http,"get","customer_vendor_info",function (data) {
+                    if (basic_info.logged_user_id !== data.user_id){
+                        $scope.additional_update = 1;
+                        $scope.my_profile = 0;
+                    }
                     $scope.user = data;
                     $scope.user.patient = Number(data.patient);
                     $scope.user_type = Models.id_type_name(data.user_id,$rootScope);
@@ -198,6 +206,10 @@ app.register.controller("edit_customer_vendor",['$scope','$http','$rootScope','s
                             }
                             else if (user_type === "vendor"){
                                 url = "/vendors";
+                            }
+
+                            if ($scope.my_profile){
+                                url = "/"+user_type+"/"+$scope.user.member_id;
                             }
 
                             Models.add_action(data,$location,url);
