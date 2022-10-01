@@ -338,15 +338,13 @@
                             <th>Sl</th>
                             <th>Item name</th>
 
+                            {{#if software_info.item_additional_fields.size.document_view}}
+                            <th>Size</th>
+                            {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
 
-                            {{#each software_info.item_additional_fields}}
-                                {{#if software_info.item_additional_fields.size.document_view}}
-                                <th>Size</th>
-                                {{/if}}
-                            {{/each}}
 
 
                             {{#if software_info.item_additional_fields.brand.document_view}}
@@ -429,7 +427,11 @@
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '2'}}
-                            <td>{{quantity}} {{unit_name}}</td>
+                            <td>
+                                {{quantity}}
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}</td>
+
+
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '1'}}

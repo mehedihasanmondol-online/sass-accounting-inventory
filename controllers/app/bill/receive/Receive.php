@@ -426,7 +426,7 @@ class Receive
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(39,$this->receiver_id,'',$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
+            $accounts_manager_instance->add_registry(39,$this->receiver_id,$item['branch_item_id'],$item['line_total'],"Transfer receive item ".$description,join(',',$advance_sources));
 
         }
 
