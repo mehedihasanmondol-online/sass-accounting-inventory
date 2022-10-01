@@ -226,6 +226,10 @@ class SaleChange
             if ($change_document_custom_property_view->payment_amount <= 0){
                 $change_document_custom_property_view->payment_switch = 0;
             }
+            if ($this->assistant->client->logged_user_type() == "customer"){
+                $change_document_custom_property_view->payment_switch = 0;
+            }
+
             if ($change_document->payment_type == "collection"){
                 $change_document_custom_property_view->payment_button_text = "Collection";
                 $change_document_custom_property_view->payments = (new Payment($this->assistant->crud->connection))->get_payment_records($change_document->document_id);
