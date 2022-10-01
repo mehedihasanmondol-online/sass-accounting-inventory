@@ -70,6 +70,7 @@ class SaleReturn
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -84,10 +85,17 @@ class SaleReturn
         $data = array(
             ":delete" => 2,
         );
+
         if ($document_id){
             $sql .= ' and invoice_sale_returns.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
+
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
             $data[':branch_id'] = $this->assistant->client->logged_branch_id();
@@ -211,7 +219,10 @@ class SaleReturn
             if ($return_document_custom_property_view->payment_amount <= 0){
                 $return_document_custom_property_view->payment_switch = 0;
             }
-            $return_document_custom_property_view->activities = $this->get_activities($document_id);
+
+            if ($this->assistant->client->logged_user_type() != "customer"){
+                $return_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
 
         }
 

@@ -581,15 +581,27 @@
 
                     elseif ($document_type == "invoice" and $document_type_option == "challan"){
                         $request_instance = new DeliveryChallan();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? ''
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "cancel"){
                         $request_instance = new UndeliveredCancel();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? ''
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
                         $request_instance = new SaleUndelivered();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? ''
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "invoice" and ($document_type_option == "draft" or $document_type_option == "requisition")){
                         $request_instance = new SaleDraft();
@@ -604,11 +616,19 @@
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "return"){
                         $request_instance = new SaleReturn();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? '',
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "invoice" and $document_type_option == "change"){
                         $request_instance = new SaleChange();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? ''
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type_option == "invoice_money_receipt"
                         or $document_type_option == "change_money_receipt"
@@ -630,7 +650,11 @@
 
                     elseif ($document_type == "bill" and $document_type_option == "purchase"){
                         $request_instance = new Purchase();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? '',
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "bill" and $document_type_option == "draft"){
                         $request_instance = new PurchaseDraft();
@@ -638,7 +662,11 @@
                     }
                     elseif ($document_type == "bill" and $document_type_option == "return"){
                         $request_instance = new PurchaseReturn();
-                        $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                        $result = $request_instance->get_list(array(
+                            "document_id"=>$document_id,
+                            "search_keyword" => $keyword,
+                            "receiver_id" => $query_data['receiver_id'] ?? '',
+                        ),$limit,$skip)->conclusion();
                     }
                     elseif ($document_type == "bill" and $document_type_option == "transfer"){
                         $request_instance = new Transfer();

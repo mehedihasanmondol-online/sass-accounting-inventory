@@ -710,6 +710,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     data:{}
                                 };
                                 $scope.query_data = {};
+
                                 $scope.collection_name = "documents";
                                 $scope.limit = 50;
                                 $scope.skip = 0;
@@ -720,6 +721,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                 if (page_name === 'requisition'){
                                     $scope.query_data.receiver_id = $scope.distributor_id;
                                 }
+                                if (logged_user_type === 'customer' || logged_user_type === 'vendor' ){
+                                    $scope.query_data.receiver_id = Models.logged_user_id($rootScope);
+                                }
+
 
                                 if ($scope.requisition_mode){
                                     $scope.query_data.requisition_mode = $scope.requisition_mode;

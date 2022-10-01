@@ -1387,8 +1387,8 @@ class Menu
             ),
             array(
                 "id" => 219,
-                "menu_name" => "Document note",
-                "parent_id" => 105,
+                "menu_name" => "Notes",
+                "parent_id" => 190,
                 "link" => "document-note-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
                 "active" => 1,
@@ -1402,7 +1402,7 @@ class Menu
 
             array(
                 "id" => 218,
-                "menu_name" => "Logged device",
+                "menu_name" => "Device",
                 "parent_id" => 190,
                 "link" => "logged-device-report",
                 "icon" => "<i class='material-icons'>timeline</i>",
@@ -1642,7 +1642,7 @@ class Menu
 
         }
 
-        if ($this->assistant->client->logged_user_type() == 'sale_representative'){
+        elseif ($this->assistant->client->logged_user_type() == 'sale_representative'){
             $list[] = array(
                 "id" => 201,
                 "menu_name" => "Sale order",
@@ -1657,6 +1657,83 @@ class Menu
 
 
         }
+
+        elseif ($this->assistant->client->logged_user_type() == 'customer'){
+            $list[] = array(
+                "id" => 220,
+                "menu_name" => "Invoice",
+                "parent_id" => 0,
+                "link" => "invoice/sale",
+                "icon" => "<i class='material-icons'>library_books</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 1
+            );
+            $list[] = array(
+                "id" => 221,
+                "menu_name" => "undelivered",
+                "parent_id" => 0,
+                "link" => "invoice/undelivered",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 222,
+                "menu_name" => "challan",
+                "parent_id" => 0,
+                "link" => "invoice/challan",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 223,
+                "menu_name" => "return",
+                "parent_id" => 0,
+                "link" => "invoice/return",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 224,
+                "menu_name" => "change",
+                "parent_id" => 0,
+                "link" => "invoice/change",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 225,
+                "menu_name" => "cancel",
+                "parent_id" => 0,
+                "link" => "invoice/cancel",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+
+
+
+
+
+
+
+        }
+
 
 
 

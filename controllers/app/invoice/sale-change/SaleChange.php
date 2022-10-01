@@ -71,6 +71,7 @@ class SaleChange
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -89,6 +90,11 @@ class SaleChange
             $sql .= ' and invoice_delivery_changes.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
+
 
         if (!$document_id){
             $sql .= '  and documents.branch_id = :branch_id ';
@@ -228,7 +234,9 @@ class SaleChange
             elseif ($change_document->payment_type == "payment"){
                 $change_document_custom_property_view->payment_button_text = "Payment";
             }
-            $change_document_custom_property_view->activities = $this->get_activities($document_id);
+            if ($this->assistant->client->logged_user_type() != "customer"){
+                $change_document_custom_property_view->activities = $this->get_activities($document_id);
+            }
 
 
 

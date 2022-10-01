@@ -212,7 +212,7 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                             $scope.page_permission = 0;
 
                             if (Models.logged_user_type($rootScope) === 'customer'){
-                                $scope.customer_home = 1;
+                                $location.path("/invoice/sale")
 
                             }
                         }

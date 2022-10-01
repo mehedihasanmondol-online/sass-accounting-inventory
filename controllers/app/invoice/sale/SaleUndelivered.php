@@ -21,6 +21,7 @@ class SaleUndelivered
         $debugger = new Debugger();
         $document_id = $requirement['document_id'] ?? '';
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $receiver_id = $requirement['receiver_id'] ?? '';
 
         $multiple_result = true;
         if ($document_id){
@@ -41,6 +42,12 @@ class SaleUndelivered
             $sql .= ' and invoice_sales.document_id = :document_id ';
             $data[':document_id'] = $document_id;
         }
+
+        if ($receiver_id){
+            $sql .= ' and documents.receiver_id = :receiver_id ';
+            $data[':receiver_id'] = $receiver_id;
+        }
+        
         if ($search_keyword){
             $sql .= " and 
             ( 
