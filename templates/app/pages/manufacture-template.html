@@ -4,7 +4,7 @@
                 <div class="uk-grid " data-uk-grid-margin data-uk-grid-match >
                     <div class="uk-width-large-1-11">
                         <div class="md-card user_content">
-                            <h4 class="heading_c uk-margin-bottom ">Item information <a href="edit-manufacture-template/((template.id))" class="uk-float-right" data-uk-tooltip="" title="Edit"><i class="material-icons md-icon">create</i> </a></h4>
+                            <h4 class="heading_c uk-margin-bottom ">Item information <a ng-if="customize_permission" href="edit-manufacture-template/((template.id))" class="uk-float-right" data-uk-tooltip="" title="Edit"><i class="material-icons md-icon">create</i> </a></h4>
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-8-10 parsley-row">
                                     <div class="uk-grid "  data-uk-grid-margin>
@@ -29,13 +29,13 @@
                                                             <table class="uk-table">
                                                                 <tr>
                                                                     <th>Item</th>
-                                                                    <th ng-if="software_info.item_additional_fields.size">Size</th>
+                                                                    <th ng-if="software_info.item_additional_fields.size.active">Size</th>
                                                                     <th>Unit</th>
                                                                     <th>Quantity</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.finish_goods">
                                                                     <td>((item.item_name))</td>
-                                                                    <td ng-if="software_info.item_additional_fields.size">((item.size))</td>
+                                                                    <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
                                                                     <td>((item.quantity))</td>
                                                                 </tr>
@@ -54,13 +54,13 @@
                                                             <table class="uk-table">
                                                                 <tr>
                                                                     <th>Item</th>
-                                                                    <th ng-if="software_info.item_additional_fields.size">Size</th>
+                                                                    <th ng-if="software_info.item_additional_fields.size.active">Size</th>
                                                                     <th>Unit</th>
                                                                     <th>Quantity</th>
                                                                 </tr>
                                                                 <tr ng-repeat="item in template.raw_materials">
                                                                     <td>((item.item_name))</td>
-                                                                    <td ng-if="software_info.item_additional_fields.size">((item.size))</td>
+                                                                    <td ng-if="software_info.item_additional_fields.size.active">((item.size))</td>
                                                                     <td>((item.unit))</td>
                                                                     <td>((item.quantity))</td>
                                                                 </tr>

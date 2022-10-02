@@ -508,7 +508,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return Handlebars.compile(html)(data);
                                     },
                                     orderable:false
-                                }
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return "<a href='manufacture-template/"+row_data.id+"'>"+data+"</a>"
+                                    },
+                                    orderable:false
+                                },
                             ];
 
                             $scope.table_columns_format = [
