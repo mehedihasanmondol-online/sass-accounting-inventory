@@ -206,7 +206,9 @@ class Receive
             get_object_vars($transfer_document_custom_property_view),
             $maintainer_info,
             $document_action_instance->get_action_data(),
-            $document_action_permissions);
+            $document_action_permissions,
+            array("total_available_action" => 0)
+        );
     }
 
     public function get_activities($document_id){

@@ -138,24 +138,26 @@
         </div>
 
         {{#if customization}}
-        <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print" data-uk-grid-margin="">
-            <div class="uk-width-medium-4-10 hr-line">
-                <hr class="uk-grid-divider">
-            </div>
-            <div class="uk-width-medium-2-10 info-buttons uk-text-center">
-                <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
-                    <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
-                    <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
-
-
+            {{#ifCond confirm '==' 1}}
+            <div class="uk-grid uk-margin-top invoice-info-helper uk-margin-bottom hidden-print" data-uk-grid-margin="">
+                <div class="uk-width-medium-4-10 hr-line">
+                    <hr class="uk-grid-divider">
                 </div>
-            </div>
-            <div class="uk-width-medium-4-10 hr-line">
-                <hr class="uk-grid-divider">
-            </div>
+                <div class="uk-width-medium-2-10 info-buttons uk-text-center">
+                    <div class="md-btn-group uk-margin-small-top report-view-type" data-uk-button-radio="{target:'.md-btn'}">
+                        <button class="md-btn md-btn-wave waves-effect waves-button uk-active md-btn-small" data-type="summary">{{document_type_option_name}}</button>
+                        <button class="md-btn md-btn-wave waves-effect waves-button md-btn-small" data-type="receive">Receive</button>
 
 
-        </div>
+                    </div>
+                </div>
+                <div class="uk-width-medium-4-10 hr-line">
+                    <hr class="uk-grid-divider">
+                </div>
+
+
+            </div>
+            {{/ifCond}}
         {{/if}}
 
         <div class="uk-grid uk-margin-large-bottom">

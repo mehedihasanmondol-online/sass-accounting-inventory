@@ -12,6 +12,6 @@ class ReceiveBillOptionSwitch extends \App\Document\Model\DocumentActionSwitch
 
     public function __construct()
     {
-//        $this->confirm = 1;
+        $this->confirm = 1;
     }
 }

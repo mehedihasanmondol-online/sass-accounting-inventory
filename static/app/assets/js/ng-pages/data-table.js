@@ -642,6 +642,10 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     targets:-1,
                                     render:function (data) {
+                                        if (Models.logged_user_type($rootScope) === "auditor"){
+                                            return "";
+                                        }
+
                                         let html = $(".payment-request-action").html();
                                         let template = Handlebars.compile(html)(data);
                                         return template;
