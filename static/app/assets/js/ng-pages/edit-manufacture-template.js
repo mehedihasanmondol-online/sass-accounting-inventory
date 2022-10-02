@@ -78,7 +78,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                 //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                                 this_unit_selecter.clearOptions();
                                                 this_unit_selecter.clearOptions();
-                                                if (size_switch){
+                                                if (size_switch && this_size_selecter){
                                                     this_size_selecter.clearOptions();
                                                     this_size_selecter.clearOptions();
                                                 }
@@ -95,7 +95,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                     i++;
                                                 }
 
-                                                if (size_switch) {
+                                                if (size_switch && this_size_selecter) {
                                                     i = 0;
 
                                                     for (let item of sizes) {
