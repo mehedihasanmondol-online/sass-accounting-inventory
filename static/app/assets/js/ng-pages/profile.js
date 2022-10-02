@@ -1,7 +1,10 @@
 // profile
 app.register.controller("profile",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    $scope.customize_permission = 0;
     Models.get_basic_info($http,$rootScope,function () {
-
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         $scope.logged_member_id = Models.logged_user($rootScope).member_id || '';
         $routeParams.member_id = $routeParams.member_id || $scope.logged_member_id;
 

@@ -123,6 +123,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     targets:1,
                                     orderable:false
                                 },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return "<a href='item/"+row_data.item_id+"'>"+data+"</a>"
+                                    },
+                                    orderable:false
+                                },
 
                             ];
                             $scope.table_columns_format = [
@@ -259,7 +266,14 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return template;
                                     },
                                     orderable:false
-                                }
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return "<a href='vendor/"+row_data.member_id+"'>"+data+"</a>"
+                                    },
+                                    orderable:false
+                                },
                             ];
                             $scope.table_columns_format = [
                                 {
@@ -361,7 +375,15 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                         return template;
                                     },
                                     orderable:false
-                                }
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return "<a href='distributor/"+row_data.member_id+"'>"+data+"</a>"
+                                    },
+                                    orderable:false
+                                },
+
                             ];
 
                             $scope.table_columns_format = [
@@ -428,6 +450,13 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             active:data
                                         });
                                     },
+                                },
+                                {
+                                    targets:0,
+                                    render:function (data,m,row_data) {
+                                        return "<a href='service/"+row_data.id+"'>"+data+"</a>"
+                                    },
+                                    orderable:false
                                 },
 
 
@@ -820,7 +849,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     orderable:false
                                 },
                                 {
-                                    targets:4,
+                                    targets:-1,
                                     render:function (data) {
                                         let html = $(".bank-cash-new-balance-button-template").html();
                                         let template = Handlebars.compile(html)(data);
@@ -1458,6 +1487,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             ];
                         }
 
+                        if (Models.logged_user_type($rootScope) === 'auditor'){
+                            let index_number = Models.index_number($scope.table_columns_format,'name','Action');
+                            if (index_number !== -1){
+                                $scope.table_columns_format.splice(index_number,1);
+                            }
+
+                            index_number = Models.index_number($scope.columnDefs,'targets',-1);
+                            if (index_number !== -1){
+                                $scope.columnDefs.splice(index_number,1);
+                            }
+
+                        }
+
                         // make table required format
                         $scope.column_format = [];
                         let i = 0;
@@ -1523,22 +1565,24 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 onTableInit:function (table) {
 
-                                    let button_template = $(".add-button").html();
-                                    let button_list = Models.list_of_add_buttons();
-                                    let button_data = Models.filter_in_array(button_list,{label:page_name});
-                                    if (button_template !== undefined && button_data){
-                                        let button_html = Models.compiler(button_template,button_data);
-                                        $(".dt_colVis_buttons .btn-group").append(button_html);
+                                    if (Models.logged_user_type($rootScope) !== "auditor"){
+                                        let button_template = $(".add-button").html();
+                                        let button_list = Models.list_of_add_buttons();
+                                        let button_data = Models.filter_in_array(button_list,{label:page_name});
+                                        if (button_template !== undefined && button_data){
+                                            let button_html = Models.compiler(button_template,button_data);
+                                            $(".dt_colVis_buttons .btn-group").append(button_html);
+                                        }
                                     }
+
                                     $timeout(function () {
                                         $(".dataTables_filter [type='search']").attr("placeholder", "Search...");
                                     },500);
 
                                     if(page_name === 'bank-cashes'){
-                                        let button_template = $(".bank-cash-display-template").html();
-                                        $(".dt_colVis_buttons .btn-group").append(button_template);
 
-                                        let columns_numbers = [3,4];
+
+                                        let columns_numbers = [3,-1];
                                         function columns_visible(){
                                             for(let column_number of columns_numbers){
                                                 table.column(column_number).visible(true);
@@ -1550,12 +1594,19 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                             }
                                         }
                                         columns_disable();
-                                        $("#page_content").on("click",".view-mode",function () {
-                                            columns_disable();
-                                        });
-                                        $("#page_content").on("click",".input-mode",function () {
-                                            columns_visible();
-                                        });
+
+                                        if (Models.logged_user_type($rootScope) !== "auditor"){
+                                            let button_template = $(".bank-cash-display-template").html();
+                                            $(".dt_colVis_buttons .btn-group").append(button_template);
+
+                                            $("#page_content").on("click",".view-mode",function () {
+                                                columns_disable();
+                                            });
+                                            $("#page_content").on("click",".input-mode",function () {
+                                                columns_visible();
+                                            });
+                                        }
+
 
 
 

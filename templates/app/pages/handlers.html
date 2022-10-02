@@ -7,7 +7,7 @@
                 <div class="uk-width-medium-1-2">
                     <div class="uk-vertical-align">
                         <div class="uk-vertical-align-middle ">
-                            <ul id="contact_list_filter" class="uk-subnav uk-subnav-pill uk-margin-remove">
+                            <ul id="contact_list_filter" ng-if="customize_permission" class="uk-subnav uk-subnav-pill uk-margin-remove">
                                 <li ng-if="controller_type" class=""><a href="add-controller/((controller_type))((reference_url_text))">Add new</a></li>
                             </ul>
                         </div>
@@ -27,7 +27,7 @@
         <div ng-repeat="user in rows" class="uk-width-small-1-2 uk-width-medium-1-3 uk-width-large-1-4 uk-width-xlarge-1-5 uk-margin-bottom">
             <div class="md-card md-card-hover">
                 <div class="md-card-head">
-                    <div class="md-card-head-menu" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
+                    <div class="md-card-head-menu" ng-if="customize_permission" data-uk-dropdown="{pos:'bottom-right',mode:'click'}">
                         <i class="md-icon material-icons">&#xE5D4;</i>
                         <div class="uk-dropdown uk-dropdown-small">
                             <ul class="uk-nav">
@@ -38,12 +38,14 @@
                             </ul>
                         </div>
                     </div>
+                    <a href="profile/((user.member_id))">
                     <div class="uk-text-center">
                         <img class="md-card-head-avatar" ng-src="((user.image))" alt="((user.name))"/>
                     </div>
                     <h3 class="md-card-head-text uk-text-center">
                         ((user.name))   <span class="uk-text-truncate">((user.member_id))</span>
                     </h3>
+                    </a>
                 </div>
                 <div class="md-card-content">
                     <ul class="md-list">

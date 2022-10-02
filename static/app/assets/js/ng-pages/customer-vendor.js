@@ -19,7 +19,11 @@ app.register.controller("customer_vendor",['$scope','$http','$rootScope','servic
         $scope.business_category_switch = 1;
     }
     $scope.my_profile = 1;
+    $scope.customize_permission = 0;
     Models.get_basic_info($http,$rootScope,function (basic_info) {
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         let member_id = $routeParams.member_id;
         Models.request_sender($http,"get","customer_vendor_info",function (data) {
             // console.log(data);

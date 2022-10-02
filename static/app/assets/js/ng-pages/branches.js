@@ -32,7 +32,11 @@ app.register.controller("branches",['$scope','$http','$rootScope','service','$lo
     }
     $scope.query_data.type = $scope.type;
 
+    $scope.customize_permission = 0;
     Models.get_basic_info($http,$rootScope,function (data) {
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         // console.log(Models.id_types);
         $scope.contact_list_init = function(){
             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {

@@ -2,7 +2,11 @@
 app.register.controller("branch",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.page_title = "Branch info";
     $scope.edit_page_name = "edit-branch";
+    $scope.customize_permission = 0;
     Models.get_basic_info($http,$rootScope,function () {
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         let page_name = Models.page_name($location);
         if (page_name === "my-company"){
             $scope.page_title = "Company info";

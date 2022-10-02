@@ -4,7 +4,11 @@ app.register.controller("distributor",['$scope','$http','$rootScope','service','
 
     $scope.main_domain = false;
 
+    $scope.customize_permission = 0;
     Models.get_basic_info($http,$rootScope,function () {
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         let member_id = $routeParams.member_id;
         Models.request_sender($http,"get","distributor_info",function (data) {
             $scope.user = data;

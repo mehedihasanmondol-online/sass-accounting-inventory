@@ -14,6 +14,7 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
     $scope.worker_switch = 0;
     $scope.system_designer_switch = 0;
     $scope.doctor_switch = 0;
+    $scope.customize_permission = 0;
     $scope.reference_id = $routeParams.reference_id || null;
     $scope.reference_url_text = $scope.reference_id ? '/'+$scope.reference_id : '';
     $scope.all_switch_off = function(){
@@ -65,7 +66,9 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
 
 
     Models.get_basic_info($http,$rootScope,function (data) {
-
+        if (Models.logged_user_type($rootScope) !== "auditor"){
+            $scope.customize_permission = 1;
+        }
         $scope.contact_list_init = function(){
             Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
                 $timeout(function () {
