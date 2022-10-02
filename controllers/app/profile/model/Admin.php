@@ -55,24 +55,24 @@ class AdminView extends Admin {
     public $type = "profiles.type";
     public $password = "profiles.password";
 
-    public function __construct()
+    public function __construct($table_name="admins")
     {
         $this->user_id = "profiles.user_id";
-        $this->second_contact = "admins.second_contact";
-        $this->joining_date = "admins.joining_date";
-        $this->basic_salary = "admins.basic_salary";
-        $this->designation = "admins.designation as designation_id ";
-        $this->blood_group = "admins.blood_group as blood_group_id";
-        $this->address = "admins.address";
-        $this->active = "admins.active";
-        $this->maximum_device_allow = "admins.maximum_device_allow";
-        $this->nid = "admins.nid";
-        $this->signature = "admins.signature";
-        $this->login_schedule_switch = "admins.login_schedule_switch";
-        $this->signature_switch = "admins.signature_switch";
-        $this->signature_switch = "admins.signature_switch";
-        $this->time = "admins.time";
-        $this->login_schedule = "admins.login_schedule";
+        $this->second_contact = "$table_name.second_contact";
+        $this->joining_date = "$table_name.joining_date";
+        $this->basic_salary = "$table_name.basic_salary";
+        $this->designation = "$table_name.designation as designation_id ";
+        $this->blood_group = "$table_name.blood_group as blood_group_id";
+        $this->address = "$table_name.address";
+        $this->active = "$table_name.active";
+        $this->maximum_device_allow = "$table_name.maximum_device_allow";
+        $this->nid = "$table_name.nid";
+        $this->signature = "$table_name.signature";
+        $this->login_schedule_switch = "$table_name.login_schedule_switch";
+        $this->signature_switch = "$table_name.signature_switch";
+        $this->signature_switch = "$table_name.signature_switch";
+        $this->time = "$table_name.time";
+        $this->login_schedule = "$table_name.login_schedule";
 
 
     }

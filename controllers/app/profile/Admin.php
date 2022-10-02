@@ -21,6 +21,8 @@ class Admin extends Profile
     public $tag_names = '';
     public $tag_ids = array();
     public $new_password = "";
+    
+    public $table_name = "admins";
 
     public function __construct($connection=null)
     {
@@ -32,12 +34,12 @@ class Admin extends Profile
 
     public function update_properties($user_id){
         $access_instance = new Access($this->assistant->crud->connection);
-        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView());
-        $sql = "left join profiles on admins.user_id = profiles.user_id 
-        left join tags as designation_tag on designation_tag.id = admins.designation 
-        left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
+        $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminView($this->table_name));
+        $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
+        left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join tags as blood_group_tag on blood_group_tag.id = $this->table_name.blood_group 
         where profiles.user_id = :user_id ";
-        $result = $this->assistant->crud->retriever("admins",$columns,$sql,array(
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
@@ -73,8 +75,8 @@ class Admin extends Profile
         $debugger = new Debugger();
         $search_keyword = $requirement['search_keyword'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminListView());
-        $sql = " left join profiles on profiles.user_id = admins.user_id 
-         where  (profiles.mobile like :mobile or profiles.name like :name) and admins.active != :delete";
+        $sql = " left join profiles on profiles.user_id = $this->table_name.user_id 
+         where  (profiles.mobile like :mobile or profiles.name like :name) and $this->table_name.active != :delete";
         $data = array(
             ":mobile" => "%".$search_keyword."%",
             ":name" => "%".$search_keyword."%",
@@ -84,7 +86,7 @@ class Admin extends Profile
         if ($limit){
             $sql .= " limit $skip,$limit ";
         }
-        $result = $this->assistant->crud->retriever("admins",$columns,$sql,$data,true);
+        $result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
         $debugger->status = 1;
         $debugger->data = $result;
         return $debugger;
@@ -103,9 +105,9 @@ class Admin extends Profile
         }
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
-        $sql = " left join profiles on profiles.user_id = admins.user_id  
-        left join tags as designation_tag on designation_tag.id = admins.designation 
-        left join profile_tags on profile_tags.user_id = admins.user_id 
+        $sql = " left join profiles on profiles.user_id = $this->table_name.user_id  
+        left join tags as designation_tag on designation_tag.id = $this->table_name.designation 
+        left join profile_tags on profile_tags.user_id = $this->table_name.user_id 
         left join tags as admin_tag on admin_tag.id = profile_tags.tag_id  
                  where profiles.active = :active and 
                 (
@@ -125,7 +127,7 @@ class Admin extends Profile
 
         if ($user_ids){
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
-            $sql .= " and admins.user_id in($join_user_ids) ";
+            $sql .= " and $this->table_name.user_id in($join_user_ids) ";
         }
 
         if ($designation){
@@ -137,10 +139,10 @@ class Admin extends Profile
             $sql_data[':tag'] = $tag;
         }
 
-        $sql .= " group by admins.user_id limit $skip,$limit ";
+        $sql .= " group by $this->table_name.user_id limit $skip,$limit ";
 
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminSelectView());
-        $debugger->data = $this->assistant->crud->retriever("admins",$columns,$sql,$sql_data,true);
+        $debugger->data = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$sql_data,true);
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $user_ids ? 0 : 1);
@@ -149,9 +151,9 @@ class Admin extends Profile
 
     public function get_document_check_admin($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentCheckView());
-        $sql = "left join profiles on admins.user_id = profiles.user_id 
-        where admins.user_id = :user_id ";
-        return $this->assistant->crud->retriever("admins",$columns,$sql,array(
+        $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
+        where $this->table_name.user_id = :user_id ";
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
@@ -159,9 +161,9 @@ class Admin extends Profile
 
     public function get_document_creator_admin($user_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Admin\Model\AdminDocumentCreatorView());
-        $sql = "left join profiles on admins.user_id = profiles.user_id 
-        where admins.user_id = :user_id ";
-        return $this->assistant->crud->retriever("admins",$columns,$sql,array(
+        $sql = "left join profiles on $this->table_name.user_id = profiles.user_id 
+        where $this->table_name.user_id = :user_id ";
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,array(
             ":user_id" => $user_id
         ));
 
@@ -181,7 +183,6 @@ class Admin extends Profile
     public function add(){
         $debugger_instance = new Debugger();
         try{
-            $this->type = "admin";
             //প্রথমে  validation করতে হবে। step 1
             $validation_result = $this->form_data_validation();
             if (!$validation_result->status){
@@ -198,7 +199,7 @@ class Admin extends Profile
                 $debugger_instance->add_message("At least 1 menu required");
             }
             if (!$this->access_branches){
-                $debugger_instance->add_message("At least 1 Institute required");
+                $debugger_instance->add_message("At least 1 Branch required");
             }
 
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
@@ -231,9 +232,9 @@ class Admin extends Profile
                 }
 
                 //save admin
-                $save = $this->assistant->crud->creator("admins",$this->assistant->crud->prepare_insert_data($this->model,$this));
+                $save = $this->assistant->crud->creator($this->table_name,$this->assistant->crud->prepare_insert_data($this->model,$this));
                 if (!$save){
-                    $debugger_instance->add_error("Admin data save failed");
+                    $debugger_instance->add_error($this->type." data save failed");
                 }
                 $this->save_tags();
                 /// save access
@@ -316,7 +317,7 @@ class Admin extends Profile
 
                 //update admin
                 $sql = "where user_id = :user_id ";
-                $this->assistant->crud->modifier("admins",$sql,array(
+                $this->assistant->crud->modifier($this->table_name,$sql,array(
                     "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this,array('time')),
                     "condition_data" => array(
                         ":user_id" => $this->user_id
@@ -743,7 +744,7 @@ class Admin extends Profile
                     )
                 ));
 
-                $this->assistant->crud->modifier("admins","where user_id = :user_id",array(
+                $this->assistant->crud->modifier($this->table_name,"where user_id = :user_id",array(
                     "updates" => array(
                         "active" => 2
                     ),
@@ -770,7 +771,7 @@ class Admin extends Profile
     }
 
     public function active_status_update($active,$user_id){
-        return $this->assistant->crud->modifier("admins","active = :active where user_id = :user_id",array(
+        return $this->assistant->crud->modifier($this->table_name,"active = :active where user_id = :user_id",array(
             ":active" => $active,
             ":user_id" => $user_id,
         ));

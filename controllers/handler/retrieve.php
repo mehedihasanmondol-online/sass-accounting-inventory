@@ -547,6 +547,13 @@
                     "search_keyword" => $query_data['search_keyword'] ?? ''
                 ),$limit,$skip)->conclusion();
             }
+            elseif ($table_name == "auditors"){
+                $request_instance = new Auditor();
+                $result = $request_instance->get_admins(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+
             elseif ($table_name == "documents"){
                 $result = array();
                 $document_type = $query_data['document_type'] ?? '';

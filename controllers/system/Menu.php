@@ -1030,6 +1030,20 @@ class Menu
 
 
             array(
+                "id" => 232,
+                "menu_name" => "Auditor",
+                "parent_id" => 100,
+                "link" => "handlers/auditor",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
                 "id" => 192,
                 "menu_name" => "Doctor",
                 "parent_id" => 100,
@@ -1043,6 +1057,7 @@ class Menu
                 "system_designer" => 1,
                 "side_bar_view" => 1
             ),
+
 
             array(
                 "id" => 72,
@@ -1930,6 +1945,9 @@ class Menu
         return $result;
     }
     function estimated_access_menus($type){
+        if ($type == "auditor"){
+            $type = "admin";
+        }
         $menus = $this->menus();
         $array_instance = new ArrayAction();
         $search_array = array(
@@ -1947,7 +1965,11 @@ class Menu
             return array();
         }
     }
+
     function estimated_menus($type){
+        if ($type == "auditor"){
+            $type = "admin";
+        }
         $array_instance = new ArrayAction();
         $menus = $this->menus();
         $search_array = array(

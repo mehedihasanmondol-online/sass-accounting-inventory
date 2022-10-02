@@ -11,6 +11,11 @@
                     $request_instance = new Admin();
                     $result = $request_instance->update()->conclusion();
                 }
+                elseif ($controller_type == "auditor"){
+                    $request_instance = new Auditor();
+                    $result = $request_instance->update()->conclusion();
+                }
+
                 elseif ($controller_type == "system_designer"){
                     $request_instance = new SystemDesigner();
                     $result =  $request_instance->update()->conclusion();

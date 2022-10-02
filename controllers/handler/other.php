@@ -720,6 +720,12 @@ class other{
             $result = $request_instance->delete($id)->conclusion();
 
         }
+        elseif ($table_name == "auditors"){
+            $request_instance = new Auditor();
+            $result = $request_instance->delete($id)->conclusion();
+
+        }
+
         elseif ($table_name == "system_designers"){
             $request_instance = new SystemDesigner();
             $result = $request_instance->delete($id)->conclusion();

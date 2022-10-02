@@ -365,6 +365,12 @@ class Profile
             $admin_instance->update_properties($user_id);
             $user_info = $admin_instance->get_admin();
         }
+        else if ($this->type == "auditor"){
+            $admin_instance = new Auditor($this->assistant->crud->connection);
+            $admin_instance->update_properties($user_id);
+            $user_info = $admin_instance->get_admin();
+        }
+
         elseif($this->type == "system_designer"){
             $system_designer_instance = new SystemDesigner($this->assistant->crud->connection);
             $system_designer_instance->update_properties($user_id);

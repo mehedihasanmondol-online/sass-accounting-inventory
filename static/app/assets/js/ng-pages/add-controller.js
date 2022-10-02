@@ -8,23 +8,10 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
     $scope.mpo_switch = 0;
     $scope.distributor_switch = 0;
     $scope.reference_id = $routeParams.reference_id || null;
-    $scope.mpo_switch_on = function(){
-        // assign territory selector
-        let options = {
-            type:"territory",
-            class_name:".territory-chooser",
-            multiple:true
-
-        };
-        Models.tag_chooser($http,$scope,function (element) {
-
-        },options);
-    };
 
     let controller_type = $routeParams.controller_type;
 
     $scope.page_title = Models.readable_text($routeParams.controller_type || '');
-
 
     if ($scope.page_title !== ""){
         $scope.controller_type = controller_type;
@@ -55,6 +42,11 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                         else if ($scope.controller_type === "worker"){
                             $scope.permission_parts_switch = 1;
                         }
+                        else if ($scope.controller_type === "auditor"){
+                            $scope.access_menus_switch = 1;
+                            $scope.permission_branches_switch = 1;
+                        }
+
 
                         // if multiple branch switch off . the branch selector hidden
                         let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
@@ -76,11 +68,18 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                         altair_tree.tree_a(".access-permission-branches");
                                     });
                                 }
+                                else if ($scope.controller_type === "auditor"){
+                                    $timeout(function () {
+                                        altair_tree.tree_a();
+                                        altair_tree.tree_a(".access-permission-branches");
+                                    });
+                                }
                                 else if ($scope.controller_type === "worker"){
                                     $timeout(function () {
                                         altair_tree.tree_a(".access-permission-parts");
                                     });
                                 }
+
                                 Models.init_requirement();
 
 
@@ -263,13 +262,24 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                                 ];
                                 others.fancy_tree = tree;
                             }
+                            else if ($scope.controller_type === "auditor"){
+                                tree = [
+                                    {
+                                        element_name:".tree-checkbox" ,
+                                        selected_name:"menu_ids[]" ,
+                                        active_name:"parent"
+                                    },
+                                ];
+                                others.fancy_tree = tree;
+                            }
                             else if ($scope.controller_type === "worker"){
                                 tree = [
 
                                 ];
                                 others.fancy_tree = tree;
                             }
-                            if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
+
+                            if ($scope.controller_type === "worker" || $scope.controller_type === "admin" || $scope.controller_type === "auditor"){
                                 // if multiple branch switch off . the branch selector hidden
                                 let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                                 if(multiple_branch_setting){

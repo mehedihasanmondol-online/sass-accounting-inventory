@@ -7,6 +7,11 @@
                 $request_instance = new Admin();
                 return $request_instance->add()->conclusion();
             }
+            elseif ($controller_type == "auditor"){
+                $request_instance = new Auditor();
+                return $request_instance->add()->conclusion();
+            }
+
             elseif ($controller_type == "system_designer"){
                 $request_instance = new SystemDesigner();
                 return $request_instance->add()->conclusion();

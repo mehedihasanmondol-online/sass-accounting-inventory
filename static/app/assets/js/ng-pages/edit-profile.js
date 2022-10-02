@@ -172,9 +172,14 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
 
                             }
+                            else if ($scope.controller_type === "auditor"){
+                                $scope.access_menus_switch = 1;
+                                $scope.permission_branches_switch = 1;
+                            }
                             else if ($scope.controller_type === "worker"){
                                 $scope.permission_parts_switch = 1;
                             }
+
                             // if multiple branch switch off . the branch selector hidden
                             let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                             if (!multiple_branch_setting){
@@ -191,7 +196,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                     $scope.permission_branches = data.data.access_branches;
                                     $timeout(function () {
                                         altair_tree.tree_a();
-                                        if ($scope.controller_type === "admin" || $scope.controller_type === "worker"){
+                                        if ($scope.controller_type === "admin" || $scope.controller_type === "worker" || $scope.controller_type === "auditor"){
                                             altair_tree.tree_a(".access-permission-branches");
                                             altair_tree.tree_a(".access-permission-parts");
                                             if ($scope.controller_type === "admin"){
@@ -220,6 +225,22 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                                 }
 
                                             }
+                                            else if ($scope.controller_type === "auditor"){
+                                                //// initial checked items for access menus
+                                                let access_menus = $scope.user.access_menus;
+
+                                                let tree = $(".tree-checkbox").fancytree("getTree");
+                                                for (let x of access_menus) {
+                                                    let node = tree.getNodeByKey(x.value);
+                                                    if (node && !node.children){
+                                                        node.setSelected(true);
+                                                    }
+
+                                                }
+
+
+                                            }
+
 
                                             //// initial checked items for access menus
                                             let permission_branches = $scope.user.access_branches;
@@ -296,6 +317,16 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
 
                             }
+                            else if ($scope.controller_type === "auditor") {
+                                tree = [
+                                    {
+                                        element_name: ".tree-checkbox",
+                                        selected_name: "menu_ids[]",
+                                        active_name: "parent"
+                                    },
+                                ];
+                                others.fancy_tree = tree;
+                            }
                             else if ($scope.controller_type === "worker") {
                                 tree = [
 
@@ -303,7 +334,8 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 others.fancy_tree = tree;
                             }
 
-                            if ($scope.controller_type === "worker" || $scope.controller_type === "admin"){
+
+                            if ($scope.controller_type === "worker" || $scope.controller_type === "admin" || $scope.controller_type === "auditor"){
                                 // if multiple branch switch off . the branch selector hidden
                                 let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                                 if(multiple_branch_setting){

@@ -36,6 +36,12 @@ app.register.controller("controllers-contact-list",['$scope','$http','$rootScope
         $scope.admin_switch = 1;
         $scope.collection_name = "admins";
     }
+    else if(controller_type === "auditor"){
+        $scope.all_switch_off();
+        $scope.auditor_switch = 1;
+        $scope.collection_name = "auditors";
+    }
+
 
     else if(controller_type === "system_designer"){
         $scope.all_switch_off();
