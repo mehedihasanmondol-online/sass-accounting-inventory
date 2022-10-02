@@ -118,6 +118,9 @@ app.register.controller("home",['$scope','$http','$rootScope','service','$locati
                     }
                     else{
                         let page_permission = Models.permission_of_part("dashboard",$rootScope);
+                        if (Models.logged_user_type($rootScope) === 'auditor'){
+                            page_permission = 1;
+                        }
                         if (page_permission){
                             $scope.dash_board_request_pending = 1;
                             $scope.finish = 0;
