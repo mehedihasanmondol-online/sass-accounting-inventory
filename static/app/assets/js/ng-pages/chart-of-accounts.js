@@ -2,11 +2,15 @@
 app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
     $scope.business_type_id = $routeParams.id;
     $scope.settings_switch = 0;
+    $scope.customize_permission = 0;
     Models.handlebars_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
                 if (Models.permission_of_part('chart_of_accounts_settings',$rootScope)){
                     $scope.settings_switch = 1;
+                }
+                if (Models.logged_user_type($rootScope) !== "auditor"){
+                    $scope.customize_permission = 1;
                 }
 
                 $scope.selected_account_type_tab_load = function(){
@@ -359,6 +363,7 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                     let i = 0;
                                     for (let item of response.data) {
                                         response.data[i].delete_switch = delete_switch;
+                                        response.data[i].customize_permission = $scope.customize_permission;
                                         i++;
                                     }
 
@@ -396,6 +401,8 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                     let i = 0;
                                     for (let item of $scope.data.primary_accounts) {
                                         $scope.data.primary_accounts[i].delete_switch = delete_switch;
+                                        $scope.data.primary_accounts[i].customize_permission = $scope.customize_permission;
+
                                         i++;
                                     }
                                     let output = Models.compiler(template,$scope.data.primary_accounts);
@@ -482,7 +489,9 @@ app.register.controller("chart_of_accounts",['$scope','$http','$rootScope','serv
                                         let i = 0;
                                         for (let item of secondary_accounts) {
                                             secondary_accounts[i].delete_switch = delete_switch;
+                                            secondary_accounts[i].customize_permission = $scope.customize_permission;
                                             secondary_accounts[i].add_switch = Number(item.map_exist) || add_switch ? 1 : add_switch;
+                                            secondary_accounts[i].add_switch = $scope.customize_permission ? secondary_accounts[i].add_switch : 0;
                                             i++;
                                         }
 
