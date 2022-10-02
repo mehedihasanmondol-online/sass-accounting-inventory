@@ -366,6 +366,10 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         $scope.document_add_permission = 0;
                                     }
 
+                                    if ($rootScope.logged_user_type === "auditor"){
+                                        $scope.document_add_permission = 0;
+                                    }
+
                                 };
                                 $scope.document_add_permission_checker($scope.default_document_sub_type);
                                 let sub_type_selector = $(".document-sub-types");

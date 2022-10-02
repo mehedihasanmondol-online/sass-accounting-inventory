@@ -219,9 +219,7 @@ class SaleReturn
             if ($return_document_custom_property_view->payment_amount <= 0){
                 $return_document_custom_property_view->payment_switch = 0;
             }
-            if ($this->assistant->client->logged_user_type() == "customer"){
-                $return_document_custom_property_view->payment_switch = 0;
-            }
+
 
             if ($this->assistant->client->logged_user_type() != "customer"){
                 $return_document_custom_property_view->activities = $this->get_activities($document_id);

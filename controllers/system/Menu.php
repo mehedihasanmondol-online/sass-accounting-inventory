@@ -1855,6 +1855,7 @@ class Menu
             }
 
         }
+
         if (!$setting_instance->doctor_and_patient){
             $index = $array_instance->index_number_in_array($list,"link","patient-report/statement");
             if (strlen($index)){
@@ -1882,6 +1883,19 @@ class Menu
             }
 
         }
+
+        if ($this->assistant->client->logged_user_type() == "auditor"){
+
+            $exclude_links = ["pos","invoice/draft","invoice/requisition","bill/draft"];
+            foreach ($exclude_links as $link){
+                $index = $array_instance->index_number_in_array($list,"link",$link);
+                if (strlen($index)){
+                    $remove_list[] = $index;
+                }
+            }
+
+        }
+
 
 
 

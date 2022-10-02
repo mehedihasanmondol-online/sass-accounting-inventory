@@ -281,9 +281,6 @@ class Purchase
             $purchase_document_custom_property_view->payments = array();
         }
 
-        if ($this->assistant->client->logged_user_type() == "vendor"){
-            $purchase_document_custom_property_view->payment_switch = 0;
-        }
 
 
         /*এখানে action permission গুলো pagecomponent permission থেকে নিবো।
@@ -291,6 +288,10 @@ class Purchase
         document action switch update করছি। তাই dropdown এর জন্য যা প্রয়োজন তাছাড়াও অতিরিক্ত switch on হয়ে যাচ্ছে, তাই
          যে switch গুলো প্রয়োজন নেই সেগুলো manually off করে দিচ্ছি।
         */
+
+        if (!($document_action_permissions['payment'] ?? 0)){
+            $purchase_document_custom_property_view->payment_switch = 0;
+        }
 
         $result = array();
         if ($only_calculation_fields){

@@ -1039,7 +1039,7 @@ Models.user_menu_init = function($http,$rootScope,call_back){
             if (controller_type === 'auditor'){
                 controller_type = "admin";
             }
-            
+
             let include = false;
             if (controller_type === "admin"){
                 let access_menus = Models.user_access_menus($rootScope);

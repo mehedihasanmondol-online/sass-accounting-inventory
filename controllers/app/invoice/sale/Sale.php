@@ -290,7 +290,9 @@ class Sale
             $sale_document_custom_property_view->payment_switch = 0;
         }
 
-
+        if (!($document_action_permissions['payment'] ?? 0)){
+            $sale_document_custom_property_view->payment_switch = 0;
+        }
 
         $result = array();
         if ($only_calculation_fields){
@@ -299,6 +301,7 @@ class Sale
             );
         }
         else{
+
             $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id,$sale_document->branch_id);
 
             if ($this->settings->doctor_and_patient){
