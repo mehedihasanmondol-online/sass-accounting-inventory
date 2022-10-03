@@ -160,4 +160,7 @@ class NumberAction
         return $result;
 
     }
+    function accurate_mobile_number($mobile){
+        return "880".substr($mobile,-10);
+    }
 }

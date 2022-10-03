@@ -236,7 +236,7 @@ class Customer extends Profile
         $settings_instance->update_property();
         $settings_instance->update_customer_bulk_message_template_property();
 
-        $template_key = "welcome";
+        $template_key = "customer_registration";
         if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
             $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 

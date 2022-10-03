@@ -295,14 +295,19 @@ class Setting
 
     function update_customer_bulk_message_template_property(){
         $this->customer_bulk_message_templates = array(
-            "welcome" => "Welcome",
-            "wish" => "Wish",
-            "invoice_created" => "Invoice Created",
-            "invoice_delivered" => "Invoice Delivered",
-            "invoice_over_notice" => "Invoice Over Notice",
-            "invoice_payment_reminder" => "Invoice Payment Reminder",
-            "invoice_canceled" => "Invoice Canceled",
-
+            "admin_registration" => "admin_registration",
+            "customer_registration" => "customer_registration",
+            "supplier_registration" => "supplier_registration",
+            "distributor_registration" => "distributor_registration",
+            "sale_representative_registration" => "sale_representative_registration",
+            "payment_done" => "payment_done",
+            "delivery_done" => "delivery_done",
+            "sale_return_done" => "sale_return_done",
+            "due_date_arrived" => "due_date_arrived",
+            "invoice_canceled" => "invoice_canceled",
+            "bank_reconciliation_date_arrived" => "bank_reconciliation_date_arrived",
+            "document_delete_done" => "document_delete_done",
+            "admin_suspend" => "admin_suspend"
         );
 
         foreach ($this->customer_bulk_message_templates as $key => $value){
