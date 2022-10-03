@@ -1741,6 +1741,30 @@ class Menu
                 "side_bar_view" => 0
             );
             $list[] = array(
+                "id" => 233,
+                "menu_name" => "invoice_money_receipt",
+                "parent_id" => 0,
+                "link" => "invoice/invoice_money_receipt",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+            $list[] = array(
+                "id" => 234,
+                "menu_name" => "change_money_receipt",
+                "parent_id" => 0,
+                "link" => "invoice/change_money_receipt",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+
+
+            $list[] = array(
                 "id" => 229,
                 "menu_name" => "edit-customer",
                 "parent_id" => 0,
