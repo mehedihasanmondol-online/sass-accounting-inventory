@@ -1106,26 +1106,6 @@ class Menu
             ),
 
             array(
-                "id" => 173,
-                "menu_name" => "Settings",
-                "parent_id" => 172,
-                "link" => "system-notification-settings",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
-
-
-
-
-
-
-            array(
                 "id" => 105,
                 "menu_name" => "Reports",
                 "parent_id" => 0,
@@ -1449,6 +1429,20 @@ class Menu
                 "menu_name" => "SR location",
                 "parent_id" => 190,
                 "link" => "sale-representative-location",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+            array(
+                "id" => 173,
+                "menu_name" => "SMS template",
+                "parent_id" => 190,
+                "link" => "system-notification-settings",
                 "icon" => "",
                 "active" => 1,
                 "menu_type" => "single",
