@@ -53,7 +53,14 @@ class DeviceView extends Device {
 
 class LoggedDeviceReportView extends Device {
     public $user_name = "profiles.name as user_name";
-    public $designation = "designation_tag.tag as designation";
+
+    public $user_type = "profiles.type as user_type";
+
+    public $admin_designation = "admin_tag.tag as admin_designation";
+    public $doctor_designation = "doctor_tag.tag as doctor_designation";
+    public $auditor_designation = "auditor_tag.tag as auditor_designation";
+    public $system_designer_designation = "system_designer_tag.tag as system_designer_designation";
+
     public function __construct()
     {
         $this->ip = "devices.ip";

@@ -5503,7 +5503,7 @@ Models.profile_finder = function ($http,$rootScope,options = {}) {
     Models.custom_selectize(default_options.element,{
         create: create,
         optgroupField:default_options.group_option_field,
-        searchField:["label","name",'mobile','member_id','user_type'],
+        searchField:["label","name",'mobile','member_id','user_type',"designation"],
         onChange:function(value){
             default_options.onChange(value,this);
             Models.selectize_height_reinitialized(this);
@@ -5567,7 +5567,7 @@ Models.profile_finder = function ($http,$rootScope,options = {}) {
                 let template = '<div class="option">';
 
                 template += escape(data.label);
-                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
+                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation || data.mobile) + ''+'</span>';
                 template += '</div>';
                 return template;
 
@@ -5575,7 +5575,7 @@ Models.profile_finder = function ($http,$rootScope,options = {}) {
             item: function(data, escape) {
                 let template = '<div class="item">';
                 template += escape(data.label);
-                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.mobile) + ''+'</span>';
+                template += '<span class="uk-display-block uk-text-small uk-text-muted">' + escape(data.designation || data.mobile) + ''+'</span>';
                 template += '</div>';
                 return template;
             }

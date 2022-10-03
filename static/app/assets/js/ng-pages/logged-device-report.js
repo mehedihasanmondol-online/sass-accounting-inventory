@@ -123,15 +123,16 @@ app.register.controller("logged_device_report",['$scope','$http','$rootScope','s
                     },[true],other);
 
                 };
+
                 Models.request_sender($http,"get","route_history_dates",function (response) {
                     if (response.status) {
                         $scope.start_date = response.data.start_date;
                         $scope.end_date = response.data.end_date;
                     }
 
-                    Models.controller_finder($http,$rootScope,{
+                    Models.profile_finder($http,$rootScope,{
                         element:".sales-person-selectize",
-                        controller_type:'admin',
+                        group_option_field:"user_type",
                         onInitialize:function () {
                             $scope.update_report(function () {});
                         }

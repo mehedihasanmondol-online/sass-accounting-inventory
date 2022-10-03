@@ -54,6 +54,24 @@ class ProfileView extends Profile {
 class ProfileListSelectizeView extends Profile {
 
     public $user_type = "profiles.type as user_type";
+    public $admin_designation = "admin_tag.tag as admin_designation";
+    public $doctor_designation = "doctor_tag.tag as doctor_designation";
+    public $auditor_designation = "auditor_tag.tag as auditor_designation";
+    public $system_designer_designation = "system_designer_tag.tag as system_designer_designation";
+
+    public function __construct()
+    {
+        $this->user_id = "profiles.user_id";
+        $this->member_id = "profiles.member_id";
+        $this->name = "profiles.name";
+        $this->mobile = "profiles.mobile";
+
+    }
+}
+
+class ProfileListSaleReferenceSelectizeView extends Profile {
+
+    public $user_type = "profiles.type as user_type";
     public $admin_designation = "admin_designation_tag.tag as admin_designation";
     public $doctor_designation = "doctor_designation_tag.tag as doctor_designation";
 

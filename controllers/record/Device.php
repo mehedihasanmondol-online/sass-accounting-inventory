@@ -111,8 +111,19 @@ class Device
 
         $columns = $this->assistant->crud->columns_by_model(new \Record\Device\Model\LoggedDeviceReportView());
         $sql = " left join profiles on profiles.user_id = devices.user_id 
-        left join admins on admins.user_id = devices.user_id 
-        left join tags as designation_tag on designation_tag.id = admins.designation  
+        
+        left join admins on admins.user_id = profiles.user_id 
+        left join tags as admin_tag on admin_tag.id = admins.designation 
+        
+        left join auditors on auditors.user_id = profiles.user_id 
+        left join tags as auditor_tag on auditor_tag.id = auditors.designation 
+        
+        left join system_designers on system_designers.user_id = profiles.user_id 
+        left join tags as system_designer_tag on system_designer_tag.id = system_designers.designation 
+        
+        left join doctors on doctors.user_id = profiles.user_id 
+        left join tags as doctor_tag on doctor_tag.id = doctors.designation 
+        
         where  devices.active != :delete ";
         $data = array(
             ":delete" => 2,
@@ -136,8 +147,11 @@ class Device
 
         }
 
-        $sql .= "  and devices.user_id like :admin_user   ";
-        $data[':admin_user'] = (new IdInformation())->id_type('admin')."%";
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type !== "system_designer"){
+            $sql .= "  and devices.user_id not like :system_user   ";
+            $data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
+        }
 
         $sql .= " order by devices.time desc ";
 
@@ -147,6 +161,25 @@ class Device
         }
         $debugger->data = $this->assistant->crud->retriever("devices",$columns,$sql,$data,true);
         foreach ($debugger->data as $index => $item){
+            $designation = "";
+            if ($item['user_type'] == 'doctor'){
+                $designation = $item['doctor_designation'];
+            }
+            elseif ($item['user_type'] == 'admin'){
+                $designation = $item['admin_designation'];
+            }
+            elseif ($item['user_type'] == 'auditor'){
+                $designation = $item['auditor_designation'];
+            }
+            elseif ($item['user_type'] == 'system_designer'){
+                $designation = $item['system_designer_designation'];
+            }
+            unset($debugger->data[$index]['doctor_designation']);
+            unset($debugger->data[$index]['admin_designation']);
+            unset($debugger->data[$index]['auditor_designation']);
+            unset($debugger->data[$index]['system_designer_designation']);
+            $debugger->data[$index]['designation'] = $designation;
+
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("",$item['time']);
         }
         $debugger->status = 1;

@@ -90,6 +90,17 @@ class Profile
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
         $sql = " 
+        left join admins on admins.user_id = profiles.user_id 
+        left join tags as admin_tag on admin_tag.id = admins.designation 
+        
+        left join auditors on auditors.user_id = profiles.user_id 
+        left join tags as auditor_tag on auditor_tag.id = auditors.designation 
+        
+        left join system_designers on system_designers.user_id = profiles.user_id 
+        left join tags as system_designer_tag on system_designer_tag.id = system_designers.designation 
+        
+        left join doctors on doctors.user_id = profiles.user_id 
+        left join tags as doctor_tag on doctor_tag.id = doctors.designation 
          where profiles.active = :active and 
         (
             profiles.name like :name_keyword or 
@@ -115,6 +126,12 @@ class Profile
             $sql_data[':type'] = $profile_type;
         }
 
+        $logged_user_type = $this->assistant->client->logged_user_type();
+        if ($logged_user_type !== "system_designer"){
+            $sql .= "  and profiles.user_id not like :system_user   ";
+            $sql_data[':system_user'] = (new IdInformation())->id_type('system_designer')."%";
+        }
+
 
         if ($limit){
             $sql .= " limit $skip,$limit ";
@@ -123,6 +140,28 @@ class Profile
 
         $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
+
+        foreach ($debugger->data as $index => $item){
+            $designation = "";
+            if ($item['user_type'] == 'doctor'){
+                $designation = $item['doctor_designation'];
+            }
+            elseif ($item['user_type'] == 'admin'){
+                $designation = $item['admin_designation'];
+            }
+            elseif ($item['user_type'] == 'auditor'){
+                $designation = $item['auditor_designation'];
+            }
+            elseif ($item['user_type'] == 'system_designer'){
+                $designation = $item['system_designer_designation'];
+            }
+            unset($debugger->data[$index]['doctor_designation']);
+            unset($debugger->data[$index]['admin_designation']);
+            unset($debugger->data[$index]['auditor_designation']);
+            unset($debugger->data[$index]['system_designer_designation']);
+            $debugger->data[$index]['designation'] = $designation;
+        }
+
         $debugger->status = 1;
         $debugger->add_property("limit", $limit);
         $debugger->add_property("limit_action", $user_ids ? 0 : 1);
@@ -186,7 +225,7 @@ class Profile
 
 
 
-        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSelectizeView());
+        $columns = $this->assistant->crud->columns_by_model(new App\Profile\Model\ProfileListSaleReferenceSelectizeView());
         $debugger->data = $this->assistant->crud->retriever("profiles",$columns,$sql,$sql_data,true);
 
         $query_user_ids = array();
@@ -196,10 +235,14 @@ class Profile
 
         $profile_tags = (new ProfileTag($this->assistant->crud->connection))->get_multiple_tags($query_user_ids);
         foreach ($debugger->data as $index => $item){
-            $designation = $item['admin_designation'];
+            $designation = "Not assign";
             if ($item['user_type'] == 'doctor'){
                 $designation = $item['doctor_designation'];
             }
+            elseif ($item['user_type'] == 'admin'){
+                $designation = $item['admin_designation'];
+            }
+
             
             $tags = $array_instance->query_in_array($profile_tags,array(
                 "user_id" => $item['user_id']
@@ -219,6 +262,7 @@ class Profile
 
         return $debugger;
     }
+
 
 
 
