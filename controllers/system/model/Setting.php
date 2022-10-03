@@ -84,7 +84,9 @@ class PosSettingPropertyView{
 class PosPrintSettingPropertyView{
     public $pos_print = true;
 }
-
+class SMSExpirationMinutePropertyView{
+    public $sms_expiration_minute = true;
+}
 class StoreLocatorScanRangeSettingPropertyView{
     public $store_locator_scan_range = true;
 }

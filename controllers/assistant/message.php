@@ -8,6 +8,14 @@
 
 class Message
 {
+    public $assistant;
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
     function mail_sender($from_info, $to_info, $subject, $message){
         $result = 0;
         try{
@@ -82,19 +90,58 @@ class Message
             "insertedSmsIds" => 0000,
             "isError" => false,
             "message" => "Success",
-            "errorCode" => 0,
+            "errorCode" => 1,
         );
-        $user_id = "page71";
-        $password = "Page71123";
-        if ((new Server())->is_online_host()){
-            $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
-            $server_response=file_get_contents($url);
-            $server_response=json_decode($server_response,true);
-            if ($server_response){
-                $result = array_merge($result,$server_response);
-            }
-        }
+//        $user_id = "page71";
+//        $password = "Page71123";
+//        if ((new Server())->is_online_host()){
+//            $url = "https://powersms.banglaphone.net.bd/httpapi/sendsms?userId=$user_id&password=$password&smsText=$sms&commaSeperatedReceiverNumbers=$numbers";
+//            $server_response=file_get_contents($url);
+//            $server_response=json_decode($server_response,true);
+//            if ($server_response){
+//                $result = array_merge($result,$server_response);
+//            }
+//        }
         return $result;
+
+    }
+
+    public function template_render($message,$template_params){
+        $template_maker = new Mustache_Engine(array(
+            'escape' => function($value) {
+                return $value;
+            }
+        ));
+
+        return $template_maker->render($message,$template_params);
+    }
+
+    public function send_message($sms,$numbers){
+        /// add message queue
+        if (gettype($numbers) !== 'array'){
+            $numbers = (new ArrayAction())->remove_empty_elements(explode(",",$numbers));
+        }
+
+        $message_queue_instance = new MessageQueue($this->assistant->crud->connection);
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_sms_expiration_minute_property();
+
+
+        foreach ($numbers as $number){
+            $message_queue_instance->message = str_replace('&nbsp;', ' ', strip_tags($sms));
+            $message_queue_instance->mobile = $number;
+            $message_queue_instance->expire_time = $message_queue_instance->assistant->time->next_time(0,0,$settings->sms_expiration_minute,"Y-m-d H:i:s",$message_queue_instance->assistant->time->current_time_stamp());
+            $message_queue_instance->create();
+
+
+        }
+
+        return array(
+            "insertedSmsIds" => 0000,
+            "isError" => false,
+            "message" => "Success",
+            "errorCode" => 1,
+        );
 
     }
 }

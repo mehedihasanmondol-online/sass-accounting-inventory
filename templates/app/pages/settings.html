@@ -909,6 +909,33 @@
                 </div>
             </div>
         </div>
+        <!--- sms expiration minute settings -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Its a requirement when sms send via Android app sms gateway.
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Expiration
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-sms_expiration_minute" data-type="sms_expiration_minute">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <label>Expiration minute</label>
+                                    <input class="md-input" type="text" name="sms_expiration_minute" required value="((software.sms_expiration_minute))">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
         
 
 

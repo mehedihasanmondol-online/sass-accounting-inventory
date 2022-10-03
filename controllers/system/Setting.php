@@ -50,6 +50,7 @@ class Setting
     public $service = array();
     public $pos_print_view = array();
     public $store_locator = array();
+    public $sms_expiration_minute = 5;
 
 
     public $file = "";
@@ -144,7 +145,11 @@ class Setting
         
         return $this->property_updater($default_setting);
     }
+    function update_sms_expiration_minute_property(){
+        $default_setting = $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this);
 
+        return $this->property_updater($default_setting);
+    }
     function update_item_additional_fields_property(){
         $this->item_additional_fields = array(
             "model_number" => array(
@@ -324,6 +329,7 @@ class Setting
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\PosPrintViewSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\EngagementSettingPropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\StoreLocatorSettingPropertyView(),$this),
+            $this->assistant->crud->object_vars_by_model(new System\Setting\Model\SMSExpirationMinutePropertyView(),$this),
             $this->assistant->crud->object_vars_by_model(new System\Setting\Model\ItemAdditionalFieldsSettingPropertyView(),$this)
         );
     }

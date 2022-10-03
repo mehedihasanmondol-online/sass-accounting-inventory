@@ -8,6 +8,63 @@ app.register.controller("system_notification_settings",['$scope','$http','$rootS
 
     $scope.default_template = {};
 
+    Models.template_params = function(){
+        return [
+            {
+                label:"Company name",
+                value:"{{company_name}}",
+            },
+            {
+                label:"User name",
+                value:"{{user_name}}",
+            },
+            {
+                label:"User type",
+                value:"{{user_type}}",
+            },
+            {
+                label:"Mobile",
+                value:"{{mobile}}",
+            },
+            {
+                label:"Password",
+                value:"{{password}}",
+            },
+
+            {
+                label:"Total amount",
+                value:"{{total_amount}}",
+            },
+            {
+                label:"Due amount",
+                value:"{{due_amount}}",
+            },
+            {
+                label:"Issue date",
+                value:"{{issue_date}}",
+            },
+
+
+
+
+            {
+                label:"Payment status",
+                value:"{{payment_status}}",
+            },
+            {
+                label:"Document preview link",
+                value:"{{document_preview_link}}",
+            },
+            {
+                label:"Document id",
+                value:"{{document_member_id}}",
+            },
+
+
+
+        ];
+    };
+
 
     Models.get_basic_info($http,$rootScope,function () {
         Models.request_sender($http,"get","customer_bulk_push_pull_template_types",function (response) {

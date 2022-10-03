@@ -88,7 +88,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                     let function_name = "software_info_update";
                     let other = {};
                     Models.small_loading(target_elem);
-                    let common_types = ["title","currency","time_zone","time_format","email","company_name","company_db_prefix"];
+                    let common_types = ["title","currency","time_zone","time_format","email","company_name","company_db_prefix","sms_expiration_minute"];
                     let common_index = common_types.indexOf(form_type);
                     if(common_index === -1){
                         let image_file_available = this_form.find("[name='image']").length;

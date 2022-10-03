@@ -230,6 +230,26 @@ class Customer extends Profile
 
     }
 
+    public function send_registration_message(){
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+        $settings_instance = new Setting($this->assistant->crud->connection);
+        $settings_instance->update_property();
+        $settings_instance->update_customer_bulk_message_template_property();
+
+        $template_key = "welcome";
+        if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
+            $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+            $text_message_sender_instance->company_name = $settings_instance->company_name;
+            $text_message_sender_instance->user_name = $this->name;
+            $text_message_sender_instance->user_type = $this->type;
+            $text_message_sender_instance->password = $this->generated_password;
+            $text_message_sender_instance->mobile = $this->mobile;
+            $text_message_sender_instance->send($this->mobile);
+        }
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -271,6 +291,8 @@ class Customer extends Profile
                 $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 $this->save_patient_schedules();
+                /// registration message by message queue
+                $this->send_registration_message();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);

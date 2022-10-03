@@ -60,6 +60,7 @@
             $setting_instance->update_store_locator_property();
             $setting_instance->set_manufacture_item_additional_field();
             $setting_instance->update_engagement_property();
+            $setting_instance->update_sms_expiration_minute_property();
             return $setting_instance->get_all_setting();
         }
 

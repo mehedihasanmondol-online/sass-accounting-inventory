@@ -3424,46 +3424,6 @@ Models.ck_editor_init = function (size = "small") {
     };
     return ck_editor;
 };
-Models.template_params = function(){
-    let template_params = [
-        {
-            label:"Company name",
-            value:"{{company_name}}",
-        },
-        {
-            label:"Total amount",
-            value:"{{total_amount}}",
-        },
-        {
-            label:"Due amount",
-            value:"{{due_amount}}",
-        },
-        {
-            label:"Issue date",
-            value:"{{issue_date}}",
-        },
-
-        {
-            label:"User name",
-            value:"{{user_name}}",
-        },
-        {
-            label:"Payment status",
-            value:"{{payment_status}}",
-        },
-        // {
-        //     label:"Document preview link",
-        //     value:"{{document_preview_link}}",
-        // },
-        {
-            label:"Document id",
-            value:"{{document_member_id}}",
-        },
-
-
-    ];
-    return template_params;
-};
 
 Models.number_conversion = function(number,type="e2b"){
     if (!Models.bangla_switch()){
