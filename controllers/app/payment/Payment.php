@@ -799,7 +799,7 @@ class Payment
                 $text_message_sender_instance->total_amount = $total_amount;
                 $text_message_sender_instance->due_amount = $net_payable_amount;
                 $text_message_sender_instance->document_preview_link = $preview_link;
-                $text_message_sender_instance->payment_amount = $this->amount;
+                $text_message_sender_instance->amount = $this->amount;
                 $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->time);
                 $text_message_sender_instance->send($profile_instance->mobile);
 

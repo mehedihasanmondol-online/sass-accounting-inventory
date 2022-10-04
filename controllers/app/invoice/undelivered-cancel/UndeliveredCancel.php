@@ -459,7 +459,7 @@ class UndeliveredCancel
 
         $system_notification_params_instance->document_member_id = $this->sale_document_member_id;
         $system_notification_params_instance->company_name = $setting_instance->company_name;
-        $system_notification_params_instance->payment_status = (new DocumentStatusDefinition())->get_payment_status($this->sale_document_payment_status);
+        $system_notification_params_instance->status = (new DocumentStatusDefinition())->get_payment_status($this->sale_document_payment_status);
         $system_notification_params_instance->due_amount = $sale_instance->get_net_payable_amount();
         $system_notification_params_instance->total_amount = $this->assistant->number->amount($sale_instance->net_payable_amount,2);
         $system_notification_params_instance->issue_date = $sale_instance->issue_date;
@@ -467,6 +467,45 @@ class UndeliveredCancel
 
         $message_instance->template_render_params = $system_notification_params_instance->get_params();
         $message_instance->execution();
+    }
+
+
+    public function send_text_message(){
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+        $settings_instance = new Setting($this->assistant->crud->connection);
+        $settings_instance->update_property();
+        $settings_instance->update_customer_bulk_message_template_property();
+        $template_key = "invoice_canceled";
+        if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
+
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->sale_document_info->receiver_id);
+
+            $information_instance = new Sale($this->assistant->crud->connection);
+            $information_instance->update_properties($this->sale_document_id);
+            $total_amount = $this->assistant->number->amount($information_instance->net_payable_amount);
+            $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+            $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/cancel/".$this->document_id;
+
+
+            $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+            $text_message_sender_instance->company_name = $settings_instance->company_name;
+            $text_message_sender_instance->document_member_id = $this->sale_document_info->member_id;
+            $text_message_sender_instance->user_name = $profile_instance->name;
+            $text_message_sender_instance->user_type = $profile_instance->type;
+            $text_message_sender_instance->mobile = $profile_instance->mobile;
+            $text_message_sender_instance->total_amount = $total_amount;
+            $text_message_sender_instance->amount = $this->assistant->number->amount($this->total_amount);
+            $text_message_sender_instance->due_amount = $net_payable_amount;
+            $text_message_sender_instance->document_preview_link = $preview_link;
+            $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->assistant->time->current_time_stamp());
+            $text_message_sender_instance->send($profile_instance->mobile);
+
+
+        }
+
     }
 
     public function add(){
@@ -509,6 +548,7 @@ class UndeliveredCancel
                 $this->save_activity($this->document_id,"add");
                 $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
+                $this->send_text_message();
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;

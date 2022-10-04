@@ -36,8 +36,8 @@ app.register.controller("system_notification_settings",['$scope','$http','$rootS
                 value:"{{total_amount}}",
             },
             {
-                label:"Payment amount",
-                value:"{{payment_amount}}",
+                label:"Amount",
+                value:"{{amount}}",
             },
 
             {
