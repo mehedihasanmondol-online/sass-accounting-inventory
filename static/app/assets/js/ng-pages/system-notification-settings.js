@@ -53,8 +53,8 @@ app.register.controller("system_notification_settings",['$scope','$http','$rootS
 
 
             {
-                label:"Payment status",
-                value:"{{payment_status}}",
+                label:"Status",
+                value:"{{status}}",
             },
             {
                 label:"Document preview link",

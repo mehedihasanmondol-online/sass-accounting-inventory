@@ -17,7 +17,7 @@ class SystemNotificationTemplateParams
     public $payment_amount = "";
     public $due_amount = "";
     public $issue_date = "";
-    public $payment_status = "";
+    public $status = "";
     public $document_preview_link = "";
     public $document_member_id = "";
 

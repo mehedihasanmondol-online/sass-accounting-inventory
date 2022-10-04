@@ -791,10 +791,11 @@ class Payment
                 $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 
                 $text_message_sender_instance->company_name = $settings_instance->company_name;
+                $text_message_sender_instance->document_member_id = $this->document_member_id;
                 $text_message_sender_instance->user_name = $profile_instance->name;
                 $text_message_sender_instance->user_type = $profile_instance->type;
                 $text_message_sender_instance->mobile = $profile_instance->mobile;
-                $text_message_sender_instance->payment_status = (new DocumentStatusDefinition())->payment_status[$this->payment_status];
+                $text_message_sender_instance->status = (new DocumentStatusDefinition())->payment_status[$this->payment_status];
                 $text_message_sender_instance->total_amount = $total_amount;
                 $text_message_sender_instance->due_amount = $net_payable_amount;
                 $text_message_sender_instance->document_preview_link = $preview_link;

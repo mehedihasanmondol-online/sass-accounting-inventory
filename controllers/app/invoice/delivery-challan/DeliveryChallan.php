@@ -32,6 +32,7 @@ class DeliveryChallan
     public $sales_coordinator_ids = array();
     public $sale_person = "";
     public $doctor = "";
+    public $delivery_status = "";
 
     public function __construct($connection = null,$sale_document_id="",$items=array())
     {
@@ -396,9 +397,46 @@ class DeliveryChallan
 
         return $accounts_manager_instance->execute();
     }
-  
 
 
+
+    public function send_text_message(){
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+        $settings_instance = new Setting($this->assistant->crud->connection);
+        $settings_instance->update_property();
+        $settings_instance->update_customer_bulk_message_template_property();
+        $template_key = "delivery_done";
+        if ($settings_instance->customer_bulk_promotion_switches[$template_key] and $this->delivery_status){
+
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->sale_document_info->receiver_id);
+
+            $information_instance = new Sale($this->assistant->crud->connection);
+            $information_instance->update_properties($this->sale_document_id);
+            $total_amount = $this->assistant->number->amount($information_instance->net_payable_amount);
+            $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+            $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/challan/".$this->document_id;
+
+
+            $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+            $text_message_sender_instance->company_name = $settings_instance->company_name;
+            $text_message_sender_instance->document_member_id = $this->sale_document_info->member_id;
+            $text_message_sender_instance->user_name = $profile_instance->name;
+            $text_message_sender_instance->user_type = $profile_instance->type;
+            $text_message_sender_instance->mobile = $profile_instance->mobile;
+            $text_message_sender_instance->status = (new DocumentStatusDefinition())->delivery_status[$this->delivery_status];
+            $text_message_sender_instance->total_amount = $total_amount;
+            $text_message_sender_instance->due_amount = $net_payable_amount;
+            $text_message_sender_instance->document_preview_link = $preview_link;
+            $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->assistant->time->current_time_stamp());
+            $text_message_sender_instance->send($profile_instance->mobile);
+
+
+        }
+
+    }
 
 
     public function add(){
@@ -438,6 +476,9 @@ class DeliveryChallan
                 $sale_instance = new Sale($this->assistant->crud->connection);
                 $debugger_instance->add_property('delivery_status',$sale_instance->assign_delivered_status($this->sale_document_id));
 
+                $this->delivery_status = $debugger_instance->delivery_status ?? '';
+
+                $this->send_text_message();
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->status = 1;
