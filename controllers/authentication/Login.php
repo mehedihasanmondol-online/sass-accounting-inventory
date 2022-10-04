@@ -143,6 +143,30 @@ class Login
                                         (new Admin($this->assistant->crud->connection))->active_status_update(0,$user_id);
                                         (new Profile($this->assistant->crud->connection))->active_status_update(0,$user_id);
 
+
+                                        /// send a text message for acknowledgement
+                                        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+                                        $settings_instance = new Setting($this->assistant->crud->connection);
+                                        $settings_instance->update_property();
+                                        $settings_instance->update_customer_bulk_message_template_property();
+                                        $template_key = "document_delete_done";
+                                        if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
+
+                                            $profile_instance = new Profile($this->assistant->crud->connection);
+                                            $profile_instance->update_properties($user_id);
+
+                                            $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+                                            $text_message_sender_instance->company_name = $settings_instance->company_name;
+                                            $text_message_sender_instance->user_name = $profile_instance->name;
+                                            $text_message_sender_instance->user_type = $profile_instance->type;
+                                            $text_message_sender_instance->mobile = $profile_instance->mobile;
+                                            $text_message_sender_instance->send($profile_instance->mobile);
+
+
+                                        }
+
+
                                         unset($_SESSION['logged_user_id']);
                                         $debugger_instance->add_message("You have cross your device limit");
                                         return $debugger_instance;
