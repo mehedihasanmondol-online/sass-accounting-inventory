@@ -20,6 +20,7 @@ class SaleReturn
     public $document_id = '';
     public $branch_id = "";
     public $receiver_id = "";
+    public $member_id = "";
     public $table_name = "invoice_sale_returns";
 
     public $items = array();
@@ -636,6 +637,43 @@ class SaleReturn
         return $accounts_manager_instance->execute();
     }
 
+
+    public function send_text_message(){
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+        $settings_instance = new Setting($this->assistant->crud->connection);
+        $settings_instance->update_property();
+        $settings_instance->update_customer_bulk_message_template_property();
+        $template_key = "sale_return_done";
+        if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
+
+            $this->update_properties($this->document_id);
+            $profile_instance = new Profile($this->assistant->crud->connection);
+            $profile_instance->update_properties($this->receiver_id);
+
+            $total_amount = $this->assistant->number->amount($this->net_payable_amount);
+            $net_payable_amount = $this->assistant->number->amount($this->get_net_payable_amount());
+
+            $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/return/".$this->document_id;
+
+
+            $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+            $text_message_sender_instance->company_name = $settings_instance->company_name;
+            $text_message_sender_instance->document_member_id = $this->member_id;
+            $text_message_sender_instance->user_name = $profile_instance->name;
+            $text_message_sender_instance->user_type = $profile_instance->type;
+            $text_message_sender_instance->mobile = $profile_instance->mobile;
+            $text_message_sender_instance->total_amount = $total_amount;
+            $text_message_sender_instance->due_amount = $net_payable_amount;
+            $text_message_sender_instance->document_preview_link = $preview_link;
+            $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("j M, Y ", $this->issue_date." 00:00:00");
+            $text_message_sender_instance->send($profile_instance->mobile);
+
+
+        }
+
+    }
+
     public function add(){
         $debugger_instance = new Debugger();
 
@@ -663,6 +701,7 @@ class SaleReturn
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,$this->receiver_id);
                 $this->document_id = $document_info->document_id;
+                $this->member_id = $document_info->member_id;
 
                 /// save return information
                 $this->create();
@@ -686,6 +725,7 @@ class SaleReturn
                     $debugger_instance->merge_issues_from_other($image_upload);
                 }
                 $this->save_activity($this->document_id,"add");
+                $this->send_text_message();
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
