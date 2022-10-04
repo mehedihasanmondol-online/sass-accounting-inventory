@@ -149,7 +149,7 @@ class Login
                                         $settings_instance = new Setting($this->assistant->crud->connection);
                                         $settings_instance->update_property();
                                         $settings_instance->update_customer_bulk_message_template_property();
-                                        $template_key = "document_delete_done";
+                                        $template_key = "admin_suspend";
                                         if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
 
                                             $profile_instance = new Profile($this->assistant->crud->connection);

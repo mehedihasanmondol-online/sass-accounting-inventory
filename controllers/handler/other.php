@@ -923,7 +923,7 @@ class other{
                 $information_instance->update_properties($document_id);
 
                 $profile_instance = new Profile($this->assistant->crud->connection);
-                $profile_instance->update_properties($information_instance->receiver_id);
+                $profile_instance->update_properties($settings_instance->assistant->client->logged_user_id());
 
                 $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
 
