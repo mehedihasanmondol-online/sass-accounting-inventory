@@ -516,6 +516,7 @@ class UndeliveredCancel
                 $debugger_instance->merge_issues_from_other($validation);
                 return $debugger_instance;
             }
+            
             $this->form_data_collection();
             $this->form_data_item_collection();
             $this->calculation();

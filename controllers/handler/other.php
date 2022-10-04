@@ -911,6 +911,36 @@ class other{
             $result = $request_instance->delete($document_id)->conclusion();
         }
 
+        if (($result['status'] ?? 0)){
+            $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+            $settings_instance = new Setting($this->assistant->crud->connection);
+            $settings_instance->update_property();
+            $settings_instance->update_customer_bulk_message_template_property();
+            $template_key = "document_delete_done";
+            if ($settings_instance->customer_bulk_promotion_switches[$template_key]){
+
+                $information_instance = new Document($this->assistant->crud->connection);
+                $information_instance->update_properties($document_id);
+
+                $profile_instance = new Profile($this->assistant->crud->connection);
+                $profile_instance->update_properties($information_instance->receiver_id);
+
+                $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+                $text_message_sender_instance->company_name = $settings_instance->company_name;
+                $text_message_sender_instance->document_member_id = $information_instance->member_id;
+                $text_message_sender_instance->user_name = $profile_instance->name;
+                $text_message_sender_instance->user_type = $profile_instance->type;
+                $text_message_sender_instance->mobile = $profile_instance->mobile;
+                $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $information_instance->time);
+                $text_message_sender_instance->send($profile_instance->mobile);
+
+
+            }
+
+        }
+
+
 
         return $result;
     }
