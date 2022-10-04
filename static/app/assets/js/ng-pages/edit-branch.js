@@ -4,6 +4,23 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
     let latitude = 0;
     let longitude = 0;
 
+    $scope.map_resource_loaded = 0;
+
+    $scope.load_map_resource = function(call_back){
+        if (!$scope.map_resource_loaded){
+            Models.google_map_resource(function () {
+                $scope.$applyAsync(function () {
+                    $scope.map_resource_loaded = 1;
+                    call_back();
+                })
+            });
+        }
+        else {
+            call_back();
+        }
+
+    };
+
     Models.dropify_resource(function () {
         $scope.$applyAsync(function () {
             Models.get_basic_info($http,$rootScope,function () {
@@ -68,6 +85,66 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                             controller_type:'admin'
                         });
 
+                        $scope.load_map = function(latitude,longitude){
+                            latitude = latitude !== undefined ? Number(latitude) : latitude;
+                            longitude = longitude !== undefined ? Number(longitude) : longitude;
+                            $(".map-container").removeClass("uk-hidden");
+                            $scope.load_map_resource(function () {
+                                Models.google_map.init(function (container) {
+                                    let current_marker = null;
+
+                                    container.get_current_position(function (la,lo) {
+                                        la = latitude || la;
+                                        lo = longitude || lo;
+                                        current_marker = container.add_marker({
+                                            lat:la,
+                                            lng:lo,
+                                            icon:'store'
+                                        });
+
+                                        $("[name='latitude']").val(la);
+                                        $("[name='longitude']").val(lo);
+
+                                    });
+
+                                    container.map.addListener('click',function (event) {
+                                        if (current_marker){
+                                            current_marker.setMap(null);
+                                        }
+                                        current_marker = container.add_marker({
+                                            lat:event.latLng.lat(),
+                                            lng:event.latLng.lng(),
+                                            icon:'store'
+                                        });
+
+                                        $("[name='latitude']").val(event.latLng.lat());
+                                        $("[name='longitude']").val(event.latLng.lng());
+
+                                    })
+
+                                });
+                            });
+                            altair_uikit.reinitialize_grid_margin();
+                        };
+
+                        if ($scope.branch.map_switch){
+                            $scope.load_map($scope.branch.latitude,$scope.branch.longitude);
+                        }
+                        $('#map_switch').on('change', function(event){
+                            if ($(this).prop('checked')){
+                                $scope.load_map();
+
+                            }
+                            else{
+                                $(".map-container").addClass("uk-hidden");
+                            }
+
+
+                        });
+
+
+
+
                     });
 
                 },["'"+branch_id+"'"]);
@@ -94,7 +171,7 @@ app.register.controller("edit_branch",['$scope','$http','$rootScope','service','
                                 let url = "/branches/"+$scope.type;
                                 Models.add_action(data,$location,url);
                             }
-                            Models.insert_branch_data_by_response_in_offline(data,$rootScope);
+
 
                         }
                     },[],others);

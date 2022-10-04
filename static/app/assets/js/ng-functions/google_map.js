@@ -70,7 +70,7 @@ Models.google_map = {
     init:function (call_back,element=null,options={}) {
         Object.assign(this,options);
 
-        let container = element || Models.google_map.map_container;
+        let container = element || document.getElementById("map");
         $.extend(container,this);
         container.current_location = null;
 

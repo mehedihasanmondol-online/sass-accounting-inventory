@@ -70,13 +70,25 @@
                                                     <label for="banner_switch" class="inline-label">Banner switch</label>
                                                 </div>
 
+                                                <div class="uk-width-medium-1-2">
+                                                    <input type="checkbox" data-switchery id="map_switch" name="map_switch" value="1">
+                                                    <label for="map_switch" class="inline-label">Map</label>
+                                                </div>
+
+                                                <div class="uk-width-medium-1-1 uk-hidden map-container">
+                                                    <label><b>Address on map</b></label>
+                                                    <div id="map" style="height: 100%;width: 100%"></div>
+                                                </div>
+
                                             </div>
                                         </div>
                                         <div class="uk-width-medium-1-2">
-                                            <input type="hidden"  name="email"/>
+                                            <input type="hidden" name="latitude"/>
+                                            <input type="hidden" name="longitude"/>
+                                            <input type="hidden" name="email"/>
                                             <input type="hidden" name="web_address">
                                             <input type="hidden" name="country">
-                                            <input type="hidden"  name="post_code"/>
+                                            <input type="hidden" name="post_code"/>
                                             <input type="hidden" name="since">
                                             <input type="hidden" name="number_of_employee">
                                         </div>

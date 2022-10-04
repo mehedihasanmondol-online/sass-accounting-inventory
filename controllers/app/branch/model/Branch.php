@@ -31,6 +31,9 @@ trait BranchTrait{
     public $incharge_person = "";
     public $type = "";
     public $banner_switch = "";
+    public $map_switch = "";
+    public $latitude = "";
+    public $longitude = "";
 }
 
 class Branch{
@@ -65,6 +68,9 @@ class BranchView extends Branch {
        $this->active = "branches.active";
        $this->banner_switch = "branches.banner_switch";
        $this->type = "branches.type";
+       $this->map_switch = "branches.map_switch";
+       $this->longitude = "branches.longitude";
+       $this->latitude = "branches.latitude";
 
     }
 }
