@@ -182,7 +182,7 @@ class SaleRepresentative extends Profile
         return true;
     }
 
-    public function send_registration_message(){
+    public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
@@ -195,7 +195,7 @@ class SaleRepresentative extends Profile
             $text_message_sender_instance->company_name = $settings_instance->company_name;
             $text_message_sender_instance->user_name = $this->name;
             $text_message_sender_instance->user_type = $this->type;
-            $text_message_sender_instance->password = $this->generated_password;
+            $text_message_sender_instance->password = $this->new_password;
             $text_message_sender_instance->mobile = $this->mobile;
             $text_message_sender_instance->send($this->mobile);
         }
@@ -245,7 +245,7 @@ class SaleRepresentative extends Profile
                 $this->save_distributor();
 
                 /// registration message by message queue
-                $this->send_registration_message();
+                $this->send_text_message();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 if (!$debugger_instance->issue_found()){

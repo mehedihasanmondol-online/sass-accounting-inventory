@@ -247,7 +247,7 @@ class Distributor extends Profile
 
     }
 
-    public function send_registration_message(){
+    public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
@@ -260,7 +260,7 @@ class Distributor extends Profile
             $text_message_sender_instance->company_name = $settings_instance->company_name;
             $text_message_sender_instance->user_name = $this->name;
             $text_message_sender_instance->user_type = $this->type;
-            $text_message_sender_instance->password = $this->generated_password;
+            $text_message_sender_instance->password = $this->new_password;
             $text_message_sender_instance->mobile = $this->mobile;
             $text_message_sender_instance->send($this->mobile);
         }
@@ -308,7 +308,7 @@ class Distributor extends Profile
                 $this->assistant->crud->creator("customers",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 /// registration message by message queue
-                $this->send_registration_message();
+                $this->send_text_message();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);

@@ -230,7 +230,7 @@ class Customer extends Profile
 
     }
 
-    public function send_registration_message(){
+    public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
@@ -292,7 +292,7 @@ class Customer extends Profile
 
                 $this->save_patient_schedules();
                 /// registration message by message queue
-                $this->send_registration_message();
+                $this->send_text_message();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('member_id',$this->member_id);

@@ -14,6 +14,7 @@ class SystemNotificationTemplateParams
     public $mobile = "";
     public $password = "";
     public $total_amount = "";
+    public $payment_amount = "";
     public $due_amount = "";
     public $issue_date = "";
     public $payment_status = "";

@@ -184,7 +184,7 @@ class Vendor extends Profile
 
     }
 
-    public function send_registration_message(){
+    public function send_text_message(){
         $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
         $settings_instance = new Setting($this->assistant->crud->connection);
         $settings_instance->update_property();
@@ -246,7 +246,7 @@ class Vendor extends Profile
                 $this->assistant->crud->creator("vendors",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
                 /// registration message by message queue
-                $this->send_registration_message();
+                $this->send_text_message();
 
                 $debugger_instance->data['member_id'] = $this->member_id;
                 $debugger_instance->add_property('user_id',$this->user_id);

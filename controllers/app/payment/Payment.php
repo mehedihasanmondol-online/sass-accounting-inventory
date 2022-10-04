@@ -22,6 +22,7 @@ class Payment
     public $edit_status = 0;
     public $description_text = "Payment";
     public $receiver_id = "";
+    public $payment_status = "";
     public $document_member_id = "";
     public $advance_payment_adjustment = 0;
 
@@ -661,6 +662,33 @@ class Payment
     }
 
 
+
+
+    public function update_user_default_payment_method(){
+        $debugger = new Debugger();
+        $_REQUEST['value'] = $this->bank_id;
+        $_REQUEST['type'] = 'software_payment_method';
+
+        $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request(true);
+        if (!$setting_update->status){
+            $debugger->merge_issues_from_other($setting_update);
+        }
+        else{
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
+
+
+    public function advance_payment_adjustment_save(){
+        $advance_payment_adjustment_instance = new AdvancePaymentAdjustment($this->assistant->crud->connection);
+        $advance_payment_adjustment_instance->document_id = $this->document_id;
+        $advance_payment_adjustment_instance->active = $this->reconciliation_payment ? 0 : 1;
+        $advance_payment_adjustment_instance->remain_amount = $this->amount;
+        return $advance_payment_adjustment_instance->create();
+    }
+
     public function send_push_pull_message(){
 
         /// if sale
@@ -707,31 +735,79 @@ class Payment
 
     }
 
-    public function update_user_default_payment_method(){
-        $debugger = new Debugger();
-        $_REQUEST['value'] = $this->bank_id;
-        $_REQUEST['type'] = 'software_payment_method';
+    public function send_text_message(){
+        $text_message_sender_instance = new TextMessageSender($this->assistant->crud->connection);
+        $settings_instance = new Setting($this->assistant->crud->connection);
+        $settings_instance->update_property();
+        $settings_instance->update_customer_bulk_message_template_property();
+        $template_key = "payment_done";
+        if ($settings_instance->customer_bulk_promotion_switches[$template_key] and $this->payment_status){
 
-        $setting_update = (new Setting($this->assistant->crud->connection))->update_from_request(true);
-        if (!$setting_update->status){
-            $debugger->merge_issues_from_other($setting_update);
+            $noticeable = 0;
+            $total_amount = 0;
+            $net_payable_amount = 0;
+            $preview_link = "";
+            if ($this->payment_document_info->type_option == 1){///sale
+
+                $information_instance = new Sale($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                $total_amount = $this->assistant->number->amount($information_instance->net_payable_amount);
+                $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/invoice_money_receipt/".$this->document_id;
+
+                $noticeable = 1;
+            }
+            elseif ($this->payment_document_info->type_option == 29){/// receipt collection from customer
+                $information_instance = new ReceiptCollectionFromCustomer($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                $total_amount = $this->assistant->number->amount($information_instance->net_payable_amount);
+                $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/receipt/collection_from_customer_money_receipt/".$this->document_id;
+
+                $noticeable = 1;
+            }
+            elseif ($this->payment_document_info->type_option == 4){/// delivery change
+                $information_instance = new SaleChange($this->assistant->crud->connection);
+                $information_instance->update_properties($this->document_id_of);
+                if ($information_instance->payment_type == "collection"){
+                    $total_amount = abs($this->assistant->number->amount($information_instance->net_payable_amount));
+                    $net_payable_amount = $this->assistant->number->amount($information_instance->get_net_payable_amount());
+
+                    $preview_link = (new Server())->site_protocol()."://".$this->assistant->client->main_domain()."/invoice/change_money_receipt/".$this->document_id;
+
+                    $noticeable = 1;
+                }
+
+            }
+
+
+
+            if ($noticeable){
+                $profile_instance = new Profile($this->assistant->crud->connection);
+                $profile_instance->update_properties($this->payment_document_info->receiver_id);
+
+                $text_message_sender_instance->template = $settings_instance->customer_bulk_message_templates[$template_key];
+
+                $text_message_sender_instance->company_name = $settings_instance->company_name;
+                $text_message_sender_instance->user_name = $profile_instance->name;
+                $text_message_sender_instance->user_type = $profile_instance->type;
+                $text_message_sender_instance->mobile = $profile_instance->mobile;
+                $text_message_sender_instance->payment_status = (new DocumentStatusDefinition())->payment_status[$this->payment_status];
+                $text_message_sender_instance->total_amount = $total_amount;
+                $text_message_sender_instance->due_amount = $net_payable_amount;
+                $text_message_sender_instance->document_preview_link = $preview_link;
+                $text_message_sender_instance->payment_amount = $this->amount;
+                $text_message_sender_instance->issue_date = $this->assistant->time->text_date_time("", $this->time);
+                $text_message_sender_instance->send($profile_instance->mobile);
+
+            }
+
+
         }
-        else{
-            $debugger->status = 1;
-        }
-        return $debugger;
+
     }
-
-
-
-    public function advance_payment_adjustment_save(){
-        $advance_payment_adjustment_instance = new AdvancePaymentAdjustment($this->assistant->crud->connection);
-        $advance_payment_adjustment_instance->document_id = $this->document_id;
-        $advance_payment_adjustment_instance->active = $this->reconciliation_payment ? 0 : 1;
-        $advance_payment_adjustment_instance->remain_amount = $this->amount;
-        return $advance_payment_adjustment_instance->create();
-    }
-
 
     public function add(){
         $debugger_instance = new Debugger();
@@ -770,10 +846,12 @@ class Payment
 
                     $debugger_instance->add_property('payment_status',$this->assign_payment_status());
 
+                    $this->payment_status = $debugger_instance->payment_status;
                 }
                 else{
                     $this->activate_reconciliation_in_document();
                     $debugger_instance->add_property('payment_status',$this->payment_document_info->payment_status);
+                    $this->payment_status = $debugger_instance->payment_status;
                 }
 
                 if ($this->payment_document_info->type_option == 29 || $this->payment_document_info->type_option == 30){
@@ -811,11 +889,14 @@ class Payment
 
         if ($debugger_instance->status){
             try{
+                $this->send_text_message();
+
                 $update_method = $this->update_user_default_payment_method();
                 if (!$update_method->status){
                     $debugger_instance->merge_issues_from_other($update_method);
                 }
                 $this->send_push_pull_message();
+
             }catch (Exception $exception){}
 
         }
