@@ -183,6 +183,18 @@ Models.google_map = {
                 map_icon_label: '<span class="map-icon map-icon-moving-company"></span>',
                 name:'vendor'
             },
+            {
+                icon:{
+                    path: mapIcons.shapes.SQUARE_PIN,
+                    fillColor: '#ffa000',
+                    fillOpacity: 1,
+                    strokeColor: '',
+                    strokeWeight: 0
+                },
+                map_icon_label: '<span class="map-icon map-icon-moving-company"></span>',
+                name:'supplier'
+            },
+
 
             {
                 icon:{

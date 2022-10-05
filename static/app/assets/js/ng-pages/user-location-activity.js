@@ -57,6 +57,7 @@ app.register.controller("user_location_activity",['$scope','$http','$rootScope',
 
                                     if (response.data.length){
                                         response.data.forEach(function (user) {
+                                            user.profile_type = user.profile_type === 'vendor' ? 'supplier' : user.profile_type;
                                             let current_marker = container.add_marker({
                                                 lat:Number(user.last_latitude),
                                                 lng:Number(user.last_longitude),
