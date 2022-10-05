@@ -28,6 +28,11 @@ app.register.controller("user_location_activity",['$scope','$http','$rootScope',
                                 label:"Sale representative",
                                 value:"sale_representative"
                             },
+                            {
+                                label:"Auditor",
+                                value:"auditor"
+                            },
+
 
 
 
