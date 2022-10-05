@@ -1,0 +1,173 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 1/9/2022
+ * Time: 2:06 PM
+ */
+
+class UserLocationActivity
+{
+    public $model;
+    public $assistant;
+
+    use \System\UserLocationActivity\Model\UserLocationActivityTrait;
+
+    public $assigned = 0;
+
+    public $subscription_array = array();
+    public function __construct($connection = null)
+    {
+
+        $this->model = new System\UserLocationActivity\Model\UserLocationActivity();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new System\UserLocationActivity\Model\UserLocationActivityView());
+        $sql = "where user_id = :user_id ";
+        $data = array(
+            ":user_id" => $user_id
+        );
+        $result = $this->assistant->crud->retriever("user_location_activity",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+            $this->assigned = 0;
+            $this->user_id = $user_id;
+        }
+        return true;
+
+    }
+
+    public function get_activities($requirement=array()){
+        $debugger = new Debugger();
+        $profile_type = $requirement['profile_type'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new \System\UserLocationActivity\Model\UserLocationActivityOnlineView());
+        $sql = " left join profiles on profiles.user_id = user_location_activity.user_id 
+        where profiles.active != :delete and user_location_activity.user_id not like :system_designer
+        ";
+        $data = array(
+            ":delete" => 2,
+            ":system_designer" => (new IdInformation())->id_type('system_designer')."%",
+        );
+
+        if ($profile_type){
+            $sql .= " and profiles.type = :profile_type ";
+            $data[':profile_type'] = $profile_type;
+        }
+
+        $debugger->data = $this->assistant->crud->retriever("user_location_activity",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+    public function create(){
+        return $this->assistant->crud->creator("user_location_activity",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+
+    public function update(){
+        return $this->assistant->crud->modifier("user_location_activity","where user_id = :user_id",array(
+            "updates" => array(
+                "last_active_time" => $this->last_active_time,
+                "last_latitude" => $this->last_latitude,
+                "last_longitude" => $this->last_longitude,
+            ),
+            "condition_data" => array(
+                ":user_id" => $this->user_id
+            )
+        ));
+    }
+
+    public function assign(){
+        $result = false;
+        if ($this->assigned){
+            $this->update();
+        }
+        else{
+            $result = $this->create();
+        }
+        return $result;
+    }
+
+    public function save(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে type field আছে
+            // Default value দিয়ে দিলাম
+
+            $this->update_properties($this->assistant->client->logged_user_id());
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->assign();
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message('Saved');
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'latitude'                  => 'required',
+            'longitude'                 => 'required',
+        ];
+
+
+        $validation = $validation_instance->validate($rules);
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->last_longitude = $_REQUEST['longitude'] ?? $this->last_longitude;
+        $this->last_latitude = $_REQUEST['latitude'] ?? $this->last_latitude;
+        $this->last_active_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),60);
+        $this->user_id = $this->assistant->client->logged_user_id();
+        return true;
+    }
+
+}

@@ -122,7 +122,6 @@ app.register.controller("login",['$scope','$http','$rootScope','service','$locat
                 }
                 $location.path(redirect_page);
 
-
                 altair_main_sidebar.init();
 
 

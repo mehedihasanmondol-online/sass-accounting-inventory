@@ -1104,6 +1104,15 @@
 
         }
 
+        function user_location_activity(){
+            $request_instance = new UserLocationActivity();
+            return $request_instance->get_activities(array(
+                "profile_type" => $_REQUEST['profile_type'] ?? '',
+            ))->conclusion();
+
+        }
+
+
 
 
 

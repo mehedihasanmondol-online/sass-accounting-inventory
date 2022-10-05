@@ -67,6 +67,7 @@ class SettingPropertyView{
     public $distribution = true;
     public $external_storage = true;
     public $service = true;
+    public $user_location_activity = true;
 }
 
 class BranchSettingPropertyView{

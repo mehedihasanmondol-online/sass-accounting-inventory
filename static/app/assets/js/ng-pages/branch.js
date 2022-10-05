@@ -18,6 +18,25 @@ app.register.controller("branch",['$scope','$http','$rootScope','service','$loca
             $scope.page_title = Models.readable_text(data.type)+" info";
 
             $scope.branch = data;
+
+            $timeout(function () {
+                Models.google_map_resource(function () {
+                    Models.google_map.init(function (container) {
+                        let current_marker = null;
+                        if ($scope.branch.map_switch){
+                            current_marker = container.add_marker({
+                                lat:Number($scope.branch.latitude),
+                                lng:Number($scope.branch.longitude),
+                                icon:'store',
+                                set_center:true
+                            });
+                        }
+
+                    },document.getElementById("map"))
+                });
+                altair_uikit.reinitialize_grid_margin();
+
+            })
             // console.log(data);
         },["'"+member_id+"'",1]);
     })

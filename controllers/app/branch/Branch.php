@@ -89,6 +89,7 @@ class Branch
 
         if ($result){
             $this->banner_switch = intval($this->banner_switch);
+            $this->map_switch = intval($this->map_switch);
         }
 
         return true;

@@ -1,6 +1,6 @@
 // store
 app.register.controller("sale_representative_location",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
-    $scope.page_title = "Sale representaive location";
+    $scope.page_title = "Sale representative location";
     Models.google_map_resource(function () {
         Models.handlebars_resource(function () {
             $scope.$applyAsync(function () {

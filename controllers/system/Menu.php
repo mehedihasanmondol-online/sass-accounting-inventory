@@ -1411,6 +1411,21 @@ class Menu
                 "side_bar_view" => 1
             ),
             array(
+                "id" => 235,
+                "menu_name" => "Location",
+                "parent_id" => 190,
+                "link" => "user-location-activity",
+                "icon" => "<i class='material-icons'>location_searching</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "auditor" => 1,
+                "system_designer" => 1,
+                "side_bar_view" => 1
+            ),
+
+            array(
                 "id" => 123,
                 "menu_name" => "Delete report",
                 "parent_id" => 190,
@@ -1881,6 +1896,13 @@ class Menu
                 $remove_list[] = $index;
             }
         }
+        if (!$setting_instance->user_location_activity){
+            $index = $array_instance->index_number_in_array($list,"link","user-location-activity");
+            if (strlen($index)){
+                $remove_list[] = $index;
+            }
+        }
+
 
         if ($setting_instance->distribution){
             $exclude_links = ["customers","pos"];

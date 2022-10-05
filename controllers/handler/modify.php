@@ -40,6 +40,10 @@
         function set_sale_representative_online(){
             return (new SaleRepresentative())->set_sale_representative_online()->conclusion();
         }
+        function set_user_location_activity(){
+            return (new UserLocationActivity())->save()->conclusion();
+        }
+
 
 
 

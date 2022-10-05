@@ -80,6 +80,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
 
                     });
                 });
+
                 /// update settings
                 $scope.submit = function(event){
                     let target_elem = $(event.target);

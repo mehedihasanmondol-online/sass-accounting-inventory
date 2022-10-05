@@ -35,6 +35,7 @@ var urls = {
     controllers:{"url":"/handlers/:controller_type?/:reference_id?","page":"handlers"},
     add_item:{"url":"/add-item","page":"add-item"},
     sale_representative_location:{"url":"/sale-representative-location","page":"sale-representative-location"},
+    user_location_activity:{"url":"/user-location-activity","page":"user-location-activity"},
 
     item:{"url":"/item/:item_id","page":"item"},
     edit_item:{"url":"/edit-item/:item_id","page":"edit-item"},
@@ -1143,29 +1144,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     // get unread notifications
                     $rootScope.notification_informer($http);
 
-                    if (offline_settings){
-                        ///if logged user available then preparing offline notice on
-                        if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
-                            if (Models.connection && Models.offline_switch){
-                                Models.main_header_status(1, "Preparing for offline mode...");
-                            }
-
-                        }
-                    }
-                    if (Models.offline_switch && Number(offline_switch)) {
-                        Models.offline_init(function () {
-                            $(window).bind('online', function () {
-                                /// auto data sync when navigator is online
-                                offline_settings = Models.user_setting_by_key("offline", $rootScope);
-                                if (offline_settings) {
-                                    if (Models.logged_user_id($rootScope) && Number(offline_settings.active)) {
-                                        offline_instance.init($scope, $http, true);
-                                    }
-                                }
-                            });
-                        });
-                    }
-
 
 
                 });
@@ -1204,9 +1182,6 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
         Models.offline_db_init($scope,$http,function () {
            $scope.$applyAsync(function () {
                Models.get_basic_info($http,$rootScope,function (basic_data) {
-                   // if(!$rootScope.basic_info.logged_user_id){
-                   //     $location.path("/login");
-                   // }
 
                    Models.get_main_menus($http,$rootScope,function (menu_list) {
                        if (Models.logged_user_type($rootScope) !== 'admin'){
@@ -1374,6 +1349,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                    });
 
+                   Models.script_load('static/app/assets/js/ng-functions/user-location-activity.js',function () {
+                       Models.user_location_activity($http,$scope,$rootScope);
+                   });
 
 
                });
@@ -1418,6 +1396,12 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             feature_set();
         }
         function feature_set(){
+            if (Models.intervals.length){
+                for (let item of Models.intervals){
+                    clearInterval(item.id);
+                }
+            }
+
             $scope.page_controller();
             $scope.sidebar_manage();
             Models.page_title_generator($location,$scope,$rootScope);
@@ -1430,11 +1414,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             }
 
 
-            if (Models.intervals.length){
-                for (let item of Models.intervals){
-                    clearInterval(item.id);
-                }
-            }
+
+
+
         }
 
 
@@ -1465,6 +1447,9 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
             Models.request_sender($http,"post","add_routed_history",function (response) {
 
             },[],other);
+
+
+
         }
 
         setTimeout(function () {
