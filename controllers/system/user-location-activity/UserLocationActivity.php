@@ -51,12 +51,16 @@ class UserLocationActivity
         $profile_type = $requirement['profile_type'] ?? '';
         $columns = $this->assistant->crud->columns_by_model(new \System\UserLocationActivity\Model\UserLocationActivityOnlineView());
         $sql = " left join profiles on profiles.user_id = user_location_activity.user_id 
-        where profiles.active != :delete and user_location_activity.user_id not like :system_designer
+        where profiles.active != :delete 
+        and user_location_activity.last_active_time > :current_time and user_location_activity.user_id not like :system_designer 
         ";
+
         $data = array(
             ":delete" => 2,
-            ":system_designer" => (new IdInformation())->id_type('system_designer')."%",
+            ":system_designer" => (new IdInformation())->id_type('system_designer'),
+            ":current_time" => $this->assistant->time->current_time_stamp(),
         );
+
 
         if ($profile_type){
             $sql .= " and profiles.type = :profile_type ";
