@@ -6302,7 +6302,67 @@ Models.inventory_type_tag_recommend = function($rootScope){
 
     return inventory_types.join(", ");
 };
+Models.template_params = function(){
+    return [
+        {
+            label:"Company name",
+            value:"{{company_name}}",
+        },
+        {
+            label:"User name",
+            value:"{{user_name}}",
+        },
+        {
+            label:"User type",
+            value:"{{user_type}}",
+        },
+        {
+            label:"Mobile",
+            value:"{{mobile}}",
+        },
+        {
+            label:"Password",
+            value:"{{password}}",
+        },
 
+        {
+            label:"Total amount",
+            value:"{{total_amount}}",
+        },
+        {
+            label:"Amount",
+            value:"{{amount}}",
+        },
+
+        {
+            label:"Due amount",
+            value:"{{due_amount}}",
+        },
+        {
+            label:"Issue date",
+            value:"{{issue_date}}",
+        },
+
+
+
+
+        {
+            label:"Status",
+            value:"{{status}}",
+        },
+        {
+            label:"Document preview link",
+            value:"{{document_preview_link}}",
+        },
+        {
+            label:"Document id",
+            value:"{{document_member_id}}",
+        },
+
+
+
+    ];
+};
 
 Models.fancy_tree_resource = function(call_back){
     Models.multiple_script_loader([

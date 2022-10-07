@@ -68,6 +68,7 @@ class CustomerConversationChatHeadListView extends CustomerConversation {
     public $last_time = "customer_conversation_pairs.last_time";
     public $box_type = "'customer' as box_type";
     public $pair = "1 as pair";
+    public $online = "case when user_location_activity.id is null then 0 else 1 end as online";
 
     public function __construct()
     {
@@ -85,6 +86,7 @@ class SupportConversationChatHeadListView extends CustomerConversation {
     public $flag = "profiles.name as flag";
     public $box_type = "'admin' as box_type";
     public $pair = "case when customer_conversation_pairs.id is null then 0 else 1 end as pair";
+    public $online = "0 as online";
     public function __construct()
     {
         $this->title = "customer_conversation_pairs.title";

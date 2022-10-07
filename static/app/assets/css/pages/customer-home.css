@@ -9,3 +9,7 @@
 #chat_user_list.md-list .uk-nestable-list > li > .md-list-content .uk-badge, .md-list > li > .md-list-content .uk-badge {
     float: none;
 }
+
+.chat_message div[data-uk-lightbox] {
+    background: white;
+}

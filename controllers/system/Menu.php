@@ -1785,6 +1785,18 @@ class Menu
                 "customer" => 1,
                 "side_bar_view" => 0
             );
+            $list[] = array(
+                "id" => 236,
+                "menu_name" => "support",
+                "parent_id" => 0,
+                "link" => "support",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "customer" => 1,
+                "side_bar_view" => 0
+            );
+
 
 
 

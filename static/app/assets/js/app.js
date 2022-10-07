@@ -7,10 +7,10 @@ var app = angular.module("heeshab",["ngRoute","ngSanitize"]);
 
 /// url key for find location / keyword like /home and page is html file for which is content of this page
 var urls = {
-    home:{"url":"/","page":"home","controllers":["home","data-table",'customer-home']},
+    home:{"url":"/","page":"home","controllers":["home","data-table"]},
     test:{"url":"/test","page":"test"},
-    home2:{"url":"/home","page":"home","controllers":["home","data-table",'customer-home']},
-    home3:{"url":"/index","page":"home","controllers":["home","data-table",'customer-home']},
+    home2:{"url":"/home","page":"home","controllers":["home","data-table"]},
+    home3:{"url":"/index","page":"home","controllers":["home","data-table"]},
     customer_support:{"url":"/customer-support","page":"customer-support","controllers":['customer-support','customer-home']},
     customer_bulk_push_pull:{"url":"/customer-bulk-push-pull","page":"customer-bulk-push-pull","controllers":["customer-bulk-push-pull","data-table"]},
     system_notification_settings:{"url":"/system-notification-settings","page":"system-notification-settings"},
@@ -20,6 +20,7 @@ var urls = {
     undefined_branch:{"url":"/branch-error","page":"branch-error"},
     login:{"url":"/login","page":"login"},
     initiate:{"url":"/initiate","page":"initiate"},
+    support:{"url":"/support","page":"customer-home"},
     import_items:{"url":"/import-items","page":"import-items"},
     import_opening_stock:{"url":"/import-opening-stock","page":"import-opening-stock"},
     import_customers:{"url":"/import-customers","page":"import-customers"},

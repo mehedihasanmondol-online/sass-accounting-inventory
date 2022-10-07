@@ -32,13 +32,18 @@ class CustomerConversation
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatHeadListView());
 
         $sql = "left join profiles on profiles.user_id = customer_conversation_pairs.peer 
+        left join user_location_activity on customer_conversation_pairs.peer = user_location_activity.user_id 
+        and user_location_activity.last_active_time > :current_time 
+        and customer_conversation_pairs.active = :only_admin_support 
         where customer_conversation_pairs.active != :delete and customer_conversation_pairs.owner = :owner
         ";
 
 
         $data = array(
             ":delete" => 2,
+            ":only_admin_support" => 1,
             ":owner" => $logged_user_id,
+            ":current_time" => $this->assistant->time->current_time_stamp(),
 
         );
 
@@ -274,8 +279,21 @@ class CustomerConversation
         $debugger->data = $this->assistant->crud->retriever("customer_conversation",$columns,$sql,$data,true);
 
         $debugger->status = 1;
+        $this->update_online_status();
         return $debugger;
 
+    }
+
+    public function update_online_status(){
+        $user_location_activity_instance = new UserLocationActivity($this->assistant->crud->connection);
+
+        $user_location_activity_instance->user_id = $this->assistant->client->logged_user_id();
+        $user_location_activity_instance->update_properties($user_location_activity_instance->user_id);
+
+        $user_location_activity_instance->last_active_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),5);
+        $user_location_activity_instance->last_latitude = 0;
+        $user_location_activity_instance->last_longitude = 0;
+        $user_location_activity_instance->assign();
     }
 
     public function update_pair_time(){

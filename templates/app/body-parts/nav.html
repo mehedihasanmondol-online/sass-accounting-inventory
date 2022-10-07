@@ -24,6 +24,7 @@
     <ul class="uk-navbar-nav user_actions">
 
         <li><a href="#" ng-if="search_switch" id="main_search_btn" data-uk-tooltip="" title="Search product" class="user_action_icon allow-offline"><i class="material-icons md-24 md-light">&#xE8B6;</i></a></li>
+        <li ng-if="logged_user_type == 'customer'"><a href="support" id="help" data-uk-tooltip title="Support"><i class="material-icons md-24 md-light">message</i></a></li>
 
         <li><a href="#" id="full_screen_toggle" data-uk-tooltip title="Full screen" class="allow-offline uk-visible-large"><i class="material-icons md-24 md-light">fullscreen</i></a></li>
 
