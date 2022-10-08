@@ -366,7 +366,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                         $scope.document_add_permission = 0;
                                     }
 
-                                    if ($rootScope.logged_user_type === "auditor"){
+                                    if ($rootScope.logged_user_type === "auditor" || $rootScope.logged_user_type === "customer"  || $rootScope.logged_user_type === "vendor" ){
                                         $scope.document_add_permission = 0;
                                     }
 
