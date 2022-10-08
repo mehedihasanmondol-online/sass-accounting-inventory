@@ -20,151 +20,8 @@ class CustomerConversation
 
     }
 
-    public function customer_chat_heads($requirement=array(),$limit=0,$skip=0){
-        $debugger = new Debugger();
-
-        $search_keyword = $requirement['search_keyword'] ?? '';
-
-        $multiple_result = true;
-
-        $logged_user_id = $this->assistant->client->logged_user_id();
-
-        $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatHeadListView());
-
-        $sql = "left join profiles on profiles.user_id = customer_conversation_pairs.peer 
-        left join user_location_activity on customer_conversation_pairs.peer = user_location_activity.user_id 
-        and user_location_activity.last_active_time > :current_time 
-        and customer_conversation_pairs.active = :only_admin_support 
-        where customer_conversation_pairs.active != :delete and customer_conversation_pairs.owner = :owner
-        ";
 
 
-        $data = array(
-            ":delete" => 2,
-            ":only_admin_support" => 1,
-            ":owner" => $logged_user_id,
-            ":current_time" => $this->assistant->time->current_time_stamp(),
-
-        );
-
-        if ($search_keyword){
-            $sql .= " and 
-            ( 
-            customer_conversation_pairs.title like :title 
-            )
-            ";
-            $data = array_merge($data,array(
-                ":title" => "%$search_keyword%",
-            ));
-        }
-
-
-        if ($limit){
-            $sql .= " group by customer_conversation_pairs.title,customer_conversation_pairs.peer order by customer_conversation_pairs.last_time desc  limit $skip,$limit ";
-        }
-
-        $debugger->data = $this->assistant->crud->retriever("customer_conversation_pairs",$columns,$sql,$data,$multiple_result);
-
-        foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
-            $debugger->data[$index]['new_messages'] = 0;
-
-        }
-
-        $new_messages = $this->check_new_messages();
-        if ($new_messages->data){
-            $array_instance = new ArrayAction();
-            foreach ($new_messages->data as $item){
-                $filter = $array_instance->filter_in_array($debugger->data,array(
-                    "peer" => $item['sender'],
-                    "title" => $item['title']
-                ),true,false,true);
-
-                foreach ($filter as $index => $fitem){
-                    $debugger->data[$index]['new_messages'] = $item['total'];
-                }
-            }
-        }
-
-//        $this->assistant->print_array($debugger->data);
-
-
-
-        $debugger->status = 1;
-        return $debugger;
-
-    }
-    public function support_chat_heads($requirement=array(),$limit=0,$skip=0){
-        $debugger = new Debugger();
-        $search_keyword = $requirement['search_keyword'] ?? '';
-
-        $multiple_result = true;
-
-
-        $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\SupportConversationChatHeadListView());
-
-        $logged_user_id = $this->assistant->client->logged_user_id();
-        $sql = "left join profiles on profiles.user_id = customers.user_id 
-        
-        left join customer_conversation_pairs on 
-        
-        customer_conversation_pairs.peer = customers.user_id 
-        and 
-        customer_conversation_pairs.owner = '$logged_user_id'
-        
-        where customers.active != :delete  ";
-
-        $data = array(
-            ":delete" => 2,
-        );
-        if ($search_keyword){
-            $sql .= " and 
-            ( 
-            profiles.name like :customer_name 
-            )
-            ";
-            $data = array_merge($data,array(
-                ":customer_name" => "%$search_keyword%",
-            ));
-        }
-
-
-        if ($limit){
-            $sql .= " limit $skip,$limit ";
-        }
-
-        $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,$multiple_result);
-
-        foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['last_time'] = $item['last_time'] ? $item['last_time'] : $item['customer_time'];
-
-        }
-        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
-
-        foreach ($debugger->data as $index => $item){
-            $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
-            $debugger->data[$index]['new_messages'] = 0;
-        }
-
-        $new_messages = $this->check_new_messages();
-        if ($new_messages->data){
-            $array_instance = new ArrayAction();
-            foreach ($new_messages->data as $item){
-                $filter = $array_instance->filter_in_array($debugger->data,array(
-                    "peer" => $item['sender'],
-                    "title" => $item['title']
-                ),true,false,true);
-
-                foreach ($filter as $index => $fitem){
-                    $debugger->data[$index]['new_messages'] = $item['total'];
-                }
-            }
-        }
-
-        $debugger->status = 1;
-        return $debugger;
-
-    }
 
     public function customer_last_chat($requirement=array(),$limit=0,$skip=0){
         $debugger = new Debugger();
@@ -172,6 +29,10 @@ class CustomerConversation
         $peer = $requirement['peer'] ?? '';
         $title = $requirement['title'] ?? '';
         $sender = $this->assistant->client->logged_user_id();
+
+        if ($this->assistant->client->logged_user_type() != "customer"){
+            $sender = (new CustomerConversationProperties())->default_support_id;
+        }
 
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatLastView());
 
@@ -205,6 +66,10 @@ class CustomerConversation
 
 
         $logged_user_id = $this->assistant->client->logged_user_id();
+        if ($this->assistant->client->logged_user_type() != "customer"){
+            $logged_user_id = (new CustomerConversationProperties())->default_support_id;
+        }
+
         $conversation = array();
         $conversation_user_id = "";
         $new_conversation = array();
@@ -268,6 +133,12 @@ class CustomerConversation
             ":receiver" => $this->assistant->client->logged_user_id(),
 
         );
+
+        if ($this->assistant->client->logged_user_type() != "customer"){
+           $data[':receiver'] = (new CustomerConversationProperties())->default_support_id;
+
+        }
+
         if ($active_peer_id and $active_title){
             $sql .= " and customer_conversation.receiver != :active_peer_id and customer_conversation.title != :active_title ";
             $data['active_peer_id'] = $active_peer_id;
@@ -279,37 +150,21 @@ class CustomerConversation
         $debugger->data = $this->assistant->crud->retriever("customer_conversation",$columns,$sql,$data,true);
 
         $debugger->status = 1;
-        $this->update_online_status();
+
+        $pair_instance = new CustomerConversationPair($this->assistant->crud->connection);
+        $pair_instance->sender = $this->sender;
+        $pair_instance->receiver = $this->receiver;
+        $pair_instance->title = $this->title;
+        $pair_instance->time = $this->time;
+        $pair_instance->update_online_status();
+
         return $debugger;
 
     }
 
-    public function update_online_status(){
-        $user_location_activity_instance = new UserLocationActivity($this->assistant->crud->connection);
 
-        $user_location_activity_instance->user_id = $this->assistant->client->logged_user_id();
-        $user_location_activity_instance->update_properties($user_location_activity_instance->user_id);
 
-        $user_location_activity_instance->last_active_time = $this->assistant->time->next_time(0,0,0,"Y-m-d H:i:s",$this->assistant->time->current_time_stamp(),5);
-        $user_location_activity_instance->last_latitude = 0;
-        $user_location_activity_instance->last_longitude = 0;
-        $user_location_activity_instance->assign();
-    }
 
-    public function update_pair_time(){
-        $customer_conversation_pair_instance = new CustomerConversationPair($this->assistant->crud->connection);
-        ///pair 1
-        $customer_conversation_pair_instance->title = $this->title;
-        $customer_conversation_pair_instance->owner = $this->sender;
-        $customer_conversation_pair_instance->peer = $this->receiver;
-        $customer_conversation_pair_instance->last_time = $this->time;
-        $customer_conversation_pair_instance->update();
-        //pair 2
-        $customer_conversation_pair_instance->owner = $this->receiver;
-        $customer_conversation_pair_instance->peer = $this->sender;
-        $customer_conversation_pair_instance->update();
-
-    }
     public function create(){
         //save message
         $this->assistant->crud->creator("customer_conversation",$this->assistant->crud->prepare_insert_data($this->model,$this));
@@ -369,7 +224,7 @@ class CustomerConversation
                 $this->assistant->crud->connection = $transaction->connection;
 
                 //update pair time
-                $this->update_pair_time();
+                (new CustomerConversationPair($this->assistant->crud->connection))->update_pair_time();
                 $this->send_push_notification();
                 $this->create();
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
@@ -452,6 +307,10 @@ class CustomerConversation
 
         if (!$this->title){
             $this->title = "Support";
+        }
+
+        if ($this->assistant->client->logged_user_type() != "customer"){
+            $this->sender = (new CustomerConversationProperties())->default_support_id;
         }
         return true;
     }

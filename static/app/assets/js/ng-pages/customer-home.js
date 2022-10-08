@@ -76,9 +76,26 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 });
                             }
                         });
-                        $scope.document_list_maker(function (data) {
 
-                            $scope.chat.init();
+                        $scope.document_list_maker(function (data) {
+                            if (Models.logged_user_type($rootScope) === "customer"){
+                                Models.request_sender($http,"get","default_support_peers",function (response) {
+                                    response.data.forEach(function (item) {
+                                        $scope.rows.splice(0, 0, item);
+
+                                    });
+                                    $timeout(function () {
+                                        $scope.chat.init();
+                                    });
+
+
+                                });
+                            }
+                            else{
+                                $scope.chat.init();
+                            }
+
+
                         });
 
 
@@ -351,6 +368,9 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             open_chat_head:function (index) {
                                 let head_info = $scope.rows[index];
                                 $scope.head_info = head_info;
+
+                                $("#chat_user_list li").removeClass("md-list-item-active");
+                                $("#chat_user_list li").eq(index).addClass("md-list-item-active");
 
                                 let current_pair = Number(head_info.pair);
 

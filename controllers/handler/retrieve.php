@@ -820,7 +820,7 @@
             }
             elseif ($table_name == "customer_conversation"){
                 $support = $query_data['support'] ?? false;
-                $request_instance = new CustomerConversation();
+                $request_instance = new CustomerConversationPair();
                 if ($support){
                     $result = $request_instance->support_chat_heads(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
@@ -1112,9 +1112,9 @@
 
         }
 
-
-
-
+        function default_support_peers(){
+            return (new CustomerConversationPair())->default_support_heads()->conclusion();
+        }
 
         function estimate_items($keyword,$skip){
 

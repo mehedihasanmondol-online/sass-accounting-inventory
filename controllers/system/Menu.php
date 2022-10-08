@@ -1076,20 +1076,20 @@ class Menu
             ),
 
 
-            array(
-                "id" => 171,
-                "menu_name" => "Promotion",
-                "parent_id" => 172,
-                "link" => "customer-bulk-push-pull",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1,
-                "side_bar_view" => 1
-            ),
+//            array(
+//                "id" => 171,
+//                "menu_name" => "Promotion",
+//                "parent_id" => 172,
+//                "link" => "customer-bulk-push-pull",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1,
+//                "side_bar_view" => 1
+//            ),
             array(
                 "id" => 170,
                 "menu_name" => "Support",

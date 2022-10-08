@@ -19,6 +19,8 @@ class FileAction
             "challan" => "static/app/assets/img/default/challan.png",
             "no_image" => "static/app/assets/img/default/no-image.png",
             "question" => "static/app/assets/img/default/question.jpg",
+            "support" => "static/app/assets/img/default/support.png",
+            "notification" => "static/app/assets/img/default/notification.png",
         );
         if ($all_data){
             return $data;

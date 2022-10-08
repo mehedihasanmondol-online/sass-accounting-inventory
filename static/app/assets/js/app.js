@@ -934,6 +934,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
                     let basic_info = data;
                     $rootScope.logged_user_type = Models.logged_user_type($rootScope);
+                    $rootScope.engagement_switch = Models.software_setting_by_key("engagement",$rootScope);
 
                     if (!$rootScope.active_status_action()){
                         return;

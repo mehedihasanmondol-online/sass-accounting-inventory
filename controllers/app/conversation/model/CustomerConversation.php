@@ -62,43 +62,11 @@ class CustomerConversationSeenView extends CustomerConversation {
     }
 }
 
-class CustomerConversationChatHeadListView extends CustomerConversation {
-    public $avatar = "static/app/assets/img/default/notification.png";
-    public $peer = "customer_conversation_pairs.peer";
-    public $last_time = "customer_conversation_pairs.last_time";
-    public $box_type = "'customer' as box_type";
-    public $pair = "1 as pair";
-    public $online = "case when user_location_activity.id is null then 0 else 1 end as online";
-
-    public function __construct()
-    {
-        $this->title = "customer_conversation_pairs.title";
-        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
-
-    }
-}
-
-class SupportConversationChatHeadListView extends CustomerConversation {
-    public $avatar = "static/app/assets/img/default/notification.png";
-    public $peer = "customers.user_id as peer";
-    public $last_time = "customer_conversation_pairs.last_time";
-    public $customer_time = "customers.time as customer_time";
-    public $flag = "profiles.name as flag";
-    public $box_type = "'admin' as box_type";
-    public $pair = "case when customer_conversation_pairs.id is null then 0 else 1 end as pair";
-    public $online = "0 as online";
-    public function __construct()
-    {
-        $this->title = "customer_conversation_pairs.title";
-        $this->avatar = "profiles.image as avatar";
-
-    }
-}
 
 
 class CustomerConversationChatLastView extends CustomerConversation {
 
-    public $avatar = "static/app/assets/img/default/notification.png";
+    public $avatar = "";
     public function __construct()
     {
         $this->id = "customer_conversation.id";
@@ -108,7 +76,13 @@ class CustomerConversationChatLastView extends CustomerConversation {
         $this->time = "customer_conversation.time";
         $this->sender = "customer_conversation.sender";
         $this->receiver = "customer_conversation.receiver";
-        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
+        $this->avatar = "
+        case 
+        when customer_conversation.sender = '".(new \CustomerConversationProperties())->default_support_id."' then '".(new \FileAction())->default_image('support')."' 
+        when profiles.id is null  then '".(new \FileAction())->default_image('notification')."'
+         else profiles.image 
+        
+         end as avatar";
 
     }
 }
@@ -116,7 +90,7 @@ class CustomerConversationChatLastView extends CustomerConversation {
 class CustomerConversationNewMessageView extends CustomerConversation {
 
     public $peer_name = "profiles.name as peer_name";
-    public $avatar = "static/app/assets/img/default/notification.png";
+    public $avatar = "";
     public $total = "count(customer_conversation.id) as total";
     public function __construct()
     {
@@ -127,8 +101,13 @@ class CustomerConversationNewMessageView extends CustomerConversation {
         $this->time = "customer_conversation.time";
         $this->sender = "customer_conversation.sender";
         $this->receiver = "customer_conversation.receiver";
-        $this->avatar = "case when profiles.id is null then '".$this->avatar."' else profiles.image end as avatar";
-
+        $this->avatar = "
+        case 
+        when customer_conversation.sender = '".(new \CustomerConversationProperties())->default_support_id."' then '".(new \FileAction())->default_image('support')."' 
+        when profiles.id is null  then '".(new \FileAction())->default_image('notification')."'
+         else profiles.image
+        
+         end as avatar";
     }
 }
 
