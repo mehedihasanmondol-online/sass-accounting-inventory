@@ -37,6 +37,7 @@ class CustomerConversation
         $columns = $this->assistant->crud->columns_by_model(new App\CustomerConversation\Model\CustomerConversationChatLastView());
 
         $sql = "left join profiles on profiles.user_id = customer_conversation.sender 
+        left join profiles as reference_profile on reference_profile.user_id = customer_conversation.reference  
         where customer_conversation.active != :delete and customer_conversation.id > :last_id
          and customer_conversation.title = :title and 
         (
@@ -224,7 +225,12 @@ class CustomerConversation
                 $this->assistant->crud->connection = $transaction->connection;
 
                 //update pair time
-                (new CustomerConversationPair($this->assistant->crud->connection))->update_pair_time();
+                $pair_instance = new CustomerConversationPair($this->assistant->crud->connection);
+                $pair_instance->receiver = $this->receiver;
+                $pair_instance->sender = $this->sender;
+                $pair_instance->title = $this->title;
+                $pair_instance->time = $this->time;
+                $pair_instance->update_pair_time();
                 $this->send_push_notification();
                 $this->create();
                 $debugger_instance->add_property('id',$this->assistant->crud->last_insert_id());
@@ -311,6 +317,7 @@ class CustomerConversation
 
         if ($this->assistant->client->logged_user_type() != "customer"){
             $this->sender = (new CustomerConversationProperties())->default_support_id;
+            $this->reference = $this->assistant->client->logged_user_id();
         }
         return true;
     }

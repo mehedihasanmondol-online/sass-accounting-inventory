@@ -739,7 +739,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 // initiate common function
                                 $scope.load_data = function(call_back=function () {}){
-                                    let keyword_input = $("#invoice-filtering");
+                                    let keyword_input = $(".invoice-filtering:visible");
                                     if(keyword_input.length){
                                         $scope.query_data.keyword = keyword_input.val();
                                     }

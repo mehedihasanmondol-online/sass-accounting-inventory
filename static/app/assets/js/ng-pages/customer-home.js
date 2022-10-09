@@ -13,6 +13,8 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
     };
 
 
+
+
     Models.css_load('static/app/assets/css/pages/customer-home.css',function () {
         Models.handlebars_resource(function () {
             Models.script_load("static/app/assets/js/pages/page_chat.js",function () {
@@ -20,13 +22,22 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                     Models.get_basic_info($http,$rootScope,function () {
                         $scope.logged_user_id = Models.logged_user_id($rootScope);
                         $scope.peer = '';
-                        altair_chat.copy_user_list();
-                        altair_chat.change_colors();
-                        altair_md.card_single();
+
+                        $scope.support_heads = [];
+                        $scope.get_support_heads = function(call_back){
+                            if (!$scope.support_heads.length){
+                                Models.request_sender($http,"get","default_support_peers",function (response) {
+                                    $scope.support_heads = response.data;
+                                    call_back($scope.support_heads);
+                                });
+                            }
+                            else{
+                                call_back($scope.support_heads);
+                            }
+
+                        };
 
 
-                        altair_secondary_sidebar.init();
-                        $sidebar_secondary_toggle.attr("sidebar-active",true);
 
 
                         //requirement for document list
@@ -50,7 +61,7 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
                         // initiate common function
                         $scope.load_data = function(call_back=function () {},loading=true){
-                            let keyword_input = $("#invoice-filtering");
+                            let keyword_input = $(".chat-head-filtering:visible");
                             if(keyword_input.length){
                                 $scope.query_data.search_keyword = keyword_input.val();
                             }
@@ -69,27 +80,36 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             },loading);
                         };
 
-                        altair_md.list_outside(function () {
-                            if ($scope.rows.length){
-                                $scope.load_data(function () {
+                        $scope.default_actions = function(){
+                            altair_chat.change_colors();
+                            altair_md.card_single();
 
-                                });
-                            }
-                        });
+                            altair_md.list_outside(function () {
+                                if ($scope.rows.length){
+                                    $scope.load_data(function () {
+
+                                    });
+                                }
+                            });
+
+                            altair_secondary_sidebar.init();
+                            $sidebar_secondary_toggle.attr("sidebar-active",true);
+
+                        };
+
 
                         $scope.document_list_maker(function (data) {
                             if (Models.logged_user_type($rootScope) === "customer"){
-                                Models.request_sender($http,"get","default_support_peers",function (response) {
-                                    response.data.forEach(function (item) {
+                                $scope.get_support_heads(function () {
+                                    $scope.support_heads.forEach(function (item) {
                                         $scope.rows.splice(0, 0, item);
 
                                     });
                                     $timeout(function () {
                                         $scope.chat.init();
                                     });
-
-
                                 });
+
                             }
                             else{
                                 $scope.chat.init();
@@ -97,6 +117,10 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
 
 
                         });
+
+                        $scope.keyword = "";
+
+
 
 
                         let $chatbox_wrapper = $('.chat_box_wrapper');
@@ -425,6 +449,28 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 });
                                 $(".customer-conversation .md-list-outside-wrapper").mouseleave(function () {
                                     $scope.chat.chat_head_load_on();
+                                });
+
+                                $timeout(function () {
+                                    $scope.default_actions();
+                                });
+
+                                let search_field = Models.search_field_init(".chat-head-filtering");
+                                search_field.init({
+                                    onAfter:function () {
+                                        $scope.document_list_maker(function () {
+                                            if (Models.logged_user_type($rootScope) === "customer"){
+                                                $scope.get_support_heads(function () {
+                                                    $scope.support_heads.forEach(function (item) {
+                                                        $scope.rows.splice(0, 0, item);
+                                                    });
+                                                });
+
+                                            }
+
+                                        });
+                                    },
+                                    delay:700
                                 });
 
 

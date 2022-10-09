@@ -20,6 +20,7 @@ trait CustomerConversationTrait{
     public $message_category = "";
     public $seen = "";
     public $file = "";
+    public $reference = "";
 }
 class CustomerConversation{
     use CustomerConversationTrait;
@@ -78,6 +79,7 @@ class CustomerConversationChatLastView extends CustomerConversation {
         $this->receiver = "customer_conversation.receiver";
         $this->avatar = "
         case 
+        when reference_profile.id > 0 then reference_profile.image 
         when customer_conversation.sender = '".(new \CustomerConversationProperties())->default_support_id."' then '".(new \FileAction())->default_image('support')."' 
         when profiles.id is null  then '".(new \FileAction())->default_image('notification')."'
          else profiles.image 

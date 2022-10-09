@@ -155,17 +155,19 @@ class CustomerConversationPair extends CustomerConversationProperties
         if ($search_keyword){
             $sql .= " and 
             ( 
-            profiles.name like :customer_name 
+            profiles.name like :customer_name or
+            profiles.mobile like :customer_mobile 
             )
             ";
             $data = array_merge($data,array(
                 ":customer_name" => "%$search_keyword%",
+                ":customer_mobile" => "%$search_keyword%",
             ));
         }
 
 
         if ($limit){
-            $sql .= " limit $skip,$limit ";
+            $sql .= " order by customer_conversation_pairs.last_time desc limit $skip,$limit ";
         }
 
         $debugger->data = $this->assistant->crud->retriever("customers",$columns,$sql,$data,$multiple_result);
@@ -174,7 +176,7 @@ class CustomerConversationPair extends CustomerConversationProperties
             $debugger->data[$index]['last_time'] = $item['last_time'] ? $item['last_time'] : $item['customer_time'];
 
         }
-        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
+//        array_multisort(array_column($debugger->data, 'last_time'), SORT_DESC, $debugger->data);
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d M",$item['last_time']);
