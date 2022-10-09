@@ -425,6 +425,17 @@
             $debugger->status = 1;
             return $debugger->conclusion();
         }
+        function stock_increment_dates(){
+            $debugger = new Debugger();
+            $request_instance = new BranchItemIncrement();
+            $debugger->data = array(
+                'start_date' => $request_instance->get_first_entry_date(),
+                'end_date' => $request_instance->get_last_entry_date(),
+            );
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
 
         function patient_dates(){
             $debugger = new Debugger();
@@ -1445,6 +1456,10 @@
         function stock_report($export=false){
             return (new StockReport())->get_report($export)->conclusion();
         }
+        function stock_increment_report($export=false){
+            return (new StockIncrementReport())->get_report($export)->conclusion();
+        }
+
         function item_barcode_report($export=false){
             return (new ItemBarcodeReport())->get_report($export)->conclusion();
         }

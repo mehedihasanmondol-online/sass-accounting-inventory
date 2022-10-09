@@ -1022,6 +1022,7 @@ return array(
     'StockInStatusUpdate' => $baseDir . '/../app/requisition/stock-in/StockInStatusUpdate.php',
     'StockInVoucherOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',
     'StockInVoucherReceiveOption' => $baseDir . '/../app/document/document-type-options/requisition-types/StockInReceiveVoucherOption.php',
+    'StockIncrementReport' => $baseDir . '/../app/chart-of-accounts/report/StockIncrementReport.php',
     'StockOut' => $baseDir . '/../app/requisition/stock-out/StockOut.php',
     'StockOutItem' => $baseDir . '/../app/requisition/stock-out/StockOutItem.php',
     'StockOutOptionSwitch' => $baseDir . '/../app/document/document-type-options/requisition-types/switches/StockOutOptionSwitch.php',

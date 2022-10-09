@@ -8,6 +8,8 @@
 
 namespace App\BranchItemIncrement\Model;
 
+use App\Item\Model\Item;
+
 trait BranchItemIncrementTrait{
     public $id = "";
     public $branch_item_id = "";
@@ -67,5 +69,90 @@ class BranchItemIncrementMigrationView {
         $this->branch_item_inventory_type_id = "branch_item_increments.branch_item_inventory_type_id";
         $this->document_id = "branch_item_increments.document_id";
 
+    }
+}
+
+
+class ItemStockValueView extends Item {
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
+    public $quantity = "branch_item_increments.quantity";
+    public $rate = "branch_item_increments.rate";
+    public $time = "branch_item_increments.time";
+
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+    }
+}
+
+
+class ItemSizeStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public $total_assigned = "count(branch_items.id) as total_assigned";
+    public $size = "size_tag.tag as size";
+
+    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
+    public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
+
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+    }
+}
+
+class ItemInventoryTypeStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $quantity = "branch_item_increments.quantity";
+    public $rate = "branch_item_increments.rate";
+    public $time = "branch_item_increments.time";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
+    }
+}
+
+class ItemSizeAndInventoryTypeStockValueView extends Item{
+    public $unit_name = "default_unit_info.unit_name";
+    public $brand = "brand_tag.tag as brand_name";
+    public $group_name = "group_tag.tag as group_name";
+    public $category_name = "category_tag.tag as category_name";
+
+    public $quantity = "branch_item_increments.quantity";
+    public $rate = "branch_item_increments.rate";
+    public $time = "branch_item_increments.time";
+
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $size = "size_tag.tag as size";
+
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->name = "items.name";
+        $this->code = "items.code as item_code";
+        $this->model_number = "items.model_number";
+        $this->style = "items.style";
     }
 }

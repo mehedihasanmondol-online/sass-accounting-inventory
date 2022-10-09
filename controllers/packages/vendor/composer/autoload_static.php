@@ -1303,6 +1303,7 @@ class ComposerStaticInit9182c3a4e006271098f74e2d2f766b28
         'StockInStatusUpdate' => __DIR__ . '/../..' . '/../app/requisition/stock-in/StockInStatusUpdate.php',
         'StockInVoucherOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockInVoucherOption.php',
         'StockInVoucherReceiveOption' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/StockInReceiveVoucherOption.php',
+        'StockIncrementReport' => __DIR__ . '/../..' . '/../app/chart-of-accounts/report/StockIncrementReport.php',
         'StockOut' => __DIR__ . '/../..' . '/../app/requisition/stock-out/StockOut.php',
         'StockOutItem' => __DIR__ . '/../..' . '/../app/requisition/stock-out/StockOutItem.php',
         'StockOutOptionSwitch' => __DIR__ . '/../..' . '/../app/document/document-type-options/requisition-types/switches/StockOutOptionSwitch.php',
