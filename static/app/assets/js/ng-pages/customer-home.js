@@ -400,8 +400,8 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                                 let head_info = $scope.rows[index];
                                 $scope.head_info = head_info;
 
-                                $("#chat_user_list li").removeClass("md-list-item-active");
-                                $("#chat_user_list li").eq(index).addClass("md-list-item-active");
+                                $(".chat_user_list li").removeClass("md-list-item-active");
+                                $(".chat_user_list:visible li").eq(index).addClass("md-list-item-active");
 
                                 let current_pair = Number(head_info.pair);
 
