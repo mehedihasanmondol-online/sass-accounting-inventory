@@ -172,9 +172,16 @@ app.register.controller("customer_home",['$scope','$http','$rootScope','service'
                             chat_head_load_on:function(){
                                 this.chat_head_interval = setInterval(function () {
                                     $scope.chat.check_new_messages(function () {
-                                        console.log('new message');
-                                        $scope.document_list_maker(function () {
 
+                                        $scope.document_list_maker(function () {
+                                            if (Models.logged_user_type($rootScope) === "customer"){
+                                                $scope.get_support_heads(function () {
+                                                    $scope.support_heads.forEach(function (item) {
+                                                        $scope.rows.splice(0, 0, item);
+                                                    });
+                                                });
+
+                                            }
                                         },false);
                                     });
                                 },3000);
