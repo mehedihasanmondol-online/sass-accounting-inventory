@@ -100,6 +100,12 @@
                                     </div>
                                 </div>
 
+                                <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.expire.active">
+                                    <label>Expire day</label>
+                                    <input class="md-input" type="tel" name="expire_day" value="((item.expire_day))">
+                                </div>
+
+
                                 <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.rack.active">
                                     <div class="uk-input-group rack-chooser" data-uk-tooltip="" title="Rack">
                                         <select name="rack_id[]" multiple>
@@ -175,6 +181,7 @@
 
 
 
+
                                 <div class="uk-width-medium-1-1">
                                     <input type="hidden" value="0" name="notification_amount">
                                     <input type="hidden" value="1" name="for_sale">
@@ -199,6 +206,14 @@
 
                                 </div>
 
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+
+                                    <div class="item-image">
+                                        <input type="file" accept="image/*" data-default-file="((item.image))" class="dropify" name="image">
+                                    </div>
+
+                                </div>
 
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <h3 class="uk-accordion-title">Enrolment</h3>
@@ -213,6 +228,7 @@
 
                                         </ul>
                                     </div>
+
                                     <div class="stock-customization uk-hidden uk-margin-top ">
                                         <h3 class="uk-accordion-title">Stock</h3>
                                         <div class="md-card">
@@ -400,16 +416,37 @@
 
                                     </div>
 
+                                    <div ng-if="item_additional_fields.stock_alert.active" class="uk-margin-top">
 
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+                                        <div class="uk-accordion" data-uk-accordion="{showfirst: false}">
+                                            <h3 class="uk-accordion-title">Stock alert</h3>
+                                            <div class="uk-accordion-content">
+                                                <div ng-repeat="branch in permission_branches" id="((branch.branch_id))">
+                                                    <span class="uk-margin-top uk-margin-bottom uk-display-block">((branch.name))</span>
+                                                    <input type="hidden" name="branch_id[]" value="((branch.branch_id))">
+                                                    <div class="uk-grid" data-uk-grid-margin="">
+                                                        <div class="uk-width-medium-1-2">
+                                                            <label>Min. quantity</label>
+                                                            <input type="tel" id="min_((branch.branch_id))" class="md-input " name="min_quantity[]">
+                                                        </div>
 
-                                    <div class="item-image">
-                                        <input type="file" accept="image/*" data-default-file="((item.image))" class="dropify" name="image">
+                                                        <div class="uk-width-medium-1-2">
+                                                            <label>Max. quantity</label>
+                                                            <input type="tel" id="max_((branch.branch_id))" class="md-input" name="max_quantity[]">
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
                                     </div>
 
+
+
                                 </div>
+
 
                             </div>
 

@@ -84,6 +84,10 @@
                                                 <button type="button" class="md-btn md-btn-wave waves-effect waves-button ((item.vat_type | if : 'uk-active' : 'percent'))" data-type="percent" style="min-width: auto;">%</button>
                                             </div>
                                         </div>
+                                        <div class="uk-width-large-1-1 parsley-row" ng-if="item_additional_fields.expire.active">
+                                            <label>Expire day</label>
+                                            <input class="md-input" type="tel" name="expire_day">
+                                        </div>
 
 
                                         <div class="uk-width-medium-1-1 parsley-row" ng-if="item_additional_fields.rack.active">
@@ -178,6 +182,13 @@
 
                                         </div>
                                         <div class="uk-width-large-1-1 parsley-row">
+                                            <h3 class="heading_a uk-margin-small-bottom">Image</h3>
+                                            <div class="item-image">
+                                                <input type="file" accept="image/*" class="dropify" name="image">
+                                            </div>
+
+                                        </div>
+                                        <div class="uk-width-large-1-1 parsley-row">
                                             <h3 class="uk-accordion-title">Enrolment</h3>
                                             <div class="access-permission-branches">
                                                 <ul style="">
@@ -190,17 +201,36 @@
 
                                                 </ul>
                                             </div>
-                                        </div>
 
 
-                                        <div class="uk-width-large-1-1 parsley-row">
-                                            <h3 class="heading_a uk-margin-small-bottom">Image</h3>
-                                            <div class="item-image">
-                                                <input type="file" accept="image/*" class="dropify" name="image">
+
+                                            <div ng-if="item_additional_fields.stock_alert.active" class="uk-margin-top">
+
+                                                <div class="uk-accordion" data-uk-accordion="{showfirst: false}">
+                                                    <h3 class="uk-accordion-title">Stock alert</h3>
+                                                    <div class="uk-accordion-content">
+                                                        <div ng-repeat="branch in permission_branches" id="((branch.branch_id))">
+                                                            <span class="uk-margin-top uk-margin-bottom uk-display-block">((branch.name))</span>
+                                                            <input type="hidden" name="branch_id[]" value="((branch.branch_id))">
+                                                            <div class="uk-grid" data-uk-grid-margin="">
+                                                                <div class="uk-width-medium-1-2">
+                                                                    <label>Min. quantity</label>
+                                                                    <input type="tel" id="min_((branch.branch_id))" class="md-input " name="min_quantity[]">
+                                                                </div>
+
+                                                                <div class="uk-width-medium-1-2">
+                                                                    <label>Max. quantity</label>
+                                                                    <input type="tel" id="max_((branch.branch_id))" class="md-input" name="max_quantity[]">
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
                                             </div>
-
                                         </div>
-
 
                                     </div>
 

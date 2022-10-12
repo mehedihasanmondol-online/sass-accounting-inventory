@@ -29,6 +29,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);
                                 $scope.item = data;
+
                                 let current_date = moment().format("YYYY-MM-DD");
                                 if (data.promotion_start_date === "0000-00-00"){
                                     $scope.item.promotion_start_date = current_date;
@@ -111,12 +112,10 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                 });
 
                                 $timeout(function () {
-                                    Models.init_requirement();
                                     Models.dropify();
                                     altair_forms.dynamic_fields_2(function () {
 
                                     });
-
 
                                     Models.custom_selectize(".unit-selectize",{
                                         onInitialize:function () {
@@ -476,28 +475,13 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
 
 
 
-                                    setTimeout(function() {
-                                        // reinitialize uikit margin
-                                        altair_uikit.reinitialize_grid_margin();
-                                    },290);
+
                                     $(".notification-switch").on('ifChecked', function(event){
                                         $(".notification-amount-field").removeClass("uk-hidden");
                                     });
                                     $(".notification-switch").on('ifUnchecked', function(event){
                                         $(".notification-amount-field").addClass("uk-hidden");
                                     });
-
-                                    // $(document).pos({
-                                    //     scan_dependencies: ".add-item"
-                                    // });
-                                    // $(document).on('scan.pos.barcode', function(event){
-                                    //     $("[name='barcode']").val(event.code);
-                                    //     Models.init_requirement();
-                                    // });
-                                    // $timeout(function () {
-                                    //     $("[name='barcode']").focus();
-                                    // },500);
-
                                     if (data.first_in_first_out == 0){
                                         $(".average-price-day").removeClass("uk-hidden");
                                     }
@@ -512,6 +496,21 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                     });
                                     Models.item_vat_adjustment($http,$rootScope,data.tax_account_id);
 
+                                    $timeout(function () {
+                                        if ($scope.item_additional_fields.stock_alert.active){
+                                            $scope.item.stock_alerts.forEach(function (item) {
+                                                $("#min_"+item.branch_id).val(item.min);
+                                                $("#max_"+item.branch_id).val(item.max);
+                                            })
+                                        }
+                                    });
+                                    Models.init_requirement();
+
+
+                                    setTimeout(function() {
+                                        // reinitialize uikit margin
+                                        altair_uikit.reinitialize_grid_margin();
+                                    },290);
                                 });
 
                             },["'"+item_id+"'",false,true]);

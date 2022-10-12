@@ -174,6 +174,24 @@ class BranchItem
         return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
 
     }
+    public function get_branch_items_multiple_branch($item_id,$branch_ids=array()){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemMultipleBranchView());
+
+        $sql = "
+        where  branch_items.item_id = :item_id ";
+        $data = array(
+            ":item_id" => $item_id
+        );
+
+        if ($branch_ids){
+            $join_branch_ids = $this->assistant->crud->sql_in_maker($branch_ids);
+            $sql .= " and branch_items.branch_id in($join_branch_ids) ";
+
+        }
+
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
 
     public function branch_items_of_branch($item_ids,$branch_id){
         $setting_instance = $this->settings;
@@ -363,6 +381,8 @@ class BranchItem
         return $branch_item_ids;
 
     }
+
+
 
     public function get_branch_item_size_ids($item_id,$branch_ids=array()){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemIdsView());

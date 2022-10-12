@@ -146,6 +146,17 @@ class BranchItemIdsView extends BranchItem {
     }
 }
 
+class BranchItemMultipleBranchView extends BranchItem {
+
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->branch_id = "branch_items.branch_id";
+        $this->item_id = "branch_items.item_id";
+    }
+}
+
+
 class BranchItemExportView {
     use BranchItemTrait;
     public $unit_name = "default_unit_info.unit_name as unit";

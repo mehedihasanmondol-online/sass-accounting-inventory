@@ -44,6 +44,7 @@ trait ItemTrait
     public $member_id = "";
     public $country_of_origin = "";
     public $style = "";
+    public $expire_day = "";
 
 }
 
@@ -101,6 +102,7 @@ class ItemView {
         $this->active = "items.active";
         $this->country_of_origin = "items.country_of_origin";
         $this->style = "items.style";
+        $this->expire_day = "items.expire_day";
 
     }
 }
@@ -301,6 +303,7 @@ class ItemPropertyView extends ItemView {
     public $size = true;
     public $size_ids = true;
     public $sizes = true;
+    public $stock_alerts = true;
     public $inventory_type = true;
     public $inventory_type_ids = true;
     public $inventory_types = true;

@@ -35,7 +35,9 @@ class Item
     public $size = "";
     public $size_ids = array();
     public $sizes = array();
-    
+
+    public $stock_alerts = array();
+
     public $inventory_type = "";
     public $inventory_type_ids = array();
     public $inventory_types = array();
@@ -125,7 +127,10 @@ class Item
             $this->size = join(",", $size_names);
             $this->sizes = $item_sizes;
         }
-        
+        if ($this->item_additional_fields['stock_alert']['active']) {
+            $this->stock_alerts = (new StockAlert($this->assistant->crud->connection))->get_stock_alerts($item_id);
+        }
+
         if ($this->manufacture) {
 
             $item_inventory_types = (new ItemInventoryType($this->assistant->crud->connection))->get_item_inventory_types($this->item_id);
@@ -1057,6 +1062,11 @@ class Item
                     $this->assign_combined_additional_stock();
                 }
 
+                if ($this->item_additional_fields['stock_alert']['active']) {
+                    //save stock alert
+                    $this->save_stock_alert();
+                }
+
                 //save item
                 $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
@@ -1169,6 +1179,14 @@ class Item
                     $this->assign_combined_additional_stock();
                 }
 
+                if ($this->item_additional_fields['stock_alert']['active']) {
+                    //clear before stock alert data
+                    (new StockAlert($this->assistant->crud->connection))->delete_stock_alerts($this->item_id);
+                    //save stock alert
+                    $this->save_stock_alert();
+                }
+
+
 
                 //update item
                 $sql = "where item_id = :item_id ";
@@ -1228,6 +1246,32 @@ class Item
 
         return true;
     }
+    
+    public function save_stock_alert(){
+        $stock_alert_instance =  new StockAlert($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $branch_items = $branch_item_instance->get_branch_items_multiple_branch($this->item_id,$_REQUEST['branch_id']);
+
+        $array_instance = new ArrayAction();
+        //save stock_alert
+        foreach ($_REQUEST['branch_id'] as $index => $branch_id){
+            $branch_item = $array_instance->query_in_array($branch_items,array(
+                "branch_id" => $branch_id,
+                "item_id" => $this->item_id
+            ));
+            if ($branch_item and ($_REQUEST['min_quantity'][$index] or $_REQUEST['max_quantity'][$index])){
+                $stock_alert_instance->branch_item_id = $branch_item['branch_item_id'];
+                $stock_alert_instance->item_id = $this->item_id;
+                $stock_alert_instance->min = $_REQUEST['min_quantity'][$index] ? $_REQUEST['min_quantity'][$index] : 0;
+                $stock_alert_instance->max = $_REQUEST['max_quantity'][$index] ? $_REQUEST['max_quantity'][$index] : 0;
+                $stock_alert_instance->create();
+            }
+
+        }
+
+        return true;
+    }
+    
 
     public function save_item_size(){
         $array_instance = new ArrayAction();
@@ -1445,6 +1489,8 @@ class Item
             'notification_amount' => 'numeric|positive_number',
             'purchase_price' => 'numeric|positive_number',
             'offer_price' => 'numeric|positive_number',
+            'min_quantity.*' => 'numeric|positive_number',
+            'max_quantity.*' => 'numeric|positive_number',
 
 
             'group_id' => 'required',
@@ -1608,6 +1654,7 @@ class Item
         $this->unit_name = $_REQUEST['item_unit'] ?? $this->unit_name;
         $this->code = $_REQUEST['code'] ?? $this->code;
         $this->barcode = $_REQUEST['barcode'] ?? $this->barcode;
+        $this->expire_day = $_REQUEST['expire_day'] ?? $this->expire_day;
 
         if (!$this->item_id){
             if (!$this->barcode and $this->code){
