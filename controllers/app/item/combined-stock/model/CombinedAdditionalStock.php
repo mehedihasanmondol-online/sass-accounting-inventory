@@ -66,3 +66,15 @@ class CombinedAdditionalStockBranchItemView {
     }
 }
 
+class CombinedStockInformationView {
+    use CombinedAdditionalStockTrait;
+
+    public $size = "size_tag.tag as size";
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public function __construct()
+    {
+
+    }
+}
+
+

@@ -305,7 +305,12 @@
                                 <input class="md-input" name="issue_date" type="text" value="{{date_format_issue_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                             </div>
                         </div>
-                        <div class="uk-width-medium-4-10 "></div>
+                        <div class="uk-width-medium-4-10 ">
+                            <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                            {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
+                            <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                            {{/ifCond}}
+                        </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <p class="uk-margin-right">
                                 <label for="select_all" class="inline-label"></label>

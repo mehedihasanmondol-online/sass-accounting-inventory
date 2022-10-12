@@ -3793,6 +3793,11 @@ altair_documents  = {
                                     other.data.issue_date = issue_date;
                                 }
 
+                                if ($("[name='expire_date_validation']").prop("checked")){
+                                    other.data.expire_date_validation = 1;
+                                }
+
+
                                 if (item_id){
                                     other.data.target_item = item_id;
                                 }

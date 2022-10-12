@@ -109,6 +109,7 @@ class BranchItem
     public function update_properties_by_branch_item_id($branch_item_id){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemMigrationView());
         $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units on item_units.id = items.default_unit_id 
         where branch_items.branch_item_id = :branch_item_id ";
         $data = array(
             ":branch_item_id" => $branch_item_id,

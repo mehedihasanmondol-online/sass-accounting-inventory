@@ -72,3 +72,13 @@ class BranchItemSizeBranchItemView {
     }
 }
 
+
+class SizeStockInformationView {
+    use BranchItemSizeTrait;
+
+    public $size = "size_tag.tag as size";
+    public function __construct()
+    {
+
+    }
+}

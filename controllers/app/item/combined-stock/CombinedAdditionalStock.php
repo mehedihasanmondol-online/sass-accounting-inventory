@@ -76,6 +76,27 @@ class CombinedAdditionalStock
         return $result;
     }
 
+    public function get_information($combined_stock_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\CombinedAdditionalStock\Model\CombinedStockInformationView());
+        $sql = "
+        left join item_sizes on item_sizes.id = combined_additional_stocks.size_id 
+        left join tags as size_tag on size_tag.id = item_sizes.size_id 
+        
+        left join item_inventory_types on item_inventory_types.id = combined_additional_stocks.inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+        
+       
+        where combined_additional_stocks.combined_stock_id = :combined_stock_id";
+        $data = array(
+            ":combined_stock_id" => $combined_stock_id,
+        );
+        $result = $this->assistant->crud->retriever("combined_additional_stocks",$columns,$sql,$data,true);
+
+        return $result;
+    }
+
+
+
     public function get_multiple_combined_additional_stocks($branch_item_ids){
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);

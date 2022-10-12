@@ -208,13 +208,13 @@ class AccountsManager
 
                     $additional_stock_id = '';
                     foreach ($line_additional_service_ids as $line_additional_service_id){
-                        if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                        if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
                             if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
                                 $additional_stock_id = $line_additional_service_id;
                             }
                             break;
                         }
-                        elseif ($this->settings->item_additional_fields['size']){
+                        elseif ($this->settings->item_additional_fields['size']['active']){
                             if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
                                 $additional_stock_id = $line_additional_service_id;
                             }
@@ -305,6 +305,7 @@ class AccountsManager
 
     public function cogs_data_prepare(){
         $array_instance = new ArrayAction();
+        $expire_errors = array();
         $this->document_base_stock_update_instance->sync_stocks();
         if ($this->document_base_stock_update_instance->sync_data){
             foreach ($array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
@@ -338,7 +339,45 @@ class AccountsManager
 
                 $have_pending = 0;
                 $purchase_price = 0;
+                $current_date = $this->assistant->time->text_date_time("Y-m-d",$this->time);
+                $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+                $id_information_instance = new IdInformation();
+
                 foreach ($items as $dc_item){
+                    if ($this->settings->item_additional_fields['expire']['active'] and isset($_REQUEST['expire_date_validation'])){
+                        if ($dc_item['expire_date'] < $current_date){
+                            $error_message = "";
+                            $branch_item_instance->update_properties_by_branch_item_id($dc_item['branch_item_id']);
+                            if ($branch_item_instance->assigned){
+                                $error_message .= $branch_item_instance->item_name;
+                                if ($dc_item['additional_stock_id']){
+                                    $additional_id_type = $id_information_instance->id_type_name($dc_item['additional_stock_id']);
+                                    if ($additional_id_type == "combined_stock"){
+                                        $additional_information = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
+                                        $error_message .= ' - '.$additional_information['size'];
+                                        $error_message .= " - ".$additional_information['inventory_type'];
+                                    }
+                                    elseif ($additional_id_type == "branch_item_size"){
+                                        $additional_information = (new BranchItemSize($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
+                                        $error_message .= ' - '.$additional_information['size'];
+                                    }
+                                    elseif ($additional_id_type == "branch_item_inventory_type"){
+                                        $additional_information = (new BranchItemInventoryType($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
+                                        $error_message .= ' - '.$additional_information['inventory_type'];
+                                    }
+
+
+                                }
+
+                                $error_message .= " at ". $this->assistant->time->text_date_time("j M, Y ",$dc_item['expire_date']);
+
+
+                            }
+                            if ($error_message){
+                                $expire_errors[] = $error_message;
+                            }
+                        }
+                    }
                     if ($dc_item['stock'] >= $item['expected_amount']){
                         $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
                             "id" => $dc_item['id'],
@@ -405,6 +444,9 @@ class AccountsManager
             }
         }
 
+        if ($expire_errors){
+            throw new Exception("Some expired stock found! <br> ".join("<br>",$expire_errors));
+        }
         
 
     }
@@ -461,7 +503,7 @@ class AccountsManager
                     "branch_item_id" => $adjustable_item['branch_item_id']
                 ),false);
                 if ($stock_item){
-                    if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                    if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
                         $additional_stock = $array_instance->query_in_array($stock_item['combines_stocks'],array(
                             "combined_stock_id" => $adjustable_item['additional_stock_id']
                         ));
@@ -470,7 +512,7 @@ class AccountsManager
 
                         }
                     }
-                    elseif ($this->settings->item_additional_fields['size']){
+                    elseif ($this->settings->item_additional_fields['size']['active']){
                         $additional_stock = $array_instance->query_in_array($stock_item['sizes'],array(
                             "branch_item_size_id" => $adjustable_item['additional_stock_id']
                         ));
@@ -586,14 +628,14 @@ class AccountsManager
 
 
                         foreach ($item['additional_service_ids'] as $line_additional_service_id){
-                            if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                            if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
                                 if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
                                     $sql .= " and combined_stock_id = :combined_stock_id ";
                                     $sql_data['combined_stock_id'] = $line_additional_service_id;
                                 }
                                 break;
                             }
-                            elseif ($this->settings->item_additional_fields['size']){
+                            elseif ($this->settings->item_additional_fields['size']['active']){
                                 if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
                                     $sql .= " and branch_item_size_id = :branch_item_size_id ";
                                     $sql_data['branch_item_size_id'] = $line_additional_service_id;
@@ -631,14 +673,14 @@ class AccountsManager
 
 
                         foreach ($item['additional_service_ids'] as $line_additional_service_id){
-                            if ($this->settings->item_additional_fields['size'] and $this->settings->is_manufacture_switch_on()){
+                            if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
                                 if ($id_information->id_type_name($line_additional_service_id) == 'combined_additional_stock'){
                                     $sql .= " and combined_stock_id = :combined_stock_id ";
                                     $sql_data['combined_stock_id'] = $line_additional_service_id;
                                 }
                                 break;
                             }
-                            elseif ($this->settings->item_additional_fields['size']){
+                            elseif ($this->settings->item_additional_fields['size']['active']){
                                 if ($id_information->id_type_name($line_additional_service_id) == 'branch_item_size'){
                                     $sql .= " and branch_item_size_id = :branch_item_size_id ";
                                     $sql_data['branch_item_size_id'] = $line_additional_service_id;

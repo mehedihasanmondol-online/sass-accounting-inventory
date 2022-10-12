@@ -800,6 +800,7 @@ class Purchase
             $purchase_item_instance->grand_line_total = $item['grand_total'];
             $purchase_item_instance->unit_id = $item['unit_id'];
             $purchase_item_instance->vat_type = 'flat';
+            $purchase_item_instance->expire_date = $item['expire_date'];
 
             $purchase_item_instance->create();
         }

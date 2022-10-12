@@ -73,3 +73,12 @@ class BranchItemInventoryTypeBranchItemView {
     }
 }
 
+class InventoryTypeStockInformationView {
+    use BranchItemInventoryTypeTrait;
+
+    public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public function __construct()
+    {
+
+    }
+}

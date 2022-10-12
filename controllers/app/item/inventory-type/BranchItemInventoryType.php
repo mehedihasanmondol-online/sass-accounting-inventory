@@ -50,6 +50,21 @@ class BranchItemInventoryType
 
     }
 
+
+    public function get_information($branch_item_inventory_type_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\InventoryTypeStockInformationView());
+        $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
+        left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
+     
+        where branch_item_inventory_types.branch_item_inventory_type_id = :branch_item_inventory_type_id";
+        $data = array(
+            ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+        );
+        $result = $this->assistant->crud->retriever("branch_item_inventory_types",$columns,$sql,$data);
+
+        return $result;
+    }
+    
     public function get_branch_item_inventory_types($item_id,$branch_id,$active=1){
         $columns = $this->assistant->crud->columns_by_model(new App\BranchItemInventoryType\Model\BranchItemInventoryTypeView());
         $sql = "left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 

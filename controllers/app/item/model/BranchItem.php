@@ -57,6 +57,8 @@ class BranchItemMigrationView {
     use BranchItemTrait;
 
     public $default_unit_id = "items.default_unit_id";
+    public $item_name = "items.name as item_name";
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
 
     public function __construct()
     {
