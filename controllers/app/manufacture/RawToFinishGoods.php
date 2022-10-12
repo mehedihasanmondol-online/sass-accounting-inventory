@@ -35,6 +35,7 @@ class RawToFinishGoods
     public $branch_id = '';
     public $settings;
     public $manufacture = 0;
+    public $template_id = 0;
 
     public function __construct($connection = null)
     {
@@ -457,6 +458,11 @@ class RawToFinishGoods
 
             $this->new_items[$index]['flat_quantity'] = $flat_quantity;
             $this->new_items[$index]['flat_rate'] = $flat_rate;
+            $this->new_items[$index]["expire_date"] =
+                (($stock_item['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['expire']['active'])
+                    ? ($_REQUEST['expire_date'][$index] ? $_REQUEST['expire_date'][$index] :  $this->assistant->time->next_time($stock_item['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp()))
+                    : "0000-00-00";
+
 
             $item = $this->new_items[$index];
 
@@ -529,8 +535,25 @@ class RawToFinishGoods
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->template_id = $_REQUEST['template'] ?? $this->template_id;
 
         return true;
+    }
+
+    public function batch_name_generator(){
+        $last_update_instance = new LastUpdate($this->assistant->crud->connection);
+        $template_instance = new ManufactureTemplate($this->assistant->crud->connection);
+        $template_instance->update_properties($this->template_id);
+
+        $last_update_instance->update_properties("manufacture_template","batch_id","","");
+
+        $next_amount = intval($last_update_instance->value) + 1;
+        $last_update_instance->value = $next_amount;
+
+        $this->batch = $template_instance->template_id ." - ".$next_amount;
+
+        $last_update_instance->assign();
+
     }
 
     public function generate_financial_accounts(){
@@ -646,10 +669,8 @@ class RawToFinishGoods
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry($new_goods_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry($new_goods_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Finish Goods item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$this->batch);
         }
-
-
 
 
         return $accounts_manager_instance->execute();
@@ -671,6 +692,7 @@ class RawToFinishGoods
             $new_goods_item_instance->rate = $item['rate'];
             $new_goods_item_instance->line_total = $item['line_total'];
             $new_goods_item_instance->unit_id = $item['unit_id'];
+            $new_goods_item_instance->expire_date = $item['expire_date'];
 
             $new_goods_item_instance->create();
         }
@@ -723,6 +745,10 @@ class RawToFinishGoods
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
+                /// generate batch number
+                if ($this->settings->item_additional_fields['batch']['active']){
+                    $this->batch_name_generator();
+                }
 
                 /// save manufacture finish_goods information
                 $this->create();
@@ -730,7 +756,6 @@ class RawToFinishGoods
 
                 //save finish_goods items information
                 $this->save_items();
-
                 // save document profs
                 $image_upload = $this->save_images();
                 if (!$image_upload->status){

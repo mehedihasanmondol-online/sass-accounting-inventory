@@ -46,6 +46,8 @@ class FinishGoodsRawMaterialItemDocumentView extends FinishGoodsRawMaterialItem 
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";
     public $size = "size_tag.tag as size";
+    public $code = "items.code";
+    public $model_number = "items.model_number";
     public function __construct()
     {
         $this->unit_id = "manufacture_finish_goods_raw_material_items.unit_id";

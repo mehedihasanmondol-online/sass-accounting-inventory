@@ -141,6 +141,13 @@
                 </div>
                 {{/ifCond}}
 
+                {{#ifCond batch '!==' ''}}
+                <div class="">
+                    <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch}}
+                </div>
+                {{/ifCond}}
+
+
             </div>
 
             <div class="uk-width-medium-1-1 hidden-print uk-text-center uk-margin-top-remove">
@@ -176,7 +183,17 @@
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
                             <th class="">Rate</th>
 
                             <th class="">QTY</th>
@@ -197,10 +214,18 @@
                             </td>
 
                             {{#if ../software_info.item_additional_fields.size.document_view}}
-                            <td>{{size}} </td>
+                            <td>{{size}}</td>
                             {{/if}}
 
-                            <td>{{brand}} </td>
+                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                            <td>{{brand}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}}</td>
+                            {{/if}}
                             <td>{{rate}} </td>
                             <td>{{quantity}} {{unit_name}}</td>
 
@@ -228,7 +253,17 @@
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
+
+                            {{#if software_info.item_additional_fields.brand.document_view}}
                             <th>Brand</th>
+                            {{/if}}
+
+                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                            <th>Model number</th>
+                            {{/if}}
+                            {{#if software_info.item_additional_fields.code.document_view}}
+                            <th>Code</th>
+                            {{/if}}
 
                             <th class="">QTY</th>
 
@@ -247,10 +282,18 @@
                             </td>
 
                             {{#if ../software_info.item_additional_fields.size.document_view}}
-                            <td>{{size}} </td>
+                            <td>{{size}}</td>
                             {{/if}}
 
-                            <td>{{brand}} </td>
+                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                            <td>{{brand}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                            <td>{{model_number}}</td>
+                            {{/if}}
+                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                            <td>{{code}}</td>
+                            {{/if}}
                             <td>{{quantity}} {{unit_name}}</td>
 
 

@@ -117,7 +117,7 @@ app.register.controller("edit_manufacture_template",['$scope','$http','$rootScop
                                                         this_unit_selecter.setValue(default_unit_id,"silent");
                                                     }
 
-                                                    if (size_switch) {
+                                                    if (size_switch && this_size_selecter) {
                                                         let default_size_id = $(this_size_selecter.$input).attr("data-default-value");
                                                         if (default_size_id !== undefined) {
                                                             this_size_selecter.setValue(default_size_id, "silent");

@@ -16,6 +16,7 @@ trait RawToFinishGoodsTrait{
     public $issue_date = "";
     public $note = "";
     public $memo_number = "";
+    public $batch = "";
 }
 
 class RawToFinishGoods
@@ -47,6 +48,7 @@ class RawToFinishGoodsView extends RawToFinishGoods {
         $this->memo_number = "$table_name.memo_number";
         $this->grand_total = "$table_name.grand_total";
         $this->note = "$table_name.note";
+        $this->batch = "$table_name.batch";
 
 
     }

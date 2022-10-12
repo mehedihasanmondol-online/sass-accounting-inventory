@@ -306,8 +306,8 @@
                             </div>
                         </div>
                         <div class="uk-width-medium-4-10 ">
-                            <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
                             {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
+                            <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
                             <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
                             {{/ifCond}}
                         </div>

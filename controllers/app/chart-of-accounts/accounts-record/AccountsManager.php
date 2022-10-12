@@ -268,6 +268,7 @@ class AccountsManager
                         $document_base_stock_instance->document_id = $this->document_id;
                         $document_base_stock_instance->branch_id = $this->branch_id;
                         $document_base_stock_instance->expire_date = $registry['expire_date'];
+                        $document_base_stock_instance->batch = $registry['batch'];
                         $document_base_stock_instance->active = 1;
                         $document_base_stock_instance->create();
                     }
@@ -365,11 +366,13 @@ class AccountsManager
                                         $additional_information = (new BranchItemInventoryType($this->assistant->crud->connection))->get_information($dc_item['additional_stock_id']);
                                         $error_message .= ' - '.$additional_information['inventory_type'];
                                     }
-
-
                                 }
 
-                                $error_message .= " at ". $this->assistant->time->text_date_time("j M, Y ",$dc_item['expire_date']);
+                                if ($this->settings->item_additional_fields['batch']['active']) {
+                                    $error_message .= ' batch of '.$dc_item['batch'];
+                                }
+
+                                    $error_message .= " at ". $this->assistant->time->text_date_time("j M, Y ",$dc_item['expire_date']);
 
 
                             }

@@ -559,12 +559,8 @@ class Purchase
                 "promotion_status" => $filter['promotion_status'],
                 "expire_date" =>
                     (($filter['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['expire']['active'])
-                    ? (
-                        $_REQUEST['expire_date'][$index]
-                        ??
-                        $this->assistant->time->next_time($filter['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp())
-                    )
-                    : "0000-00-00",
+                        ? ($_REQUEST['expire_date'][$index] ? $_REQUEST['expire_date'][$index] :  $this->assistant->time->next_time($filter['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp()))
+                        : "0000-00-00",
 
                 "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))

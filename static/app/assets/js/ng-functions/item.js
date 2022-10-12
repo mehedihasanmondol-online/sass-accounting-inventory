@@ -428,6 +428,20 @@ Models.item_vat_adjustment = function($http,$rootScope,default_account_id = null
 };
 
 Models.item_finder = function ($http,$rootScope,options = {}) {
+    let size_switch = Models.software_setting_by_key('item_additional_fields',$rootScope).size.active;
+    let selectize_fields = [];
+    let search_fields = ['label'];
+    let additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+    for (let key in additional_fields) {
+        if (additional_fields[key].selectize_view && additional_fields[key].active){
+            selectize_fields.push(key);
+        }
+        if (additional_fields[key].active){
+            search_fields.push(key);
+        }
+
+    }
+
     let default_options = {
         key_name:null,
         parent_ids:[],
@@ -436,12 +450,16 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         initial_load:true,
         shortcut_tooltip:true,
         inventory_type:null,
-        searchField: ['label','item_code','brand_name','group_name','bangla_item_name','category_name','style','model_number'],
-        defaultSearchField:['label','alternate_name','group_name','category_name','style','model_number'],
-        onChange:function () {
-
-        },
-        onInitialize:function () {
+        searchField: search_fields,
+        defaultSearchField:search_fields,
+        onChange:function () {},
+        onInitialize:function () {},
+        addOptions:function (instance,options) {
+            for (let item of options){
+                item.label = item.name;
+                item.value = item.item_id;
+                instance.addOption(item);
+            }
 
         }
     };
@@ -494,11 +512,7 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
 
                 key_data.items = key_data.items.concat(response.data);
 
-                for (let item of response.data){
-                    item.label = item.name;
-                    item.value = item.item_id;
-                    that.addOption(item);
-                }
+                default_options.addOptions(that,response.data);
 
 
                 if (response.limit_action && keyword.length){
@@ -552,11 +566,9 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
 
                     }
                     else{
-                        for (let item of items){
-                            item.label = item.name;
-                            item.value = item.item_id;
-                            that.addOption(item);
-                        }
+
+                        default_options.addOptions(that,items);
+
                         if (default_options.set_first && items.length){
                             that.setValue(items[0].item_id);
                         }
@@ -595,49 +607,29 @@ Models.item_finder = function ($http,$rootScope,options = {}) {
         },
         render: {
             option: function(data, escape) {
-                let model_number_string = "";
-                if (item_additional_fields.model_number){
-                    if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
-                    }
-                }
-                if (item_additional_fields.style){
-                    if (data.style !== ""){
-                        model_number_string = " - ("+escape(data.style)+")";
-                    }
-                }
 
-                if (item_additional_fields.parts_number) {
-                    if (data.parts_number !== "") {
-                        model_number_string = " - (" + escape(data.parts_number) + ")";
+                let text_content_list = [];
+                selectize_fields.forEach(function (key) {
+                    if (data[key] !== undefined){
+                        text_content_list.push("("+escape(data[key])+")");
                     }
-                }
+                });
+
                 return  '<div class="option">' +
                     '' + escape(data.name) +
-                    '<span class="uk-display-block item-brand-name">(' + escape(data.brand_name) + ')'+model_number_string+'</span>' +
+                    '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                     '</div>';
             },
             item: function(data, escape) {
-                let model_number_string = "";
-                if (item_additional_fields.model_number){
-                    if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
+                let text_content_list = [];
+                selectize_fields.forEach(function (key) {
+                    if (data[key] !== undefined){
+                        text_content_list.push("("+escape(data[key])+")");
                     }
-                }
-                if (item_additional_fields.style){
-                    if (data.style !== ""){
-                        model_number_string = " - ("+escape(data.style)+")";
-                    }
-                }
-
-                if (item_additional_fields.parts_number) {
-                    if (data.parts_number !== "") {
-                        model_number_string = " - (" + escape(data.parts_number) + ")";
-                    }
-                }
+                });
                 return '<div class="item">' +
                     '' + escape(data.name) +
-                    '<span class="uk-display-block item-brand-name">(' + escape(data.brand_name) + ')'+model_number_string+'</span>' +
+                    '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
                     '</div>';
             }
         },
