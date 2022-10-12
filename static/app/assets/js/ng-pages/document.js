@@ -15,6 +15,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                     Models.get_basic_info($http,$rootScope,function () {
                         Models.get_main_menus($http,$rootScope,function () {
                             $scope.software_info = Models.software_info($rootScope);
+                            $scope.item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+
                             $timeout(function () {
                                 let logged_user_type = Models.logged_user_type($rootScope);
                                 $scope.root = $rootScope;

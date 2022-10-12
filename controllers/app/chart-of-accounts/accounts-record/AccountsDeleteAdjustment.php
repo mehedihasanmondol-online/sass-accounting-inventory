@@ -43,7 +43,10 @@ class AccountsDeleteAdjustment
                     $transaction['additional_service_id'],$transaction['connector_id'],
                     $transaction['subjective_amount'],
                     $transaction['secondary_alternate_account_id'],
-                    $transaction['tag']);
+                    $transaction['tag'],
+                    $transaction['expire_date'],
+                    $transaction['batch']
+                    );
             }
 
             $generate = $accounts_manager->execute();

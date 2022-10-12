@@ -1284,6 +1284,7 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     let commission_input = $(service).find("[name='commission[]']");
     let vat_input = $(service).find("[name='vat[]']");
 
+
     let selected_user_id = $(".user-selector").val();
     // if(Models.connection){
     //     if (selected_user_id !== ""){
@@ -1361,6 +1362,20 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     rate_input.val(rate);
     commission_input.val(commission);
     vat_input.val(vat);
+
+    if ($scope.item_additional_fields.expire.active && $scope.document_sub_type === 'purchase'){
+        if (Number(data.expire_day)){
+            $(service).find("[name='expire_date[]']").val(moment().add(data.expire_day, 'days').format("YYYY-MM-DD"));
+
+        }
+        else{
+            $(service).find("[name='expire_date[]']").val("");
+
+        }
+
+    }
+
+
     if (!Models.fast_sale_mode()){
         Models.update_inputs();
         altair_md.inputs();

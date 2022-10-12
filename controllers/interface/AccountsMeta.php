@@ -18,8 +18,10 @@ class AccountsRegistryMeta
     public $document_element_id = "";
     public $subjective_amount = "";
     public $tag = "";
+    public $expire_date = "";
+    public $batch = "";
 
-    public function __construct($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id="",$connector_id="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null)
+    public function __construct($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id="",$connector_id="",$secondary_alternate_account_id=0,$subjective_amount=0,$tag=null,$expire_date="",$batch="")
     {
         $this->secondary_alternate_account_id = $secondary_alternate_account_id;
         $this->user_id = $user_id;
@@ -31,7 +33,10 @@ class AccountsRegistryMeta
         $this->document_element_id = $document_element_id;
         $this->subjective_amount = $subjective_amount;
         $this->tag = $tag;
+        $this->expire_date = $expire_date;
+        $this->batch = $batch;
     }
+
     public function get_meta(){
         return get_object_vars($this);
     }

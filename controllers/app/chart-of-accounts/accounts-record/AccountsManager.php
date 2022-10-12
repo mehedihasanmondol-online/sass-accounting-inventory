@@ -92,7 +92,7 @@ class AccountsManager
         }
     }
 
-    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag=''){
+    public function add_registry($document_element_id,$user_id,$service_id,$amount,$description,$additional_service_id='',$connector_id='',$subjective_amount=0,$secondary_alternate_account_id=0,$tag='',$expire_date="",$batch=""){
         //tag will be cash,cash_equivalent etc
         /// subjection amount ex:
         /// document base stock item rate
@@ -100,7 +100,7 @@ class AccountsManager
         /** collection,payment, income,expense map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
         if ($amount){
-            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag))->get_meta();
+            $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch))->get_meta();
 
         }
 
@@ -267,6 +267,7 @@ class AccountsManager
                         $document_base_stock_instance->stock = abs($registry['amount']);
                         $document_base_stock_instance->document_id = $this->document_id;
                         $document_base_stock_instance->branch_id = $this->branch_id;
+                        $document_base_stock_instance->expire_date = $registry['expire_date'];
                         $document_base_stock_instance->active = 1;
                         $document_base_stock_instance->create();
                     }
@@ -704,7 +705,9 @@ class AccountsManager
                 $registry['additional_service_id'],$registry['connector_id'],
                 $registry['subjective_amount'],
                 $registry['secondary_alternate_account_id'],
-                $registry['tag']
+                $registry['tag'],
+                $registry['expire_date'],
+                $registry['batch']
             );
 
         }
@@ -769,6 +772,8 @@ class AccountsManager
                 $document_element_transaction_instance->business_category_type = $this->business_category_type;
                 $document_element_transaction_instance->document_type_option_id = $this->document_type_option_id;
                 $document_element_transaction_instance->tag = $registry['tag'];
+                $document_element_transaction_instance->expire_date = $registry['expire_date'];
+                $document_element_transaction_instance->batch = $registry['batch'];
                 $document_element_transaction_instance->create();
             }
 

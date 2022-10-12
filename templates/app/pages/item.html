@@ -72,12 +72,19 @@
                                                 </li>
 
 
+                                                <li ng-if="item_additional_fields.expire.active">
+                                                    <div class="md-list-content">
+                                                        <span class="md-list-heading">Expire day</span>
+                                                        <span class="uk-text-small uk-text-muted">((item.expire_day)) </span>
+                                                    </div>
+                                                </li>
                                                 <li ng-if="item_additional_fields.rack.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Rack</span>
                                                         <span class="uk-text-small uk-text-muted">((item.rack)) </span>
                                                     </div>
                                                 </li>
+
                                                 <li ng-if="item_additional_fields.parts_number.active">
                                                     <div class="md-list-content">
                                                         <span class="md-list-heading">Part No</span>

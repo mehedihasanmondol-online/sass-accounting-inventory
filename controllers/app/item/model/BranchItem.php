@@ -106,6 +106,7 @@ class BranchItemStockView {
     public $unit_name = "default_unit_info.unit_name";
     public $name = "items.name";
     public $default_unit_id = "items.default_unit_id";
+    public $expire_day = "items.expire_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -237,6 +238,7 @@ class BranchItemStockSaleView {
     public $promotion_start_time = "items.promotion_start_time";
     public $vat_amount = "items.vat_amount";
     public $vat_type = "items.vat_type";
+    public $expire_day = "items.expire_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -261,6 +263,7 @@ class BranchItemSelectizeView {
     public $promotion_category = "items.promotion_category";
     public $promotion_start_time = "items.promotion_start_time";
     public $promotion_end_time = "items.promotion_end_time";
+    public $expire_day = "items.expire_day";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

@@ -557,6 +557,15 @@ class Purchase
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "promotion_status" => $filter['promotion_status'],
+                "expire_date" =>
+                    (($filter['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['expire']['active'])
+                    ? (
+                        $_REQUEST['expire_date'][$index]
+                        ??
+                        $this->assistant->time->next_time($filter['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp())
+                    )
+                    : "0000-00-00",
+
                 "promotion_category" => $filter['promotion_category'],
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation function
@@ -598,6 +607,7 @@ class Purchase
                 $this->items[$index][$key] = $value;
             }
         }
+
     }
 
     public function calculation(){
@@ -768,7 +778,7 @@ class Purchase
             }
 
             // item stock account entry
-            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date']);
 
         }
 

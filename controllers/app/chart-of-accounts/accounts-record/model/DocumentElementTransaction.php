@@ -25,6 +25,8 @@ trait DocumentElementTransactionTrait{
     public $subjective_amount = "";
     public $tag = "";
     public $time = "";
+    public $expire_date = "";
+    public $batch = "";
 
 }
 
@@ -66,6 +68,8 @@ class DocumentElementTransactionView extends DocumentElementTransaction {
         $this->document_element_id = "document_element_transactions.document_element_id";
         $this->secondary_alternate_account_id = "document_element_transactions.secondary_alternate_account_id";
         $this->tag = "document_element_transactions.tag";
+        $this->expire_date = "document_element_transactions.expire_date";
+        $this->batch = "document_element_transactions.batch";
 
     }
 }

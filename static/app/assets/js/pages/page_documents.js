@@ -1422,9 +1422,6 @@ altair_documents  = {
             }
             let service_id = (!$invoice_services.children().length) ? 1 : parseInt($invoice_services.children('.uk-grid:last').attr('data-service-number')) + 1;
 
-            // $scope.$apply(function () {
-            //     $scope.invoice_service_id = service_id;
-            // });
             let context = {
                 software_info:software_info,
                 manufacture_switch:Models.is_manufacture_switch_on($scope.root),
@@ -1432,6 +1429,7 @@ altair_documents  = {
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
                 document_type_option:$scope.document_sub_type
             };
+
             let $document_form_template_services = $('#document_form_template_services');
             let template = $document_form_template_services.html();
             template = Handlebars.compile(template)(context);

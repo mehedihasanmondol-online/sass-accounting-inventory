@@ -1500,6 +1500,7 @@ class Item
             'rack_id' => 'required',
             'sizes' => 'required',
             'inventory_types' => 'required',
+            'expire_day' => 'required|numeric|positive_number',
         ];
         $rules = array_merge($rules,$update_rules);
         if (isset($_REQUEST['from_document'])){
@@ -1523,6 +1524,10 @@ class Item
         if (!$this->item_additional_fields['brand']['required']) {
             unset($rules['brand']);
         }
+        if (!$this->item_additional_fields['expire']['required']) {
+            unset($rules['brand']);
+        }
+
 
         if (!$this->manufacture) {
             unset($rules['inventory_types']);

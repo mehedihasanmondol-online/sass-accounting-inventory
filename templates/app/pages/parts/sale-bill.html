@@ -2079,6 +2079,16 @@
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
 
+                {{#ifCond document_type_option '===' 'purchase'}}
+                    {{#if software_info.item_additional_fields.expire.active}}
+                    <div class="uk-width-medium-2-10 old-item-field">
+                        <label>Expire date</label>
+                        <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>
+                    </div>
+                    {{/if}}
+                {{/ifCond}}
+
+
 
                 <!----- new item fields --->
                 <div class="uk-width-medium-2-10 new-item-field">
