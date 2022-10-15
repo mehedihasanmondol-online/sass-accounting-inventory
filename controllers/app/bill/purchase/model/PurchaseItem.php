@@ -26,6 +26,7 @@ trait PurchaseItemTrait{
     public $branch_item_inventory_type_id = "";
     public $combined_stock_id = "";
     public $expire_date = "";
+    public $batch = "";
 }
 
 class PurchaseItem
@@ -99,6 +100,7 @@ class PurchaseItemDocumentView extends PurchaseItem {
         $this->grand_line_total = "bill_purchase_items.grand_line_total";
         $this->return_quantity = "bill_purchase_items.return_quantity";
         $this->expire_date = "bill_purchase_items.expire_date";
+        $this->batch = "bill_purchase_items.batch";
     }
 }
 

@@ -17,6 +17,9 @@ class AccountsManager
     public $branch_id = "";
     public $document_id = "";
 
+    //// parent document id for document base stock when delete execute
+    public $parent_document_id = "";
+
     public $account_ids = array();
     public $document_element_ids = array();
     public $user_ids = array();
@@ -277,12 +280,19 @@ class AccountsManager
                         $document_base_stock_instance->expire_date = $registry['expire_date'];
                         $document_base_stock_instance->batch = $registry['batch'];
                         $document_base_stock_instance->active = 1;
+
+                        if ($registry['amount'] < 0){
+                            $document_base_stock_instance->document_id = $this->parent_document_id ? $this->parent_document_id : $this->document_id;
+
+                        }
+
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
                         $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids,$registry['batch']);
 
                     }
+
 
 
                 }

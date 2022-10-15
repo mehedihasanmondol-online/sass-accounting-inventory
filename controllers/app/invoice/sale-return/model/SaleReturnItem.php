@@ -70,6 +70,8 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
     public function __construct()
     {
         $this->branch_item_id = "invoice_sale_return_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_sale_return_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_sale_return_items.branch_item_inventory_type_id";
         $this->quantity = "invoice_sale_return_items.quantity";
         $this->unit_id = "invoice_sale_return_items.unit_id";
         $this->document_id = "invoice_sale_return_items.document_id";

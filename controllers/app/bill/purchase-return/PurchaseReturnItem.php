@@ -83,9 +83,10 @@ class PurchaseReturnItem
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
         
-        where bill_purchase_returns.document_id_of = :document_id";
+        where bill_purchase_returns.document_id_of = :document_id and documents.active != :delete";
         $data = array(
             ":document_id" => $purchase_document_id,
+            ":delete" => 2,
         );
 
         $result = $this->assistant->crud->retriever("bill_purchase_return_items",$columns,$sql,$data,true);

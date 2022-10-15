@@ -441,6 +441,8 @@ class SaleReturn
                 "size" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
+                "batch" => '',
+                "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
 
@@ -517,6 +519,8 @@ class SaleReturn
         foreach ($this->items as $index => $item){
             $returnable = $array_instance->query_in_array($returnable_items,array(
                 "branch_item_id" => $item['branch_item_id'],
+                "branch_item_size_id" => $item['branch_item_size_id'],
+                "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
                 "document_id" => $item['challan_id'],
             ));
             if ($returnable){

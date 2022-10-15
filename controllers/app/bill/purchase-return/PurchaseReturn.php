@@ -68,6 +68,7 @@ class PurchaseReturn
         );
 
         $result = $this->assistant->crud->retriever("bill_purchase_returns",$columns,$sql,$data);
+
         foreach ($result as $key => $value){
             $this->$key = $value;
         }
@@ -652,7 +653,7 @@ class PurchaseReturn
 
                 $document_instance->update_properties($document_id);
 
-                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option))->execute();
+                $delete_accounts_adjustment = (new AccountsDeleteAdjustment($this->assistant->crud->connection,$document_id,$document_instance->branch_id,$document_instance->type_option,$this->document_id_of))->execute();
 
                 if (!$delete_accounts_adjustment->status){
                     $debugger->merge_issues_from_other($delete_accounts_adjustment);

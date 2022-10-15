@@ -78,6 +78,8 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";
+        $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
         $this->quantity = "invoice_delivery_challan_items.quantity";
         $this->unit_id = "invoice_delivery_challan_items.unit_id";
         $this->document_id = "invoice_delivery_challan_items.document_id";
@@ -141,6 +143,8 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
         $this->rate = "invoice_delivery_challan_items.rate";
         $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
+        $this->batch = "invoice_delivery_challan_items.batch";
+        $this->expire_date = "invoice_delivery_challan_items.expire_date";
     }
 }
 
@@ -167,6 +171,8 @@ class DeliveryChallanItemChangeableView extends DeliveryChallanItem {
         $this->rate = "invoice_delivery_challan_items.rate";
         $this->branch_item_size_id = "invoice_delivery_challan_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_delivery_challan_items.branch_item_inventory_type_id";
+        $this->expire_date = "invoice_delivery_challan_items.expire_date";
+        $this->batch = "invoice_delivery_challan_items.batch";
     }
 }
 

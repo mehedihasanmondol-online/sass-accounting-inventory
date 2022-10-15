@@ -69,6 +69,19 @@ class DocumentBaseStock
 
     }
 
+    public function get_document_base_stocks($document_id){
+        $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
+        $sql = " where document_id = :document_id  and stock > :empty ";
+        $data = array(
+            ":document_id" => $document_id,
+            ":empty" => 0,
+        );
+
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+
+    }
+
+
     public function get_multiple_stocks($branch_item_ids){
         $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseBatchStockView($this->table_name));
         $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
