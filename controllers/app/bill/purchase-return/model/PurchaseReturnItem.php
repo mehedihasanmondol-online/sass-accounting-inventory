@@ -21,6 +21,7 @@ trait PurchaseReturnItemTrait{
     public $rate = "";
     public $line_total = "";
     public $remark = "";
+    public $expire_date = "";
 
 }
 
@@ -75,6 +76,7 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
         $this->line_total = "bill_purchase_return_items.line_total";
         $this->rate = "bill_purchase_return_items.rate";
         $this->remark = "bill_purchase_return_items.remark";
+        $this->expire_date = "bill_purchase_return_items.expire_date";
 
     }
 }

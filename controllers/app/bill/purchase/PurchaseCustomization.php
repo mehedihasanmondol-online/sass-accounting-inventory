@@ -15,6 +15,7 @@ class PurchaseCustomization
     public $issue_date = "";
     public $branch_item_ids = array();
     public $item_ids = array();
+    public $purchase_item_ids = array();
 
     public $return_items = array();
     public $requisition_items = array();
@@ -32,8 +33,8 @@ class PurchaseCustomization
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
-            'branch_item_id' => 'array|required',
-            'branch_item_id.*' => 'required',
+            'id' => 'array|required',
+            'id.*' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -50,31 +51,41 @@ class PurchaseCustomization
     }
 
     public function form_data_collection(){
-        $id_information_instance = new IdInformation();
         $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
-        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? $this->branch_item_ids;
+        $this->purchase_item_ids = $_REQUEST['id'] ?? $this->purchase_item_ids;
 
-        foreach ($this->branch_item_ids as $branch_item_id){
-            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
-        }
         return true;
     }
 
 
 
     public function form_item_data_collection(){
+        $id_information_instance = new IdInformation();
         $array_instance = new ArrayAction();
         $setting_instance = new Setting($this->assistant->crud->connection);
         $setting_instance->update_item_additional_fields_property();
         $setting_instance->update_required_document_property();
         $setting_instance->set_manufacture_item_additional_field();
+
+        foreach ($this->purchase_item_ids as $index => $id){
+            $branch_item_id = $_REQUEST[$id."_branch_item_id"];
+            $this->branch_item_ids[] = $branch_item_id;
+            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+        }
+
+
         $item_unit_instance = new Unit($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $purchase_item_instance = new PurchaseItem($this->assistant->crud->connection);
         $purchase_items = $purchase_item_instance->get_purchase_items($this->document_id);
         $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
         $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
+
+        $purchase_instance = new Purchase($this->assistant->crud->connection);
+        $purchase_instance->update_properties($this->document_id);
+
+
 
         $this->manufacture = $setting_instance->is_manufacture_switch_on();
 
@@ -102,27 +113,27 @@ class PurchaseCustomization
         );
 
 
-        foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
+        foreach ($this->purchase_item_ids as $id_index => $purchase_item_id){
             $purchase_item = $array_instance->query_in_array($purchase_items,array(
-                "branch_item_id" => $branch_item_id
+                "id" => $purchase_item_id
             ));
-            $stock_process = $_REQUEST[$branch_item_id."_return_select"] ?? false;
+            $stock_process = $_REQUEST[$purchase_item_id."_return_select"] ?? false;
             if ($stock_process and $purchase_item){
-                $quantity = $_REQUEST[$branch_item_id."_return_quantity"] ?? 0;
-                $remark = $_REQUEST[$branch_item_id."_remarks"] ?? '';
+                $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($purchase_item['branch_item_id'],"option"));
+
+                $quantity = $_REQUEST[$purchase_item_id."_return_quantity"] ?? 0;
+                $remark = $_REQUEST[$purchase_item_id."_remarks"] ?? '';
 
                 $stock_item = $array_instance->query_in_array($item_stocks,array(
-                    "branch_item_id" => $branch_item_id
+                    "branch_item_id" => $purchase_item['branch_item_id']
                 ));
-
-
                 if ($stock_item){
                     $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$purchase_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
-                        "item_id" => $this->item_ids[$branch_item_index]
+                        "item_id" => $item_id
                     )),$stock_item['default_unit_id']);
                     $arranged_data = array(
-                        "branch_item_id" => $branch_item_id,
-                        "item_id" => $this->item_ids[$branch_item_index],
+                        "branch_item_id" => $purchase_item['branch_item_id'],
+                        "item_id" => $item_id,
                         "quantity" => $quantity,
                         "unit_id" => $purchase_item['unit_id'],
                         "branch_item_size_id" => $purchase_item['branch_item_size_id'],
@@ -135,6 +146,8 @@ class PurchaseCustomization
                         "combined_stock_id" => '',
                         "flat_quantity" => $flat_quantity,
                         "remark" => $remark,
+                        "batch" => $purchase_instance->batch,
+                        "expire_date" => $purchase_item['expire_date'],
                     );
 
 
@@ -145,7 +158,7 @@ class PurchaseCustomization
                     $stock_ids = array(
                         "branch_item_size_id" => $purchase_item['branch_item_size_id'],
                         "branch_item_inventory_type_id" => $purchase_item['branch_item_inventory_type_id'],
-                        "branch_item_id" => $branch_item_id,
+                        "branch_item_id" => $purchase_item['branch_item_id'],
                     );
 
                     $stock_validation = $stock_type_instance->validation($setting_instance,$stock_wise_data,$stock_item,$stock_ids,$flat_quantity);
@@ -158,11 +171,12 @@ class PurchaseCustomization
 
                 }
                 else{
-                    throw new Exception("Stock item not found of ".$stock_item['name']);
+                    throw new Exception("Stock item not found sl. ".($id_index  + 1));
                 }
 
             }
         }
+
     }
     public function validate_quantity_of_items(){
         $debugger_instance = new Debugger();

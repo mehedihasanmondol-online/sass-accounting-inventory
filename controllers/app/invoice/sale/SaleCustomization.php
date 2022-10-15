@@ -307,7 +307,7 @@ class SaleCustomization
                             }
                         }
                         else{
-                            throw new Exception("Stock item not found of ");
+                            throw new Exception("Stock item not found sl.  "+($id_index + 1));
                         }
                     }
                 }

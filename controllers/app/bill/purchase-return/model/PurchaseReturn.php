@@ -22,6 +22,7 @@ trait PurchaseReturnTrait{
     public $total_policy_reduce = "";
     public $total_paid_amount = "";
     public $bank_reconciliation = "";
+    public $batch = "";
 
 }
 
@@ -74,6 +75,7 @@ class PurchaseReturnDocumentView extends PurchaseReturnView {
     public $receiver_id = "documents.receiver_id";
     public $branch_id = "documents.branch_id";
     public $check_user_id = "checked_documents.user_id as check_user_id";
+    public $batch_name = "item_batches.batch as batch_name";
 }
 
 class PurchaseReturnCustomPropertyView{

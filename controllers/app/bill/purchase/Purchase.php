@@ -51,7 +51,7 @@ class Purchase
 
     public function update_properties($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseView());
-        $sql = "
+        $sql = "left join item_batches on item_batches.id = bill_purchases.batch 
         where bill_purchases.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

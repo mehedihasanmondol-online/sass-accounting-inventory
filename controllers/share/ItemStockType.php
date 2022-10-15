@@ -43,7 +43,9 @@ class ItemStockType
         $message = "Stock out of ".$stock_item['name'];
         $out_warning = 0;
 
-        $data = array();
+        $data = array(
+            "name" => ''
+        );
 
         if ($setting_instance->stock_additional_filed_switch($setting_instance->item_additional_fields,$this->types)){
             if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
@@ -71,7 +73,9 @@ class ItemStockType
                     throw new Exception("Combined stock not assigned");
                 }
 
-                $message .= " - ".$size_info['size']." - ".$inventory_type_info['inventory_type'];
+                $name = $stock_item['name'];
+                $name .= " - ".$size_info['size']." - ".$inventory_type_info['inventory_type'];
+                $message = $name;
                 if ($combined_stock['stock'] < $flat_quantity){
                     $out_warning = 1;
                 }
@@ -79,6 +83,8 @@ class ItemStockType
                 $data['size'] = $size_info['size'];
                 $data['inventory_type'] = $inventory_type_info['inventory_type'];
                 $data['combined_stock_id'] = $combined_stock['combined_stock_id'];
+                $data['current_stock'] = $combined_stock['stock'];
+                $data['name'] = $name;
 
 
             }
@@ -96,14 +102,17 @@ class ItemStockType
                             throw new Exception($string_instance->readable_text($stock_type_item['name_column'])." not assigned");
                         }
                         $stock_amount = $expected_stock['stock'] ?? 0;
-
-                        $message .= " - ".$expected_stock[$stock_type_item['name_column']];
+                        $name = $stock_item['name'];
+                        $name .= " - ".$expected_stock[$stock_type_item['name_column']];
+                        $message = $name;
                         if ($stock_amount < $flat_quantity){
                             $out_warning = 1;
                         }
 
                         $data[$stock_type_item['name_column']] = $expected_stock[$stock_type_item['name_column']];
 
+                        $data['current_stock'] = $stock_amount;
+                        $data['name'] = $name;
                     }
 
                 }
@@ -115,6 +124,9 @@ class ItemStockType
             if ($stock_item['stock'] < $flat_quantity){
                 $out_warning = 1;
             }
+
+            $data['current_stock'] = $stock_item['stock'];
+            $data['name'] = $stock_item['name'];
         }
 
         if ($out_warning and $stock_out_warning){

@@ -109,6 +109,8 @@ class AccountsManager
 
         }
 
+
+
     }
 
 
@@ -352,6 +354,7 @@ class AccountsManager
                 $branch_item_instance = new BranchItem($this->assistant->crud->connection);
                 $id_information_instance = new IdInformation();
 
+
                 foreach ($items as $dc_item){
                     if ($this->settings->item_additional_fields['expire']['active'] and isset($_REQUEST['expire_date_validation'])){
                         if ($dc_item['expire_date'] < $current_date){
@@ -491,16 +494,22 @@ class AccountsManager
         $debugger = new Debugger();
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
         $array_instance = new ArrayAction();
-        $total_item = count($this->document_base_stock_update_instance->sync_data);
-        if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
 
+        $total_item = count($this->document_base_stock_update_instance->sync_data);
+
+//        $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
+//        $this->assistant->print_array($this->document_base_stock_update_instance->sync_data);
+//        throw new Exception("test");
+        if ( $total_item != $this->document_base_stock_update_instance->total_adjusted){
+            $stock_type_instance = new ItemStockType();
             $branch_instance = new Branch($this->assistant->crud->connection);
             $branch_instance->update_properties($this->branch_id);
+            $id_information_instance = new IdInformation();
 
             $debugger->add_message('Document base stock not matched');
-            $debugger->add_message("Branch name: ".$branch_instance->name);
-            $debugger->add_message("Branch id: ".$branch_instance->branch_id);
-            $debugger->add_message("Accounts entry time: ".$this->time);
+//            $debugger->add_message("Branch name: ".$branch_instance->name);
+//            $debugger->add_message("Branch id: ".$branch_instance->branch_id);
+//            $debugger->add_message("Accounts entry time: ".$this->time);
 
             /// error make by item name
             $branch_items_ids = array();
@@ -508,59 +517,94 @@ class AccountsManager
                 $branch_items_ids[] = $item['branch_item_id'];
             }
 
+            $branch_item_sizes = array();
+            if ($this->settings->item_additional_fields['size']['active']){
+                $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+            }
+
+            $branch_item_inventory_types = array();
+            if ($this->settings->is_manufacture_switch_on()){
+                $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+            }
+
+            $combined_stocks = array();
+            if ($this->settings->is_manufacture_switch_on() and $this->settings->item_additional_fields['size']['active']) {
+                $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+            }
+
+            $stock_wise_data = array(
+                "sizes" => $branch_item_sizes,
+                "inventory_types" => $branch_item_inventory_types,
+                "combined_stocks" => $combined_stocks,
+            );
+
             $stock_items = $branch_item_instance->get_stocks($branch_items_ids);
-            //            $this->assistant->print_array($this->document_base_stock_update_instance->adjustable_items);
+
+            $batch_ids = array();
+            foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
+                $batch_ids[] = $adjustable_item['batch'];
+            }
+            $item_batches = array();
+            if ($this->settings->item_additional_fields['batch']['active']) {
+                $item_batches = (new ItemBatch($this->assistant->crud->connection))->get_multiple_item_batches($batch_ids);
+            }
 
             foreach ($this->document_base_stock_update_instance->adjustable_items as $adjustable_item){
+
                 $stock_item = $array_instance->filter_in_array($stock_items,array(
                     "branch_item_id" => $adjustable_item['branch_item_id']
                 ),false);
-                if ($stock_item){
-                    if ($this->settings->item_additional_fields['size']['active'] and $this->settings->is_manufacture_switch_on()){
-                        $additional_stock = $array_instance->query_in_array($stock_item['combines_stocks'],array(
-                            "combined_stock_id" => $adjustable_item['additional_stock_id']
-                        ));
-                        if ($additional_stock){
-                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
 
-                        }
+                $size_id = "";
+                $inventory_id = "";
+
+                $registry = $array_instance->query_in_array($this->document_base_stock_update_instance->sync_data,array(
+                    "branch_item_id" => $adjustable_item['branch_item_id'],
+                    "additional_stock_id" => $adjustable_item['additional_stock_id'],
+                ));
+
+
+                foreach ( ($registry['additional_service_ids'] ?? array()) as $additional_service_id){
+                    if ($id_information_instance->id_type_name($additional_service_id) == "branch_item_size"){
+                        $size_id = $additional_service_id;
                     }
-                    elseif ($this->settings->item_additional_fields['size']['active']){
-                        $additional_stock = $array_instance->query_in_array($stock_item['sizes'],array(
-                            "branch_item_size_id" => $adjustable_item['additional_stock_id']
-                        ));
-                        if ($additional_stock){
-                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
-
-                        }
+                    if ($id_information_instance->id_type_name($additional_service_id) == "branch_item_inventory_type"){
+                        $inventory_id = $additional_service_id;
                     }
-                    elseif ($this->settings->is_manufacture_switch_on()){
-                        $additional_stock = $array_instance->query_in_array($stock_item['inventory_types'],array(
-                            "branch_item_size_id" => $adjustable_item['additional_stock_id']
-                        ));
-                        if ($additional_stock){
-                            $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($additional_stock['stock'])." ".$stock_item['unit_name']);
+                }
 
-                        }
-                    }
-                    else{
-                        $debugger->add_message("Document base stock doesn't match of ".$stock_item['name']." and its need ".$adjustable_item['expected_amount']." ".$stock_item['unit_name']." too "." and its have ".$this->assistant->number->amount($stock_item['stock'])." ".$stock_item['unit_name']);
+                $stock_ids = array(
+                    "branch_item_size_id" => $size_id,
+                    "branch_item_id" => $adjustable_item['branch_item_id'],
+                    "branch_item_inventory_type_id" => $inventory_id,
 
-                    }
+                );
 
 
+                $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$adjustable_item['expected_amount'],false);
+                $message = $stock_validation['name']." need ".$this->assistant->number->amount($adjustable_item['expected_amount'])." ".$stock_item['unit_name'];
+                if ($this->settings->item_additional_fields['batch']['active']) {
+                    $batch_info = $array_instance->query_in_array($item_batches,array(
+                        "id" => $adjustable_item['batch']
+                    ));
+
+                    $message .= " (batch: ";
+                    $message .= $batch_info['batch'] ?? '';
+                    $message .= ")";
 
                 }
+                $debugger->add_message($message);
+
             }
 
-
-            $debugger->add_message(json_encode($this->document_base_stock_update_instance->adjustable_items));
 
         }
 
         if (!$debugger->issue_found()){
             $debugger->status = 1;
         }
+
+
 
         return $debugger;
     }

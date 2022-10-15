@@ -87,6 +87,7 @@ class PurchaseView extends Purchase {
         $this->lc_number = 'bill_purchases.lc_number';
         $this->ind_number = 'bill_purchases.ind_number';
         $this->ind_date = 'bill_purchases.ind_date';
+        $this->batch = "bill_purchases.batch";
     }
 }
 
@@ -109,7 +110,7 @@ class PurchaseDocumentView extends PurchaseView {
     public function __construct()
     {
         parent::__construct();
-        $this->batch = "item_batches.batch";
+
 
     }
 }

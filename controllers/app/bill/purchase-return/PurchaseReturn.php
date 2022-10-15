@@ -44,6 +44,7 @@ class PurchaseReturn
             $this->items = $items;
             $this->purchase_info = new Purchase($this->assistant->crud->connection);
             $this->purchase_info->update_properties($document_id);
+            $this->batch = $this->purchase_info->batch;
 
             $this->purchase_document_info = new Document($this->assistant->crud->connection);
             $this->purchase_document_info->update_properties($document_id);
@@ -191,7 +192,7 @@ class PurchaseReturn
 
         $columns = $this->assistant->crud->columns_by_model(new App\PurchaseReturn\Model\PurchaseReturnDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchase_returns.document_id 
-        
+        left join item_batches on item_batches.id = bill_purchase_returns.batch 
         left join checked_documents on checked_documents.document_id = bill_purchase_returns.document_id 
         where bill_purchase_returns.document_id = :document_id";
         $data = array(
@@ -398,10 +399,11 @@ class PurchaseReturn
             $purchase_return_item_instance->unit_id = $item['unit_id'];
             $purchase_return_item_instance->line_total = $item['line_total'];
             $purchase_return_item_instance->remark = $item['remark'];
+            $purchase_return_item_instance->expire_date = $item['expire_date'];
             $purchase_return_item_instance->create();
 
             /// return quantity increment in purchase items
-            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$this->document_id_of);
+            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of);
         }
     }
 
@@ -471,7 +473,7 @@ class PurchaseReturn
             }
 
 
-            $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate']);
+            $accounts_manager_instance->add_registry(31,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase Return item ".$description,join(',',$advance_sources),join(",",$connector_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch);
 
         }
 
@@ -633,7 +635,7 @@ class PurchaseReturn
         $return_items = $return_item_instance->get_return_items($document_id);
         foreach ($return_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$this->document_id_of);
+            $purchase_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->document_id_of);
             $this->branch_item_ids[] = $item['branch_item_id'];
         }
 

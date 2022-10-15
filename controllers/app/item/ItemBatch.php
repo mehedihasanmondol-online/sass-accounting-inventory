@@ -53,6 +53,22 @@ class ItemBatch
         return $this->id;
     }
 
+    public function get_multiple_item_batches($batch_ids){
+        if (gettype($batch_ids) != 'array'){
+            $item_ids = explode(",",$batch_ids);
+        }
+        $join_ids = $this->assistant->crud->sql_in_maker($batch_ids);
+        $columns = $this->assistant->crud->columns_by_model(new \App\ItemBatch\Model\ItemBatchView());
+        $sql = "
+        where item_batches.id in($join_ids) ";
+        $data = array(
+        );
+        if (!$batch_ids){
+            return array();
+        }
+        return $this->assistant->crud->retriever("item_batches",$columns,$sql,$data,true);
+    }
+
 
 
 
