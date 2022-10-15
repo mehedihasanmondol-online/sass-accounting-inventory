@@ -679,12 +679,6 @@ class BranchItem
             $items_combined_stocks = $combined_stock_instance->get_multiple_combined_additional_stocks($query_branch_item_ids);
         }
 
-        $items_batch_stocks = array();
-        if ($setting_instance->item_additional_fields['batch']['active']) {
-            $batch_stock_instance = new DocumentBaseStock($this->assistant->crud->connection);
-            $items_batch_stocks = $batch_stock_instance->get_multiple_stocks($query_branch_item_ids);
-        }
-
 
         $promotion_rules = (new PromotionRule($this->assistant->crud->connection))->get_multiple_item_promotion_rules($item_ids);
         $item_instance = new Item($this->assistant->crud->connection);
@@ -727,14 +721,6 @@ class BranchItem
                 }
             }
 
-        }
-
-        if ($setting_instance->item_additional_fields['batch']['active']) {
-            foreach ($query_branch_item_ids as $index => $branch_item_id) {
-                $debugger->data[$index]['batches'] = $array_instance->query_in_array($items_batch_stocks, array(
-                    "branch_item_id" => $branch_item_id
-                ), true);
-            }
         }
 
         if ($setting_instance->item_additional_fields['size']['active']) {

@@ -3457,64 +3457,8 @@ altair_documents  = {
                                             }
                                         }
 
-
-                                        if (item_additional_fields.batch.active){
-                                            let selected_option = Models.filter_in_array(Models.get_list_from_selectize(center_selectize),{value:center_selectize.getValue()[0]});
-                                            if (selected_option){
-                                                let batch_selectize = Models.get_selectize_instance(form.find(".stock-out-row .batch-field"));
-
-                                                let additional_stock_id = "";
-                                                if (size_switch && manufacture_switch){
-                                                    // additional_stock_id =
-                                                }
-                                                else if (size_switch){
-                                                    additional_stock_id = form.attr("data-item-size-id");
-                                                }
-                                                else if (manufacture_switch){
-                                                    additional_stock_id = form.attr("data-item-inventory-type-id");
-                                                }
-
-
-                                                let pending_batch_quantity = quantity_selectize.getValue()[0];
-                                                
-                                                let match_batches = Models.filter_in_array(selected_option.item_info.batches,{
-                                                    additional_stock_id
-                                                },true);
-
-                                                match_batches.forEach(function (item) {
-                                                    if (pending_batch_quantity && pending_batch_quantity > item.stock){
-                                                        pending_batch_quantity -= item.stock;
-                                                        batch_selectize.addOption({
-                                                            label:item.batch_name,
-                                                            value:item.batch,
-                                                            stock:item.stock,
-                                                        });
-                                                        batch_selectize.addItem(item.batch);
-
-                                                    }
-                                                    else if (pending_batch_quantity && pending_batch_quantity <= item.stock){
-                                                        pending_batch_quantity = 0;
-                                                        batch_selectize.addOption({
-                                                            label:item.batch_name,
-                                                            value:item.batch,
-                                                            stock:item.stock,
-                                                        });
-                                                        batch_selectize.addItem(item.batch);
-                                                    }
-
-                                                });
-                                            }
-                                        }
-
                                     }
 
-                                    else if (item_additional_fields.batch.active) {
-                                        let form = $(this.$input).closest(".details-view-line").find(".line-form");
-                                        let batch_selectize = Models.get_selectize_instance(form.find(".stock-out-row .batch-field"));
-
-                                            batch_selectize.clearOptions();
-
-                                    }
                                     setTimeout(function () {
                                         if ($(".different-adjustment-row.for-stock").length){
                                             $("button[data-type='stock']").addClass("different-adjustment-button");
