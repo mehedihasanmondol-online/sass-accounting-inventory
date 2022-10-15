@@ -69,6 +69,8 @@ class PurchaseReturnItemDocumentView extends PurchaseReturnItem {
     public function __construct()
     {
         $this->branch_item_id = "bill_purchase_return_items.branch_item_id";
+        $this->branch_item_size_id = "bill_purchase_return_items.branch_item_size_id";
+        $this->branch_item_inventory_type_id = "bill_purchase_return_items.branch_item_inventory_type_id";
         $this->quantity = "bill_purchase_return_items.quantity";
         $this->unit_id = "bill_purchase_return_items.unit_id";
         $this->document_id = "bill_purchase_return_items.document_id";

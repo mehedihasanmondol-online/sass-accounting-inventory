@@ -308,11 +308,11 @@ class DeliveryChallan
             $challan_item_instance->create();
 
             /// sale item delivered quantity update
-            $sale_item_instance->item_delivered_increment($challan_item_instance->flat_quantity,$item['branch_item_id'],$this->sale_document_id);
+            $sale_item_instance->item_delivered_increment($challan_item_instance->flat_quantity,$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->sale_document_id);
 
             /// sale item bonus delivered quantity update
             if ($challan_item_instance->bonus_quantity){
-                $sale_item_instance->item_bonus_delivered_increment($challan_item_instance->bonus_quantity,$item['branch_item_id'],$this->sale_document_id);
+                $sale_item_instance->item_bonus_delivered_increment($challan_item_instance->bonus_quantity,$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->sale_document_id);
             }
 
         }
@@ -589,8 +589,8 @@ class DeliveryChallan
         foreach ($challan_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
             $item['bonus_quantity'] = $this->assistant->number->negative_number($item['bonus_quantity']);
-            $sale_item_instance->item_delivered_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
-            $sale_item_instance->item_bonus_delivered_increment($this->assistant->number->amount($item['bonus_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $sale_item_instance->item_delivered_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
+            $sale_item_instance->item_bonus_delivered_increment($this->assistant->number->amount($item['bonus_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $sale_document_ids[] = $item['sale_document_id'];
             $this->branch_item_ids[] = $item['branch_item_id'];
         }

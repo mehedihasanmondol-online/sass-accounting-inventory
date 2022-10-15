@@ -690,9 +690,9 @@ class SaleChange
 
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['challan_id']);
-            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['change_out_flat_quantity']),$item['change_out_branch_item_id'],$item['challan_id']);
-            $sale_item_instance->item_change_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['sale_document_id']);
+            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['change_in_branch_item_size_id'],$item['change_in_branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['change_out_flat_quantity']),$item['change_out_branch_item_id'],$item['change_out_branch_item_size_id'],$item['change_out_branch_item_inventory_type_id'],$item['challan_id']);
+            $sale_item_instance->item_change_increment($this->assistant->number->amount($item['change_in_flat_quantity']),$item['change_in_branch_item_id'],$item['change_in_branch_item_size_id'],$item['change_in_branch_item_inventory_type_id'],$item['sale_document_id']);
         }
     }
 
@@ -1033,14 +1033,14 @@ class SaleChange
         $change_out_items = $sale_change_out_item_instance->get_change_out_items($document_id);
         foreach ($change_in_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
-            $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $challan_item_instance->item_change_in_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
+            $sale_item_instance->item_change_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $this->change_in_branch_item_ids[] = $item['branch_item_id'];
         }
         foreach ($change_out_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
 
-            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['challan_id']);
+            $challan_item_instance->item_change_out_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
             $this->change_out_branch_item_ids[] = $item['branch_item_id'];
         }
 
