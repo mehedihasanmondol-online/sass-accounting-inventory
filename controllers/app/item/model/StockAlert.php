@@ -6,26 +6,24 @@
  * Time: 9:04 AM
  */
 
-namespace App\StockAlert\Model;
+namespace App\ItemBatch\Model;
 
-trait StockAlertTrait
+trait ItemBatchTrait
 {
     public $id = "";
-    public $branch_item_id = "";
-    public $item_id = "";
-    public $min = "";
-    public $max = "";
+    public $batch = "";
+    public $time = "";
 
 }
 
 
-class StockAlert
+class ItemBatch
 {
-    use StockAlertTrait;
+    use ItemBatchTrait;
 }
 
-class StockAlertSchema implements \ModelInterface{
-    use StockAlertTrait;
+class ItemBatchSchema implements \ModelInterface{
+    use ItemBatchTrait;
     public function get_schema(){
         /// to be continue when available time
 
@@ -38,14 +36,13 @@ class StockAlertSchema implements \ModelInterface{
     }
 }
 
-class StockAlertView extends StockAlert{
+class ItemBatchView extends ItemBatch{
 
-    public $branch_id = "branch_items.branch_id";
     public function __construct()
     {
-        $this->min = "item_stock_alerts.min";
-        $this->branch_item_id = "item_stock_alerts.branch_item_id";
-        $this->max = "item_stock_alerts.max";
+        $this->batch = "item_batches.batch";
+        $this->id = "item_batches.id";
+        $this->time = "item_batches.time";
 
     }
 }

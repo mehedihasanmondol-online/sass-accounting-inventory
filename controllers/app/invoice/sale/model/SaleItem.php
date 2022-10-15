@@ -99,6 +99,7 @@ class SaleItemDocumentView extends SaleItem {
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public function __construct()
     {
+        $this->id = "invoice_sale_items.id";
         $this->unit_id = "invoice_sale_items.unit_id";
         $this->branch_item_size_id = "invoice_sale_items.branch_item_size_id";
         $this->branch_item_inventory_type_id = "invoice_sale_items.branch_item_inventory_type_id";

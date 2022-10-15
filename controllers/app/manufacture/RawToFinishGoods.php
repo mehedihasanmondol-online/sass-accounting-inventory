@@ -676,8 +676,6 @@ class RawToFinishGoods
         return $accounts_manager_instance->execute();
     }
 
-
-
     public function save_items(){
 
         $new_goods_item_instance = new RawToFinishGoodsItem($this->assistant->crud->connection,$this->new_item_table_name);

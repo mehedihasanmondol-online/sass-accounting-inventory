@@ -107,10 +107,6 @@
                     <span class="">
                         {{document_type_option_name}}
                     </span>
-                    <br>
-                    {{#ifCond authorized '==' 0}}
-                        Unauthorized
-                    {{/ifCond}}
 
                 </h3>
 
@@ -135,7 +131,14 @@
                 {{/if}}
 
                 {{#ifCond document_type '==' '2'}}
-                    {{#ifCond lc_number '!==' ''}}
+
+                    {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch}}
+                    </div>
+                    {{/ifCond}}
+
+                {{#ifCond lc_number '!==' ''}}
                     <div>
                         <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
                     </div>
@@ -306,10 +309,13 @@
                             </div>
                         </div>
                         <div class="uk-width-medium-4-10 ">
-                            {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
-                            <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
-                            <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                            {{#ifCond document_type '==' '1'}}
+                                {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
+                                <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                                <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                                {{/ifCond}}
                             {{/ifCond}}
+
                         </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <p class="uk-margin-right">
@@ -363,6 +369,13 @@
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
+
+                            {{#ifCond document_type '==' '2'}}
+                            {{#if software_info.item_additional_fields.expire.document_view}}
+                            <th>Expire</th>
+                            {{/if}}
+                            {{/ifCond}}
+
 
 
                             <th class="">Rate</th>
@@ -420,6 +433,13 @@
                             <td>{{code}} </td>
                             {{/if}}
 
+                            {{#ifCond ../document_type '==' '2'}}
+                            {{#if ../software_info.item_additional_fields.expire.document_view}}
+                            <td>{{expire_date}} </td>
+                            {{/if}}
+                            {{/ifCond}}
+
+
 
                             <td>{{readable_number rate 1}} </td>
                             {{#ifCond ../document_type '==' '1'}}
@@ -463,21 +483,32 @@
                         <tr class="uk-table-middle details-view-line uk-hidden">
                             <td colspan="5" class="form-area">
                                 <div class="line-form" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
+                                    <input type="hidden" name="{{id}}_branch_item_id" value="{{branch_item_id}}">
+                                    <input type="hidden" name="id[]" value="{{id}}">
+
                                     <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
-                                        <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
                                         {{#ifCond adjustable_quantity '>' 0 }}
                                         <tr class="stock-out-row stock-adjust-view">
                                             <td data-uk-tooltip="" title="Center">
 
-                                                <select name="{{branch_item_id}}_stock_out_center[]" class="center-selectize" multiple>
+                                                <select name="{{id}}_stock_out_center[]" class="center-selectize" multiple>
                                                     <option value="">Branch</option>
                                                 </select>
                                             </td>
                                             <td class="quantity-selector-area" data-uk-tooltip="" title="Quantity">
-                                                <select name="{{branch_item_id}}_stock_out_quantity[]" class="quantity-field" multiple>
+                                                <select name="{{id}}_stock_out_quantity[]" class="quantity-field" multiple>
                                                     <option value="">Enter number</option>
                                                 </select>
                                             </td>
+                                            {{#if ../software_info.item_additional_fields.batch.active}}
+                                            <td class="batch-selector-area disabled" data-uk-tooltip="" title="Batch">
+                                                <select name="{{id}}_stock_out_batch[]" class="batch-field" multiple>
+                                                    <option value="">Batch</option>
+                                                </select>
+
+                                            </td>
+                                            {{/if}}
+
 
                                         </tr>
                                         <tr class="requisition-view">
@@ -503,14 +534,14 @@
                                                 <td class="quantity-selector-area">
                                                     <div class="uk-margin-top">
                                                         <label>Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
-                                                        <input name="{{branch_item_id}}_return_quantity" type="tel" class="md-input">
+                                                        <input name="{{id}}_return_quantity" type="tel" class="md-input">
                                                     </div>
 
                                                 </td>
                                                 <td>
                                                     <div class="uk-margin-top">
                                                         <label>Enter remarks</label>
-                                                        <input name="{{branch_item_id}}_remarks" type="text" class="md-input">
+                                                        <input name="{{id}}_remarks" type="text" class="md-input">
                                                     </div>
                                                 </td>
                                             </tr>
@@ -533,8 +564,8 @@
                             {{#if adjustable_quantity}}
                             <td class="uk-text-center stock-adjust-view">
                                 <p class="uk-margin-top-30">
-                                    <input type="checkbox" name="{{branch_item_id}}_stock_out_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                    <input type="checkbox" name="{{id}}_stock_out_select" id="item_{{id}}" data-md-icheck />
+                                    <label for="item_{{id}}" class="inline-label"></label>
                                 </p>
 
                             </td>
@@ -544,8 +575,8 @@
                                 {{#if line_action}}
                                 <td class="uk-text-center return-adjust-view">
                                     <p>
-                                        <input class="return-checkbox" type="checkbox" name="{{branch_item_id}}_return_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                        <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                        <input class="return-checkbox" type="checkbox" name="{{id}}_return_select" id="item_{{id}}" data-md-icheck />
+                                        <label for="item_{{id}}" class="inline-label"></label>
                                     </p>
 
                                 </td>

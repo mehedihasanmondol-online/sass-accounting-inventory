@@ -104,7 +104,7 @@ class Purchase
     public function get_purchase_document($document_id,$only_calculation_fields=false){
         $columns = $this->assistant->crud->columns_by_model(new App\Purchase\Model\PurchaseDocumentView());
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
-        
+        left join item_batches on item_batches.id = bill_purchases.batch 
         left join checked_documents on checked_documents.document_id = bill_purchases.document_id 
         where bill_purchases.document_id = :document_id";
         $data = array(
@@ -774,7 +774,7 @@ class Purchase
             }
 
             // item stock account entry
-            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date']);
+            $accounts_manager_instance->add_registry(27,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Purchase item ".$description,join(',',$advance_sources),join(",",$this->sales_coordinator_ids),$item['flat_rate'],0,"",$item['expire_date'],$this->batch);
 
         }
 
@@ -854,6 +854,8 @@ class Purchase
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
+
+                $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
 
                 /// save bill purchase information
                 $this->create();

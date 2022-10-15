@@ -3166,6 +3166,8 @@ altair_documents  = {
     open_document: function($http,$scope,document_id=false,other_data={}) {
         $rootScope = $scope.root;
         let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$rootScope);
+        let size_switch = item_additional_fields.size.active;
+        let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
 
 
         if ($scope.public_view && document_id){
@@ -3355,12 +3357,36 @@ altair_documents  = {
 
                                 info_helper_width();
 
-
-
                             }
+
                             function all_deselect(){
                                 $(".details-view-line [type='checkbox']").iCheck('uncheck');
                             }
+                            if (item_additional_fields.batch.active){
+                                Models.custom_selectize(".batch-field",{
+                                    render: {
+                                        option: function(data, escape) {
+
+                                            let text_content_list = ["stock: "+data.stock];
+
+                                            return  '<div class="option">' +
+                                                '' + escape(data.label) +
+                                                '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
+                                                '</div>';
+                                        },
+                                        item: function(data, escape) {
+                                            let text_content_list = ["stock: "+data.stock];
+                                            return '<div class="item">' +
+                                                '' + escape(data.label) +
+                                                '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
+                                                '</div>';
+                                        }
+                                    },
+                                });
+
+                            }
+
+
                             Models.tags_maker(".quantity-field",{
                                 placeholder:"Enter quantity",
                                 plugins: {
@@ -3431,6 +3457,63 @@ altair_documents  = {
                                             }
                                         }
 
+
+                                        if (item_additional_fields.batch.active){
+                                            let selected_option = Models.filter_in_array(Models.get_list_from_selectize(center_selectize),{value:center_selectize.getValue()[0]});
+                                            if (selected_option){
+                                                let batch_selectize = Models.get_selectize_instance(form.find(".stock-out-row .batch-field"));
+
+                                                let additional_stock_id = "";
+                                                if (size_switch && manufacture_switch){
+                                                    // additional_stock_id =
+                                                }
+                                                else if (size_switch){
+                                                    additional_stock_id = form.attr("data-item-size-id");
+                                                }
+                                                else if (manufacture_switch){
+                                                    additional_stock_id = form.attr("data-item-inventory-type-id");
+                                                }
+
+
+                                                let pending_batch_quantity = quantity_selectize.getValue()[0];
+                                                
+                                                let match_batches = Models.filter_in_array(selected_option.item_info.batches,{
+                                                    additional_stock_id
+                                                },true);
+
+                                                match_batches.forEach(function (item) {
+                                                    if (pending_batch_quantity && pending_batch_quantity > item.stock){
+                                                        pending_batch_quantity -= item.stock;
+                                                        batch_selectize.addOption({
+                                                            label:item.batch_name,
+                                                            value:item.batch,
+                                                            stock:item.stock,
+                                                        });
+                                                        batch_selectize.addItem(item.batch);
+
+                                                    }
+                                                    else if (pending_batch_quantity && pending_batch_quantity <= item.stock){
+                                                        pending_batch_quantity = 0;
+                                                        batch_selectize.addOption({
+                                                            label:item.batch_name,
+                                                            value:item.batch,
+                                                            stock:item.stock,
+                                                        });
+                                                        batch_selectize.addItem(item.batch);
+                                                    }
+
+                                                });
+                                            }
+                                        }
+
+                                    }
+
+                                    else if (item_additional_fields.batch.active) {
+                                        let form = $(this.$input).closest(".details-view-line").find(".line-form");
+                                        let batch_selectize = Models.get_selectize_instance(form.find(".stock-out-row .batch-field"));
+
+                                            batch_selectize.clearOptions();
+
                                     }
                                     setTimeout(function () {
                                         if ($(".different-adjustment-row.for-stock").length){
@@ -3449,8 +3532,6 @@ altair_documents  = {
                                     },200);
                                 }
                             });
-
-
                             Models.branch_finder($http,$scope.root,{
                                 element:'.center-selectize',
                                 type:'delivery_center',
@@ -3567,8 +3648,6 @@ altair_documents  = {
                                     Models.selectize_height_reinitialized(instance);
                                 },
                             });
-
-
 
 
                             $(".report-view-type button").click(function (e) {

@@ -100,6 +100,11 @@ class AccountsManager
         /** collection,payment, income,expense map করার সময় এ যেহেতু secondary account select করতে হয়। তাই dyamic ভাবে যে account select করা হয়েছে সেটা secondary account এর সাথে replace করে দিতে হবে।*/
 
         if ($amount){
+            if ($this->settings->item_additional_fields['batch']['active'] and $this->business_type_id == $this->settings->stock_business_type_id){
+                if (!$batch or !$expire_date){
+                    throw new Exception("Batch and expire date required for accounts registry");
+                }
+            }
             $this->registries[] = (new AccountsRegistryMeta($document_element_id,$user_id,$service_id,$this->assistant->number->amount($amount,2),$description,$additional_service_id,$connector_id,$secondary_alternate_account_id,$this->assistant->number->amount($subjective_amount,2),$tag,$expire_date,$batch))->get_meta();
 
         }
@@ -273,7 +278,7 @@ class AccountsManager
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){
-                        $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids);
+                        $this->document_base_stock_update_instance->add_item_requirement($registry['service_id'],abs($registry['amount']),$registry['document_element_id'],$line_additional_service_ids,$registry['description'],$additional_stock_id,$line_connector_ids,$registry['batch']);
 
                     }
 
@@ -315,6 +320,7 @@ class AccountsManager
                 $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $item['additional_stock_id'],
+                    "batch" => $item['batch'],
                 ),true,false,true);
                 if ($pending_index){
                     foreach ($pending_index as $p_index => $pending){
@@ -326,6 +332,7 @@ class AccountsManager
                         "expected_amount" => $item['expected_amount'],
                         "branch_item_id" => $item['branch_item_id'],
                         "additional_stock_id" => $item['additional_stock_id'],
+                        "batch" => $item['batch'],
                     );
                 }
 
@@ -333,6 +340,7 @@ class AccountsManager
                 $items = $array_instance->query_in_array($this->document_base_stock_update_instance->stocks,array(
                     "branch_item_id" => $item['branch_item_id'],
                     "additional_stock_id" => $item['additional_stock_id'],
+                    "batch" => $item['batch'],
                 ),true);
 
                 $this->document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $this->document_base_stock_update_instance->item_per_line;
@@ -384,7 +392,7 @@ class AccountsManager
                     if ($dc_item['stock'] >= $item['expected_amount']){
                         $this->document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
                             "id" => $dc_item['id'],
-                            "amount" => $item['expected_amount']
+                            "amount" => $item['expected_amount'],
                         );
 
 
@@ -399,6 +407,7 @@ class AccountsManager
                         $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
+                            "batch" => $item['batch'],
                         ),true,false,true);
                         foreach ($pending_index as $p_index => $pending){
                             unset($this->document_base_stock_update_instance->adjustable_items[$p_index]);
@@ -428,6 +437,7 @@ class AccountsManager
                         $pending_index = $array_instance->filter_in_array($this->document_base_stock_update_instance->adjustable_items,array(
                             "branch_item_id" => $item['branch_item_id'],
                             "additional_stock_id" => $item['additional_stock_id'],
+                            "batch" => $item['batch'],
                         ),true,false,true);
                         foreach ($pending_index as $p_index => $pending){
                             $this->document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];

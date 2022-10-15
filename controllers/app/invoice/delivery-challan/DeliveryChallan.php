@@ -273,6 +273,8 @@ class DeliveryChallan
             $challan_item_instance->rate = $item['rate'];
             $challan_item_instance->line_total = $item['rate'] * $item['quantity'];
             $challan_item_instance->invoice_bonus_quantity_available = $item['invoice_bonus_available'];
+            $challan_item_instance->batch = $item['batch'];
+            $challan_item_instance->expire_date = $item['expire_date'];
 
 
             $current_total_delivered = $sale_item['delivered_quantity'] + $item['flat_quantity'];
@@ -384,7 +386,7 @@ class DeliveryChallan
             $accounts_manager_instance->add_registry(7,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Delivery item ".$description,
                 join(',',$advance_sources),
                 join(",",array_merge($this->sales_coordinator_ids,array($this->doctor,$this->sale_person))),
-                $item['flat_rate']);
+                $item['flat_rate'],0,"",$item['expire_date'],$item['batch']);
             if ($item['bonus_quantity']){
                 //bonus item stock account entry
                 $accounts_manager_instance->add_registry(63,$this->sale_document_info->receiver_id,$item['branch_item_id'],$item['bonus_quantity'],"Delivery bonus item ".$description,

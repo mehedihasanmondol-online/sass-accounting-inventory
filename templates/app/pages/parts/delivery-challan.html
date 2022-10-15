@@ -129,6 +129,12 @@
                             <th>Code</th>
                             {{/if}}
 
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Batch</th>
+                            <th>Expire</th>
+                            {{/if}}
+
+
                             <th>QTY+Bonus</th>
                         </tr>
                     </thead>
@@ -156,6 +162,11 @@
                         {{#if ../software_info.item_additional_fields.code.document_view}}
                         <td>{{code}}</td>
                         {{/if}}
+                        {{#if ../software_info.item_additional_fields.batch.document_view}}
+                        <td>{{batch_name}}</td>
+                        <td>{{expire_date}}</td>
+                        {{/if}}
+
 
 
 

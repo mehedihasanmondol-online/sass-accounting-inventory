@@ -57,3 +57,22 @@ class DocumentBaseStockView {
 
     }
 }
+
+class DocumentBaseBatchStockView {
+    use DocumentBaseStockTrait;
+
+    public $batch_name = "item_batches.batch as batch_name";
+
+    public function __construct($table_name='document_base_stocks')
+    {
+        $this->id = "$table_name.id";
+        $this->branch_item_id = "$table_name.branch_item_id";
+        $this->additional_stock_id = "$table_name.additional_stock_id";
+        $this->stock = "$table_name.stock";
+        $this->rate = "$table_name.rate";
+        $this->expire_date = "$table_name.expire_date";
+        $this->batch = "$table_name.batch";
+
+    }
+}
+

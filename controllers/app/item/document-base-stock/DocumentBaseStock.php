@@ -69,4 +69,177 @@ class DocumentBaseStock
 
     }
 
+    public function get_multiple_stocks($branch_item_ids){
+        $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseBatchStockView($this->table_name));
+        $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        $sql = "left join item_batches on item_batches.id = $this->table_name.batch 
+        where $this->table_name.branch_item_id in($join_branch_item_ids) and $this->table_name.stock > :empty and $this->table_name.batch != :batch_empty ";
+        $data = array(
+            ":empty" => 0,
+            ":batch_empty" => '',
+        );
+
+        $query_result = $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+        foreach ($query_result as $index => $item){
+            $query_result[$index]['stock'] = $this->assistant->number->amount($item['stock']);
+            $query_result[$index]['rate'] = $this->assistant->number->amount($item['rate'],2);
+        }
+        return $query_result;
+    }
+
+    public function expected_adjustment_records($registries,$branch_id){
+        $document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$branch_id);
+        $array_instance = new ArrayAction();
+        $settings = new Setting($this->assistant->crud->connection);
+        $settings->update_item_additional_fields_property();
+        $settings->update_required_document_property();
+        $settings->set_manufacture_item_additional_field();
+
+        foreach ($registries as $registry){
+            $additional_stock_id = '';
+            if ($settings->item_additional_fields['size']['active'] and $settings->is_manufacture_switch_on()){
+                $additional_stock_id = $registry['combined_stock_id'];
+            }
+            elseif ($settings->item_additional_fields['size']['active']){
+                $additional_stock_id = $registry['branch_item_size_id'];
+
+            }
+            elseif ($settings->is_manufacture_switch_on()){
+                $additional_stock_id = $registry['branch_item_inventory_type_id'];
+
+            }
+
+            $document_base_stock_update_instance->add_item_requirement($registry['branch_item_id'],abs($registry['flat_quantity']),'',array(),"",$additional_stock_id,array(),"");
+
+        }
+
+
+        $total_item = count($document_base_stock_update_instance->sync_data);
+        if ($total_item){
+            while (true){
+                
+                $document_base_stock_update_instance->sync_stocks();
+                if ($document_base_stock_update_instance->sync_data){
+                    foreach ($array_instance->query_in_array($document_base_stock_update_instance->sync_data,array("expected_amount" => "0"),true,">") as $index => $item){
+                        //below line for which item pending for stock match
+
+                        $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
+                            "branch_item_id" => $item['branch_item_id'],
+                            "additional_stock_id" => $item['additional_stock_id'],
+                        ),true,false,true);
+                        if ($pending_index){
+                            foreach ($pending_index as $p_index => $pending){
+                                $document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                            }
+                        }
+                        else{
+                            $document_base_stock_update_instance->adjustable_items[] = array(
+                                "expected_amount" => $item['expected_amount'],
+                                "branch_item_id" => $item['branch_item_id'],
+                                "additional_stock_id" => $item['additional_stock_id'],
+                            );
+                        }
+
+
+                        $items = $array_instance->query_in_array($document_base_stock_update_instance->stocks,array(
+                            "branch_item_id" => $item['branch_item_id'],
+                            "additional_stock_id" => $item['additional_stock_id'],
+                        ),true);
+
+                        $document_base_stock_update_instance->sync_data[$index]['offset'] = $item['offset'] + $document_base_stock_update_instance->item_per_line;
+
+
+                        $have_pending = 0;
+                        $purchase_price = 0;
+
+                        foreach ($items as $dc_item){
+                            if ($dc_item['stock'] >= $item['expected_amount']){
+                                $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                    "id" => $dc_item['id'],
+                                    "amount" => $item['expected_amount'],
+                                    "batch" => $dc_item['batch'],
+                                    "expire_date" => $dc_item['expire_date'],
+                                );
+
+
+                                $document_base_stock_update_instance->total_adjusted++;
+                                $purchase_price += $dc_item['rate'] * $item['expected_amount'];
+
+                                $item['expected_amount'] = 0;
+
+                                $have_pending = 0;
+
+                                //below line for clear item pending for stock match
+                                $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
+                                    "branch_item_id" => $item['branch_item_id'],
+                                    "additional_stock_id" => $item['additional_stock_id'],
+                                ),true,false,true);
+                                foreach ($pending_index as $p_index => $pending){
+                                    unset($document_base_stock_update_instance->adjustable_items[$p_index]);
+                                }
+
+
+
+                            }
+                            else{
+                                $document_base_stock_update_instance->sync_data[$index]['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
+
+                                $document_base_stock_update_instance->sync_data[$index]['adjustment_items'][] = array(
+                                    "id" => $dc_item['id'],
+                                    "amount" => $dc_item['stock'],
+                                    "batch" => $dc_item['batch'],
+                                    "expire_date" => $dc_item['expire_date'],
+                                );
+
+                                $purchase_price += $dc_item['rate'] * $dc_item['stock'];
+
+                                $item['expected_amount'] = $item['expected_amount'] - $dc_item['stock'];
+
+
+                                $have_pending = 1;
+
+                                //below line for which item pending for stock match
+                                $document_base_stock_update_instance->adjustable_items[$item['branch_item_id']] = $item['expected_amount'];
+
+                                $pending_index = $array_instance->filter_in_array($document_base_stock_update_instance->adjustable_items,array(
+                                    "branch_item_id" => $item['branch_item_id'],
+                                    "additional_stock_id" => $item['additional_stock_id'],
+                                ),true,false,true);
+                                foreach ($pending_index as $p_index => $pending){
+                                    $document_base_stock_update_instance->adjustable_items[$p_index]['expected_amount'] = $item['expected_amount'];
+                                }
+
+
+                            }
+
+                            if (!$have_pending){
+                                break;
+                            }
+                        }
+
+                        $document_base_stock_update_instance->sync_data[$index]['purchase_price'] = $purchase_price;
+
+
+                    }
+                }
+
+                $document_base_stock_update_instance->loop++;
+
+                if ( $total_item == $document_base_stock_update_instance->total_adjusted){
+                    break;
+                }
+                if ($document_base_stock_update_instance->max_loop == $document_base_stock_update_instance->loop){
+                    break;
+                }
+
+            }
+        }
+
+        if ( count($document_base_stock_update_instance->sync_data) != $document_base_stock_update_instance->total_adjusted){
+            throw new Exception("Document base stock adjustment data unmatched");
+        }
+        return $document_base_stock_update_instance->sync_data;
+    }
+
+
 }

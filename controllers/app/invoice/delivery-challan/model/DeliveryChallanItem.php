@@ -28,6 +28,8 @@ trait DeliveryChallanItemTrait{
     public $change_in_quantity = "";
     public $change_out_quantity = "";
     public $invoice_bonus_quantity_available = "";
+    public $batch = "";
+    public $expire_date = "";
 
 }
 
@@ -72,6 +74,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
     public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";
@@ -84,6 +87,7 @@ class DeliveryChallanItemDocumentView extends DeliveryChallanItem {
         $this->change_in_quantity = "invoice_delivery_challan_items.change_in_quantity";
         $this->change_out_quantity = "invoice_delivery_challan_items.change_out_quantity";
         $this->invoice_bonus_quantity_available = "invoice_delivery_challan_items.invoice_bonus_quantity_available";
+        $this->expire_date = "invoice_delivery_challan_items.expire_date";
     }
 }
 

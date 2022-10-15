@@ -1798,3 +1798,7 @@ span.fancytree-title .uk-dropdown p {
 .selectize-control.double-selectize-height {
 	min-height: 62px;
 }
+
+.quantity-selector-area {
+	width: auto !important;
+}

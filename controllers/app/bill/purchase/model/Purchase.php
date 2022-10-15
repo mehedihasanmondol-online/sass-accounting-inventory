@@ -38,6 +38,7 @@ trait PurchaseTrait{
     public $lc_date = "";
     public $exchange_rate = "";
     public $exchange_currency = "";
+    public $batch = "";
 }
 
 class Purchase
@@ -108,6 +109,7 @@ class PurchaseDocumentView extends PurchaseView {
     public function __construct()
     {
         parent::__construct();
+        $this->batch = "item_batches.batch";
 
     }
 }
