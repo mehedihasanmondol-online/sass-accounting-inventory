@@ -80,6 +80,18 @@ class DocumentBaseStock
         return $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
 
     }
+    public function get_batch_wise_document_base_stocks($batch){
+        $columns = $this->assistant->crud->columns_by_model(new \App\DocumentBaseStock\Model\DocumentBaseStockView($this->table_name));
+        $sql = " where batch = :batch  and stock > :empty ";
+        $data = array(
+            ":batch" => $batch,
+            ":empty" => 0,
+        );
+
+        return $this->assistant->crud->retriever($this->table_name,$columns,$sql,$data,true);
+
+    }
+
 
 
     public function get_multiple_stocks($branch_item_ids){

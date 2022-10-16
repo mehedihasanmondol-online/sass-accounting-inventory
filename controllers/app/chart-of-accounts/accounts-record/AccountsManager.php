@@ -281,11 +281,6 @@ class AccountsManager
                         $document_base_stock_instance->batch = $registry['batch'];
                         $document_base_stock_instance->active = 1;
 
-                        if ($registry['amount'] < 0){
-                            $document_base_stock_instance->document_id = $this->parent_document_id ? $this->parent_document_id : $this->document_id;
-
-                        }
-
                         $document_base_stock_instance->create();
                     }
                     if ($stock_update){

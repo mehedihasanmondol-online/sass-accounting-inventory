@@ -9,16 +9,14 @@
 class AccountsDeleteAdjustment
 {
     public $document_id;
-    public $parent_document_id;
     public $branch_id;
     public $document_type_option_id;
     public $assistant;
 
-    public function __construct($connection = null, $document_id, $branch_id,$document_type_option_id,$parent_document_id)
+    public function __construct($connection = null, $document_id, $branch_id,$document_type_option_id)
     {
         $this->branch_id = $branch_id;
         $this->document_id = $document_id;
-        $this->parent_document_id = $parent_document_id;
         $this->document_type_option_id = $document_type_option_id;
         $this->assistant = new CommonAssistant($connection);
     }
@@ -37,7 +35,6 @@ class AccountsDeleteAdjustment
             ),true);
             $business_type_id = $type == 'stock' ? $settings->stock_business_type_id : $settings->business_type_id;
             $accounts_manager = new AccountsManager($this->assistant->crud->connection,$this->document_id,$business_type_id,$this->branch_id,$this->document_type_option_id,true,null,false);
-            $accounts_manager->parent_document_id = $this->parent_document_id;
 
             foreach ($transactions as $transaction){
                 $accounts_manager->add_registry($transaction['document_element_id'],

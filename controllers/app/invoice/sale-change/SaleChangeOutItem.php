@@ -81,6 +81,7 @@ class SaleChangeOutItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = invoice_delivery_change_out_items.batch 
         
         
         left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_change_out_items.challan_id 

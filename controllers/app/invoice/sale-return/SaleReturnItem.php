@@ -84,6 +84,7 @@ class SaleReturnItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = invoice_sale_return_items.batch 
         
         
         left join documents on documents.document_id = invoice_sale_return_items.document_id 
