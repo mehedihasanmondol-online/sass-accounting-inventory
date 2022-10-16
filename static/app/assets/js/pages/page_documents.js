@@ -1920,7 +1920,9 @@ altair_documents  = {
                         let size_id = 0;
                         let inventory_type_name = '';
                         let inventory_type_id = 0;
-                        
+                        let batch_name = "";
+                        let batch = "";
+
 
                         let rate = 0;
                         let document = Models.filter_in_array(options,{
@@ -1938,10 +1940,14 @@ altair_documents  = {
                             
 
                             rate = document.rate;
+                            batch = document.batch;
+                            batch_name = document.batch_name;
                         }
 
                         $(this.$input).closest(".service-item").find(".returnable-quantity").text(total_adjustable_quantity+unit_name);
                         $(this.$input).closest(".service-item").find("[name='rate[]']").val(rate);
+                        $(this.$input).closest(".service-item").find("[name='batch[]']").val(batch);
+                        $(this.$input).closest(".service-item").find("[name='batch_name[]']").val(batch_name);
                         let unit_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-unit"));
                         let size_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-size"));
                         let inventory_type_selectize = Models.get_selectize_instance($(this.$input).closest(".service-item").find(".document-service-inventory-type"));
@@ -2018,13 +2024,50 @@ altair_documents  = {
                                 if (challan_selectize) {
                                     challan_selectize.clearOptions();
                                     if (value !== ""){
-                                        let exclude_document_ids = [];
+                                        let excludes = [];
                                         for (let line_element of $(".service-item")){
                                             let line_branch_item_id = $(line_element).find("select.document-service-name").val();
                                             if (line_branch_item_id === value){
-                                                exclude_document_ids.push($(line_element).find("select.challan-id-selectize").val());
+                                                excludes.push({
+                                                    challan_id:$(line_element).find("select.challan-id-selectize").val() || '',
+                                                    branch_item_inventory_type_id:$(line_element).find("select.document-service-inventory-type").val() || '',
+                                                    branch_item_id:line_branch_item_id,
+                                                    branch_item_size_id:$(line_element).find("select.document-service-size").val() || '',
+                                                    batch:$(line_element).find("input.document-service-batch").val() || '',
+                                                });
                                             }
                                         }
+
+                                        let other = {
+                                            data:{}
+                                        };
+
+                                        let data_list = [];
+                                        for (let item of excludes){
+                                            data_list = data_list.concat([
+                                                {
+                                                    name:"exclude_challan_id[]",
+                                                    value: item.challan_id
+                                                },
+                                                {
+                                                    name:"branch_item_inventory_type_id[]",
+                                                    value: item.branch_item_inventory_type_id
+                                                },
+                                                {
+                                                    name:"branch_item_size_id[]",
+                                                    value: item.branch_item_size_id
+                                                },
+                                                {
+                                                    name:"batch[]",
+                                                    value: item.batch
+                                                },
+
+
+                                            ]);
+
+                                        }
+                                        other.data_list = data_list;
+
                                         Models.request_sender($http,"get","returnable_items",function (response) {
                                             if (response.status){
                                                 
@@ -2038,11 +2081,7 @@ altair_documents  = {
                                                 }
                                             }
 
-                                        },["'"+user_id+"'","'"+value+"'"],{
-                                            data:{
-                                                exclude_document_ids:exclude_document_ids
-                                            }
-                                        });
+                                        },["'"+user_id+"'","'"+value+"'"],other);
                                     }
                                 }
                             }

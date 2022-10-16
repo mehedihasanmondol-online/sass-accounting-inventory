@@ -394,6 +394,7 @@ class SaleReturn
         $challan_ids = $_REQUEST['challan_id'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $batches = $_REQUEST['batch'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids);
 
@@ -441,7 +442,7 @@ class SaleReturn
                 "size" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
-                "batch" => '',
+                "batch" => $batches[$index] ?? '',
                 "expire_date" => '',
                 "item_id" => $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"))
             ); /// flat quantity,line total,grand total,offer total etc added in calculation and item validation  function
@@ -512,6 +513,7 @@ class SaleReturn
 
     /// after calculation
     public function item_data_validation(){
+
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
         $challan_item_instance = new DeliveryChallanItem($this->assistant->crud->connection);
@@ -522,9 +524,11 @@ class SaleReturn
                 "branch_item_size_id" => $item['branch_item_size_id'],
                 "branch_item_inventory_type_id" => $item['branch_item_inventory_type_id'],
                 "document_id" => $item['challan_id'],
+                "batch" => $item['batch'],
             ));
             if ($returnable){
                 $this->items[$index]['sale_document_id'] = $returnable['sale_document_id'];
+                $this->items[$index]['expire_date'] = $returnable['expire_date'];
                 $this->sale_document_ids[] = $returnable['sale_document_id'];
                 if ($returnable['selected_unit_adjustable_quantity'] < $item['quantity'] ){
                     $debugger->add_message("Too more adjustment of ".$item['name']);
@@ -564,10 +568,12 @@ class SaleReturn
             $sale_return_item_instance->unit_id = $item['unit_id'];
             $sale_return_item_instance->line_total = $item['line_total'];
             $sale_return_item_instance->challan_id = $item['challan_id'];
+            $sale_return_item_instance->expire_date = $item['expire_date'];
+            $sale_return_item_instance->batch = $item['batch'];
             $sale_return_item_instance->create();
 
             /// return quantity increment in sale items,challan item
-            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['challan_id']);
+            $challan_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['batch'],$item['challan_id']);
             $sale_item_instance->item_return_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
         }
     }
@@ -634,7 +640,7 @@ class SaleReturn
             }
 
             /// stock item account entry
-            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate']);
+            $accounts_manager_instance->add_registry(9,$this->receiver_id,$item['branch_item_id'],$item['flat_quantity'],"Return item ".$description,join(',',$advance_sources),join(",",$sale_connector_ids),$item['rate'],0,"",$item['expire_date'],$item['batch']);
 
         }
 

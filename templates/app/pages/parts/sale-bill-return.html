@@ -112,9 +112,14 @@
                             {{#if software_info.item_additional_fields.model_number.document_view}}
                             <th>Model number</th>
                             {{/if}}
+
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Batch</th>
+                            {{/if}}
+
                             <th class="">Challan</th>
                             <th class="">Return Quantity</th>
                             <th class="">Rate</th>
@@ -143,6 +148,10 @@
                         {{#if ../software_info.item_additional_fields.code.document_view}}
                         <td>{{code}}</td>
                         {{/if}}
+                        {{#if ../software_info.item_additional_fields.batch.document_view}}
+                        <td>{{batch_name}}</td>
+                        {{/if}}
+
                         <td>{{challan_member_id}}</td>
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
@@ -497,34 +506,16 @@
                         <option value="">Unit</option>
                     </select>
                 </div>
+                {{#if software_info.item_additional_fields.batch.active}}
+                <div class="uk-width-medium-2-10 disabled">
+                    <label>Batch</label>
+                    <input type="text" class="md-input " name="batch_name[]" value=""/>
+                    <div>
+                        <input type="hidden" class="md-input document-service-batch" name="batch[]" />
+                    </div>
 
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Vat</label>
-                    <input type="text" class="md-input" name="vat[]" readonly>
                 </div>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="vat[]" readonly>
-                {{/ifCond}}
-
-                {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
-                <div class="uk-width-medium-2-10">
-                    <label>Total vat</label>
-                    <input type="text" class="md-input" name="total_vat[]" readonly/>
-                </div>
-                {{/ifCond}}
-                {{#ifCond software_info.invoice_bill_options.vat '==' 0}}
-                <input type="hidden" name="total_vat[]" readonly/>
-                {{/ifCond}}
-
-
-                <div class="uk-width-medium-2-10">
-                    <label>Total</label>
-                    <input type="text" class="md-input" name="total[]" readonly/>
-                </div>
+                {{/if}}
 
 
             </div>

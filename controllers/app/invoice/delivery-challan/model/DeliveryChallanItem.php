@@ -134,6 +134,7 @@ class DeliveryChallanItemReturnableView extends DeliveryChallanItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $adjustable_quantity = "invoice_delivery_challan_items.flat_quantity - invoice_delivery_challan_items.return_quantity as adjustable_quantity";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_challan_items.branch_item_id";

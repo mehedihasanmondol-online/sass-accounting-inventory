@@ -148,16 +148,26 @@ class DeliveryChallanItem
 
     public function get_returnable_items($receiver_id,$branch_item_ids,$document_ids=array()){
 
-        $exclude_document_ids = $_REQUEST['exclude_document_ids'] ?? '';
-        if (gettype($exclude_document_ids) != 'array'){
-            $exclude_document_ids = explode(",",$exclude_document_ids);
+        $excludes = array();
+
+        foreach (($_REQUEST['exclude_challan_id'] ?? array()) as $index => $challan_id ){
+            if ($challan_id){
+                $excludes[] = array(
+                    "challan_id" => $challan_id,
+                    "branch_item_inventory_type_id" => $_REQUEST['branch_item_inventory_type_id'][$index],
+                    "branch_item_size_id" => $_REQUEST['branch_item_size_id'][$index],
+                    "batch" => $_REQUEST['batch'][$index],
+                );
+            }
+
         }
 
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
         $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
-        
+
+
         $columns = $this->assistant->crud->columns_by_model(new App\DeliveryChallanItem\Model\DeliveryChallanItemReturnableView());
         $sql = " left join invoice_delivery_challans on invoice_delivery_challans.document_id = invoice_delivery_challan_items.document_id 
         left join documents as sale_document on sale_document.document_id = invoice_delivery_challans.document_id_of 
@@ -174,9 +184,9 @@ class DeliveryChallanItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = invoice_delivery_challan_items.batch 
         
-        
-        where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and 
+        where documents.receiver_id = :receiver_id  and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids)  and 
         documents.branch_id = :branch_id and documents.active != :delete 
         
         ";
@@ -185,9 +195,18 @@ class DeliveryChallanItem
             ":delete" => 2,
             ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
-        if ($exclude_document_ids){
-            $join_document_ids = $this->assistant->crud->sql_in_maker($exclude_document_ids);
-            $sql .= " and invoice_delivery_challan_items.document_id not in($join_document_ids) ";
+
+        if ($excludes){
+            foreach ($excludes as $exclude){
+                $line_strings = array();
+                $line_strings[] = " invoice_delivery_challan_items.document_id = '".$exclude['challan_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.branch_item_size_id = '".$exclude['branch_item_size_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.branch_item_inventory_type_id = '".$exclude['branch_item_inventory_type_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.batch = '".$exclude['batch']."' ";
+                $sql .= " and not (". join(" and ",$line_strings).") ";
+            }
+
+
         }
 
         if ($document_ids){
@@ -311,18 +330,20 @@ class DeliveryChallanItem
     }
 
 
-    public function item_return_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
+    public function item_return_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch,$document_id){
         return $this->assistant->crud->modifier("invoice_delivery_challan_items",
             "return_quantity = return_quantity + :flat_quantity 
             where document_id = :document_id
              and branch_item_id = :branch_item_id
              and branch_item_size_id = :branch_item_size_id
             and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and batch = :batch
              ",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,
             ":branch_item_size_id" => $branch_item_size_id,
             ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+            ":batch" => $batch,
             ":document_id" => $document_id
         ));
 

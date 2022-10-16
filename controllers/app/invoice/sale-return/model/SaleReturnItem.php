@@ -21,6 +21,8 @@ trait SaleReturnItemTrait{
     public $flat_quantity = "";
     public $rate = "";
     public $line_total = "";
+    public $expire_date = "";
+    public $batch = "";
 
 }
 
@@ -67,6 +69,7 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
     public $sale_document_id = "invoice_delivery_challans.document_id_of as sale_document_id";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_sale_return_items.branch_item_id";
@@ -79,6 +82,8 @@ class SaleReturnItemDocumentView extends SaleReturnItem {
         $this->line_total = "invoice_sale_return_items.line_total";
         $this->rate = "invoice_sale_return_items.rate";
         $this->challan_id = "invoice_sale_return_items.challan_id";
+        $this->expire_date = "invoice_sale_return_items.expire_date";
+        $this->batch = "invoice_sale_return_items.batch";
 
     }
 }
