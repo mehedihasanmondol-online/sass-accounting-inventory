@@ -3362,30 +3362,6 @@ altair_documents  = {
                             function all_deselect(){
                                 $(".details-view-line [type='checkbox']").iCheck('uncheck');
                             }
-                            if (item_additional_fields.batch.active){
-                                Models.custom_selectize(".batch-field",{
-                                    render: {
-                                        option: function(data, escape) {
-
-                                            let text_content_list = ["stock: "+data.stock];
-
-                                            return  '<div class="option">' +
-                                                '' + escape(data.label) +
-                                                '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
-                                                '</div>';
-                                        },
-                                        item: function(data, escape) {
-                                            let text_content_list = ["stock: "+data.stock];
-                                            return '<div class="item">' +
-                                                '' + escape(data.label) +
-                                                '<span class="uk-display-block item-brand-name">' + text_content_list.join(" - ") +
-                                                '</div>';
-                                        }
-                                    },
-                                });
-
-                            }
-
 
                             Models.tags_maker(".quantity-field",{
                                 placeholder:"Enter quantity",
@@ -3503,6 +3479,8 @@ altair_documents  = {
                                             possible = true;
                                         }
 
+
+
                                         if (possible){
                                             let logged_branch = Models.logged_branch($scope.root);
                                             if (logged_branch){
@@ -3521,13 +3499,16 @@ altair_documents  = {
 
                                             customization_checker();
 
+
                                         }
                                     });
                                     customization_checker();
 
                                 },
                                 onChange:function (values,instance) {
-                                    let branch_item_id = $(instance.$input).closest(".line-form").attr("data-item-id");
+                                    let form = $(instance.$input).closest(".line-form");
+                                    let branch_item_id = form.attr("data-item-id");
+                                    let sale_item_id = form.attr("data-id");
                                     let tag_maker = $(instance.$input).closest(".line-form .stock-out-row").find(".quantity-field");
 
                                     let logged_branch_id = Models.logged_branch_id($scope.root);
@@ -3535,7 +3516,7 @@ altair_documents  = {
 
                                         let document_data = $document_preview.data();
                                         let items = document_data.items;
-                                        let sale_item = Models.filter_in_array(items,{branch_item_id:branch_item_id});
+                                        let sale_item = Models.filter_in_array(items,{id:sale_item_id});
 
                                         let adjustable_quantity = (Number(sale_item.selected_unit_adjustable_quantity));
                                         tag_maker = tag_maker.get(0).selectize;
@@ -3543,6 +3524,7 @@ altair_documents  = {
                                         let instance_options = Models.get_list_from_selectize(instance);
                                         let net_adjustable_quantity = adjustable_quantity;
                                         $(tag_maker.$input).data("adjustable_quantity",adjustable_quantity);
+
 
                                         if (values){
                                             for (let value of values){
