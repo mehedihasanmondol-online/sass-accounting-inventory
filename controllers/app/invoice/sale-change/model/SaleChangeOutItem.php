@@ -26,6 +26,8 @@ trait SaleChangeOutItemTrait{
     public $flat_rate = "";
     public $line_total = "";
     public $line_purchase_price = "";
+    public $expire_date = "";
+    public $batch = "";
 
 }
 
@@ -71,6 +73,7 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
     public $challan_member_id = "challan_document.member_id as challan_member_id";
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->branch_item_id = "invoice_delivery_change_out_items.branch_item_id";
@@ -81,6 +84,8 @@ class SaleChangeOutItemDocumentView extends SaleChangeOutItem {
         $this->line_total = "invoice_delivery_change_out_items.line_total";
         $this->rate = "invoice_delivery_change_out_items.rate";
         $this->challan_id = "invoice_delivery_change_out_items.challan_id";
+        $this->expire_date = "invoice_delivery_change_out_items.expire_date";
+        $this->batch = "invoice_delivery_change_out_items.batch";
 
     }
 }

@@ -250,9 +250,18 @@ class DeliveryChallanItem
     }
     public function get_changeable_items($receiver_id,$branch_item_ids,$document_ids=array()){
 
-        $exclude_document_ids = $_REQUEST['exclude_document_ids'] ?? '';
-        if (gettype($exclude_document_ids) != 'array'){
-            $exclude_document_ids = explode(",",$exclude_document_ids);
+        $excludes = array();
+
+        foreach (($_REQUEST['exclude_challan_id'] ?? array()) as $index => $challan_id ){
+            if ($challan_id){
+                $excludes[] = array(
+                    "challan_id" => $challan_id,
+                    "branch_item_inventory_type_id" => $_REQUEST['branch_item_inventory_type_id'][$index],
+                    "branch_item_size_id" => $_REQUEST['branch_item_size_id'][$index],
+                    "batch" => $_REQUEST['batch'][$index],
+                );
+            }
+
         }
 
         if (gettype($branch_item_ids) != 'array'){
@@ -277,6 +286,8 @@ class DeliveryChallanItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = invoice_delivery_challan_items.batch 
+        
         where documents.receiver_id = :receiver_id and invoice_delivery_challan_items.branch_item_id in($join_branch_item_ids) and documents.branch_id = :branch_id 
         
         ";
@@ -284,9 +295,18 @@ class DeliveryChallanItem
             ":receiver_id" => $receiver_id,
             ":branch_id" => $this->assistant->client->logged_branch_id(),
         );
-        if ($exclude_document_ids){
-            $join_document_ids = $this->assistant->crud->sql_in_maker($exclude_document_ids);
-            $sql .= " and invoice_delivery_challan_items.document_id not in($join_document_ids) ";
+
+        if ($excludes){
+            foreach ($excludes as $exclude){
+                $line_strings = array();
+                $line_strings[] = " invoice_delivery_challan_items.document_id = '".$exclude['challan_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.branch_item_size_id = '".$exclude['branch_item_size_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.branch_item_inventory_type_id = '".$exclude['branch_item_inventory_type_id']."' ";
+                $line_strings[] = " invoice_delivery_challan_items.batch = '".$exclude['batch']."' ";
+                $sql .= " and not (". join(" and ",$line_strings).") ";
+            }
+
+
         }
 
         if ($document_ids){
