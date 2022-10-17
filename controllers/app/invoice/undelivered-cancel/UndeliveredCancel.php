@@ -31,6 +31,7 @@ class UndeliveredCancel
     public $item_ids = array();
     public $branch_item_ids = array();
     public $branch_items = array();
+    public $sale_item_ids = array();
 
     public $sale_document_info;
     public $settings;
@@ -235,8 +236,8 @@ class UndeliveredCancel
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
-            'branch_item_id' => 'array|required',
-            'branch_item_id.*' => 'required',
+            'id' => 'array|required',
+            'id.*' => 'required',
         ];
 
         $validation = $validation_instance->validate($rules,array(
@@ -253,14 +254,9 @@ class UndeliveredCancel
     }
 
     public function form_data_collection(){
-        $id_information_instance = new IdInformation();
         $this->sale_document_id = $_REQUEST['document_id'] ?? $this->sale_document_id;
         $this->note = $_REQUEST['note'] ?? $this->note;
-        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? $this->branch_item_ids;
 
-        foreach ($this->branch_item_ids as $branch_item_id){
-            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
-        }
 
         $this->document_id_of = $this->sale_document_id;
         $this->sale_document_info = new Document($this->assistant->crud->connection);
@@ -270,21 +266,33 @@ class UndeliveredCancel
         $this->sale_document_member_id = $this->sale_document_info->member_id;
         $this->sale_document_payment_status = $this->sale_document_info->payment_status;
 
+        $this->sale_item_ids = $_REQUEST['id'] ?? $this->sale_item_ids;
+
         return true;
     }
 
 
     public function form_data_item_collection(){
+        $id_information_instance = new IdInformation();
         $setting_instance = $this->settings;
         $array_instance = new ArrayAction();
         $undelivered_instance = new SaleUndelivered($this->assistant->crud->connection);
         $undelivered_items = $undelivered_instance->get_undelivered_sale_items($this->sale_document_id);
-        $quantities = $_REQUEST['quantity'] ?? array();
-        $remarks = $_REQUEST['remarks'] ?? array();
+
+        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? $this->branch_item_ids;
+
+        foreach ($this->sale_item_ids as $index => $id){
+            $branch_item_id = $_REQUEST[$id."_branch_item_id"];
+            $this->branch_item_ids[] = $branch_item_id;
+            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+        }
 
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
+
+        $item_unit_instance = new Unit($this->assistant->crud->connection);
+        $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
 
         $stock_type_instance = new ItemStockType();
 
@@ -308,19 +316,27 @@ class UndeliveredCancel
             "combined_stocks" => $combined_stocks,
         );
 
-        foreach ($this->branch_item_ids as $index => $branch_item_id){
-            $process = $_REQUEST["undelivered_select_".$branch_item_id] ?? false;
+        foreach ($this->sale_item_ids as $id_index => $sale_item_id){
+            $process = $_REQUEST["undelivered_select_".$sale_item_id] ?? false;
             $sale_item = $array_instance->query_in_array($undelivered_items,array(
-                "branch_item_id" => $branch_item_id
+                "id" => $sale_item_id
             ));
             if ($process and $sale_item){
-                $quantity = $quantities[$index] ?? 0;
-                $remark = $remarks[$index] ?? '';
+                $quantity = $_REQUEST[$sale_item_id."_quantity"] ?? 0;
+                $remark = $_REQUEST[$sale_item_id."_remarks"] ?? '';
+
+                $item_id = $id_information_instance->number_to_id($id_information_instance->id_info($sale_item['branch_item_id'],"option"));
+
+                $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
+                    "item_id" => $item_id
+                )),$sale_item['default_unit_id']);
+
                 $this->items[] = array(
-                    "branch_item_id" => $branch_item_id,
+                    "branch_item_id" => $sale_item['branch_item_id'],
                     "branch_item_size_id" => $sale_item['branch_item_size_id'],
                     "branch_item_inventory_type_id" => $sale_item['branch_item_inventory_type_id'],
                     "quantity" => $quantity,
+                    "flat_quantity" => $flat_quantity,
                     "rate" => $sale_item['rate'],
                     "name" => $sale_item['name'],
                     "size" => '',
@@ -373,11 +389,8 @@ class UndeliveredCancel
     }
 
     public function save_cancel_items(){
-        $array_instance = new ArrayAction();
         $number_instance = new NumberAction();
         $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
-        $unit_instance = new Unit($this->assistant->crud->connection);
-        $this->items_units = $unit_instance->get_multiple_item_units($this->item_ids);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
 
         foreach ($this->items as $index => $item){
@@ -387,20 +400,16 @@ class UndeliveredCancel
             $cancel_item_instance->branch_item_inventory_type_id = $item['branch_item_inventory_type_id'];
             $cancel_item_instance->combined_stock_id = $item['combined_stock_id'];
             $cancel_item_instance->quantity = $item['quantity'];
+            $cancel_item_instance->flat_quantity = $item['flat_quantity'];
             $cancel_item_instance->unit_id = $item['unit_id'];
             $cancel_item_instance->rate = $item['rate'];
             $cancel_item_instance->line_total = $item['line_total'];
             $cancel_item_instance->remarks = $item['remark'];
 
-            $cancel_item_instance->flat_quantity = $unit_instance->item_unit_quantity($cancel_item_instance->quantity,$item['unit_id'],"default",$array_instance->query_in_array($this->items_units,array(
-                "item_id" => $item['item_id']
-            ),true
-            ),$item['default_unit_id']);
-
             $cancel_item_instance->create();
 
             /// sale item canceled quantity update
-            $sale_item_instance->item_canceled_increment($number_instance->amount($cancel_item_instance->flat_quantity),$item['branch_item_id'],$this->sale_document_id);
+            $sale_item_instance->item_canceled_increment($number_instance->amount($cancel_item_instance->flat_quantity),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$this->sale_document_id);
 
         }
 
@@ -721,7 +730,7 @@ class UndeliveredCancel
         $sale_document_ids = array();
         foreach ($cancel_items as $item){
             $item['flat_quantity'] = $this->assistant->number->negative_number($item['flat_quantity']);
-            $sale_item_instance->item_canceled_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['sale_document_id']);
+            $sale_item_instance->item_canceled_increment($this->assistant->number->amount($item['flat_quantity']),$item['branch_item_id'],$item['branch_item_size_id'],$item['branch_item_inventory_type_id'],$item['sale_document_id']);
             $sale_document_ids[] = $item['sale_document_id'];
         }
 

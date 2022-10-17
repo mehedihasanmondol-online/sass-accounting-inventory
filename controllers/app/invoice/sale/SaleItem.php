@@ -405,16 +405,15 @@ class SaleItem
     }
 
     public function item_canceled_increment($flat_quantity,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$document_id){
-
         $this->update_properties($document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id);
         (new Sale($this->assistant->crud->connection))->update_cancel_amount($flat_quantity * $this->flat_rate,$document_id);
 
         return $this->assistant->crud->modifier("invoice_sale_items",
             "canceled_quantity = canceled_quantity + :flat_quantity 
             where document_id = :document_id 
-            and branch_item_id = :branch_item_id
-            and branch_item_size_id = :branch_item_size_id
-            and branch_item_inventory_type_id = :branch_item_inventory_type_id
+            and branch_item_id = :branch_item_id 
+            and branch_item_size_id = :branch_item_size_id 
+            and branch_item_inventory_type_id = :branch_item_inventory_type_id 
             ",array(
             ":flat_quantity" => $flat_quantity,
             ":branch_item_id" => $branch_item_id,

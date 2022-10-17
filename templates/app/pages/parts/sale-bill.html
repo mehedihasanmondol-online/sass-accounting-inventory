@@ -2342,10 +2342,12 @@
                         {{#if line_action}}
                         <tr class="uk-table-middle decision-row">
                             <td>
-                                <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
+                                <input type="hidden" name="id[]" value="{{id}}">
+                                <input type="hidden" name="{{id}}_branch_item_id" value="{{branch_item_id}}">
+
                                 <p class="uk-margin-remove">
-                                    <input type="checkbox" data-item-id="{{branch_item_id}}" name="undelivered_select_{{branch_item_id}}" id="item_{{branch_item_id}}" data-md-icheck />
-                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                    <input type="checkbox" data-item-id="{{branch_item_id}}" name="undelivered_select_{{id}}" id="item_{{id}}" data-md-icheck />
+                                    <label for="item_{{id}}" class="inline-label"></label>
                                 </p>
                             </td>
                             <td>
@@ -2376,19 +2378,19 @@
                                             <td class="">
                                                 <div class="uk-margin-top">
                                                     <label>Enter quantity</label>
-                                                    <input name="quantity[]" type="tel" class="md-input">
+                                                    <input name="{{id}}_quantity" type="tel" class="md-input">
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="uk-margin-top">
                                                     <label>Enter remarks</label>
-                                                    <input name="remarks[]" type="text" class="md-input">
+                                                    <input name="{{id}}_remarks" type="text" class="md-input">
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="uk-margin-top">
                                                     <label>Total</label>
-                                                    <input name="total" readonly type="text" class="md-input" >
+                                                    <input name="{{id}}_total" readonly type="text" class="md-input" >
                                                 </div>
                                             </td>
                                         </tr>

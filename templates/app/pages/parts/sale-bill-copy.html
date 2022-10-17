@@ -107,10 +107,6 @@
                     <span class="">
                         {{document_type_option_name}}
                     </span>
-                    <br>
-                    {{#ifCond authorized '==' 0}}
-                        Unauthorized
-                    {{/ifCond}}
 
                 </h3>
 
@@ -135,7 +131,14 @@
                 {{/if}}
 
                 {{#ifCond document_type '==' '2'}}
-                    {{#ifCond lc_number '!==' ''}}
+
+                    {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
+                    <div>
+                        <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch}}
+                    </div>
+                    {{/ifCond}}
+
+                {{#ifCond lc_number '!==' ''}}
                     <div>
                         <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
                     </div>
@@ -305,7 +308,15 @@
                                 <input class="md-input" name="issue_date" type="text" value="{{date_format_issue_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                             </div>
                         </div>
-                        <div class="uk-width-medium-4-10 "></div>
+                        <div class="uk-width-medium-4-10 ">
+                            {{#ifCond document_type '==' '1'}}
+                                {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
+                                <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                                <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+                                {{/ifCond}}
+                            {{/ifCond}}
+
+                        </div>
                         <div class="uk-width-medium-2-10 uk-text-right">
                             <p class="uk-margin-right">
                                 <label for="select_all" class="inline-label"></label>
@@ -338,15 +349,13 @@
                             <th>Sl</th>
                             <th>Item name</th>
 
+                            {{#if software_info.item_additional_fields.size.document_view}}
+                            <th>Size</th>
+                            {{/if}}
                             {{#if manufacture_switch}}
                             <th>Inventory type</th>
                             {{/if}}
 
-                            {{#each software_info.item_additional_fields}}
-                                {{#if software_info.item_additional_fields.size.document_view}}
-                                <th>Size</th>
-                                {{/if}}
-                            {{/each}}
 
 
                             {{#if software_info.item_additional_fields.brand.document_view}}
@@ -360,6 +369,13 @@
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
+
+                            {{#ifCond document_type '==' '2'}}
+                            {{#if software_info.item_additional_fields.expire.document_view}}
+                            <th>Expire</th>
+                            {{/if}}
+                            {{/ifCond}}
+
 
 
                             <th class="">Rate</th>
@@ -407,7 +423,7 @@
                             {{/if}}
 
 
-                            {{#if ../software_info.item_additional_fields.size.document_view}}
+                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                             <td>{{brand}} </td>
                             {{/if}}
                             {{#if ../software_info.item_additional_fields.model_number.document_view}}
@@ -416,6 +432,13 @@
                             {{#if ../software_info.item_additional_fields.code.document_view}}
                             <td>{{code}} </td>
                             {{/if}}
+
+                            {{#ifCond ../document_type '==' '2'}}
+                            {{#if ../software_info.item_additional_fields.expire.document_view}}
+                            <td>{{expire_date}} </td>
+                            {{/if}}
+                            {{/ifCond}}
+
 
 
                             <td>{{readable_number rate 1}} </td>
@@ -429,7 +452,11 @@
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '2'}}
-                            <td>{{quantity}} {{unit_name}}</td>
+                            <td>
+                                {{quantity}}
+                                {{#if ../software_info.item_additional_fields.size.active}} {{else}}{{unit_name}}{{/if}}</td>
+
+
                             {{/ifCond}}
 
                             {{#ifCond ../document_type '==' '1'}}
@@ -455,23 +482,24 @@
                         {{#if ../customization}}
                         <tr class="uk-table-middle details-view-line uk-hidden">
                             <td colspan="5" class="form-area">
-                                <div class="line-form" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
+                                <div class="line-form" data-id="{{id}}" data-item-id="{{branch_item_id}}"  data-item-size-id="{{branch_item_size_id}}" data-item-inventory-type-id="{{branch_item_inventory_type_id}}" >
+                                    <input type="hidden" name="{{id}}_branch_item_id" value="{{branch_item_id}}">
+                                    <input type="hidden" name="id[]" value="{{id}}">
+
                                     <table class="uk-table uk-margin-top uk-margin-bottom sub-table">
-                                        <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
                                         {{#ifCond adjustable_quantity '>' 0 }}
                                         <tr class="stock-out-row stock-adjust-view">
                                             <td data-uk-tooltip="" title="Center">
 
-                                                <select name="{{branch_item_id}}_stock_out_center[]" class="center-selectize" multiple>
+                                                <select name="{{id}}_stock_out_center[]" class="center-selectize" multiple>
                                                     <option value="">Branch</option>
                                                 </select>
                                             </td>
                                             <td class="quantity-selector-area" data-uk-tooltip="" title="Quantity">
-                                                <select name="{{branch_item_id}}_stock_out_quantity[]" class="quantity-field" multiple>
+                                                <select name="{{id}}_stock_out_quantity[]" class="quantity-field" multiple>
                                                     <option value="">Enter number</option>
                                                 </select>
                                             </td>
-
                                         </tr>
                                         <tr class="requisition-view">
                                             <td colspan="2">
@@ -496,14 +524,14 @@
                                                 <td class="quantity-selector-area">
                                                     <div class="uk-margin-top">
                                                         <label>Enter quantity (Max: {{selected_unit_returnable_quantity}})</label>
-                                                        <input name="{{branch_item_id}}_return_quantity" type="tel" class="md-input">
+                                                        <input name="{{id}}_return_quantity" type="tel" class="md-input">
                                                     </div>
 
                                                 </td>
                                                 <td>
                                                     <div class="uk-margin-top">
                                                         <label>Enter remarks</label>
-                                                        <input name="{{branch_item_id}}_remarks" type="text" class="md-input">
+                                                        <input name="{{id}}_remarks" type="text" class="md-input">
                                                     </div>
                                                 </td>
                                             </tr>
@@ -526,8 +554,8 @@
                             {{#if adjustable_quantity}}
                             <td class="uk-text-center stock-adjust-view">
                                 <p class="uk-margin-top-30">
-                                    <input type="checkbox" name="{{branch_item_id}}_stock_out_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                    <input type="checkbox" name="{{id}}_stock_out_select" id="item_{{id}}" data-md-icheck />
+                                    <label for="item_{{id}}" class="inline-label"></label>
                                 </p>
 
                             </td>
@@ -537,8 +565,8 @@
                                 {{#if line_action}}
                                 <td class="uk-text-center return-adjust-view">
                                     <p>
-                                        <input class="return-checkbox" type="checkbox" name="{{branch_item_id}}_return_select" id="item_{{branch_item_id}}" data-md-icheck />
-                                        <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                        <input class="return-checkbox" type="checkbox" name="{{id}}_return_select" id="item_{{id}}" data-md-icheck />
+                                        <label for="item_{{id}}" class="inline-label"></label>
                                     </p>
 
                                 </td>
@@ -1082,7 +1110,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                             <!--<th>Remarks</th>-->
                                         </tr>
@@ -1101,7 +1137,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
                                                 {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
@@ -1113,19 +1157,27 @@
                                         {{/each}}
                                         {{/ifCond}}
 
-                                        {{#ifCond document_type '==' 'bill'}}
+                                        {{#ifCond document_type '==' '2'}}
                                         {{#each return_items}}
                                         <tr>
                                             <td>{{time}}</td>
-                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/bill_return/{{document_id}}">{{member_id}}</a></td>
-                                            <td>{{item_name}}</td>
+                                            <td><a target="_blank" data-uk-tooltip="" title="{{creator_name}}" href="bill/return/{{document_id}}">{{member_id}}</a></td>
+                                            <td>{{name}}</td>
                                             {{#if ../software_info.item_additional_fields.size.document_view}}
                                             <td>{{size}}</td>
                                             {{/if}}
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
-                                            <td>{{brand_name}}</td>
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
+                                            <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
                                                 {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
@@ -1155,7 +1207,15 @@
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1173,7 +1233,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
                                                 {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
@@ -1202,7 +1270,15 @@
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1220,7 +1296,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
                                                 {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
@@ -1250,7 +1334,15 @@
                                                 {{#if manufacture_switch}}
                                                 <th>Inventory type</th>
                                                 {{/if}}
+                                                {{#if software_info.item_additional_fields.brand.document_view}}
                                                 <th>Brand</th>
+                                                {{/if}}
+                                                {{#if software_info.item_additional_fields.model_number.document_view}}
+                                                <th>Model number</th>
+                                                {{/if}}
+                                                {{#if software_info.item_additional_fields.code.document_view}}
+                                                <th>Code</th>
+                                                {{/if}}
                                                 <th>QTY+Bonus</th>
                                             </tr>
 
@@ -1269,7 +1361,15 @@
                                                 {{#if ../manufacture_switch}}
                                                 <td>{{inventory_type}} </td>
                                                 {{/if}}
+                                                {{#if ../software_info.item_additional_fields.brand.document_view}}
                                                 <td>{{brand}}</td>
+                                                {{/if}}
+                                                {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                                <td>{{model_number}}</td>
+                                                {{/if}}
+                                                {{#if ../software_info.item_additional_fields.code.document_view}}
+                                                <td>{{code}}</td>
+                                                {{/if}}
                                                 <td>{{selected_unit_undelivered_quantity}} {{#ifCond selected_unit_undelivered_bonus_quantity '>' '0'}} + {{selected_unit_undelivered_bonus_quantity}} {{/ifCond}}
                                                     {{#if ../software_info.item_additional_fields.size.active}}
                                                     {{else}}
@@ -1301,7 +1401,15 @@
                                             {{#if manufacture_switch}}
                                             <th>Inventory type</th>
                                             {{/if}}
+                                            {{#if software_info.item_additional_fields.brand.document_view}}
                                             <th>Brand</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.model_number.document_view}}
+                                            <th>Model number</th>
+                                            {{/if}}
+                                            {{#if software_info.item_additional_fields.code.document_view}}
+                                            <th>Code</th>
+                                            {{/if}}
                                             <th>Qnt</th>
                                         </tr>
 
@@ -1319,7 +1427,15 @@
                                             {{#if ../manufacture_switch}}
                                             <td>{{inventory_type}} </td>
                                             {{/if}}
+                                            {{#if ../software_info.item_additional_fields.brand.document_view}}
                                             <td>{{brand}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.model_number.document_view}}
+                                            <td>{{model_number}}</td>
+                                            {{/if}}
+                                            {{#if ../software_info.item_additional_fields.code.document_view}}
+                                            <td>{{code}}</td>
+                                            {{/if}}
                                             <td>{{quantity}}
                                                 {{#if ../software_info.item_additional_fields.size.active}}
                                                 {{else}}
@@ -1989,6 +2105,16 @@
                     <input type="text" class="md-input" name="total[]" readonly/>
                 </div>
 
+                {{#ifCond document_type_option '===' 'purchase'}}
+                    {{#if software_info.item_additional_fields.expire.active}}
+                    <div class="uk-width-medium-2-10 old-item-field">
+                        <label>Expire date</label>
+                        <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>
+                    </div>
+                    {{/if}}
+                {{/ifCond}}
+
+
 
                 <!----- new item fields --->
                 <div class="uk-width-medium-2-10 new-item-field">
@@ -2216,10 +2342,10 @@
                         {{#if line_action}}
                         <tr class="uk-table-middle decision-row">
                             <td>
-                                <input type="hidden" name="branch_item_id[]" value="{{branch_item_id}}">
+                                <input type="hidden" name="id[]" value="{{id}}">
                                 <p class="uk-margin-remove">
-                                    <input type="checkbox" data-item-id="{{branch_item_id}}" name="undelivered_select_{{branch_item_id}}" id="item_{{branch_item_id}}" data-md-icheck />
-                                    <label for="item_{{branch_item_id}}" class="inline-label"></label>
+                                    <input type="checkbox" data-item-id="{{branch_item_id}}" name="undelivered_select_{{id}}" id="item_{{id}}" data-md-icheck />
+                                    <label for="item_{{id}}" class="inline-label"></label>
                                 </p>
                             </td>
                             <td>
