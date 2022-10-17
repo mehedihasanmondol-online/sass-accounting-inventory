@@ -240,12 +240,15 @@ class Receive
         $units = $unit_instance->get_multiple_item_units($item_ids);
 
         $this->branch_item_ids = $_REQUEST['branch_item_id'];
+        $receive_ids = $_REQUEST['id'];
 
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
+        foreach ($receive_ids as $index => $receive_id){
             $current_item = array(
-                "branch_item_id" => $branch_item_id,
-                "branch_item_size_id" => $_REQUEST['branch_item_size_id'][$index],
-                "branch_item_inventory_type_id" => $_REQUEST['branch_item_inventory_type_id'][$index],
+                "branch_item_id" => '',
+                "branch_item_size_id" => '',
+                "branch_item_inventory_type_id" => '',
+                "batch" => '',
+                "expire_date" => '',
                 "quantity" => $_REQUEST['quantity'][$index],
 
                 "combined_stock_id" => '',
@@ -254,15 +257,16 @@ class Receive
                 "transfer_branch_item_size_id" => '',
                 "transfer_branch_item_inventory_type_id" => '',
                 "transfer_combined_stock_id" => '',
+                "transfer_batch" => '',
+                "transfer_expire_date" => '',
             );
 
 
 
             $receive_item = $array_instance->query_in_array($receive_items,array(
-                "branch_item_id" => $current_item['branch_item_id'],
-                "branch_item_size_id" => $current_item['branch_item_size_id'],
-                "branch_item_inventory_type_id" => $current_item['branch_item_inventory_type_id'],
+                "id" => $receive_id,
             ));
+
 
             if ($receive_item){
 
@@ -272,7 +276,14 @@ class Receive
                 $current_item['transfer_branch_item_size_id'] = $receive_item['transfer_branch_item_size_id'];
                 $current_item['transfer_branch_item_inventory_type_id'] = $receive_item['transfer_branch_item_inventory_type_id'];
                 $current_item['transfer_combined_stock_id'] = $receive_item['transfer_combined_stock_id'];
+                $current_item['transfer_batch'] = $receive_item['transfer_batch'];
+                $current_item['transfer_expire_date'] = $receive_item['transfer_expire_date'];
 
+                $current_item['branch_item_id'] = $receive_item['branch_item_id'];
+                $current_item['branch_item_size_id'] = $receive_item['branch_item_size_id'];
+                $current_item['branch_item_inventory_type_id'] = $receive_item['branch_item_inventory_type_id'];
+                $current_item['batch'] = $receive_item['batch'];
+                $current_item['expire_date'] = $receive_item['expire_date'];
                 $current_item['unit_id'] = $receive_item['unit_id'];
                 $current_item['rate'] = $receive_item['rate'];
                 $current_item['name'] = $receive_item['name'];
@@ -362,12 +373,14 @@ class Receive
                 ,$item['branch_item_id']
                 ,$item['branch_item_size_id']
                 ,$item['branch_item_inventory_type_id']
+                ,$item['batch']
             );
 
             $transfer_item_instance->update_delivered_quantity($item['flat_quantity'],$this->transfer_document_id
                 ,$item['transfer_branch_item_id']
                 ,$item['transfer_branch_item_size_id']
                 ,$item['transfer_branch_item_inventory_type_id']
+                ,$item['transfer_batch']
             );
 
         }
@@ -461,7 +474,7 @@ class Receive
                     $description .= " - ".$item['inventory_type'];
                 }
 
-                $accounts_manager_instance->add_registry(36,'',$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_flat_quantity']),"Transfer damage item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+                $accounts_manager_instance->add_registry(36,'',$item['transfer_branch_item_id'],$this->assistant->number->negative_number($item['damage_flat_quantity']),"Transfer damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['transfer_expire_date'],$item['transfer_batch']);
 
             }
 
@@ -492,7 +505,7 @@ class Receive
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry(40,'',$item['branch_item_id'],$item['flat_quantity'],"Receive item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch']);
         }
 
         return $accounts_manager_instance->execute();

@@ -436,6 +436,8 @@ class Transfer
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
+                "expire_date" => '',
+                "batch" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
@@ -498,6 +500,46 @@ class Transfer
 
         }
 
+        if ($setting_instance->item_additional_fields['batch']['active']) {
+            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->items,$this->assistant->client->logged_branch_id());
+
+            $batch_wise_items = array();
+
+            foreach ($this->items as $delivery_item){
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['combined_stock_id'];
+                }
+                elseif ($setting_instance->item_additional_fields['size']['active']){
+                    $additional_stock_id = $delivery_item['branch_item_size_id'];
+
+                }
+                elseif ($setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
+
+                }
+
+                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                    "branch_item_id" => $delivery_item['branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                ));
+
+
+                foreach ($stock_adjustment['adjustment_items'] as $item){
+                    $batch_wise_items[] = array_merge($delivery_item,array(
+                        "quantity" =>$unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($this->item_units,array(
+                            "item_id" => $delivery_item['item_id'],
+                        )),$delivery_item['default_unit_id']),
+                        "flat_quantity" => $item['amount'],
+                        "batch" => $item['batch'],
+                        "expire_date" => $item['expire_date'],
+                    ));
+                }
+            }
+
+            $this->items = $batch_wise_items;
+        }
+
 
 
 
@@ -511,6 +553,8 @@ class Transfer
             $item['transfer_branch_item_size_id'] = $item['branch_item_size_id'];
             $item['transfer_branch_item_inventory_type_id'] = $item['branch_item_inventory_type_id'];
             $item['transfer_combined_stock_id'] = $item['combined_stock_id'];
+            $item['transfer_batch'] = $item['batch'];
+            $item['transfer_expire_date'] = $item['expire_date'];
             $receive_branch_item = $array_instance->query_in_array($branch_items_of_receive_branch,array(
                 "item_id" => $item['item_id'],
             ));
@@ -730,7 +774,7 @@ class Transfer
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(36,'',$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry(36,'',$item['branch_item_id'],$item['flat_quantity'],"Transfer item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,'',$item['expire_date'],$item['batch']);
 
         }
 
@@ -751,6 +795,8 @@ class Transfer
             $transfer_item_instance->line_total = $item['line_total'];
             $transfer_item_instance->grand_line_total = $item['grand_total'];
             $transfer_item_instance->unit_id = $item['unit_id'];
+            $transfer_item_instance->batch = $item['batch'];
+            $transfer_item_instance->expire_date = $item['expire_date'];
 
             $transfer_item_instance->create();
         }
@@ -770,6 +816,8 @@ class Transfer
             $receive_item_instance->transfer_branch_item_size_id = $item['transfer_branch_item_size_id'];
             $receive_item_instance->transfer_branch_item_inventory_type_id = $item['transfer_branch_item_inventory_type_id'];
             $receive_item_instance->transfer_combined_stock_id = $item['transfer_combined_stock_id'];
+            $receive_item_instance->transfer_expire_date = $item['transfer_expire_date'];
+            $receive_item_instance->transfer_batch = $item['transfer_batch'];
 
             $receive_item_instance->quantity = $item['quantity'];
             $receive_item_instance->flat_quantity = $item['flat_quantity'];
@@ -777,6 +825,8 @@ class Transfer
             $receive_item_instance->line_total = $item['line_total'];
             $receive_item_instance->grand_line_total = $item['grand_total'];
             $receive_item_instance->unit_id = $item['unit_id'];
+            $receive_item_instance->batch = $item['batch'];
+            $receive_item_instance->expire_date = $item['expire_date'];
 
             $receive_item_instance->create();
         }

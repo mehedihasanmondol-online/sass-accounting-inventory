@@ -22,6 +22,8 @@ trait TransferItemTrait{
     public $line_total = "";
     public $grand_line_total = "";
     public $delivered_quantity = "";
+    public $expire_date = "";
+    public $batch = "";
 }
 
 class TransferItem
@@ -66,9 +68,11 @@ class TransferItemDocumentView extends TransferItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->unit_id = "bill_transfer_items.unit_id";
+        $this->id = "bill_transfer_items.id";
         $this->document_id = "bill_transfer_items.document_id";
         $this->quantity = "bill_transfer_items.quantity";
         $this->branch_item_id = "bill_transfer_items.branch_item_id";
@@ -77,6 +81,8 @@ class TransferItemDocumentView extends TransferItem {
         $this->line_total = "bill_transfer_items.line_total";
         $this->grand_line_total = "bill_transfer_items.grand_line_total";
         $this->delivered_quantity = "bill_transfer_items.delivered_quantity";
+        $this->expire_date = "bill_transfer_items.expire_date";
+        $this->batch = "bill_transfer_items.batch";
     }
 }
 

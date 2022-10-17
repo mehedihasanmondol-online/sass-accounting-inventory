@@ -43,6 +43,8 @@ class TransferItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = bill_transfer_items.batch 
+        
         left join documents on documents.document_id = bill_transfer_items.document_id 
         where bill_transfer_items.document_id = :document_id";
         $data = array(
@@ -77,13 +79,14 @@ class TransferItem
 
     }
 
-    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id){
+    public function update_delivered_quantity($quantity,$document_id,$branch_item_id,$branch_item_size_id,$branch_item_inventory_type_id,$batch){
 
         return $this->assistant->crud->modifier("bill_transfer_items","where 
         document_id = :document_id 
          and branch_item_id = :branch_item_id 
          and branch_item_size_id = :branch_item_size_id 
          and branch_item_inventory_type_id = :branch_item_inventory_type_id 
+         and batch = :batch 
          ",array(
             "updates" => array(
                 "delivered_quantity" => $quantity
@@ -93,6 +96,7 @@ class TransferItem
                 ":branch_item_id" => $branch_item_id,
                 ":branch_item_size_id" => $branch_item_size_id,
                 ":branch_item_inventory_type_id" => $branch_item_inventory_type_id,
+                ":batch" => $batch,
             )
 
         ));

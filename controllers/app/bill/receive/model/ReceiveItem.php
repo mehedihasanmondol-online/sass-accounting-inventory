@@ -21,11 +21,15 @@ trait ReceiveItemTrait{
     public $delivered_quantity = "";
     public $rate = "";
     public $line_total = "";
+    public $batch = "";
+    public $expire_date = "";
     public $grand_line_total = "";
     public $transfer_branch_item_id = "";
     public $transfer_branch_item_size_id = "";
     public $transfer_branch_item_inventory_type_id = "";
     public $transfer_combined_stock_id = "";
+    public $transfer_batch = "";
+    public $transfer_expire_date = "";
 }
 
 class ReceiveItem
@@ -69,8 +73,10 @@ class ReceiveItemDocumentView extends ReceiveItem {
     public $size = "size_tag.tag as size";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $document_member_id = "documents.member_id as document_member_id";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
+        $this->id = "bill_receive_items.id";
         $this->unit_id = "bill_receive_items.unit_id";
         $this->document_id = "bill_receive_items.document_id";
         $this->quantity = "bill_receive_items.quantity";
@@ -87,6 +93,10 @@ class ReceiveItemDocumentView extends ReceiveItem {
         $this->transfer_branch_item_inventory_type_id = "bill_receive_items.transfer_branch_item_inventory_type_id";
         $this->transfer_combined_stock_id = "bill_receive_items.transfer_combined_stock_id";
         $this->delivered_quantity = "bill_receive_items.delivered_quantity";
+        $this->expire_date = "bill_receive_items.expire_date";
+        $this->batch = "bill_receive_items.batch";
+        $this->transfer_batch = "bill_receive_items.transfer_batch";
+        $this->transfer_expire_date = "bill_receive_items.transfer_expire_date";
     }
 }
 
