@@ -39,6 +39,7 @@ class PurchaseDraftItemView extends PurchaseDraftItem {
         $this->grand_line_total = "bill_draft_purchase_items.grand_line_total";
     }
 }
+
 class PurchaseDraftCopyItemView extends PurchaseDraftItem {
     public function __construct()
     {
@@ -50,6 +51,8 @@ class PurchaseDraftCopyItemView extends PurchaseDraftItem {
         $this->quantity = "bill_draft_purchase_items.quantity";
         $this->rate = "bill_draft_purchase_items.rate";
         $this->vat_type = "bill_draft_purchase_items.vat_type";
+        $this->batch = "bill_draft_purchase_items.batch";
+        $this->expire_date = "bill_draft_purchase_items.expire_date";
     }
 }
 

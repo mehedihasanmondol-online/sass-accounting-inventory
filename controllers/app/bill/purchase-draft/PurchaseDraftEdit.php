@@ -14,6 +14,7 @@ class PurchaseDraftEdit
     use \App\Purchase\Model\PurchaseTrait;
     use SupportImageActionTrait;
     use ActivityActionTrait;
+    use DocumentDuplicateItemRemover;
 
     public $document_type_option_id = 6;
     public $document_type_id = 2;
@@ -102,40 +103,6 @@ class PurchaseDraftEdit
         return $debugger_instance;
     }
 
-    public function duplication_remove_of_request_items(){
-        $array_instance = new ArrayAction();
-
-        /// item duplication কত বার হয়েছে তা বের করে নিয়ে duplication item সবগুলির  quantity যোগ করে unique item এর  quantity update করে দিতে হবে।
-
-        $merge_data = array();
-        foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
-            $quantity = $_REQUEST['quantity'][$index];
-            if (isset($merge_data[$branch_item_id])){
-                $merge_data[$branch_item_id]['quantity'] += $quantity;
-                $merge_data[$branch_item_id]['time_of_item'] += 1;
-            }
-            else{
-                $merge_data[$branch_item_id] = array(
-                    "quantity" => $quantity,
-                    "time_of_item" => 1
-                );
-            }
-        }
-
-        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
-
-        foreach ($merge_data as $branch_item_id => $item){
-            if ($item['time_of_item'] > 1){
-                $index_of_item = $array_instance->index_number_in_list($_REQUEST['branch_item_id'],$branch_item_id);
-                if (strlen($index_of_item)){
-                    $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
-                }
-            }
-        }
-
-        return true;
-    }
-
     public function form_item_data_collection(){
         $id_information_instance = new IdInformation();
         $array_instance = new ArrayAction();
@@ -149,6 +116,7 @@ class PurchaseDraftEdit
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $expire_dates = $_REQUEST['expire_date'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -169,6 +137,7 @@ class PurchaseDraftEdit
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
                 "combined_stock_id" => $item_inventory_types[$index] ?? '',
+                "expire_date" => $expire_dates[$index] ?? '',
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -338,6 +307,8 @@ class PurchaseDraftEdit
             $Purchase_draft_item_instance->unit_id = $item['unit_id'];
             $Purchase_draft_item_instance->document_id = $this->document_id;
             $Purchase_draft_item_instance->vat_type = 'flat';
+            $Purchase_draft_item_instance->expire_date = $item['expire_date'];
+            $Purchase_draft_item_instance->batch = $this->batch;
 
             $Purchase_draft_item_instance->create();
         }

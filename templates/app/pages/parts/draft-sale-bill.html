@@ -902,6 +902,15 @@
                                         <input type="text" class="md-input" name="total[]" readonly/>
                                     </div>
 
+                                    {{#ifCond ../document_type '===' '2'}}
+                                    {{#if ../software_info.item_additional_fields.batch.active}}
+                                    <div class="uk-width-medium-2-10 old-item-field">
+                                        <label>Expire date</label>
+                                        <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}" value="{{expire_date}}"/>
+                                    </div>
+                                    {{/if}}
+                                    {{/ifCond}}
+
 
 
 

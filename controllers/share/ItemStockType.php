@@ -40,7 +40,6 @@ class ItemStockType
             $setting_instance = new Setting();
         }
 
-        $message = "Stock out of ".$stock_item['name'];
         $out_warning = 0;
 
         $data = array(
@@ -130,7 +129,7 @@ class ItemStockType
         }
 
         if ($out_warning and $stock_out_warning){
-            throw new Exception($message);
+            throw new Exception("Stock out of ".$data['name']);
         }
 
         return $data;

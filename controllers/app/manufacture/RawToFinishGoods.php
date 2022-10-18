@@ -459,7 +459,7 @@ class RawToFinishGoods
             $this->new_items[$index]['flat_quantity'] = $flat_quantity;
             $this->new_items[$index]['flat_rate'] = $flat_rate;
             $this->new_items[$index]["expire_date"] =
-                (($stock_item['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['expire']['active'])
+                (($stock_item['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['batch']['active'])
                     ? ($_REQUEST['expire_date'][$index] ? $_REQUEST['expire_date'][$index] :  $this->assistant->time->next_time($stock_item['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp()))
                     : "0000-00-00";
 

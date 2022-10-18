@@ -68,6 +68,8 @@ class PurchaseItemCopyView extends PurchaseItem {
         $this->combined_stock_id = "bill_purchase_items.combined_stock_id";
         $this->rate = "bill_purchase_items.rate";
         $this->vat_type = "bill_purchase_items.vat_type";
+        $this->expire_date = "bill_purchase_items.expire_date";
+        $this->batch = "bill_purchase_items.batch";
     }
 }
 class PurchaseItemDocumentView extends PurchaseItem {

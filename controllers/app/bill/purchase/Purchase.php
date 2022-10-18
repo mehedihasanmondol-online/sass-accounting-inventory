@@ -106,6 +106,7 @@ class Purchase
         $sql = " left join documents on documents.document_id = bill_purchases.document_id 
         left join item_batches on item_batches.id = bill_purchases.batch 
         left join checked_documents on checked_documents.document_id = bill_purchases.document_id 
+       
         where bill_purchases.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

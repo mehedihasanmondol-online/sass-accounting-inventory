@@ -105,6 +105,7 @@ class PurchaseDocumentView extends PurchaseView {
 
     public $branch_id = "documents.branch_id";
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";
+    public $batch_name = "item_batches.batch as batch_name";
 
 
     public function __construct()

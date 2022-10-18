@@ -173,6 +173,7 @@ class PurchaseDraft extends Purchase
             $draft_item_instance->document_id = $this->document_id;
             $draft_item_instance->vat_type = 'flat';
             $draft_item_instance->vat = $item['vat'];
+            $draft_item_instance->expire_date = $item['expire_date'];
 
             $draft_item_instance->create();
         }
@@ -211,6 +212,10 @@ class PurchaseDraft extends Purchase
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
+
+                if ($this->settings->item_additional_fields['batch']['active']){
+                    $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+                }
 
                 /// save invoice draft information
                 $this->create();

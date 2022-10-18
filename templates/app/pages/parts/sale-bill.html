@@ -130,15 +130,15 @@
                 </div>
                 {{/if}}
 
-                {{#ifCond document_type '==' '2'}}
+                {{#ifCond document_type '==' 2}}
 
                     {{#ifCond software_info.item_additional_fields.batch.document_view '==' 1}}
                     <div>
-                        <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch}}
+                        <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch_name}}
                     </div>
                     {{/ifCond}}
 
-                {{#ifCond lc_number '!==' ''}}
+                    {{#ifCond lc_number '!==' ''}}
                     <div>
                         <span class="uk-text-muted  uk-text-bold">LC number:</span> {{lc_number}}
                     </div>
