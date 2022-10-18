@@ -558,7 +558,7 @@ class Purchase
                 "combined_stock_id" => '',
                 "promotion_status" => $filter['promotion_status'],
                 "expire_date" =>
-                    (($filter['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['expire']['active'])
+                    (($filter['expire_day'] or $_REQUEST['expire_date'][$index]) and $this->settings->item_additional_fields['batch']['active'])
                         ? ($_REQUEST['expire_date'][$index] ? $_REQUEST['expire_date'][$index] :  $this->assistant->time->next_time($filter['expire_day'],0,0,"Y-m-d",$this->assistant->time->current_time_stamp()))
                         : "0000-00-00",
 
@@ -856,7 +856,10 @@ class Purchase
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->assistant->client->logged_branch_id(),$this->receiver_id);
                 $this->document_id = $document_info->document_id;
 
-                $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+                if ($this->settings->item_additional_fields['batch']['active']){
+                    $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+
+                }
 
                 /// save bill purchase information
                 $this->create();

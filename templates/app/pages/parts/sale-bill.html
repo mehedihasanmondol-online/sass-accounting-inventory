@@ -310,7 +310,7 @@
                         </div>
                         <div class="uk-width-medium-4-10 ">
                             {{#ifCond document_type '==' '1'}}
-                                {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
+                                {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
                                 <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
                                 <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
                                 {{/ifCond}}
@@ -371,7 +371,7 @@
                             {{/if}}
 
                             {{#ifCond document_type '==' '2'}}
-                            {{#if software_info.item_additional_fields.expire.document_view}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
                             <th>Expire</th>
                             {{/if}}
                             {{/ifCond}}
@@ -434,7 +434,7 @@
                             {{/if}}
 
                             {{#ifCond ../document_type '==' '2'}}
-                            {{#if ../software_info.item_additional_fields.expire.document_view}}
+                            {{#if ../software_info.item_additional_fields.batch.document_view}}
                             <td>{{expire_date}} </td>
                             {{/if}}
                             {{/ifCond}}
@@ -2106,7 +2106,7 @@
                 </div>
 
                 {{#ifCond document_type_option '===' 'purchase'}}
-                    {{#if software_info.item_additional_fields.expire.active}}
+                    {{#if software_info.item_additional_fields.batch.active}}
                     <div class="uk-width-medium-2-10 old-item-field">
                         <label>Expire date</label>
                         <input type="text" class="md-input" name="expire_date[]" data-uk-datepicker="{format:'YYYY-MM-DD'}"/>

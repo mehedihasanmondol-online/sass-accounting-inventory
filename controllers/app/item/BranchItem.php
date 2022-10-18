@@ -1056,7 +1056,10 @@ class BranchItem
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,'');
                 $this->document_id = $document_info->document_id;
 
-                $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+                if ($this->settings->item_additional_fields['batch']['active']){
+                    $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+
+                }
 
 
                 $accounts = $this->generate_financial_accounts();

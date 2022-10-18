@@ -361,7 +361,7 @@ class AccountsManager
 
 
                 foreach ($items as $dc_item){
-                    if ($this->settings->item_additional_fields['expire']['active'] and isset($_REQUEST['expire_date_validation'])){
+                    if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
                         if ($dc_item['expire_date'] < $current_date){
                             $error_message = "";
                             $branch_item_instance->update_properties_by_branch_item_id($dc_item['branch_item_id']);

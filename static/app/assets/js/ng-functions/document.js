@@ -1363,7 +1363,7 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     commission_input.val(commission);
     vat_input.val(vat);
 
-    if ($scope.item_additional_fields.expire.active && $scope.document_sub_type === 'purchase'){
+    if ($scope.item_additional_fields.batch.active && $scope.document_sub_type === 'purchase'){
         if (Number(data.expire_day)){
             $(service).find("[name='expire_date[]']").val(moment().add(data.expire_day, 'days').format("YYYY-MM-DD"));
 

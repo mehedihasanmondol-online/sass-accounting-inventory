@@ -241,9 +241,173 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     $scope.table_columns_format.splice(index_number,1);
                                 }
                             }
+                            if (!item_additional_fields.code.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','code');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            
 
 
 
+
+
+
+                        }
+                        else if (page_name === "branch-items"){
+                            $scope.query_data = {
+                                add_to_branch:true
+                            };
+                            $scope.page_title = "Branch item enrolement items";
+                            $scope.collection_name = "items";
+                            $scope.columnDefs = [
+                                {
+                                    targets:-1,
+                                    render:function (data) {
+                                        let html = $(".item-add-action-template").html();
+                                        html = Models.compiler(html,data);
+                                        return html;
+                                    },
+                                    orderable:false
+                                },
+
+                                {
+                                    targets:0,
+                                    render:function (data,type,row) {
+                                        let html = $(".item-view-link").html();
+                                        html = Models.compiler(html,row);
+                                        return html;
+                                    },
+                                },
+                                {
+                                    targets:1,
+                                    render:function (data,type,row) {
+                                        if (row.stock){
+                                            return "Added";
+                                        }
+
+                                    },
+                                    orderable:false
+                                },
+
+
+                            ];
+                            $scope.table_columns_format = [
+                                {
+                                    label:"name",
+                                    name:"Item name"
+                                },
+                                {
+                                    label:null,
+                                    name:""
+                                },
+                                {
+                                    label:"model_number",
+                                    name:"Model number"
+                                },
+                                {
+                                    label:"code",
+                                    name:"Code"
+                                },
+
+                                {
+                                    label:"size",
+                                    name:"Size"
+                                },
+                                {
+                                    label:"brand",
+                                    name:"Brand"
+                                },
+                                {
+                                    label:"group_name",
+                                    name:"Group"
+                                },
+                                {
+                                    label:"category",
+                                    name:"Category"
+                                },
+                                {
+                                    label:"rack",
+                                    name:"Rack"
+                                },
+
+                                {
+                                    label:"parts_number",
+                                    name:"Parts No"
+                                },
+
+                                {
+                                    label:"style",
+                                    name:"Style"
+                                },
+
+                                {
+                                    label:null,
+                                    name:"Status"
+                                },
+
+
+
+                            ];
+
+                            let item_additional_fields = Models.software_setting_by_key("item_additional_fields",$rootScope);
+                            if (!item_additional_fields.model_number.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','model_number');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.code.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','code');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.style.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','style');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
+                            if (!item_additional_fields.rack.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','rack');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.parts_number.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','parts_number');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+
+                            if (!item_additional_fields.size.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','size');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.group.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','group_name');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.brand.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','brand');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
+                            if (!item_additional_fields.category.active){
+                                let index_number = Models.index_number($scope.table_columns_format,'label','category');
+                                if (index_number !== -1){
+                                    $scope.table_columns_format.splice(index_number,1);
+                                }
+                            }
 
 
 
@@ -901,70 +1065,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             ];
                         }
-                        else if (page_name === "branch-items"){
-                            $scope.query_data = {
-                                add_to_branch:true
-                            };
-                            $scope.page_title = "Branch item enrolement items";
-                            $scope.collection_name = "items";
-                            $scope.columnDefs = [
-                                {
-                                    targets:-1,
-                                    render:function (data) {
-                                        let html = $(".item-add-action-template").html();
-                                        html = Models.compiler(html,data);
-                                        return html;
-                                    },
-                                    orderable:false
-                                },
 
-                                {
-                                    targets:0,
-                                    render:function (data,type,row) {
-                                        let html = $(".item-view-link").html();
-                                        html = Models.compiler(html,row);
-                                        return html;
-                                    },
-                                },
-                                {
-                                    targets:3,
-                                    render:function (data,type,row) {
-                                        if (row.stock){
-                                            return "Added";
-                                        }
-
-                                    },
-                                    orderable:false
-                                },
-
-
-                            ];
-                            $scope.table_columns_format = [
-                                {
-                                    label:"name",
-                                    name:"Item name"
-                                },
-                                {
-                                    label:"brand",
-                                    name:"Brand"
-                                },
-                                {
-                                    label:"model_number",
-                                    name:"Model number"
-                                },
-
-                                {
-                                    label:null,
-                                    name:"Status"
-                                },
-
-                                {
-                                    label:null,
-                                    name:""
-                                },
-
-                            ];
-                        }
 
                         else if (page_name === "branch-bank-cashes"){
                             $scope.query_data = {
