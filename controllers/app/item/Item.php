@@ -1250,11 +1250,11 @@ class Item
     public function save_stock_alert(){
         $stock_alert_instance =  new StockAlert($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
-        $branch_items = $branch_item_instance->get_branch_items_multiple_branch($this->item_id,$_REQUEST['branch_id']);
+        $branch_items = $branch_item_instance->get_branch_items_multiple_branch($this->item_id,$_REQUEST['branch_id'] ?? array());
 
         $array_instance = new ArrayAction();
         //save stock_alert
-        foreach ($_REQUEST['branch_id'] as $index => $branch_id){
+        foreach (($_REQUEST['branch_id'] ?? array()) as $index => $branch_id){
             $branch_item = $array_instance->query_in_array($branch_items,array(
                 "branch_id" => $branch_id,
                 "item_id" => $this->item_id
@@ -1494,6 +1494,8 @@ class Item
 
 
             'group_id' => 'required',
+            'code' => 'required',
+            'barcode' => 'required',
             'brand' => 'required',
             'model_number' => 'required',
             'style' => 'required',
@@ -1524,9 +1526,17 @@ class Item
         if (!$this->item_additional_fields['brand']['required']) {
             unset($rules['brand']);
         }
-        if (!$this->item_additional_fields['expire']['required']) {
-            unset($rules['brand']);
+        if (!$this->item_additional_fields['batch']['required']) {
+            unset($rules['expire_day']);
         }
+        if (!$this->item_additional_fields['code']['required']) {
+            unset($rules['code']);
+        }
+        if (!$this->item_additional_fields['barcode']['required']) {
+            unset($rules['barcode']);
+        }
+
+
 
 
         if (!$this->manufacture) {

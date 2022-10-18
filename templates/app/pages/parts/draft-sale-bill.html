@@ -1382,7 +1382,7 @@
                     {{#if manufacture_switch}}
 
                     <div class="uk-input-group" data-uk-tooltip="" title="Item">
-                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                        <select type="text" class="document-service-name branch-item-finder uk-margin-bottom" name="branch_item_id[]" >
                             <option value="">Item</option>
                         </select>
                         <span class="uk-input-group-addon">
@@ -1406,7 +1406,7 @@
                     {{else}}
 
                     <div data-uk-tooltip="" title="Item">
-                        <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
+                        <select type="text" class="document-service-name branch-item-finder uk-margin-bottom" name="branch_item_id[]" >
                             <option value="">Item</option>
                         </select>
                     </div>
@@ -1454,10 +1454,23 @@
 
                 <!----- new item fields --->
                 <div class="uk-width-medium-2-10 new-item-field">
-                    {{#ifCond document_type_option '===' 'sale'}}<label>Selling price</label>{{/ifCond}}
-                    {{#ifCond document_type_option '===' 'purchase'}}<label>Purchase price</label>{{/ifCond}}
+                    {{#ifCond document_type '===' 'invoice'}}<label>Selling price</label>{{/ifCond}}
+                    {{#ifCond document_type '===' 'bill'}}<label>Purchase price</label>{{/ifCond}}
                     <input type="tel" class="md-input" name="new_rate" />
                 </div>
+                {{#if manufacture_switch}}
+                <div class="uk-width-medium-3-10 new-item-field">
+                    <div class="uk-input-group inventory-type-chooser" data-uk-tooltip="" title="Inventory type">
+                        <select name="inventory_types[]" multiple>
+                            <option value="">Inventory type</option>
+                        </select>
+                        <span class="uk-input-group-addon">
+                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
+                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
+                        </span>
+                    </div>
+                </div>
+                {{/if}}
 
                 {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 new-item-field">
@@ -1512,6 +1525,27 @@
                 <div class="uk-width-large-3-10 new-item-field parsley-row">
                     <label>Model number</label>
                     <input class="md-input" type="text" name="model_number" value="">
+                </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.code.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    <label>Code</label>
+                    <input class="md-input" type="text" name="code" value="">
+                </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.barcode.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    <label>Barcode</label>
+                    <input class="md-input" type="text" name="barcode" value="">
+                </div>
+                {{/if}}
+
+                {{#if software_info.item_additional_fields.batch.active}}
+                <div class="uk-width-large-3-10 new-item-field parsley-row">
+                    <label>Expire day</label>
+                    <input class="md-input" type="text" name="expire_day" value="">
                 </div>
                 {{/if}}
 

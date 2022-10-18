@@ -1061,6 +1061,7 @@ altair_documents  = {
                     let rack_id_selectize = Models.get_selectize_instance(this_service.find("[name='rack_id[]']"));
                     let part_number_selectize = Models.get_selectize_instance(this_service.find("[name='part_number_id[]']"));
                     let size_selectize = Models.get_selectize_instance(this_service.find("[name='sizes[]']"));
+                    let inventory_type_selectize = Models.get_selectize_instance(this_service.find("[name='inventory_types[]']"));
                     let rack_values = [];
                     if (rack_id_selectize){
                         rack_values = rack_id_selectize.getValue();
@@ -1070,6 +1071,11 @@ altair_documents  = {
                     if (size_selectize){
                         size_values = size_selectize.getValue();
                     }
+                    let inventory_type_values = [];
+                    if (inventory_type_selectize){
+                        inventory_type_values = inventory_type_selectize.getValue();
+                    }
+                    
                     
                     
                     
@@ -1095,6 +1101,15 @@ altair_documents  = {
 
                     }
 
+                    for (let value of inventory_type_values){
+                        data_list.push({
+                            name:"inventory_types[]",
+                            value: value
+                        });
+
+                    }
+                    
+
 
                     for (let value of part_number_values){
                         data_list.push({
@@ -1110,6 +1125,9 @@ altair_documents  = {
                             selling_price:this_service.find("[name='new_rate']").val(),
                             item_unit:this_service.find("[name='new_unit']").val(),
                             model_number:this_service.find("[name='model_number']").val() || '',
+                            expire_day:this_service.find("[name='expire_day']").val() || '',
+                            code:this_service.find("[name='code']").val() || '',
+                            barcode:this_service.find("[name='barcode']").val() || '',
                             style:this_service.find("[name='style']").val() || '',
                             category_id:this_service.find("[name='category_id']").val(),
                             group_id:this_service.find("[name='group_id']").val() || '',
@@ -1123,11 +1141,11 @@ altair_documents  = {
 
                     if ($scope.document_sub_type === 'sale' || $scope.document_sub_type === 'draft' || $scope.document_sub_type === 'requisition'){
                         other.data.selling_price = this_service.find("[name='new_rate']").val();
-                        other.data.purchase_price = 0;
+                        other.data.purchase_price = 1;
                     }
                     else if ($scope.document_sub_type === 'purchase'){
                         other.data.purchase_price = this_service.find("[name='new_rate']").val();
-                        other.data.selling_price = 0;
+                        other.data.selling_price = 1;
                     }
 
                     Models.request_sender($http,"post","add_item_from_document",function (new_item_response) {
@@ -1427,7 +1445,8 @@ altair_documents  = {
                 manufacture_switch:Models.is_manufacture_switch_on($scope.root),
                 service_id:service_id,
                 invoice_flat_rate:Models.permission_of_part("invoice_flat_rate",$scope.root),
-                document_type_option:$scope.document_sub_type
+                document_type_option:$scope.document_sub_type,
+                document_type:$scope.doc_type
             };
 
             let $document_form_template_services = $('#document_form_template_services');
@@ -1483,6 +1502,16 @@ altair_documents  = {
                 Models.tag_chooser($http,$scope,function (element) {
 
                 },options,$scope.root);
+
+                options = {
+                    type:"item_inventory_type",
+                    class_name:".inventory-type-chooser",
+                    multiple:true
+                };
+                Models.tag_chooser($http,$scope,function (element) {
+
+                },options,$scope.root);
+
 
 
                 options = {
