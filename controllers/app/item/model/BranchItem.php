@@ -109,6 +109,8 @@ class BranchItemStockView {
     public $name = "items.name";
     public $default_unit_id = "items.default_unit_id";
     public $expire_day = "items.expire_day";
+    public $min = "item_stock_alerts.min";
+    public $max = "item_stock_alerts.max";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";
@@ -241,6 +243,8 @@ class BranchItemStockSaleView {
     public $vat_amount = "items.vat_amount";
     public $vat_type = "items.vat_type";
     public $expire_day = "items.expire_day";
+    public $min = "item_stock_alerts.min";
+    public $max = "item_stock_alerts.max";
     public function __construct()
     {
         $this->branch_item_id = "branch_items.branch_item_id";

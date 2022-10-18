@@ -74,7 +74,7 @@ class ItemStockType
 
                 $name = $stock_item['name'];
                 $name .= " - ".$size_info['size']." - ".$inventory_type_info['inventory_type'];
-                $message = $name;
+
                 if ($combined_stock['stock'] < $flat_quantity){
                     $out_warning = 1;
                 }
@@ -103,7 +103,7 @@ class ItemStockType
                         $stock_amount = $expected_stock['stock'] ?? 0;
                         $name = $stock_item['name'];
                         $name .= " - ".$expected_stock[$stock_type_item['name_column']];
-                        $message = $name;
+
                         if ($stock_amount < $flat_quantity){
                             $out_warning = 1;
                         }

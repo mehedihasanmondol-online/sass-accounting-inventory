@@ -430,7 +430,7 @@ class BranchItem
         left join accounts_last_updates as stock_update on stock_update.service_id = branch_items.branch_item_id and 
         stock_update.account_id = :stock_account_id and stock_update.branch_id = branch_items.branch_id and 
         stock_update.additional_service_id = '' and stock_update.connector_id = '' and stock_update.user_id = ''   
-        
+        left join item_stock_alerts on item_stock_alerts.branch_item_id = branch_items.branch_item_id 
         where branch_items.branch_item_id in($join_ids) ";
 
         $data = $this->assistant->crud->retriever("branch_items",$columns,$sql,array(

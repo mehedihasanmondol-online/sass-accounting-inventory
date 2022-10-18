@@ -614,6 +614,93 @@ class AccountsManager
         return $debugger;
     }
 
+    public function stock_notification_alert(){
+        $debugger = new Debugger();
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $array_instance = new ArrayAction();
+        $stock_type_instance = new ItemStockType();
+
+
+        $branch_instance = new Branch($this->assistant->crud->connection);
+        $branch_instance->update_properties($this->branch_id);
+        $id_information_instance = new IdInformation();
+
+        /// error make by item name
+
+        $branch_item_sizes = array();
+        if ($this->settings->item_additional_fields['size']['active']){
+            $branch_item_sizes = (new BranchItemSize($this->assistant->crud->connection))->get_multiple_branch_item_sizes($this->branch_item_ids);
+        }
+
+        $branch_item_inventory_types = array();
+        if ($this->settings->is_manufacture_switch_on()){
+            $branch_item_inventory_types = (new BranchItemInventoryType($this->assistant->crud->connection))->get_multiple_branch_item_inventory_types($this->branch_item_ids);
+        }
+
+        $combined_stocks = array();
+        if ($this->settings->is_manufacture_switch_on() and $this->settings->item_additional_fields['size']['active']) {
+            $combined_stocks = (new CombinedAdditionalStock($this->assistant->crud->connection))->get_multiple_combined_additional_stocks($this->branch_item_ids);
+        }
+
+        $stock_wise_data = array(
+            "sizes" => $branch_item_sizes,
+            "inventory_types" => $branch_item_inventory_types,
+            "combined_stocks" => $combined_stocks,
+        );
+
+        $stock_items = $branch_item_instance->get_stocks($this->branch_item_ids);
+
+
+        foreach ($stock_items as $stock_item){
+
+            $registries = $array_instance->query_in_array($this->registries,array(
+                "service_id" => $stock_item['branch_item_id'],
+            ),true);
+            foreach ($registries as $registry){
+                $additional_service_ids = explode(',',$registry['additional_service_id']);
+
+                $size_id = "";
+                $inventory_id = "";
+
+                foreach ( $additional_service_ids as $additional_service_id){
+                    if ($id_information_instance->id_type_name($additional_service_id) == "branch_item_size"){
+                        $size_id = $additional_service_id;
+                    }
+                    if ($id_information_instance->id_type_name($additional_service_id) == "branch_item_inventory_type"){
+                        $inventory_id = $additional_service_id;
+                    }
+                }
+
+                $stock_ids = array(
+                    "branch_item_size_id" => $size_id,
+                    "branch_item_id" => $stock_item['branch_item_id'],
+                    "branch_item_inventory_type_id" => $inventory_id,
+
+                );
+
+
+                $stock_validation = $stock_type_instance->validation($this->settings,$stock_wise_data,$stock_item,$stock_ids,$registry['amount'],false);
+                $message = "";
+                if ($stock_item['min'] and $stock_validation['current_stock'] < $stock_item['min']){
+                    $message = $stock_validation['name']." lower stock out found and minimum need ".$stock_item['min']."".$stock_item['unit_name'];
+                }
+                elseif ($stock_item['max'] and $stock_validation['current_stock'] > $stock_item['max']){
+                    $message = $stock_validation['name']." over stock in found and max need ".$stock_item['max']."".$stock_item['unit_name'];
+                }
+
+                if ($message){
+                    $debugger->add_message($message);
+                }
+            }
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
+    }
+
+
     public function cogs_document_element_id(){
         $document_element_id = 0;
 
@@ -1093,7 +1180,14 @@ class AccountsManager
                         $debugger->merge_issues_from_other($reverse_cogs);
                     }
                 }
+                if ($this->settings->item_additional_fields['stock_alert']['active']){
+                    $notification_alert = $this->stock_notification_alert();
+                    if (!$notification_alert->status){
+                        $debugger->merge_issues_from_other($notification_alert);
+                    }
+                }
             }
+
 
 
             if ($this->element_transaction_record){
