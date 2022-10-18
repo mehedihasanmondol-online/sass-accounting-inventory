@@ -421,15 +421,14 @@
                         <label>Issue date</label>
                         <input class="md-input" name="issue_date" type="text" value="{{current_date}}" data-uk-datepicker="{format:'YYYY-MM-DD'}">
                     </div>
-                    <div class="uk-input-group uk-margin-medium-top">
+                    {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
+                    <div class="uk-input-group uk-margin-top">
                         <span class="uk-input-group-addon"><i class="material-icons">add_alert</i></span>
-                        <div>
-                            {{#ifCond software_info.item_additional_fields.expire.active '==' 1}}
-                            <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
-                            <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
-                            {{/ifCond}}
-                        </div>
+                        <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                        <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+
                     </div>
+                    {{/ifCond}}
 
                 </div>
             </div>

@@ -21,6 +21,23 @@ class ItemBatch
         $this->assistant = new CommonAssistant($connection);
     }
 
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\ItemBatch\Model\ItemBatchView());
+        $sql = "
+        where item_batches.id = :id";
+        $data = array(
+            ":id" => $id,
+        );
+
+        $result = $this->assistant->crud->retriever("item_batches",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
     public function create(){
         $create = $this->assistant->crud->creator("item_batches",$this->assistant->crud->prepare_insert_data($this->model,$this));
         $this->id = $this->assistant->crud->last_insert_id();

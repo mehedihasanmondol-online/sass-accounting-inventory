@@ -451,7 +451,7 @@
 
             </div>
             <div class="uk-grid uk-grid-divider grid-block" data-uk-grid-margin>
-                <div class="uk-width-medium-8-10">
+                <div class="uk-width-medium-6-10">
                     <div class="uk-input-group">
                         <span class="uk-input-group-addon">Template:</span>
                         <div>
@@ -461,6 +461,17 @@
                         </div>
                     </div>
                 </div>
+                <div class="uk-width-medium-4-10">
+                    {{#ifCond software_info.item_additional_fields.batch.active '==' 1}}
+                    <div class="uk-input-group">
+                        <span class="uk-input-group-addon"><i class="material-icons">add_alert</i></span>
+                        <label for="expire_date_validation" class="inline-label uk-display-block">Expire date validation</label>
+                        <input type="checkbox" checked data-switchery id="expire_date_validation" name="expire_date_validation" value="1">
+
+                    </div>
+                    {{/ifCond}}
+                </div>
+
 
             </div>
 

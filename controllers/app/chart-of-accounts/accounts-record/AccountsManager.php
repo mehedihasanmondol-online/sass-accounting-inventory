@@ -363,6 +363,8 @@ class AccountsManager
                 foreach ($items as $dc_item){
                     if ($this->settings->item_additional_fields['batch']['active'] and isset($_REQUEST['expire_date_validation'])){
                         if ($dc_item['expire_date'] < $current_date){
+                            $batch_instance = new ItemBatch($this->assistant->crud->connection);
+                            $batch_instance->update_properties($dc_item['batch']);
                             $error_message = "";
                             $branch_item_instance->update_properties_by_branch_item_id($dc_item['branch_item_id']);
                             if ($branch_item_instance->assigned){
@@ -383,13 +385,11 @@ class AccountsManager
                                         $error_message .= ' - '.$additional_information['inventory_type'];
                                     }
                                 }
+                                $error_message .= " expire at ". $this->assistant->time->text_date_time("Y-m-d ",$dc_item['expire_date']);
 
                                 if ($this->settings->item_additional_fields['batch']['active']) {
-                                    $error_message .= ' batch of '.$dc_item['batch'];
+                                    $error_message .= ' batch: '.$batch_instance->batch;
                                 }
-
-                                    $error_message .= " at ". $this->assistant->time->text_date_time("j M, Y ",$dc_item['expire_date']);
-
 
                             }
                             if ($error_message){
