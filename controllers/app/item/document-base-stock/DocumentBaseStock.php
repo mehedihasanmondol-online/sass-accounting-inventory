@@ -112,6 +112,11 @@ class DocumentBaseStock
         return $query_result;
     }
 
+    public function get_item_stocks($branch_item_id){
+        return $this->get_multiple_stocks(array($branch_item_id));
+    }
+
+
     public function expected_adjustment_records($registries,$branch_id){
         $document_base_stock_update_instance = new DocumentBaseStockUpdate($this->assistant->crud->connection,$branch_id);
         $array_instance = new ArrayAction();

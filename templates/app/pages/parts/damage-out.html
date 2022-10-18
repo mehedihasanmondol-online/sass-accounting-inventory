@@ -109,6 +109,9 @@
                         {{#if software_info.item_additional_fields.code.document_view}}
                         <th>Code</th>
                         {{/if}}
+                        {{#if software_info.item_additional_fields.batch.document_view}}
+                        <th>Batch</th>
+                        {{/if}}
                         <th class="">Quantity</th>
                     </tr>
                     </thead>
@@ -133,6 +136,9 @@
                         {{/if}}
                         {{#if ../software_info.item_additional_fields.code.document_view}}
                         <td>{{code}}</td>
+                        {{/if}}
+                        {{#if ../software_info.item_additional_fields.batch.document_view}}
+                        <td>{{batch_name}}</td>
                         {{/if}}
                         <td>{{quantity}}
                             {{#if ../software_info.item_additional_fields.size.active}}
@@ -420,17 +426,30 @@
 
                 {{#if software_info.item_additional_fields.size.active}}
                 <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item size">
-                    <select type="text" class="document-service-size" name="item_size[]" >
+                    <select class="document-service-size" name="item_size[]" >
                         <option value="">Size</option>
                     </select>
                 </div>
                 {{/if}}
+
+
+
 
                 <div class="uk-width-medium-2-10 {{#if software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
                         <option value="">Unit</option>
                     </select>
                 </div>
+                {{#if software_info.item_additional_fields.batch.active}}
+                <div class="uk-width-medium-2-10 old-item-field" data-uk-tooltip="" title="Item batch">
+                    <select class="document-service-batch" name="batch[]" >
+                        <option value="">Batch</option>
+                    </select>
+
+                    <input type="hidden" class="md-input" name="expire_date[]" >
+
+                </div>
+                {{/if}}
                 <div class="uk-hidden">
                     <label>Rate</label>
                     <input type="hidden" class="md-input" name="rate[]" >

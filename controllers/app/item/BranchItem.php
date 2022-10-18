@@ -30,7 +30,7 @@ class BranchItem
     public $branch_item_size_id = '';
     public $combined_stock_id = '';
     public $size_id = 0;
-    
+
     public $item_inventory_type_name = "";
     public $branch_item_inventory_type_id = '';
     public $inventory_type_id = 0;
@@ -40,6 +40,8 @@ class BranchItem
     public $document_type_option_id = 17;
     public $settings;
     public $manufacture = 0;
+    public $batch = '';
+    public $expire_date = '';
 
     public function __construct($connection = null)
     {
@@ -867,12 +869,17 @@ class BranchItem
             'price' => 'required|numeric|positive_number',
             "item_size" => "required",
             "item_inventory_type" => "required",
+            "expire_date" => "required",
         ];
         $rules = array_merge($rules,$update_rules);
 
         if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
         }
+        if (!$this->settings->item_additional_fields['batch']['active']){
+            unset($rules['expire_date']);
+        }
+
         if (!$this->manufacture){
             unset($rules['item_inventory_type']);
         }
@@ -900,6 +907,7 @@ class BranchItem
         $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
         $this->rate = $_REQUEST['price'] ?? $this->rate;
         $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
+        $this->expire_date = $_REQUEST['expire_date'] ?? $this->expire_date;
 
         $unit_instance = new Unit($this->assistant->crud->connection);
         $item_instance = new Item($this->assistant->crud->connection);
@@ -956,6 +964,8 @@ class BranchItem
         $increment_instance->quantity = $this->quantity;
         $increment_instance->flat_quantity = $this->flat_quantity;
         $increment_instance->document_id = $this->document_id;
+        $increment_instance->batch = $this->batch;
+        $increment_instance->expire_date = $this->expire_date;
         $increment_instance->create();
     }
 
@@ -991,7 +1001,6 @@ class BranchItem
     public function generate_accounts(){
         $setting_instance = $this->settings;
         $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
-        $item_size_field_switch = $setting_instance->item_additional_fields['size']['active'] ?? 0;
 
         /// stock
         $description = "Stock increment ".$this->item_name;
@@ -1011,7 +1020,7 @@ class BranchItem
             $description .= " - ".$this->item_inventory_type_name;
         }
 
-        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),'',$this->flat_rate);
+        $accounts_manager_instance->add_registry(59,'',$this->branch_item_id,$this->flat_quantity,$description,join(',',$advance_sources),'',$this->flat_rate,0,"",$this->expire_date,$this->batch);
 
         return $accounts_manager_instance->execute();
     }
@@ -1046,6 +1055,9 @@ class BranchItem
                 $document_instance = new Document($this->assistant->crud->connection);
                 $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,'');
                 $this->document_id = $document_info->document_id;
+
+                $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+
 
                 $accounts = $this->generate_financial_accounts();
                 if (!$accounts->status){

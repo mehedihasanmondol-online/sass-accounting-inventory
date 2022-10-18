@@ -2497,7 +2497,8 @@ altair_documents  = {
 
     append_required_stock_service: function($http,$scope,edit=false) {
         $rootScope = $scope.root;
-        let size_switch = Models.software_setting_by_key('item_additional_fields',$scope.root).size.active;
+        let item_additional_fields = Models.software_setting_by_key('item_additional_fields',$scope.root);
+        let size_switch = item_additional_fields.size.active;
         let manufacture_switch = Models.is_manufacture_switch_on($scope.root);
         let $invoice_services = $document_form.find('#form_document_services');
         if (edit){
@@ -2552,18 +2553,44 @@ altair_documents  = {
             }
         });
 
+        if (item_additional_fields.batch.active){
+            Models.custom_selectize("#form_document_services .document-service-batch",{
+                onChange:function (value) {
+                    let batch_info = Models.filter_in_array(Models.get_list_from_selectize(this),{
+                        value
+                    });
+                    if (batch_info){
+                        $(this.$input).closest(".service-item").find("[name='expire_date[]']").val(batch_info.expire_date);
+
+                    }
+                    else{
+                        $(this.$input).closest(".service-item").find("[name='expire_date[]']").val('');
+                    }
+
+                },
+            });
+        }
         Models.custom_selectize("#form_document_services .document-service-size",{
             onChange:function (value) {
 
             },
 
         });
+
         Models.custom_selectize("#form_document_services .document-service-inventory-type",{
             onChange:function (value) {
                 Models.inventory_type_setter_above_item(this);
             },
 
         });
+
+        Models.custom_selectize("#form_document_services .document-service-inventory-type",{
+            onChange:function (value) {
+                Models.inventory_type_setter_above_item(this);
+            },
+
+        });
+
 
         $scope.http = $http;
         Models.branch_item_finder($http,$scope.root,{
@@ -2578,6 +2605,7 @@ altair_documents  = {
                 let this_service = $(instance.$input).closest(".service-item");
                 let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                 let this_size_selecter = Models.get_selectize_instance(this_service.find(".document-service-size"));
+                let this_batch_selecter = Models.get_selectize_instance(this_service.find(".document-service-batch"));
                 let this_inventory_type_selecter = Models.get_selectize_instance(this_service.find(".document-service-inventory-type"));
 
                 if (this_unit_selecter){
@@ -2597,6 +2625,11 @@ altair_documents  = {
                                         this_inventory_type_selecter.clearOptions();
                                         this_inventory_type_selecter.clearOptions();
                                     }
+                                    if (this_batch_selecter){
+                                        this_batch_selecter.clearOptions();
+                                        this_batch_selecter.clearOptions();
+                                    }
+
 
                                     let i=0;
                                     for (let item of units){
@@ -2639,6 +2672,52 @@ altair_documents  = {
                                             this_unit_selecter.setValue(default_unit_id,"silent");
                                         }
 
+                                    }
+
+
+                                    if (this_batch_selecter){
+                                        Models.request_sender($http,"get","get_item_batches",function (response) {
+                                            if (response.data.length){
+
+                                                let additional_stock_id = "";
+                                                if (size_switch && manufacture_switch){
+                                                    let size_id = this_size_selecter.getValue();
+                                                    let inventory_type_id = this_inventory_type_selecter.getValue();
+
+                                                    let size_info = Models.filter_in_array(item_info.sizes,{
+                                                        branch_item_size_id:size_id,
+                                                    });
+                                                    let inventory_type_info = Models.filter_in_array(item_info.inventory_types,{
+                                                        branch_item_inventory_type_id:inventory_type_id,
+                                                    });
+                                                    
+
+                                                    let combined_stock = Models.filter_in_array(Models.get_list_from_selectize(item_info.combined_stocks),{
+                                                        size_id: size_info.item_size_id,
+                                                        inventory_type_id: inventory_type_info.item_inventory_type_id,
+                                                    });
+
+                                                    additional_stock_id = combined_stock.combined_stock_id;
+                                                }
+                                                else if (size_switch){
+                                                    additional_stock_id = this_size_selecter.getValue();
+                                                }
+                                                else if (manufacture_switch){
+                                                    additional_stock_id = this_inventory_type_selecter.getValue();
+                                                }
+
+                                                response.data.forEach(function (item) {
+                                                    if (item.additional_stock_id === additional_stock_id){
+                                                        item.value = item.batch;
+                                                        item.label = item.batch_name;
+                                                        this_batch_selecter.addOption(item);
+                                                    }
+
+
+                                                });
+
+                                            }
+                                        },["'"+item_info.branch_item_id+"'"]);
                                     }
 
 

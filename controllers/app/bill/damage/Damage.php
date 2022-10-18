@@ -260,16 +260,27 @@ class Damage
             "item_size.*" => "required",
             "item_inventory_type" => "array",
             "item_inventory_type.*" => "required",
+            "batch" => "array",
+            "batch.*" => "required",
+
             
         ];
+
         if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
+
+        if (!$this->settings->item_additional_fields['batch']['active']){
+            unset($rules['batch']);
+            unset($rules['batch.*']);
+        }
+
         if (!$this->manufacture){
             unset($rules['item_inventory_type']);
             unset($rules['item_inventory_type.*']);
         }
+
         
 
         $validation = $validation_instance->validate($rules,array(
@@ -301,6 +312,8 @@ class Damage
         $item_rates = $_REQUEST['rate'] ?? array();
         $item_sizes = $_REQUEST['item_size'] ?? array();
         $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
+        $batches = $_REQUEST['batch'] ?? array();
+        $expire_dates = $_REQUEST['expire_date'] ?? array();
 
         $stock_type_instance = new ItemStockType();
 
@@ -349,6 +362,8 @@ class Damage
                 "unit_id" => $item_units[$index],
                 "branch_item_size_id" => $item_sizes[$index] ?? '',
                 "branch_item_inventory_type_id" => $item_inventory_types[$index] ?? '',
+                "expire_date" => $expire_dates[$index] ?? '',
+                "batch" => $batches[$index] ?? '',
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
@@ -537,7 +552,7 @@ class Damage
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry(43,'',$item['branch_item_id'],$item['flat_quantity'],"Damage item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$item['batch']);
         }
 
         return $accounts_manager_instance->execute();
@@ -558,6 +573,8 @@ class Damage
             $damage_item_instance->rate = $item['rate'];
             $damage_item_instance->line_total = $item['line_total'];
             $damage_item_instance->unit_id = $item['unit_id'];
+            $damage_item_instance->expire_date = $item['expire_date'];
+            $damage_item_instance->batch = $item['batch'];
 
             $damage_item_instance->create();
         }

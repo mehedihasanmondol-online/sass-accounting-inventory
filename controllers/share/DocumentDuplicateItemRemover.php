@@ -21,6 +21,7 @@ trait DocumentDuplicateItemRemover
             $item_sizes = $_REQUEST['item_size'] ?? array();
             $item_inventory_types = $_REQUEST['item_inventory_type'] ?? array();
             $expire_dates = $_REQUEST['expire_date'] ?? array();
+            $batches = $_REQUEST['batch'] ?? array();
 
 
             $item = array(
@@ -31,6 +32,7 @@ trait DocumentDuplicateItemRemover
                 "item_size" => $item_sizes[$index] ?? '',
                 "item_inventory_type" => $item_inventory_types[$index] ?? '',
                 "expire_date" => $expire_dates[$index] ?? '',
+                "batch" => $batches[$index] ?? '',
 
             );
 
@@ -39,6 +41,7 @@ trait DocumentDuplicateItemRemover
 //                "item_unit" => $item['item_unit'],
                 "item_size" => $item['item_size'],
                 "item_inventory_type" => $item['item_inventory_type'],
+                "batch" => $item['batch'],
             ));
             if (!$search){
                 $data_list[] = $item;
@@ -53,6 +56,7 @@ trait DocumentDuplicateItemRemover
         $_REQUEST['item_size'] = array();
         $_REQUEST['item_inventory_type'] = array();
         $_REQUEST['expire_date'] = array();
+        $_REQUEST['batch'] = array();
 
         foreach ($data_list as $index => $item){
             foreach ($item as $key => $value){

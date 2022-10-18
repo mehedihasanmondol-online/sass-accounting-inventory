@@ -143,6 +143,7 @@ class BranchItemIncrement
         left join tags as group_tag on group_tag.id = items.group_id 
         left join tags as category_tag on category_tag.id = items.category_id 
         
+        left join item_batches on item_batches.id = branch_item_increments.batch 
         
         
          where branch_items.active = :assign_active 

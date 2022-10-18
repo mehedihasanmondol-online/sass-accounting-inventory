@@ -165,6 +165,7 @@
                                 <th ng-if="item_additional_fields.category.active">Category</th>
 
                                 <th  ng-if="item_additional_fields.group.active">Group</th>
+                                <th  ng-if="item_additional_fields.batch.active">Batch</th>
                                 <th class="">Quantity
                                     <!--<a href="stock-increment-report/stock_sort/asc"> <i class="material-icons" ng-if="stock_sort_deactivate">filter_list</i></a>-->
                                     <!--<a href="stock-increment-report/stock_sort/desc"> <i class="material-icons" ng-if="stock_sort_asc">keyboard_arrow_down</i></a>-->
@@ -192,8 +193,8 @@
                                 <td ng-if="item_additional_fields.style.active">((row.style))</td>
                                 <td ng-if="item_additional_fields.parts_number.active">((row.parts_number))</td>
                                 <td ng-if="item_additional_fields.category.active">((row.category_name))</td>
-
-                                <td  ng-if="item_additional_fields.group.active">((row.group_name))</td>
+                                <td ng-if="item_additional_fields.group.active">((row.group_name))</td>
+                                <td ng-if="item_additional_fields.batch.active">((row.batch_name))</td>
                                 <td>((row.quantity | readable_number))
                                     <span ng-if="!item_additional_fields.size.active">((row.unit_name))</span>
 

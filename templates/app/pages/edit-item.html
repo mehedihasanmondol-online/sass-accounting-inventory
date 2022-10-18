@@ -269,6 +269,10 @@
                                                             <option value="">Unit</option>
                                                         </select>
                                                     </div>
+                                                    <div class="uk-width-medium-1-2" ng-if="item_additional_fields.batch.active">
+                                                        <label>Expire date</label>
+                                                        <input data-uk-datepicker="{format:'YYYY-MM-DD'}" type="text" name="expire_date" class="md-input" value="">
+                                                    </div>
 
                                                 </div>
 

@@ -1365,6 +1365,16 @@
 
             return $debugger->conclusion();
         }
+        function get_item_batches($branch_item_id){
+            $debugger = new Debugger();
+            $request_instance = new DocumentBaseStock();
+            $debugger->data = $request_instance->get_item_stocks($branch_item_id);
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
+
         function changeable_items($receiver_id,$branch_item_id){
             $debugger = new Debugger();
             $request_instance = new DeliveryChallanItem();

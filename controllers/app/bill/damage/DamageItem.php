@@ -41,6 +41,8 @@ class DamageItem
         left join item_inventory_types on item_inventory_types.id = branch_item_inventory_types.item_inventory_type_id 
         left join tags as inventory_type_tag on inventory_type_tag.id = item_inventory_types.inventory_type_id 
         
+        left join item_batches on item_batches.id = bill_damage_out_items.batch 
+        
         
         where bill_damage_out_items.document_id = :document_id";
         $data = array(

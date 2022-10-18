@@ -22,6 +22,8 @@ trait BranchItemIncrementTrait{
     public $branch_item_size_id = "";
     public $branch_item_inventory_type_id = "";
     public $combined_stock_id = "";
+    public $batch = "";
+    public $expire_date = "";
 }
 
 class BranchItemIncrement
@@ -83,6 +85,8 @@ class ItemStockValueView extends Item {
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
 
+    public $batch_name = "item_batches.batch as batch_name";
+
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -101,9 +105,11 @@ class ItemSizeStockValueView extends Item{
     public $category_name = "category_tag.tag as category_name";
     public $total_assigned = "count(branch_items.id) as total_assigned";
     public $size = "size_tag.tag as size";
+    public $batch_name = "item_batches.batch as batch_name";
 
-    public $total_stock = "sum(stock_update.accural_balance) as total_stock";
-    public $stock_value = "sum(value_stock_update.accural_balance) as total_stock_value ";
+    public $quantity = "branch_item_increments.quantity";
+    public $rate = "branch_item_increments.rate";
+    public $time = "branch_item_increments.time";
 
     public function __construct()
     {
@@ -121,9 +127,12 @@ class ItemInventoryTypeStockValueView extends Item{
     public $group_name = "group_tag.tag as group_name";
     public $category_name = "category_tag.tag as category_name";
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
+
     public $quantity = "branch_item_increments.quantity";
     public $rate = "branch_item_increments.rate";
     public $time = "branch_item_increments.time";
+
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct()
     {
         $this->item_id = "items.item_id";
@@ -146,6 +155,7 @@ class ItemSizeAndInventoryTypeStockValueView extends Item{
 
     public $inventory_type = "inventory_type_tag.tag as inventory_type";
     public $size = "size_tag.tag as size";
+    public $batch_name = "item_batches.batch as batch_name";
 
     public function __construct()
     {
