@@ -22,6 +22,7 @@ trait RawToFinishGoodsItemTrait{
     public $rate = "";
     public $line_total = "";
     public $expire_date = "";
+    public $batch = "";
 }
 
 
@@ -63,6 +64,7 @@ class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
     public $size = "size_tag.tag as size";
     public $code = "items.code";
     public $model_number = "items.model_number";
+    public $batch_name = "item_batches.batch as batch_name";
     public function __construct($table_name="manufacture_raw_to_finish_goods_items")
     {
         $this->unit_id = $table_name.".unit_id";
@@ -75,6 +77,7 @@ class RawToFinishGoodsItemDocumentView extends RawToFinishGoodsItem {
         $this->rate = "$table_name.rate";
         $this->line_total = "$table_name.line_total";
         $this->expire_date = "$table_name.expire_date";
+        $this->batch = "$table_name.batch";
     }
 }
 

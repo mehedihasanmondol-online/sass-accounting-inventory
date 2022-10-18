@@ -69,6 +69,7 @@ class RawToFinishGoodsDocumentView extends RawToFinishGoodsView {
     public $sender_branch_address = "branches.address as sender_branch_address";
 
     public $branch_id = "documents.branch_id";
+    public $batch_name = "item_batches.batch as batch_name";
 
 
     public $check_status_text = "case when checked_documents.id is null then 0 else checked_documents.status end as check_status_text";

@@ -42,6 +42,7 @@ class RawToFinishGoodsItem
         left join item_sizes on item_sizes.id = branch_item_sizes.item_size_id 
         left join tags as size_tag on size_tag.id = item_sizes.size_id 
         
+        left join item_batches on item_batches.id = $this->table_name.batch 
         where ".$this->table_name.".document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

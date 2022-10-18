@@ -84,6 +84,7 @@ class RawToFinishGoods
         $sql = " left join documents on documents.document_id = $this->table_name.document_id 
         left join branches on branches.branch_id = documents.branch_id 
         left join checked_documents on checked_documents.document_id = $this->table_name.document_id 
+        left join item_batches on item_batches.id = $this->table_name.batch 
         where $this->table_name.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -346,6 +347,8 @@ class RawToFinishGoods
                 "default_unit_id" => $stock_item['default_unit_id'],
                 "name" => $stock_item['name'],
                 "size" => '',
+                "batch" => '',
+                "expire_date" => '',
                 "inventory_type" => '',
                 "combined_stock_id" => '',
                 "promotion_status" => $stock_item['promotion_status'],
@@ -479,6 +482,48 @@ class RawToFinishGoods
             }
 
         }
+
+
+        if ($setting_instance->item_additional_fields['batch']['active']) {
+            $stock_adjustments = (new DocumentBaseStock($this->assistant->crud->connection))->expected_adjustment_records($this->material_items,$this->assistant->client->logged_branch_id());
+
+            $batch_wise_items = array();
+
+            foreach ($this->material_items as $delivery_item){
+                $additional_stock_id = '';
+                if ($setting_instance->item_additional_fields['size']['active'] and $setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['combined_stock_id'];
+                }
+                elseif ($setting_instance->item_additional_fields['size']['active']){
+                    $additional_stock_id = $delivery_item['branch_item_size_id'];
+
+                }
+                elseif ($setting_instance->is_manufacture_switch_on()){
+                    $additional_stock_id = $delivery_item['branch_item_inventory_type_id'];
+
+                }
+
+                $stock_adjustment = $array_instance->query_in_array($stock_adjustments,array(
+                    "branch_item_id" => $delivery_item['branch_item_id'],
+                    "additional_stock_id" => $additional_stock_id,
+                ));
+
+
+                foreach ($stock_adjustment['adjustment_items'] as $item){
+                    $batch_wise_items[] = array_merge($delivery_item,array(
+                        "quantity" =>$unit_instance->item_unit_quantity($item['amount'],$delivery_item['default_unit_id'],$delivery_item['unit_id'],$array_instance->filter_in_array($this->item_units,array(
+                            "item_id" => $delivery_item['item_id'],
+                        )),$delivery_item['default_unit_id']),
+                        "flat_quantity" => $item['amount'],
+                        "batch" => $item['batch'],
+                        "expire_date" => $item['expire_date'],
+                    ));
+                }
+            }
+
+            $this->material_items = $batch_wise_items;
+        }
+
 
     }
 
@@ -647,7 +692,7 @@ class RawToFinishGoods
                 $description .= " - ".$item['inventory_type'];
             }
 
-            $accounts_manager_instance->add_registry($material_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),'',$item['flat_rate']);
+            $accounts_manager_instance->add_registry($material_document_element_id,'',$item['branch_item_id'],$item['flat_quantity'],"Raw material item ".$description,join(',',$advance_sources),'',$item['flat_rate'],0,"",$item['expire_date'],$item['batch']);
         }
 
         foreach ($this->new_items as $item){
@@ -691,6 +736,7 @@ class RawToFinishGoods
             $new_goods_item_instance->line_total = $item['line_total'];
             $new_goods_item_instance->unit_id = $item['unit_id'];
             $new_goods_item_instance->expire_date = $item['expire_date'];
+            $new_goods_item_instance->batch = $item['batch'];
 
             $new_goods_item_instance->create();
         }
@@ -708,6 +754,8 @@ class RawToFinishGoods
             $material_item_instance->rate = $item['rate'];
             $material_item_instance->line_total = $item['line_total'];
             $material_item_instance->unit_id = $item['unit_id'];
+            $material_item_instance->expire_date = $item['expire_date'];
+            $material_item_instance->batch = $item['batch'];
 
             $material_item_instance->create();
         }
@@ -745,7 +793,9 @@ class RawToFinishGoods
 
                 /// generate batch number
                 if ($this->settings->item_additional_fields['batch']['active']){
-                    $this->batch_name_generator();
+//                    $this->batch_name_generator();
+                    $this->batch = (new ItemBatch($this->assistant->crud->connection))->get_next_batch($this->document_type_id,$this->document_type_option_id);
+
                 }
 
                 /// save manufacture finish_goods information

@@ -143,7 +143,7 @@
 
                 {{#ifCond batch '!==' ''}}
                 <div class="">
-                    <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch}}
+                    <span class="uk-text-muted  uk-text-bold">Batch:</span> {{batch_name}}
                 </div>
                 {{/ifCond}}
 
@@ -194,6 +194,10 @@
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Expire date</th>
+                            {{/if}}
+
                             <th class="">Rate</th>
 
                             <th class="">QTY</th>
@@ -226,6 +230,10 @@
                             {{#if ../software_info.item_additional_fields.code.document_view}}
                             <td>{{code}}</td>
                             {{/if}}
+                            {{#if ../software_info.item_additional_fields.batch.document_view}}
+                            <td>{{formatted_date expire_date}}</td>
+                            {{/if}}
+
                             <td>{{rate}} </td>
                             <td>{{quantity}} {{unit_name}}</td>
 
@@ -264,6 +272,9 @@
                             {{#if software_info.item_additional_fields.code.document_view}}
                             <th>Code</th>
                             {{/if}}
+                            {{#if software_info.item_additional_fields.batch.document_view}}
+                            <th>Batch</th>
+                            {{/if}}
 
                             <th class="">QTY</th>
 
@@ -294,6 +305,10 @@
                             {{#if ../software_info.item_additional_fields.code.document_view}}
                             <td>{{code}}</td>
                             {{/if}}
+                            {{#if ../software_info.item_additional_fields.batch.document_view}}
+                            <td>{{batch_name}}</td>
+                            {{/if}}
+
                             <td>{{quantity}} {{unit_name}}</td>
 
 
