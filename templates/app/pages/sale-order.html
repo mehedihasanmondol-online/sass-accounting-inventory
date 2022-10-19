@@ -28,8 +28,14 @@
                         <div class="procceed-buttons uk-margin-left uk-display-inline-block " ng-if="cart.length">
                             <i data-uk-tooltip="" title="Clear cart" href="#" class="material-icons md-icon clear-button" data-ng-click="clear_cart()">clear_all</i>
                         </div>
+                        <div class="pos-item-category-container uk-display-inline-block uk-margin-large-left" ng-if="category_switch">
+                            <ul  class="uk-tab"  data-uk-tab="{connect:'#tabs_1_content'}" id="tabs_1">
+                                <li ng-repeat="category in item_categories" data-id="((category.id))" data-ng-click="category_search()"><a href="#">((category.tag))</a></li>
+                            </ul>
+                        </div>
 
                         <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))" ></p>
+
 
                     </div>
                     <div class="md-top-bar-actions-right">
@@ -64,14 +70,7 @@
 
     <!--</div>-->
 
-    <div class="md-card pos-item-category-container" ng-if="category_switch">
-        <div class="md-card-content">
-            <ul  class="uk-tab" data-uk-tab="{connect:'#tabs_1_content'}" id="tabs_1">
-                <li ng-repeat="category in item_categories" data-id="((category.id))" data-ng-click="category_search()"><a href="#">((category.tag))</a></li>
-            </ul>
 
-        </div>
-    </div>
 
     <div class="uk-grid" data-uk-grid-margin ng-if="layout_type == 'grid'" >
         <div class="uk-width-medium-1-1" ng-if="items_load_switch">
