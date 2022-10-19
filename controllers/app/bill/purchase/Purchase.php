@@ -470,17 +470,25 @@ class Purchase
             "item_size.*" => "required",
             "item_inventory_type" => "array",
             "item_inventory_type.*" => "required",
-            
+            "expire_date" => "required",
+            "expire_date.*" => "required",
+
         ];
 
         if (!$this->settings->item_additional_fields['size']['active']){
             unset($rules['item_size']);
             unset($rules['item_size.*']);
         }
+        if (!$this->settings->item_additional_fields['batch']['active']){
+            unset($rules['expire_date']);
+            unset($rules['expire_date.*']);
+        }
+
         if (!$this->manufacture){
             unset($rules['item_inventory_type']);
             unset($rules['item_inventory_type.*']);
         }
+
         
 
         $validation = $validation_instance->validate($rules,array(
