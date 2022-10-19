@@ -617,6 +617,7 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
     let inventory_type_stocks = additional_stocks['inventory_type'];
     let size_stocks = additional_stocks['size'];
 
+
     if (switches['size'] && switches['inventory_type']){
 
         if (additional_instances['size'] && additional_instances['inventory_type']) {
@@ -634,7 +635,11 @@ Models.recommended_additional_stock_default_set = function(additional_stocks,add
                         size_id:size_stock.item_size_id,
                         inventory_type_id:inventory_type_stock.item_inventory_type_id,
                     });
-                    let net_stock = combined_stock.stock || 0;
+                    let net_stock = 0;
+                    if (combined_stock){
+                        let net_stock = combined_stock.stock;
+                    }
+
 
                     if (!stock_required){
                         net_stock = 1;
