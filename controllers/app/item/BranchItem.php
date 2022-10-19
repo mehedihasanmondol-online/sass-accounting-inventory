@@ -493,6 +493,7 @@ class BranchItem
         $branch_item_ids = $requirement['branch_item_ids'] ?? '';
         $stock_required = $requirement['stock_required'] ?? 0;
         $inventory_type = $requirement['inventory_type'] ?? 0;
+        $category_id = $requirement['category_id'] ?? '';
         if (gettype($branch_item_ids) != 'array'){
             $branch_item_ids = explode(",",$branch_item_ids);
         }
@@ -628,6 +629,13 @@ class BranchItem
 
 
         }
+        if ($category_id){
+            $sql .= " and items.category_id = :category_id ";
+            $sql_data[':category_id'] = $category_id;
+
+
+        }
+
 
 
         if ($this->manufacture and $inventory_type and !$branch_item_ids){

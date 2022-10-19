@@ -807,6 +807,7 @@
                 if ($pos_items){
                     $result = $request_instance->estimate_branch_items(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
+                        "category_id" => $query_data['category_id'] ?? '',
                         "stock_required" => 1,
                         "pos" => 1,
                         "inventory_type" => 'finish_goods',
@@ -815,6 +816,7 @@
                 else{
                     $result = $request_instance->estimate_branch_items(array(
                         "search_keyword" => $query_data['search_keyword'] ?? '',
+                        "category_id" => $query_data['category_id'] ?? '',
                         "inventory_type" => 'finish_goods',
                     ),$limit,$skip,true)->conclusion();
                 }
