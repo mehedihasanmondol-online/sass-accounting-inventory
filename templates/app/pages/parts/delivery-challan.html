@@ -114,7 +114,7 @@
                             {{#if software_info.item_additional_fields.size.document_view}}
                             <th>Size</th>
                             {{/if}}
-                            {{#if manufacture_switch}}
+                            {{#if software_info.item_additional_fields.inventory_type.document_view}}
                             <th>Inventory type</th>
                             {{/if}}
 
@@ -149,7 +149,7 @@
                         {{#if ../software_info.item_additional_fields.size.document_view}}
                         <td>{{size}}</td>
                         {{/if}}
-                        {{#if ../manufacture_switch}}
+                        {{#if ../software_info.item_additional_fields.inventory_type.document_view}}
                         <td>{{inventory_type}} </td>
                         {{/if}}
 
