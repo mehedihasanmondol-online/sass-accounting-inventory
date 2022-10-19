@@ -11,7 +11,7 @@ app.register.controller("settings",['$scope','$http','$rootScope','service','$lo
                 }
 
                 Models.request_sender($http,"get","software_info",function (data) {
-                    delete data.item_additional_fields.inventory_type;
+                    // delete data.item_additional_fields.inventory_type;
                     $scope.software = data;
                     $timeout(function () {
                         Models.init_requirement();

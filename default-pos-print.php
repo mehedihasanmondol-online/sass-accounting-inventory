@@ -58,8 +58,9 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
 <body>
     <?php
         $sale_order_print = $_REQUEST['sale_order_print'] ?? 0;
-
+        $setting_instance->update_required_document_property();
         $setting_instance->update_item_additional_fields_property();
+        $setting_instance->set_manufacture_item_additional_field();
         $settings = $software_info;
 
 
@@ -138,10 +139,10 @@ if ($_SERVER['SERVER_NAME'] != "localhost"){
             <td>
                 <?php
                 echo $item['name'];
-                if ($setting_instance->item_additional_fields['size']) {
+                if ($setting_instance->item_additional_fields['size']['document_view']) {
                     echo " - " . $item['size'];
                 }
-                if ($setting_instance->item_additional_fields['inventory_type']) {
+                if ($setting_instance->item_additional_fields['inventory_type']['document_view']) {
                     echo " - " . $item['inventory_type'];
                 }
 

@@ -13,7 +13,7 @@ class Setting
 
     use \System\Setting\Model\SettingTrait;
 
-    public $appVersion = 6.8;
+    public $appVersion = 6.9;
 
 
     public $title = "digitCare ERP";
@@ -618,17 +618,24 @@ class Setting
 
     public function set_manufacture_item_additional_field(){
         if ($this->is_manufacture_switch_on()){
-            $this->item_additional_fields['inventory_type'] = array(
-                "active" => 1,
-                "required" => 0,
-                "unique" => 0,
-            );
+            if (!isset($this->item_additional_fields['inventory_type'])){
+                $this->item_additional_fields['inventory_type'] = array(
+                    "active" => 1,
+                    "required" => 0,
+                    "unique" => 0,
+                    "selectize_view" => 0,
+                    "document_view" => 0,
+                );
+            }
+
         }
         else{
             $this->item_additional_fields['inventory_type'] = array(
                 "active" => 0,
                 "required" => 0,
                 "unique" => 0,
+                "selectize_view" => 0,
+                "document_view" => 0,
             );
         }
         return true;

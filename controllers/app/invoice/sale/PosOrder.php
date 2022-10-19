@@ -183,7 +183,9 @@ class PosOrder
         $settings = new Setting($this->assistant->crud->connection);
         $settings->update_property();
         $settings->update_pos_print_view_property();
+        $settings->update_required_document_property();
         $settings->update_item_additional_fields_property();
+        $settings->set_manufacture_item_additional_field();
         $debugger->data['settings'] = $settings->get_all_setting();
         $debugger->data['server'] = (new Server())->site_protocol()."://".$this->assistant->client->main_domain();
 

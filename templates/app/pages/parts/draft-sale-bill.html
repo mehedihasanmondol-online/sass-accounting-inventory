@@ -862,14 +862,14 @@
 
                                     {{#if ../software_info.item_additional_fields.size.active}}
                                     <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
-                                        <select type="text" class="document-service-size double-selectize-height" name="item_size[]" >
+                                        <select type="text" class="document-service-size double-selectize-height" name="item_size[]" data-default-value="{{branch_item_size_id}}">
                                             <option value="">Size</option>
                                         </select>
                                     </div>
                                     {{/if}}
 
                                     <div class="uk-width-medium-1-10 {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
-                                        <select type="text" class="document-service-unit" name="item_unit[]" >
+                                        <select type="text" class="document-service-unit" name="item_unit[]" data-default-value="{{unit_id}}">
                                             <option value="">Unit</option>
                                         </select>
                                     </div>
@@ -1189,8 +1189,8 @@
                                     <div class="uk-width-medium-3-10" >
                                         {{#if ../manufacture_switch}}
 
-                                        <div class="uk-input-group" >
-                                            <select type="text" class="document-service-name branch-item-finder disabled" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
+                                        <div class="uk-input-group disabled" >
+                                            <select type="text" class="document-service-name branch-item-finder " name="branch_item_id[]" data-default-value="{{branch_item_id}}">
                                                 <option value="">Item</option>
                                             </select>
                                             <span class="uk-input-group-addon">
@@ -1231,14 +1231,14 @@
 
                                     {{#if ../software_info.item_additional_fields.size.active}}
                                     <div class="uk-width-medium-1-10 old-item-field" data-uk-tooltip="" title="Item size">
-                                        <select type="text" class="document-service-size double-selectize-height disabled" name="item_size[]" >
+                                        <select type="text" class="document-service-size double-selectize-height disabled" name="item_size[]" data-default-value="{{branch_item_size_id}}">
                                             <option value="">Size</option>
                                         </select>
                                     </div>
                                     {{/if}}
 
                                     <div class="uk-width-medium-1-10 {{#if ../software_info.item_additional_fields.size.active}} uk-hidden {{else}} old-item-field {{/if}}" data-uk-tooltip="" title="Item unit">
-                                        <select type="text" class="document-service-unit disabled" name="item_unit[]" >
+                                        <select type="text" class="document-service-unit disabled" name="item_unit[]" data-default-value="{{unit_id}}">
                                             <option value="">Unit</option>
                                         </select>
                                     </div>

@@ -988,6 +988,11 @@ altair_documents  = {
                                             i++;
                                         }
 
+                                        let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                        if (default_unit_id !== undefined) {
+                                            this_unit_selecter.setValue(default_unit_id,"silent");
+                                        }
+
                                         Models.recommended_additional_stock_default_set(
                                             {
                                                 size:sizes,
