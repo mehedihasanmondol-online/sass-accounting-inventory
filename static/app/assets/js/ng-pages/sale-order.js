@@ -29,6 +29,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
             tag:"All"
         }
     ];
+    $scope.category_switch = 0;
 
     $scope.load_map_resource = function(call_back){
         if (!$scope.map_resource_loaded){
@@ -55,7 +56,7 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                         $rootScope.size_switch = $scope.software_info.item_additional_fields.size.active;
                         $rootScope.manufacture_switch = Models.is_manufacture_switch_on($rootScope);
 
-                        $(".category-button").eq(0).click();
+
                         $scope.set_payment_form_height = function(){
                             let net_height = $(window).height() - ($("#header_main").outerHeight() + $("#top_bar").outerHeight());
                             $('.cart-actions .procceed-buttons .uk-button-dropdown ul li').height(net_height - 50);
@@ -322,6 +323,29 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                 });
                             };
 
+
+
+                            Models.request_sender($http,"get","tags",function (data) {
+                                if (data.status){
+
+                                    data.data.forEach(function (item) {
+                                        $scope.item_categories.push(item);
+                                    });
+
+                                    $scope.category_switch = 1;
+
+                                    $timeout(function () {
+
+                                        $(".category-button").click(function () {
+                                            $(".category-button").removeClass("uk-active");
+                                            $(this).addClass("uk-active");
+
+                                        });
+                                        $(".category-button").eq(0).click();
+                                    });
+
+                                }
+                            },["'item_category'"]);
 
 
 
@@ -937,13 +961,6 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                             });
                         });
 
-                        Models.request_sender($http,"get","tags",function (data) {
-                            if (data.status){
-                                data.data.forEach(function (item) {
-                                    $scope.item_categories.push(item);
-                                });
-                            }
-                        },["'item_category'"]);
 
                         $scope.category_search = function(){
                             $timeout(function () {

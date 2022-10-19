@@ -462,3 +462,26 @@
 .cart-actions .procceed-buttons .uk-button-dropdown ul li {
     overflow: auto;
 }
+
+.pos-item-category-container {
+    padding: 0px 40px;
+}
+
+.md-btn.category-button {
+    white-space: nowrap;
+}
+
+.pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-previous {
+    left: -60px;
+    display: block;
+}
+
+.pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-next {
+    right: 60px;
+    display: block;
+}
+
+.pos-item-category-container .uk-slidenav {
+    color: #b9b6bf;
+    font-size: 50px;
+}
