@@ -684,16 +684,7 @@
                         <span class="uk-input-group-addon">To:</span>
                         <div>
                             <select class="user-selector" name="receiver_id" data-default-value="{{receiver_id}}">
-                                <option value="">
-                                    {{#ifCond document_type '==' '1'}}
-                                    Customer
-                                    {{/ifCond}}
-                                    {{#ifCond document_type '==' '2'}}
-                                    Supplier
-                                    {{/ifCond}}
-
-
-                                </option>
+                                <option value="">{{#ifCond document_type '==' '1'}}Customer{{/ifCond}} {{#ifCond document_type '==' '2'}}Supplier{{/ifCond}}</option>
 
                             </select>
                         </div>

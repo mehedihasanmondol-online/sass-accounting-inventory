@@ -110,6 +110,10 @@ altair_documents  = {
             user_type = "vendor";
             key_name = "vendor";
         }
+        else if ($scope.document_sub_type === "requisition" ){
+            user_type = "distributor";
+            key_name = "distributor";
+        }
 
         $scope.http = $http;
         Models.customer_vendor_finder($http,$scope.root,{
@@ -133,12 +137,6 @@ altair_documents  = {
                     });
                 },options,$scope.root);
 
-                // if (stock_recognition && default_user_id === undefined){
-                //     setTimeout(function () {
-                //         instance.focus();
-                //     },1000);
-                //
-                // }
 
             },
             onChange:function (value,instance) {
