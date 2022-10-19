@@ -259,8 +259,8 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     $scope.query_data.search_keyword = keyword_input.val();
                                 }
 
-                                if($(".pos-item-category-container .uk-active:visible").length){
-                                    $scope.query_data.category_id = $(".pos-item-category-container li.uk-active").attr("data-id");
+                                if($(".category-button.uk-active").length){
+                                    $scope.query_data.category_id = $(".category-button.uk-active").attr("data-id");
                                 }
 
                                 Models.request_data_load($http,$scope,$rootScope,$timeout,function (data) {
@@ -335,8 +335,14 @@ app.register.controller("sale_order",['$scope','$http','$rootScope','service','$
                                     $scope.category_switch = 1;
 
                                     $timeout(function () {
-                                        $(".pos-item-category-container li:visible").eq(0).click();
-                                    },300);
+
+                                        $(".category-button").click(function () {
+                                            $(".category-button").removeClass("uk-active");
+                                            $(this).addClass("uk-active");
+
+                                        });
+                                        $(".category-button").eq(0).click();
+                                    });
 
                                 }
                             },["'item_category'"]);

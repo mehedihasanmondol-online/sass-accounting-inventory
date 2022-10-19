@@ -28,14 +28,8 @@
                         <div class="procceed-buttons uk-margin-left uk-display-inline-block " ng-if="cart.length">
                             <i data-uk-tooltip="" title="Clear cart" href="#" class="material-icons md-icon clear-button" data-ng-click="clear_cart()">clear_all</i>
                         </div>
-                        <div class="pos-item-category-container uk-display-inline-block uk-margin-large-left" ng-if="category_switch">
-                            <ul  class="uk-tab"  data-uk-tab="{connect:'#tabs_1_content'}" id="tabs_1">
-                                <li ng-repeat="category in item_categories" data-id="((category.id))" data-ng-click="category_search()"><a href="#">((category.tag))</a></li>
-                            </ul>
-                        </div>
 
                         <p class="payment-method-names uk-text-small uk-text-muted uk-text-italic ((cart.length | if : '' : '' : 'uk-hidden'))" ></p>
-
 
                     </div>
                     <div class="md-top-bar-actions-right">
@@ -50,27 +44,21 @@
         </div>
     </div>
 
-    <!--<div class="uk-margin-bottom pos-item-category-container" ng-if="category_switch">-->
-        <!--<div class="uk-slidenav-position" data-uk-slider="{autoplay: false,infinite: false}">-->
-            <!--<div class="uk-slider-container">-->
-                <!--<ul class="uk-slider uk-grid uk-grid-small uk-grid-width-1-2 uk-grid-width-small-1-5 uk-grid-width-medium-1-10 ">-->
-                    <!--<li ng-repeat="category in item_categories">-->
-                        <!--<button class="md-btn category-button" data-id="((category.id))" data-ng-click="category_search()">((category.tag))</button>-->
-                    <!--</li>-->
-                <!--</ul>-->
-            <!--</div>-->
+    <div class="uk-margin-bottom pos-item-category-container" ng-if="category_switch">
+        <div class="uk-slidenav-position" data-uk-slider="{autoplay: false,infinite: false}">
+            <div class="uk-slider-container">
+                <ul class="uk-slider uk-grid uk-grid-small uk-grid-width-1-2 uk-grid-width-small-1-5 uk-grid-width-medium-1-10 ">
+                    <li ng-repeat="category in item_categories">
+                        <button class="md-btn category-button" data-id="((category.id))" data-ng-click="category_search()">((category.tag))</button>
+                    </li>
+                </ul>
+            </div>
 
-            <!--<a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-previous" data-uk-slider-item="previous"></a>-->
-            <!--<a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-next" data-uk-slider-item="next"></a>-->
+            <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-previous" data-uk-slider-item="previous"></a>
+            <a href="#" class="uk-slidenav uk-slidenav-contrast uk-slidenav-next" data-uk-slider-item="next"></a>
 
-        <!--</div>-->
-
-
-
-
-    <!--</div>-->
-
-
+        </div>
+    </div>
 
     <div class="uk-grid" data-uk-grid-margin ng-if="layout_type == 'grid'" >
         <div class="uk-width-medium-1-1" ng-if="items_load_switch">
