@@ -473,15 +473,15 @@
 
 .pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-previous {
     left: -60px;
-    display: block;
+
 }
 
 .pos-item-category-container .uk-slidenav.uk-slidenav-contrast.uk-slidenav-next {
-    right: 60px;
-    display: block;
+    right: -60px;
 }
 
 .pos-item-category-container .uk-slidenav {
     color: #b9b6bf;
     font-size: 50px;
+    display: block;
 }
